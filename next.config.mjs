@@ -1,0 +1,40 @@
+/** @type {import('next').NextConfig} */
+const pages = [
+  { source: '/', destination: '/hobwell/index.html' },
+  { source: '/brief', destination: '/hobwell/brief.html' },
+  { source: '/guides', destination: '/hobwell/guides.html' },
+  { source: '/help', destination: '/hobwell/help.html' },
+]
+
+const nextConfig = {
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  images: {
+    unoptimized: true,
+  },
+  async rewrites() {
+    return { beforeFiles: pages }
+  },
+  async redirects() {
+    return [
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/brief.html', destination: '/brief', permanent: true },
+      { source: '/guides.html', destination: '/guides', permanent: true },
+      { source: '/help.html', destination: '/help', permanent: true },
+    ]
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+    ]
+  },
+}
+
+export default nextConfig
