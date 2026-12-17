@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="description" content="Check any UK limited company before you pay it: overdue filings, insolvency, director changes, how fast it pays suppliers and more, read straight from Companies House. Free, no sign-up.">
+    <title>Check a business before you pay — Hobwell</title>
+    <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hobwell">
+    <meta property="og:title" content="Check a business before you pay — Hobwell">
+    <meta property="og:description" content="A clear answer from the official record in seconds. Free, no sign-up, no star ratings.">
+    <meta property="og:image" content="/hobwell/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <link rel="stylesheet" href="/hobwell/site-nav.css">
+    <style>[hidden] { display: none !important; }</style>
+    <script src="/hobwell/vendor/lucide.min.js"></script>
+    <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
+  </head>
+
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+    <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
+    <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      Skip to main content
+    </a>
+
+    <div data-site-banner="" class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#EEF1DF] sm:text-sm">
+      <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EEF1DF]"></span>
+      <p>Better standards start with what we make visible.</p>
+      <a href="/#how-it-works" class="hidden items-center gap-1.5 border-b border-[#EEF1DF]/40 sm:inline-flex">See how it works <span aria-hidden="true">→</span></a>
+    </div>
+
+    <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+          hobwell
+          <span class="text-[#929E73]">.</span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+          <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
+          <a href="/#standards" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Standard</span><span class="hidden xl:inline">The standard</span></a>
+          <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
+          <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/check" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
+          <a href="/tools" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Tools</span><span class="hidden xl:inline">Free tools</span></a>
+          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
+          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
+        </nav>
+        <a href="/brief" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+          Start a brief
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5] lg:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#DDE2D5] px-5 py-5 lg:hidden">
+        <a href="/#explore" class="block">Explore the work</a>
+        <a href="/#how-it-works" class="block">How it works</a>
+        <a href="/#standards" class="block">The standard</a>
+        <a href="/guides" class="block">The guides</a>
+        <a href="/experiences" class="block">Experiences</a>
+        <a href="/check" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Check a business</a>
+        <a href="/tools" class="block">Free tools</a>
+        <a href="/business" class="block">For businesses</a>
+        <a href="/help" class="block">Help</a>
+        <a href="/contact" class="block">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-20 outline-none sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+        <nav aria-label="Breadcrumb">
+          <ol id="breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-[#5E6A5B]">
+            <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page" class="text-[#263E34]">Check a business</li>
+          </ol>
+        </nav>
+        <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#5E6A5B]">Free · read from Companies House</span>
+      </div>
+
+      <!-- Search view -->
+      <div id="search-view">
+        <section aria-labelledby="page-title" class="grid gap-10 border-b border-[#DDE2D5] pb-14 pt-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Company check</p>
+            <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              Check them before you pay them.
+            </h1>
+            <p class="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">
+              How long they’ve traded, whether they file on time and who runs
+              them, read straight from Companies House. A clear answer in
+              seconds, with no star ratings.
+            </p>
+
+            <form data-check-search="" role="search" class="mt-9 max-w-2xl" novalidate="">
+              <label for="check-input" class="mb-2 block text-sm text-[#5E6A5B]">Company name or number</label>
+              <div class="relative">
+                <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#929E73]"></i>
+                <input id="check-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-options" placeholder="e.g. Oak & Form Joinery, or 01840419" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-4 pl-12 pr-32 text-lg outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <button type="submit" class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+                  Check
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+                <ul id="check-options" data-check-options="" role="listbox" aria-label="Matching companies" hidden="" class="absolute inset-x-0 top-full z-20 mt-2 max-h-96 overflow-y-auto rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 shadow-[0_18px_40px_-24px_#263E3466]"></ul>
+              </div>
+              <p data-check-status="" role="status" aria-live="polite" class="mt-3 min-h-5 text-sm text-[#5E6A5B]"></p>
+            </form>
+
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">
+              Works for any UK limited company or LLP. Their number is on every
+              invoice and website by law.
+              <a href="/check/01840419" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Try an example</a>
+              or, for a sole trader,
+              <a href="#sole-traders" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">use these registers</a>.
+            </p>
+          </div>
+
+          <aside aria-labelledby="sample-title" class="self-start rounded-3xl bg-[#244B3D] p-7 text-[#FFFFFF] sm:p-8">
+            <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#EEF1DF]">
+              <i data-lucide="circle-check" class="h-4 w-4"></i>
+              What you’ll see
+            </p>
+            <h2 id="sample-title" class="mt-4 text-3xl font-normal leading-tight tracking-tight">In good standing</h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#EEF1DF]">
+              One of three plain answers, judged by the published Hobwell
+              Standard. Then exactly why, with a link to the official record for
+              every point.
+            </p>
+            <ul class="mt-6 flex flex-col gap-3 border-t border-[#EEF1DF]/25 pt-5 text-sm">
+              <li class="flex items-start gap-3"><i data-lucide="octagon-alert" class="mt-0.5 h-4 w-4 shrink-0"></i><span><span class="block">Serious warning signs</span><span class="text-[#EEF1DF]">Stop and understand it before paying</span></span></li>
+              <li class="flex items-start gap-3"><i data-lucide="circle-help" class="mt-0.5 h-4 w-4 shrink-0"></i><span><span class="block">Ask questions first</span><span class="text-[#EEF1DF]">Things a good business can explain in a sentence</span></span></li>
+              <li class="flex items-start gap-3"><i data-lucide="circle-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span><span class="block">In good standing</span><span class="text-[#EEF1DF]">Keeps up with its legal obligations</span></span></li>
+            </ul>
+          </aside>
+        </section>
+
+        <section id="results" aria-labelledby="results-title" hidden="" class="border-b border-[#DDE2D5] py-12">
+          <h2 id="results-title" class="text-2xl font-normal tracking-tight">Results</h2>
+          <ul id="results-list" class="mt-6 flex flex-col border-t border-[#DDE2D5]"></ul>
+        </section>
+
+        <section aria-labelledby="reads-title" class="grid gap-10 border-b border-[#DDE2D5] py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">What we read</p>
+            <h2 id="reads-title" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Ten checks, from the official record.</h2>
+            <p class="mt-4 max-w-md text-base leading-relaxed text-[#5E6A5B]">
+              The public record shows whether a company keeps its legal
+              obligations and how stable it is. It can’t tell you whether its
+              work is any good, so we never pretend it does.
+            </p>
+          </div>
+          <ul class="grid gap-x-10 sm:grid-cols-2">
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Active on the register</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Not dissolved, in liquidation or administration.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Accounts filed on time</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Late accounts can mean disorganisation, or money trouble.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Yearly statement on time</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">A ten-minute form confirming who runs the company.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">No insolvency history</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Whether people it owed have been left unpaid before.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Not facing strike-off</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Companies House can remove companies that stop filing.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">A working official address</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Where legal letters and complaints actually arrive.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Steady leadership</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Unusual director changes in the last 12 months.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Directors not disqualified</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Matched on full name and month and year of birth.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Trading for two years or more</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">New isn’t bad, but scams often use fresh companies.</span></li>
+            <li class="border-t border-[#DDE2D5] py-4"><span class="block">Pays suppliers promptly</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">From the government’s payment reports, for large firms.</span></li>
+          </ul>
+        </section>
+
+        <section id="sole-traders" aria-labelledby="sole-title" class="scroll-mt-8 grid gap-10 border-b border-[#DDE2D5] py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Sole traders</p>
+            <h2 id="sole-title" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Not a company? Check the trade registers.</h2>
+            <p class="mt-4 max-w-md text-base leading-relaxed text-[#5E6A5B]">
+              Sole traders and partnerships aren’t on Companies House. Ask for
+              their full name and trading address, then check whichever of these
+              fits the job.
+            </p>
+          </div>
+          <ul class="flex flex-col">
+            <li class="flex flex-col gap-1 border-t border-[#DDE2D5] py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <span><span class="block">Gas Safe Register</span><span class="mt-1 block text-sm text-[#5E6A5B]">Anyone working on gas appliances must be on it, by law.</span></span>
+              <a href="https://www.gassaferegister.co.uk/" target="_blank" rel="noopener noreferrer" class="shrink-0 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check the register <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+            </li>
+            <li class="flex flex-col gap-1 border-t border-[#DDE2D5] py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <span><span class="block">Electrical Competent Person</span><span class="mt-1 block text-sm text-[#5E6A5B]">Electricians who can certify their own work under building rules.</span></span>
+              <a href="https://www.electricalcompetentperson.co.uk/" target="_blank" rel="noopener noreferrer" class="shrink-0 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check the register <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+            </li>
+            <li class="flex flex-col gap-1 border-y border-[#DDE2D5] py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <span><span class="block">TrustMark</span><span class="mt-1 block text-sm text-[#5E6A5B]">The government-endorsed scheme for trades working in your home.</span></span>
+              <a href="https://www.trustmark.org.uk/" target="_blank" rel="noopener noreferrer" class="shrink-0 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check the register <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Report view -->
+      <div id="report-view" hidden="">
+        <div id="report-loading" role="status" class="flex items-center gap-3 border-b border-[#DDE2D5] py-24 text-lg text-[#5E6A5B]">
+          <i data-lucide="loader" class="h-5 w-5 animate-spin motion-reduce:animate-none"></i>
+          Reading the public record…
+        </div>
+
+        <section id="report-error" hidden="" role="alert" class="border-b border-[#DDE2D5] pb-14 pt-4">
+          <h1 id="report-error-title" class="max-w-3xl text-balance text-4xl font-normal leading-tight tracking-tight sm:text-5xl"></h1>
+          <p id="report-error-text" class="mt-5 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]"></p>
+          <a id="report-error-link" href="#" target="_blank" rel="noopener noreferrer" hidden="" class="mt-6 inline-flex items-center gap-2 text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Open it on Companies House <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+        </section>
+
+        <article id="report" hidden="" aria-labelledby="company-name">
+          <header class="pb-8 pt-4">
+            <p id="company-meta" class="text-xs uppercase tracking-widest text-[#5E6A5B]"></p>
+            <h1 id="company-name" class="mt-4 max-w-4xl text-balance text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"></h1>
+          </header>
+
+          <section id="verdict" aria-labelledby="verdict-label" class="rounded-3xl p-7 sm:p-9">
+            <div class="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
+              <div>
+                <p class="flex items-center gap-2 text-xs uppercase tracking-widest opacity-90">
+                  <span id="verdict-icon"></span>
+                  Judged by the Hobwell Standard
+                </p>
+                <h2 id="verdict-label" class="mt-4 text-balance text-4xl font-normal leading-tight tracking-tight sm:text-5xl"></h2>
+                <p id="verdict-summary" class="mt-4 max-w-xl text-pretty text-base leading-relaxed opacity-90"></p>
+              </div>
+              <div aria-hidden="true">
+                <div class="relative h-2.5">
+                  <span class="absolute inset-0 rounded-full bg-current opacity-20"></span>
+                  <span id="verdict-marker" class="absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-current bg-[#FAF9F6] transition-[left] duration-700 motion-reduce:transition-none" style="left:50%"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-3 text-xs uppercase tracking-widest opacity-80">
+                  <span>Serious</span>
+                  <span class="text-center">Ask first</span>
+                  <span class="text-right">Good standing</span>
+                </div>
+              </div>
+            </div>
+            <dl id="verdict-facts" class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4"></dl>
+          </section>
+
+          <div class="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
+            <div class="flex min-w-0 flex-col gap-14">
+              <section aria-labelledby="scan-title">
+                <h2 id="scan-title" class="text-2xl font-normal tracking-tight">The record, point by point</h2>
+                <ul id="scan-list" class="mt-5 grid border-t border-[#DDE2D5] sm:grid-cols-2 sm:gap-x-8"></ul>
+              </section>
+
+              <div id="signal-groups" class="flex flex-col gap-12"></div>
+
+              <section id="filing-section" aria-labelledby="filing-title" hidden="">
+                <h2 id="filing-title" class="text-2xl font-normal tracking-tight">How quickly it files its accounts</h2>
+                <p id="filing-intro" class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]"></p>
+                <ol id="filing-list" class="mt-6 flex flex-col gap-3"></ol>
+                <p class="mt-4 flex items-center gap-2 text-xs text-[#5E6A5B]"><span aria-hidden="true" class="inline-block h-3 w-px bg-[#263E34]"></span><span id="filing-limit-note"></span></p>
+              </section>
+
+              <section id="questions-section" aria-labelledby="questions-title" hidden="">
+                <h2 id="questions-title" class="text-2xl font-normal tracking-tight">Questions worth asking them</h2>
+                <ul id="questions-list" class="mt-5 flex flex-col gap-3"></ul>
+                <label for="questions-message" class="mt-7 block text-sm text-[#5E6A5B]">A polite message to send them</label>
+                <textarea id="questions-message" rows="8" class="mt-2 w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm leading-relaxed outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]"></textarea>
+                <div class="mt-3 flex flex-wrap items-center gap-4">
+                  <button id="copy-questions" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+                    <i data-lucide="copy" class="h-4 w-4"></i>
+                    Copy message
+                  </button>
+                  <p id="copy-status" role="status" aria-live="polite" class="text-sm text-[#5E6A5B]"></p>
+                </div>
+              </section>
+
+              <section id="statement-section" aria-labelledby="statement-title" hidden="" class="border-t border-[#DDE2D5] pt-6">
+                <h2 id="statement-title" class="text-xs uppercase tracking-widest text-[#5E6A5B]"></h2>
+                <p id="statement-text" class="mt-3 whitespace-pre-line text-base leading-relaxed"></p>
+              </section>
+
+              <p class="max-w-2xl border-t border-[#DDE2D5] pt-6 text-sm leading-relaxed text-[#5E6A5B]">
+                The public record shows whether a company keeps its legal
+                obligations and how stable it is. It can’t tell you whether its
+                work is any good. Always get a written quote, and never pay in
+                full upfront.
+              </p>
+            </div>
+
+            <aside aria-labelledby="sheet-title" class="flex flex-col border-t-2 border-[#263E34] lg:sticky lg:top-8">
+              <h2 id="sheet-title" class="pt-4 text-xs uppercase tracking-widest">The record sheet</h2>
+              <dl id="sheet" class="flex flex-col gap-4 border-b border-[#DDE2D5] py-5"></dl>
+
+              <div id="payment" hidden="" class="flex flex-col gap-2 border-b border-[#DDE2D5] py-5"></div>
+
+              <details class="group border-b border-[#DDE2D5] py-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 [&amp;::-webkit-details-marker]:hidden">
+                  Is this your company?
+                  <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none"></i>
+                </summary>
+                <div class="flex flex-col gap-3 pt-3 text-sm leading-relaxed text-[#5E6A5B]">
+                  <p>Everything here comes straight from the public record and updates within a day of it changing. Most flags clear as soon as the filing is in, and <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">we can help you catch up</a> if you’re behind.</p>
+                  <p>Think we’ve read something wrongly? <a id="correction-link" href="mailto:hello@hobwell.co.uk" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Email hello@hobwell.co.uk</a> and we’ll reply within two working days and correct any mistake.</p>
+                </div>
+              </details>
+
+              <a id="official-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+                Full record on Companies House
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+              <p id="sources-note" class="mt-4 text-xs leading-relaxed text-[#5E6A5B]"></p>
+            </aside>
+          </div>
+        </article>
+
+        <section aria-labelledby="again-title" class="mt-16 border-t border-[#DDE2D5] pt-12">
+          <h2 id="again-title" class="text-2xl font-normal tracking-tight">Check another business</h2>
+          <form data-check-search="" role="search" class="mt-5 max-w-2xl" novalidate="">
+            <label for="check-again-input" class="sr-only">Company name or number</label>
+            <div class="relative">
+              <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#929E73]"></i>
+              <input id="check-again-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-again-options" placeholder="Company name or number" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-4 pl-12 pr-32 text-lg outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              <button type="submit" class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+                Check
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+              <ul id="check-again-options" data-check-options="" role="listbox" aria-label="Matching companies" hidden="" class="absolute inset-x-0 top-full z-20 mt-2 max-h-96 overflow-y-auto rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 shadow-[0_18px_40px_-24px_#263E3466]"></ul>
+            </div>
+            <p data-check-status="" role="status" aria-live="polite" class="mt-3 min-h-5 text-sm text-[#5E6A5B]"></p>
+          </form>
+        </section>
+      </div>
+
+      <section aria-labelledby="pay-title" class="mt-16 grid gap-10 rounded-3xl bg-[#F0F3E9] p-7 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div>
+          <h2 id="pay-title" class="text-balance text-3xl font-normal leading-tight tracking-tight">Before you pay anyone</h2>
+          <p class="mt-3 max-w-md text-base leading-relaxed text-[#5E6A5B]">A clean record is a good start. These four habits protect you whatever it says.</p>
+        </div>
+        <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <li><span class="block">Get the full price in writing</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">What’s included, what isn’t, and whether VAT is on top.</span></li>
+          <li><span class="block">Match the company number</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">The one on the invoice should be the one you checked here.</span></li>
+          <li><span class="block">Never pay it all upfront</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">A deposit for materials is normal. The full price before work starts isn’t.</span></li>
+          <li><span class="block">Pay by card where you can</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Credit card payments from £100 to £30,000 get extra legal protection.</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#DDE2D5]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+          hobwell
+          <span class="text-[#929E73]">.</span>
+        </a>
+        <p class="text-sm text-[#5E6A5B]">
+          A little detail. A lot less hassle.
+        </p>
+        <p class="text-xs text-[#5E6A5B]">
+          Illustrative concept ·
+          <span id="year"></span>
+          Hobwell
+        </p>
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#5E6A5B] hover:text-[#244B3D]">
+          Back to top
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
+        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+          <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
+          <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
+          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
+          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const $ = id => document.getElementById(id);
+        const icons = () => window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
+        const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const safeUrl = url => (/^https:\/\//.test(url || '') ? url : '#');
+        const long = iso => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '—');
+        const shortDate = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        const months = days => Math.max(1, Math.round(days / 30.44));
+        const KEEP_UPPER = new Set(['LLP', 'PLC', 'UK', 'CIC', 'LTD.', 'UPVC', 'GB', 'HVAC']);
+        const niceName = name => String(name).split(/(\s+|-|\/|&)/).map(word => {
+          if (!/[A-Z]/.test(word)) return word;
+          if (KEEP_UPPER.has(word)) return word === 'PLC' ? 'plc' : word;
+          if (word === 'LTD') return 'Ltd';
+          return word.charAt(0) + word.slice(1).toLowerCase();
+        }).join('');
+        const normalise = raw => {
+          const s = String(raw).trim().toUpperCase().replace(/\s+/g, '');
+          if (/^\d{6,8}$/.test(s)) return s.padStart(8, '0');
+          if (/^[A-Z]{2}\d{6}$/.test(s)) return s;
+          return null;
+        };
+        const goTo = number => { location.href = `/check/${encodeURIComponent(number)}`; };
+
+        $('year').textContent = new Date().getFullYear();
+
+        // Search with live suggestions (combobox pattern)
+        document.querySelectorAll('[data-check-search]').forEach(form => {
+          const input = form.querySelector('[data-check-input]');
+          const list = form.querySelector('[data-check-options]');
+          const status = form.querySelector('[data-check-status]');
+          let items = [];
+          let active = -1;
+          let timer;
+          let request = 0;
+
+          const close = () => {
+            list.hidden = true;
+            input.setAttribute('aria-expanded', 'false');
+            input.removeAttribute('aria-activedescendant');
+            active = -1;
+          };
+          const highlight = index => {
+            active = index;
+            [...list.children].forEach((option, i) => {
+              const on = i === index;
+              option.setAttribute('aria-selected', String(on));
+              option.classList.toggle('bg-[#F0F3E9]', on);
+              if (on) {
+                input.setAttribute('aria-activedescendant', option.id);
+                option.scrollIntoView({ block: 'nearest' });
+              }
+            });
+          };
+          const render = () => {
+            if (!items.length) { close(); return; }
+            list.innerHTML = items.map((item, i) => `
+              <li id="${list.id}-${i}" role="option" aria-selected="false" data-number="${esc(item.number)}" class="flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3.5 py-3 hover:bg-[#F0F3E9]">
+                <span class="min-w-0">
+                  <span class="block truncate">${esc(niceName(item.name))}</span>
+                  <span class="block truncate text-sm text-[#5E6A5B]">${esc(item.number)}${item.since ? ` · since ${esc(item.since)}` : ''}${item.place ? ` · ${esc(item.place)}` : ''}</span>
+                </span>
+                ${item.status ? `<span class="shrink-0 rounded-full px-2.5 py-1 text-xs ${item.active ? 'bg-[#F0F3E9] text-[#244B3D]' : 'bg-[#F6E3DE] text-[#7A2E22]'}">${esc(item.status)}</span>` : ''}
+              </li>`).join('');
+            list.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+            active = -1;
+          };
+          const fetchItems = async query => {
+            const mine = ++request;
+            try {
+              const res = await fetch(`/api/check/suggest?q=${encodeURIComponent(query)}`);
+              const data = await res.json();
+              if (mine !== request) return null;
+              if (!res.ok) {
+                status.textContent = res.status === 429 ? 'You’ve searched a lot in a short time. Try again in a few minutes.' : 'Companies House didn’t answer just now. Please try again in a minute.';
+                return [];
+              }
+              return data.items || [];
+            } catch {
+              if (mine === request) status.textContent = 'Companies House didn’t answer just now. Please try again in a minute.';
+              return [];
+            }
+          };
+
+          input.addEventListener('input', () => {
+            clearTimeout(timer);
+            status.textContent = '';
+            const query = input.value.trim();
+            if (query.length < 2 || normalise(query)) { items = []; close(); return; }
+            timer = setTimeout(async () => {
+              const found = await fetchItems(query);
+              if (found === null) return;
+              items = found;
+              render();
+              status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'company' : 'companies'} found. Use the arrow keys to choose.` : status.textContent || 'No companies found with that name. Check the spelling, or ask them for their company number.';
+            }, 250);
+          });
+          input.addEventListener('keydown', event => {
+            if (event.isComposing || event.keyCode === 229) return;
+            if (list.hidden || !items.length) return;
+            if (event.key === 'ArrowDown') { event.preventDefault(); highlight((active + 1) % items.length); }
+            else if (event.key === 'ArrowUp') { event.preventDefault(); highlight(active <= 0 ? items.length - 1 : active - 1); }
+            else if (event.key === 'Escape') { close(); }
+          });
+          input.addEventListener('blur', () => setTimeout(close, 150));
+          list.addEventListener('mousedown', event => event.preventDefault());
+          list.addEventListener('click', event => {
+            const option = event.target.closest('[data-number]');
+            if (option) goTo(option.dataset.number);
+          });
+
+          form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const query = input.value.trim();
+            if (active >= 0 && items[active]) { goTo(items[active].number); return; }
+            const number = normalise(query);
+            if (number) { goTo(number); return; }
+            if (query.length < 2) { status.textContent = 'Type at least two letters of the company name, or its number.'; input.focus(); return; }
+            if (!$('results')) { location.href = `/check?q=${encodeURIComponent(query)}`; return; }
+            close();
+            status.textContent = 'Searching Companies House…';
+            const found = await fetchItems(query);
+            if (found === null) return;
+            showResults(query, found);
+            status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'company' : 'companies'} found.` : 'No companies found with that name. Check the spelling, or ask them for their company number.';
+          });
+        });
+
+        function showResults(query, found) {
+          const section = $('results');
+          if (!section || $('search-view').hidden) { location.href = `/check?q=${encodeURIComponent(query)}`; return; }
+          $('results-title').textContent = `Results for “${query}”`;
+          $('results-list').innerHTML = found.length ? found.map(item => `
+            <li class="border-b border-[#DDE2D5]">
+              <a href="/check/${encodeURIComponent(item.number)}" class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                <span class="min-w-0">
+                  <span class="block text-lg group-hover:underline group-hover:decoration-[#929E73] group-hover:underline-offset-4">${esc(niceName(item.name))}</span>
+                  <span class="block text-sm text-[#5E6A5B]">${esc(item.number)}${item.since ? ` · since ${esc(item.since)}` : ''}${item.place ? ` · ${esc(item.place)}` : ''}</span>
+                </span>
+                <span class="flex shrink-0 items-center gap-4">
+                  ${item.status ? `<span class="rounded-full px-2.5 py-1 text-xs ${item.active ? 'bg-[#F0F3E9] text-[#244B3D]' : 'bg-[#F6E3DE] text-[#7A2E22]'}">${esc(item.status)}</span>` : ''}
+                  <span class="inline-flex items-center gap-2 text-sm text-[#244B3D]">Check <span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+            </li>`).join('') : `<li class="border-b border-[#DDE2D5] py-5 text-[#5E6A5B]">No companies found with that name. Check the spelling, or ask them for their company number. It’s on every invoice and website by law.</li>`;
+          section.hidden = false;
+          section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        }
+
+        // Report
+        const BAND_STYLE = {
+          clear: { panel: 'bg-[#244B3D] text-[#FFFFFF]', icon: 'circle-check', left: '83.33%' },
+          ask: { panel: 'bg-[#FAF0DF] text-[#5C4A2E] border border-[#EFE2C8]', icon: 'circle-help', left: '50%' },
+          serious: { panel: 'bg-[#7A2E22] text-[#FFFFFF]', icon: 'octagon-alert', left: '16.66%' },
+        };
+        const RESULT_ICON = {
+          clear: ['circle-check', 'text-[#244B3D]', 'Fine'],
+          ask: ['circle-help', 'text-[#866941]', 'Worth asking'],
+          serious: ['octagon-alert', 'text-[#7A2E22]', 'Warning'],
+          none: ['circle-minus', 'text-[#929E73]', 'Not applicable'],
+        };
+        const GROUPS = [
+          ['serious', 'Serious warning signs', 'octagon-alert', 'text-[#7A2E22]'],
+          ['ask', 'Ask them about', 'circle-help', 'text-[#866941]'],
+          ['good', 'Good signs', 'circle-check', 'text-[#244B3D]'],
+        ];
+
+        function setCrumb(name) {
+          $('breadcrumb').innerHTML = `
+            <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/check" class="transition hover:text-[#244B3D]">Check a business</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page" class="max-w-[16rem] truncate text-[#263E34] sm:max-w-md">${esc(name)}</li>`;
+        }
+
+        function showError(title, text, number) {
+          $('report-loading').hidden = true;
+          $('report-error-title').textContent = title;
+          $('report-error-text').textContent = text;
+          if (number) {
+            $('report-error-link').href = `https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(number)}`;
+            $('report-error-link').hidden = false;
+          }
+          $('report-error').hidden = false;
+          document.title = `${title} — Hobwell`;
+        }
+
+        function renderReport(r) {
+          const name = niceName(r.name);
+          document.title = `${name}: company check — Hobwell`;
+          setCrumb(name);
+          $('company-meta').textContent = `Company ${r.number} · ${r.status}`;
+          $('company-name').textContent = name;
+
+          const style = BAND_STYLE[r.band] || BAND_STYLE.ask;
+          $('verdict').className = `rounded-3xl p-7 sm:p-9 ${style.panel}`;
+          $('verdict-icon').innerHTML = `<i data-lucide="${style.icon}" class="h-4 w-4"></i>`;
+          $('verdict-label').textContent = r.label;
+          $('verdict-summary').textContent = r.summary;
+          requestAnimationFrame(() => { $('verdict-marker').style.left = style.left; });
+
+          const created = r.sheet.incorporated ? new Date(`${r.sheet.incorporated}T00:00:00Z`) : null;
+          const years = created ? Math.floor((Date.now() - created.getTime()) / (365.25 * 86400000)) : null;
+          const asks = r.signals.filter(s => s.severity !== 'good').length;
+          const facts = [
+            [years === null ? '—' : years < 1 ? 'Under 1' : String(years), years !== null && years <= 1 ? 'year trading' : 'years trading'],
+            [r.record.typicalDays !== null ? `${months(r.record.typicalDays)} months` : '—', 'it usually takes to file its accounts'],
+            [r.payment && r.payment.avgDays != null ? `${r.payment.avgDays} days` : '—', r.payment && r.payment.avgDays != null ? 'to pay suppliers, on average' : 'supplier payment report (large firms only)'],
+            [String(asks), asks === 1 ? 'thing worth asking about' : 'things worth asking about'],
+          ];
+          $('verdict-facts').innerHTML = facts.map(([value, label]) => `
+            <div class="border-t border-current/25 pt-4">
+              <dt class="sr-only">${esc(label)}</dt>
+              <dd><span class="block text-3xl leading-none tracking-tight tabular-nums">${esc(value)}</span><span class="mt-2 block text-sm leading-snug opacity-85">${esc(label)}</span></dd>
+            </div>`).join('');
+
+          $('scan-list').innerHTML = r.scan.map(item => {
+            const [icon, tone, word] = RESULT_ICON[item.result] || RESULT_ICON.none;
+            return `<li class="flex items-start gap-3 border-b border-[#DDE2D5] py-4">
+              <i data-lucide="${icon}" class="mt-0.5 h-5 w-5 shrink-0 ${tone}"></i>
+              <span class="min-w-0"><span class="block">${esc(item.label)}<span class="sr-only">: ${word}</span></span><span class="mt-0.5 block text-sm text-[#5E6A5B]">${esc(item.note)}</span></span>
+            </li>`;
+          }).join('');
+
+          $('signal-groups').innerHTML = GROUPS.map(([severity, title, icon, tone]) => {
+            const signals = r.signals.filter(s => s.severity === severity);
+            if (!signals.length) return '';
+            return `<section aria-label="${esc(title)}">
+              <h2 class="flex items-center gap-2 text-2xl font-normal tracking-tight"><i data-lucide="${icon}" class="h-5 w-5 ${tone}"></i>${esc(title)}</h2>
+              <ul class="mt-5 flex flex-col border-t border-[#DDE2D5]">
+                ${signals.map(s => `<li class="flex flex-col gap-3 border-b border-[#DDE2D5] py-5 md:flex-row md:justify-between md:gap-8">
+                  <div class="min-w-0">
+                    <h3 class="text-pretty text-lg leading-snug">${esc(s.title)}</h3>
+                    <p class="mt-1.5 max-w-2xl text-pretty text-base leading-relaxed text-[#5E6A5B]">${esc(s.why)}</p>
+                  </div>
+                  <a href="${esc(safeUrl(s.source.href))}" target="_blank" rel="noopener noreferrer" class="h-fit shrink-0 whitespace-nowrap text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">${esc(s.source.label)} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+                </li>`).join('')}
+              </ul>
+            </section>`;
+          }).join('') || `<p class="text-[#5E6A5B]">No signals either way. There isn’t much in the record yet.</p>`;
+
+          const record = r.record;
+          if (record.years.length) {
+            const limit = record.usualLimitDays;
+            const scale = Math.max(limit * 1.15, ...record.years.map(y => y.daysAfterYearEnd));
+            $('filing-intro').textContent = `Usually files about ${months(record.typicalDays)} months after its year end. Most private companies have up to ${months(limit)} months.${record.nextDue ? ` Next accounts are due by ${long(record.nextDue)}.` : ''}`;
+            $('filing-list').innerHTML = record.years.slice().reverse().map(y => `
+              <li class="grid grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] items-center gap-3 text-sm sm:grid-cols-[8rem_minmax(0,1fr)_6rem]">
+                <span class="text-[#5E6A5B]">Year to ${esc(shortDate(y.madeUpTo))}</span>
+                <span class="relative h-2.5 rounded-full bg-[#F0F3E9]">
+                  <span class="absolute inset-y-0 left-0 rounded-full bg-[#929E73]" style="width:${Math.min(100, (y.daysAfterYearEnd / scale) * 100).toFixed(1)}%"></span>
+                  <span aria-hidden="true" class="absolute -inset-y-1 w-px bg-[#263E34]" style="left:${((limit / scale) * 100).toFixed(1)}%"></span>
+                </span>
+                <span class="text-right tabular-nums">${months(y.daysAfterYearEnd)} month${months(y.daysAfterYearEnd) === 1 ? '' : 's'}</span>
+              </li>`).join('');
+            $('filing-limit-note').textContent = `The line marks ${months(limit)} months, the usual deadline. Past deadlines can vary with extensions, so we don’t label past years late.`;
+            $('filing-section').hidden = false;
+          }
+
+          if (r.questions.length) {
+            $('questions-list').innerHTML = r.questions.map(q => `
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#929E73]"></i>
+                <span><span class="block">${esc(q.text)}</span>${q.from ? `<span class="mt-0.5 block text-sm text-[#5E6A5B]">Because: ${esc(q.from)}</span>` : ''}</span>
+              </li>`).join('');
+            $('questions-message').value = `Hi,\n\nBefore we go ahead, could you help me with a few questions?\n\n${r.questions.map(q => `• ${q.text}`).join('\n')}\n\nThanks very much.`;
+            $('questions-section').hidden = false;
+          }
+
+          if (r.statement) {
+            $('statement-title').textContent = `The company says · received ${long(r.statement.received)}`;
+            $('statement-text').textContent = r.statement.text;
+            $('statement-section').hidden = false;
+          }
+
+          const sheet = [
+            ['Incorporated', long(r.sheet.incorporated)],
+            ['Registered office', r.sheet.office || '—'],
+            ['Next accounts due', long(r.sheet.nextAccountsDue)],
+            ['Next yearly statement due', long(r.sheet.nextStatementDue)],
+          ];
+          $('sheet').innerHTML = sheet.map(([label, value]) => `<div><dt class="text-xs uppercase tracking-widest text-[#5E6A5B]">${esc(label)}</dt><dd class="mt-1 text-sm leading-relaxed">${esc(value)}</dd></div>`).join('') + `
+            <div><dt class="text-xs uppercase tracking-widest text-[#5E6A5B]">Current directors</dt><dd class="mt-1 text-sm leading-relaxed">${r.sheet.directors || 'None listed'} · <a href="${esc(safeUrl(r.officialUrl))}/officers" target="_blank" rel="noopener noreferrer" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">see who<span class="sr-only"> on Companies House (opens in a new tab)</span></a></dd></div>`;
+
+          if (r.payment) {
+            const p = r.payment;
+            $('payment').innerHTML = `
+              <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">How it pays its suppliers</p>
+              <p class="text-3xl leading-none tracking-tight tabular-nums">${p.avgDays ?? '—'} <span class="text-base">days on average</span></p>
+              <ul class="flex flex-col gap-1 text-sm text-[#5E6A5B]">
+                ${p.pctWithin30 !== null ? `<li>${esc(p.pctWithin30)}% of invoices paid within 30 days</li>` : ''}
+                ${p.pctLate !== null ? `<li>${esc(p.pctLate)}% not paid within agreed terms</li>` : ''}
+              </ul>
+              <a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="w-fit text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Report for the period ending ${esc(long(p.periodEnd))} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>`;
+            $('payment').hidden = false;
+          }
+
+          $('official-link').href = safeUrl(r.officialUrl);
+          $('correction-link').href = `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Company check ${r.number}`)}`;
+          $('sources-note').textContent = `Sources: Companies House, read ${new Date(r.checkedAt).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}; GOV.UK payment practice reports; Food Standards Agency. Records update within a day.`;
+
+          $('report-loading').hidden = true;
+          $('report').hidden = false;
+          icons();
+        }
+
+        async function loadReport(raw) {
+          $('search-view').hidden = true;
+          $('report-view').hidden = false;
+          const number = normalise(raw);
+          if (!number) {
+            showError('That isn’t a company number.', 'UK company numbers are eight characters: digits, or two letters followed by six digits, like SC123456. Search by name below instead.', null);
+            return;
+          }
+          setCrumb(number);
+          try {
+            const res = await fetch(`/api/check/report?n=${encodeURIComponent(number)}`);
+            const data = await res.json();
+            if (!res.ok) {
+              if (data.error === 'not-found') showError(`No company ${number} on the register.`, 'Check the number on their invoice or website, or search by name below. If it’s a sole trader, they won’t be on Companies House at all.', null);
+              else if (data.error === 'rate-limited') showError('You’ve run a lot of checks in a short time.', 'Please try again in a few minutes. You can also read the official record directly.', number);
+              else showError('We couldn’t reach Companies House just now.', 'Please try again in a minute. You can also read the official record directly.', number);
+              return;
+            }
+            renderReport(data);
+          } catch {
+            showError('We couldn’t reach Companies House just now.', 'Please check your connection and try again. You can also read the official record directly.', number);
+          }
+        }
+
+        $('copy-questions').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText($('questions-message').value);
+            $('copy-status').textContent = 'Copied. Paste it into a message or email.';
+          } catch {
+            $('questions-message').select();
+            $('copy-status').textContent = 'Press Ctrl+C (or Cmd+C) to copy the selected message.';
+          }
+        });
+
+        const match = location.pathname.match(/^\/check\/([^/]+)\/?$/);
+        if (match) loadReport(decodeURIComponent(match[1]));
+        else {
+          const query = new URLSearchParams(location.search).get('q');
+          if (query) {
+            const input = $('check-input');
+            input.value = query.slice(0, 80);
+            input.form.requestSubmit();
+          }
+        }
+
+        // Mobile menu
+        const menuButton = $('menu-button');
+        const menu = $('mobile-menu');
+        const setMenu = open => {
+          menu.classList.toggle('hidden', !open);
+          menuButton.setAttribute('aria-expanded', String(open));
+          menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        };
+        menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); }
+        });
+
+        // Reading progress
+        const progress = $('reading-progress');
+        let frame = 0;
+        const updateProgress = () => {
+          frame = 0;
+          const distance = document.documentElement.scrollHeight - innerHeight;
+          progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
+        };
+        addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateProgress); }, { passive: true });
+
+        icons();
+      })();
+    </script>
+  </body></html>

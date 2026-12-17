@@ -6,6 +6,8 @@ const pages = [
   { source: '/help', destination: '/hobwell/help.html' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
+  { source: '/check', destination: '/hobwell/check.html' },
+  { source: '/check/:number', destination: '/hobwell/check.html' },
   { source: '/business', destination: '/hobwell/business.html' },
   { source: '/tools', destination: '/hobwell/tools.html' },
   { source: '/contact', destination: '/hobwell/contact.html' },
