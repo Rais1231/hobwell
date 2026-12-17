@@ -1,0 +1,20 @@
+/* Shared header menu: a second sage line grows under links on hover and stays under the current page. */
+header nav[aria-label="Main navigation"] > a { position: relative; }
+header nav[aria-label="Main navigation"] > a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 1px;
+  background: #929E73;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms ease;
+}
+header nav[aria-label="Main navigation"] > a[aria-current="page"]::after,
+header nav[aria-label="Main navigation"] > a:hover::after,
+header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  header nav[aria-label="Main navigation"] > a::after { transition: none; }
+}

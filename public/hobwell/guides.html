@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
     
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <link rel="stylesheet" href="/hobwell/site-nav.css">
     <script src="/hobwell/vendor/lucide.min.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
@@ -46,27 +47,31 @@
           hobwell
           <span class="text-[#8d9b66]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-8 text-base text-[#6B6F66] md:flex">
+        <nav aria-label="Main navigation" class="hidden items-center gap-7 text-base text-[#5F665B] xl:flex">
           <a href="/#explore" class="transition hover:text-[#244B3D]">Explore the work</a>
           <a href="/#how-it-works" class="transition hover:text-[#244B3D]">How it works</a>
           <a href="/#standards" class="transition hover:text-[#244B3D]">The standard</a>
           <a href="/guides" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8">The guides</a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
+          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
         </nav>
         <button data-open-builder="" class="hidden items-center gap-5 rounded-full border border-[#D9DCD1] px-5 py-3 transition hover:border-[#929E73] hover:bg-[#F0F2E9] sm:inline-flex">
           Start your brief
           <i data-lucide="pencil" class="h-4 w-4"></i>
         </button>
-        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] md:hidden">
+        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] xl:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#E3E4DC] px-5 py-5 md:hidden">
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#E3E4DC] px-5 py-5 xl:hidden">
         <a href="/#explore" class="block">Explore the work</a>
         <a href="/#how-it-works" class="block">How it works</a>
         <a href="/#standards" class="block">The standard</a>
-        <a href="/guides" aria-current="page" class="block text-[#244B3D]">The guides</a>
+        <a href="/guides" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">The guides</a>
         <a href="/experiences" class="block">Experiences</a>
+        <a href="/help" class="block">Help</a>
+        <a href="/privacy" class="block">Privacy</a>
       </nav>
     </header>
 
@@ -1164,9 +1169,6 @@
 
     <style>
       #main-content > div > section:first-of-type aside img { transition: transform 900ms cubic-bezier(.22,1,.36,1); }
-      header nav[aria-label="Main navigation"] > a { position: relative; }
-      header nav[aria-label="Main navigation"] > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: #929E73; transform: scaleX(0); transform-origin: left; transition: transform 260ms ease; }
-      header nav[aria-label="Main navigation"] > a[aria-current="page"]::after, header nav[aria-label="Main navigation"] > a:hover::after, header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: scaleX(1); }
       #main-content a.bg-\[\#244B3D\], #main-content button.bg-\[\#244B3D\]:not([role="tab"]) { position: relative; overflow: hidden; isolation: isolate; transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease; }
       #main-content a.bg-\[\#244B3D\]::after, #main-content button.bg-\[\#244B3D\]:not([role="tab"])::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.16) 50%, transparent 75%); transform: translateX(-150%); }
       #service-options:not(.hidden), #brief-service-options:not(.hidden) { transform-origin: top; animation: hobwell-unfold 220ms cubic-bezier(.22,1,.36,1) both; }

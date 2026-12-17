@@ -4,6 +4,7 @@ const pages = [
   { source: '/brief', destination: '/hobwell/brief.html' },
   { source: '/guides', destination: '/hobwell/guides.html' },
   { source: '/help', destination: '/hobwell/help.html' },
+  { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
 ]
 
@@ -23,6 +24,7 @@ const nextConfig = {
       { source: '/brief.html', destination: '/brief', permanent: true },
       { source: '/guides.html', destination: '/guides', permanent: true },
       { source: '/help.html', destination: '/help', permanent: true },
+      { source: '/privacy.html', destination: '/privacy', permanent: true },
       { source: '/experiences.html', destination: '/experiences', permanent: true },
     ]
   },
