@@ -1,1552 +1,958 @@
+<!DOCTYPE html>
 <html lang="en"><head>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F6F4EF">
-    <title>Hobwell — Make room for a job well done.</title>
+    <meta name="theme-color" content="#244b3e">
+    <title>Hobwell — Good work starts with a clear brief.</title>
+    <meta name="description" content="Describe your job, add your postcode and get a clear brief with a typical UK price guide, ready to share with a local tradesperson.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+    
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-    <script>
-      document.addEventListener('click', event => {
-      const anchor = event.target.closest?.('a[href]');
-      const href = anchor?.getAttribute('href');
-      if (event.defaultPrevented || !href?.startsWith('#')) return;
-      event.preventDefault();
-      // Hash routers need a real hashchange in this frame. Letting the anchor
-      // navigate normally would resolve against the parent URL of srcdoc.
-      if (href.startsWith('#/') || href.startsWith('#!/')) {
-      window.location.hash = href;
-      return;
-      }
-      if (href === '#') { window.scrollTo({top: 0, behavior: 'smooth'}); return; }
-      try {
-      const id = decodeURIComponent(href.slice(1));
-      const target = document.getElementById(id) || document.getElementsByName(id)[0];
-      target?.scrollIntoView({behavior: 'smooth', block: 'start'});
-      } catch { /* Invalid fragments remain in the saved document. */ }
-      });
-    </script>
-    <script>
-      document.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const anchor = event.target.closest?.('a[href]');
-      if (!anchor || anchor.hasAttribute('download')) return;
-      const target = anchor.getAttribute('target')?.toLowerCase();
-      if (target && target !== '_self' && target !== '_top') return;
-      try {
-      const destination = new URL(anchor.href, document.baseURI);
-      const base = new URL(document.baseURI);
-      if (!['http:', 'https:'].includes(destination.protocol) || destination.origin === base.origin) return;
-      event.preventDefault();
-      window.open(destination.href, '_blank', 'noopener,noreferrer');
-      } catch { /* Leave invalid links to the browser. */ }
-      }, true);
-    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
-  <body class="bg-[#F6F4EF] text-[#19291F] antialiased" style="font-family: 'DM Sans', sans-serif;">
-    <!-- A fresh direction: useful, grounded, and full of character. -->
-    <header class="bg-[#FAF7F2]">
-      <div class="mx-auto flex max-w-[1200px] items-center justify-between border-b border-[#19291F]/15 px-5 py-6 sm:px-8">
-        <a href="/" class="text-3xl font-semibold tracking-tighter" aria-label="Hobwell home">
-          hobwell
-          <span class="text-[#286440]">.</span>
+
+  <body id="top" class="bg-[#faf9f5] font-['DM_Sans'] text-base text-[#263e34] antialiased selection:bg-[#d9e8b8]">
+    <!-- A better way forward: make the work visible, not the promises. -->
+
+    <div class="flex items-center justify-center gap-3 bg-[#244b3e] px-5 py-2.5 text-center text-xs text-[#eef1df] sm:text-sm">
+      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d0e7a3]"></span>
+      <p>A clear brief today. Fewer surprises on the day.</p>
+      <a href="#how-it-works" class="hidden items-center gap-1.5 border-b border-white/40 sm:inline-flex">
+        See how
+        <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+      </a>
+    </div>
+
+    <header class="border-b border-[#263e34]/10">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-10">
+        <a href="/" aria-label="Hobwell home" class="flex items-center gap-2.5">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#244b3e] text-[#eef1df]">
+            <i data-lucide="house" class="h-6 w-6"></i>
+          </span>
+          <span class="whitespace-nowrap font-['Manrope'] text-2xl font-semibold tracking-tight sm:text-3xl">
+            hobwell
+            <span class="text-[#8d9b66]">.</span>
+          </span>
         </a>
-        <nav class="hidden items-center gap-9 text-sm md:flex" aria-label="Main navigation">
-          <a href="/guides" class="transition hover:text-[#C86140]">
+        <nav aria-label="Main navigation" class="hidden items-center gap-8 text-sm text-[#687168] md:flex">
+          <a href="/guides" class="transition hover:text-[#244b3e]">
             Find your trade
           </a>
-          <a href="/help" class="transition hover:text-[#C86140]">
+          <a href="/help" class="transition hover:text-[#244b3e]">
             How it works
           </a>
-          <a href="/help#/about" class="text-[#52604D] transition hover:text-[#C86140]">
-            For trades
-          </a>
-          <a href="#job-form" class="flex items-center gap-3 rounded-sm bg-[#286440] px-5 py-3 text-[#FFF9EF] transition hover:bg-[#19291F]">
-            Start with your job
-            <iconify-icon icon="solar:arrow-right-linear" width="18" stroke-width="1.5"></iconify-icon>
+          <a href="#explore" class="transition hover:text-[#244b3e]">
+            Good jobs
           </a>
         </nav>
-        <button id="menu-button" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#283D35]/20 md:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
-          <iconify-icon icon="solar:hamburger-menu-linear" width="23" stroke-width="1.5"></iconify-icon>
-        </button>
+        <div class="flex items-center gap-2">
+          <a href="#job-form" class="hidden shrink-0 items-center gap-2 rounded-full sm:flex border border-[#263e34]/20 px-3 py-2.5 text-xs font-medium transition hover:border-[#244b3e] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2 sm:gap-2.5 sm:px-5 sm:text-sm">
+            Start your brief
+            <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+          </a>
+          <button id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#263e34]/20 md:hidden">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
       </div>
-      <nav id="mobile-menu" class="hidden space-y-4 border-t border-[#283D35]/10 px-5 py-5 text-sm md:hidden" aria-label="Mobile navigation">
-        <a href="/guides" class="block">Find your trade</a>
-        <a href="/help" class="block">How it works</a>
-        <a href="/help#/about" class="block text-[#52604D]">For trades</a>
-        <a href="#job-form" class="inline-flex items-center justify-center rounded-sm bg-[#286440] px-5 py-3 text-[#FFF9EF] transition hover:bg-[#19291F]">
-          Start with your job →
-        </a>
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t border-[#263e34]/10 px-5 py-4 text-base md:hidden">
+        <div class="flex flex-col gap-4">
+          <a href="/guides">Find your trade</a>
+          <a href="/help">How it works</a>
+          <a href="#explore">Good jobs</a>
+          <a href="#job-form" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#244b3e] px-5 py-3 text-sm font-medium text-white">
+            Start your brief
+            <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+          </a>
+        </div>
       </nav>
     </header>
 
     <main>
-      <section class="relative mx-auto grid max-w-[1200px] items-center px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-20 gap-16" style="background-image: none;">
-        <div class="flex flex-col items-start">
-          <p class="mb-6 inline-flex items-center gap-3 rounded-full border border-[#286440]/15 bg-[#E8EDE4]/60 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.17em] text-[#286440]">
-            <span class="h-2 w-2 rounded-full bg-[#286440]"></span>
-            For the place you call home
-          </p>
-          <h1 class="max-w-2xl text-[46px] font-medium leading-[1.06] tracking-tight sm:text-[64px] lg:text-[72px] lg:leading-[1.04]" style="font-family: 'Manrope', sans-serif;">
-            A little detail.
+      <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pb-20 lg:pt-20" style="background-image: radial-gradient(at 85% 35%, rgba(217, 232, 184, 0.22), transparent 55%);">
+        <div class="flex flex-col items-start lg:pt-5">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe4d5] bg-[#eff2e7] px-3 py-1.5 text-xs font-medium text-[#5c6d46]">
+            <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#d9e5c2]">
+              <i data-lucide="check" class="h-3 w-3"></i>
+            </span>
+            A little more detail. A lot less guesswork.
+          </div>
+
+          <h1 class="max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.09] tracking-tight sm:text-6xl lg:text-7xl">
+            Good work
             <br>
-            <span class="text-[#286440] underline decoration-[#EFDA82] decoration-[5px] underline-offset-[8px] sm:decoration-[7px]">
-              A lot less hassle.
+            starts with a
+            <span class="relative whitespace-nowrap text-[#7d8c5e]">
+              clear brief.
+              <svg class="absolute -bottom-3 left-0 w-full text-[#c9d5ae]" height="15" viewBox="0 0 180 15" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M3 11C51 2 117 2 177 7" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
+              </svg>
             </span>
           </h1>
-          <p class="mb-8 mt-6 max-w-md text-base leading-relaxed text-[#52604D] sm:text-lg">
-            That dripping tap. Those shelves you’ve been meaning to put up. Turn
-            your to-do into a clear brief, ready to share with a tradesperson.
+          <p class="mt-8 max-w-md text-lg leading-relaxed text-[#626c5e]">
+            That dripping tap. Those shelves you’ve been meaning to put up.
+            Describe the job, add your postcode, and get a brief with a typical
+            UK price guide—ready to share with a local tradesperson.
           </p>
 
-          <form id="job-form" class="w-full rounded-xl border border-[#19291F]/15 bg-[#FFFDF8] p-5 shadow-[0_4px_8px_-4px_rgba(25,41,31,0.08),0_24px_60px_-30px_rgba(25,41,31,0.3)] sm:p-6">
-            <label for="job-description" class="mb-3 block text-base font-medium">
-              What needs a good pair of hands?
+          <form id="quick-start" class="mt-8 w-full max-w-lg rounded-2xl border border-[#d5dccb] bg-white p-2 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#829b6c] focus-within:ring-4 focus-within:ring-[#dce6cc]/60">
+            <label for="quick-job" class="sr-only">
+              What needs doing?
             </label>
-            <textarea id="job-description" name="job" rows="3" required="" minlength="10" placeholder="e.g. Our kitchen tap keeps dripping, even when it’s turned off…" class="block w-full resize-none rounded-sm border border-[#19291F]/20 bg-transparent p-3 text-sm leading-relaxed outline-none transition placeholder:text-[#8A8C7E] focus:border-[#286440] focus:ring-2 focus:ring-[#286440]/10 focus:bg-white" aria-describedby="job-hint"></textarea>
-            <div class="mt-2 flex items-start justify-between gap-4 text-[11px] leading-relaxed text-[#52604D]">
-              <p id="job-hint">A few details help: what’s wrong, and where?</p>
-              <span id="job-count" class="shrink-0 tabular-nums text-[#7A827A]" aria-hidden="true">
-                0 characters
-              </span>
-            </div>
-            <div class="mt-3 flex flex-col gap-3 sm:flex-row">
-              <div class="relative min-w-0 flex-1">
-                <iconify-icon icon="solar:map-point-linear" width="19" stroke-width="1.5" class="pointer-events-none absolute left-3 top-3.5 text-[#7D877E]"></iconify-icon>
-                <label for="postcode" class="sr-only">Your postcode</label>
-                <input id="postcode" name="postcode" required="" maxlength="12" autocomplete="postal-code" placeholder="Your postcode" class="h-12 w-full rounded-sm border border-[#19291F]/20 bg-transparent pl-10 pr-3 text-sm uppercase outline-none transition placeholder:normal-case placeholder:text-[#8A8C7E] focus:border-[#286440] focus:ring-2 focus:ring-[#286440]/10">
-              </div>
-              <button type="submit" class="flex h-12 items-center justify-center gap-5 rounded-sm bg-[#286440] px-6 text-sm font-medium text-white transition hover:bg-[#19291F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-                Prepare my brief
-                <iconify-icon icon="solar:arrow-right-linear" width="20" stroke-width="1.5"></iconify-icon>
+            <div class="flex items-center gap-2 pl-3">
+              <i data-lucide="pencil-line" class="h-5 w-5 shrink-0 text-[#89917e]"></i>
+              <input id="quick-job" type="text" maxlength="500" placeholder="What needs doing?" class="min-w-0 flex-1 bg-transparent py-3 text-base outline-none placeholder:text-[#93988b]" autocomplete="off">
+              <button type="submit" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#244b3e] text-white transition hover:bg-[#183a2e]" aria-label="Start your brief">
+                <i data-lucide="arrow-right" class="h-5 w-5"></i>
               </button>
-            </div>
-            <p class="mt-3 flex items-center gap-2 text-xs text-[#927A68]">
-              <iconify-icon icon="lucide:shield-check" width="15" class="shrink-0 text-[#286440]"></iconify-icon>
-              Free to prepare. Nothing posted. You’re in control.
-            </p>
-            <div class="mt-5 flex items-center gap-3 border-t border-[#19291F]/10 pt-4">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8EDE4] text-[#286440]">
-                <iconify-icon icon="lucide:clipboard-pen" width="16" aria-hidden="true"></iconify-icon>
-              </span>
-              <p class="text-xs leading-relaxed text-[#52604D]">
-                Not sure where to start?
-                <a href="/guides" class="font-medium text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">
-                  Explore the trade guides.
-                </a>
-              </p>
-            </div>
-            <a id="quote-check-toggle" href="#quote-check-panel" aria-expanded="false" aria-controls="quote-check-panel" class="mt-3 inline-flex text-xs text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">
-              Got a quote already? Check if it’s fair →
-            </a>
-            <div id="quote-check-panel" hidden="" class="mt-3">
-              <label for="quote-check-text" class="mb-2 block text-sm font-medium">
-                Paste your quote
-              </label>
-              <textarea id="quote-check-text" rows="3" placeholder="e.g. £120 including VAT to repair our dripping kitchen tap" class="block w-full rounded-sm border border-[#19291F]/20 bg-transparent p-3 text-sm leading-relaxed outline-none placeholder:text-[#8A8C7E] focus:border-[#286440] focus:ring-2 focus:ring-[#286440]/10"></textarea>
-              <p class="mt-2 text-xs leading-relaxed text-[#52604D]">
-                Include the work and total in pounds. Leave out names, addresses
-                and other personal details. This check stays in your browser.
-              </p>
             </div>
           </form>
-        </div>
+          <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#858a7d]">
+            <span>Start somewhere:</span>
+            <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="border-b border-[#b8bfaa] transition hover:text-[#244b3e]">
+              Dripping tap
+            </button>
+            <button type="button" data-example="A ceiling light in the hallway keeps flickering. Please check the fitting and replace it if needed." class="border-b border-[#b8bfaa] transition hover:text-[#244b3e]">
+              Flickering light
+            </button>
+            <button type="button" data-example="Put up three wall shelves in the living room. We have the shelves and brackets already." class="border-b border-[#b8bfaa] transition hover:text-[#244b3e]">
+              Shelves
+            </button>
+          </div>
 
-        <div class="relative flex flex-col gap-7 rounded-xl border border-[#19291F]/20 bg-[#EFDA82] p-6 shadow-[6px_8px_0_0_#E8E3D7,0_30px_65px_-30px_rgba(25,41,31,0.35)] transition-transform duration-300 sm:p-8 lg:mt-8 lg:rotate-1 motion-safe:hover:rotate-0">
-          <svg class="pointer-events-none absolute -top-14 right-0 h-24 w-28 sm:right-2" viewBox="0 0 112 96" fill="none" aria-hidden="true" focusable="false">
-            <g transform="rotate(-25 48 29)">
-              <path d="M28 19C28 3 65 3 65 19" stroke="#19291F" stroke-width="1.5"></path>
-              <path d="M25 20H68L64 49C53 55 38 55 29 49L25 20Z" fill="#FAF7F2" stroke="#19291F" stroke-width="1.5" stroke-linejoin="round"></path>
-              <path d="M28 31H66L64 43H29L28 31Z" fill="#286440"></path>
-              <ellipse cx="46.5" cy="20" rx="21.5" ry="6" fill="#EFDA82" stroke="#19291F" stroke-width="1.5"></ellipse>
-            </g>
-            <path d="M69 19C83 20 88 31 86 43C84 55 89 60 91 68" stroke="#19291F" stroke-width="9" stroke-linecap="round"></path>
-            <path d="M69 19C83 20 88 31 86 43C84 55 89 60 91 68" stroke="#EFDA82" stroke-width="6" stroke-linecap="round"></path>
-            <path d="M92 77C92 77 88 82 89 85C90 89 96 88 96 85C96 82 92 77 92 77Z" fill="#EFDA82" stroke="#19291F" stroke-width="1.2"></path>
-            <path d="M101 57L104 53M73 64L70 61" stroke="#286440" stroke-width="1.5" stroke-linecap="round"></path>
-          </svg>
-          <div>
-            <div class="mb-6 flex items-center justify-between border-b border-[#19291F]/25 pb-3">
-              <span class="text-[10px] uppercase tracking-[0.2em]">
-                HOBWELL / JOB SLIP NO. 001
-              </span>
-              <iconify-icon icon="lucide:clipboard-check" width="20"></iconify-icon>
+          <div class="mt-9 flex items-center gap-3 border-t border-[#263e34]/10 pt-5">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ecefe3]">
+              <i data-lucide="fingerprint" class="h-5 w-5 text-[#73815a]"></i>
             </div>
-            <h2 class="text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl" style="font-family: 'Manrope', sans-serif;">
-              Small job.
+            <p class="max-w-xs text-sm leading-relaxed text-[#7b8174]">
+              Not a quote. Not a booking fee.
               <br>
-              Clear next step.
-            </h2>
-            <p class="mt-4 text-sm leading-relaxed text-[#52604D]">
-              <span id="slip-summary">
-                Describe your job to see your live summary here.
+              <span class="text-[#3e5142]">
+                Nothing is sent until you decide.
               </span>
             </p>
-            <div class="mt-6 rounded-lg border border-[#19291F]/15 bg-[#FFFDF8]/35 p-5">
-              <p class="text-[10px] uppercase tracking-[0.17em]">
-                Your live UK job estimate
-              </p>
-              <ul class="mt-4 space-y-4 text-sm">
-                <li class="flex items-center gap-3">
-                  <iconify-icon icon="lucide:check" width="18" class="shrink-0 text-[#286440]"></iconify-icon>
-                  <span>
-                    Typical UK rate range
-                    <br>
-                    <span id="slip-rate">Add your job details</span>
-                  </span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <iconify-icon icon="lucide:check" width="18" class="shrink-0 text-[#286440]"></iconify-icon>
-                  <span>
-                    Next verified local slot
-                    <br>
-                    <span id="slip-slot">
-                      Availability needs confirming with a tradesperson.
+          </div>
+        </div>
+
+        <div class="relative min-w-0 lg:pl-3">
+          <div class="absolute -right-3 top-10 -z-10 h-4/5 w-4/5 rounded-[3rem] bg-[#e9eddf] sm:-right-5"></div>
+          <div class="overflow-hidden rounded-[1.5rem] border border-[#dce0d4] bg-[#f1f3ea] p-4 sm:p-5 shadow-[0_24px_60px_-32px_rgba(35,62,50,0.3)]">
+            <div class="mb-4 flex items-center justify-between gap-3 px-1 text-xs">
+              <div class="flex items-center gap-2 font-medium tracking-wide text-[#5c6b50]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#8a9e65]"></span>
+                WHAT A GOOD JOB LOOKS LIKE
+              </div>
+              <span class="rounded-full border border-[#d7ddcd] px-2 py-1 text-[#7c8670]">
+                Example job
+              </span>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-[#e0e3d8] bg-white shadow-sm">
+              <div class="relative h-48 overflow-hidden sm:h-56">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A carefully finished, light-filled living room with natural materials" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"></div>
+                <span class="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs text-[#3b4c3c]">
+                  <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+                  Bishopston, Bristol
+                </span>
+                <span class="absolute right-4 top-4 rounded-full bg-[#244b3e] px-3 py-1.5 text-xs text-white">
+                  Work completed
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="mb-1 text-xs text-[#929789]">
+                      HOME RENOVATION · EXAMPLE BUSINESS
+                    </p>
+                    <h2 class="font-['Manrope'] text-xl font-semibold tracking-tight">
+                      Oak &amp; Form
+                    </h2>
+                  </div>
+                  <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f0eee7] font-['Manrope'] text-lg text-[#7b8069]">
+                    o/f
+                  </div>
+                </div>
+
+                <div class="relative mt-6 space-y-5">
+                  <div class="absolute bottom-4 left-3 top-3 w-px bg-[#e3e8db]"></div>
+                  <div class="relative flex gap-3">
+                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
+                      <i data-lucide="check" class="h-3.5 w-3.5 text-[#587747]"></i>
                     </span>
-                  </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-medium">
+                          The quote stayed the quote.
+                        </h3>
+                        <span class="shrink-0 text-xs text-[#9a9f91]">
+                          04 Jun
+                        </span>
+                      </div>
+                      <p class="mt-1 text-sm text-[#858b7e]">
+                        Final invoice matched the agreed scope.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="relative flex gap-3">
+                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
+                      <i data-lucide="check" class="h-3.5 w-3.5 text-[#587747]"></i>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-medium">
+                          A delay, explained early.
+                        </h3>
+                        <span class="shrink-0 text-xs text-[#9a9f91]">
+                          08 Jun
+                        </span>
+                      </div>
+                      <p class="mt-1 text-sm text-[#858b7e]">
+                        A new date agreed before work was affected.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="relative flex gap-3">
+                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
+                      <i data-lucide="check" class="h-3.5 w-3.5 text-[#587747]"></i>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-medium">
+                          The small snag? Sorted.
+                        </h3>
+                        <span class="shrink-0 text-xs text-[#9a9f91]">
+                          14 Jun
+                        </span>
+                      </div>
+                      <p class="mt-1 text-sm text-[#858b7e]">
+                        Returned to adjust a door. No extra charge.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <button data-record="Oak &amp; Form" class="mt-6 flex w-full items-center justify-between rounded-xl bg-[#f5f6ef] px-4 py-3 text-sm font-medium transition hover:bg-[#e9eddf]">
+                  See the story behind the work
+                  <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 px-1 pb-0.5 pt-4 text-xs leading-relaxed text-[#7d8671]">
+              <i data-lucide="layers-2" class="h-4 w-4 shrink-0"></i>
+              It starts with a clear brief: what, where, and what “done” means.
+            </div>
+          </div>
+
+          <div class="relative -mt-2 ml-6 mr-2 flex items-center gap-3 rounded-xl border border-[#e5dfce] bg-[#fffdf4] px-4 py-3 shadow-[0_8px_20px_-12px_rgba(50,50,30,0.15)] sm:ml-12">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3ead2] text-[#a08a51]">
+              <i data-lucide="sprout" class="h-5 w-5"></i>
+            </span>
+            <p class="text-sm text-[#797c69]">
+              Not perfect.
+              <span class="font-medium text-[#475440]">
+                Accountable. That’s the difference.
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="standards" class="border-y border-[#dfe2d7] bg-[#f1f2e9]">
+        <div class="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:grid-cols-3 sm:gap-8 sm:px-8 lg:px-10">
+          <div class="flex items-center gap-3">
+            <i data-lucide="clipboard-list" class="h-5 w-5 shrink-0 text-[#7f8e63]"></i>
+            <p class="text-sm text-[#69725f]">
+              <span class="font-medium text-[#3c513e]">
+                A clear brief.
+              </span>
+              Fewer surprises on the day.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <i data-lucide="receipt-pound-sterling" class="h-5 w-5 shrink-0 text-[#7f8e63]"></i>
+            <p class="text-sm text-[#69725f]">
+              <span class="font-medium text-[#3c513e]">
+                A price guide upfront.
+              </span>
+              Agree the rest directly.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <i data-lucide="lock-keyhole" class="h-5 w-5 shrink-0 text-[#7f8e63]"></i>
+            <p class="text-sm text-[#69725f]">
+              <span class="font-medium text-[#3c513e]">Yours to share.</span>
+              Nothing sent until you decide.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="job-form" aria-labelledby="job-form-heading" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 sm:px-8 lg:px-10">
+        <div class="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#8b927d]">
+          <span class="h-1 w-5 bg-[#a7b58a]"></span>
+          Need a job done?
+        </div>
+        <h2 id="job-form-heading" class="max-w-2xl text-balance font-['Manrope'] text-3xl font-medium tracking-tight sm:text-4xl">
+          Tell us what needs doing. We’ll shape the brief.
+        </h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#68725f]">
+          A few details now save a lot of back-and-forth later. Your job slip
+          updates as you type.
+        </p>
+
+        <div class="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <form id="brief-form" novalidate class="flex flex-col gap-6 rounded-2xl border border-[#d5dccb] bg-white p-6 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] sm:p-8">
+            <div>
+              <label for="job-description" class="mb-2 block text-base font-medium">
+                What needs a good pair of hands?
+              </label>
+              <textarea id="job-description" rows="5" maxlength="1000" placeholder="e.g. Our kitchen tap keeps dripping, even when it’s turned off…" aria-describedby="job-hint" class="w-full resize-y rounded-xl border border-[#dce1d3] bg-[#faf9f5] px-4 py-3 text-base leading-relaxed outline-none placeholder:text-[#93988b] focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]"></textarea>
+              <div class="mt-2 flex items-center justify-between gap-4 text-xs text-[#858a7d]">
+                <p id="job-hint">A few details help: what’s wrong, and where?</p>
+                <p id="job-count" aria-live="polite">0 characters</p>
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="job-trade" class="mb-2 block text-base font-medium">
+                  Trade
+                  <span class="font-normal text-[#858a7d]">(optional)</span>
+                </label>
+                <select id="job-trade" class="w-full rounded-xl border border-[#dce1d3] bg-[#faf9f5] px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]">
+                  <option value="">Not sure yet</option>
+                  <option>Plumbing</option>
+                  <option>Heating</option>
+                  <option>Electrical</option>
+                  <option>Carpentry</option>
+                  <option>Painting</option>
+                  <option>Gardening</option>
+                </select>
+              </div>
+              <div>
+                <label for="postcode" class="mb-2 block text-base font-medium">
+                  Postcode
+                </label>
+                <div class="flex items-center gap-2 rounded-xl border border-[#dce1d3] bg-[#faf9f5] px-4 focus-within:border-[#829b6c] focus-within:ring-2 focus-within:ring-[#dce6cc]">
+                  <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-[#89917e]"></i>
+                  <input id="postcode" type="text" inputmode="text" autocomplete="postal-code" maxlength="8" placeholder="e.g. HP13" aria-describedby="postcode-hint" class="min-w-0 flex-1 bg-transparent py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-[#93988b]">
+                </div>
+                <p id="postcode-hint" class="mt-2 text-xs text-[#858a7d]">The first part is enough.</p>
+              </div>
+            </div>
+
+            <p id="form-error" role="alert" class="hidden rounded-xl bg-[#faf0df] px-4 py-3 text-sm text-[#7a5a2b]"></p>
+
+            <div class="flex flex-col gap-4 border-t border-[#edf0e6] pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p class="flex items-center gap-2 text-xs text-[#858a7d]">
+                <i data-lucide="lock-keyhole" class="h-4 w-4 shrink-0"></i>
+                Nothing is posted or booked.
+              </p>
+              <button type="submit" class="flex items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#183a2e]">
+                Prepare my brief
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </form>
+
+          <aside aria-labelledby="slip-heading" class="relative flex flex-col gap-6 rounded-2xl border border-[#263e34]/20 bg-[#efda82] p-6 shadow-[6px_8px_0_0_#e9eddf,0_30px_65px_-30px_rgba(35,62,50,0.35)] transition-transform duration-300 sm:p-8 lg:rotate-1 motion-safe:hover:rotate-0">
+            <div class="flex items-center justify-between border-b border-[#263e34]/25 pb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em]">
+                Hobwell / Job slip no. 001
+              </span>
+              <i data-lucide="clipboard-check" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 id="slip-heading" class="font-['Manrope'] text-4xl font-medium leading-[1.12] tracking-tight">
+                Small job.
+                <br>
+                Clear next step.
+              </h3>
+              <p id="slip-summary" class="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-[#4f5a45]">
+                Describe your job to see your live summary here.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#263e34]/15 bg-[#faf9f5]/40 p-5">
+              <p class="text-[10px] uppercase tracking-[0.17em]">Your live UK job estimate</p>
+              <ul class="mt-4 flex flex-col gap-4 text-sm">
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#244b3e]"></i>
+                  <span>Job location<br><span id="slip-location" class="text-[#4f5a45]">Add a postcode</span></span>
                 </li>
-                <li class="flex items-center gap-3">
-                  <iconify-icon icon="lucide:check" width="18" class="shrink-0 text-[#286440]"></iconify-icon>
-                  <span id="slip-comparison">
-                    Indicative guide only, not a live quote. Parts, VAT and
-                    scope can change the total.
-                  </span>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#244b3e]"></i>
+                  <span>Typical UK rate range<br><span id="slip-rate" class="font-medium">Describe the work to see a guide range.</span><span id="slip-area-note" class="block text-xs text-[#4f5a45]"></span></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#244b3e]"></i>
+                  <span class="text-[#4f5a45]">Illustrative guide, not a live quote. Confirm scope, parts, VAT and price directly.</span>
                 </li>
               </ul>
             </div>
-            <div class="mt-5 flex items-start gap-3 text-[#19291F]">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#19291F]/20">
-                <iconify-icon icon="lucide:message-square-text" width="14" aria-hidden="true"></iconify-icon>
+            <div class="-mx-6 -mb-6 flex items-center gap-3 rounded-b-2xl border-t border-dashed border-[#263e34]/30 bg-[#faf9f5]/15 px-6 py-5 sm:-mx-8 sm:-mb-8 sm:px-8">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#244b3e] text-[#eef1df]">
+                <i data-lucide="send" class="h-5 w-5"></i>
               </span>
-              <div>
-                <p class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  Every good job starts somewhere
+              <p class="text-sm">
+                <span id="slip-status" class="font-medium">Ready for a better conversation.</span>
+                <span class="block text-xs text-[#4f5a45]">Next: review, edit and share your brief.</span>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 sm:px-8 lg:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <div class="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#8b927d]">
+              <span class="h-1 w-5 bg-[#a7b58a]"></span>
+              What good looks like
+            </div>
+            <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight sm:text-4xl max-w-2xl text-balance">
+              Less “trust us”. More “here’s what happened”.
+            </h2>
+            <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#68725f]">
+              How small jobs go well—and what’s worth agreeing in your brief
+              before anyone picks up a tool.
+            </p>
+          </div>
+          <span class="rounded-full border border-[#e0e3d7] px-3 py-1.5 text-xs text-[#888e7e]">
+            Illustrative records · not real businesses
+          </span>
+        </div>
+
+        <div class="mb-6 mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#e0e3d7] pb-5">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter work records">
+            <button data-filter="all" aria-pressed="true" class="rounded-full border border-[#244b3e] bg-[#244b3e] px-4 py-2 text-sm text-white transition">
+              All experiences
+            </button>
+            <button data-filter="kept" aria-pressed="false" class="rounded-full border border-[#e0e3d7] bg-transparent px-4 py-2 text-sm text-[#737c68] transition hover:border-[#9ba98b]">
+              Promises kept
+            </button>
+            <button data-filter="resolved" aria-pressed="false" class="rounded-full border border-[#e0e3d7] bg-transparent px-4 py-2 text-sm text-[#737c68] transition hover:border-[#9ba98b]">
+              Put right
+            </button>
+            <button data-filter="open" aria-pressed="false" class="rounded-full border border-[#e0e3d7] bg-transparent px-4 py-2 text-sm text-[#737c68] transition hover:border-[#9ba98b]">
+              Still open
+            </button>
+          </div>
+          <p id="result-count" aria-live="polite" class="text-sm text-[#939887]">
+            3 example experiences
+          </p>
+        </div>
+
+        <div id="records" class="grid gap-5 md:grid-cols-3">
+          <article data-category="kept" data-keywords="plumbing bristol northline plumbing tap" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#edf3e6] px-2.5 py-1 text-xs text-[#667c4e]">
+                <i data-lucide="check" class="h-3 w-3"></i>
+                Promise kept
+              </span>
+              <span class="text-xs text-[#9a9e92]">12 Jun</span>
+            </div>
+            <h3 class="mt-5 font-['Manrope'] text-xl font-medium leading-snug tracking-tight">
+              “Explained the fix before picking up a tool.”
+            </h3>
+            <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">
+              A leaking tap, a clear price, and a repair completed on the first
+              visit.
+            </p>
+            <div class="mb-6 flex items-center gap-1.5 text-xs text-[#879179]">
+              <i data-lucide="paperclip" class="h-3.5 w-3.5"></i>
+              Invoice &amp; completion photo attached
+            </div>
+            <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eff2eb] text-[#6c8060]">
+                <i data-lucide="wrench" class="h-5 w-5"></i>
+              </span>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Northline Plumbing</p>
+                <p class="mt-0.5 text-xs text-[#949a8a]">Plumbing · Bristol</p>
+              </div>
+              <button data-record="Northline Plumbing" aria-label="Read Northline Plumbing example record" class="rounded-full p-2 transition hover:bg-[#f0f3e9]">
+                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
+              </button>
+            </div>
+          </article>
+
+          <article data-category="resolved" data-keywords="electrical bristol bright electrical light" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#edf0e8] px-2.5 py-1 text-xs text-[#697b5e]">
+                <i data-lucide="rotate-ccw" class="h-3 w-3"></i>
+                Put right
+              </span>
+              <span class="text-xs text-[#9a9e92]">10 Jun</span>
+            </div>
+            <h3 class="mt-5 font-['Manrope'] text-xl font-medium leading-snug tracking-tight">
+              “It wasn’t right. They came back and made it right.”
+            </h3>
+            <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">
+              A flickering fitting after installation. A return visit arranged
+              within two days.
+            </p>
+            <div class="mb-6 flex items-center gap-1.5 text-xs text-[#879179]">
+              <i data-lucide="messages-square" class="h-3.5 w-3.5"></i>
+              Customer &amp; business confirmed resolution
+            </div>
+            <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4eedf] text-[#9a8450]">
+                <i data-lucide="zap" class="h-5 w-5"></i>
+              </span>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Bright Electrical</p>
+                <p class="mt-0.5 text-xs text-[#949a8a]">
+                  Electrical · Bristol
                 </p>
-                <p class="mt-1 text-sm leading-relaxed">
-                  “Our kitchen tap keeps dripping…”
+              </div>
+              <button data-record="Bright Electrical" aria-label="Read Bright Electrical example record" class="rounded-full p-2 transition hover:bg-[#f0f3e9]">
+                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
+              </button>
+            </div>
+          </article>
+
+          <article data-category="open" data-keywords="joinery bristol common ground shelves" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#faf0df] px-2.5 py-1 text-xs text-[#aa8552]">
+                <i data-lucide="clock-3" class="h-3 w-3"></i>
+                Awaiting response
+              </span>
+              <span class="text-xs text-[#9a9e92]">09 Jun</span>
+            </div>
+            <h3 class="mt-5 font-['Manrope'] text-xl font-medium leading-snug tracking-tight">
+              “Good shelves. Still waiting on the finishing touches.”
+            </h3>
+            <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">
+              The main work is done. A customer-reported snag is still awaiting
+              a response.
+            </p>
+            <div class="mb-6 flex items-center gap-1.5 text-xs text-[#a08c6a]">
+              <i data-lucide="info" class="h-3.5 w-3.5"></i>
+              Customer account · not independently verified
+            </div>
+            <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2ede7] text-[#998570]">
+                <i data-lucide="hammer" class="h-5 w-5"></i>
+              </span>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Common Ground</p>
+                <p class="mt-0.5 text-xs text-[#949a8a]">Joinery · Bristol</p>
+              </div>
+              <button data-record="Common Ground" aria-label="Read Common Ground example record" class="rounded-full p-2 transition hover:bg-[#f0f3e9]">
+                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+        <div id="empty-state" class="hidden rounded-2xl border border-dashed border-[#d9decf] p-10 text-center">
+          <i data-lucide="search" class="mx-auto mb-3 h-6 w-6 text-[#8c997b]"></i>
+          <h3 class="font-medium">No matching example records</h3>
+          <p class="mt-2 text-sm text-[#808875]">
+            Try a different filter.
+          </p>
+          <button id="reset-search" class="mt-4 text-sm underline underline-offset-4">
+            Show all examples
+          </button>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="mx-auto max-w-7xl scroll-mt-6 px-5 pb-16 sm:px-8 lg:px-10">
+        <div class="overflow-hidden rounded-3xl bg-[#eaf0df] p-7 sm:p-10 lg:p-12">
+          <div class="grid gap-10 lg:grid-cols-[0.9fr_1.6fr] lg:gap-16">
+            <div>
+              <p class="mb-4 text-xs font-medium uppercase tracking-widest text-[#788862]">
+                How it works
+              </p>
+              <h2 class="font-['Manrope'] text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+                A better job starts
+                <br>
+                before the first visit.
+              </h2>
+              <p class="mt-4 text-base leading-relaxed text-[#637353]">
+                No sign-up, no booking fee. Just a clear brief you can send to
+                the tradesperson you choose.
+              </p>
+              <a href="#job-form" class="mt-6 inline-flex items-center gap-2 border-b border-[#72855e] pb-1 text-sm font-medium">
+                Start your brief
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+
+            <div class="grid gap-7 border-t border-[#d5dfc7] pt-7 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <div>
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d5dfc7] bg-[#f4f7ed] text-sm text-[#7a8a65]">
+                  01
+                </span>
+                <h3 class="mb-2 mt-5 text-base font-medium">
+                  Describe the job.
+                </h3>
+                <p class="text-sm leading-relaxed text-[#637353]">
+                  What’s wrong, where it is, and your postcode. We add a typical
+                  UK price guide as you type.
+                </p>
+              </div>
+              <div>
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d5dfc7] bg-[#f4f7ed] text-sm text-[#7a8a65]">
+                  02
+                </span>
+                <h3 class="mb-2 mt-5 text-base font-medium">
+                  Review your brief.
+                </h3>
+                <p class="text-sm leading-relaxed text-[#637353]">
+                  Add timing, access and materials. Edit anything, and it stays
+                  saved in this tab.
+                </p>
+              </div>
+              <div>
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d5dfc7] bg-[#f4f7ed] text-sm text-[#7a8a65]">
+                  03
+                </span>
+                <h3 class="mb-2 mt-5 text-base font-medium">
+                  Share it your way.
+                </h3>
+                <p class="text-sm leading-relaxed text-[#637353]">
+                  Copy, email or print it for the tradesperson you choose. Agree
+                  price and timing directly.
                 </p>
               </div>
             </div>
           </div>
-
-          <div class="relative -mx-6 -mb-6 flex items-center gap-3 border-t border-dashed border-[#19291F]/30 px-6 py-6 sm:-mx-8 sm:-mb-8 sm:px-8 rounded-b-xl bg-[#FFFDF8]/15">
-            <span aria-hidden="true" class="absolute -left-px -top-3 h-6 w-3 rounded-r-full border border-l-0 border-[#19291F]/15 bg-[#F6F4EF]"></span>
-            <span aria-hidden="true" class="absolute -right-px -top-3 h-6 w-3 rounded-l-full border border-r-0 border-[#19291F]/15 bg-[#F6F4EF]"></span>
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#19291F]/20 bg-[#286440] text-[#FFF9EF]">
-              <iconify-icon icon="lucide:send" width="24" stroke-width="1.5"></iconify-icon>
-            </div>
-            <div>
-              <p class="text-sm font-medium">
-                <span id="slip-ready" role="status">
-                  Ready for a better conversation.
-                </span>
-              </p>
-              <p class="mt-1 text-xs leading-relaxed text-[#52604D]">
-                <span id="slip-copy-hint">
-                  Prepare your brief to enable copying.
-                </span>
-                <button id="slip-copy" type="button" disabled="" class="mt-2 inline-flex items-center gap-2 text-xs font-medium text-[#286440] underline underline-offset-4 disabled:cursor-not-allowed disabled:opacity-50">
-                  <iconify-icon icon="lucide:copy" width="14" aria-hidden="true"></iconify-icon>
-                  Copy brief to share
-                </button>
-              </p>
-            </div>
-            <iconify-icon icon="lucide:arrow-up-right" width="22" class="ml-auto shrink-0 text-[#286440]" aria-hidden="true"></iconify-icon>
-          </div>
         </div>
       </section>
 
-      <section id="trades" class="mx-auto max-w-[1200px] border-t border-[#19291F]/15 px-5 py-12 sm:px-8 lg:py-16">
-        <div class="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <section class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 pb-14 sm:flex-row sm:items-center sm:px-8 lg:px-10">
+        <div class="flex items-start gap-4">
+          <i data-lucide="shield-check" class="mt-1 h-6 w-6 shrink-0 text-[#8b9974]"></i>
           <div>
-            <p class="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#286440]">
-              A place to start
-            </p>
-            <h2 class="text-3xl font-normal tracking-tight sm:text-4xl" style="font-family: 'Manrope', sans-serif;">
-              Big plans. Little fixes.
-              <br>
-              Start with your trade.
+            <h2 class="text-lg font-medium">
+              Fair to the person. Fair to the business.
             </h2>
-          </div>
-          <p class="max-w-xs text-sm leading-relaxed text-[#52604D]">
-            Choose a trade to start your brief, or
-            <a href="/guides" class="text-[#286440] underline underline-offset-4">
-              explore our trade guides
-            </a>
-            for checklists and examples.
-          </p>
-          <p id="trade-selection" class="sr-only" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-5">
-          <button type="button" data-trade="Plumbing" data-prompt="I need help with a plumbing job: " class="group flex min-h-44 flex-col items-start justify-between rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 text-left transition duration-200 hover:-translate-y-1 hover:border-[#286440]/50 hover:shadow-lg focus-visible:outline-[#286440] sm:p-6">
-            <iconify-icon icon="lucide:droplets" width="48" stroke-width="1.5" class="mb-5 rounded-full bg-[#E8EDE4] p-3 text-[#286440] transition-colors group-hover:bg-[#EFDA82]"></iconify-icon>
-            <span class="flex w-full items-center justify-between gap-2 text-sm">
-              Plumbing
-              <iconify-icon icon="solar:arrow-right-up-linear" width="17" stroke-width="1.5" class="text-[#929A91] transition group-hover:text-[#C86140]"></iconify-icon>
-            </span>
-            <span class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Drips, leaks &amp; taps that won’t behave.
-            </span>
-          </button>
-          <button type="button" data-trade="Electrical" data-prompt="I need help with an electrical job: " class="group flex min-h-44 flex-col items-start justify-between rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 text-left transition duration-200 hover:-translate-y-1 hover:border-[#286440]/50 hover:shadow-lg focus-visible:outline-[#286440] sm:p-6">
-            <iconify-icon icon="lucide:zap" width="48" stroke-width="1.5" class="mb-5 rounded-full bg-[#E8EDE4] p-3 text-[#286440] transition-colors group-hover:bg-[#EFDA82]"></iconify-icon>
-            <span class="flex w-full items-center justify-between gap-2 text-sm">
-              Electrical
-              <iconify-icon icon="solar:arrow-right-up-linear" width="17" stroke-width="1.5" class="text-[#929A91] transition group-hover:text-[#C86140]"></iconify-icon>
-            </span>
-            <span class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Lights, sockets &amp; everyday electrics.
-            </span>
-          </button>
-          <button type="button" data-trade="Handyman" data-prompt="I need a handyman to help with: " class="group flex min-h-44 flex-col items-start justify-between rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 text-left transition duration-200 hover:-translate-y-1 hover:border-[#286440]/50 hover:shadow-lg focus-visible:outline-[#286440] sm:p-6">
-            <iconify-icon icon="lucide:hammer" width="48" stroke-width="1.5" class="mb-5 rounded-full bg-[#E8EDE4] p-3 text-[#286440] transition-colors group-hover:bg-[#EFDA82]"></iconify-icon>
-            <span class="flex w-full items-center justify-between gap-2 text-sm">
-              Handyman
-              <iconify-icon icon="solar:arrow-right-up-linear" width="17" stroke-width="1.5" class="text-[#929A91] transition group-hover:text-[#C86140]"></iconify-icon>
-            </span>
-            <span class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Shelves, repairs &amp; those little odd jobs.
-            </span>
-          </button>
-          <button type="button" data-trade="Mechanic" data-prompt="I need a mechanic to help with: " class="group flex min-h-44 flex-col items-start justify-between rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 text-left transition duration-200 hover:-translate-y-1 hover:border-[#286440]/50 hover:shadow-lg focus-visible:outline-[#286440] sm:p-6">
-            <iconify-icon icon="lucide:car" width="48" stroke-width="1.5" class="mb-5 rounded-full bg-[#E8EDE4] p-3 text-[#286440] transition-colors group-hover:bg-[#EFDA82]"></iconify-icon>
-            <span class="flex w-full items-center justify-between gap-2 text-sm">
-              Mechanic
-              <iconify-icon icon="solar:arrow-right-up-linear" width="17" stroke-width="1.5" class="text-[#929A91] transition group-hover:text-[#C86140]"></iconify-icon>
-            </span>
-            <span class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Servicing, repairs &amp; car troubles.
-            </span>
-          </button>
-          <button type="button" data-trade="Gardening / fencing" data-prompt="I need help with gardening or fencing: " class="group flex min-h-44 flex-col items-start justify-between rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 text-left transition duration-200 hover:-translate-y-1 hover:border-[#286440]/50 hover:shadow-lg focus-visible:outline-[#286440] sm:p-6">
-            <iconify-icon icon="lucide:sprout" width="48" stroke-width="1.5" class="mb-5 rounded-full bg-[#E8EDE4] p-3 text-[#286440] transition-colors group-hover:bg-[#EFDA82]"></iconify-icon>
-            <span class="flex w-full items-center justify-between gap-2 text-sm">
-              Gardening / fencing
-              <iconify-icon icon="solar:arrow-right-up-linear" width="17" stroke-width="1.5" class="text-[#929A91] transition group-hover:text-[#C86140]"></iconify-icon>
-            </span>
-            <span class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Garden tidy-ups, new fences &amp; repairs.
-            </span>
-          </button>
-          <button type="button" data-trade="Accounting / tax" data-prompt="I need help with accounting or tax: " class="group flex min-h-44 flex-col items-start justify-between rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 text-left transition duration-200 hover:-translate-y-1 hover:border-[#286440]/50 hover:shadow-lg focus-visible:outline-[#286440] sm:p-6">
-            <iconify-icon icon="lucide:calculator" width="48" stroke-width="1.5" class="mb-5 rounded-full bg-[#E8EDE4] p-3 text-[#286440] transition-colors group-hover:bg-[#EFDA82]"></iconify-icon>
-            <span class="flex w-full items-center justify-between gap-2 text-sm">
-              Accounting / tax
-              <iconify-icon icon="solar:arrow-right-up-linear" width="17" stroke-width="1.5" class="text-[#929A91]"></iconify-icon>
-            </span>
-            <span class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Bookkeeping, accounts &amp; tax returns.
-            </span>
-          </button>
-        </div>
-        <details class="mt-5 rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 sm:p-6">
-          <summary class="cursor-pointer text-sm font-medium text-[#286440]">
-            Explore 8 more services
-            <span class="ml-2 font-normal text-[#52604D]">
-              Home, moving, learning &amp; tech
-            </span>
-          </summary>
-          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            <button type="button" data-trade="Roofing / driveway" data-prompt="I need help with roofing or driveway work: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:house" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Roofing / driveway</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                Repairs, replacements &amp; new surfaces.
-              </span>
-            </button>
-            <button type="button" data-trade="Air conditioning / HVAC" data-prompt="I need help with air conditioning or HVAC: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:fan" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Air conditioning / HVAC</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                Cooling, ventilation &amp; servicing.
-              </span>
-            </button>
-            <button type="button" data-trade="Move-in / move-out clearance" data-prompt="I need help with a house move-in or move-out clearance: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:truck" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Move-in / move-out clearance</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                House clearances before or after a move.
-              </span>
-            </button>
-            <button type="button" data-trade="Tree removal" data-prompt="I need help with tree removal: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:trees" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Tree removal</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                Tree and stump removal.
-              </span>
-            </button>
-            <button type="button" data-trade="Pressure cleaning" data-prompt="I need help with roof or driveway pressure cleaning: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:spray-can" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Pressure cleaning</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                Roof &amp; driveway cleaning.
-              </span>
-            </button>
-            <button type="button" data-trade="Heating" data-prompt="I need help with my heating: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:flame" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Heating</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                Boilers, radiators &amp; heating systems.
-              </span>
-            </button>
-            <button type="button" data-trade="Tutoring" data-prompt="I need a tutor. Level (11+, GCSE or A-level) and subject: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:graduation-cap" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Tutoring</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                11+, GCSE &amp; A-level support.
-              </span>
-            </button>
-            <button type="button" data-trade="Web development / AI / software" data-prompt="I need help with web development, AI or software: " class="group flex flex-col items-start gap-3 rounded-lg border border-[#19291F]/15 p-4 text-left transition hover:border-[#286440]/50 hover:bg-[#E8EDE4]/40 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:code" width="24" class="text-[#286440]" aria-hidden="true"></iconify-icon>
-              <span class="text-sm">Web / AI / software</span>
-              <span class="text-xs leading-relaxed text-[#52604D]">
-                Websites, automation &amp; software projects.
-              </span>
-            </button>
-          </div>
-        </details>
-        <div class="mt-8 rounded-xl border border-[#19291F]/15 bg-[#E8EDE4] p-5 sm:p-6" aria-labelledby="trade-guides-title">
-          <h3 id="trade-guides-title" class="text-2xl font-medium tracking-tight">
-            A useful head start.
-          </h3>
-          <p class="mb-5 mt-2 text-sm leading-relaxed text-[#52604D]">
-            Open a guide for details worth gathering, or use an example and make
-            it yours.
-          </p>
-          <div class="grid gap-x-8 sm:grid-cols-2">
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Plumbing / Drips, leaks &amp; taps
-              </summary>
-              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#52604D]">
-                <li>
-                  Note which fitting is affected, where it is and when it leaks.
-                </li>
-                <li>
-                  Mention any visible damage and whether the fitting needs
-                  replacing.
-                </li>
-                <li>
-                  Keep clear of wet electrics. For water pouring out, use the
-                  urgent-help guidance.
-                </li>
-              </ul>
-              <button type="button" data-guide-trade="Plumbing" data-guide-example="Our kitchen mixer tap drips continuously, even when both handles are turned off. We would like it checked and repaired, or advice on a replacement if needed." class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#286440] underline underline-offset-4">
-                Use a dripping-tap example
-                <iconify-icon icon="lucide:arrow-up-right" width="17" aria-hidden="true"></iconify-icon>
-              </button>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Electrical / Lights &amp; sockets
-              </summary>
-              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#52604D]">
-                <li>
-                  Describe which lights or sockets are affected and when it
-                  started.
-                </li>
-                <li>
-                  For new fittings, note how many and whether you have bought
-                  them.
-                </li>
-                <li>
-                  Don’t remove covers or touch wiring. Sparks, smoke or burning
-                  need urgent attention.
-                </li>
-              </ul>
-              <button type="button" data-guide-trade="Electrical" data-guide-example="We would like an electrician to replace two existing ceiling light fittings in our living room. We have bought the new fittings and need advice on whether they are suitable before installation." class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#286440] underline underline-offset-4">
-                Use a light-fitting example
-                <iconify-icon icon="lucide:arrow-up-right" width="17" aria-hidden="true"></iconify-icon>
-              </button>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Carpentry / Shelves &amp; repairs
-              </summary>
-              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#52604D]">
-                <li>
-                  Describe what needs fitting or repairing and its approximate
-                  size.
-                </li>
-                <li>
-                  Mention the wall or material if known, without drilling to
-                  investigate.
-                </li>
-                <li>
-                  List any shelves, brackets or fittings you already have.
-                </li>
-              </ul>
-              <button type="button" data-guide-trade="Carpentry" data-guide-example="We would like two shelves fitted in our living room alcove. Each shelf is approximately 80 cm wide. We have the shelves and brackets, but are unsure which wall fixings are suitable." class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#286440] underline underline-offset-4">
-                Use a shelf-fitting example
-                <iconify-icon icon="lucide:arrow-up-right" width="17" aria-hidden="true"></iconify-icon>
-              </button>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Painting / A fresh start
-              </summary>
-              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#52604D]">
-                <li>
-                  List the rooms and whether walls, ceilings or woodwork need
-                  painting.
-                </li>
-                <li>
-                  Include rough dimensions and any peeling paint or damaged
-                  surfaces.
-                </li>
-                <li>
-                  Mention furniture to move and whether materials are supplied.
-                </li>
-              </ul>
-              <button type="button" data-guide-trade="Painting" data-guide-example="We would like the walls and ceiling of one bedroom repainted. The room is approximately 3 m by 4 m, with a few small holes to fill. Paint has not been bought yet, and we would like advice on materials." class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#286440] underline underline-offset-4">
-                Use a bedroom-painting example
-                <iconify-icon icon="lucide:arrow-up-right" width="17" aria-hidden="true"></iconify-icon>
-              </button>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Gardening / Room to grow
-              </summary>
-              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#52604D]">
-                <li>
-                  Estimate the garden size and list the jobs you want included.
-                </li>
-                <li>Describe access for tools and equipment.</li>
-                <li>Say whether you need green waste taken away.</li>
-              </ul>
-              <button type="button" data-guide-trade="Gardening" data-guide-example="Our small back garden needs a tidy-up: mowing the lawn, weeding two borders and trimming an overgrown hedge. There is side-gate access. Please include removal of the green waste in the quote." class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#286440] underline underline-offset-4">
-                Use a garden-tidy example
-                <iconify-icon icon="lucide:arrow-up-right" width="17" aria-hidden="true"></iconify-icon>
-              </button>
-            </details>
-          </div>
-          <p id="guide-example-status" role="status" aria-live="polite" class="mt-3 text-xs leading-relaxed text-[#52604D]">
-            Examples are starting points. Check every detail before sharing.
-          </p>
-        </div>
-      </section>
-
-      <section id="how-it-works" class="mx-5 max-w-[1136px] rounded-xl bg-[#19291F] text-[#FFF9EF] sm:mx-8 xl:mx-auto relative overflow-hidden shadow-[0_20px_45px_-30px_rgba(25,41,31,0.45)]">
-        <div class="mx-auto grid gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:py-14">
-          <div>
-            <p class="mb-5 text-[10px] uppercase tracking-[0.2em] text-[#EFDA82]">
-              Less wondering. More doing.
-            </p>
-            <h2 class="max-w-xs text-4xl font-normal leading-tight tracking-tight" style="font-family: 'Manrope', sans-serif;">
-              From “one day”
-              <br>
-              to a plan.
-            </h2>
-          </div>
-          <div class="grid gap-8 sm:grid-cols-3">
-            <div class="border-t border-white/25 pt-4">
-              <span class="text-xs uppercase tracking-widest text-[#F0C58D] inline-flex rounded-full border border-[#EFDA82]/30 bg-[#EFDA82]/10 px-3 py-2">
-                01 / Describe it
-              </span>
-              <h3 class="mb-2 mt-6 text-base font-medium">
-                Start with the basics.
-              </h3>
-              <p class="text-sm leading-relaxed text-[#F1D2B9]">
-                Tell us what needs doing and where. Everyday words are perfect.
-              </p>
-            </div>
-            <div class="border-t border-white/25 pt-4">
-              <span class="text-xs uppercase tracking-widest text-[#F0C58D] inline-flex rounded-full border border-[#EFDA82]/30 bg-[#EFDA82]/10 px-3 py-2">
-                02 / Shape it
-              </span>
-              <h3 class="mb-2 mt-6 text-base font-medium">
-                Get your brief together.
-              </h3>
-              <p class="text-sm leading-relaxed text-[#F1D2B9]">
-                Review your job details. Add measurements or timing before
-                sharing.
-              </p>
-            </div>
-            <div class="border-t border-white/25 pt-4">
-              <span class="text-xs uppercase tracking-widest text-[#F0C58D] inline-flex rounded-full border border-[#EFDA82]/30 bg-[#EFDA82]/10 px-3 py-2">
-                03 / Take it forward
-              </span>
-              <h3 class="mb-2 mt-6 text-base font-medium">
-                Have a better conversation.
-              </h3>
-              <p class="text-sm leading-relaxed text-[#F1D2B9]">
-                Copy your brief and share it with a tradesperson when you’re
-                ready.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="emergency-title" class="mx-5 mt-8 max-w-[1136px] rounded-xl border border-[#19291F]/15 bg-[#E8EDE4] px-6 py-8 text-[#19291F] sm:mx-8 sm:px-10 sm:py-10 xl:mx-auto" style="--emergency-accent: #286440;">
-        <div class="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
-          <div>
-            <p class="mb-4 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#EFDA82]" style="color: rgb(40, 100, 64);">
-              <iconify-icon icon="lucide:triangle-alert" width="16" aria-hidden="true"></iconify-icon>
-              Urgent help / Safety first
-            </p>
-            <h2 id="emergency-title" class="max-w-xs text-3xl font-normal leading-tight tracking-tight" style="font-family: 'Manrope', sans-serif;">
-              Some jobs
-              <br>
-              shouldn’t wait.
-            </h2>
-            <p class="mb-5 mt-3 max-w-xs text-sm leading-relaxed text-[#F1D2B9]" style="color: rgb(82, 96, 77);">
-              Immediate danger, fire or risk to life? Get to safety and call
-              emergency services.
-            </p>
-            <a href="tel:999" class="inline-flex items-center justify-center gap-3 rounded-sm bg-[#EFDA82] px-5 py-3 text-sm font-medium text-[#19291F] transition hover:bg-[#FFF9EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EFDA82]">
-              <iconify-icon icon="lucide:phone" width="18" aria-hidden="true"></iconify-icon>
-              Call 999
-            </a>
-            <p class="mt-3 text-xs leading-relaxed text-[#F1D2B9]" style="color: rgb(82, 96, 77);">
-              UK emergency guidance. Don’t wait for a job brief.
+            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-[#858c7b]">
+              First-hand experiences. Clear evidence labels. A right to reply,
+              correct, and appeal.
+              <br class="hidden sm:block">
+              Accountability works better when everyone gets a fair hearing.
             </p>
           </div>
-          <div class="grid gap-6 sm:grid-cols-3">
-            <div class="border-t border-[#19291F]/20 pt-4">
-              <iconify-icon icon="lucide:droplets" width="23" class="mb-4 text-[#EFDA82]" aria-hidden="true" style="color: rgb(40, 100, 64);"></iconify-icon>
-              <h3 class="text-sm font-medium">Water pouring?</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#F1D2B9]" style="color: rgb(82, 96, 77);">
-                Turn off your water at the stopcock if it’s safe to reach. Keep
-                clear of wet electrics and contact an emergency plumber.
-              </p>
-            </div>
-            <div class="border-t border-[#19291F]/20 pt-4">
-              <iconify-icon icon="lucide:zap" width="23" class="mb-4 text-[#EFDA82]" aria-hidden="true" style="color: rgb(40, 100, 64);"></iconify-icon>
-              <h3 class="text-sm font-medium">Sparks or burning?</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#F1D2B9]" style="color: rgb(82, 96, 77);">
-                Keep away from the source. If there’s smoke or fire, get
-                everyone out, stay out and call 999. Never use water on an
-                electrical fire.
-              </p>
-            </div>
-            <div class="border-t border-[#19291F]/20 pt-4">
-              <iconify-icon icon="lucide:wind" width="23" class="mb-4 text-[#EFDA82]" aria-hidden="true" style="color: rgb(40, 100, 64);"></iconify-icon>
-              <h3 class="text-sm font-medium">Smell gas?</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#F1D2B9]" style="color: rgb(82, 96, 77);">
-                Don’t use flames or electrical switches. Open doors and windows
-                if safe, leave the property and call from outside.
-              </p>
-              <a href="tel:0800111999" class="mt-4 inline-block text-sm font-medium text-[#286440] underline decoration-[#286440]/40 underline-offset-4 hover:text-[#19291F]">
-                0800 111 999
-              </a>
-              <p class="mt-1 text-xs leading-relaxed text-[#F1D2B9]" style="color: rgb(82, 96, 77);">
-                Gas emergency · Great Britain · 24/7
-              </p>
-            </div>
-          </div>
         </div>
-      </section>
-      <section aria-labelledby="closing-title" class="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-5 py-14 sm:flex-row sm:items-center sm:px-8 lg:py-16">
-        <div>
-          <p class="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#286440]">
-            One less thing on your list
-          </p>
-          <h2 id="closing-title" class="text-3xl font-normal tracking-tight sm:text-4xl" style="font-family: 'Manrope', sans-serif;">
-            Let’s get it off your mind.
-          </h2>
-          <p class="mt-3 max-w-md text-sm leading-relaxed text-[#52604D]">
-            Start with what you know. The finer details can come next.
-          </p>
-        </div>
-        <a href="#job-form" class="inline-flex shrink-0 items-center justify-center gap-5 rounded-sm bg-[#286440] px-6 py-4 text-sm font-medium text-[#FFF9EF] transition hover:bg-[#19291F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-          Prepare my brief
-          <iconify-icon icon="lucide:arrow-up-right" width="20" aria-hidden="true"></iconify-icon>
-        </a>
-      </section>
-      <section id="page-plan" aria-labelledby="page-plan-title" class="mx-auto max-w-[1200px] border-t border-[#19291F]/15 px-5 py-12 sm:px-8 lg:py-16">
-        <div class="mb-8 max-w-2xl">
-          <p class="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#286440]">
-            A little reassurance
-          </p>
-          <h2 id="page-plan-title" class="text-3xl font-normal tracking-tight sm:text-4xl" style="font-family: 'Manrope', sans-serif;">
-            Good questions. Clear answers.
-          </h2>
-          <p class="mt-4 text-sm leading-relaxed text-[#52604D]">
-            A simpler way to explain the work you need doing, before you speak
-            to a tradesperson.
-          </p>
-        </div>
-        <div class="grid items-start gap-5 md:grid-cols-2">
-          <div class="rounded-xl border border-[#19291F]/15 bg-[#FFFDF8] p-6">
-            <h3 class="mb-5 text-2xl font-medium tracking-tight">
-              Help with your brief
-            </h3>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                What happens after I prepare my brief?
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                You can add timing, measurements and access notes, then review
-                and edit your brief. Copy it into your own message or print it.
-                Nothing is posted, sent or matched with a tradesperson
-                automatically.
-              </p>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                What if I don’t know the trade or measurements?
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                Choose “Not sure yet” and describe what you can see in everyday
-                words. Measurements and timing are optional. Don’t investigate
-                anything unsafe just to complete a brief.
-              </p>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Can I come back to my draft?
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                Your draft remains available while this page is open, including
-                when you close the brief builder. Refreshing or leaving the page
-                can lose it. Copy or print your brief before you leave; there is
-                no saved-draft service.
-              </p>
-            </details>
-            <details class="border-t border-[#19291F]/15 py-4">
-              <summary class="cursor-pointer text-sm font-medium">
-                Does Goodhands find or check tradespeople?
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                No. This tool helps you prepare a description of your job. You
-                choose who to contact and check their qualifications, insurance,
-                references and quote before agreeing to work.
-              </p>
-            </details>
-            <a href="#emergency-title" class="mt-3 inline-flex items-center gap-2 text-sm text-[#286440] underline underline-offset-4">
-              <iconify-icon icon="lucide:triangle-alert" width="17" aria-hidden="true"></iconify-icon>
-              Need urgent help instead?
-            </a>
-          </div>
-          <div class="space-y-5">
-            <article class="rounded-xl border border-[#19291F]/15 bg-[#FFFDF8] p-6">
-              <h3 class="text-2xl font-medium tracking-tight">
-                About Goodhands
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                Small jobs are easier to discuss when the details are in one
-                place. Goodhands turns your description into an editable brief
-                you can share yourself. It is a preparation tool, not a booking
-                service, marketplace or professional diagnosis.
-              </p>
-            </article>
-            <article id="privacy" class="rounded-xl bg-[#E8EDE4] p-6">
-              <h3 class="text-2xl font-medium tracking-tight">
-                Your details, your choice.
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                This brief builder processes your entries in your browser. It
-                does not submit your job details to a server or save drafts in
-                browser storage. No account is needed.
-              </p>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                This page loads fonts, icons and scripts from third-party
-                providers, which receive normal connection information such as
-                your IP address. Only include details you are comfortable
-                sharing. A postcode is enough—leave out your full address, door
-                codes and sensitive information.
-              </p>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                Copying puts the text on your device’s clipboard. Printing uses
-                your browser’s print service. Once you share a brief, the app or
-                person receiving it handles that copy.
-              </p>
-            </article>
-            <details class="rounded-xl border border-[#19291F]/15 bg-[#FFFDF8] p-6">
-              <summary class="cursor-pointer text-sm font-medium">
-                Using this tool
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-                Check your brief for accuracy before sharing it. It is not a
-                quote, contract or substitute for an on-site assessment. Agree
-                scope, price and timing directly with your chosen tradesperson.
-                For immediate danger, use the urgent-help guidance rather than
-                preparing a brief.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="guides-page" hidden="" class="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
-        <a href="/" class="text-sm text-[#286440] underline underline-offset-4">
-          ← Back to home
-        </a>
-        <p class="mb-3 mt-8 text-[10px] uppercase tracking-[0.2em] text-[#286440]">
-          A useful head start
-        </p>
-        <h1 class="text-4xl font-medium tracking-tight sm:text-5xl" style="font-family:'Manrope',sans-serif">
-          Trade guides
-        </h1>
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-[#52604D]">
-          Choose your trade for a preparation checklist and an editable example.
-          Only gather details that are safe to check.
-        </p>
-        <nav aria-label="Trade guides" class="mt-6 flex flex-wrap gap-3 text-sm text-[#286440]">
-          <a href="/guides" class="underline underline-offset-4">
-            Plumbing
-          </a>
-          <a href="/guides" class="underline underline-offset-4">
-            Electrical
-          </a>
-          <a href="/guides" class="underline underline-offset-4">
-            Carpentry
-          </a>
-          <a href="/guides" class="underline underline-offset-4">
-            Painting
-          </a>
-          <a href="/guides" class="underline underline-offset-4">
-            Gardening
-          </a>
-        </nav>
-        <div id="guide-page-content"></div>
-      </section>
-      <section id="support-page" hidden="" class="mx-auto max-w-[800px] px-5 py-12 sm:px-8 lg:py-16">
-        <a href="/" class="text-sm text-[#286440] underline underline-offset-4">
-          ← Back to home
-        </a>
-        <nav aria-label="Help and information" class="my-8 flex flex-wrap gap-5 text-sm text-[#286440]">
-          <a href="/help" class="underline underline-offset-4">Help</a>
-          <a href="/help#/about" class="underline underline-offset-4">About</a>
-          <a href="/help#/privacy" class="underline underline-offset-4">Privacy</a>
-          <a href="/help#/terms" class="underline underline-offset-4">
-            Using this tool
-          </a>
-        </nav>
-        <h1 id="support-page-title" class="mb-8 text-4xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif">
-          Help with your brief
-        </h1>
-        <div id="support-page-content" class="space-y-5"></div>
+        <button id="principles-button" class="inline-flex shrink-0 items-center gap-2 text-sm text-[#657454]">
+          Read our principles
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </button>
       </section>
     </main>
 
-    <footer class="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 py-10 sm:flex-row sm:items-center sm:px-8 border-t border-[#19291F]/15">
-      <a href="/" class="text-xl font-semibold tracking-tighter">
-        hobwell
-        <span class="text-[#C86140]">.</span>
-      </a>
-      <p class="text-xs text-[#7A827A]">
-        Started in High Wycombe · Open across England, Scotland, Wales &amp; NI
-        · Free for homeowners.
-      </p>
-      <a href="/help" class="text-xs text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">
-        Help, about &amp; privacy
-      </a>
-      <p class="text-xs text-[#7A827A]">
-        ©
-        <span id="year"></span>
-        Goodhands
-      </p>
-      <nav aria-label="Information" class="flex flex-wrap gap-4 text-xs text-[#286440]">
-        <a href="/guides" class="underline underline-offset-4">Trade guides</a>
-        <a href="/help#/about" class="underline underline-offset-4">About</a>
-        <a href="/help#/privacy" class="underline underline-offset-4">Privacy</a>
-        <a href="/help#/terms" class="underline underline-offset-4">
-          Using this tool
+    <footer class="border-t border-[#e2e5da]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-7 text-xs text-[#929887] sm:flex-row sm:items-center sm:px-8 lg:px-10">
+        <p class="font-['Manrope'] text-lg font-semibold text-[#415340]">
+          hobwell
+          <span class="text-[#8f9d72]">.</span>
+          <span class="ml-3 font-['DM_Sans'] text-xs font-normal text-[#929887]">
+            This is how work moves forward.
+          </span>
+        </p>
+        <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="/guides" class="hover:text-[#244b3e]">Trade guides</a>
+          <a href="/help" class="hover:text-[#244b3e]">Help</a>
+          <a href="/help#/about" class="hover:text-[#244b3e]">About</a>
+          <a href="/help#/privacy" class="hover:text-[#244b3e]">Privacy</a>
+          <a href="/help#/terms" class="hover:text-[#244b3e]">Terms</a>
+        </nav>
+        <a href="#top" class="inline-flex items-center gap-2 hover:text-[#244b3e]">
+          Back to top
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
         </a>
-      </nav>
+      </div>
     </footer>
 
-    <dialog id="brief-dialog" class="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto border-0 bg-[#F6F4EF] p-5 text-[#19291F] backdrop:bg-[#19291F]/40 sm:p-8" aria-labelledby="brief-title">
-      <div class="mx-auto max-w-[1136px]">
-        <div class="mb-6 flex items-center justify-between border-b border-[#19291F]/15 pb-5">
-          <span class="text-xs uppercase tracking-[0.17em] text-[#286440]">
-            Your next step, sorted
-          </span>
-          <button id="close-dialog" type="button" aria-label="Close brief" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#283D35]/15 hover:bg-[#EAEDE4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-            <iconify-icon icon="solar:close-circle-linear" width="23" stroke-width="1.5"></iconify-icon>
-          </button>
-        </div>
-        <nav aria-label="Brief progress" class="mb-7">
-          <ol class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#52604D]">
-            <li id="builder-step" aria-current="step" class="font-medium text-[#286440]">
-              01 / Shape your brief
-            </li>
-            <li id="review-step">02 / Review &amp; share</li>
-          </ol>
-        </nav>
-        <h2 id="brief-title" tabindex="-1" class="text-3xl font-medium tracking-tight outline-none sm:text-4xl" style="font-family: 'Manrope', sans-serif;">
-          Let’s fill in the details.
-        </h2>
-        <p id="brief-intro" class="mb-8 mt-3 max-w-xl text-sm leading-relaxed text-[#65716A]">
-          Start with what you know. Timing, measurements and access notes are
-          optional. Nothing is posted or sent.
+    <dialog id="modal" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-[#e0e4d8] bg-[#faf9f5] p-0 text-[#263e34] shadow-2xl backdrop:bg-[#14291f]/50 backdrop:backdrop-blur-sm" aria-labelledby="modal-label">
+      <div class="flex items-center justify-between gap-4 border-b border-[#e3e6db] px-6 py-5">
+        <p id="modal-label" class="text-xs font-medium uppercase tracking-widest text-[#879376]">
+          Work record
         </p>
-        <div id="builder-panel" class="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
-          <form id="brief-builder" novalidate="" class="rounded-xl border border-[#19291F]/15 bg-[#FFFDF8] p-5 sm:p-7">
-            <p class="mb-6 text-xs text-[#52604D]">
-              Required fields are marked. Everything else can come later. No
-              account needed.
-            </p>
-            <label for="builder-trade" class="mb-2 block text-sm font-medium">
-              Trade
-              <span class="font-normal text-[#52604D]">(optional)</span>
-            </label>
-            <select id="builder-trade" class="mb-6 h-12 w-full rounded-sm border border-[#19291F]/20 bg-transparent px-3 text-sm focus:border-[#286440] focus:outline-none focus:ring-2 focus:ring-[#286440]/20">
-              <option value="Not specified">Not sure yet</option>
-              <option>Plumbing</option>
-              <option>Electrical</option>
-              <option>Carpentry</option>
-              <option>Painting</option>
-              <option>Gardening</option>
-              <option value="Other">Something else</option>
-            </select>
-            <label for="builder-job" class="mb-2 block text-sm font-medium">
-              What needs doing?
-              <span class="font-normal text-[#52604D]">(required)</span>
-            </label>
-            <textarea id="builder-job" rows="5" required="" minlength="10" aria-describedby="builder-job-hint builder-trade-hint builder-job-error" placeholder="Describe the job, where it is and anything you’ve noticed…" class="block w-full rounded-sm border border-[#19291F]/20 bg-transparent p-3 text-sm leading-relaxed placeholder:text-[#8A8C7E] focus:border-[#286440] focus:outline-none focus:ring-2 focus:ring-[#286440]/20"></textarea>
-            <p id="builder-job-hint" class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Everyday words are perfect. Please add at least 10 characters.
-            </p>
-            <p id="builder-trade-hint" class="mt-2 rounded-sm bg-[#E8EDE4] p-3 text-xs leading-relaxed text-[#52604D]">
-              Helpful details: where the job is, what needs doing and anything
-              you’ve already tried.
-            </p>
-            <p id="builder-job-error" class="mt-2 text-xs text-[#A33F29]" aria-live="polite"></p>
-            <label for="builder-postcode" class="mb-2 mt-6 block text-sm font-medium">
-              Postcode
-              <span class="font-normal text-[#52604D]">(required)</span>
-            </label>
-            <input id="builder-postcode" required="" maxlength="12" autocomplete="postal-code" placeholder="e.g. SW1A 1AA" aria-describedby="builder-postcode-hint builder-postcode-error" class="h-12 w-full rounded-sm border border-[#19291F]/20 bg-transparent px-3 text-sm uppercase placeholder:normal-case placeholder:text-[#8A8C7E] focus:border-[#286440] focus:outline-none focus:ring-2 focus:ring-[#286440]/20">
-            <p id="builder-postcode-hint" class="mt-2 text-xs text-[#52604D]">
-              A UK postcode is enough. No street address needed.
-            </p>
-            <p id="builder-postcode-error" class="mt-2 text-xs text-[#A33F29]" aria-live="polite"></p>
-            <label for="builder-timing" class="mb-2 mt-6 block text-sm font-medium">
-              Preferred timing
-              <span class="font-normal text-[#52604D]">(optional)</span>
-            </label>
-            <select id="builder-timing" class="h-12 w-full rounded-sm border border-[#19291F]/20 bg-transparent px-3 text-sm focus:border-[#286440] focus:outline-none focus:ring-2 focus:ring-[#286440]/20">
-              <option value="">Not sure yet / To be discussed</option>
-              <option>Within a week</option>
-              <option>Within a month</option>
-              <option>I’m flexible</option>
-            </select>
-            <p class="mt-2 text-xs leading-relaxed text-[#52604D]">
-              Immediate danger? Close this brief and use the
-              <a href="#emergency-title" id="builder-emergency-link" class="text-[#286440] underline underline-offset-4">
-                urgent-help guidance
-              </a>
-              .
-            </p>
-            <button id="builder-back-home" type="button" class="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-sm border border-[#286440]/30 px-5 py-3 text-sm font-medium text-[#286440] hover:bg-[#E8EDE4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:arrow-left" width="18" aria-hidden="true"></iconify-icon>
-              Back to your starting details
-            </button>
-            <label for="builder-measurements" class="mb-2 mt-6 block text-sm font-medium">
-              Measurements &amp; materials
-              <span class="font-normal text-[#52604D]">(optional)</span>
-            </label>
-            <textarea id="builder-measurements" rows="3" placeholder="e.g. Two shelves, each about 80 cm wide. Brackets already bought." class="block w-full rounded-sm border border-[#19291F]/20 bg-transparent p-3 text-sm leading-relaxed placeholder:text-[#8A8C7E] focus:border-[#286440] focus:outline-none focus:ring-2 focus:ring-[#286440]/20"></textarea>
-            <label for="builder-access" class="mb-2 mt-6 block text-sm font-medium">
-              Access &amp; anything else
-              <span class="font-normal text-[#52604D]">(optional)</span>
-            </label>
-            <textarea id="builder-access" rows="3" placeholder="e.g. Second-floor flat, stairs only. Weekday mornings work best." class="block w-full rounded-sm border border-[#19291F]/20 bg-transparent p-3 text-sm leading-relaxed placeholder:text-[#8A8C7E] focus:border-[#286440] focus:outline-none focus:ring-2 focus:ring-[#286440]/20"></textarea>
-            <button type="submit" class="mt-7 flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-[#286440] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#19291F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-              Next: review my brief
-              <iconify-icon icon="lucide:arrow-right" width="18" aria-hidden="true"></iconify-icon>
-            </button>
-            <p class="mt-3 text-center text-xs leading-relaxed text-[#52604D]">
-              You can still edit everything on the next step.
-            </p>
-          </form>
-          <aside aria-labelledby="preview-title" class="rounded-xl border border-[#19291F]/20 bg-[#EFDA82] p-6 shadow-[6px_8px_0_0_#E8E3D7] sm:p-8 lg:sticky lg:top-8">
-            <div class="mb-5 flex items-center justify-between border-b border-[#19291F]/25 pb-3">
-              <span class="text-[10px] uppercase tracking-[0.17em]">
-                Goodhands / A work in progress
-              </span>
-              <iconify-icon icon="lucide:clipboard-pen" width="20" aria-hidden="true"></iconify-icon>
-            </div>
-            <h3 id="preview-title" class="text-2xl font-medium tracking-tight" style="font-family: 'Manrope', sans-serif;">
-              Your brief, taking shape.
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-              Your details appear here as you go. Leave optional fields blank if
-              you’re not sure.
-            </p>
-            <dl class="mt-6 space-y-5 text-sm">
-              <div>
-                <dt class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  Trade
-                </dt>
-                <dd id="preview-trade" class="mt-1 break-words">
-                  Not specified
-                </dd>
-              </div>
-              <div>
-                <dt class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  What needs doing
-                </dt>
-                <dd id="preview-job" class="mt-1 whitespace-pre-wrap break-words">
-                  Your job description will appear here.
-                </dd>
-              </div>
-              <div>
-                <dt class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  Location
-                </dt>
-                <dd id="preview-postcode" class="mt-1 break-words">
-                  Add your postcode.
-                </dd>
-              </div>
-              <div>
-                <dt class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  Timing
-                </dt>
-                <dd id="preview-timing" class="mt-1">To be discussed</dd>
-              </div>
-              <div>
-                <dt class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  Measurements &amp; materials
-                </dt>
-                <dd id="preview-measurements" class="mt-1 whitespace-pre-wrap break-words">
-                  To be agreed
-                </dd>
-              </div>
-              <div>
-                <dt class="text-[10px] uppercase tracking-[0.15em] text-[#52604D]">
-                  Access &amp; other details
-                </dt>
-                <dd id="preview-access" class="mt-1 whitespace-pre-wrap break-words">
-                  To be agreed
-                </dd>
-              </div>
-            </dl>
-            <p class="mt-6 border-t border-dashed border-[#19291F]/30 pt-4 text-xs leading-relaxed text-[#52604D]">
-              Nothing saved to this device. Your draft stays available while
-              this page is open.
-            </p>
-          </aside>
-        </div>
-        <div id="review-panel" hidden="" class="grid items-start gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
-          <div class="rounded-xl border border-[#19291F]/20 bg-[#EFDA82] p-5 shadow-[6px_8px_0_0_#E8E3D7] sm:p-8">
-            <p class="border-b border-[#19291F]/25 pb-3 text-[10px] uppercase tracking-[0.17em]">
-              Goodhands / Your job, on one page
-            </p>
-            <label for="brief-output" class="mb-2 mt-6 block text-sm font-medium">
-              Review and edit your details
-            </label>
-            <p id="review-edit-hint" class="mb-4 text-xs leading-relaxed text-[#52604D]">
-              Make any final wording changes below. Only the text in this box
-              will be copied.
-            </p>
-            <textarea id="brief-output" rows="18" aria-describedby="review-edit-hint" class="block min-h-80 w-full rounded-lg border border-[#19291F]/20 bg-[#FFFDF8]/70 p-4 text-sm leading-relaxed outline-none focus:border-[#286440] focus:ring-2 focus:ring-[#286440]/20"></textarea>
-          </div>
-          <div class="rounded-xl border border-[#19291F]/15 bg-[#FFFDF8] p-6 sm:p-8">
-            <h3 class="text-2xl font-medium tracking-tight" style="font-family: 'Manrope', sans-serif;">
-              Ready when you are.
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-[#52604D]">
-              Check your details, then copy your brief into a message or email
-              to a tradesperson you choose. You can also print it or choose
-              “Save as PDF” in your browser’s print dialog.
-            </p>
-            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-[#52604D]">
-              <li>Check the postcode and job description.</li>
-              <li>Keep personal or sensitive details out.</li>
-              <li>Anything still to be agreed is fine to discuss later.</li>
-            </ul>
-            <button id="copy-brief" type="button" class="mt-6 flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-[#286440] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#19291F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-              <iconify-icon icon="solar:copy-linear" width="19" stroke-width="1.5"></iconify-icon>
-              Copy my brief
-            </button>
-            <p id="copy-status" class="mt-3 min-h-5 text-center text-xs text-[#65716A]" role="status" aria-live="polite"></p>
-            <button id="print-brief" type="button" class="mt-3 flex min-h-12 w-full items-center justify-center gap-3 rounded-sm border border-[#286440]/30 px-5 py-3 text-sm font-medium text-[#286440] hover:bg-[#E8EDE4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-              <iconify-icon icon="lucide:printer" width="18" aria-hidden="true"></iconify-icon>
-              Print / save as PDF
-            </button>
-            <p id="print-status" role="status" aria-live="polite" class="mt-2 text-center text-xs leading-relaxed text-[#52604D]"></p>
-            <button id="edit-brief-details" type="button" class="mt-3 min-h-12 w-full rounded-sm border border-[#286440]/30 px-5 py-3 text-sm font-medium text-[#286440] hover:bg-[#E8EDE4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#286440]">
-              Back to job details
-            </button>
-            <p class="mt-4 text-xs leading-relaxed text-[#52604D]">
-              Nothing is automatically posted or sent. Closing this page clears
-              your draft.
-            </p>
-            <p id="review-return-note" hidden="" class="mt-3 text-xs leading-relaxed text-[#52604D]">
-              Final wording changes are kept unless you change the job details
-              and generate a new review.
-            </p>
-          </div>
-        </div>
+        <button id="close-modal" aria-label="Close dialog" class="rounded-full p-2 transition hover:bg-[#e9eddf]">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
       </div>
+      <div id="modal-content" class="p-6 sm:p-8"></div>
     </dialog>
 
     <script>
+      const icons = () => lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+      icons();
+
+      const modal = document.getElementById('modal');
+      const modalContent = document.getElementById('modal-content');
+      let lastFocus;
+
+      function openModal(label, content) {
+        lastFocus = document.activeElement;
+        document.getElementById('modal-label').textContent = label;
+        modalContent.innerHTML = content;
+        modal.showModal();
+        document.body.style.overflow = 'hidden';
+        icons();
+      }
+
+      function closeModal() {
+        modal.close();
+      }
+
+      document.getElementById('close-modal').addEventListener('click', closeModal);
+      modal.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        lastFocus?.focus();
+      });
+      modal.addEventListener('click', event => {
+        const box = modal.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeModal();
+      });
+
+      const descriptions = {
+        'Oak & Form': {
+          title: 'The small details are part of the job.',
+          body: 'The final invoice matched the agreed scope. When a material delivery slipped, the customer received an updated plan. A door needed adjusting after completion, and the team returned without an additional charge.',
+          status: 'Resolved · both parties confirmed',
+          evidence: 'Agreed quote, final invoice, customer messages and completion photos.',
+          response: '“A job isn’t finished until the finishing touches are right. Thanks for flagging the door.”'
+        },
+        'Northline Plumbing': {
+          title: 'A clear explanation. A price that held.',
+          body: 'The customer describes a first-visit tap repair. The proposed repair and price were explained before work began, and the final invoice matched the quote.',
+          status: 'Promise kept · supporting evidence attached',
+          evidence: 'Itemised invoice and a completion photo. These support the repair account, not a wider guarantee of service.',
+          response: 'No business response included in this example.'
+        },
+        'Bright Electrical': {
+          title: 'What happened after the problem mattered.',
+          body: 'A newly installed light began flickering. The customer reported the issue, and the electrician returned within two days to replace the fitting at no additional charge.',
+          status: 'Put right · both parties confirmed',
+          evidence: 'Original invoice, follow-up messages and confirmation of the return visit.',
+          response: '“We replaced the faulty fitting and checked the circuit. The follow-up visit was covered by the original job.”'
+        },
+        'Common Ground': {
+          title: 'The work is done. The snag is still open.',
+          body: 'The customer reports that shelving was installed but a finishing detail remains outstanding. This is one person’s account; the business has not supplied a response in this example.',
+          status: 'Open · customer account only',
+          evidence: 'Customer description only. The outstanding issue has not been independently verified.',
+          response: 'Awaiting a response. Absence of a response is not evidence of wrongdoing.'
+        }
+      };
+
+      document.querySelectorAll('[data-record]').forEach(button => {
+        button.addEventListener('click', () => {
+          const name = button.dataset.record;
+          const record = descriptions[name];
+          openModal('Illustrative work record', `
+            <p class="mb-2 text-sm text-[#859173]">${name}</p>
+            <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">${record.title}</h2>
+            <p class="mt-5 text-base leading-relaxed text-[#76816b]">${record.body}</p>
+            <div class="mt-6 rounded-xl border border-[#dce3cf] bg-[#eff3e7] p-4">
+              <p class="text-sm font-medium">${record.status}</p>
+              <p class="mt-2 text-sm leading-relaxed text-[#78856b]">${record.evidence}</p>
+            </div>
+            <h3 class="mb-2 mt-6 text-sm font-medium">The business response</h3>
+            <p class="border-l-2 border-[#ccd7bb] pl-4 text-sm leading-relaxed text-[#7d8773]">${record.response}</p>
+            <p class="mt-7 border-t border-[#e2e6d9] pt-4 text-xs leading-relaxed text-[#939b86]">Demo only. All names, events, dates and evidence descriptions in this record are fictional. No actual documents have been uploaded or verified.</p>
+          `);
+        });
+      });
+
+      let activeFilter = 'all';
+      const searchTerm = '';
+      const filterButtons = [...document.querySelectorAll('[data-filter]')];
+
+      function filterRecords() {
+        let visible = 0;
+        document.querySelectorAll('#records article').forEach(card => {
+          const categoryMatches = activeFilter === 'all' || card.dataset.category === activeFilter;
+          const textMatches = (card.dataset.keywords + ' ' + card.textContent).toLowerCase().includes(searchTerm.toLowerCase());
+          const show = categoryMatches && textMatches;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        document.getElementById('result-count').textContent = `${visible} example experience${visible === 1 ? '' : 's'}`;
+        document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
+        filterButtons.forEach(button => {
+          const active = button.dataset.filter === activeFilter;
+          button.setAttribute('aria-pressed', String(active));
+          button.className = active
+            ? 'rounded-full border border-[#244b3e] bg-[#244b3e] px-4 py-2 text-sm text-white transition'
+            : 'rounded-full border border-[#e0e3d7] bg-transparent px-4 py-2 text-sm text-[#737c68] transition hover:border-[#9ba98b]';
+        });
+      }
+
+      filterButtons.forEach(button => button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filterRecords();
+      }));
+
+      document.getElementById('reset-search').addEventListener('click', () => {
+        activeFilter = 'all';
+        filterRecords();
+      });
+
       const menuButton = document.getElementById('menu-button');
       const mobileMenu = document.getElementById('mobile-menu');
-      const jobInput = document.getElementById('job-description');
-      const dialog = document.getElementById('brief-dialog');
-      const output = document.getElementById('brief-output');
-      const status = document.getElementById('copy-status');
-      let selectedTrade = 'Not specified';
-
-      document.getElementById('year').textContent = new Date().getFullYear();
-
       menuButton.addEventListener('click', () => {
         const open = menuButton.getAttribute('aria-expanded') !== 'true';
         menuButton.setAttribute('aria-expanded', String(open));
         menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
         mobileMenu.classList.toggle('hidden', !open);
       });
-
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuButton.setAttribute('aria-expanded', 'false');
-          menuButton.setAttribute('aria-label', 'Open navigation');
-        });
-      });
-
-      document.querySelectorAll('[data-trade]').forEach(button => {
-        button.addEventListener('click', () => {
-          selectedTrade = button.dataset.trade;
-          if (!jobInput.value.trim() || [...document.querySelectorAll('[data-prompt]')].some(item => item.dataset.prompt.trim() === jobInput.value.trim())) {
-            jobInput.value = button.dataset.prompt;
-          }
-          document.getElementById('job-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          jobInput.focus({ preventScroll: true });
-          jobInput.setSelectionRange(jobInput.value.length, jobInput.value.length);
-        });
-      });
-
-      document.getElementById('job-form').addEventListener('submit', event => {
-        event.preventDefault();
-        const job = jobInput.value.trim();
-        const postcode = document.getElementById('postcode').value.trim().toUpperCase();
-        if (job.length < 10 || !postcode) {
-          jobInput.setCustomValidity(job.length < 10 ? 'Please add a little more detail about your job.' : '');
-          event.target.reportValidity();
-          return;
-        }
-        output.value = `JOB BRIEF\n\nTrade: ${selectedTrade}\nLocation: ${postcode}\n\nWhat needs doing:\n${job}\n\nPreferred timing: To be discussed\nMeasurements / access details: To be added`;
-        status.textContent = '';
-        dialog.showModal();
-      });
-
-      jobInput.addEventListener('input', () => jobInput.setCustomValidity(''));
-      document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
-
-      dialog.addEventListener('click', event => {
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-
-      document.getElementById('copy-brief').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(output.value);
-          status.textContent = 'Copied. Your brief is ready to share.';
-        } catch {
-          output.focus();
-          output.select();
-          status.textContent = 'Select and copy the brief above to share it.';
-        }
-      });
-    </script>
-    <!-- Ready for the next job, big or small. -->
-
-    <script>
-      (() => {
-        const input = document.getElementById('job-description');
-        const counter = document.getElementById('job-count');
-        const cards = [...document.querySelectorAll('#trades [data-trade]')];
-        const selection = document.getElementById('trade-selection');
-        const updateCount = () => {
-          const length = input.value.length;
-          counter.textContent = `${length} character${length === 1 ? '' : 's'}`;
-        };
-        input.addEventListener('input', updateCount);
-        cards.forEach(card => {
-          card.setAttribute('aria-pressed', 'false');
-          card.addEventListener('click', () => {
-            cards.forEach(item => {
-              const active = item === card;
-              item.setAttribute('aria-pressed', String(active));
-              item.classList.toggle('ring-2', active);
-              item.classList.toggle('ring-[#286440]', active);
-              item.classList.toggle('ring-offset-2', active);
-              item.classList.toggle('ring-offset-[#F6F4EF]', active);
-            });
-            selection.textContent = `${card.dataset.trade === 'Other' ? 'Something else' : card.dataset.trade} selected. Add your job details above.`;
-            updateCount();
-          });
-        });
-        document.getElementById('job-form').addEventListener('submit', event => {
-          if (cards.some(card => card.dataset.prompt.trim() === input.value.trim())) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            input.setCustomValidity('Please describe what you need help with after the starting text.');
-            input.reportValidity();
-          }
-        }, true);
-        updateCount();
-      })();
-    </script>
-
-    <script>
-      (() => {
-        const dialog = document.getElementById('brief-dialog');
-        const form = document.getElementById('brief-builder');
-        const output = document.getElementById('brief-output');
-        const title = document.getElementById('brief-title');
-        const intro = document.getElementById('brief-intro');
-        const fields = Object.fromEntries(['trade', 'job', 'postcode', 'timing', 'measurements', 'access'].map(key => [key, document.getElementById('builder-' + key)]));
-        let lastDetails = '';
-        let reviewedText = '';
-        let homepageDetails = '';
-        let initialized = false;
-        const snapshot = () => JSON.stringify(Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value])));
-        const updatePreview = () => {
-          const empty = {trade: 'Not specified', job: 'Your job description will appear here.', postcode: 'Add your postcode.', timing: 'To be discussed', measurements: 'To be agreed', access: 'To be agreed'};
-          Object.entries(fields).forEach(([key, field]) => {
-            document.getElementById('preview-' + key).textContent = field.value.trim() || empty[key];
-          });
-        };
-        const setStep = review => {
-          document.getElementById('builder-panel').hidden = review;
-          document.getElementById('review-panel').hidden = !review;
-          title.textContent = review ? 'Your job brief.' : 'Let’s fill in the details.';
-          intro.textContent = review ? 'A starting point to share with a tradesperson. Nothing has been posted or sent.' : 'Start with what you know. Timing, measurements and access notes are optional. Nothing is posted or sent.';
-          ['builder-step', 'review-step'].forEach((id, index) => {
-            const step = document.getElementById(id);
-            const active = review === Boolean(index);
-            if (active) step.setAttribute('aria-current', 'step'); else step.removeAttribute('aria-current');
-            step.classList.toggle('text-[#286440]', active);
-            step.classList.toggle('font-medium', active);
-          });
-          dialog.scrollTop = 0;
-          title.focus({preventScroll: true});
-        };
-        const clearError = key => {
-          fields[key].removeAttribute('aria-invalid');
-          document.getElementById('builder-' + key + '-error').textContent = '';
-        };
-        document.getElementById('job-form').addEventListener('submit', () => {
-          if (!dialog.open) return;
-          const job = document.getElementById('job-description').value.trim();
-          const postcode = document.getElementById('postcode').value.trim().toUpperCase();
-          const trade = selectedTrade;
-          const incoming = JSON.stringify({job, postcode, trade});
-          if (!initialized || incoming !== homepageDetails) {
-            fields.job.value = job;
-            fields.postcode.value = postcode;
-            fields.trade.value = trade;
-            lastDetails = '';
-            reviewedText = '';
-          }
-          initialized = true;
-          homepageDetails = incoming;
-          clearError('job');
-          clearError('postcode');
-          updatePreview();
-          setStep(false);
-        });
-        form.addEventListener('input', event => {
-          const key = Object.keys(fields).find(key => fields[key] === event.target);
-          if (key === 'job' || key === 'postcode') clearError(key);
-          updatePreview();
-        });
-        form.addEventListener('change', updatePreview);
-        form.addEventListener('submit', event => {
-          event.preventDefault();
-          clearError('job');
-          clearError('postcode');
-          const job = fields.job.value.trim();
-          const postcode = fields.postcode.value.trim().toUpperCase();
-          let firstInvalid = null;
-          const fail = (key, message) => {
-            fields[key].setAttribute('aria-invalid', 'true');
-            document.getElementById('builder-' + key + '-error').textContent = message;
-            if (!firstInvalid) firstInvalid = fields[key];
-          };
-          const onlyPrompt = [...document.querySelectorAll('#trades [data-prompt]')].some(card => card.dataset.prompt.trim() === job);
-          if (job.length < 10 || onlyPrompt) fail('job', 'Please describe the work you need help with in at least 10 characters.');
-          if (!/^(GIR\s?0AA|[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})$/i.test(postcode)) fail('postcode', 'Enter a full UK postcode, for example SW1A 1AA.');
-          if (firstInvalid) { firstInvalid.focus(); return; }
-          fields.postcode.value = postcode;
-          const currentDetails = snapshot();
-          if (currentDetails === lastDetails && reviewedText) {
-            output.value = reviewedText;
-          } else {
-            output.value = `JOB BRIEF\n\nTrade: ${fields.trade.value}\nLocation: ${postcode}\n\nWhat needs doing:\n${job}\n\nPreferred timing: ${fields.timing.value || 'To be discussed'}\n\nMeasurements / materials:\n${fields.measurements.value.trim() || 'To be agreed'}\n\nAccess / other details:\n${fields.access.value.trim() || 'To be agreed'}`;
-          }
-          lastDetails = currentDetails;
-          reviewedText = output.value;
-          document.getElementById('copy-status').textContent = '';
-          document.getElementById('copy-brief').disabled = false;
-          updatePreview();
-          setStep(true);
-        });
-        output.addEventListener('input', () => {
-          reviewedText = output.value;
-          const empty = !output.value.trim();
-          document.getElementById('copy-brief').disabled = empty;
-          document.getElementById('copy-status').textContent = empty ? 'Your brief is empty. Add some details before copying.' : '';
-        });
-        document.getElementById('edit-brief-details').addEventListener('click', () => {
-          reviewedText = output.value;
-          document.getElementById('review-return-note').hidden = false;
-          setStep(false);
-        });
-        document.getElementById('builder-emergency-link').addEventListener('click', () => {
-          dialog.close();
-          const heading = document.getElementById('emergency-title');
-          heading.setAttribute('tabindex', '-1');
-          requestAnimationFrame(() => { heading.focus(); heading.scrollIntoView({block: 'start'}); });
-        });
-        updatePreview();
-      })();
-    </script>
-
-    <script>
-      (() => { const trade = document.getElementById('builder-trade'); const hint = document.getElementById('builder-trade-hint'); const prompts = { Plumbing: 'Helpful details: which tap, pipe or appliance is affected, where the leak or drip is, and when it happens. Stay clear of wet electrics.', Electrical: 'Helpful details: which lights, sockets or appliances are affected, when the problem started and any visible damage. Don’t remove covers or touch exposed wiring.', Carpentry: 'Helpful details: what needs fitting or repairing, approximate dimensions, the wall or material involved, and whether you have the fittings.', Painting: 'Helpful details: which rooms or surfaces, their approximate size and condition, and whether paint or materials are already bought.', Gardening: 'Helpful details: the approximate garden size, the work needed, access for equipment and whether green waste needs removing.', Other: 'Helpful details: where the job is, what needs doing and anything you’ve already tried.', 'Not specified': 'Helpful details: where the job is, what needs doing and anything you’ve already tried.' }; const updateHint = () => { hint.textContent = prompts[trade.value] || prompts.Other; }; trade.addEventListener('change', updateHint); document.getElementById('job-form').addEventListener('submit', updateHint); document.getElementById('builder-back-home').addEventListener('click', () => { document.getElementById('job-description').value = document.getElementById('builder-job').value; document.getElementById('postcode').value = document.getElementById('builder-postcode').value; selectedTrade = trade.value; document.getElementById('job-description').dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('brief-dialog').close(); document.getElementById('job-description').focus(); }); updateHint(); })();
-    </script>
-
-    <script>
-      (() => { const input = document.getElementById('job-description'); document.querySelectorAll('[data-guide-example]').forEach(button => { button.addEventListener('click', () => { if (input.value.trim() && input.value.trim() !== button.dataset.guideExample && ![...document.querySelectorAll('#trades [data-prompt]')].some(card => card.dataset.prompt.trim() === input.value.trim())) { if (!window.confirm('Replace your current starting description with this example?')) return; } const card = [...document.querySelectorAll('#trades [data-trade]')].find(item => item.dataset.trade === button.dataset.guideTrade); if (card) card.click(); input.value = button.dataset.guideExample; input.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('guide-example-status').textContent = 'Example added to your starting details. Edit it to describe your own job.'; document.getElementById('job-hint').textContent = 'Example added. Check and edit these details to match your own job.'; input.focus({ preventScroll: true }); input.setSelectionRange(0, input.value.length); document.getElementById('job-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); }); let printFrame = null; const printButton = document.getElementById('print-brief'); const printStatus = document.getElementById('print-status'); printButton.addEventListener('click', () => { const text = document.getElementById('brief-output').value.trim(); if (!text) { printStatus.textContent = 'Add some details to your brief before printing.'; document.getElementById('brief-output').focus(); return; } if (printFrame) printFrame.remove(); printFrame = document.createElement('iframe'); printFrame.title = 'Printable job brief'; printFrame.setAttribute('aria-hidden', 'true'); printFrame.tabIndex = -1; printFrame.style.cssText = 'position:fixed;width:1px;height:1px;bottom:0;left:0;border:0;opacity:0;pointer-events:none'; document.getElementById('brief-dialog').appendChild(printFrame); const doc = printFrame.contentDocument; doc.open(); doc.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Goodhands — Job brief</title><style>@page{margin:20mm}body{font-family:Arial,sans-serif;color:#19291F;line-height:1.6;font-size:12pt}header{font-size:20pt;letter-spacing:-1px;border-bottom:1px solid #aaa;padding-bottom:12px;margin-bottom:24px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:30px;border-top:1px solid #aaa;padding-top:12px;font-size:9pt;color:#52604D}</style></head><body><header>goodhands.</header><pre></pre><footer>Prepared with Goodhands. Scope, price and timing to be agreed directly with your tradesperson.</footer></body></html>'); doc.close(); doc.querySelector('pre').textContent = text; printStatus.textContent = 'Choose your printer or Save as PDF in the print dialog.'; setTimeout(() => { try { printFrame.contentWindow.focus(); printFrame.contentWindow.print(); } catch (error) { printStatus.textContent = 'Printing is unavailable here. You can still copy your brief.'; } }, 200); }); })();
-    </script>
-
-    <script>
-      (() => {
-      const main = document.querySelector('main');
-      const guides = document.getElementById('guides-page');
-      const support = document.getElementById('support-page');
-      const guideContent = document.querySelector('[aria-labelledby="trade-guides-title"]');
-      document.getElementById('guide-page-content').appendChild(guideContent);
-      const supportItems = {
-      help: document.getElementById('page-plan').querySelector('h3').parentElement,
-      about: document.querySelector('main article:not([id])'),
-      privacy: document.getElementById('privacy'),
-      terms: [...document.querySelectorAll('main details')].find(item => item.querySelector('summary')?.textContent.trim() === 'Using this tool')
-      };
-      const supportHost = document.getElementById('support-page-content');
-      Object.values(supportItems).forEach(item => supportHost.appendChild(item));
-      document.getElementById('page-plan').style.display = 'none';
-      const homeSections = [...main.children].filter(item => item !== guides && item !== support && item.id !== 'page-plan');
-      const dialog = document.getElementById('brief-dialog');
-      const builder = document.getElementById('builder-panel');
-      const review = document.getElementById('review-panel');
-      const nativeShow = dialog.showModal.bind(dialog);
-      const nativeClose = dialog.close.bind(dialog);
-      let routing = false;
-      const changeRoute = path => {
-      if (location.hash !== '#' + path) location.hash = path;
-      };
-      dialog.showModal = function() {
-      nativeShow();
-      if (!routing) changeRoute('/brief');
-      };
-      dialog.close = function(value) {
-      nativeClose(value);
-      if (!routing && /^#\/(brief|review)$/.test(location.hash)) changeRoute('/');
-      };
-      const syncPanels = () => {
-      builder.style.display = builder.hidden ? 'none' : '';
-      review.style.display = review.hidden ? 'none' : '';
-      if (dialog.open && !routing) changeRoute(builder.hidden ? '/review' : '/brief');
-      };
-      new MutationObserver(syncPanels).observe(builder, {attributes:true, attributeFilter:['hidden']});
-      syncPanels();
-      const render = () => {
-      routing = true;
-      const path = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
-      const guideRoute = path === '/guides' || path.startsWith('/guides/');
-      const supportKey = path.slice(1);
-      const supportRoute = Object.prototype.hasOwnProperty.call(supportItems, supportKey);
-      const briefRoute = path === '/brief' || path === '/review';
-      homeSections.forEach(item => item.style.display = guideRoute || supportRoute || briefRoute ? 'none' : '');
-      guides.hidden = !guideRoute;
-      guides.style.display = guideRoute ? '' : 'none';
-      support.hidden = !supportRoute;
-      support.style.display = supportRoute ? '' : 'none';
-      if (guideRoute) {
-      const trade = path.split('/')[2];
-      [...guideContent.querySelectorAll('details')].forEach(item => {
-      const matches = !trade || item.querySelector('summary').textContent.trim().toLowerCase().startsWith(trade + ' /');
-      item.style.display = matches ? '' : 'none';
-      item.open = Boolean(trade && matches);
-      });
-      }
-      if (supportRoute) {
-      Object.entries(supportItems).forEach(([key,item]) => item.style.display = key === supportKey ? '' : 'none');
-      document.getElementById('support-page-title').textContent = {help:'Help with your brief',about:'About Goodhands',privacy:'Your details, your choice.',terms:'Using this tool'}[supportKey];
-      if (supportKey === 'terms') supportItems.terms.open = true;
-      }
-      if (briefRoute) {
-      if (!dialog.open) nativeShow();
-      if (path === '/brief' && builder.hidden) document.getElementById('edit-brief-details').click();
-      if (path === '/review' && !builder.hidden) {
-      document.getElementById('brief-builder').requestSubmit();
-      if (!builder.hidden) history.replaceState(null,'','#/brief');
-      }
-      syncPanels();
-      } else if (dialog.open) nativeClose();
-      routing = false;
-      if (!briefRoute && location.hash.startsWith('#/')) window.scrollTo({top:0,behavior:'instant'});
-      };
-      window.addEventListener('hashchange',render);
-      dialog.addEventListener('close', () => {
-      if (!routing && /^#\/(brief|review)$/.test(location.hash)) changeRoute('/');
-      });
-      document.addEventListener('click', event => {
-      const anchor = event.target.closest('a[href]');
-      if (!anchor) return;
-      const href = anchor.getAttribute('href');
-      if (href === '#' || (href?.startsWith('#') && !href.startsWith('#/'))) {
-      if (location.hash.startsWith('#/') && !/^#\/(brief|review)$/.test(location.hash)) {
-      history.pushState(null,'',href === '#' ? '#/' : href);
-      render();
-      if (href !== '#') requestAnimationFrame(() => document.getElementById(href.slice(1))?.scrollIntoView({behavior:'smooth'}));
-      }
-      }
-      });
-      document.querySelectorAll('[data-guide-example]').forEach(button => button.addEventListener('click', () => {
-      if (document.getElementById('job-description').value !== button.dataset.guideExample) return;
-      changeRoute('/');
-      requestAnimationFrame(() => {
-      document.getElementById('job-form').scrollIntoView({behavior:'smooth',block:'center'});
-      document.getElementById('job-description').focus({preventScroll:true});
-      });
+      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.add('hidden');
       }));
-      render();
-      })();
-    </script>
 
-    <script>
-      (() => {
-      const job = document.getElementById('job-description');
-      const postcode = document.getElementById('postcode');
-      const form = document.getElementById('job-form');
-      const quote = document.getElementById('quote-check-text');
-      const toggle = document.getElementById('quote-check-toggle');
-      const panel = document.getElementById('quote-check-panel');
-      const summary = document.getElementById('slip-summary');
-      const rate = document.getElementById('slip-rate');
-      const comparison = document.getElementById('slip-comparison');
-      const ready = document.getElementById('slip-ready');
-      const copy = document.getElementById('slip-copy');
-      const hint = document.getElementById('slip-copy-hint');
-      let brief = '';
-      let baseRange = null;
-      let lastArea = '';
-      const guessTrade = value => {
-        const s = value.toLowerCase();
+      const briefForm = document.getElementById('brief-form');
+      const jobField = document.getElementById('job-description');
+      const tradeField = document.getElementById('job-trade');
+      const postcodeField = document.getElementById('postcode');
+      const formError = document.getElementById('form-error');
+      const postcodePattern = /^[A-Z]{1,2}\d[A-Z\d]?(?:\s?\d[A-Z]{2})?$/;
+      const towns = { HP10: 'High Wycombe', HP11: 'High Wycombe', HP12: 'High Wycombe', HP13: 'High Wycombe', HP14: 'High Wycombe', HP15: 'High Wycombe' };
+
+      const guessTrade = text => {
+        const s = text.toLowerCase();
         if (/boiler|radiator|heating/.test(s)) return 'Heating';
         if (/tap|drip|leak|plumb|toilet|pipe|sink/.test(s)) return 'Plumbing';
         if (/electri|socket|wiring|light|fuse/.test(s)) return 'Electrical';
         if (/shelf|shelves|carpentr|door|wood/.test(s)) return 'Carpentry';
         if (/paint|decorat/.test(s)) return 'Painting';
         if (/garden|hedge|lawn/.test(s)) return 'Gardening';
-        return 'Not specified';
+        return '';
       };
-      const guideNote = 'Illustrative UK guide, not surveyed or live pricing. Confirm scope, parts, VAT and price directly.';
-      function update() {
-        copy.disabled = true;
-        ready.textContent = 'Ready for a better conversation.';
-        hint.textContent = 'Prepare your brief to enable copying.';
-        const text = job.value.trim();
-        const quoteText = panel.hidden ? '' : quote.value.trim();
-        const subject = (text + ' ' + quoteText).toLowerCase();
-        const trade = typeof selectedTrade !== 'undefined' ? selectedTrade : 'Not specified';
-        const outward = postcode.value.toUpperCase().replace(/\s/g, '').match(/^[A-Z]{1,2}/)?.[0] || '';
-        const london = /^(EC|WC|E|N|NW|SE|SW|W)$/.test(outward);
-        const southEast = /^(HP|AL|BN|BR|CM|CR|CT|DA|EN|GU|HA|IG|KT|LU|ME|MK|OX|PO|RG|RH|RM|SG|SL|SM|SO|SS|TN|TW|UB|WD)$/.test(outward);
-        let range = null;
-        if (/boiler/.test(subject)) range = [180, 290];
-        else if (/tap|drip|leak|plumb|toilet|pipe|sink/.test(subject) || trade === 'Plumbing') range = [95, 140];
-        else if (/electri|socket|wiring|light|fuse/.test(subject) || trade === 'Electrical') range = [85, 135];
-        else if (/shelf|shelves|carpentr|door|wood/.test(subject) || trade === 'Carpentry') range = [90, 160];
-        else if (/paint|decorat/.test(subject) || trade === 'Painting') range = [150, 250];
-        else if (/garden|hedge|lawn/.test(subject) || trade === 'Gardening') range = [80, 150];
-        summary.textContent = quoteText ? 'Quote check: ' + quoteText : text || 'Describe your job to see your live summary here.';
-        summary.classList.add('break-words', 'whitespace-pre-wrap');
-        const factor = london ? 1.2 : southEast ? 1.1 : 1;
-        const adjusted = range?.map(amount => Math.round(amount * factor / 5) * 5);
-        const area = london ? 'London' : southEast ? 'South East' : outward ? 'regional UK' : 'UK baseline; add a postcode';
-        baseRange = range;
-        lastArea = area;
-        rate.textContent = adjusted ? `£${adjusted[0]} – £${adjusted[1]} (${area}; small-job guide)` : 'Describe the work to identify a guide range.';
-        comparison.textContent = guideNote;
-        if (quoteText) {
-          const explicit = quoteText.match(/(?:total|quote|price|amount)(?:\s+(?:including|inc\.?|with)\s+VAT)?\s*[:=–-]?\s*£?\s*([\d,]+(?:\.\d{1,2})?)/i);
-          const amounts = [...quoteText.matchAll(/£\s*([\d,]+(?:\.\d{1,2})?)/g)];
-          const amount = explicit ? Number(explicit[1].replace(/,/g, '')) : amounts.length === 1 ? Number(amounts[0][1].replace(/,/g, '')) : null;
-          if (amount !== null && adjusted) {
-            const verdict = amount < adjusted[0] ? 'below' : amount > adjusted[1] ? 'above' : 'within';
-            comparison.textContent = `Your £${amount.toLocaleString('en-GB')} quote is ${verdict} this illustrative range. This does not establish whether it is fair: check scope, materials, VAT and qualifications. Larger jobs and installations need a tailored quote.`;
-          } else comparison.textContent = 'Include one clear total in pounds and describe the work to compare it. Multiple prices? Label the final amount “Total: £…”. ' + guideNote;
-        }
+      const ranges = { Heating: [180, 290], Plumbing: [95, 140], Electrical: [85, 135], Carpentry: [90, 160], Painting: [150, 250], Gardening: [80, 150] };
+
+      function readBrief() {
+        const job = jobField.value.trim();
+        const trade = tradeField.value || guessTrade(job);
+        const postcode = postcodeField.value.trim().toUpperCase().replace(/\s+/g, ' ');
+        const outward = postcode.split(' ')[0];
+        const letters = outward.match(/^[A-Z]{1,2}/)?.[0] || '';
+        const london = /^(EC|WC|E|N|NW|SE|SW|W)$/.test(letters);
+        const southEast = /^(HP|AL|BN|BR|CM|CR|CT|DA|EN|GU|HA|IG|KT|LU|ME|MK|OX|PO|RG|RH|RM|SG|SL|SM|SO|SS|TN|TW|UB|WD)$/.test(letters);
+        const area = london ? 'London' : southEast ? 'South East' : letters ? 'regional UK' : '';
+        const range = /boiler/i.test(job) ? ranges.Heating : ranges[trade] || null;
+        const place = towns[outward] || area;
+        return { job, trade, postcode, range, area, london, southEast, location: postcode ? (place ? `${postcode} · ${place}` : postcode) : '' };
       }
-      toggle.addEventListener('click', event => {
+
+      function updateSlip() {
+        const brief = readBrief();
+        document.getElementById('job-count').textContent = `${jobField.value.length} character${jobField.value.length === 1 ? '' : 's'}`;
+        document.getElementById('slip-summary').textContent = brief.job || 'Describe your job to see your live summary here.';
+        document.getElementById('slip-location').textContent = brief.location || 'Add a postcode';
+        document.getElementById('slip-rate').textContent = brief.range ? `£${brief.range[0]} – £${brief.range[1]}` : 'Describe the work to see a guide range.';
+        document.getElementById('slip-area-note').textContent = brief.range && (brief.london || brief.southEast)
+          ? `${brief.area} jobs often run ${brief.london ? 'around 20%' : 'around 10%'} higher.`
+          : '';
+        document.getElementById('slip-status').textContent = 'Ready for a better conversation.';
+        formError.classList.add('hidden');
+      }
+
+      [jobField, tradeField, postcodeField].forEach(field => field.addEventListener('input', updateSlip));
+
+      const startWith = text => {
+        if (text) jobField.value = text;
+        updateSlip();
+        document.getElementById('job-form').scrollIntoView({ behavior: 'smooth' });
+        jobField.focus({ preventScroll: true });
+      };
+      document.getElementById('quick-start').addEventListener('submit', event => {
         event.preventDefault();
-        panel.hidden = !panel.hidden;
-        toggle.setAttribute('aria-expanded', String(!panel.hidden));
-        update();
-        if (!panel.hidden) quote.focus();
+        startWith(document.getElementById('quick-job').value.trim());
       });
-      [job, postcode, quote].forEach(field => field.addEventListener('input', update));
-      document.querySelectorAll('[data-trade], [data-guide-example]').forEach(button => button.addEventListener('click', () => queueMicrotask(update)));
-      form.addEventListener('submit', event => {
+      document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => startWith(button.dataset.example)));
+
+      const showError = (message, field) => {
+        formError.textContent = message;
+        formError.classList.remove('hidden');
+        field.setAttribute('aria-invalid', 'true');
+        field.focus();
+      };
+      [jobField, postcodeField].forEach(field => field.addEventListener('input', () => field.removeAttribute('aria-invalid')));
+
+      briefForm.addEventListener('submit', event => {
         event.preventDefault();
-        event.stopImmediatePropagation();
-        update();
-        if (!form.reportValidity()) return;
-        const onlyPrompt = [...document.querySelectorAll('[data-prompt]')].some(button => button.dataset.prompt.trim() === job.value.trim());
-        if (job.value.trim().length < 10 || onlyPrompt) {
-          job.setCustomValidity('Please describe the work you need help with.');
-          job.reportValidity();
-          return;
-        }
-        const code = postcode.value.trim().toUpperCase();
-        if (!/^(?:GIR\s?0AA|[A-Z]{1,2}\d[A-Z\d]?(?:\s?\d[A-Z]{2})?)$/i.test(code)) {
-          postcode.setCustomValidity('Enter a UK postcode or outward code, for example HP13, SW1A or M1.');
-          postcode.reportValidity();
-          return;
-        }
-        brief = `HOBWELL / JOB SLIP NO. 001\n\nLocation: ${code}\n\n${summary.textContent}\n\nTypical guide: ${rate.textContent}\n\n${comparison.textContent}\n\nLocal availability: not verified; confirm directly with a tradesperson.\nNothing has been booked or sent.`;
-        ready.textContent = 'READY / JOB SLIP NO. 001';
-        hint.textContent = 'Your brief is ready. Nothing posted or booked.';
-        copy.disabled = false;
-        const payload = {
-          job: job.value.trim(),
-          postcode: code,
-          trade: typeof selectedTrade !== 'undefined' && selectedTrade !== 'Not specified' ? selectedTrade : guessTrade(job.value),
-          range: baseRange,
-          area: lastArea,
-          comparison: comparison.textContent,
-          createdAt: Date.now()
-        };
+        const brief = readBrief();
+        if (brief.job.length < 10) return showError('Tell us a little more about the job, at least 10 characters.', jobField);
+        if (!postcodePattern.test(brief.postcode)) return showError('Enter a UK postcode or the first part of one, for example HP13, SW1A or M1.', postcodeField);
         try {
-          sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify(payload));
+          sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({
+            job: brief.job,
+            postcode: brief.postcode,
+            trade: brief.trade || 'Not specified',
+            range: brief.range,
+            area: brief.area,
+            createdAt: Date.now()
+          }));
           sessionStorage.removeItem('hobwell-brief-draft-v1');
         } catch {}
+        document.getElementById('slip-status').textContent = 'Opening your brief…';
         window.location.href = '/brief';
-      }, true);
-      postcode.addEventListener('input', () => postcode.setCustomValidity(''));
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(brief);
-          ready.textContent = 'Copied. Ready to share.';
-        } catch {
-          const fallback = document.createElement('textarea');
-          fallback.value = brief;
-          fallback.className = 'mt-2 block w-full rounded-sm border border-[#19291F]/20 bg-[#FFFDF8] p-3 text-xs';
-          fallback.setAttribute('aria-label', 'Select and copy your prepared brief');
-          hint.replaceChildren(document.createTextNode('Select and copy your brief below.'), fallback);
-          fallback.focus();
-          fallback.select();
-        }
       });
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: node => node.parentElement.closest('script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
-      while (walker.nextNode()) walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace(/Goodhands/g, 'Hobwell').replace(/goodhands/g, 'hobwell');
-      update();
-      })();
+
+      document.querySelectorAll('[data-contribute]').forEach(button => button.addEventListener('click', () => {
+        openModal('Add to the picture', `
+          <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">What happened matters.</h2>
+          <p class="mt-3 text-base leading-relaxed text-[#818b75]">Start with a first-hand experience. Keep it specific, fair, and free of private information.</p>
+          <form id="experience-form" class="mt-6 space-y-5">
+            <div>
+              <label for="business-name" class="mb-2 block text-sm font-medium">Business name</label>
+              <input required maxlength="100" id="business-name" placeholder="Who did the work?" class="w-full rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]">
+            </div>
+            <div>
+              <label for="experience" class="mb-2 block text-sm font-medium">Your experience</label>
+              <textarea required minlength="25" maxlength="2000" id="experience" rows="5" placeholder="What was agreed? What happened? Was it put right?" class="w-full resize-y rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]"></textarea>
+              <p class="mt-2 text-xs text-[#929c85]">At least 25 characters. Don’t include addresses or contact details.</p>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-xl bg-[#edf1e5] p-4 text-xs leading-relaxed text-[#78876b]">
+              <i data-lucide="lock-keyhole" class="mt-0.5 h-4 w-4 shrink-0"></i>
+              This is a concept preview. Nothing is sent, saved, verified, or published. Your text stays in this page only.
+            </div>
+            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#183a2e]">Preview your experience <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+          </form>
+        `);
+
+        document.getElementById('experience-form').addEventListener('submit', event => {
+          event.preventDefault();
+          const business = document.getElementById('business-name').value;
+          const experience = document.getElementById('experience').value;
+          modalContent.innerHTML = `
+            <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#e7efdb]"><i data-lucide="file-check-2" class="h-6 w-6 text-[#728b57]"></i></span>
+            <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">Your experience, in your words.</h2>
+            <p id="preview-business" class="mt-5 text-sm font-medium"></p>
+            <p id="preview-experience" class="mt-3 whitespace-pre-wrap break-words rounded-xl border border-[#e1e6d8] bg-white p-5 text-base leading-relaxed text-[#7b856e]"></p>
+            <p class="mt-5 text-sm leading-relaxed text-[#8a947e]">Preview only. In a live service, the next step would be evidence, privacy checks, and a fair opportunity for the business to respond.</p>
+            <button id="done-preview" class="mt-6 w-full rounded-xl bg-[#244b3e] py-3 text-sm text-white">Done — nothing published</button>
+          `;
+          document.getElementById('preview-business').textContent = business;
+          document.getElementById('preview-experience').textContent = experience;
+          document.getElementById('done-preview').addEventListener('click', closeModal);
+          icons();
+        });
+      }));
+
+      document.getElementById('principles-button').addEventListener('click', () => {
+        openModal('The standard', `
+          <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">Visibility with responsibility.</h2>
+          <div class="mt-6 space-y-5 text-sm leading-relaxed text-[#7b866e]">
+            <div><h3 class="mb-1 font-medium text-[#354b38]">First-hand, not hearsay.</h3><p>Records should describe a specific working relationship and distinguish personal accounts from supported facts.</p></div>
+            <div><h3 class="mb-1 font-medium text-[#354b38]">Evidence is not an endorsement.</h3><p>An invoice can support that a job took place. It cannot prove every claim. Evidence labels must explain the difference.</p></div>
+            <div><h3 class="mb-1 font-medium text-[#354b38]">A fair opportunity to respond.</h3><p>Businesses should be notified, able to reply without paying, and able to dispute errors. Silence is not an admission.</p></div>
+            <div><h3 class="mb-1 font-medium text-[#354b38]">Private details stay private.</h3><p>Personal information and sensitive documents should not appear in public records. Publication requires privacy and abuse checks.</p></div>
+            <div><h3 class="mb-1 font-medium text-[#354b38]">Progress stays visible.</h3><p>Corrections, resolutions, and appeals belong alongside the original account. No payment should remove a legitimate record.</p></div>
+          </div>
+          <p class="mt-6 border-t border-[#e0e5d7] pt-4 text-xs text-[#939c86]">These are proposed principles for this concept, not a claim that a live moderation service exists.</p>
+        `);
+      });
     </script>
+    <!-- Good work becomes the expectation when everyone can see how it happens. -->
   
 </body></html>
