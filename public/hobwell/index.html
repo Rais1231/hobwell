@@ -9,8 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
   </head>
 
   <body class="bg-[#faf9f5] font-['DM_Sans'] text-base text-[#263e34] antialiased selection:bg-[#d9e8b8]">
@@ -158,7 +159,7 @@
 
             <div class="overflow-hidden rounded-2xl border border-[#e0e3d8] bg-white shadow-sm">
               <div class="relative h-56 overflow-hidden sm:h-64">
-                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A carefully finished, light-filled living room with natural materials" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
+                <img src="/hobwell/img/oak-and-form.webp" alt="A carefully finished, light-filled living room with natural materials" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"></div>
                 <span class="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs text-[#3b4c3c]">
                   <iconify-icon icon="solar:map-point-linear" width="14" aria-hidden="true"></iconify-icon>
@@ -475,9 +476,10 @@
                 <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="shrink-0 transition group-open:rotate-180" aria-hidden="true"></iconify-icon>
               </summary>
               <p class="mt-3 pr-6 text-sm leading-relaxed text-[#67715E]">
-                You’ll see a private preview on this page. Nothing is sent,
-                saved, verified, or published. Avoid including personal
-                information, addresses, or contact details.
+                You choose the business, then write a private draft on its
+                work record. It stays in your browser tab only. Nothing is
+                sent, verified or published. Avoid including personal
+                information, addresses or contact details.
               </p>
               <button type="button" data-contribute-preview="" class="mt-4 inline-flex items-center gap-2 border-b border-[#72855e] pb-1 text-sm text-[#3c513e]">
                 Try the experience preview
@@ -542,7 +544,7 @@
       const icon = (name, size = 16) => `<iconify-icon icon="solar:${name}-linear" width="${size}" aria-hidden="true"></iconify-icon>`;
       const records = [
         {
-          name: 'Northline Plumbing', category: 'kept', trade: 'Plumbing', date: '12 Jun',
+          name: 'Northline Plumbing', slug: 'northline-plumbing', category: 'kept', trade: 'Plumbing', date: '12 Jun',
           badge: 'Promise kept', badgeIcon: 'check-read', icon: 'wrench',
           badgeStyle: 'bg-[#edf3e6] text-[#607549]', iconStyle: 'bg-[#eff2eb] text-[#617356]',
           quote: 'Explained the fix before picking up a tool.',
@@ -555,7 +557,7 @@
           response: 'No business response included in this example.'
         },
         {
-          name: 'Bright Electrical', category: 'resolved', trade: 'Electrical', date: '10 Jun',
+          name: 'Bright Electrical', slug: 'bright-electrical', category: 'resolved', trade: 'Electrical', date: '10 Jun',
           badge: 'Put right', badgeIcon: 'restart', icon: 'bolt',
           badgeStyle: 'bg-[#edf0e8] text-[#637458]', iconStyle: 'bg-[#f4eedf] text-[#7E6C42]',
           quote: 'It wasn’t right. They came back and made it right.',
@@ -568,8 +570,8 @@
           response: '“We replaced the faulty fitting and checked the circuit. The follow-up visit was covered by the original job.”'
         },
         {
-          name: 'Common Ground', category: 'open', trade: 'Joinery', date: '09 Jun',
-          badge: 'Awaiting response', badgeIcon: 'clock-circle', icon: 'hammer',
+          name: 'Common Ground', slug: 'common-ground', category: 'open', trade: 'Joinery', date: '09 Jun',
+          badge: 'Awaiting response', badgeIcon: 'clock-circle', icon: 'ruler-pen',
           badgeStyle: 'bg-[#faf0df] text-[#866941]', iconStyle: 'bg-[#f2ede7] text-[#7C6C5B]',
           quote: 'Good shelves. Still waiting on the finishing touches.',
           summary: 'The main work is done. A customer-reported snag is still awaiting a response.',
@@ -584,6 +586,7 @@
 
       const oakRecord = {
         name: 'Oak & Form',
+        slug: 'oak-and-form',
         title: 'The small details are part of the job.',
         body: 'The final invoice matched the agreed scope. When a material delivery slipped, the customer received an updated plan. A door needed adjusting after completion, and the team returned without an additional charge.',
         status: 'Resolved · both parties confirmed',
@@ -653,6 +656,9 @@
             </div>
             <h3 class="mb-2 mt-6 text-sm">The business response</h3>
             <p class="border-l-2 border-[#ccd7bb] pl-4 text-sm leading-relaxed text-[#697161]">${record.response}</p>
+            <a href="/experiences${record.slug === 'oak-and-form' ? '' : `?business=${record.slug}`}" class="mt-7 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244b3e] px-5 py-3.5 text-sm text-white transition hover:bg-[#183a2e]">
+              See the full work record ${icon('arrow-right')}
+            </a>
             <p class="mt-7 border-t border-[#e2e6d9] pt-4 text-xs leading-relaxed text-[#6A7060]">Demo only. All names, events, dates and evidence descriptions in this record are fictional. No actual documents have been uploaded or verified.</p>
           `);
         });
@@ -710,55 +716,21 @@
       });
 
       document.querySelectorAll('[data-contribute]').forEach(button => button.addEventListener('click', () => {
+        const choices = [oakRecord, ...records].map(record => `
+          <li>
+            <a href="/experiences?${record.slug === 'oak-and-form' ? '' : `business=${record.slug}&`}write=1" class="flex items-center justify-between gap-3 rounded-xl border border-[#e0e3d8] bg-white px-4 py-3.5 text-base transition hover:border-[#8d9b66] hover:bg-[#f5f6ef]">
+              <span>${record.name}</span>${icon('arrow-right')}
+            </a>
+          </li>`).join('');
         openModal('Add to the picture', `
           <h2 class="font-['Manrope'] text-3xl font-normal tracking-tight">What happened matters.</h2>
-          <p class="mt-3 text-base leading-relaxed text-[#68715F]">Start with a first-hand experience. Keep it specific, fair, and free of private information.</p>
-          <form id="experience-form" class="mt-6 space-y-5">
-            <div>
-              <label for="business-name" class="mb-2 block text-sm">Business name</label>
-              <input required maxlength="100" id="business-name" placeholder="Who did the work?" class="w-full rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]">
-            </div>
-            <div>
-              <label for="experience" class="mb-2 block text-sm">Your experience</label>
-              <textarea required minlength="25" maxlength="2000" id="experience" rows="5" aria-describedby="experience-help" placeholder="What was agreed? What happened? Was it put right?" class="w-full resize-y rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]"></textarea>
-              <p id="experience-help" class="mt-2 text-xs text-[#697060]">At least 25 characters. Don’t include addresses or contact details.</p>
-            </div>
-            <div class="flex items-start gap-2.5 rounded-xl bg-[#edf1e5] p-4 text-xs leading-relaxed text-[#65715A]">
-              <span class="mt-0.5 flex shrink-0">${icon('lock-keyhole', 16)}</span>
-              This is a concept preview. Nothing is sent, saved, verified, or published. Your text stays in this page only.
-            </div>
-            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-5 py-3.5 text-sm text-white transition hover:bg-[#183a2e]">
-              Preview your experience ${icon('arrow-right')}
-            </button>
-          </form>
+          <p class="mt-3 text-base leading-relaxed text-[#68715F]">Start with a first-hand experience. Choose the business you worked with, and we’ll open its experience form.</p>
+          <ul class="mt-6 space-y-2.5" aria-label="Example businesses">${choices}</ul>
+          <div class="mt-5 flex items-start gap-2.5 rounded-xl bg-[#edf1e5] p-4 text-xs leading-relaxed text-[#65715A]">
+            <span class="mt-0.5 flex shrink-0">${icon('lock-keyhole', 16)}</span>
+            These are example businesses in a concept preview. Nothing you write is sent, verified or published.
+          </div>
         `);
-
-        const form = document.getElementById('experience-form');
-        form.addEventListener('submit', event => {
-          event.preventDefault();
-          const businessField = document.getElementById('business-name');
-          const experienceField = document.getElementById('experience');
-          businessField.setCustomValidity(businessField.value.trim() ? '' : 'Please enter a business name.');
-          experienceField.setCustomValidity(experienceField.value.trim().length >= 25 ? '' : 'Please write at least 25 characters.');
-          if (!form.reportValidity()) return;
-          const business = businessField.value.trim();
-          const experience = experienceField.value.trim();
-
-          modalContent.innerHTML = `
-            <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#e7efdb] text-[#607549]">${icon('document-add', 24)}</span>
-            <h2 id="preview-title" tabindex="-1" class="font-['Manrope'] text-3xl font-normal tracking-tight outline-none">Your experience, in your words.</h2>
-            <p id="preview-business" class="mt-5 break-words text-sm"></p>
-            <p id="preview-experience" class="mt-3 whitespace-pre-wrap break-words rounded-xl border border-[#e1e6d8] bg-white p-5 text-base leading-relaxed text-[#69715D]"></p>
-            <p class="mt-5 text-sm leading-relaxed text-[#697060]">Preview only. In a live service, the next step would be evidence, privacy checks, and a fair opportunity for the business to respond.</p>
-            <button id="done-preview" class="mt-6 w-full rounded-xl bg-[#244b3e] py-3 text-sm text-white">Done — nothing published</button>
-          `;
-          document.getElementById('preview-business').textContent = business;
-          document.getElementById('preview-experience').textContent = experience;
-          document.getElementById('done-preview').addEventListener('click', closeModal);
-          modal.scrollTop = 0;
-          document.getElementById('preview-title').focus();
-        });
-        form.addEventListener('input', event => event.target.setCustomValidity?.(''));
       }));
 
       document.getElementById('principles-button').addEventListener('click', () => {

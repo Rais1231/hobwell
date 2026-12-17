@@ -9,9 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <script src="/hobwell/vendor/lucide.min.js"></script>
+    <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
   </head>
 
   <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#293E35] antialiased selection:bg-[#DDE6C9]">
@@ -93,7 +94,7 @@
 
       <section data-reveal="" aria-labelledby="business-title" class="group overflow-hidden rounded-[1.75rem] border border-[#DDE2D4] bg-[#F3F5EE] shadow-[0_12px_40px_-32px_#40523D50]">
         <div id="cover" class="relative h-56 overflow-hidden sm:h-72 lg:h-80">
-          <img id="cover-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=2000&amp;q=90" alt="A light-filled living room with warm timber furniture, natural textures and carefully finished details" width="2000" height="1000" fetchpriority="high" class="h-full w-full scale-110 object-cover object-[center_57%] will-change-transform motion-reduce:transform-none">
+          <img id="cover-image" src="/hobwell/img/oak-and-form.webp" alt="A light-filled living room with warm timber furniture, natural textures and carefully finished details" width="1344" height="756" fetchpriority="high" class="h-full w-full scale-110 object-cover object-[center_57%] will-change-transform motion-reduce:transform-none">
           <div class="absolute inset-0 bg-gradient-to-t from-[#182D22]/25 via-transparent to-transparent"></div>
           <span class="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#FAF9F6]/90 px-3 py-1.5 text-xs text-[#52604B] backdrop-blur-md">
             <i data-lucide="image" class="h-3.5 w-3.5"></i>
@@ -112,9 +113,9 @@
                 <h1 id="business-title" class="text-4xl font-normal tracking-tight sm:text-5xl">
                   Oak &amp; Form
                 </h1>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DEE6CF] bg-[#EAF0DF] px-3 py-1.5 text-xs text-[#63744D]">
+                <span id="business-badge" class="inline-flex items-center gap-1.5 rounded-full border border-[#DEE6CF] bg-[#EAF0DF] px-3 py-1.5 text-xs text-[#63744D]">
                   <span class="h-1.5 w-1.5 rounded-full bg-[#8FA676]"></span>
-                  Business has responded
+                  <span id="business-badge-text">Business has responded</span>
                 </span>
               </div>
               <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#6A7062]">
@@ -123,13 +124,13 @@
               </p>
               <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#6A7062]">
                 <span class="flex items-center gap-2">
-                  <i data-lucide="hammer" class="h-4 w-4 text-[#929E73]"></i>
-                  Home renovation &amp; joinery
+                  <i id="business-trade-icon" data-lucide="hammer" class="h-4 w-4 text-[#929E73]"></i>
+                  <span id="business-trade">Home renovation &amp; joinery</span>
                 </span>
                 <span class="hidden h-3 w-px bg-[#D9DFCF] sm:block"></span>
                 <span class="flex items-center gap-2">
                   <i data-lucide="map-pin" class="h-4 w-4 text-[#929E73]"></i>
-                  Bristol &amp; surrounding areas
+                  <span id="business-area">Bristol &amp; surrounding areas</span>
                 </span>
               </div>
             </div>
@@ -155,6 +156,14 @@
         </p>
       </div>
 
+      <nav data-reveal="" aria-label="Other example work records" class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span class="mr-1 text-sm text-[#6A7062]">More work records</span>
+        <a data-business-link="oak-and-form" href="/experiences" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4F5E4A] transition hover:border-[#929E73] hover:bg-[#F0F2E9]">Oak &amp; Form</a>
+        <a data-business-link="northline-plumbing" href="/experiences?business=northline-plumbing" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4F5E4A] transition hover:border-[#929E73] hover:bg-[#F0F2E9]">Northline Plumbing</a>
+        <a data-business-link="bright-electrical" href="/experiences?business=bright-electrical" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4F5E4A] transition hover:border-[#929E73] hover:bg-[#F0F2E9]">Bright Electrical</a>
+        <a data-business-link="common-ground" href="/experiences?business=common-ground" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4F5E4A] transition hover:border-[#929E73] hover:bg-[#F0F2E9]">Common Ground</a>
+      </nav>
+
       <div class="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
         <div class="min-w-0">
           <div data-reveal="" class="flex items-center justify-between gap-4 border-b border-[#DDE2D6]">
@@ -167,7 +176,7 @@
               </button>
               <span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute bottom-[-1px] left-0 h-px bg-[#244B3D] transition-all duration-500 motion-reduce:transition-none"></span>
             </div>
-            <span class="hidden text-xs text-[#6C7063] sm:block">
+            <span id="record-updated" class="hidden text-xs text-[#6C7063] sm:block">
               Updated 14 June
             </span>
           </div>
@@ -190,7 +199,7 @@
               </p>
             </div>
 
-            <div data-reveal="" role="group" aria-label="Filter experiences" class="mb-6 flex flex-wrap gap-2">
+            <div id="filter-group" data-reveal="" role="group" aria-label="Filter experiences" class="mb-6 flex flex-wrap gap-2">
               <button data-filter="all" aria-pressed="true" class="rounded-full border border-[#244B3D] bg-[#244B3D] px-4 py-2.5 text-sm text-white transition duration-300">
                 All experiences
                 <span class="ml-1.5 opacity-60">2</span>
@@ -357,7 +366,7 @@
               </article>
             </div>
 
-            <p data-reveal="" class="mt-6 flex items-start gap-2.5 text-sm leading-relaxed text-[#6C6F65]">
+            <p id="record-footnote" data-reveal="" class="mt-6 flex items-start gap-2.5 text-sm leading-relaxed text-[#6C6F65]">
               <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
               Two experiences are a starting point, not the whole story.
               Individual records do not establish a pattern or guarantee future
@@ -370,10 +379,10 @@
               <span class="h-px w-5 bg-[#929E73]"></span>
               Behind the work
             </p>
-            <h2 class="mt-3 text-3xl font-normal tracking-tight">
+            <h2 id="about-heading" class="mt-3 text-3xl font-normal tracking-tight">
               Thoughtful spaces. Carefully finished.
             </h2>
-            <p class="mt-4 text-lg leading-relaxed text-[#6A7062]">
+            <p id="about-text" class="mt-4 text-lg leading-relaxed text-[#6A7062]">
               Oak &amp; Form is an illustrative Bristol-based renovation and
               joinery business. This example shows how customer experiences and
               business responses can sit together, without reducing the whole
@@ -383,7 +392,7 @@
               <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
                 <i data-lucide="hammer" class="h-6 w-6 text-[#87946A]"></i>
                 <h3 class="mt-4 text-lg font-medium">The kind of work</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#6A7062]">
+                <p id="about-work" class="mt-2 text-base leading-relaxed text-[#6A7062]">
                   Home renovations, bespoke joinery, built-in shelving and
                   finishing details.
                 </p>
@@ -391,7 +400,7 @@
               <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
                 <i data-lucide="map-pin" class="h-6 w-6 text-[#87946A]"></i>
                 <h3 class="mt-4 text-lg font-medium">The local area</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#6A7062]">
+                <p id="about-area" class="mt-2 text-base leading-relaxed text-[#6A7062]">
                   Bristol and surrounding areas. All business details on this
                   page are examples.
                 </p>
@@ -409,7 +418,7 @@
             <p class="mt-2 text-sm leading-relaxed text-[#69705F]">
               No stars. No score. Just what’s in the record.
             </p>
-            <dl class="mt-6 divide-y divide-[#DCE2D1] text-base text-[#69725E]">
+            <dl id="record-counts" class="mt-6 divide-y divide-[#DCE2D1] text-base text-[#69725E]">
               <div class="flex items-center justify-between py-4">
                 <dt>Shared experiences</dt>
                 <dd data-count="2" class="tabular-nums text-[#40523A]">2</dd>
@@ -578,7 +587,7 @@
             Every detail adds to the picture.
           </h2>
           <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#6A7161]">
-            Write about your own experience with Oak &amp; Form. This is a demo:
+            Write about your own experience with <span data-business-name="">Oak &amp; Form</span>. This is a demo:
             your draft stays in this tab and is never published or sent.
           </p>
         </div>
@@ -671,7 +680,7 @@
                 <i data-lucide="quote" class="h-5 w-5 text-[#B2BE9F]"></i>
               </div>
               <p class="mt-5 text-xs uppercase tracking-widest text-[#6A7060]">
-                Oak &amp; Form / Your experience
+                <span data-business-name="">Oak &amp; Form</span> / Your experience
               </p>
               <span id="preview-outcome" class="mt-4 inline-flex rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#637351]">
                 Promise kept
@@ -743,6 +752,189 @@
       </p>
     </dialog>
 
+    <script>
+      (() => {
+        const outcomeBadge = {
+          promise: ['badge-check', 'Promise kept', 'bg-[#EDF2E5] text-[#637351]'],
+          resolved: ['shield-check', 'Put right · both parties confirmed', 'bg-[#EDF2E5] text-[#637351]'],
+          open: ['clock-3', 'Still open · awaiting a response', 'bg-[#FAF0DF] text-[#866941]']
+        };
+        const filterLabels = { promise: 'Promises kept', resolved: 'Put right', open: 'Still open' };
+        const businesses = {
+          'northline-plumbing': {
+            name: 'Northline Plumbing', monogram: 'np', image: 'northline-plumbing',
+            alt: 'A tidy kitchen sink with a brushed steel mixer tap and neat new pipework in the cupboard below',
+            badge: 'Evidence described', trade: 'Plumbing &amp; heating repairs', tradeIcon: 'wrench', area: 'Bristol &amp; North Somerset',
+            updated: 'Updated 12 June',
+            aboutHeading: 'Small repairs. Clearly explained.',
+            aboutText: 'Northline Plumbing is an illustrative Bristol plumbing business. Its record shows how a clear explanation and a price that holds can matter as much as the repair itself.',
+            aboutWork: 'Taps, leaks, valves, boiler pressure and everyday plumbing repairs.',
+            aboutArea: 'Bristol and North Somerset. All business details on this page are examples.',
+            experiences: [
+              { outcome: 'promise', date: '2026-06-12', label: '12 Jun', quote: 'Explained the fix before picking up a tool.',
+                body: 'Our kitchen tap had been dripping for weeks. The plumber explained what was worn and what the repair would cost before starting, fixed it on the first visit, and the invoice matched the quote.',
+                initials: 'RK', person: 'R. K.', place: 'Horfield, Bristol',
+                timeline: [['done', 'Repair and price explained before work began', '12 Jun'], ['done', 'Cartridge and washer replaced on the first visit', '12 Jun'], ['done', 'Final invoice matched the quote', '12 Jun']],
+                evidenceLabel: 'Itemised invoice &amp; completion photo described',
+                evidence: 'This illustrative account describes an itemised invoice and a photo of the finished repair. They support the repair account, not a wider guarantee of service. No actual documents have been uploaded or independently verified.',
+                footer: 'No business response is included in this example.' },
+              { outcome: 'promise', date: '2026-05-30', label: '30 May', quote: 'They arrived when they said they would.',
+                body: 'Our boiler pressure kept dropping. We were given a two-hour arrival window, they arrived inside it, found a weeping valve and confirmed the price before replacing the part.',
+                initials: 'SB', person: 'S. B.', place: 'Southville, Bristol',
+                evidenceLabel: 'Booking message &amp; invoice described',
+                evidence: 'This illustrative account describes a booking message with an arrival window and an invoice for the replacement valve. No actual documents have been uploaded or independently verified.' }
+            ]
+          },
+          'bright-electrical': {
+            name: 'Bright Electrical', monogram: 'be', image: 'bright-electrical',
+            alt: 'A calm hallway with newly fitted brass light switches and a neatly labelled consumer unit',
+            badge: 'Business has responded', trade: 'Domestic electrical work', tradeIcon: 'zap', area: 'Bristol &amp; Bath',
+            updated: 'Updated 10 June',
+            aboutHeading: 'When it isn’t right, come back.',
+            aboutText: 'Bright Electrical is an illustrative Bristol electrical business. Its record shows how a problem after installation, and the return visit that fixed it, can sit side by side.',
+            aboutWork: 'Lighting, extra sockets, fittings, fault finding and small rewiring jobs.',
+            aboutArea: 'Bristol and Bath. All business details on this page are examples.',
+            experiences: [
+              { outcome: 'resolved', date: '2026-06-10', label: '10 Jun', quote: 'It wasn’t right. They came back and made it right.',
+                body: 'A newly installed pendant light began flickering a couple of days later. We reported it, and the electrician returned within two days to replace the fitting at no additional charge.',
+                initials: 'DM', person: 'D. M.', place: 'Clifton, Bristol',
+                timeline: [['done', 'New pendant fitting installed', '06 Jun'], ['pending', 'Customer reported flickering', '08 Jun'], ['done', 'Fitting replaced at no extra charge', '10 Jun']],
+                evidenceLabel: 'Original invoice &amp; follow-up messages described',
+                evidence: 'This illustrative account describes the original invoice, messages reporting the fault and confirmation of the return visit. No actual documents have been uploaded or independently verified.',
+                response: { date: '2026-06-10', label: '10 Jun', text: '“We replaced the faulty fitting and checked the circuit. The follow-up visit was covered by the original job.”' },
+                footer: 'The issue remains part of the record. So does the resolution.' },
+              { outcome: 'promise', date: '2026-05-22', label: '22 May', quote: 'Clear about what was and wasn’t included.',
+                body: 'We asked for two extra sockets in a home office. The quote listed the sockets, the cable route and the making good, and said plastering wasn’t included. That’s exactly how it went.',
+                initials: 'HT', person: 'H. T.', place: 'Bishopston, Bristol',
+                evidenceLabel: 'Written quote described',
+                evidence: 'This illustrative account describes a written quote that set out what was included and excluded. No actual documents have been uploaded or independently verified.' }
+            ]
+          },
+          'common-ground': {
+            name: 'Common Ground', monogram: 'cg', image: 'common-ground',
+            alt: 'A small garden with a new larch gate and fence panels beside a gravel path',
+            badge: 'Awaiting a response', badgeTone: 'open', trade: 'Joinery &amp; garden carpentry', tradeIcon: 'ruler', area: 'Bristol &amp; surrounding areas',
+            updated: 'Updated 9 June',
+            aboutHeading: 'Good work, with one loose end.',
+            aboutText: 'Common Ground is an illustrative Bristol joinery business. Its record shows an open snag alongside earlier finished work, because a fair picture includes what is still unresolved.',
+            aboutWork: 'Shelving, gates, fencing, garden structures and small joinery jobs.',
+            aboutArea: 'Bristol and surrounding areas. All business details on this page are examples.',
+            experiences: [
+              { outcome: 'open', date: '2026-06-09', label: '09 Jun', quote: 'Good shelves. Still waiting on the finishing touches.',
+                body: 'The alcove shelving was installed well and on time. Some trim around the edges was left unfinished, and we’re still waiting to hear when it will be completed.',
+                initials: 'LO', person: 'L. O.', place: 'Easton, Bristol',
+                timeline: [['done', 'Shelving installed', '02 Jun'], ['pending', 'Customer reported unfinished trim', '05 Jun'], ['pending', 'Awaiting a business response', '09 Jun']],
+                evidenceLabel: 'Customer description only',
+                evidence: 'This is one person’s illustrative account. The outstanding issue has not been independently verified, and no documents have been uploaded.',
+                awaiting: 'Awaiting a response. The absence of a response is not evidence of wrongdoing.',
+                footer: 'Open issues stay visible, and so will any response.' },
+              { outcome: 'promise', date: '2026-05-18', label: '18 May', quote: 'A gate that finally closes properly.',
+                body: 'They rebuilt our side gate and re-hung it on new posts. The price was agreed on the first visit and the job took the day they said it would.',
+                initials: 'PW', person: 'P. W.', place: 'St Werburghs, Bristol',
+                evidenceLabel: 'Agreed quote described',
+                evidence: 'This illustrative account describes an agreed quote for the gate and posts. No actual documents have been uploaded or independently verified.' }
+            ]
+          }
+        };
+
+        const slug = new URLSearchParams(location.search).get('business') || 'oak-and-form';
+        document.querySelectorAll('[data-business-link]').forEach(link => {
+          const current = link.dataset.businessLink === slug || (!Object.hasOwn(businesses, slug) && link.dataset.businessLink === 'oak-and-form');
+          if (current) {
+            link.setAttribute('aria-current', 'page');
+            link.className = 'rounded-full border border-[#244B3D] bg-[#244B3D] px-4 py-2 text-sm text-white';
+          }
+        });
+        if (!Object.hasOwn(businesses, slug)) return;
+
+        const b = businesses[slug];
+        const byId = id => document.getElementById(id);
+        const nameText = b.name;
+        document.title = `${nameText} — The work record · Hobwell`;
+        byId('business-title').textContent = nameText;
+        document.querySelector('[data-monogram]').textContent = b.monogram;
+        const cover = byId('cover-image');
+        cover.src = `/hobwell/img/${b.image}.webp`;
+        cover.alt = b.alt;
+        cover.classList.remove('object-[center_57%]');
+        byId('business-badge-text').textContent = b.badge;
+        if (b.badgeTone === 'open') byId('business-badge').className = 'inline-flex items-center gap-1.5 rounded-full border border-[#EFE2C8] bg-[#FAF0DF] px-3 py-1.5 text-xs text-[#866941]';
+        byId('business-trade').innerHTML = b.trade;
+        byId('business-trade-icon').setAttribute('data-lucide', b.tradeIcon);
+        byId('business-area').innerHTML = b.area;
+        byId('record-updated').textContent = b.updated;
+        byId('about-heading').textContent = b.aboutHeading;
+        byId('about-text').textContent = b.aboutText;
+        byId('about-work').textContent = b.aboutWork;
+        byId('about-area').textContent = b.aboutArea;
+        document.querySelectorAll('[data-business-name]').forEach(el => el.textContent = nameText);
+
+        const counts = { promise: 0, resolved: 0, open: 0 };
+        b.experiences.forEach(item => counts[item.outcome]++);
+        const chip = (value, label, count, active) => `<button data-filter="${value}" aria-pressed="${active}" class="rounded-full border ${active ? 'border-[#244B3D] bg-[#244B3D] text-white' : 'border-[#DDE2D5] bg-transparent text-[#6A7062] hover:border-[#A7B18F]'} px-4 py-2.5 text-sm transition duration-300">${label}<span class="ml-1.5 opacity-60">${count}</span></button>`;
+        byId('filter-group').innerHTML = chip('all', 'All experiences', b.experiences.length, true)
+          + Object.keys(filterLabels).filter(key => counts[key]).map(key => chip(key, filterLabels[key], counts[key], false)).join('');
+
+        const step = ([state, text, label]) => `
+          <li data-timeline-step="" class="relative flex items-start gap-3">
+            ${state === 'done'
+              ? '<span class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E4ECD8] text-[#63744D] ring-4 ring-[#F9FAF5]"><i data-lucide="check" class="h-3 w-3"></i></span>'
+              : '<span class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F2ECDE] text-[#796D4E] ring-4 ring-[#F9FAF5]"><span class="h-2 w-2 rounded-full border border-current"></span></span>'}
+            <span class="flex-1 text-base leading-snug text-[#68715D]">${text}</span>
+            <span class="pt-0.5 text-xs text-[#6B7063]">${label}</span>
+          </li>`;
+        const card = (item, index) => {
+          const [badgeIcon, badgeText, badgeStyle] = outcomeBadge[item.outcome];
+          const evidenceId = `evidence-${slug}-${index}`;
+          return `
+          <article data-reveal="" data-experience="${item.outcome}" data-hover-card="" class="relative isolate overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white transition-[border-color,box-shadow] duration-500 hover:border-[#B7C3A4] hover:shadow-[0_16px_45px_-32px_#59674870]">
+            <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs ${badgeStyle}"><i data-lucide="${badgeIcon}" class="h-3.5 w-3.5"></i>${badgeText}</span>
+                <time datetime="${item.date}" class="shrink-0 text-xs text-[#6A6F64]">${item.label}</time>
+              </div>
+              <h3 class="mt-5 text-2xl font-normal leading-snug tracking-tight sm:text-3xl">“${item.quote}”</h3>
+              <p class="mt-4 text-lg leading-relaxed text-[#6A7062]">${item.body}</p>
+              <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-[#6A6F64]">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F2E9] text-xs text-[#677158]">${item.initials}</span>
+                <span>Customer account: ${item.person}</span>
+                <span class="text-[#C5CCBA]" aria-hidden="true">·</span>
+                <span>${item.place}</span>
+              </div>
+              ${item.timeline ? `
+              <div class="mt-6 rounded-xl border border-[#E2E6DA] bg-[#F9FAF5] p-5">
+                <p class="text-xs uppercase tracking-widest text-[#696F60]">How it unfolded</p>
+                <ol class="relative mt-5 space-y-5">
+                  <span data-timeline-line="" aria-hidden="true" class="absolute bottom-2 left-2.5 top-2 w-px origin-top bg-[#D5DEC7]"></span>
+                  ${item.timeline.map(step).join('')}
+                </ol>
+              </div>` : ''}
+              <button data-evidence="${index}" aria-expanded="false" aria-controls="${evidenceId}" class="group mt-4 inline-flex items-center gap-2 text-sm text-[#68715C] transition hover:text-[#3F5E43]">
+                <i data-lucide="paperclip" class="h-4 w-4"></i>${item.evidenceLabel}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+              <div id="${evidenceId}" hidden="" class="mt-3 rounded-xl border border-[#E4E7DD] bg-[#F8F9F4] p-4 text-sm leading-relaxed text-[#6A7062]">${item.evidence}</div>
+              ${item.response ? `
+              <div class="mt-6 border-t border-[#E8EBE1] pt-5">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="inline-flex items-center gap-2 text-sm text-[#627259]">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EDF0E4] text-xs text-[#677158]">${b.monogram}</span>${nameText} responded
+                  </span>
+                  <time datetime="${item.response.date}" class="text-xs text-[#6B7063]">${item.response.label}</time>
+                </div>
+                <blockquote class="mt-3 border-l-2 border-[#E1E7D6] pl-4 text-base leading-relaxed text-[#6A7062]">${item.response.text}</blockquote>
+              </div>` : ''}
+              ${item.awaiting ? `<p class="mt-6 rounded-xl border border-[#EFE2C8] bg-[#FBF6EC] p-4 text-sm leading-relaxed text-[#75654A]">${item.awaiting}</p>` : ''}
+            </div>
+            ${item.footer ? `<div class="flex items-center gap-2 border-t border-[#E2E6DA] bg-[#F4F6EE] px-6 py-3 text-xs text-[#68715C] sm:px-7"><i data-lucide="history" class="h-3.5 w-3.5"></i>${item.footer}</div>` : ''}
+          </article>`;
+        };
+        byId('experience-list').innerHTML = b.experiences.map(card).join('');
+
+        const values = [b.experiences.length, b.experiences.length, counts.resolved, counts.open];
+        byId('record-counts').querySelectorAll('dd').forEach((dd, i) => dd.textContent = values[i]);
+      })();
+    </script>
     <script>
       const $ = id => document.getElementById(id);
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -944,7 +1136,7 @@
           const url = new URL(location.href);
           url.hash = '';
           if (navigator.share) {
-            await navigator.share({ title: 'Oak & Form — The work record', url: url.href });
+            await navigator.share({ title: `${$('business-title').textContent.trim()} — The work record`, url: url.href });
           } else {
             await navigator.clipboard.writeText(url.href);
             notify('Business record link copied.');
@@ -956,7 +1148,10 @@
 
       const writer = $('writer');
       const form = $('experience-form');
-      const storageKey = 'hobwell-experience-draft-v1';
+      const draftBusiness = new URLSearchParams(location.search).get('business');
+      const storageKey = ['northline-plumbing', 'bright-electrical', 'common-ground'].includes(draftBusiness)
+        ? `hobwell-experience-draft-v1:${draftBusiness}`
+        : 'hobwell-experience-draft-v1';
       const outcomes = { promise: 'Promise kept', resolved: 'Put right', open: 'Still open' };
       let writerOpener;
       let draftSaved = false;
@@ -1020,6 +1215,13 @@
         });
       });
 
+      const pageParams = new URLSearchParams(location.search);
+      if (pageParams.get('write') === '1') {
+        pageParams.delete('write');
+        history.replaceState(null, '', `${location.pathname}${pageParams.size ? `?${pageParams}` : ''}${location.hash}`);
+        document.querySelector('[data-open-writer]').click();
+      }
+
       async function closeDialog(dialog) {
         const animation = animate(dialog, [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(10px) scale(.985)' }], { duration: 180 });
         if (animation) await animation.finished.catch(() => {});
@@ -1069,7 +1271,7 @@
         const draft = values();
         const text = [
           'HOBWELL / PRIVATE EXPERIENCE DRAFT',
-          'Business: Oak & Form (illustrative example)',
+          `Business: ${$('business-title').textContent.trim()} (illustrative example)`,
           `Headline: ${draft.title.trim()}`,
           `Status: ${outcomes[draft.outcome]}`,
           draft.story.trim(),

@@ -5,8 +5,9 @@
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "npm run hobwell:assets && next build",
+    "start": "next start",
+    "hobwell:assets": "node scripts/build-hobwell-assets.mjs && tailwindcss -c tailwind.hobwell.config.cjs -o public/hobwell/vendor/hobwell.css --minify"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -22,11 +23,15 @@
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
+    "@iconify-json/solar": "^1.2.18",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "iconify-icon": "2.3.0",
+    "lucide": "0.469.0",
     "postcss": "^8.5",
+    "tailwind3": "npm:tailwindcss@3.4.17",
     "tailwindcss": "^4.3.3",
     "typescript": "5.7.3"
   }

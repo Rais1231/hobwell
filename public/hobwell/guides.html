@@ -9,9 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <script src="/hobwell/vendor/lucide.min.js"></script>
+    <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
   </head>
 
   <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#293E35] antialiased selection:bg-[#DDE6C9]">
@@ -44,6 +45,10 @@
           <a href="/guides" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8">The guides</a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
         </nav>
+        <button data-open-builder="" class="hidden items-center gap-5 rounded-full border border-[#D9DCD1] px-5 py-3 transition hover:border-[#929E73] hover:bg-[#F0F2E9] sm:inline-flex">
+          Start your brief
+          <i data-lucide="pencil" class="h-4 w-4"></i>
+        </button>
         <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] md:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
@@ -122,7 +127,7 @@
               </div>
               <div class="overflow-hidden rounded-2xl border border-[#E2E4D9] bg-white shadow-sm">
                 <div class="relative">
-                  <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" width="1000" height="650" fetchpriority="high" alt="A thoughtfully finished living room with warm wood, comfortable seating and natural light" class="h-56 w-full object-cover sm:h-64">
+                  <img src="/hobwell/img/oak-and-form.webp" width="1344" height="756" fetchpriority="high" alt="A thoughtfully finished living room with warm wood, comfortable seating and natural light" class="h-56 w-full object-cover sm:h-64">
                   <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#FAF9F6]/95 px-3 py-1.5 text-xs text-[#4F6052]">
                     <i data-lucide="house" class="h-3.5 w-3.5"></i>
                     A home that feels more you
