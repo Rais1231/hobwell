@@ -4,8 +4,7 @@ import { eq } from 'drizzle-orm'
 import { db, pool } from '@/lib/db'
 import { savedCompany } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-
-const firstName = (name: string) => name.trim().split(/\s+/)[0]?.replace(/[^\p{L}'-]/gu, '').slice(0, 30) || 'there'
+import { passwordChangedEmail, resetPasswordEmail, welcomeEmail, type RenderedEmail } from '@/lib/email-templates'
 
 const baseURL =
   process.env.BETTER_AUTH_URL ??
@@ -17,30 +16,7 @@ const baseURL =
 
 const siteLink = (path: string) => `${(baseURL ?? 'https://hobwell.co.uk').replace(/\/$/, '')}${path}`
 
-async function sendWelcome(user: { email: string; name: string }) {
-  await sendEmail({
-    to: user.email,
-    subject: 'Welcome to Hobwell',
-    text: `Hi ${firstName(user.name)},
-
-Welcome to Hobwell. Your account is ready.
-
-Here’s what you can do with it:
-
-• Check a business before you pay it. You’ll see what the official record says in seconds, then press Save to keep it on your list.
-  ${siteLink('/check')}
-
-• Use the free tools: check whether a quote is fair, make a home emergency card for the fridge, or write a firm letter when a job goes wrong.
-  ${siteLink('/tools')}
-
-• See your saved companies any time in your account.
-  ${siteLink('/account')}
-
-Questions, or something not working? Just reply to this email. A real person reads every one.
-
-Hobwell`,
-  })
-}
+const send = (to: string, email: RenderedEmail) => sendEmail({ to, ...email })
 
 export const auth = betterAuth({
   database: pool,
@@ -50,7 +26,7 @@ export const auth = betterAuth({
       create: {
         // A failed welcome email never blocks sign-up; sendEmail logs and returns false instead of throwing.
         after: async user => {
-          await sendWelcome(user)
+          await send(user.email, welcomeEmail(user, siteLink))
         },
       },
     },
@@ -64,18 +40,10 @@ export const auth = betterAuth({
     revokeSessionsOnPasswordReset: true,
     // The link carries a one-time token, so it is never logged.
     sendResetPassword: async ({ user, url }) => {
-      await sendEmail({
-        to: user.email,
-        subject: 'Reset your Hobwell password',
-        text: `Hi ${firstName(user.name)},\n\nSomeone asked to reset the password for your Hobwell account. If it was you, choose a new one here. The link works for an hour:\n\n${url}\n\nIf it wasn’t you, you can ignore this email. Your password won’t change.\n\nHobwell`,
-      })
+      await send(user.email, resetPasswordEmail(user, url, siteLink))
     },
     onPasswordReset: async ({ user }) => {
-      await sendEmail({
-        to: user.email,
-        subject: 'Your Hobwell password was changed',
-        text: `Hi ${firstName(user.name)},\n\nThe password for your Hobwell account has just been changed, and you’ve been signed out everywhere else.\n\nIf this wasn’t you, reply to this email straight away and we’ll help you secure your account.\n\nHobwell`,
-      })
+      await send(user.email, passwordChangedEmail(user, siteLink))
     },
   },
   user: {

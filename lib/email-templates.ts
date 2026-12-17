@@ -1,0 +1,166 @@
+// Branded HTML emails with a plain-text twin. Table layout and inline styles, because many mail apps ignore <style> and flexbox.
+
+export type RenderedEmail = { subject: string; html: string; text: string }
+
+const C = {
+  ink: '#263E34',
+  muted: '#5E6A5B',
+  deep: '#244B3D',
+  sage: '#929E73',
+  paper: '#FAF9F6',
+  surface: '#F0F3E9',
+  line: '#DDE2D5',
+  white: '#FFFFFF',
+}
+const FONT = "'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+const HEADING_FONT = "'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+
+const esc = (value: string) =>
+  value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] as string)
+
+export const firstName = (name: string) => name.trim().split(/\s+/)[0]?.replace(/[^\p{L}'-]/gu, '').slice(0, 30) || 'there'
+
+type Block =
+  | { type: 'p'; text: string }
+  | { type: 'button'; label: string; href: string }
+  | { type: 'fallback-link'; href: string }
+  | { type: 'list'; items: { title: string; text: string; href: string; cta: string }[] }
+  | { type: 'note'; text: string }
+
+function renderBlock(block: Block): { html: string; text: string } {
+  switch (block.type) {
+    case 'p':
+      return {
+        html: `<p style="margin:0 0 18px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.muted};">${esc(block.text)}</p>`,
+        text: block.text,
+      }
+    case 'button':
+      return {
+        html: `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 26px;"><tr><td bgcolor="${C.deep}" style="border-radius:999px;background:${C.deep};">
+          <a href="${esc(block.href)}" style="display:inline-block;padding:15px 28px;font-family:${FONT};font-size:16px;line-height:1;color:${C.white};text-decoration:none;border-radius:999px;">${esc(block.label)}&nbsp;&nbsp;&rarr;</a>
+        </td></tr></table>`,
+        text: `${block.label}: ${block.href}`,
+      }
+    case 'fallback-link':
+      return {
+        html: `<p style="margin:0 0 22px;font-family:${FONT};font-size:13px;line-height:1.6;color:${C.muted};">Button not working? Copy this link into your browser:<br><a href="${esc(block.href)}" style="color:${C.deep};word-break:break-all;">${esc(block.href)}</a></p>`,
+        text: '',
+      }
+    case 'list':
+      return {
+        html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 24px;border-top:1px solid ${C.line};">${block.items
+          .map(
+            item => `<tr><td style="padding:18px 0;border-bottom:1px solid ${C.line};">
+              <p style="margin:0 0 4px;font-family:${FONT};font-size:16px;line-height:1.4;color:${C.ink};">${esc(item.title)}</p>
+              <p style="margin:0 0 8px;font-family:${FONT};font-size:14px;line-height:1.6;color:${C.muted};">${esc(item.text)}</p>
+              <a href="${esc(item.href)}" style="font-family:${FONT};font-size:14px;color:${C.deep};text-decoration:underline;text-decoration-color:${C.sage};text-underline-offset:4px;">${esc(item.cta)}&nbsp;&rarr;</a>
+            </td></tr>`,
+          )
+          .join('')}</table>`,
+        text: block.items.map(item => `• ${item.title}. ${item.text}\n  ${item.href}`).join('\n\n'),
+      }
+    case 'note':
+      return {
+        html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;"><tr><td style="padding:16px 18px;border-radius:12px;background:${C.surface};font-family:${FONT};font-size:14px;line-height:1.6;color:${C.ink};">${esc(block.text)}</td></tr></table>`,
+        text: block.text,
+      }
+  }
+}
+
+function layout(opts: { subject: string; preheader: string; eyebrow: string; heading: string; greeting: string; blocks: Block[]; reason: string; siteUrl: string }): RenderedEmail {
+  const parts = opts.blocks.map(renderBlock)
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>${esc(opts.subject)}</title>
+</head>
+<body style="margin:0;padding:0;background:${C.surface};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.surface};">${esc(opts.preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.surface}" style="background:${C.surface};">
+  <tr><td align="center" style="padding:36px 16px 48px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+      <tr><td style="padding:0 8px 22px;">
+        <a href="${esc(opts.siteUrl)}" style="font-family:${HEADING_FONT};font-size:28px;line-height:1;letter-spacing:-0.5px;color:${C.ink};text-decoration:none;">hobwell<span style="color:${C.sage};">.</span></a>
+      </td></tr>
+      <tr><td bgcolor="${C.paper}" style="background:${C.paper};border:1px solid ${C.line};border-radius:20px;padding:40px 36px 18px;">
+        <p style="margin:0 0 14px;font-family:${FONT};font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:${C.muted};">${esc(opts.eyebrow)}</p>
+        <h1 style="margin:0 0 22px;font-family:${HEADING_FONT};font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-0.6px;color:${C.ink};">${esc(opts.heading)}</h1>
+        <p style="margin:0 0 18px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.ink};">${esc(opts.greeting)}</p>
+        ${parts.map(p => p.html).join('\n        ')}
+        <p style="margin:6px 0 22px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.ink};">Hobwell</p>
+      </td></tr>
+      <tr><td style="padding:22px 8px 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${C.muted};">
+        ${esc(opts.reason)} Questions? Just reply. A real person reads every one.<br>
+        Hobwell · Started in High Wycombe. Made for homes across the UK.
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>`
+
+  const text = [opts.greeting, ...parts.map(p => p.text).filter(Boolean), 'Hobwell', '—', `${opts.reason} Questions? Just reply. A real person reads every one.`].join('\n\n')
+  return { subject: opts.subject, html, text }
+}
+
+export function welcomeEmail(user: { name: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Welcome to Hobwell',
+    preheader: 'Your account is ready. Here’s what you can do with it.',
+    eyebrow: 'Your account',
+    heading: 'Welcome to Hobwell.',
+    greeting: `Hi ${firstName(user.name)},`,
+    blocks: [
+      { type: 'p', text: 'Your account is ready. Here’s what you can do with it.' },
+      {
+        type: 'list',
+        items: [
+          { title: 'Check a business before you pay it', text: 'See what the official record says in seconds, then press Save to keep it on your list.', href: link('/check'), cta: 'Check a business' },
+          { title: 'Use the free tools', text: 'Check whether a quote is fair, make a home emergency card for the fridge, or write a firm letter when a job goes wrong.', href: link('/tools'), cta: 'Open the free tools' },
+          { title: 'Find your saved companies', text: 'Everything you save is waiting in your account, with its latest verdict.', href: link('/account'), cta: 'Go to your account' },
+        ],
+      },
+    ],
+    reason: 'You’re getting this because you created a Hobwell account.',
+    siteUrl: link('/'),
+  })
+}
+
+export function resetPasswordEmail(user: { name: string }, url: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Reset your Hobwell password',
+    preheader: 'Choose a new password. The link works for an hour.',
+    eyebrow: 'Password reset',
+    heading: 'Choose a new password.',
+    greeting: `Hi ${firstName(user.name)},`,
+    blocks: [
+      { type: 'p', text: 'Someone asked to reset the password for your Hobwell account. If it was you, choose a new one below. The link works once, for an hour.' },
+      { type: 'button', label: 'Choose a new password', href: url },
+      { type: 'fallback-link', href: url },
+      { type: 'note', text: 'Didn’t ask for this? You can ignore this email. Your password won’t change.' },
+    ],
+    reason: 'You’re getting this because a password reset was requested for your account.',
+    siteUrl: link('/'),
+  })
+}
+
+export function passwordChangedEmail(user: { name: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Your Hobwell password was changed',
+    preheader: 'You’ve been signed out on your other devices.',
+    eyebrow: 'Account security',
+    heading: 'Your password was changed.',
+    greeting: `Hi ${firstName(user.name)},`,
+    blocks: [
+      { type: 'p', text: 'The password for your Hobwell account has just been changed, and you’ve been signed out on every other device.' },
+      { type: 'button', label: 'Sign in', href: link('/sign-in') },
+      { type: 'note', text: 'Wasn’t you? Reply to this email straight away and we’ll help you secure your account.' },
+    ],
+    reason: 'You’re getting this because your account’s password changed.',
+    siteUrl: link('/'),
+  })
+}
