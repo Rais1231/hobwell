@@ -49,6 +49,7 @@
           <a href="/#standards" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Standard</span><span class="hidden xl:inline">The standard</span></a>
           <a href="/guides" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Guides</span><span class="hidden xl:inline">The guides</span></a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
           <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
         </nav>
         <button data-edit="" class="hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
@@ -65,6 +66,7 @@
         <a href="/#standards" class="block">The standard</a>
         <a href="/guides" class="block">The guides</a>
         <a href="/experiences" class="block">Experiences</a>
+        <a href="/business" class="block">For businesses</a>
         <a href="/help" class="block">Help</a>
         <button data-edit="" class="inline-flex items-center gap-2">
           Edit your brief
@@ -92,24 +94,32 @@
             </button>
           </li>
           <li aria-hidden="true" class="h-px w-8 bg-[#E2E8D4]"></li>
-          <li aria-current="step" class="flex items-center gap-2 text-[#244B3D]">
+          <li id="step-review" aria-current="step" class="flex items-center gap-2 text-[#244B3D]">
             <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#244B3D] text-xs text-white">
               02
             </span>
-            Review &amp; share
+            Review
+          </li>
+          <li aria-hidden="true" class="h-px w-8 bg-[#E2E8D4]"></li>
+          <li id="step-submit" class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full border border-[#DDE2D5] text-xs">
+              03
+            </span>
+            <span class="hidden sm:inline">Submit</span>
           </li>
         </ol>
       </div>
 
       <section class="relative pb-10 pt-5 sm:pb-12 sm:pt-8">
-        <p data-reveal="" class="text-xs uppercase tracking-widest text-[#5E6A5B]">Review &amp; share</p>
+        <p data-reveal="" class="text-xs uppercase tracking-widest text-[#5E6A5B]">Review &amp; submit</p>
         <div class="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h1 data-reveal="" class="text-balance text-4xl font-normal leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
-              Your brief, ready to share
+            <h1 id="brief-title" data-reveal="" class="text-balance text-4xl font-normal leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
+              Your brief, ready to send
             </h1>
             <p data-reveal="" class="mt-5 max-w-xl text-base leading-relaxed text-[#5E6A5B] sm:text-lg">
-              Check the details, make it yours, then share when you’re ready.
+              Check the details and make it yours. Then submit it, and Hobwell
+              will match you with up to three checked local professionals.
             </p>
           </div>
           <div data-reveal="" class="flex w-fit items-center gap-3 rounded-full border border-[#DDE2D5] bg-[#FFFFFF]/80 px-4 py-2.5 text-xs text-[#5E6A5B] shadow-[0_2px_8px_#244B3D04]">
@@ -121,7 +131,7 @@
         </div>
       </section>
 
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-8">
+      <div id="brief-view" class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-8">
         <section data-reveal="" aria-labelledby="brief-heading" class="min-w-0 rounded-[1.75rem] border border-[#DDE2D5] bg-gradient-to-b from-[#F0F3E9] to-[#F0F3E9] p-3 shadow-[inset_0_1px_0_#ffffff,0_24px_60px_-40px_#244B3D55]">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
             <h2 id="brief-heading" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#5E6A5B]">
@@ -221,35 +231,42 @@
           </article>
           <p class="flex items-center gap-2 px-1 pb-1 pt-4 text-sm text-[#5E6A5B]">
             <i data-lucide="lock-keyhole" class="h-3.5 w-3.5"></i>
-            Nothing is sent until you choose to share it.
+            Nothing is sent until you submit it to Hobwell.
           </p>
         </section>
 
         <aside class="space-y-4 lg:sticky lg:top-6">
-          <section data-reveal="" class="relative overflow-hidden rounded-[1.5rem] border border-[#DDE2D5] bg-gradient-to-br from-[#F0F3E9] via-[#F0F3E9] to-[#E2E8D4] p-6 shadow-[inset_0_1px_0_#ffffff,0_16px_40px_-28px_#244B3D45] sm:p-7 motion-safe:transition-shadow motion-safe:duration-300 hover:shadow-[inset_0_1px_0_#ffffff,0_24px_48px_-28px_#244B3D60]">
-            <div class="relative flex items-center justify-between">
-              <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">
-                Your brief. Your choice.
-              </p>
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] text-[#5E6A5B] shadow-[inset_0_1px_0_#ffffff,0_4px_10px_#244B3D06] -rotate-6">
-                <i data-lucide="send" class="h-5 w-5"></i>
-              </span>
-            </div>
-            <h2 class="mt-7 text-3xl font-normal leading-tight tracking-tight">
-              Ready when
-              <br>
-              you are.
-            </h2>
+          <section data-reveal="" aria-labelledby="send-title" class="rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:p-7">
+            <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Next step</p>
+            <h2 id="send-title" class="mt-3 text-3xl font-normal leading-tight tracking-tight">Send it to Hobwell</h2>
             <p class="mt-3 text-base leading-relaxed text-[#5E6A5B]">
-              Share a clearer starting point. You choose who to contact, and
-              what happens next.
+              We’ll check your brief and match you with up to three checked
+              local professionals. Free to post, no booking fees.
             </p>
-            <button id="copy-button" class="group mt-6 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-4 py-4 text-base text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1B3B30] hover:shadow-lg hover:shadow-[#244B3D]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73] active:translate-y-0 motion-reduce:transform-none border border-[#263E34]/20 shadow-[inset_0_1px_0_#ffffff20,0_6px_14px_-6px_#244B3D70]">
+
+            <div class="mt-5 border-t border-[#DDE2D5] pt-4">
+              <p class="text-sm font-medium text-[#263E34]">How Hobwell is paid</p>
+              <p id="fee-estimate" class="mt-1 text-sm leading-relaxed text-[#5E6A5B]"></p>
+              <a href="/business#fees" class="mt-2 inline-flex items-center gap-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See all fees <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>
+            </div>
+
+            <label class="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#5E6A5B]">
+              <input id="support-optin" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
+              I’m self-employed or planning to start a business. Tell me about Hobwell business support.
+            </label>
+
+            <button id="submit-button" type="button" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-4 py-4 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
+              <i data-lucide="send" class="h-4 w-4"></i>
+              Submit to Hobwell
+            </button>
+            <p id="submit-status" role="status" class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">You’ll see quotes before anything is booked.</p>
+
+            <p class="mt-5 border-t border-[#DDE2D5] pt-4 text-xs uppercase tracking-widest text-[#5E6A5B]">Or share it yourself</p>
+            <button id="copy-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-base transition hover:border-[#929E73] hover:bg-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
               <i data-lucide="copy" class="h-4 w-4"></i>
               <span id="copy-label">Copy my brief</span>
-              <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-60 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"></i>
             </button>
-            <button id="email-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3.5 text-base transition hover:border-[#929E73] hover:bg-white shadow-[inset_0_1px_0_#ffffff,0_2px_4px_#244B3D04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
+            <button id="email-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-base transition hover:border-[#929E73] hover:bg-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
               <i data-lucide="mail" class="h-4 w-4"></i>
               Share by email
             </button>
@@ -273,14 +290,14 @@
             </div>
             <p class="mt-5 flex items-start gap-2 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#5E6A5B]">
               <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0"></i>
-              You choose the recipient. Review your message before sending.
+              A £10 booking deposit is paid only when you accept a quote, and it counts towards the job.
             </p>
           </section>
 
           <section data-reveal="" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6 shadow-[0_4px_16px_-10px_#244B3D20]">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-base font-medium">
-                A quick check before sharing
+                A quick check before submitting
               </h2>
               <span id="check-count" class="text-xs text-[#5E6A5B]">0 / 3</span>
             </div>
@@ -331,6 +348,61 @@
         </aside>
       </div>
 
+      <section id="submitted" hidden="" tabindex="-1" aria-labelledby="submitted-title" class="outline-none">
+        <div class="grid gap-10 border-t border-[#DDE2D5] pt-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-16">
+          <div>
+            <p class="flex items-center gap-2 text-sm text-[#244B3D]"><i data-lucide="circle-check" class="h-5 w-5"></i>Brief submitted</p>
+            <h2 id="submitted-title" class="mt-4 text-balance text-4xl font-normal tracking-tight sm:text-5xl">Thanks. Here’s what happens next.</h2>
+            <p class="mt-4 max-w-xl text-lg leading-relaxed text-[#5E6A5B]">Your reference is <span id="submitted-ref" class="font-medium tabular-nums text-[#263E34]"></span>. Keep it handy if you contact us about this job.</p>
+            <ol class="mt-8 border-t border-[#DDE2D5]">
+              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#244B3D] text-[#FFFFFF]"><i data-lucide="check" class="h-4 w-4"></i></span>
+                <div><h3 class="text-lg font-normal">Submit your brief</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Done. You’ll get a confirmation email with your reference.</p></div>
+              </li>
+              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">2</span>
+                <div><h3 class="text-lg font-normal">Hobwell checks it</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Within one working day, we check it’s safe and complete, and ask if anything’s missing.</p></div>
+              </li>
+              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">3</span>
+                <div><h3 class="text-lg font-normal">We match you</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Up to three checked local professionals see your brief, without your contact details.</p></div>
+              </li>
+              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">4</span>
+                <div><h3 class="text-lg font-normal">Compare quotes</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Written quotes arrive through Hobwell. Choose one, or none, with no obligation.</p></div>
+              </li>
+              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">5</span>
+                <div><h3 class="text-lg font-normal">Book and pay securely</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">A £10 deposit when you accept a quote, which counts towards the job. Your payment is held until the work is done.</p></div>
+              </li>
+              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">6</span>
+                <div><h3 class="text-lg font-normal">Confirm and record</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Confirm the work is complete, the professional is paid, and you can add it to their work record.</p></div>
+              </li>
+            </ol>
+            <p class="mt-5 text-base leading-relaxed text-[#5E6A5B]">If nobody suitable is available, you’ll hear within three working days, and you won’t pay anything.</p>
+          </div>
+          <aside class="flex flex-col gap-8 lg:pt-10">
+            <div class="rounded-2xl bg-[#FAF0DF] p-5 text-sm leading-relaxed text-[#5C4A2E]">
+              <p class="flex items-center gap-2 font-medium"><i data-lucide="info" class="h-4 w-4"></i>Preview only</p>
+              <p class="mt-2">Submissions aren’t live yet, so this brief hasn’t been sent and no email is on its way. Copy your brief if you’d like to keep it.</p>
+            </div>
+            <div id="submitted-support" hidden="" class="border-t border-[#DDE2D5] pt-6">
+              <h3 class="text-xl font-normal tracking-tight">Business support</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">You asked to hear about business support. Take a look at the packages any time.</p>
+              <a href="/business#grow" class="mt-3 inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Grow with Hobwell <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            </div>
+            <div class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">
+              <button id="back-to-brief" type="button" class="inline-flex items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-base transition hover:border-[#929E73] hover:bg-[#FFFFFF]">
+                <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                Back to my brief
+              </button>
+              <a href="/help#briefs" class="inline-flex items-center justify-center gap-2 py-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How briefs work</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <section id="next-steps" data-reveal="" aria-labelledby="next-heading" class="mt-10 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:mt-12 sm:p-8 shadow-[inset_0_1px_0_#ffffff]">
         <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
@@ -374,10 +446,10 @@
       </section>
 
       <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDE2D5] pt-6 text-sm text-[#5E6A5B]">
-        <p class="inline-flex items-center gap-2">
+        <a href="/business#grow" class="inline-flex items-center gap-2 transition hover:text-[#244B3D]">
           <i data-lucide="sprout" class="h-4 w-4 text-[#929E73]"></i>
-          One less thing on your list.
-        </p>
+          Running a business, or thinking of starting one? See how Hobwell can help.
+        </a>
         <a href="/guides" class="inline-flex items-center gap-2 transition hover:text-[#244B3D]">
           Need a different starting point?
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
@@ -543,6 +615,7 @@
         scope: 'One mixer tap in the kitchen. No replacement parts or tap bought yet. Please include any parts needed in the quote and let us know before replacing the fitting.',
         access: 'Ground-floor kitchen with access to the cupboard beneath the sink. Weekday mornings usually work best.',
         agreement: 'Final scope, parts, total price including VAT, and a suitable visit time. Please confirm any call-out or minimum charge before the visit.',
+        range: [95, 140],
         checks: [false, false, false]
       };
       let stored = true;
@@ -587,6 +660,7 @@
             if (typeof saved[field] === 'string') brief[field] = saved[field];
           });
           if (Array.isArray(saved.checks)) brief.checks = [0, 1, 2].map(i => saved.checks[i] === true);
+          brief.range = Array.isArray(saved.range) && saved.range.length === 2 ? saved.range.map(Number) : null;
         } else {
           const previous = JSON.parse(sessionStorage.getItem('hobwell-job-draft-v2') || 'null');
           const incoming = JSON.parse(sessionStorage.getItem('hobwell-homepage-job-v1') || 'null');
@@ -605,10 +679,12 @@
             brief.timing = 'To be discussed';
             brief.scope = '';
             brief.access = '';
+            brief.range = range;
             brief.agreement = `Final scope, parts, total price including VAT, and a suitable visit time.${range ? ` Typical UK guide for this kind of job: £${range[0]} – £${range[1]}.` : ''} Please confirm any call-out or minimum charge before the visit.`;
           } else if (previous && typeof previous.job === 'string' && previous.job.trim()) {
             const names = { plumbing: services[0], electrical: services[1], handyman: services[2], hvac: services[3], gardening: services[4], heating: services[5], roofing: services[6], trees: services[7], pressure: services[8], clearance: services[9], mechanic: services[10], accounting: services[11], tutoring: services[12], software: services[13] };
             brief.service = names[previous.trade] || 'Other';
+            brief.range = null;
             brief.title = brief.service + ' — job enquiry';
             brief.job = previous.job;
             brief.location = typeof previous.location === 'string' ? previous.location : '';
@@ -619,13 +695,67 @@
         }
       } catch { stored = false; }
 
+      const feeTiers = {
+        small: { label: 'small home jobs', rate: 0.15, min: 15, cap: 150 },
+        trade: { label: 'trade jobs', rate: 0.10, min: 25, cap: 500 },
+        pro: { label: 'professional services', rate: 0.15, min: 30, cap: 750 },
+      };
+      const tierFor = service => /handyman|gardening|cleaning|clearance/i.test(service) ? 'small'
+        : /accounting|tutoring|web development/i.test(service) ? 'pro' : 'trade';
+      function renderFee() {
+        const tier = feeTiers[tierFor(brief.service)];
+        const feeFor = value => Math.round(Math.min(value, tier.cap, Math.max(tier.min, value * tier.rate)));
+        const range = Array.isArray(brief.range) && brief.range.every(n => Number.isFinite(n) && n > 0) ? brief.range : null;
+        let estimate = '';
+        if (range) {
+          const [low, high] = range.map(feeFor);
+          const amount = low === high ? `£${low}` : `£${low} – £${high}`;
+          estimate = ` For a job like this (£${range[0]} – £${range[1]} in our price guide), that’s about ${amount}${low === high && low === tier.min ? ', the minimum' : ''}.`;
+        }
+        $('fee-estimate').textContent = `A ${Math.round(tier.rate * 100)}% share of the final job total for ${tier.label}, with a £${tier.min} minimum and a £${tier.cap} cap.${estimate} It’s paid by the professional from the job total, never added on top.`;
+      }
+
       function render() {
         document.querySelectorAll('[data-view]').forEach(element => {
           element.textContent = brief[element.dataset.view] || 'To be discussed';
         });
         document.querySelectorAll('[data-review]').forEach((checkbox, index) => checkbox.checked = brief.checks[index]);
         progress();
+        renderFee();
       }
+
+      function showSubmitted(submitted) {
+        $('brief-view').classList.toggle('hidden', submitted);
+        $('next-steps').hidden = submitted;
+        $('submitted').hidden = !submitted;
+        $('step-review').toggleAttribute('aria-current', !submitted);
+        if (!submitted) $('step-review').setAttribute('aria-current', 'step');
+        $('step-submit').toggleAttribute('aria-current', submitted);
+        if (submitted) $('step-submit').setAttribute('aria-current', 'step');
+        $('step-submit').classList.toggle('text-[#244B3D]', submitted);
+        const badge = $('step-submit').firstElementChild;
+        badge.classList.toggle('bg-[#244B3D]', submitted);
+        badge.classList.toggle('text-[#FFFFFF]', submitted);
+        badge.classList.toggle('border', !submitted);
+        $('brief-title').textContent = submitted ? 'Your brief is with Hobwell' : 'Your brief, ready to send';
+        const target = submitted ? $('submitted') : $('submit-button');
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'center' });
+      }
+      $('submit-button').addEventListener('click', () => {
+        const checks = [...document.querySelectorAll('[data-review]')];
+        const unchecked = checks.find(checkbox => !checkbox.checked);
+        if (unchecked) {
+          $('submit-status').textContent = 'Please tick the quick check below before submitting.';
+          unchecked.focus();
+          return;
+        }
+        $('submitted-ref').textContent = `HB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+        $('submitted-support').hidden = !$('support-optin').checked;
+        $('submit-status').textContent = 'You’ll see quotes before anything is booked.';
+        showSubmitted(true);
+      });
+      $('back-to-brief').addEventListener('click', () => showSubmitted(false));
       function progress() {
         const count = brief.checks.filter(Boolean).length;
         $('check-count').textContent = `${count} / 3`;
@@ -739,6 +869,7 @@
           return;
         }
         fields.forEach(field => brief[field] = $('field-' + field).value.trim());
+        if (brief.service !== editService) brief.range = null;
         brief.service = editService;
         brief.timing = editTiming;
         brief.checks = [false, false, false];

@@ -6,6 +6,7 @@ const pages = [
   { source: '/help', destination: '/hobwell/help.html' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
+  { source: '/business', destination: '/hobwell/business.html' },
 ]
 
 const nextConfig = {
@@ -26,6 +27,7 @@ const nextConfig = {
       { source: '/help.html', destination: '/help', permanent: true },
       { source: '/privacy.html', destination: '/privacy', permanent: true },
       { source: '/experiences.html', destination: '/experiences', permanent: true },
+      { source: '/business.html', destination: '/business', permanent: true },
     ]
   },
   async headers() {

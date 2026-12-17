@@ -48,6 +48,7 @@
           <a href="/#standards" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Standard</span><span class="hidden xl:inline">The standard</span></a>
           <a href="/guides" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Guides</span><span class="hidden xl:inline">The guides</span></a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
           <a href="/help" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
         </nav>
         <a href="#contact-support" class="group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
@@ -64,6 +65,7 @@
         <a href="/#standards" class="block">The standard</a>
         <a href="/guides" class="block">The guides</a>
         <a href="/experiences" class="block">Experiences</a>
+        <a href="/business" class="block">For businesses</a>
         <a href="/help" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
         <a href="#contact-support" class="block">Get in touch</a>
       </nav>
@@ -154,7 +156,7 @@
                 <i data-lucide="search" class="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#5E6A5B]"></i>
                 <input id="help-search" type="search" autocomplete="off" placeholder="Try “evidence”, “quote” or “draft”" aria-controls="faq-list" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
               </div>
-              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#5E6A5B]">11 answers available</p>
+              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#5E6A5B]">13 answers available</p>
             </div>
 
             <div id="faq-list" class="space-y-10">
@@ -214,7 +216,7 @@
                       What happens after I prepare my brief?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Review your details, then copy your brief into your own message or email. Where printing is available, you can also save a copy as a PDF. Nothing is sent to tradespeople automatically, and no job is booked.</p>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Submit it to Hobwell. We check it within one working day, then match you with up to three checked local professionals, who send written quotes through Hobwell. Nothing is booked until you accept a quote. You can also copy or email your brief yourself. <a href="#briefs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See all six steps</a>.</p>
                   </details>
                   <details id="help-unknowns" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
@@ -228,14 +230,14 @@
                       Can I come back to my draft?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Copy your brief before leaving; there is no account or saved-draft service.</p>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Submit or copy your brief before leaving; there’s no saved-draft account yet.</p>
                   </details>
                   <details id="help-checking" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
-                      Does Hobwell find or check tradespeople?
+                      Does Hobwell check the professionals?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. Hobwell helps you describe a job, not choose or verify a tradesperson. Check qualifications, insurance and references yourself. Agree the work, price and timing directly before anything starts.</p>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Yes. Professionals are checked before they receive any briefs: their ID, insurance, and any qualifications or registrations their trade needs, such as Gas Safe for gas work. It’s still worth asking about relevant experience, and agreeing the scope, price and timing in the written quote.</p>
                   </details>
                   <details id="help-quote" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
@@ -244,36 +246,51 @@
                     </summary>
                     <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
                   </details>
+                  <details id="help-fees" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      How does Hobwell make money?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Posting a brief is free, with no booking fees. When a job is completed and paid through Hobwell, the professional pays Hobwell a share of the job total: 10% for trades, 15% for small home jobs and professional services, with a minimum and a cap. Every quote shows the price and Hobwell’s share, and fees never affect who you’re matched with. Like any business cost, it may be reflected in a professional’s prices. <a href="/business#fees" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the full fee table</a>.</p>
+                  </details>
+                  <details id="help-start-business" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Can Hobwell help me start or grow a business?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Yes. The Hobwell team offers fixed-price support, from a £75 sounding board call to a start-up pack, monthly admin help and growth planning. Support is paid upfront before work begins, and if you’re buying as an individual you can cancel within 14 days. <a href="/business#grow" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the packages</a>.</p>
+                  </details>
                 </div>
               </section>
             </div>
 
             <p class="mt-8 flex items-start gap-2.5 text-sm leading-relaxed text-[#5E6A5B]">
               <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
-              This help page explains an illustrative concept. Live publishing
-              and dispute resolution are not available.
+              Hobwell is in preview. Live submissions, payments and publishing
+              aren’t switched on yet.
             </p>
           </section>
 
           <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-8 outline-none">
             <h2 class="text-3xl font-normal tracking-tight sm:text-4xl">About Hobwell</h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
-              Hobwell helps homeowners put small jobs into words, and shows how
-              customer experiences can sit alongside what happened next,
-              without reducing the story to a star rating.
+              Hobwell connects people who need a job done with checked local
+              professionals, and helps people starting or growing a business.
+              Every job builds a work record, so the next person starts better
+              informed.
             </p>
             <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               <div class="border-t border-[#DDE2D5] pt-5">
-                <h3 class="text-lg font-medium">What Hobwell does</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">A free preparation tool that turns your description into an editable brief, ready for a conversation with a tradesperson. No account is needed, and nothing is published or sent automatically.</p>
+                <h3 class="text-lg font-medium">For customers</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe your job once, get matched with up to three checked professionals, compare written quotes and pay securely through Hobwell. Free to post, no booking fees.</p>
+              </div>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">For businesses</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Professionals receive clear, checked briefs and pay a share only on completed jobs. The Hobwell team also offers business support, paid upfront. <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">For businesses</a>.</p>
               </div>
               <div class="border-t border-[#DDE2D5] pt-5">
                 <h3 class="text-lg font-medium">What Hobwell doesn’t do</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">We are not a marketplace, booking or emergency service. We don’t supply, recommend or verify tradespeople, diagnose faults, inspect work or guarantee prices.</p>
-              </div>
-              <div class="border-t border-[#DDE2D5] pt-5">
-                <h3 class="text-lg font-medium">The next step is yours</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Choose who to contact, check their qualifications, insurance and references, and agree the scope and cost in writing.</p>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">We’re not an emergency service, and we don’t diagnose faults, inspect work or give regulated tax, legal or financial advice. The professional you choose is responsible for their work.</p>
               </div>
               <div class="border-t border-[#DDE2D5] pt-5">
                 <h3 class="text-lg font-medium">An illustrative concept</h3>
@@ -289,6 +306,7 @@
             <ul class="mt-4 flex flex-col gap-3 text-sm text-[#5E6A5B]">
               <li><a href="#common-questions" class="transition hover:text-[#244B3D]">Common questions</a></li>
               <li><a href="#briefs" class="transition hover:text-[#244B3D]">How briefs work</a></li>
+              <li><a href="#help-fees" data-topic="" class="transition hover:text-[#244B3D]">How Hobwell is paid</a></li>
               <li><a href="#sharing" class="transition hover:text-[#244B3D]">Sharing safely</a></li>
               <li><a href="#how-it-works" class="transition hover:text-[#244B3D]">Sharing an experience</a></li>
               <li><a href="#urgent" class="transition hover:text-[#244B3D]">Something can’t wait?</a></li>
@@ -324,33 +342,51 @@
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
         </div>
-        <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+        <ol class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 1</span>
-            <h3 class="mt-2 text-lg font-normal">Describe what needs doing</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Say what the problem is, where it is and when you noticed it. A postcode is enough location to start; leave out your full address.</p>
+            <h3 class="mt-2 text-lg font-normal">Submit your brief</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe the job in your own words. You get a reference number and a confirmation email.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 2</span>
-            <h3 class="mt-2 text-lg font-normal">Add the details you know</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Approximate measurements, materials, preferred timing and access notes. Never remove covers, touch wiring or investigate a hazard for a better description.</p>
+            <h3 class="mt-2 text-lg font-normal">Hobwell checks it</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Within one working day, we check it’s safe and complete, and ask if anything’s missing.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 3</span>
-            <h3 class="mt-2 text-lg font-normal">Check and share</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Read every detail, then send it through your own email or messaging app to a tradesperson you choose.</p>
+            <h3 class="mt-2 text-lg font-normal">We match you</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Up to three checked local professionals see your brief, without your contact details.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 4</span>
+            <h3 class="mt-2 text-lg font-normal">Compare quotes</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Written quotes arrive through Hobwell, showing the price and Hobwell’s share. Choose one, or none.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 5</span>
+            <h3 class="mt-2 text-lg font-normal">Book and pay securely</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">A £10 deposit when you accept, which counts towards the job. Your payment is held until the work is done.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 6</span>
+            <h3 class="mt-2 text-lg font-normal">Confirm and record</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Confirm the work is complete, the professional is paid, and you can add it to their work record.</p>
           </li>
         </ol>
         <p class="mt-8 max-w-3xl text-base leading-relaxed text-[#5E6A5B]">
-          A brief is a conversation starter, not a quote, diagnosis, booking or
-          contract. Agree the final scope, price and timing directly with your
-          tradesperson.
+          If nobody suitable is available, you’ll hear within three working
+          days, and you won’t pay anything.
         </p>
+        <div class="mt-8 max-w-3xl border-t border-[#DDE2D5] pt-6">
+          <h3 class="text-lg font-normal">Writing a useful brief</h3>
+          <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Say what the problem is, where it is and when you noticed it. Add approximate measurements, materials, timing and access notes. A postcode is enough location to start. Never remove covers, touch wiring or investigate a hazard for a better description.</p>
+        </div>
       </section>
 
       <section id="sharing" data-reveal="" aria-labelledby="sharing-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
         <h2 id="sharing-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing your brief safely</h2>
-        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Share the job, not your whole life. Nothing is shared automatically; you choose where to paste and send it.</p>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Share the job, not your whole life, whether you submit your brief to Hobwell or send it yourself.</p>
         <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
           <div>
             <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="check" class="h-4 w-4 text-[#244B3D]"></i>Keep the useful details</h3>

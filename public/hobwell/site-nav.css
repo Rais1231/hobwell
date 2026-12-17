@@ -1,5 +1,5 @@
 /* Shared header menu: a second sage line grows under links on hover and stays under the current page. */
-header nav[aria-label="Main navigation"] > a { position: relative; }
+header nav[aria-label="Main navigation"] > a { position: relative; white-space: nowrap; }
 header nav[aria-label="Main navigation"] > a::after {
   content: '';
   position: absolute;
