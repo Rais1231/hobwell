@@ -3,161 +3,158 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#244b3e">
-    <title>Hobwell — Good work starts with a clear brief.</title>
-    <meta name="description" content="Describe your job, add your postcode and get a clear brief with a typical UK price guide, ready to share with a local tradesperson.">
+    <title>Hobwell — Get the job done well.</title>
+    <meta name="description" content="Find the right people for the job. Hobwell shows how local tradespeople work, from clear quotes to putting things right.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
     
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
   </head>
 
-  <body id="top" class="bg-[#faf9f5] font-['DM_Sans'] text-base text-[#263e34] antialiased selection:bg-[#d9e8b8]">
-    <!-- A better way forward: make the work visible, not the promises. -->
-
+  <body class="bg-[#faf9f5] font-['DM_Sans'] text-base text-[#263e34] antialiased selection:bg-[#d9e8b8]">
     <div class="flex items-center justify-center gap-3 bg-[#244b3e] px-5 py-2.5 text-center text-xs text-[#eef1df] sm:text-sm">
       <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d0e7a3]"></span>
-      <p>A clear brief today. Fewer surprises on the day.</p>
+      <p>Better standards start with what we make visible.</p>
       <a href="#how-it-works" class="hidden items-center gap-1.5 border-b border-white/40 sm:inline-flex">
         See how
-        <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        <iconify-icon icon="solar:arrow-right-up-linear" width="14" aria-hidden="true"></iconify-icon>
       </a>
     </div>
 
     <header class="border-b border-[#263e34]/10">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-10">
-        <a href="/" aria-label="Hobwell home" class="flex items-center gap-2.5">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#244b3e] text-[#eef1df]">
-            <i data-lucide="house" class="h-6 w-6"></i>
-          </span>
-          <span class="whitespace-nowrap font-['Manrope'] text-2xl font-semibold tracking-tight sm:text-3xl">
-            hobwell
-            <span class="text-[#8d9b66]">.</span>
-          </span>
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-6 sm:px-8 lg:px-10">
+        <a href="#" aria-label="Hobwell home" class="font-['Manrope'] text-3xl font-medium tracking-tight">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#8d9b66]"></iconify-icon>
+          hobwell
+          <span class="text-[#8d9b66]">.</span>
         </a>
         <nav aria-label="Main navigation" class="hidden items-center gap-8 text-sm text-[#687168] md:flex">
-          <a href="/guides" class="transition hover:text-[#244b3e]">
-            Find your trade
+          <a href="#explore" class="transition hover:text-[#244b3e]">
+            Explore the work
           </a>
-          <a href="/help" class="transition hover:text-[#244b3e]">
+          <a href="#how-it-works" class="transition hover:text-[#244b3e]">
             How it works
           </a>
-          <a href="#explore" class="transition hover:text-[#244b3e]">
-            Good jobs
+          <a href="#standards" class="transition hover:text-[#244b3e]">
+            The standard
           </a>
         </nav>
-        <div class="flex items-center gap-2">
-          <a href="#job-form" class="hidden shrink-0 items-center gap-2 rounded-full sm:flex border border-[#263e34]/20 px-3 py-2.5 text-xs font-medium transition hover:border-[#244b3e] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2 sm:gap-2.5 sm:px-5 sm:text-sm">
-            Start your brief
-            <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
-          </a>
-          <button id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#263e34]/20 md:hidden">
-            <i data-lucide="menu" class="h-5 w-5"></i>
-          </button>
-        </div>
+        <button data-contribute="" class="flex shrink-0 items-center gap-2 rounded-full border border-[#263e34]/20 px-3 py-2.5 text-xs transition hover:border-[#244b3e] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2 sm:gap-2.5 sm:px-5 sm:text-sm">
+          Add your experience
+          <iconify-icon icon="solar:add-linear" width="16" aria-hidden="true"></iconify-icon>
+        </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t border-[#263e34]/10 px-5 py-4 text-base md:hidden">
-        <div class="flex flex-col gap-4">
-          <a href="/guides">Find your trade</a>
-          <a href="/help">How it works</a>
-          <a href="#explore">Good jobs</a>
-          <a href="#job-form" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#244b3e] px-5 py-3 text-sm font-medium text-white">
-            Start your brief
-            <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
-          </a>
-        </div>
+      <nav aria-label="Mobile navigation" class="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-5 pb-4 text-xs text-[#687168] sm:px-8 md:hidden">
+        <a href="#explore" class="shrink-0 transition hover:text-[#244b3e]">
+          Explore the work
+        </a>
+        <a href="#how-it-works" class="shrink-0 transition hover:text-[#244b3e]">
+          How it works
+        </a>
+        <a href="#standards" class="shrink-0 transition hover:text-[#244b3e]">
+          The standard
+        </a>
       </nav>
     </header>
 
-    <main>
-      <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pb-20 lg:pt-20" style="background-image: radial-gradient(at 85% 35%, rgba(217, 232, 184, 0.22), transparent 55%);">
-        <div class="flex min-w-0 flex-col items-start lg:pt-5">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe4d5] bg-[#eff2e7] px-3 py-1.5 text-xs font-medium text-[#5c6d46]">
+    <main class="overflow-x-clip">
+      <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pb-20 lg:pt-20" style="background-image:radial-gradient(ellipse at 85% 30%,rgba(217,232,184,.38),transparent 58%);">
+        <div class="flex flex-col items-start lg:pt-5">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe4d5] bg-[#eff2e7] px-3 py-1.5 text-xs text-[#5c6d46]">
             <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#d9e5c2]">
-              <i data-lucide="check" class="h-3 w-3"></i>
+              <iconify-icon icon="solar:check-read-linear" width="12" aria-hidden="true"></iconify-icon>
             </span>
-            A little more detail. A lot less guesswork.
+            Find the right people for the job.
           </div>
 
-          <h1 class="max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.09] tracking-tight sm:text-6xl lg:text-7xl">
-            Good work
+          <h1 class="max-w-xl font-['Manrope'] text-5xl font-normal leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+            Get the job
             <br>
-            starts with a
-            <span class="relative whitespace-nowrap text-[#7d8c5e]">
-              clear brief.
-              <svg class="absolute -bottom-3 left-0 w-full text-[#c9d5ae]" height="15" viewBox="0 0 180 15" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M3 11C51 2 117 2 177 7" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
-              </svg>
+            done
+            <span class="relative inline-block whitespace-nowrap text-[#7d8c5e]">
+              well.
+              <span aria-hidden="true" class="absolute -bottom-3 left-0 h-4 w-full -rotate-2 rounded-[50%] border-t-4 border-[#c9d5ae]"></span>
             </span>
           </h1>
-          <p class="mt-8 max-w-md text-lg leading-relaxed text-[#626c5e]">
-            That dripping tap. Those shelves you’ve been meaning to put up.
-            Describe the job, add your postcode, and get a brief with a typical
-            UK price guide—ready to share with a local tradesperson.
+          <p class="mt-8 max-w-md text-lg leading-relaxed text-[#626c5e] text-pretty">
+            The dripping tap. The shelves you’ve been meaning to put up.
+            Describe what needs doing and add your postcode. We’ll help shape a
+            clear job brief with a guide to typical UK costs—ready to share with
+            a local tradesperson.
           </p>
 
-          <form id="job-form" novalidate class="mt-8 w-full max-w-lg scroll-mt-24 rounded-2xl border border-[#d5dccb] bg-white p-2 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#829b6c] focus-within:ring-4 focus-within:ring-[#dce6cc]/60">
+          <form id="search-form" role="search" class="mt-8 w-full max-w-lg rounded-2xl border border-[#d5dccb] bg-white p-2 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#829b6c] focus-within:ring-4 focus-within:ring-[#dce6cc]/60 sm:p-2.5">
+            <label for="search" class="sr-only">
+              Search a business, trade or place
+            </label>
             <div class="flex items-center gap-2 pl-3">
-              <i data-lucide="pencil-line" class="h-5 w-5 shrink-0 text-[#89917e]"></i>
-              <label for="quick-job" class="sr-only">What needs doing?</label>
-              <input id="quick-job" type="text" maxlength="500" placeholder="What needs doing?" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-3 text-base outline-none placeholder:text-[#93988b]" autocomplete="off">
-              <span class="h-7 w-px shrink-0 bg-[#e0e3d7]" aria-hidden="true"></span>
-              <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-[#89917e]"></i>
-              <label for="postcode" class="sr-only">Postcode</label>
-              <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-20 shrink-0 bg-transparent py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-[#93988b] sm:w-24">
-              <button type="submit" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#244b3e] text-white transition hover:bg-[#183a2e]" aria-label="Prepare my brief">
-                <i data-lucide="arrow-right" class="h-5 w-5"></i>
+              <iconify-icon icon="solar:magnifer-linear" width="20" class="shrink-0 text-[#89917e]" aria-hidden="true"></iconify-icon>
+              <input id="search" type="search" placeholder="Business, trade or place" class="min-w-0 flex-1 bg-transparent py-3 text-base outline-none placeholder:text-[#93988b]" autocomplete="off" aria-controls="records empty-state" aria-describedby="search-help">
+              <button type="submit" class="flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-4 text-sm text-white transition hover:bg-[#183a2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2" aria-label="Find a local business for your job">
+                <span class="hidden sm:inline">Find help</span>
+                <iconify-icon icon="solar:arrow-right-linear" width="20" aria-hidden="true"></iconify-icon>
               </button>
             </div>
           </form>
-          <p id="form-error" role="alert" class="mt-3 hidden max-w-lg rounded-xl bg-[#faf0df] px-4 py-3 text-sm text-[#7a5a2b]"></p>
           <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#858a7d]">
             <span>Start somewhere:</span>
-            <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="border-b border-[#b8bfaa] transition hover:text-[#244b3e]">
-              Dripping tap
+            <button data-search="Plumbing" class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
+              Plumbing
             </button>
-            <button type="button" data-example="A ceiling light in the hallway keeps flickering. Please check the fitting and replace it if needed." class="border-b border-[#b8bfaa] transition hover:text-[#244b3e]">
-              Flickering light
+            <button data-search="Electrical" class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
+              Electrical
             </button>
-            <button type="button" data-example="Put up three wall shelves in the living room. We have the shelves and brackets already." class="border-b border-[#b8bfaa] transition hover:text-[#244b3e]">
-              Shelves
+            <button data-search="Bristol" class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
+              Bristol
             </button>
           </div>
+          <p id="search-help" class="mt-3 text-xs leading-relaxed text-[#858a7d]">
+            Explore three illustrative records. Search by business, trade, or
+            Bristol.
+            <span class="hidden lg:inline">
+              Press
+              <kbd class="rounded border border-[#dfe4d5] px-1.5 py-0.5 font-sans">
+                /
+              </kbd>
+              to search.
+            </span>
+          </p>
 
           <div class="mt-9 flex items-center gap-3 border-t border-[#263e34]/10 pt-5">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ecefe3]">
-              <i data-lucide="fingerprint" class="h-5 w-5 text-[#73815a]"></i>
+              <iconify-icon icon="solar:fingerprint-linear" width="20" class="text-[#73815a]" aria-hidden="true"></iconify-icon>
             </div>
             <p class="max-w-xs text-sm leading-relaxed text-[#7b8174]">
-              Not a quote. Not a booking fee.
+              Not a paid listing. Not a popularity contest.
               <br>
               <span class="text-[#3e5142]">
-                Nothing is sent until you decide.
+                A record built from real experiences.
               </span>
             </p>
           </div>
         </div>
 
-        <div class="relative min-w-0 lg:pl-3">
-          <div class="absolute -right-3 top-10 -z-10 h-4/5 w-4/5 rounded-[3rem] bg-[#e9eddf] sm:-right-5"></div>
-          <div class="overflow-hidden rounded-[1.5rem] border border-[#dce0d4] bg-[#f1f3ea] p-4 sm:p-5 shadow-[0_24px_60px_-32px_rgba(35,62,50,0.3)]">
+        <div class="relative isolate min-w-0 lg:pl-3">
+          <div class="absolute -right-2 top-10 -z-10 h-4/5 w-4/5 rotate-3 rounded-[3rem] border border-[#dce3ce] bg-[#e9eddf] sm:-right-5"></div>
+          <div class="overflow-hidden rounded-3xl border border-[#dce0d4] bg-[#f1f3ea] p-4 shadow-[0_32px_80px_-36px_rgba(35,62,50,0.35)] sm:p-5">
             <div class="mb-4 flex items-center justify-between gap-3 px-1 text-xs">
-              <div class="flex items-center gap-2 font-medium tracking-wide text-[#5c6b50]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#8a9e65]"></span>
-                WHAT A GOOD JOB LOOKS LIKE
+              <div class="flex items-center gap-2 tracking-wide text-[#5c6b50]">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8a9e65]"></span>
+                THE WORK, NOT THE WORDS
               </div>
-              <span class="rounded-full border border-[#d7ddcd] px-2 py-1 text-[#7c8670]">
-                Example job
+              <span class="shrink-0 rounded-full border border-[#d7ddcd] px-2 py-1 text-[#7c8670]">
+                Example record
               </span>
             </div>
 
             <div class="overflow-hidden rounded-2xl border border-[#e0e3d8] bg-white shadow-sm">
-              <div class="relative h-48 overflow-hidden sm:h-56">
+              <div class="relative h-56 overflow-hidden sm:h-64">
                 <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A carefully finished, light-filled living room with natural materials" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"></div>
                 <span class="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs text-[#3b4c3c]">
-                  <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+                  <iconify-icon icon="solar:map-point-linear" width="14" aria-hidden="true"></iconify-icon>
                   Bishopston, Bristol
                 </span>
                 <span class="absolute right-4 top-4 rounded-full bg-[#244b3e] px-3 py-1.5 text-xs text-white">
@@ -171,12 +168,12 @@
                     <p class="mb-1 text-xs text-[#929789]">
                       HOME RENOVATION · EXAMPLE BUSINESS
                     </p>
-                    <h2 class="font-['Manrope'] text-xl font-semibold tracking-tight">
+                    <h2 class="font-['Manrope'] text-xl font-medium tracking-tight">
                       Oak &amp; Form
                     </h2>
                   </div>
-                  <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f0eee7] font-['Manrope'] text-lg text-[#7b8069]">
-                    o/f
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f0eee7] font-['Manrope'] text-lg tracking-tight text-[#7b8069]">
+                    of
                   </div>
                 </div>
 
@@ -184,13 +181,11 @@
                   <div class="absolute bottom-4 left-3 top-3 w-px bg-[#e3e8db]"></div>
                   <div class="relative flex gap-3">
                     <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
-                      <i data-lucide="check" class="h-3.5 w-3.5 text-[#587747]"></i>
+                      <iconify-icon icon="solar:check-read-linear" width="14" class="text-[#587747]" aria-hidden="true"></iconify-icon>
                     </span>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-sm font-medium">
-                          The quote stayed the quote.
-                        </h3>
+                        <h3 class="text-sm">The quote stayed the quote.</h3>
                         <span class="shrink-0 text-xs text-[#9a9f91]">
                           04 Jun
                         </span>
@@ -202,13 +197,11 @@
                   </div>
                   <div class="relative flex gap-3">
                     <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
-                      <i data-lucide="check" class="h-3.5 w-3.5 text-[#587747]"></i>
+                      <iconify-icon icon="solar:check-read-linear" width="14" class="text-[#587747]" aria-hidden="true"></iconify-icon>
                     </span>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-sm font-medium">
-                          A delay, explained early.
-                        </h3>
+                        <h3 class="text-sm">A delay, explained early.</h3>
                         <span class="shrink-0 text-xs text-[#9a9f91]">
                           08 Jun
                         </span>
@@ -220,13 +213,11 @@
                   </div>
                   <div class="relative flex gap-3">
                     <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
-                      <i data-lucide="check" class="h-3.5 w-3.5 text-[#587747]"></i>
+                      <iconify-icon icon="solar:check-read-linear" width="14" class="text-[#587747]" aria-hidden="true"></iconify-icon>
                     </span>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-sm font-medium">
-                          The small snag? Sorted.
-                        </h3>
+                        <h3 class="text-sm">The small snag? Sorted.</h3>
                         <span class="shrink-0 text-xs text-[#9a9f91]">
                           14 Jun
                         </span>
@@ -237,26 +228,25 @@
                     </div>
                   </div>
                 </div>
-                <button data-record="Oak &amp; Form" class="mt-6 flex w-full items-center justify-between rounded-xl bg-[#f5f6ef] px-4 py-3 text-sm font-medium transition hover:bg-[#e9eddf]">
+                <button data-record="Oak &amp; Form" class="mt-6 flex w-full items-center justify-between gap-3 rounded-xl bg-[#f5f6ef] px-4 py-3 text-left text-sm transition hover:bg-[#e9eddf]">
                   See the story behind the work
-                  <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                  <iconify-icon icon="solar:arrow-right-up-linear" width="16" class="shrink-0" aria-hidden="true"></iconify-icon>
                 </button>
               </div>
             </div>
 
             <div class="flex items-center gap-2.5 px-1 pb-0.5 pt-4 text-xs leading-relaxed text-[#7d8671]">
-              <i data-lucide="layers-2" class="h-4 w-4 shrink-0"></i>
-              It starts with a clear brief: what, where, and what “done” means.
+              <iconify-icon icon="solar:layers-linear" width="16" class="shrink-0" aria-hidden="true"></iconify-icon>
+              Customer experience + supporting evidence + business response.
             </div>
           </div>
-
-          <div class="relative -mt-2 ml-6 mr-2 flex items-center gap-3 rounded-xl border border-[#e5dfce] bg-[#fffdf4] px-4 py-3 shadow-[0_8px_20px_-12px_rgba(50,50,30,0.15)] sm:ml-12">
+          <div class="relative -mt-2 ml-6 mr-2 flex items-center gap-3 rounded-xl border border-[#e5dfce] bg-[#fffdf4] px-4 py-4 shadow-[0_12px_28px_-14px_rgba(50,50,30,0.22)] sm:ml-12">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3ead2] text-[#a08a51]">
-              <i data-lucide="sprout" class="h-5 w-5"></i>
+              <iconify-icon icon="solar:leaf-linear" width="20" aria-hidden="true"></iconify-icon>
             </span>
             <p class="text-sm text-[#797c69]">
               Not perfect.
-              <span class="font-medium text-[#475440]">
+              <span class="text-[#475440]">
                 Accountable. That’s the difference.
               </span>
             </p>
@@ -267,28 +257,24 @@
       <section id="standards" class="border-y border-[#dfe2d7] bg-[#f1f2e9]">
         <div class="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:grid-cols-3 sm:gap-8 sm:px-8 lg:px-10">
           <div class="flex items-center gap-3">
-            <i data-lucide="clipboard-list" class="h-5 w-5 shrink-0 text-[#7f8e63]"></i>
+            <iconify-icon icon="solar:eye-linear" width="20" class="shrink-0 text-[#7f8e63]" aria-hidden="true"></iconify-icon>
             <p class="text-sm text-[#69725f]">
-              <span class="font-medium text-[#3c513e]">
-                A clear brief.
-              </span>
-              Fewer surprises on the day.
+              <span class="text-[#3c513e]">Visible by default.</span>
+              Not by invitation.
             </p>
           </div>
           <div class="flex items-center gap-3">
-            <i data-lucide="receipt-pound-sterling" class="h-5 w-5 shrink-0 text-[#7f8e63]"></i>
+            <iconify-icon icon="solar:bill-list-linear" width="20" class="shrink-0 text-[#7f8e63]" aria-hidden="true"></iconify-icon>
             <p class="text-sm text-[#69725f]">
-              <span class="font-medium text-[#3c513e]">
-                A price guide upfront.
-              </span>
-              Agree the rest directly.
+              <span class="text-[#3c513e]">Evidence over stars.</span>
+              Context over scores.
             </p>
           </div>
           <div class="flex items-center gap-3">
-            <i data-lucide="lock-keyhole" class="h-5 w-5 shrink-0 text-[#7f8e63]"></i>
+            <iconify-icon icon="solar:chat-round-dots-linear" width="20" class="shrink-0 text-[#7f8e63]" aria-hidden="true"></iconify-icon>
             <p class="text-sm text-[#69725f]">
-              <span class="font-medium text-[#3c513e]">Yours to share.</span>
-              Nothing sent until you decide.
+              <span class="text-[#3c513e]">Room to respond.</span>
+              And put it right.
             </p>
           </div>
         </div>
@@ -297,16 +283,16 @@
       <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-16 sm:px-8 lg:px-10">
         <div class="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <div class="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#8b927d]">
+            <div class="mb-3 flex items-center gap-2 text-xs uppercase tracking-widest text-[#8b927d]">
               <span class="h-1 w-5 bg-[#a7b58a]"></span>
-              What good looks like
+              The local picture
             </div>
-            <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight sm:text-4xl max-w-2xl text-balance">
-              Less “trust us”. More “here’s what happened”.
+            <h2 class="max-w-xl text-balance font-['Manrope'] text-3xl font-normal leading-tight tracking-tight sm:text-4xl">
+              The right people for your next job.
             </h2>
             <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#68725f]">
-              How small jobs go well—and what’s worth agreeing in your brief
-              before anyone picks up a tool.
+              Choose who to hire with a clearer picture of their work—from clear
+              quotes and reliable updates to putting things right.
             </p>
           </div>
           <span class="rounded-full border border-[#e0e3d7] px-3 py-1.5 text-xs text-[#888e7e]">
@@ -329,182 +315,89 @@
               Still open
             </button>
           </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="record-sort" class="text-xs text-[#737c68]">
+              Sort by
+            </label>
+            <select id="record-sort" aria-controls="records" class="rounded-lg border border-[#e0e3d7] bg-white px-3 py-2 text-sm text-[#3c513e] outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66]">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Business name</option>
+            </select>
+            <button id="clear-record-filters" type="button" hidden="" class="text-xs text-[#657454] underline underline-offset-4 hover:text-[#244b3e]">
+              Clear search &amp; filters
+            </button>
+          </div>
           <p id="result-count" aria-live="polite" class="text-sm text-[#939887]">
             3 example experiences
           </p>
         </div>
 
-        <div id="records" class="grid gap-5 md:grid-cols-3">
-          <article data-category="kept" data-keywords="plumbing bristol northline plumbing tap" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#edf3e6] px-2.5 py-1 text-xs text-[#667c4e]">
-                <i data-lucide="check" class="h-3 w-3"></i>
-                Promise kept
-              </span>
-              <span class="text-xs text-[#9a9e92]">12 Jun</span>
-            </div>
-            <h3 class="mt-5 font-['Manrope'] text-xl font-medium leading-snug tracking-tight">
-              “Explained the fix before picking up a tool.”
-            </h3>
-            <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">
-              A leaking tap, a clear price, and a repair completed on the first
-              visit.
-            </p>
-            <div class="mb-6 flex items-center gap-1.5 text-xs text-[#879179]">
-              <i data-lucide="paperclip" class="h-3.5 w-3.5"></i>
-              Invoice &amp; completion photo attached
-            </div>
-            <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eff2eb] text-[#6c8060]">
-                <i data-lucide="wrench" class="h-5 w-5"></i>
-              </span>
-              <div class="flex-1">
-                <p class="text-sm font-medium">Northline Plumbing</p>
-                <p class="mt-0.5 text-xs text-[#949a8a]">Plumbing · Bristol</p>
-              </div>
-              <button data-record="Northline Plumbing" aria-label="Read Northline Plumbing example record" class="rounded-full p-2 transition hover:bg-[#f0f3e9]">
-                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
-              </button>
-            </div>
-          </article>
-
-          <article data-category="resolved" data-keywords="electrical bristol bright electrical light" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#edf0e8] px-2.5 py-1 text-xs text-[#697b5e]">
-                <i data-lucide="rotate-ccw" class="h-3 w-3"></i>
-                Put right
-              </span>
-              <span class="text-xs text-[#9a9e92]">10 Jun</span>
-            </div>
-            <h3 class="mt-5 font-['Manrope'] text-xl font-medium leading-snug tracking-tight">
-              “It wasn’t right. They came back and made it right.”
-            </h3>
-            <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">
-              A flickering fitting after installation. A return visit arranged
-              within two days.
-            </p>
-            <div class="mb-6 flex items-center gap-1.5 text-xs text-[#879179]">
-              <i data-lucide="messages-square" class="h-3.5 w-3.5"></i>
-              Customer &amp; business confirmed resolution
-            </div>
-            <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4eedf] text-[#9a8450]">
-                <i data-lucide="zap" class="h-5 w-5"></i>
-              </span>
-              <div class="flex-1">
-                <p class="text-sm font-medium">Bright Electrical</p>
-                <p class="mt-0.5 text-xs text-[#949a8a]">
-                  Electrical · Bristol
-                </p>
-              </div>
-              <button data-record="Bright Electrical" aria-label="Read Bright Electrical example record" class="rounded-full p-2 transition hover:bg-[#f0f3e9]">
-                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
-              </button>
-            </div>
-          </article>
-
-          <article data-category="open" data-keywords="joinery bristol common ground shelves" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#faf0df] px-2.5 py-1 text-xs text-[#aa8552]">
-                <i data-lucide="clock-3" class="h-3 w-3"></i>
-                Awaiting response
-              </span>
-              <span class="text-xs text-[#9a9e92]">09 Jun</span>
-            </div>
-            <h3 class="mt-5 font-['Manrope'] text-xl font-medium leading-snug tracking-tight">
-              “Good shelves. Still waiting on the finishing touches.”
-            </h3>
-            <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">
-              The main work is done. A customer-reported snag is still awaiting
-              a response.
-            </p>
-            <div class="mb-6 flex items-center gap-1.5 text-xs text-[#a08c6a]">
-              <i data-lucide="info" class="h-3.5 w-3.5"></i>
-              Customer account · not independently verified
-            </div>
-            <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2ede7] text-[#998570]">
-                <i data-lucide="hammer" class="h-5 w-5"></i>
-              </span>
-              <div class="flex-1">
-                <p class="text-sm font-medium">Common Ground</p>
-                <p class="mt-0.5 text-xs text-[#949a8a]">Joinery · Bristol</p>
-              </div>
-              <button data-record="Common Ground" aria-label="Read Common Ground example record" class="rounded-full p-2 transition hover:bg-[#f0f3e9]">
-                <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
-              </button>
-            </div>
-          </article>
-        </div>
+        <div id="records" class="grid gap-5 md:grid-cols-3" aria-label="Example business experiences"></div>
         <div id="empty-state" class="hidden rounded-2xl border border-dashed border-[#d9decf] p-10 text-center">
-          <i data-lucide="search" class="mx-auto mb-3 h-6 w-6 text-[#8c997b]"></i>
-          <h3 class="font-medium">No matching example records</h3>
+          <iconify-icon icon="solar:magnifer-linear" width="24" class="mb-3 text-[#8c997b]" aria-hidden="true"></iconify-icon>
+          <h3>No matching example records</h3>
           <p class="mt-2 text-sm text-[#808875]">
-            Try a different filter.
+            These examples cover Plumbing, Electrical, and Joinery in Bristol.
+            Try one of those, or clear your filters to see all three.
           </p>
           <button id="reset-search" class="mt-4 text-sm underline underline-offset-4">
-            Show all examples
+            Clear search and filters
           </button>
         </div>
       </section>
 
       <section id="how-it-works" class="mx-auto max-w-7xl scroll-mt-6 px-5 pb-16 sm:px-8 lg:px-10">
-        <div class="overflow-hidden rounded-3xl bg-[#eaf0df] p-7 sm:p-10 lg:p-12">
+        <div class="overflow-hidden rounded-3xl bg-[#eaf0df] p-7 sm:p-10 lg:p-12 border border-[#dbe4cd]">
           <div class="grid gap-10 lg:grid-cols-[0.9fr_1.6fr] lg:gap-16">
             <div>
-              <p class="mb-4 text-xs font-medium uppercase tracking-widest text-[#788862]">
-                How it works
+              <p class="mb-4 text-xs uppercase tracking-widest text-[#788862]">
+                A better kind of word of mouth
               </p>
-              <h2 class="font-['Manrope'] text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-                A better job starts
+              <h2 class="font-['Manrope'] text-3xl font-normal leading-tight tracking-tight sm:text-4xl">
+                The standard rises
                 <br>
-                before the first visit.
+                when the work is visible.
               </h2>
               <p class="mt-4 text-base leading-relaxed text-[#637353]">
-                No sign-up, no booking fee. Just a clear brief you can send to
-                the tradesperson you choose.
+                A useful record tells both sides of the story. Specific
+                experiences, clearly labelled evidence, and space for businesses
+                to respond—without paying for a better position.
               </p>
-              <a href="#job-form" class="mt-6 inline-flex items-center gap-2 border-b border-[#72855e] pb-1 text-sm font-medium">
-                Start your brief
-                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-              </a>
+              <button data-contribute="" class="mt-6 inline-flex items-center gap-2 border-b border-[#72855e] pb-1 text-sm">
+                Add a piece of the picture
+                <iconify-icon icon="solar:arrow-right-up-linear" width="16" aria-hidden="true"></iconify-icon>
+              </button>
             </div>
-
             <div class="grid gap-7 border-t border-[#d5dfc7] pt-7 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <div>
                 <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d5dfc7] bg-[#f4f7ed] text-sm text-[#7a8a65]">
                   01
                 </span>
-                <h3 class="mb-2 mt-5 text-base font-medium">
-                  Describe the job.
-                </h3>
+                <h3 class="mb-2 mt-5 text-base">Tell what happened.</h3>
                 <p class="text-sm leading-relaxed text-[#637353]">
-                  What’s wrong, where it is, and your postcode. We add a typical
-                  UK price guide to your brief.
+                  A kept promise, a missed visit, a problem put right. Specific
+                  moments, not a star rating.
                 </p>
               </div>
               <div>
                 <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d5dfc7] bg-[#f4f7ed] text-sm text-[#7a8a65]">
                   02
                 </span>
-                <h3 class="mb-2 mt-5 text-base font-medium">
-                  Review your brief.
-                </h3>
+                <h3 class="mb-2 mt-5 text-base">Give it context.</h3>
                 <p class="text-sm leading-relaxed text-[#637353]">
-                  Add timing, access and materials. Edit anything, and it stays
-                  saved in this tab.
+                  Supporting evidence stays private. Public records show what’s
+                  supported, disputed, or unresolved.
                 </p>
               </div>
               <div>
                 <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d5dfc7] bg-[#f4f7ed] text-sm text-[#7a8a65]">
                   03
                 </span>
-                <h3 class="mb-2 mt-5 text-base font-medium">
-                  Share it your way.
-                </h3>
+                <h3 class="mb-2 mt-5 text-base">Move things forward.</h3>
                 <p class="text-sm leading-relaxed text-[#637353]">
-                  Copy, email or print it for the tradesperson you choose. Agree
-                  price and timing directly.
+                  Businesses can respond. Customers can update. The next person
+                  starts better informed.
                 </p>
               </div>
             </div>
@@ -512,11 +405,81 @@
         </div>
       </section>
 
-      <section class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 pb-14 sm:flex-row sm:items-center sm:px-8 lg:px-10">
-        <div class="flex items-start gap-4">
-          <i data-lucide="shield-check" class="mt-1 h-6 w-6 shrink-0 text-[#8b9974]"></i>
+      <section id="questions" aria-labelledby="questions-heading" class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-10">
+        <div class="grid gap-8 border-t border-[#dfe2d7] pt-10 lg:grid-cols-[0.9fr_1.6fr] lg:gap-16">
           <div>
-            <h2 class="text-lg font-medium">
+            <p class="mb-3 text-xs uppercase tracking-widest text-[#8b927d]">
+              Before you explore
+            </p>
+            <h2 id="questions-heading" class="font-['Manrope'] text-3xl font-normal tracking-tight sm:text-4xl">
+              Useful context.
+              <br>
+              No fine print.
+            </h2>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#68725f]">
+              Understand what a record can tell you—and what it can’t.
+            </p>
+          </div>
+          <div class="divide-y divide-[#dfe2d7]">
+            <details class="group py-5 first:pt-0">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base [&amp;::-webkit-details-marker]:hidden">
+                Are these real businesses?
+                <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="shrink-0 transition group-open:rotate-180" aria-hidden="true"></iconify-icon>
+              </summary>
+              <p class="mt-3 pr-6 text-sm leading-relaxed text-[#68725f]">
+                No. Every business, experience, and evidence description on this
+                page is fictional. This interactive concept lets you try search,
+                filters, record previews, and the experience form without
+                publishing anything.
+              </p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base [&amp;::-webkit-details-marker]:hidden">
+                Does supporting evidence prove every claim?
+                <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="shrink-0 transition group-open:rotate-180" aria-hidden="true"></iconify-icon>
+              </summary>
+              <p class="mt-3 pr-6 text-sm leading-relaxed text-[#68725f]">
+                No. An invoice might show that work took place, but not prove
+                every detail of an experience. Open a record to see what its
+                example evidence supports, what remains unverified, and whether
+                a business response is included.
+              </p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base [&amp;::-webkit-details-marker]:hidden">
+                What does “awaiting response” mean?
+                <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="shrink-0 transition group-open:rotate-180" aria-hidden="true"></iconify-icon>
+              </summary>
+              <p class="mt-3 pr-6 text-sm leading-relaxed text-[#68725f]">
+                It means the example contains a customer account without a
+                business reply. It is not a finding of fault. A fair record
+                should make room for a response, corrections, and later
+                resolution.
+              </p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base [&amp;::-webkit-details-marker]:hidden">
+                What happens if I add an experience?
+                <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="shrink-0 transition group-open:rotate-180" aria-hidden="true"></iconify-icon>
+              </summary>
+              <p class="mt-3 pr-6 text-sm leading-relaxed text-[#68725f]">
+                You’ll see a private preview on this page. Nothing is sent,
+                saved, verified, or published. Avoid including personal
+                information, addresses, or contact details.
+              </p>
+              <button type="button" data-contribute-preview="" class="mt-4 inline-flex items-center gap-2 border-b border-[#72855e] pb-1 text-sm text-[#3c513e]">
+                Try the experience preview
+                <iconify-icon icon="solar:arrow-right-up-linear" width="16" aria-hidden="true"></iconify-icon>
+              </button>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="mx-auto mb-14 flex max-w-7xl flex-col items-start justify-between gap-6 border-y border-[#dfe2d7] bg-[#f1f2e9] px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-10">
+        <div class="flex items-start gap-4">
+          <iconify-icon icon="solar:shield-check-linear" width="24" class="mt-1 shrink-0 text-[#8b9974]" aria-hidden="true"></iconify-icon>
+          <div>
+            <h2 class="text-lg font-normal">
               Fair to the person. Fair to the business.
             </h2>
             <p class="mt-1 max-w-2xl text-sm leading-relaxed text-[#858c7b]">
@@ -527,123 +490,156 @@
             </p>
           </div>
         </div>
-        <button id="principles-button" class="inline-flex shrink-0 items-center gap-2 text-sm text-[#657454]">
+        <button id="principles-button" class="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#263e34]/20 bg-[#faf9f5] px-5 py-3 text-sm text-[#3c513e] transition hover:border-[#244b3e] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2">
           Read our principles
-          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          <iconify-icon icon="solar:arrow-right-up-linear" width="16" aria-hidden="true"></iconify-icon>
         </button>
       </section>
     </main>
 
     <footer class="border-t border-[#e2e5da]">
       <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-7 text-xs text-[#929887] sm:flex-row sm:items-center sm:px-8 lg:px-10">
-        <p class="font-['Manrope'] text-lg font-semibold text-[#415340]">
+        <p class="font-['Manrope'] text-lg font-medium tracking-tight text-[#415340]">
           hobwell
           <span class="text-[#8f9d72]">.</span>
-          <span class="ml-3 font-['DM_Sans'] text-xs font-normal text-[#929887]">
+          <span class="ml-3 font-['DM_Sans'] text-xs font-normal tracking-normal text-[#929887]">
             This is how work moves forward.
           </span>
         </p>
-        <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
-          <a href="/guides" class="hover:text-[#244b3e]">Trade guides</a>
-          <a href="/help" class="hover:text-[#244b3e]">Help</a>
-          <a href="/help#/about" class="hover:text-[#244b3e]">About</a>
-          <a href="/help#/privacy" class="hover:text-[#244b3e]">Privacy</a>
-          <a href="/help#/terms" class="hover:text-[#244b3e]">Terms</a>
-        </nav>
-        <a href="#top" class="inline-flex items-center gap-2 hover:text-[#244b3e]">
+        <p>Interactive concept · All business records are illustrative.</p>
+        <a href="#" class="inline-flex items-center gap-2 hover:text-[#244b3e]">
           Back to top
-          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+          <iconify-icon icon="solar:arrow-up-linear" width="14" aria-hidden="true"></iconify-icon>
         </a>
       </div>
     </footer>
 
-    <dialog id="modal" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-[#e0e4d8] bg-[#faf9f5] p-0 text-[#263e34] shadow-2xl backdrop:bg-[#14291f]/50 backdrop:backdrop-blur-sm" aria-labelledby="modal-label">
+    <dialog id="modal" aria-labelledby="modal-label" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-[#e0e4d8] bg-[#faf9f5] p-0 text-[#263e34] shadow-2xl backdrop:bg-[#14291f]/50 backdrop:backdrop-blur-sm">
       <div class="flex items-center justify-between gap-4 border-b border-[#e3e6db] px-6 py-5">
-        <p id="modal-label" class="text-xs font-medium uppercase tracking-widest text-[#879376]">
+        <p id="modal-label" class="text-xs uppercase tracking-widest text-[#879376]">
           Work record
         </p>
-        <button id="close-modal" aria-label="Close dialog" class="rounded-full p-2 transition hover:bg-[#e9eddf]">
-          <i data-lucide="x" class="h-5 w-5"></i>
+        <button id="close-modal" aria-label="Close dialog" class="flex items-center justify-center rounded-full p-2 transition hover:bg-[#e9eddf]">
+          <iconify-icon icon="solar:close-circle-linear" width="20" aria-hidden="true"></iconify-icon>
         </button>
       </div>
       <div id="modal-content" class="p-6 sm:p-8"></div>
     </dialog>
 
     <script>
-      const icons = () => lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
-      icons();
-
-      const modal = document.getElementById('modal');
-      const modalContent = document.getElementById('modal-content');
-      let lastFocus;
-
-      function openModal(label, content) {
-        lastFocus = document.activeElement;
-        document.getElementById('modal-label').textContent = label;
-        modalContent.innerHTML = content;
-        modal.showModal();
-        document.body.style.overflow = 'hidden';
-        icons();
-      }
-
-      function closeModal() {
-        modal.close();
-      }
-
-      document.getElementById('close-modal').addEventListener('click', closeModal);
-      modal.addEventListener('close', () => {
-        document.body.style.overflow = '';
-        lastFocus?.focus();
-      });
-      modal.addEventListener('click', event => {
-        const box = modal.getBoundingClientRect();
-        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeModal();
-      });
-
-      const descriptions = {
-        'Oak & Form': {
-          title: 'The small details are part of the job.',
-          body: 'The final invoice matched the agreed scope. When a material delivery slipped, the customer received an updated plan. A door needed adjusting after completion, and the team returned without an additional charge.',
-          status: 'Resolved · both parties confirmed',
-          evidence: 'Agreed quote, final invoice, customer messages and completion photos.',
-          response: '“A job isn’t finished until the finishing touches are right. Thanks for flagging the door.”'
-        },
-        'Northline Plumbing': {
+      const icon = (name, size = 16) => `<iconify-icon icon="solar:${name}-linear" width="${size}" aria-hidden="true"></iconify-icon>`;
+      const records = [
+        {
+          name: 'Northline Plumbing', category: 'kept', trade: 'Plumbing', date: '12 Jun',
+          badge: 'Promise kept', badgeIcon: 'check-read', icon: 'wrench',
+          badgeStyle: 'bg-[#edf3e6] text-[#667c4e]', iconStyle: 'bg-[#eff2eb] text-[#6c8060]',
+          quote: 'Explained the fix before picking up a tool.',
+          summary: 'A leaking tap, a clear price, and a repair completed on the first visit.',
+          attachment: 'Invoice & completion photo attached', attachmentIcon: 'paperclip',
           title: 'A clear explanation. A price that held.',
           body: 'The customer describes a first-visit tap repair. The proposed repair and price were explained before work began, and the final invoice matched the quote.',
           status: 'Promise kept · supporting evidence attached',
           evidence: 'Itemised invoice and a completion photo. These support the repair account, not a wider guarantee of service.',
           response: 'No business response included in this example.'
         },
-        'Bright Electrical': {
+        {
+          name: 'Bright Electrical', category: 'resolved', trade: 'Electrical', date: '10 Jun',
+          badge: 'Put right', badgeIcon: 'restart', icon: 'bolt',
+          badgeStyle: 'bg-[#edf0e8] text-[#697b5e]', iconStyle: 'bg-[#f4eedf] text-[#9a8450]',
+          quote: 'It wasn’t right. They came back and made it right.',
+          summary: 'A flickering fitting after installation. A return visit arranged within two days.',
+          attachment: 'Customer & business confirmed resolution', attachmentIcon: 'chat-round-dots',
           title: 'What happened after the problem mattered.',
           body: 'A newly installed light began flickering. The customer reported the issue, and the electrician returned within two days to replace the fitting at no additional charge.',
           status: 'Put right · both parties confirmed',
           evidence: 'Original invoice, follow-up messages and confirmation of the return visit.',
           response: '“We replaced the faulty fitting and checked the circuit. The follow-up visit was covered by the original job.”'
         },
-        'Common Ground': {
+        {
+          name: 'Common Ground', category: 'open', trade: 'Joinery', date: '09 Jun',
+          badge: 'Awaiting response', badgeIcon: 'clock-circle', icon: 'hammer',
+          badgeStyle: 'bg-[#faf0df] text-[#aa8552]', iconStyle: 'bg-[#f2ede7] text-[#998570]',
+          quote: 'Good shelves. Still waiting on the finishing touches.',
+          summary: 'The main work is done. A customer-reported snag is still awaiting a response.',
+          attachment: 'Customer account · not independently verified', attachmentIcon: 'info-circle',
           title: 'The work is done. The snag is still open.',
           body: 'The customer reports that shelving was installed but a finishing detail remains outstanding. This is one person’s account; the business has not supplied a response in this example.',
           status: 'Open · customer account only',
           evidence: 'Customer description only. The outstanding issue has not been independently verified.',
           response: 'Awaiting a response. Absence of a response is not evidence of wrongdoing.'
         }
+      ];
+
+      const oakRecord = {
+        name: 'Oak & Form',
+        title: 'The small details are part of the job.',
+        body: 'The final invoice matched the agreed scope. When a material delivery slipped, the customer received an updated plan. A door needed adjusting after completion, and the team returned without an additional charge.',
+        status: 'Resolved · both parties confirmed',
+        evidence: 'Agreed quote, final invoice, customer messages and completion photos.',
+        response: '“A job isn’t finished until the finishing touches are right. Thanks for flagging the door.”'
       };
+
+      document.getElementById('records').innerHTML = records.map(record => `
+        <article data-category="${record.category}" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${record.badgeStyle}">${icon(record.badgeIcon, 12)}${record.badge}</span>
+            <span class="shrink-0 text-xs text-[#9a9e92]">${record.date}</span>
+          </div>
+          <h3 class="mt-5 font-['Manrope'] text-xl font-normal leading-snug tracking-tight">“${record.quote}”</h3>
+          <p class="mb-5 mt-3 text-sm leading-relaxed text-[#68725f]">${record.summary}</p>
+          <div class="mb-6 flex items-center gap-1.5 text-xs ${record.category === 'open' ? 'text-[#a08c6a]' : 'text-[#879179]'}">
+            <span class="flex shrink-0">${icon(record.attachmentIcon, 14)}</span>${record.attachment}
+          </div>
+          <div class="mt-auto flex items-center gap-3 border-t border-[#edf0e6] pt-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${record.iconStyle}">${icon(record.icon, 20)}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm">${record.name}</p>
+              <p class="mt-0.5 text-xs text-[#949a8a]">${record.trade} · Bristol</p>
+            </div>
+            <button data-record="${record.name}" aria-label="Read ${record.name} example record" class="flex shrink-0 rounded-full p-2 transition hover:bg-[#f0f3e9]">${icon('arrow-right-up', 20)}</button>
+          </div>
+        </article>
+      `).join('');
+
+      const modal = document.getElementById('modal');
+      const modalContent = document.getElementById('modal-content');
+      let lastFocus;
+      let previousOverflow;
+
+      function openModal(label, content) {
+        lastFocus = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+        document.getElementById('modal-label').textContent = label;
+        modalContent.innerHTML = content;
+        modal.showModal();
+        modal.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() { modal.close(); }
+
+      document.getElementById('close-modal').addEventListener('click', closeModal);
+      modal.addEventListener('close', () => {
+        document.body.style.overflow = previousOverflow || '';
+        lastFocus?.focus();
+      });
+      modal.addEventListener('click', event => {
+        const box = modal.getBoundingClientRect();
+        if (event.target === modal && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) closeModal();
+      });
 
       document.querySelectorAll('[data-record]').forEach(button => {
         button.addEventListener('click', () => {
-          const name = button.dataset.record;
-          const record = descriptions[name];
+          const record = [oakRecord, ...records].find(item => item.name === button.dataset.record);
           openModal('Illustrative work record', `
-            <p class="mb-2 text-sm text-[#859173]">${name}</p>
-            <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">${record.title}</h2>
+            <p class="mb-2 text-sm text-[#859173]">${record.name}</p>
+            <h2 class="font-['Manrope'] text-3xl font-normal tracking-tight">${record.title}</h2>
             <p class="mt-5 text-base leading-relaxed text-[#76816b]">${record.body}</p>
             <div class="mt-6 rounded-xl border border-[#dce3cf] bg-[#eff3e7] p-4">
-              <p class="text-sm font-medium">${record.status}</p>
+              <p class="text-sm">${record.status}</p>
               <p class="mt-2 text-sm leading-relaxed text-[#78856b]">${record.evidence}</p>
             </div>
-            <h3 class="mb-2 mt-6 text-sm font-medium">The business response</h3>
+            <h3 class="mb-2 mt-6 text-sm">The business response</h3>
             <p class="border-l-2 border-[#ccd7bb] pl-4 text-sm leading-relaxed text-[#7d8773]">${record.response}</p>
             <p class="mt-7 border-t border-[#e2e6d9] pt-4 text-xs leading-relaxed text-[#939b86]">Demo only. All names, events, dates and evidence descriptions in this record are fictional. No actual documents have been uploaded or verified.</p>
           `);
@@ -651,15 +647,16 @@
       });
 
       let activeFilter = 'all';
-      const searchTerm = '';
+      const searchInput = document.getElementById('search');
       const filterButtons = [...document.querySelectorAll('[data-filter]')];
 
       function filterRecords() {
+        const terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         let visible = 0;
-        document.querySelectorAll('#records article').forEach(card => {
-          const categoryMatches = activeFilter === 'all' || card.dataset.category === activeFilter;
-          const textMatches = (card.dataset.keywords + ' ' + card.textContent).toLowerCase().includes(searchTerm.toLowerCase());
-          const show = categoryMatches && textMatches;
+        document.querySelectorAll('#records article').forEach((card, index) => {
+          const record = records[index];
+          const text = `${record.name} ${record.trade} Bristol ${record.quote} ${record.summary}`.toLowerCase();
+          const show = (activeFilter === 'all' || record.category === activeFilter) && terms.every(term => text.includes(term));
           card.classList.toggle('hidden', !show);
           if (show) visible++;
         });
@@ -674,129 +671,71 @@
         });
       }
 
+      const scrollToRecords = () => document.getElementById('explore').scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+
       filterButtons.forEach(button => button.addEventListener('click', () => {
         activeFilter = button.dataset.filter;
         filterRecords();
       }));
-
+      document.getElementById('search-form').addEventListener('submit', event => {
+        event.preventDefault();
+        filterRecords();
+        scrollToRecords();
+      });
+      searchInput.addEventListener('input', filterRecords);
+      document.querySelectorAll('[data-search]').forEach(button => button.addEventListener('click', () => {
+        searchInput.value = button.dataset.search;
+        activeFilter = 'all';
+        filterRecords();
+        scrollToRecords();
+      }));
       document.getElementById('reset-search').addEventListener('click', () => {
+        searchInput.value = '';
         activeFilter = 'all';
         filterRecords();
       });
 
-      const menuButton = document.getElementById('menu-button');
-      const mobileMenu = document.getElementById('mobile-menu');
-      menuButton.addEventListener('click', () => {
-        const open = menuButton.getAttribute('aria-expanded') !== 'true';
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        mobileMenu.classList.toggle('hidden', !open);
-      });
-      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-        menuButton.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('hidden');
-      }));
-
-      const briefForm = document.getElementById('job-form');
-      const jobField = document.getElementById('quick-job');
-      const postcodeField = document.getElementById('postcode');
-      const formError = document.getElementById('form-error');
-      const postcodePattern = /^[A-Z]{1,2}\d[A-Z\d]?(?:\s?\d[A-Z]{2})?$/;
-      const towns = { HP10: 'High Wycombe', HP11: 'High Wycombe', HP12: 'High Wycombe', HP13: 'High Wycombe', HP14: 'High Wycombe', HP15: 'High Wycombe' };
-
-      const guessTrade = text => {
-        const s = text.toLowerCase();
-        if (/boiler|radiator|heating/.test(s)) return 'Heating';
-        if (/tap|drip|leak|plumb|toilet|pipe|sink/.test(s)) return 'Plumbing';
-        if (/electri|socket|wiring|light|fuse/.test(s)) return 'Electrical';
-        if (/shelf|shelves|carpentr|door|wood/.test(s)) return 'Carpentry';
-        if (/paint|decorat/.test(s)) return 'Painting';
-        if (/garden|hedge|lawn/.test(s)) return 'Gardening';
-        return '';
-      };
-      const ranges = { Heating: [180, 290], Plumbing: [95, 140], Electrical: [85, 135], Carpentry: [90, 160], Painting: [150, 250], Gardening: [80, 150] };
-
-      function readBrief() {
-        const job = jobField.value.trim();
-        const trade = guessTrade(job);
-        const postcode = postcodeField.value.trim().toUpperCase().replace(/\s+/g, ' ');
-        const outward = postcode.split(' ')[0];
-        const letters = outward.match(/^[A-Z]{1,2}/)?.[0] || '';
-        const london = /^(EC|WC|E|N|NW|SE|SW|W)$/.test(letters);
-        const southEast = /^(HP|AL|BN|BR|CM|CR|CT|DA|EN|GU|HA|IG|KT|LU|ME|MK|OX|PO|RG|RH|RM|SG|SL|SM|SO|SS|TN|TW|UB|WD)$/.test(letters);
-        const area = london ? 'London' : southEast ? 'South East' : letters ? 'regional UK' : '';
-        const range = /boiler/i.test(job) ? ranges.Heating : ranges[trade] || null;
-        const place = towns[outward] || area;
-        return { job, trade, postcode, range, area, london, southEast, location: postcode ? (place ? `${postcode} · ${place}` : postcode) : '' };
-      }
-
-      document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
-        jobField.value = button.dataset.example;
-        jobField.removeAttribute('aria-invalid');
-        formError.classList.add('hidden');
-        (postcodeField.value.trim() ? jobField : postcodeField).focus();
-      }));
-
-      const showError = (message, field) => {
-        formError.textContent = message;
-        formError.classList.remove('hidden');
-        field.setAttribute('aria-invalid', 'true');
-        field.focus();
-      };
-      [jobField, postcodeField].forEach(field => field.addEventListener('input', () => {
-        field.removeAttribute('aria-invalid');
-        formError.classList.add('hidden');
-      }));
-
-      briefForm.addEventListener('submit', event => {
-        event.preventDefault();
-        const brief = readBrief();
-        if (brief.job.length < 10) return showError('Tell us a little more about the job, at least 10 characters.', jobField);
-        if (!postcodePattern.test(brief.postcode)) return showError('Enter a UK postcode or the first part of one, for example HP13, SW1A or M1.', postcodeField);
-        try {
-          sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({
-            job: brief.job,
-            postcode: brief.postcode,
-            trade: brief.trade || 'Not specified',
-            range: brief.range,
-            area: brief.area,
-            createdAt: Date.now()
-          }));
-          sessionStorage.removeItem('hobwell-brief-draft-v1');
-        } catch {}
-        window.location.href = '/brief';
-      });
-
       document.querySelectorAll('[data-contribute]').forEach(button => button.addEventListener('click', () => {
         openModal('Add to the picture', `
-          <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">What happened matters.</h2>
+          <h2 class="font-['Manrope'] text-3xl font-normal tracking-tight">What happened matters.</h2>
           <p class="mt-3 text-base leading-relaxed text-[#818b75]">Start with a first-hand experience. Keep it specific, fair, and free of private information.</p>
           <form id="experience-form" class="mt-6 space-y-5">
             <div>
-              <label for="business-name" class="mb-2 block text-sm font-medium">Business name</label>
+              <label for="business-name" class="mb-2 block text-sm">Business name</label>
               <input required maxlength="100" id="business-name" placeholder="Who did the work?" class="w-full rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]">
             </div>
             <div>
-              <label for="experience" class="mb-2 block text-sm font-medium">Your experience</label>
-              <textarea required minlength="25" maxlength="2000" id="experience" rows="5" placeholder="What was agreed? What happened? Was it put right?" class="w-full resize-y rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]"></textarea>
-              <p class="mt-2 text-xs text-[#929c85]">At least 25 characters. Don’t include addresses or contact details.</p>
+              <label for="experience" class="mb-2 block text-sm">Your experience</label>
+              <textarea required minlength="25" maxlength="2000" id="experience" rows="5" aria-describedby="experience-help" placeholder="What was agreed? What happened? Was it put right?" class="w-full resize-y rounded-xl border border-[#dce1d3] bg-white px-4 py-3 text-base outline-none focus:border-[#829b6c] focus:ring-2 focus:ring-[#dce6cc]"></textarea>
+              <p id="experience-help" class="mt-2 text-xs text-[#929c85]">At least 25 characters. Don’t include addresses or contact details.</p>
             </div>
             <div class="flex items-start gap-2.5 rounded-xl bg-[#edf1e5] p-4 text-xs leading-relaxed text-[#78876b]">
-              <i data-lucide="lock-keyhole" class="mt-0.5 h-4 w-4 shrink-0"></i>
+              <span class="mt-0.5 flex shrink-0">${icon('lock-keyhole', 16)}</span>
               This is a concept preview. Nothing is sent, saved, verified, or published. Your text stays in this page only.
             </div>
-            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#183a2e]">Preview your experience <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-5 py-3.5 text-sm text-white transition hover:bg-[#183a2e]">
+              Preview your experience ${icon('arrow-right')}
+            </button>
           </form>
         `);
 
-        document.getElementById('experience-form').addEventListener('submit', event => {
+        const form = document.getElementById('experience-form');
+        form.addEventListener('submit', event => {
           event.preventDefault();
-          const business = document.getElementById('business-name').value;
-          const experience = document.getElementById('experience').value;
+          const businessField = document.getElementById('business-name');
+          const experienceField = document.getElementById('experience');
+          businessField.setCustomValidity(businessField.value.trim() ? '' : 'Please enter a business name.');
+          experienceField.setCustomValidity(experienceField.value.trim().length >= 25 ? '' : 'Please write at least 25 characters.');
+          if (!form.reportValidity()) return;
+          const business = businessField.value.trim();
+          const experience = experienceField.value.trim();
+
           modalContent.innerHTML = `
-            <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#e7efdb]"><i data-lucide="file-check-2" class="h-6 w-6 text-[#728b57]"></i></span>
-            <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">Your experience, in your words.</h2>
-            <p id="preview-business" class="mt-5 text-sm font-medium"></p>
+            <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#e7efdb] text-[#728b57]">${icon('document-add', 24)}</span>
+            <h2 id="preview-title" tabindex="-1" class="font-['Manrope'] text-3xl font-normal tracking-tight outline-none">Your experience, in your words.</h2>
+            <p id="preview-business" class="mt-5 break-words text-sm"></p>
             <p id="preview-experience" class="mt-3 whitespace-pre-wrap break-words rounded-xl border border-[#e1e6d8] bg-white p-5 text-base leading-relaxed text-[#7b856e]"></p>
             <p class="mt-5 text-sm leading-relaxed text-[#8a947e]">Preview only. In a live service, the next step would be evidence, privacy checks, and a fair opportunity for the business to respond.</p>
             <button id="done-preview" class="mt-6 w-full rounded-xl bg-[#244b3e] py-3 text-sm text-white">Done — nothing published</button>
@@ -804,24 +743,69 @@
           document.getElementById('preview-business').textContent = business;
           document.getElementById('preview-experience').textContent = experience;
           document.getElementById('done-preview').addEventListener('click', closeModal);
-          icons();
+          modal.scrollTop = 0;
+          document.getElementById('preview-title').focus();
         });
+        form.addEventListener('input', event => event.target.setCustomValidity?.(''));
       }));
 
       document.getElementById('principles-button').addEventListener('click', () => {
+        const principles = [
+          ['First-hand, not hearsay.', 'Records should describe a specific working relationship and distinguish personal accounts from supported facts.'],
+          ['Evidence is not an endorsement.', 'An invoice can support that a job took place. It cannot prove every claim. Evidence labels must explain the difference.'],
+          ['A fair opportunity to respond.', 'Businesses should be notified, able to reply without paying, and able to dispute errors. Silence is not an admission.'],
+          ['Private details stay private.', 'Personal information and sensitive documents should not appear in public records. Publication requires privacy and abuse checks.'],
+          ['Progress stays visible.', 'Corrections, resolutions, and appeals belong alongside the original account. No payment should remove a legitimate record.']
+        ];
         openModal('The standard', `
-          <h2 class="font-['Manrope'] text-3xl font-medium tracking-tight">Visibility with responsibility.</h2>
+          <h2 class="font-['Manrope'] text-3xl font-normal tracking-tight">Visibility with responsibility.</h2>
           <div class="mt-6 space-y-5 text-sm leading-relaxed text-[#7b866e]">
-            <div><h3 class="mb-1 font-medium text-[#354b38]">First-hand, not hearsay.</h3><p>Records should describe a specific working relationship and distinguish personal accounts from supported facts.</p></div>
-            <div><h3 class="mb-1 font-medium text-[#354b38]">Evidence is not an endorsement.</h3><p>An invoice can support that a job took place. It cannot prove every claim. Evidence labels must explain the difference.</p></div>
-            <div><h3 class="mb-1 font-medium text-[#354b38]">A fair opportunity to respond.</h3><p>Businesses should be notified, able to reply without paying, and able to dispute errors. Silence is not an admission.</p></div>
-            <div><h3 class="mb-1 font-medium text-[#354b38]">Private details stay private.</h3><p>Personal information and sensitive documents should not appear in public records. Publication requires privacy and abuse checks.</p></div>
-            <div><h3 class="mb-1 font-medium text-[#354b38]">Progress stays visible.</h3><p>Corrections, resolutions, and appeals belong alongside the original account. No payment should remove a legitimate record.</p></div>
+            ${principles.map(([title, text]) => `<div><h3 class="mb-1 text-[#354b38]">${title}</h3><p>${text}</p></div>`).join('')}
           </div>
           <p class="mt-6 border-t border-[#e0e5d7] pt-4 text-xs text-[#939c86]">These are proposed principles for this concept, not a claim that a live moderation service exists.</p>
         `);
       });
     </script>
-    <!-- Good work becomes the expectation when everyone can see how it happens. -->
+    <!-- Ready to open in your browser. Contributions are preview-only; nothing is published. -->
+
+    <script>
+      (() => {
+        const search = document.getElementById('search');
+        const sort = document.getElementById('record-sort');
+        const clear = document.getElementById('clear-record-filters');
+        const cards = [...document.querySelectorAll('#records article')];
+        const names = cards.map(card => card.querySelector('[data-record]').dataset.record);
+        function updateClear() {
+          clear.hidden = !search.value.trim() && document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter === 'all';
+        }
+        sort.addEventListener('change', () => {
+          const alphabetical = [...names].sort((a, b) => a.localeCompare(b));
+          cards.forEach((card, index) => {
+            card.style.order = String(sort.value === 'oldest' ? cards.length - index : sort.value === 'name' ? alphabetical.indexOf(names[index]) : index);
+          });
+        });
+        search.addEventListener('input', updateClear);
+        document.querySelectorAll('[data-filter], [data-search]').forEach(button => button.addEventListener('click', updateClear));
+        document.getElementById('reset-search').addEventListener('click', updateClear);
+        clear.addEventListener('click', () => {
+          document.getElementById('reset-search').click();
+          search.focus({ preventScroll: true });
+        });
+        document.addEventListener('keydown', event => {
+          if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || document.getElementById('modal').open) return;
+          const editing = event.target instanceof Element && (event.target.matches('input, textarea, select') || event.target.isContentEditable);
+          if (event.key === '/' && !editing) {
+            event.preventDefault();
+            search.focus();
+          }
+          if (event.key === 'Escape' && document.activeElement === search) {
+            search.value = '';
+            search.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        });
+        document.querySelector('[data-contribute-preview]').addEventListener('click', () => document.querySelector('[data-contribute]').click());
+        updateClear();
+      })();
+    </script>
   
 </body></html>
