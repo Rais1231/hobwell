@@ -10,6 +10,26 @@ fs.mkdirSync(vendorDir, { recursive: true })
 
 fs.copyFileSync(require.resolve('iconify-icon/dist/iconify-icon.min.js'), path.join(vendorDir, 'iconify-icon.min.js'))
 
+// Pages refer to the families as 'DM Sans' and 'Manrope', so the self-hosted faces keep those names.
+const fontsDir = path.join(vendorDir, 'fonts')
+fs.mkdirSync(fontsDir, { recursive: true })
+const latin = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+const latinExt = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
+const faces = [
+  ['DM Sans', '@fontsource-variable/dm-sans', 'dm-sans', 'opsz', 'normal'],
+  ['DM Sans', '@fontsource-variable/dm-sans', 'dm-sans', 'opsz', 'italic'],
+  ['Manrope', '@fontsource-variable/manrope', 'manrope', 'wght', 'normal'],
+]
+let fontCss = ''
+for (const [family, pkg, base, axis, style] of faces) {
+  for (const [subset, range] of [['latin', latin], ['latin-ext', latinExt]]) {
+    const file = `${base}-${subset}-${axis}-${style}.woff2`
+    fs.copyFileSync(path.join(path.dirname(require.resolve(`${pkg}/package.json`)), 'files', file), path.join(fontsDir, file))
+    fontCss += `@font-face{font-family:'${family}';font-style:${style};font-display:swap;font-weight:200 800;src:url(/hobwell/vendor/fonts/${file}) format('woff2-variations');unicode-range:${range}}\n`
+  }
+}
+fs.writeFileSync(path.join(vendorDir, 'fonts.css'), fontCss)
+
 // Icon names can be built at runtime (e.g. `solar:${name}-linear` or a data-lucide value set
 // from script), so collect every quoted token in the pages and keep the names that exist.
 const html = fs.readdirSync(pagesDir).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(path.join(pagesDir, f), 'utf8')).join('\n')
@@ -31,9 +51,17 @@ const tokens = new Set([
   ...[...html.matchAll(/['"`]([a-z0-9-]+)['"`]/g)].flatMap(m => [m[1], `${m[1]}-linear`]),
 ])
 const icons = {}
-for (const name of tokens) if (solar.icons[name]) icons[name] = solar.icons[name]
+const aliases = {}
+for (const name of tokens) {
+  if (solar.icons[name]) icons[name] = solar.icons[name]
+  const alias = solar.aliases?.[name]
+  if (alias && solar.icons[alias.parent]) {
+    aliases[name] = alias
+    icons[alias.parent] = solar.icons[alias.parent]
+  }
+}
 
-const collection = { prefix: 'solar', width: solar.width, height: solar.height, icons }
+const collection = { prefix: 'solar', width: solar.width, height: solar.height, icons, aliases }
 const loader = `(()=>{const c=${JSON.stringify(collection)};const add=()=>{const el=customElements.get('iconify-icon');if(el&&el.addCollection){el.addCollection(c);return true}return false};if(!add())customElements.whenDefined('iconify-icon').then(add)})();\n`
 fs.writeFileSync(path.join(vendorDir, 'hobwell-icons.js'), loader)
 console.log(`Bundled ${Object.keys(icons).length} Solar and ${Object.keys(lucideIcons).length} Lucide icons into public/hobwell/vendor`)

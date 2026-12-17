@@ -4,10 +4,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#244b3e">
     <title>Hobwell — Get the job done well.</title>
+    <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hobwell">
+    <meta property="og:title" content="Hobwell — Get the job done well.">
+    <meta property="og:description" content="Find the right people for the job. Hobwell shows how local tradespeople work, from clear quotes to putting things right.">
+    <meta property="og:image" content="/hobwell/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="Find the right people for the job. Hobwell shows how local tradespeople work, from clear quotes to putting things right.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
     
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
     <style>
@@ -49,6 +57,9 @@
   </head>
 
   <body class="bg-[#faf9f5] font-['DM_Sans'] text-base text-[#263e34] antialiased selection:bg-[#d9e8b8]">
+    <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244b3e] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      Skip to main content
+    </a>
     <div class="flex items-center justify-center gap-3 bg-[#244b3e] px-5 py-2.5 text-center text-xs text-[#eef1df] sm:text-sm">
       <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d0e7a3]"></span>
       <p>Better standards start with what we make visible.</p>
@@ -106,7 +117,7 @@
       </nav>
     </header>
 
-    <main class="overflow-x-clip">
+    <main id="main-content" tabindex="-1" class="overflow-x-clip outline-none">
       <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10 lg:pb-24 lg:pt-20">
         <div class="flex min-w-0 flex-col items-start lg:pt-5">
           <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe4d5] bg-[#eff2e7] px-3 py-1.5 text-xs text-[#5c6d46]">
@@ -573,7 +584,10 @@
       };
 
       document.getElementById('records').innerHTML = records.map(record => `
-        <article data-category="${record.category}" class="flex flex-col rounded-2xl border border-[#e0e3d8] bg-white p-6 transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+        <article data-category="${record.category}" class="flex flex-col overflow-hidden rounded-2xl border border-[#e0e3d8] bg-white p-6 transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+          <a href="/experiences?business=${record.slug}" class="group -mx-6 -mt-6 mb-5 block overflow-hidden" aria-label="Open the ${record.name} work record">
+            <img src="/hobwell/img/${record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none">
+          </a>
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${record.badgeStyle}">${icon(record.badgeIcon, 12)}${record.badge}</span>
             <span class="shrink-0 text-xs text-[#6C6F66]">${record.date}</span>
