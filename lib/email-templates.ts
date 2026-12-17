@@ -67,7 +67,10 @@ function renderBlock(block: Block): { html: string; text: string } {
   }
 }
 
-function layout(opts: { subject: string; preheader: string; eyebrow: string; heading: string; greeting: string; blocks: Block[]; reason: string; siteUrl: string }): RenderedEmail {
+// The logo travels as an inline attachment, so it shows even when remote images are blocked or the site is private.
+export const LOGO_CID = 'hobwell-logo'
+
+function layout(opts: { subject: string; preheader: string; eyebrow: string; heading: string; greeting: string; blocks: Block[]; reason: string; siteUrl: string; logoSrc?: string }): RenderedEmail {
   const parts = opts.blocks.map(renderBlock)
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -84,7 +87,7 @@ function layout(opts: { subject: string; preheader: string; eyebrow: string; hea
   <tr><td align="center" style="padding:36px 16px 48px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
       <tr><td style="padding:0 8px 22px;">
-        <a href="${esc(opts.siteUrl)}" style="font-family:${HEADING_FONT};font-size:28px;line-height:1;letter-spacing:-0.5px;color:${C.ink};text-decoration:none;">hobwell<span style="color:${C.sage};">.</span></a>
+        <a href="${esc(opts.siteUrl)}" style="text-decoration:none;"><img src="${esc(opts.logoSrc ?? `cid:${LOGO_CID}`)}" width="160" height="27" alt="hobwell." style="display:block;width:160px;height:27px;border:0;outline:none;text-decoration:none;font-family:${HEADING_FONT};font-size:28px;line-height:27px;color:${C.ink};"></a>
       </td></tr>
       <tr><td bgcolor="${C.paper}" style="background:${C.paper};border:1px solid ${C.line};border-radius:20px;padding:40px 36px 18px;">
         <p style="margin:0 0 14px;font-family:${FONT};font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:${C.muted};">${esc(opts.eyebrow)}</p>
