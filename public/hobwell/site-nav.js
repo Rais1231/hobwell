@@ -36,6 +36,26 @@
     location.href = url.pathname + url.search;
   });
 
+  // Signed-in state for the header and for pages that need it (window.hobwellSession resolves to the session or null).
+  if (!window.hobwellSession) {
+    window.hobwellSession = fetch('/api/auth/get-session', { credentials: 'same-origin', headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => (data && data.user ? data : null))
+      .catch(() => null);
+  }
+  window.hobwellSession.then(current => {
+    document.querySelectorAll('[data-account-link]').forEach(link => {
+      if (current) {
+        link.textContent = 'Your account';
+        link.href = '/account';
+      }
+      if (new URL(link.href, location.href).pathname === location.pathname) {
+        link.setAttribute('aria-current', 'page');
+        link.classList.add('text-[#244B3D]', 'underline', 'decoration-[#929E73]', 'underline-offset-8');
+      }
+    });
+  });
+
   // Start loading a page when someone hovers or presses on its link, so it opens almost instantly.
   if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
     const rules = document.createElement('script');
