@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="description" content="The finish matters. So does the follow-through. Explore a business’s work record and put your own experience into words with Hobwell.">
+    <title>Oak &amp; Form — The work record · Hobwell</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  </head>
+
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#293E35] antialiased selection:bg-[#DDE6C9]">
+    <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
+    <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      Skip to main content
+    </a>
+
+    <div class="bg-[#244B3D] px-5 py-3 text-center text-sm text-[#F1F2E9]">
+      <a href="#the-record" class="inline-flex items-center justify-center gap-3">
+        <span class="relative flex h-1.5 w-1.5">
+          <span class="absolute inset-0 rounded-full bg-[#D3DEA6]"></span>
+        </span>
+        Better standards start with what we make visible.
+        <i data-lucide="arrow-up-right" class="hidden h-3.5 w-3.5 sm:block"></i>
+      </a>
+    </div>
+
+    <header class="relative z-30 border-b border-[#E3E4DC] bg-[#FAF9F6]/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263e34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#8d9b66]"></iconify-icon>
+          hobwell
+          <span class="text-[#8d9b66]">.</span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-8 text-base text-[#74796F] md:flex">
+          <a href="/#explore" class="group relative transition hover:text-[#244B3D]">
+            Explore the work
+            <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-[#929E73] transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+          <a href="#how-it-works" class="group relative transition hover:text-[#244B3D]">
+            How it works
+            <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-[#929E73] transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+          <a href="/guides" class="group relative transition hover:text-[#244B3D]">
+            The guides
+            <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-[#929E73] transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+        </nav>
+        <button data-open-writer="" class="group hidden items-center gap-5 rounded-full border border-[#D9DCD1] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F2E9] sm:inline-flex">
+          Add your experience
+          <i data-lucide="plus" class="h-5 w-5 transition-transform duration-500 group-hover:rotate-90 motion-reduce:transform-none"></i>
+        </button>
+        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#E3E4DC] px-5 py-5 md:hidden">
+        <a href="/#explore" class="block">Explore the work</a>
+        <a href="#how-it-works" class="block">How it works</a>
+        <a href="/guides" class="block">The guides</a>
+        <button data-open-writer="" class="flex items-center gap-2">
+          Add your experience
+          <i data-lucide="plus" class="h-4 w-4"></i>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-14 outline-none sm:px-8 lg:px-12">
+      <div data-reveal="" class="flex flex-wrap items-center justify-between gap-4 py-7">
+        <a href="/#explore" class="group inline-flex items-center gap-2 text-sm text-[#818577] transition hover:text-[#244B3D]">
+          <i data-lucide="arrow-left" class="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transform-none"></i>
+          Back to the local picture
+        </a>
+        <span class="rounded-full border border-[#E1E4DA] px-3 py-1.5 text-xs text-[#818577]">
+          Business work record · Illustrative example
+        </span>
+      </div>
+
+      <section data-reveal="" aria-labelledby="business-title" class="group overflow-hidden rounded-[1.75rem] border border-[#DDE2D4] bg-[#F3F5EE] shadow-[0_12px_40px_-32px_#40523D50]">
+        <div id="cover" class="relative h-56 overflow-hidden sm:h-72 lg:h-80">
+          <img id="cover-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=2000&amp;q=90" alt="A light-filled living room with warm timber furniture, natural textures and carefully finished details" width="2000" height="1000" fetchpriority="high" class="h-full w-full scale-110 object-cover object-[center_57%] will-change-transform motion-reduce:transform-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#182D22]/25 via-transparent to-transparent"></div>
+          <span class="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#FAF9F6]/90 px-3 py-1.5 text-xs text-[#52604B] backdrop-blur-md">
+            <i data-lucide="image" class="h-3.5 w-3.5"></i>
+            Illustrative project photograph
+          </span>
+          <div data-cover-glow="" aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 motion-reduce:hidden"></div>
+        </div>
+
+        <div class="relative px-6 pb-7 sm:px-9 sm:pb-8">
+          <div data-monogram="" class="-mt-9 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border-[5px] border-[#F3F5EE] bg-[#E2E8D4] text-2xl font-light tracking-tight text-[#7E8B67] shadow-sm">
+            of
+          </div>
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+                <h1 id="business-title" class="text-4xl font-normal tracking-tight sm:text-5xl">
+                  Oak &amp; Form
+                </h1>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DEE6CF] bg-[#EAF0DF] px-3 py-1.5 text-xs text-[#73875A]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#8FA676]"></span>
+                  Business has responded
+                </span>
+              </div>
+              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#7B8272]">
+                Customer experiences, what happened next, and the business’s
+                response — together in one record.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#7B8272]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="hammer" class="h-4 w-4 text-[#929E73]"></i>
+                  Home renovation &amp; joinery
+                </span>
+                <span class="hidden h-3 w-px bg-[#D9DFCF] sm:block"></span>
+                <span class="flex items-center gap-2">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-[#929E73]"></i>
+                  Bristol &amp; surrounding areas
+                </span>
+              </div>
+            </div>
+            <div class="flex shrink-0 items-center gap-3">
+              <button id="share-button" aria-label="Share this business record" class="flex h-12 w-12 items-center justify-center rounded-full border border-[#D5DCCD] bg-[#FAFBF7] transition duration-300 hover:-translate-y-0.5 hover:border-[#929E73] hover:shadow-sm motion-reduce:transform-none">
+                <i data-lucide="share-2" class="h-5 w-5"></i>
+              </button>
+              <button data-open-writer="" data-shine="" class="group relative isolate inline-flex items-center gap-5 overflow-hidden rounded-full bg-[#244B3D] px-5 py-3.5 text-base text-white transition duration-300 hover:bg-[#183D2F] hover:shadow-[0_8px_24px_-12px_#244B3D90]">
+                Worked with them?
+                <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"></i>
+                <span data-shine-layer="" aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/15 to-transparent"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div data-reveal="" class="mt-5 flex items-start gap-3 rounded-xl border border-[#E8E2D2] bg-[#F7F4EB] px-4 py-3.5 text-sm leading-relaxed text-[#8B826B]">
+        <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
+        <p>
+          A record of experiences, not a recommendation. All names, events and
+          evidence descriptions on this page are illustrative.
+        </p>
+      </div>
+
+      <div class="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
+        <div class="min-w-0">
+          <div data-reveal="" class="flex items-center justify-between gap-4 border-b border-[#DDE2D6]">
+            <div role="tablist" aria-label="Business information" class="relative flex gap-7">
+              <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-base text-[#293E35] transition-colors">
+                The work record
+              </button>
+              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#8B9183] transition-colors hover:text-[#293E35]">
+                About the business
+              </button>
+              <span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute bottom-[-1px] left-0 h-px bg-[#244B3D] transition-all duration-500 motion-reduce:transition-none"></span>
+            </div>
+            <span class="hidden text-xs text-[#949988] sm:block">
+              Updated 14 June
+            </span>
+          </div>
+
+          <section id="record-panel" role="tabpanel" aria-labelledby="record-tab" class="outline-none" tabindex="0">
+            <div data-reveal="" class="pb-6 pt-8">
+              <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#929B81]">
+                <span class="h-px w-5 bg-[#929E73]"></span>
+                The picture so far
+              </p>
+              <h2 class="mt-3 text-3xl font-normal leading-tight tracking-tight sm:text-4xl">
+                Not just the finish.
+                <br class="sm:hidden">
+                The follow-through.
+              </h2>
+              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#7B8272]">
+                The little details. The promises kept. What happened when
+                something needed putting right. There’s more to good work than
+                the finished photograph.
+              </p>
+            </div>
+
+            <div data-reveal="" role="group" aria-label="Filter experiences" class="mb-6 flex flex-wrap gap-2">
+              <button data-filter="all" aria-pressed="true" class="rounded-full border border-[#244B3D] bg-[#244B3D] px-4 py-2.5 text-sm text-white transition duration-300">
+                All experiences
+                <span class="ml-1.5 opacity-60">2</span>
+              </button>
+              <button data-filter="promise" aria-pressed="false" class="rounded-full border border-[#DDE2D5] bg-transparent px-4 py-2.5 text-sm text-[#7B8272] transition duration-300 hover:border-[#A7B18F]">
+                Promises kept
+                <span class="ml-1.5 opacity-60">1</span>
+              </button>
+              <button data-filter="resolved" aria-pressed="false" class="rounded-full border border-[#DDE2D5] bg-transparent px-4 py-2.5 text-sm text-[#7B8272] transition duration-300 hover:border-[#A7B18F]">
+                Put right
+                <span class="ml-1.5 opacity-60">1</span>
+              </button>
+            </div>
+
+            <div id="experience-list" class="space-y-5">
+              <article data-reveal="" data-experience="resolved" data-hover-card="" class="relative isolate overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white transition-[border-color,box-shadow] duration-500 hover:border-[#B7C3A4] hover:shadow-[0_16px_45px_-32px_#59674870]">
+                <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
+                <div class="p-6 sm:p-7">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#778A61]">
+                      <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+                      Put right · both parties confirmed
+                    </span>
+                    <time datetime="2026-06-14" class="shrink-0 text-xs text-[#969C8D]">
+                      14 Jun
+                    </time>
+                  </div>
+                  <h3 class="mt-5 text-2xl font-normal leading-snug tracking-tight sm:text-3xl">
+                    “The small details were still part of the job.”
+                  </h3>
+                  <p class="mt-4 text-lg leading-relaxed text-[#7B8272]">
+                    Our living room renovation was finished beautifully. One
+                    door started catching a few days later. We mentioned it,
+                    they arranged a time to come back, and it was adjusted
+                    without any extra charge.
+                  </p>
+                  <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-[#969C8D]">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F2E9] text-xs text-[#87946A]">
+                      JL
+                    </span>
+                    <span>Customer account: J. L.</span>
+                    <span class="text-[#C5CCBA]">·</span>
+                    <span>Bishopston, Bristol</span>
+                  </div>
+
+                  <div class="mt-6 rounded-xl border border-[#E2E6DA] bg-[#F9FAF5] p-5">
+                    <p class="text-xs uppercase tracking-widest text-[#949D87]">
+                      How it unfolded
+                    </p>
+                    <ol class="relative mt-5 space-y-5">
+                      <span data-timeline-line="" aria-hidden="true" class="absolute bottom-2 left-2.5 top-2 w-px origin-top bg-[#D5DEC7]"></span>
+                      <li data-timeline-step="" class="relative flex items-start gap-3">
+                        <span class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E4ECD8] text-[#7F9563] ring-4 ring-[#F9FAF5]">
+                          <i data-lucide="check" class="h-3 w-3"></i>
+                        </span>
+                        <span class="flex-1 text-base leading-snug text-[#77826B]">
+                          Work completed at the agreed price
+                        </span>
+                        <time datetime="2026-06-04" class="pt-0.5 text-xs text-[#9BA38F]">
+                          04 Jun
+                        </time>
+                      </li>
+                      <li data-timeline-step="" class="relative flex items-start gap-3">
+                        <span class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F2ECDE] text-[#A3936A] ring-4 ring-[#F9FAF5]">
+                          <span class="h-2 w-2 rounded-full border border-current"></span>
+                        </span>
+                        <span class="flex-1 text-base leading-snug text-[#77826B]">
+                          Customer reported a catching door
+                        </span>
+                        <time datetime="2026-06-11" class="pt-0.5 text-xs text-[#9BA38F]">
+                          11 Jun
+                        </time>
+                      </li>
+                      <li data-timeline-step="" class="relative flex items-start gap-3">
+                        <span class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E4ECD8] text-[#7F9563] ring-4 ring-[#F9FAF5]">
+                          <i data-lucide="check" class="h-3 w-3"></i>
+                        </span>
+                        <span class="flex-1 text-base leading-snug text-[#77826B]">
+                          Door adjusted. Customer confirmed resolution.
+                        </span>
+                        <time datetime="2026-06-14" class="pt-0.5 text-xs text-[#9BA38F]">
+                          14 Jun
+                        </time>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <button data-evidence="first" aria-expanded="false" aria-controls="evidence-first" class="group mt-4 inline-flex items-center gap-2 text-sm text-[#899579] transition hover:text-[#3F5E43]">
+                    <i data-lucide="paperclip" class="h-4 w-4"></i>
+                    Quote, invoice &amp; follow-up messages described
+                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"></i>
+                  </button>
+                  <div id="evidence-first" hidden="" class="mt-3 rounded-xl border border-[#E4E7DD] bg-[#F8F9F4] p-4 text-sm leading-relaxed text-[#7B8272]">
+                    This illustrative account describes an original quote, a
+                    matching final invoice, and messages arranging a follow-up
+                    visit. No actual documents have been uploaded or
+                    independently verified.
+                  </div>
+
+                  <div class="mt-6 border-t border-[#E8EBE1] pt-5">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="inline-flex items-center gap-2 text-sm text-[#627259]">
+                        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EDF0E4] text-xs text-[#8A9776]">
+                          of
+                        </span>
+                        Oak &amp; Form responded
+                      </span>
+                      <time datetime="2026-06-14" class="text-xs text-[#9BA38F]">
+                        14 Jun
+                      </time>
+                    </div>
+                    <blockquote class="mt-3 border-l-2 border-[#E1E7D6] pl-4 text-base leading-relaxed text-[#7B8272]">
+                      “A job isn’t finished until the finishing touches are
+                      right. Thanks for flagging the door — and for having us
+                      back.”
+                    </blockquote>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 border-t border-[#E2E6DA] bg-[#F4F6EE] px-6 py-3 text-xs text-[#899579] sm:px-7">
+                  <i data-lucide="history" class="h-3.5 w-3.5"></i>
+                  The issue remains part of the record. So does the resolution.
+                </div>
+              </article>
+
+              <article data-reveal="" data-experience="promise" data-hover-card="" class="relative isolate overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white p-6 transition-[border-color,box-shadow] duration-500 hover:border-[#B7C3A4] hover:shadow-[0_16px_45px_-32px_#59674870] sm:p-7">
+                <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#778A61]">
+                    <i data-lucide="badge-check" class="h-3.5 w-3.5"></i>
+                    Promise kept
+                  </span>
+                  <time datetime="2026-05-28" class="text-xs text-[#969C8D]">
+                    28 May
+                  </time>
+                </div>
+                <h3 class="mt-5 text-2xl font-normal leading-snug tracking-tight sm:text-3xl">
+                  “A clear quote. No surprises at the end.”
+                </h3>
+                <p class="mt-4 text-lg leading-relaxed text-[#7B8272]">
+                  Built-in shelving for an awkward alcove. The materials and
+                  timing were explained upfront, and the final invoice matched
+                  what we agreed.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-[#969C8D]">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F2E9] text-xs text-[#87946A]">
+                    AM
+                  </span>
+                  <span>Customer account: A. M.</span>
+                  <span class="ml-auto">Redland, Bristol</span>
+                </div>
+                <div class="mt-5 border-t border-[#E8EBE1] pt-4">
+                  <button data-evidence="second" aria-expanded="false" aria-controls="evidence-second" class="group inline-flex items-center gap-2 text-sm text-[#899579] transition hover:text-[#3F5E43]">
+                    <i data-lucide="paperclip" class="h-4 w-4"></i>
+                    Agreed quote &amp; final invoice described
+                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                  </button>
+                  <div id="evidence-second" hidden="" class="mt-3 rounded-xl border border-[#E4E7DD] bg-[#F8F9F4] p-4 text-sm leading-relaxed text-[#7B8272]">
+                    This illustrative account describes a written quote setting
+                    out the materials, scope and price, followed by an invoice
+                    for the same amount. No actual documents have been uploaded
+                    or independently verified.
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <p data-reveal="" class="mt-6 flex items-start gap-2.5 text-sm leading-relaxed text-[#9A9F91]">
+              <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
+              Two experiences are a starting point, not the whole story.
+              Individual records do not establish a pattern or guarantee future
+              work.
+            </p>
+          </section>
+
+          <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-8 outline-none">
+            <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#929B81]">
+              <span class="h-px w-5 bg-[#929E73]"></span>
+              Behind the work
+            </p>
+            <h2 class="mt-3 text-3xl font-normal tracking-tight">
+              Thoughtful spaces. Carefully finished.
+            </h2>
+            <p class="mt-4 text-lg leading-relaxed text-[#7B8272]">
+              Oak &amp; Form is an illustrative Bristol-based renovation and
+              joinery business. This example shows how customer experiences and
+              business responses can sit together, without reducing the whole
+              story to a star rating.
+            </p>
+            <div class="mt-7 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
+                <i data-lucide="hammer" class="h-6 w-6 text-[#87946A]"></i>
+                <h3 class="mt-4 text-lg font-medium">The kind of work</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#7B8272]">
+                  Home renovations, bespoke joinery, built-in shelving and
+                  finishing details.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
+                <i data-lucide="map-pin" class="h-6 w-6 text-[#87946A]"></i>
+                <h3 class="mt-4 text-lg font-medium">The local area</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#7B8272]">
+                  Bristol and surrounding areas. All business details on this
+                  page are examples.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="space-y-5 lg:sticky lg:top-7">
+          <section data-reveal="" class="rounded-2xl border border-[#DDE2D4] bg-[#F0F3E9] p-6">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-normal">A little more context</h2>
+              <i data-lucide="layers" class="h-5 w-5 text-[#8D9A77]"></i>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-[#929B84]">
+              No stars. No score. Just what’s in the record.
+            </p>
+            <dl class="mt-6 divide-y divide-[#DCE2D1] text-base text-[#7E8971]">
+              <div class="flex items-center justify-between py-4">
+                <dt>Shared experiences</dt>
+                <dd data-count="2" class="tabular-nums text-[#40523A]">2</dd>
+              </div>
+              <div class="flex items-center justify-between py-4">
+                <dt>With evidence described</dt>
+                <dd data-count="2" class="tabular-nums text-[#40523A]">2</dd>
+              </div>
+              <div class="flex items-center justify-between py-4">
+                <dt>Issues put right</dt>
+                <dd data-count="1" class="tabular-nums text-[#40523A]">1</dd>
+              </div>
+              <div class="flex items-center justify-between py-4">
+                <dt>Currently unresolved</dt>
+                <dd class="tabular-nums text-[#40523A]">0</dd>
+              </div>
+            </dl>
+            <p class="mt-1 border-t border-[#DCE2D1] pt-4 text-sm leading-relaxed text-[#929B84]">
+              These counts describe the examples shown here, not the business’s
+              overall performance.
+            </p>
+          </section>
+
+          <section data-reveal="" data-hover-card="" class="group relative isolate overflow-hidden rounded-2xl border border-[#DDE2D4] bg-white p-6 transition-shadow duration-500 hover:shadow-[0_16px_40px_-28px_#59674860]">
+            <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0F3E9] text-[#8A9B73]">
+              <i data-lucide="message-circle-plus" class="h-5 w-5 transition-transform duration-500 group-hover:-rotate-12 motion-reduce:transform-none"></i>
+            </span>
+            <h2 class="mt-5 text-2xl font-normal tracking-tight">
+              Your experience adds context.
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-[#838B77]">
+              A kept promise. A problem put right. Tell the next person what
+              happened.
+            </p>
+            <button data-open-writer="" data-shine="" class="relative mt-5 flex w-full items-center justify-between overflow-hidden rounded-xl bg-[#244B3D] px-4 py-3.5 text-base text-white transition hover:bg-[#183D2F]">
+              Add your experience
+              <i data-lucide="plus" class="h-4 w-4"></i>
+              <span data-shine-layer="" aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/15 to-transparent"></span>
+            </button>
+            <p class="mt-3 text-xs text-[#9A9F91]">
+              Your words. The whole picture.
+            </p>
+          </section>
+
+          <div data-reveal="" class="flex items-start gap-3 px-1">
+            <i data-lucide="shield-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#9BA78A]"></i>
+            <div>
+              <h3 class="text-base font-normal text-[#7B876C]">
+                Fairness is part of the record.
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#9A9F91]">
+                A useful record leaves room for context, a business response,
+                and what happened next.
+              </p>
+              <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#7B876C] hover:text-[#244B3D]">
+                How records should work
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="how-it-works" data-reveal="" class="mt-14 scroll-mt-8 border-t border-[#E1E5D8] py-10 sm:mt-16">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[#87946A]">
+              A record, not just a reaction
+            </p>
+            <h2 class="mt-3 text-3xl font-normal tracking-tight">
+              A few details make the difference.
+            </h2>
+          </div>
+          <p class="max-w-xs text-base leading-relaxed text-[#8A927C]">
+            Honest, specific and in your own words. That’s a useful place to
+            start.
+          </p>
+        </div>
+        <div class="mt-8 grid gap-7 sm:grid-cols-3">
+          <div data-step="" class="border-t border-[#DFE4D5] pt-5">
+            <span class="text-sm text-[#9BA689]">01 / The work</span>
+            <h3 class="mt-3 text-lg font-normal">What did you agree?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#858D78]">
+              The job, the expectations and the details that mattered to you.
+            </p>
+          </div>
+          <div data-step="" class="border-t border-[#DFE4D5] pt-5">
+            <span class="text-sm text-[#9BA689]">02 / The experience</span>
+            <h3 class="mt-3 text-lg font-normal">What actually happened?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#858D78]">
+              Be specific. Describe what you experienced rather than guessing
+              why.
+            </p>
+          </div>
+          <div data-step="" class="border-t border-[#DFE4D5] pt-5">
+            <span class="text-sm text-[#9BA689]">03 / The follow-through</span>
+            <h3 class="mt-3 text-lg font-normal">Where do things stand?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#858D78]">
+              The response and resolution belong in the story, too.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal="" class="relative isolate mt-3 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl border border-[#DFE5D3] bg-[#ECF0E3] p-7 sm:flex-row sm:items-center sm:p-9">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-24 -z-10 h-72 w-72 rounded-full border border-[#D7DFC8]/60"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-36 -z-10 h-96 w-96 rounded-full border border-[#D7DFC8]/40"></div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#83916A]">
+            Keep the picture growing
+          </p>
+          <h2 class="mt-3 text-3xl font-normal tracking-tight">
+            Good work deserves more than word of mouth.
+          </h2>
+          <p class="mt-3 text-base text-[#7B856D]">
+            See the moments that make up the local picture.
+          </p>
+        </div>
+        <a href="/#explore" class="group inline-flex shrink-0 items-center gap-5 rounded-full border border-[#C9D2BA] bg-[#FAFBF6] px-5 py-3.5 text-base transition hover:border-[#929E73] hover:bg-white">
+          Explore more work
+          <i data-lucide="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none"></i>
+        </a>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#E3E5DA]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href="/" class="inline-flex items-center gap-2">
+          <i data-lucide="house" class="h-6 w-6 text-[#929E73]"></i>
+          <span class="text-2xl font-normal tracking-tight">
+            hobwell
+            <span class="ml-1 text-[#929E73]">.</span>
+          </span>
+        </a>
+        <p class="text-sm text-[#878D7C]">
+          A little detail. A lot less hassle.
+        </p>
+        <p class="text-xs text-[#969B8C]">
+          Illustrative concept ·
+          <span id="year"></span>
+          Hobwell
+        </p>
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#878D7C] hover:text-[#244B3D]">
+          Back to top
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-[#DDE3D2] bg-[#FAF9F6] px-5 py-3.5 text-sm text-[#3F5B45] shadow-xl"></div>
+
+    <dialog id="writer" aria-labelledby="writer-title" class="fixed inset-0 m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-[1.5rem] border border-[#DDE3D2] bg-[#FAF9F6] p-0 text-[#293E35] shadow-2xl backdrop:bg-[#1C342B]/50 backdrop:backdrop-blur-sm">
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 border-b border-[#E1E5D8] pb-5">
+          <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#87946A]">
+            <i data-lucide="file-pen-line" class="h-4 w-4"></i>
+            Hobwell / Your experience
+          </span>
+          <button id="close-writer" aria-label="Close experience editor" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DDE1D3] transition hover:rotate-90 hover:bg-[#EEF2E5] motion-reduce:transform-none">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+        <div class="mt-6">
+          <h2 id="writer-title" class="text-3xl font-normal tracking-tight sm:text-4xl">
+            Every detail adds to the picture.
+          </h2>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#7A8270]">
+            Write about your own experience with Oak &amp; Form. This is a demo:
+            your draft stays in this tab and is never published or sent.
+          </p>
+        </div>
+
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-[1.05fr_1fr]">
+          <form id="experience-form" class="space-y-5">
+            <div>
+              <label for="experience-title" class="mb-2 block text-sm text-[#58694F]">
+                Give your experience a headline
+              </label>
+              <input id="experience-title" required="" minlength="5" maxlength="100" placeholder="The detail that made the difference…" class="w-full rounded-xl border border-[#DCE1D1] bg-white px-4 py-3.5 text-base outline-none transition placeholder:text-[#A0A593] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]">
+            </div>
+            <div>
+              <label for="experience-story" class="mb-2 block text-sm text-[#58694F]">
+                What happened?
+              </label>
+              <textarea id="experience-story" required="" minlength="30" maxlength="3000" rows="7" placeholder="What was the job? What did you agree, how did it go, and what happened next?" aria-describedby="story-count" class="w-full resize-y rounded-xl border border-[#DCE1D1] bg-white p-4 text-base leading-relaxed outline-none transition placeholder:text-[#A0A593] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]"></textarea>
+              <div class="mt-2 flex justify-between gap-3 text-xs text-[#8B937E]">
+                <span>At least 30 characters. Plain English is perfect.</span>
+                <span id="story-count" class="shrink-0 tabular-nums">
+                  0 / 3,000
+                </span>
+              </div>
+            </div>
+            <fieldset>
+              <legend class="mb-2 text-sm text-[#58694F]">
+                Where do things stand?
+              </legend>
+              <div class="grid gap-2 sm:grid-cols-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="outcome" value="promise" checked="" class="peer sr-only">
+                  <span class="flex h-full items-center justify-center gap-2 rounded-xl border border-[#DFE3D7] p-3 text-center text-sm text-[#7B876C] transition peer-checked:border-[#81956A] peer-checked:bg-[#EDF2E4] peer-checked:text-[#45613B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#8D9E72]">
+                    <i data-lucide="badge-check" class="h-4 w-4 shrink-0"></i>
+                    Promise kept
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="outcome" value="resolved" class="peer sr-only">
+                  <span class="flex h-full items-center justify-center gap-2 rounded-xl border border-[#DFE3D7] p-3 text-center text-sm text-[#7B876C] transition peer-checked:border-[#81956A] peer-checked:bg-[#EDF2E4] peer-checked:text-[#45613B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#8D9E72]">
+                    <i data-lucide="shield-check" class="h-4 w-4 shrink-0"></i>
+                    Put right
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="outcome" value="open" class="peer sr-only">
+                  <span class="flex h-full items-center justify-center gap-2 rounded-xl border border-[#DFE3D7] p-3 text-center text-sm text-[#7B876C] transition peer-checked:border-[#81956A] peer-checked:bg-[#EDF2E4] peer-checked:text-[#45613B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#8D9E72]">
+                    <i data-lucide="clock-3" class="h-4 w-4 shrink-0"></i>
+                    Still open
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <div>
+              <label for="experience-initials" class="mb-2 block text-sm text-[#58694F]">
+                Your initials
+                <span class="text-[#939B86]">(optional)</span>
+              </label>
+              <input id="experience-initials" maxlength="5" autocomplete="off" placeholder="e.g. J. L." class="w-full rounded-xl border border-[#DCE1D1] bg-white px-4 py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-[#A0A593] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]">
+            </div>
+            <p class="flex items-start gap-2 text-sm leading-relaxed text-[#8B937E]">
+              <i data-lucide="lock-keyhole" class="mt-0.5 h-4 w-4 shrink-0"></i>
+              Keep names, addresses, payment details and other people’s private
+              information out of your account.
+            </p>
+            <button type="submit" data-shine="" class="relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-[#244B3D] px-5 py-4 text-base text-white transition hover:bg-[#183D2F]">
+              <i data-lucide="bookmark-check" class="h-4 w-4"></i>
+              Save private experience
+              <span data-shine-layer="" aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/15 to-transparent"></span>
+            </button>
+            <p id="draft-status" role="status" class="text-sm leading-relaxed text-[#7C896A]">
+              Nothing is automatically published or sent.
+            </p>
+          </form>
+
+          <aside class="rounded-2xl border border-[#DFE3D5] bg-[#F0F3E9] p-5 lg:sticky lg:top-6">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-xs uppercase tracking-widest text-[#7D8A66]">
+                Your story, taking shape
+              </h3>
+              <span class="rounded-full border border-[#D8DFCC] px-2.5 py-1 text-xs text-[#83916E]">
+                Private draft
+              </span>
+            </div>
+            <article id="live-preview" class="mt-5 rounded-xl border border-[#E1E4D9] bg-[#FFFEFB] p-5 shadow-sm sm:p-6">
+              <div class="flex items-center justify-between border-b border-[#E8EADF] pb-4">
+                <span class="text-xl tracking-tight">
+                  hobwell
+                  <span class="text-[#929E73]">.</span>
+                </span>
+                <i data-lucide="quote" class="h-5 w-5 text-[#B2BE9F]"></i>
+              </div>
+              <p class="mt-5 text-xs uppercase tracking-widest text-[#939C86]">
+                Oak &amp; Form / Your experience
+              </p>
+              <span id="preview-outcome" class="mt-4 inline-flex rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#778A61]">
+                Promise kept
+              </span>
+              <h4 id="preview-title" class="mt-4 break-words text-2xl font-normal leading-snug tracking-tight text-[#455B46]">
+                The story only you can tell.
+              </h4>
+              <p id="preview-story" class="mt-4 whitespace-pre-wrap break-words text-base leading-relaxed text-[#89917D]">
+                Start writing and your experience will take shape here. The
+                work, the little details, and what happened next.
+              </p>
+              <div class="mt-6 flex items-center gap-2 border-t border-[#E8EADF] pt-4 text-sm text-[#969E8B]">
+                <span id="preview-initials" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F2E9] text-xs">
+                  You
+                </span>
+                Your firsthand account
+              </div>
+            </article>
+            <p class="mt-5 text-sm font-medium text-[#5F7350]">
+              Specific is more useful than perfect.
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[#8A947C]">
+              A clear example helps someone understand your experience. If an
+              issue was resolved, include that too.
+            </p>
+            <button id="download-experience" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#D5DDC8] bg-[#FAFBF6] px-4 py-3 text-sm transition hover:border-[#A6B591] hover:bg-white">
+              <i data-lucide="download" class="h-4 w-4"></i>
+              Download your words
+            </button>
+          </aside>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="fairness-dialog" aria-labelledby="fairness-title" class="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[#DDE3D2] bg-[#FAF9F6] p-6 text-[#293E35] shadow-2xl backdrop:bg-[#1C342B]/50 backdrop:backdrop-blur-sm sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#EBF0DF] text-[#87946A]">
+          <i data-lucide="shield-check" class="h-6 w-6"></i>
+        </span>
+        <button id="close-fairness" aria-label="Close" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE1D3] hover:bg-[#EEF2E5]">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <h2 id="fairness-title" class="mt-5 text-3xl font-normal tracking-tight">
+        Room for the whole story.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#7B8272]">
+        A useful work record should distinguish firsthand accounts, supporting
+        information, and business responses. A resolution adds context; it
+        should not erase the original experience.
+      </p>
+      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#7B8272]">
+        <li class="flex gap-3">
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#87946A]"></i>
+          Describe your own experience honestly and specifically.
+        </li>
+        <li class="flex gap-3">
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#87946A]"></i>
+          Leave room for a response, correction and follow-up.
+        </li>
+        <li class="flex gap-3">
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#87946A]"></i>
+          Protect personal information and avoid unsupported allegations.
+        </li>
+      </ul>
+      <p class="mt-6 border-t border-[#E1E5D8] pt-4 text-sm leading-relaxed text-[#969E8B]">
+        This is an illustrative interface, not a live publishing or
+        dispute-resolution service.
+      </p>
+    </dialog>
+
+    <script>
+      const $ = id => document.getElementById(id);
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const running = new Set();
+      const ease = 'cubic-bezier(.22,1,.36,1)';
+      const icons = () => window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
+
+      function animate(element, frames, options = {}) {
+        if (!element || motion.matches || !element.animate) return null;
+        const animation = element.animate(frames, { duration: 650, easing: ease, ...options });
+        running.add(animation);
+        animation.onfinish = animation.oncancel = () => running.delete(animation);
+        return animation;
+      }
+
+      function reveal(element, delay = 0) {
+        animate(element, [
+          { opacity: 0, transform: 'translateY(22px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 850, delay, fill: 'backwards' });
+      }
+
+      icons();
+      $('year').textContent = new Date().getFullYear();
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            reveal(entry.target);
+            const steps = entry.target.querySelectorAll('[data-timeline-step], [data-step]');
+            steps.forEach((step, index) => reveal(step, 160 + index * 110));
+            const line = entry.target.querySelector('[data-timeline-line]');
+            animate(line, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 1100, delay: 200, fill: 'backwards' });
+            entry.target.querySelectorAll('[data-count]').forEach(counter => {
+              animate(counter, [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }], { delay: 200, duration: 750 });
+            });
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+      }
+
+      animate($('cover-image'), [{ transform: 'scale(1.17)' }, { transform: 'scale(1.10)' }], { duration: 1800 });
+      animate(document.querySelector('[data-monogram]'), [
+        { opacity: 0, transform: 'translateY(12px) rotate(-5deg)' },
+        { opacity: 1, transform: 'translateY(0) rotate(0)' }
+      ], { delay: 250, duration: 1000, fill: 'backwards' });
+
+      document.querySelectorAll('[data-shine]').forEach(button => {
+        button.addEventListener('pointerenter', () => {
+          animate(button.querySelector('[data-shine-layer]'), [
+            { transform: 'translateX(-150%)' },
+            { transform: 'translateX(150%)' }
+          ], { duration: 850 });
+        });
+      });
+
+      document.querySelectorAll('[data-hover-card]').forEach(card => {
+        const light = card.querySelector('[data-spotlight]');
+        card.addEventListener('pointermove', event => {
+          if (motion.matches || event.pointerType === 'touch') return;
+          const box = card.getBoundingClientRect();
+          light.style.background = `radial-gradient(420px circle at ${event.clientX - box.left}px ${event.clientY - box.top}px, rgba(226,235,211,.42), transparent 75%)`;
+          light.style.opacity = '1';
+        });
+        card.addEventListener('pointerleave', () => light.style.opacity = '0');
+      });
+
+      let scrollFrame = 0;
+      function updateParallax() {
+        scrollFrame = 0;
+        if (motion.matches) {
+          $('cover-image').style.transform = '';
+          return;
+        }
+        const box = $('cover').getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight) return;
+        const shift = Math.max(-18, Math.min(26, -box.top * 0.055));
+        $('cover-image').style.transform = `translateY(${shift}px) scale(1.10)`;
+      }
+      addEventListener('scroll', () => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(updateParallax);
+      }, { passive: true });
+      motion.addEventListener('change', () => {
+        if (motion.matches) {
+          [...running].forEach(animation => animation.cancel());
+          document.querySelectorAll('[data-spotlight]').forEach(light => light.style.opacity = '0');
+        }
+        updateParallax();
+      });
+
+      const menuButton = $('menu-button');
+      function closeMenu() {
+        $('mobile-menu').classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      }
+      menuButton.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') !== 'true';
+        $('mobile-menu').classList.toggle('hidden', !open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        if (open) reveal($('mobile-menu'));
+      });
+      $('mobile-menu').addEventListener('click', event => {
+        if (event.target.closest('a, button')) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          menuButton.focus();
+        }
+      });
+
+      const tabs = [$('record-tab'), $('about-tab')];
+      function positionIndicator() {
+        const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+        $('tab-indicator').style.width = `${selected.offsetWidth}px`;
+        $('tab-indicator').style.transform = `translateX(${selected.offsetLeft}px)`;
+      }
+      function selectTab(selected) {
+        tabs.forEach(tab => {
+          const active = tab === selected;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          tab.classList.toggle('text-[#293E35]', active);
+          tab.classList.toggle('text-[#8B9183]', !active);
+          const panel = $(tab.getAttribute('aria-controls'));
+          panel.hidden = !active;
+          if (active) reveal(panel);
+        });
+        positionIndicator();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', event => {
+          let next;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = tabs[1 - index];
+          if (event.key === 'Home') next = tabs[0];
+          if (event.key === 'End') next = tabs[1];
+          if (!next) return;
+          event.preventDefault();
+          selectTab(next);
+          next.focus();
+        });
+      });
+      positionIndicator();
+      document.fonts.ready.then(positionIndicator);
+      addEventListener('resize', positionIndicator);
+
+      document.querySelectorAll('[data-filter]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('[data-filter]').forEach(chip => {
+            const active = chip === button;
+            chip.setAttribute('aria-pressed', String(active));
+            chip.classList.toggle('bg-[#244B3D]', active);
+            chip.classList.toggle('border-[#244B3D]', active);
+            chip.classList.toggle('text-white', active);
+            chip.classList.toggle('bg-transparent', !active);
+            chip.classList.toggle('border-[#DDE2D5]', !active);
+            chip.classList.toggle('text-[#7B8272]', !active);
+          });
+          document.querySelectorAll('[data-experience]').forEach((card, index) => {
+            const visible = button.dataset.filter === 'all' || button.dataset.filter === card.dataset.experience;
+            card.hidden = !visible;
+            if (visible) reveal(card, index * 55);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-evidence]').forEach(button => {
+        button.addEventListener('click', () => {
+          const content = $(button.getAttribute('aria-controls'));
+          const opening = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', String(opening));
+          content.hidden = !opening;
+          if (opening) {
+            animate(content, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 350 });
+          }
+        });
+      });
+
+      let toastTimer;
+      function notify(text) {
+        clearTimeout(toastTimer);
+        $('toast').textContent = text;
+        $('toast').classList.remove('hidden');
+        animate($('toast'), [{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 350 });
+        toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 4500);
+      }
+
+      $('share-button').addEventListener('click', async () => {
+        if (!/^https?:$/.test(location.protocol)) {
+          notify('Open this page on a website to share its link.');
+          return;
+        }
+        try {
+          const url = new URL(location.href);
+          url.hash = '';
+          if (navigator.share) {
+            await navigator.share({ title: 'Oak & Form — The work record', url: url.href });
+          } else {
+            await navigator.clipboard.writeText(url.href);
+            notify('Business record link copied.');
+          }
+        } catch (error) {
+          if (error.name !== 'AbortError') notify('Sharing is unavailable. Copy the page address from your browser.');
+        }
+      });
+
+      const writer = $('writer');
+      const form = $('experience-form');
+      const storageKey = 'hobwell-experience-draft-v1';
+      const outcomes = { promise: 'Promise kept', resolved: 'Put right', open: 'Still open' };
+      let writerOpener;
+      let draftSaved = false;
+      let storageAvailable = true;
+      let saveTimer;
+
+      function values() {
+        return {
+          title: $('experience-title').value,
+          story: $('experience-story').value,
+          initials: $('experience-initials').value,
+          outcome: form.querySelector('input[name="outcome"]:checked').value
+        };
+      }
+
+      function updatePreview() {
+        const draft = values();
+        $('preview-title').textContent = draft.title.trim() || 'The story only you can tell.';
+        $('preview-story').textContent = draft.story.trim() || 'Start writing and your experience will take shape here. The work, the little details, and what happened next.';
+        $('preview-initials').textContent = draft.initials.trim().toUpperCase() || 'You';
+        $('preview-outcome').textContent = outcomes[draft.outcome];
+        $('story-count').textContent = `${draft.story.length.toLocaleString()} / 3,000`;
+      }
+
+      function saveDraft(saved = false) {
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify({ ...values(), saved }));
+          storageAvailable = true;
+        } catch {
+          storageAvailable = false;
+        }
+        $('draft-status').textContent = storageAvailable
+          ? saved ? 'Private experience saved in this tab. It has not been published or sent.' : 'Draft saved in this tab for this session. Nothing is published or sent.'
+          : 'Storage is unavailable. Your words remain here while this page is open; download a copy before leaving.';
+      }
+
+      try {
+        const draft = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+        if (draft && typeof draft === 'object') {
+          $('experience-title').value = typeof draft.title === 'string' ? draft.title.slice(0, 100) : '';
+          $('experience-story').value = typeof draft.story === 'string' ? draft.story.slice(0, 3000) : '';
+          $('experience-initials').value = typeof draft.initials === 'string' ? draft.initials.slice(0, 5) : '';
+          const outcome = Object.hasOwn(outcomes, draft.outcome) ? draft.outcome : 'promise';
+          form.querySelector(`input[value="${outcome}"]`).checked = true;
+          draftSaved = draft.saved === true;
+        }
+      } catch { storageAvailable = false; }
+      updatePreview();
+
+      document.querySelectorAll('[data-open-writer]').forEach(button => {
+        button.addEventListener('click', () => {
+          writerOpener = button;
+          writer.showModal();
+          animate(writer, [
+            { opacity: 0, transform: 'translateY(18px) scale(.975)' },
+            { opacity: 1, transform: 'translateY(0) scale(1)' }
+          ], { duration: 450 });
+          $('experience-title').focus({ preventScroll: true });
+          updatePreview();
+          if (draftSaved) $('draft-status').textContent = 'Your saved private experience is ready to keep editing.';
+        });
+      });
+
+      async function closeDialog(dialog) {
+        const animation = animate(dialog, [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(10px) scale(.985)' }], { duration: 180 });
+        if (animation) await animation.finished.catch(() => {});
+        dialog.close();
+      }
+      $('close-writer').addEventListener('click', () => closeDialog(writer));
+      writer.addEventListener('close', () => {
+        clearTimeout(saveTimer);
+        saveDraft(draftSaved);
+        if (writerOpener && writerOpener.isConnected) writerOpener.focus();
+      });
+
+      form.addEventListener('input', () => {
+        draftSaved = false;
+        $('experience-title').setCustomValidity('');
+        $('experience-story').setCustomValidity('');
+        updatePreview();
+        clearTimeout(saveTimer);
+        $('draft-status').textContent = 'Saving your private draft…';
+        saveTimer = setTimeout(() => saveDraft(false), 450);
+      });
+      form.addEventListener('change', updatePreview);
+
+      function validateExperience() {
+        const title = $('experience-title');
+        const story = $('experience-story');
+        title.setCustomValidity(title.value.trim().length < 5 ? 'Please add a headline with at least 5 characters.' : '');
+        story.setCustomValidity(story.value.trim().length < 30 ? 'Please describe your experience in at least 30 characters.' : '');
+        return form.reportValidity();
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!validateExperience()) return;
+        clearTimeout(saveTimer);
+        draftSaved = true;
+        saveDraft(true);
+        animate($('live-preview'), [
+          { boxShadow: '0 0 0 0 rgba(141,158,114,0)' },
+          { boxShadow: '0 0 0 5px rgba(141,158,114,.22)', offset: 0.4 },
+          { boxShadow: '0 0 0 0 rgba(141,158,114,0)' }
+        ], { duration: 1000 });
+      });
+
+      $('download-experience').addEventListener('click', () => {
+        if (!validateExperience()) return;
+        const draft = values();
+        const text = [
+          'HOBWELL / PRIVATE EXPERIENCE DRAFT',
+          'Business: Oak & Form (illustrative example)',
+          `Headline: ${draft.title.trim()}`,
+          `Status: ${outcomes[draft.outcome]}`,
+          draft.story.trim(),
+          `Initials: ${draft.initials.trim().toUpperCase() || 'Not provided'}`,
+          'This is a private draft. It has not been published, submitted or independently verified.'
+        ].join('\n\n');
+        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'hobwell-my-experience.txt';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $('draft-status').textContent = 'Your download has started. Your experience remains private.';
+      });
+
+      const fairness = $('fairness-dialog');
+      $('fairness-button').addEventListener('click', () => {
+        fairness.showModal();
+        reveal(fairness);
+      });
+      $('close-fairness').addEventListener('click', () => closeDialog(fairness));
+      fairness.addEventListener('close', () => $('fairness-button').focus());
+
+      [writer, fairness].forEach(dialog => {
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const box = dialog.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeDialog(dialog);
+        });
+      });
+    </script>
+    <!-- Ready for the whole story: thoughtful motion, firsthand experiences and a private space to write. -->
+
+    <script>
+      (() => {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+        const active = new Map();
+        const easing = 'cubic-bezier(.22,1,.36,1)';
+        function tween(element, frames, duration = 300, persist = false) {
+          if (!element || reduced.matches || !element.animate) return;
+          const previous = active.get(element);
+          if (previous) previous.cancel();
+          const animation = element.animate(frames, { duration, easing, fill: persist ? 'forwards' : 'none' });
+          active.set(element, animation);
+          animation.onfinish = () => {
+            if (!persist && active.get(element) === animation) active.delete(element);
+          };
+        }
+
+        document.querySelectorAll('[data-hover-card]').forEach(card => {
+          card.addEventListener('pointerenter', () => {
+            if (!finePointer.matches) return;
+            tween(card, { translate: ['0 0', '0 -4px'] }, 380, true);
+          });
+          card.addEventListener('pointerleave', () => {
+            tween(card, { translate: [getComputedStyle(card).translate, '0 0'] }, 420, true);
+          });
+        });
+
+        document.querySelectorAll('button').forEach(button => {
+          button.addEventListener('pointerdown', event => {
+            if (event.button !== 0 || button.disabled) return;
+            tween(button, { scale: ['1', '.97'] }, 120, true);
+          });
+          const release = () => {
+            if (!active.has(button)) return;
+            tween(button, { scale: [getComputedStyle(button).scale, '1.015', '1'] }, 320);
+          };
+          button.addEventListener('pointerup', release);
+          button.addEventListener('pointerleave', release);
+          button.addEventListener('pointercancel', release);
+        });
+
+        document.querySelectorAll('[data-evidence]').forEach(button => {
+          button.addEventListener('click', () => {
+            const icon = button.lastElementChild;
+            const open = button.getAttribute('aria-expanded') === 'true';
+            tween(icon, { rotate: [getComputedStyle(icon).rotate, open ? '45deg' : '0deg'] }, 300, true);
+          });
+        });
+
+        const progress = document.getElementById('reading-progress');
+        let frame = 0;
+        function updateProgress() {
+          frame = 0;
+          const distance = document.documentElement.scrollHeight - innerHeight;
+          const fraction = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+          progress.style.transform = `scaleX(${fraction})`;
+        }
+        function scheduleProgress() {
+          if (!frame) frame = requestAnimationFrame(updateProgress);
+        }
+        addEventListener('scroll', scheduleProgress, { passive: true });
+        addEventListener('resize', scheduleProgress, { passive: true });
+        addEventListener('load', scheduleProgress, { once: true });
+        if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
+        reduced.addEventListener('change', () => {
+          if (reduced.matches) {
+            active.forEach(animation => animation.cancel());
+            active.clear();
+          }
+        });
+        updateProgress();
+      })();
+    </script>
+
+    <script>
+      (() => {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const fine = matchMedia('(hover: hover) and (pointer: fine)');
+        const cover = document.getElementById('cover');
+        const glow = cover.querySelector('[data-cover-glow]');
+        const monogram = document.querySelector('[data-monogram]');
+        const effects = new Set();
+        let frame;
+
+        cover.addEventListener('pointermove', event => {
+          if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            const box = cover.getBoundingClientRect();
+            const x = event.clientX - box.left;
+            const y = event.clientY - box.top;
+            glow.style.background = `radial-gradient(380px circle at ${x}px ${y}px, rgba(255,248,220,.23), transparent 75%)`;
+            glow.style.opacity = '1';
+            monogram.style.transition = 'rotate 600ms cubic-bezier(.22,1,.36,1)';
+            monogram.style.rotate = `${(x / box.width - .5) * 7}deg`;
+          });
+        });
+
+        function resetCover() {
+          cancelAnimationFrame(frame);
+          glow.style.opacity = '0';
+          monogram.style.rotate = '0deg';
+        }
+        cover.addEventListener('pointerleave', resetCover);
+        cover.addEventListener('pointercancel', resetCover);
+
+        document.querySelectorAll('button[data-shine]').forEach(button => {
+          button.addEventListener('pointerdown', event => {
+            if (reduced.matches || event.button !== 0 || button.disabled || !button.animate) return;
+            const box = button.getBoundingClientRect();
+            const diameter = Math.max(box.width, box.height) * 2;
+            const clip = document.createElement('span');
+            clip.setAttribute('aria-hidden', 'true');
+            clip.style.cssText = 'position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;';
+            const ripple = document.createElement('span');
+            ripple.style.cssText = `position:absolute;left:${event.clientX - box.left - diameter / 2}px;top:${event.clientY - box.top - diameter / 2}px;width:${diameter}px;height:${diameter}px;border-radius:50%;background:rgba(255,255,255,.2);`;
+            clip.append(ripple);
+            button.append(clip);
+            const animation = ripple.animate([
+              { transform: 'scale(0)', opacity: 1 },
+              { transform: 'scale(1)', opacity: 0 }
+            ], { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' });
+            effects.add(animation);
+            const cleanup = () => { clip.remove(); effects.delete(animation); };
+            animation.onfinish = cleanup;
+            animation.oncancel = cleanup;
+          });
+        });
+
+        reduced.addEventListener('change', () => {
+          if (!reduced.matches) return;
+          resetCover();
+          monogram.style.transition = 'none';
+          effects.forEach(animation => animation.cancel());
+        });
+      })();
+    </script>
+  
+</body></html>
