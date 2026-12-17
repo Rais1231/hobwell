@@ -97,27 +97,73 @@
       </p>
 
       <div id="account" hidden="">
-        <section aria-labelledby="account-title" class="border-b border-[#DDE2D5] pb-12 pt-4">
-          <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Your account</p>
-          <h1 id="account-title" class="mt-4 text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl"></h1>
-          <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">The companies you’ve saved, with the verdict from when you last saved them. Open one to read the record fresh from Companies House.</p>
+        <section aria-labelledby="account-title" class="grid overflow-hidden rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+          <div class="flex flex-col justify-center px-6 py-10 sm:px-12 sm:py-14 lg:px-16">
+            <p id="account-greeting" class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]">
+              <span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>
+              Welcome home
+            </p>
+            <h1 id="account-title" class="mt-5 text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"></h1>
+            <p id="account-summary" class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">Everything you’ve checked, in one place.</p>
+            <div class="mt-9 flex flex-wrap gap-3">
+              <a href="/check" class="inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+                <i data-lucide="search" class="h-4 w-4"></i>
+                Check a business
+              </a>
+              <a href="/brief" class="inline-flex items-center gap-3 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
+                Start a brief
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
+          <div class="relative isolate hidden min-h-[420px] overflow-hidden bg-[#244B3D] lg:block">
+            <img src="/hobwell/img/account.webp" alt="" width="895" height="1120" class="absolute inset-0 -z-20 h-full w-full object-cover">
+            <div aria-hidden="true" class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(26,46,37,0) 45%,rgba(26,46,37,.78) 100%)"></div>
+            <p class="absolute inset-x-0 bottom-0 p-8 text-sm leading-relaxed text-[#EEF1DF] xl:p-10">A home, well looked after.</p>
+          </div>
         </section>
 
-        <section aria-labelledby="saved-title" class="py-12">
+        <section aria-labelledby="saved-title" class="py-14">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="saved-title" class="text-3xl font-normal tracking-tight">Saved companies</h2>
-            <a href="/check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
-              <i data-lucide="search" class="h-4 w-4"></i>
-              Check a business
-            </a>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Your list</p>
+              <h2 id="saved-title" class="mt-3 text-3xl font-normal tracking-tight sm:text-4xl">Saved companies</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-relaxed text-[#5E6A5B]">Verdicts are from when you saved each one. Open a company to read the record fresh.</p>
           </div>
           <p id="saved-status" role="status" aria-live="polite" class="mt-3 min-h-5 text-sm text-[#5E6A5B]"></p>
           <ul id="saved-list" class="mt-3 flex flex-col border-t border-[#DDE2D5]"></ul>
-          <div id="saved-empty" hidden="" class="rounded-3xl bg-[#F0F3E9] p-8 sm:p-10">
-            <h3 class="text-2xl font-normal tracking-tight">Nothing saved yet</h3>
-            <p class="mt-2 max-w-xl text-base leading-relaxed text-[#5E6A5B]">Check a business, then press <span class="text-[#263E34]">Save to your account</span> to keep it here.</p>
-            <a href="/check" class="mt-6 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check a business <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <div id="saved-empty" hidden="" class="flex flex-col gap-6 rounded-3xl border border-dashed border-[#929E73] bg-[#F0F3E9] p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div class="flex items-start gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] text-[#244B3D]"><i data-lucide="bookmark-plus" class="h-5 w-5"></i></span>
+              <div>
+                <h3 class="text-2xl font-normal tracking-tight">Your list is ready when you are</h3>
+                <p class="mt-2 max-w-xl text-base leading-relaxed text-[#5E6A5B]">Check a business you’re thinking of using, then press <span class="text-[#263E34]">Save to your account</span>. It’ll be waiting here, with its verdict.</p>
+              </div>
+            </div>
+            <div class="flex shrink-0 flex-wrap items-center gap-4">
+              <a href="/check" class="inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check a business <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+              <a href="/check/01840419" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Try an example</a>
+            </div>
           </div>
+        </section>
+
+        <section aria-labelledby="handy-title" class="border-t border-[#DDE2D5] py-14">
+          <h2 id="handy-title" class="text-3xl font-normal tracking-tight">Handy for your home</h2>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-3">
+            <li><a href="/tools#quote" class="group flex h-full gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]">
+              <i data-lucide="badge-pound-sterling" class="mt-0.5 h-5 w-5 shrink-0 text-[#244B3D]"></i>
+              <span><span class="block text-lg">Is this quote fair?</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Check a price against typical local costs.</span></span>
+            </a></li>
+            <li><a href="/tools#home-card" class="group flex h-full gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]">
+              <i data-lucide="siren" class="mt-0.5 h-5 w-5 shrink-0 text-[#244B3D]"></i>
+              <span><span class="block text-lg">Home emergency card</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Where to turn everything off, for the fridge.</span></span>
+            </a></li>
+            <li><a href="/tools#rights" class="group flex h-full gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]">
+              <i data-lucide="scale" class="mt-0.5 h-5 w-5 shrink-0 text-[#244B3D]"></i>
+              <span><span class="block text-lg">When a job goes wrong</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">Your rights, and a firm letter written for you.</span></span>
+            </a></li>
+          </ul>
         </section>
 
         <section aria-labelledby="settings-title" class="grid gap-10 border-t border-[#DDE2D5] pt-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
@@ -240,14 +286,34 @@
             </li>`).join('');
           $('saved-empty').hidden = items.length > 0;
           $('saved-list').hidden = items.length === 0;
+          savedItems = items;
+          summarise(items);
           icons();
         }
+
+        let savedItems = [];
+
+        function summarise(items) {
+          const count = items.length;
+          if (!count) {
+            $('account-summary').textContent = 'Everything you check, in one place. Save your first company and it’ll be waiting here.';
+            return;
+          }
+          const asks = items.filter(item => item.verdict && item.verdict !== 'In good standing').length;
+          const saved = `You’ve saved ${count} ${count === 1 ? 'company' : 'companies'}.`;
+          $('account-summary').textContent = asks
+            ? `${saved} ${asks === 1 ? 'One has' : `${asks} have`} something worth asking about before you pay.`
+            : `${saved} ${count === 1 ? 'It was' : 'All were'} in good standing when you saved ${count === 1 ? 'it' : 'them'}.`;
+        }
+
+        const greetingFor = hour => (hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening');
 
         async function load() {
           const current = await session;
           if (!current) return toSignIn();
           const firstName = String(current.user.name || '').trim().split(/\s+/)[0];
           $('account-title').textContent = firstName ? `Hi, ${firstName}.` : 'Your account';
+          $('account-greeting').lastChild.textContent = ` ${greetingFor(new Date().getHours())}`;
           $('account-email').textContent = current.user.email;
           $('settings-email').textContent = current.user.email;
           try {
@@ -275,6 +341,8 @@
             if (response.status === 401) return toSignIn();
             if (!response.ok) throw new Error('remove failed');
             row.remove();
+            savedItems = savedItems.filter(item => item.number !== number);
+            summarise(savedItems);
             $('saved-status').textContent = `${name} removed.`;
             if (!$('saved-list').children.length) { $('saved-empty').hidden = false; $('saved-list').hidden = true; }
           } catch {
