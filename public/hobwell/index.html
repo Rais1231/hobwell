@@ -61,7 +61,7 @@
 
     <main class="overflow-x-clip">
       <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pb-20 lg:pt-20" style="background-image:radial-gradient(ellipse at 85% 30%,rgba(217,232,184,.38),transparent 58%);">
-        <div class="flex flex-col items-start lg:pt-5">
+        <div class="flex min-w-0 flex-col items-start lg:pt-5">
           <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe4d5] bg-[#eff2e7] px-3 py-1.5 text-xs text-[#5c6d46]">
             <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#d9e5c2]">
               <iconify-icon icon="solar:check-read-linear" width="12" aria-hidden="true"></iconify-icon>
@@ -85,41 +85,36 @@
             a local tradesperson.
           </p>
 
-          <form id="search-form" role="search" class="mt-8 w-full max-w-lg rounded-2xl border border-[#d5dccb] bg-white p-2 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#829b6c] focus-within:ring-4 focus-within:ring-[#dce6cc]/60 sm:p-2.5">
-            <label for="search" class="sr-only">
-              Search a business, trade or place
-            </label>
+          <form id="job-form" novalidate class="mt-8 w-full max-w-lg scroll-mt-24 rounded-2xl border border-[#d5dccb] bg-white p-2 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#829b6c] focus-within:ring-4 focus-within:ring-[#dce6cc]/60 sm:p-2.5">
             <div class="flex items-center gap-2 pl-3">
-              <iconify-icon icon="solar:magnifer-linear" width="20" class="shrink-0 text-[#89917e]" aria-hidden="true"></iconify-icon>
-              <input id="search" type="search" placeholder="Business, trade or place" class="min-w-0 flex-1 bg-transparent py-3 text-base outline-none placeholder:text-[#93988b]" autocomplete="off" aria-controls="records empty-state" aria-describedby="search-help">
-              <button type="submit" class="flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-4 text-sm text-white transition hover:bg-[#183a2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2" aria-label="Find a local business for your job">
-                <span class="hidden sm:inline">Find help</span>
+              <iconify-icon icon="solar:pen-linear" width="20" class="shrink-0 text-[#89917e]" aria-hidden="true"></iconify-icon>
+              <label for="quick-job" class="sr-only">What needs doing?</label>
+              <input id="quick-job" type="text" maxlength="500" placeholder="What needs doing?" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-3 text-base outline-none placeholder:text-[#93988b]" autocomplete="off">
+              <span class="h-7 w-px shrink-0 bg-[#e0e3d7]" aria-hidden="true"></span>
+              <iconify-icon icon="solar:map-point-linear" width="16" class="shrink-0 text-[#89917e]" aria-hidden="true"></iconify-icon>
+              <label for="postcode" class="sr-only">Postcode</label>
+              <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-20 shrink-0 bg-transparent py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-[#93988b] sm:w-24">
+              <button type="submit" class="flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#244b3e] px-4 text-sm text-white transition hover:bg-[#183a2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d9b66] focus-visible:ring-offset-2" aria-label="Start your brief">
+                <span class="hidden sm:inline">Start brief</span>
                 <iconify-icon icon="solar:arrow-right-linear" width="20" aria-hidden="true"></iconify-icon>
               </button>
             </div>
           </form>
+          <p id="form-error" role="alert" class="mt-3 hidden max-w-lg rounded-xl bg-[#faf0df] px-4 py-3 text-sm text-[#7a5a2b]"></p>
           <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#858a7d]">
             <span>Start somewhere:</span>
-            <button data-search="Plumbing" class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
-              Plumbing
+            <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
+              Dripping tap
             </button>
-            <button data-search="Electrical" class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
-              Electrical
+            <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
+              Flickering light
             </button>
-            <button data-search="Bristol" class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
-              Bristol
+            <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="border-b border-[#b8bfaa] hover:text-[#244b3e]">
+              Shelves
             </button>
           </div>
-          <p id="search-help" class="mt-3 text-xs leading-relaxed text-[#858a7d]">
-            Explore three illustrative records. Search by business, trade, or
-            Bristol.
-            <span class="hidden lg:inline">
-              Press
-              <kbd class="rounded border border-[#dfe4d5] px-1.5 py-0.5 font-sans">
-                /
-              </kbd>
-              to search.
-            </span>
+          <p class="mt-3 text-xs leading-relaxed text-[#858a7d]">
+            Your brief opens on the next page. Nothing is posted or booked.
           </p>
 
           <div class="mt-9 flex items-center gap-3 border-t border-[#263e34]/10 pt-5">
@@ -316,6 +311,11 @@
             </button>
           </div>
           <div class="flex flex-wrap items-center gap-3">
+            <form id="search-form" role="search" class="flex items-center gap-2 rounded-lg border border-[#e0e3d7] bg-white px-3 focus-within:ring-2 focus-within:ring-[#8d9b66]">
+              <label for="search" class="sr-only">Search example records by business, trade or place</label>
+              <iconify-icon icon="solar:magnifer-linear" width="16" class="shrink-0 text-[#89917e]" aria-hidden="true"></iconify-icon>
+              <input id="search" type="search" placeholder="Search records" autocomplete="off" aria-controls="records empty-state" class="w-36 bg-transparent py-2 text-sm text-[#3c513e] outline-none placeholder:text-[#93988b]">
+            </form>
             <label for="record-sort" class="text-xs text-[#737c68]">
               Sort by
             </label>
@@ -805,6 +805,66 @@
         });
         document.querySelector('[data-contribute-preview]').addEventListener('click', () => document.querySelector('[data-contribute]').click());
         updateClear();
+      })();
+    </script>
+
+    <script>
+      (() => {
+        const form = document.getElementById('job-form');
+        const jobField = document.getElementById('quick-job');
+        const postcodeField = document.getElementById('postcode');
+        const formError = document.getElementById('form-error');
+        const postcodePattern = /^[A-Z]{1,2}\d[A-Z\d]?(?:\s?\d[A-Z]{2})?$/;
+        const ranges = { Heating: [180, 290], Plumbing: [95, 140], Electrical: [85, 135], Carpentry: [90, 160], Painting: [150, 250], Gardening: [80, 150] };
+        const guessTrade = text => {
+          const s = text.toLowerCase();
+          if (/boiler|radiator|heating/.test(s)) return 'Heating';
+          if (/tap|drip|leak|plumb|toilet|pipe|sink/.test(s)) return 'Plumbing';
+          if (/electri|socket|wiring|light|fuse/.test(s)) return 'Electrical';
+          if (/shelf|shelves|carpentr|door|wood/.test(s)) return 'Carpentry';
+          if (/paint|decorat/.test(s)) return 'Painting';
+          if (/garden|hedge|lawn/.test(s)) return 'Gardening';
+          return '';
+        };
+        const showError = (message, field) => {
+          formError.textContent = message;
+          formError.classList.remove('hidden');
+          field.setAttribute('aria-invalid', 'true');
+          field.focus();
+        };
+        [jobField, postcodeField].forEach(field => field.addEventListener('input', () => {
+          field.removeAttribute('aria-invalid');
+          formError.classList.add('hidden');
+        }));
+        document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+          jobField.value = button.dataset.example;
+          jobField.removeAttribute('aria-invalid');
+          formError.classList.add('hidden');
+          (postcodeField.value.trim() ? jobField : postcodeField).focus();
+        }));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          const job = jobField.value.trim();
+          const postcode = postcodeField.value.trim().toUpperCase().replace(/\s+/g, ' ');
+          if (job.length < 10) return showError('Tell us a little more about the job, at least 10 characters.', jobField);
+          if (!postcodePattern.test(postcode)) return showError('Enter a UK postcode or the first part of one, for example HP13, SW1A or M1.', postcodeField);
+          const letters = postcode.match(/^[A-Z]{1,2}/)?.[0] || '';
+          const london = /^(EC|WC|E|N|NW|SE|SW|W)$/.test(letters);
+          const southEast = /^(HP|AL|BN|BR|CM|CR|CT|DA|EN|GU|HA|IG|KT|LU|ME|MK|OX|PO|RG|RH|RM|SG|SL|SM|SO|SS|TN|TW|UB|WD)$/.test(letters);
+          const trade = guessTrade(job);
+          try {
+            sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({
+              job,
+              postcode,
+              trade: trade || 'Not specified',
+              range: ranges[trade] || null,
+              area: london ? 'London' : southEast ? 'South East' : 'regional UK',
+              createdAt: Date.now()
+            }));
+            sessionStorage.removeItem('hobwell-brief-draft-v1');
+          } catch {}
+          window.location.href = '/brief';
+        });
       })();
     </script>
   
