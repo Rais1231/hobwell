@@ -42,16 +42,16 @@
           hobwell
           <span class="text-[#929E73]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-7 xl:text-base">
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
           <a href="/#explore" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Explore</span><span class="hidden xl:inline">Explore the work</span></a>
-          <a href="/#how-it-works" class="transition hover:text-[#244B3D]">How it works</a>
           <a href="/#standards" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Standard</span><span class="hidden xl:inline">The standard</span></a>
           <a href="/guides" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Guides</span><span class="hidden xl:inline">The guides</span></a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/tools" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Tools</span><span class="hidden xl:inline">Free tools</span></a>
           <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
           <a href="/help" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
         </nav>
-        <a href="#contact-support" class="group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+        <a href="#contact-support" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
           Get in touch
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
         </a>
@@ -65,8 +65,10 @@
         <a href="/#standards" class="block">The standard</a>
         <a href="/guides" class="block">The guides</a>
         <a href="/experiences" class="block">Experiences</a>
+        <a href="/tools" class="block">Free tools</a>
         <a href="/business" class="block">For businesses</a>
         <a href="/help" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
+        <a href="/contact" class="block">Contact</a>
         <a href="#contact-support" class="block">Get in touch</a>
       </nav>
     </header>
@@ -464,15 +466,28 @@
         <p class="text-xs uppercase tracking-widest text-[#EEF1DF]">Still need a hand?</p>
         <h2 id="support-title" class="mt-2 text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-4xl">Still have a question?</h2>
         <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#EEF1DF]">
-          Tell us what you were trying to do and where you got stuck. Please
-          leave out personal, payment or sensitive information. This is a demo:
-          live support is not connected, so your note is not saved or sent.
+          Tell us what you were trying to do and where you got stuck, then
+          send it on WhatsApp or by email. A real person replies within 2
+          working hours, Mon–Sat, 8am–6pm. Please leave out payment details.
+        </p>
+        <p class="mt-3 text-sm text-[#EEF1DF]">
+          WhatsApp or call <a href="tel:+447561453337" class="tabular-nums text-[#FFFFFF] underline underline-offset-4">07561 453337</a>
+          · <a href="mailto:hello@hobwell.co.uk" class="text-[#FFFFFF] underline underline-offset-4">hello@hobwell.co.uk</a>
+          · <a href="/contact" class="text-[#FFFFFF] underline underline-offset-4">All contact options</a>
         </p>
         <label for="support-question" class="mb-2 mt-6 block text-sm text-[#FAF9F6]">Your question</label>
         <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" aria-describedby="support-character-count" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-base text-[#263E34] outline-none placeholder:text-[#5E6A5B] focus:ring-2 focus:ring-[#929E73]"></textarea>
         <p id="support-character-count" class="mt-2 text-right text-xs tabular-nums text-[#EEF1DF]">0 / 2,000 characters</p>
         <div class="mt-5 flex flex-wrap items-center gap-4">
-          <button id="copy-note" type="button" class="inline-flex items-center gap-3 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]">
+          <button id="send-whatsapp" type="button" class="inline-flex items-center gap-3 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            Send on WhatsApp
+          </button>
+          <button id="send-email" type="button" class="inline-flex items-center gap-3 rounded-full border border-[#EEF1DF]/40 px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#FFFFFF]/10">
+            <i data-lucide="mail" class="h-4 w-4"></i>
+            Email it
+          </button>
+          <button id="copy-note" type="button" class="inline-flex items-center gap-2 text-sm text-[#EEF1DF] underline decoration-[#EEF1DF]/40 underline-offset-4 hover:text-[#FFFFFF]">
             <i data-lucide="copy" class="h-4 w-4"></i>
             Copy your note
           </button>
@@ -501,6 +516,8 @@
           <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
         </a>
         <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+          <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
+          <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
           <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
           <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
         </nav>
@@ -648,6 +665,18 @@
         const updateCount = () => $('support-character-count').textContent = `${note.value.length.toLocaleString()} / 2,000 characters`;
         note.addEventListener('input', updateCount);
         updateCount();
+        const sendNote = buildUrl => {
+          const text = note.value.trim();
+          if (!text) {
+            status.textContent = 'Write your question first.';
+            note.focus();
+            return;
+          }
+          window.open(buildUrl(text), '_blank', 'noopener');
+          status.textContent = 'Opening your app. Check the message, then press send.';
+        };
+        $('send-whatsapp').addEventListener('click', () => sendNote(text => `https://wa.me/447561453337?text=${encodeURIComponent(text)}`));
+        $('send-email').addEventListener('click', () => sendNote(text => `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent('Question from the Hobwell help page')}&body=${encodeURIComponent(text)}`));
         $('copy-note').addEventListener('click', async () => {
           if (!note.value.trim()) {
             status.textContent = 'Write your question first, then copy it for your reference.';
@@ -656,7 +685,7 @@
           }
           try {
             await navigator.clipboard.writeText(note.value);
-            status.textContent = 'Note copied. Nothing has been sent.';
+            status.textContent = 'Note copied. Paste it into WhatsApp or an email to send it.';
           } catch {
             note.focus();
             note.select();
