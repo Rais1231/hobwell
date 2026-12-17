@@ -757,6 +757,18 @@
           }
         }
 
+        // The server-built page includes the report; use it instead of fetching again.
+        function embeddedReport(number) {
+          const node = document.getElementById('report-data');
+          if (!node) return null;
+          try {
+            const data = JSON.parse(node.textContent);
+            return data && data.number === number ? data : null;
+          } catch {
+            return null;
+          }
+        }
+
         async function loadReport(raw) {
           $('search-view').hidden = true;
           $('report-view').hidden = false;
@@ -766,6 +778,11 @@
             return;
           }
           setCrumb(number);
+          const ready = embeddedReport(number);
+          if (ready) {
+            renderReport(ready);
+            return;
+          }
           try {
             const res = await fetch(`/api/check/report?n=${encodeURIComponent(number)}`);
             const data = await res.json();

@@ -1,0 +1,50 @@
+import { ImageResponse } from 'next/og'
+import { normaliseNumber } from '@/lib/check/companies-house'
+import { niceName } from '@/lib/check/public-report'
+import { buildReport } from '@/lib/check/report'
+import { BAND, type Band } from '@/lib/check/signals'
+
+const SIZE = { width: 1200, height: 630 }
+const TONE: Record<Band, { bg: string; fg: string }> = {
+  clear: { bg: '#244B3D', fg: '#FFFFFF' },
+  ask: { bg: '#FAF0DF', fg: '#5C4A2E' },
+  serious: { bg: '#7A2E22', fg: '#FFFFFF' },
+}
+
+export async function GET(_req: Request, { params }: { params: Promise<{ number: string }> }) {
+  const number = normaliseNumber(decodeURIComponent((await params).number).slice(0, 20))
+  const result = number ? await buildReport(number) : null
+  const report = result && result.ok ? result.report : null
+  const name = report ? niceName(report.profile.company_name) : 'Check a business before you pay'
+  const band = report?.band
+  const tone = band ? TONE[band] : TONE.clear
+
+  return new ImageResponse(
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FAF9F6', padding: '64px 72px', color: '#263E34' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', fontSize: 40, letterSpacing: -1 }}>
+            hobwell<span style={{ color: '#929E73' }}>.</span>
+          </div>
+          <div style={{ display: 'flex', fontSize: 22, color: '#5E6A5B', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {number && <div style={{ display: 'flex', fontSize: 26, color: '#5E6A5B', marginBottom: 16 }}>{`Company ${number}`}</div>}
+          <div style={{ display: 'flex', fontSize: name.length > 34 ? 62 : 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1050 }}>{name}</div>
+          {band && (
+            <div style={{ display: 'flex', marginTop: 36 }}>
+              <div style={{ display: 'flex', background: tone.bg, color: tone.fg, fontSize: 34, padding: '16px 30px', borderRadius: 999 }}>{BAND[band].label}</div>
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#5E6A5B' }}>
+          <span>Read from Companies House. Free, no sign-up.</span>
+          <span>hobwell.co.uk</span>
+        </div>
+      </div>
+    ),
+    { ...SIZE, headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' } },
+  )
+}

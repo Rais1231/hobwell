@@ -13,7 +13,6 @@ const pages = [
   { source: '/forgot-password', destination: '/hobwell/reset.html' },
   { source: '/reset-password', destination: '/hobwell/reset.html' },
   { source: '/check', destination: '/hobwell/check.html' },
-  { source: '/check/:number', destination: '/hobwell/check.html' },
   { source: '/business', destination: '/hobwell/business.html' },
   { source: '/tools', destination: '/hobwell/tools.html' },
   { source: '/contact', destination: '/hobwell/contact.html' },
@@ -25,6 +24,10 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+  },
+  // The server-built company page reads this template at request time.
+  outputFileTracingIncludes: {
+    '/check/[number]': ['./public/hobwell/check.html'],
   },
   async rewrites() {
     return { beforeFiles: pages }
