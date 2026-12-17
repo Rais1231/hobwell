@@ -2,7 +2,7 @@
   <!-- A little reassurance, in a quieter corner. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F6F4EF">
+  <meta name="theme-color" content="#FAF9F6">
   <title>Help with your brief — Hobwell</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -11,30 +11,45 @@
     <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 </head>
-<body class="bg-[#F6F4EF] text-[#19291F] antialiased selection:bg-[#EFDA82]/70" style="font-family:'DM Sans',sans-serif;">
-  <a href="#main-content" class="sr-only z-50 rounded bg-[#19291F] p-4 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+<body class="bg-[#FAF9F6] text-[#263E34] antialiased selection:bg-[#DDE6C9]" style="font-family:'DM Sans',sans-serif;">
+  <a href="#main-content" class="sr-only z-50 rounded bg-[#263E34] p-4 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
 
-  <header class="bg-[#FAF7F2]">
-    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-6 border-b border-[#19291F]/15 px-6 py-6 sm:px-8">
+  <div class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#F1F2E9] sm:text-sm">
+    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D3DEA6]"></span>
+    <p>A clearer start. A better conversation.</p>
+  </div>
+
+  <header class="border-b border-[#E3E4DC] bg-[#FAF9F6]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
       <a href="/" aria-label="Hobwell home" class="whitespace-nowrap text-3xl font-medium tracking-tight text-[#263e34]" style="font-family:'Manrope',sans-serif;">
         <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#8d9b66]"></iconify-icon>
         hobwell
         <span class="text-[#8d9b66]">.</span>
       </a>
-      <nav aria-label="Main navigation" class="flex items-center gap-7 text-sm">
-        <a href="#/about" class="hidden text-[#52604D] transition hover:text-[#286440] sm:block">About Hobwell</a>
-        <a href="#/help" class="hidden text-[#286440] md:block">Help &amp; information</a>
-        <a href="#/how-it-works" class="inline-flex items-center gap-3 rounded-sm bg-[#286440] px-4 py-3 text-[#FFFDF8] transition hover:bg-[#19291F] sm:px-5">
-          <span>How briefs work</span>
-          <iconify-icon icon="solar:arrow-right-linear" width="18" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-        </a>
+      <nav aria-label="Main navigation" class="hidden items-center gap-8 text-base text-[#5F665B] md:flex">
+        <a href="/#explore" class="transition hover:text-[#244B3D]">Explore the work</a>
+        <a href="/#how-it-works" class="transition hover:text-[#244B3D]">How it works</a>
+        <a href="/#standards" class="transition hover:text-[#244B3D]">The standard</a>
+        <a href="/guides" class="transition hover:text-[#244B3D]">The guides</a>
+        <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
       </nav>
+      <a href="#/how-it-works" class="inline-flex shrink-0 items-center gap-3 rounded-full border border-[#D9DCD1] px-5 py-3 text-sm transition hover:border-[#929E73] hover:bg-[#F0F2E9]">
+        How briefs work
+        <iconify-icon icon="solar:arrow-right-linear" width="18" aria-hidden="true"></iconify-icon>
+      </a>
     </div>
+    <nav aria-label="Mobile navigation" class="flex items-center gap-6 overflow-x-auto px-5 pb-4 text-sm text-[#5F665B] sm:px-8 md:hidden">
+      <a href="/#explore" class="shrink-0 hover:text-[#244B3D]">Explore the work</a>
+      <a href="/#how-it-works" class="shrink-0 hover:text-[#244B3D]">How it works</a>
+      <a href="/#standards" class="shrink-0 hover:text-[#244B3D]">The standard</a>
+      <a href="/guides" class="shrink-0 hover:text-[#244B3D]">The guides</a>
+      <a href="/experiences" class="shrink-0 hover:text-[#244B3D]">Experiences</a>
+    </nav>
   </header>
 
-  <div class="mx-auto max-w-[1200px] px-6 pt-7 sm:px-8">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2.5 text-xs text-[#768071]">
-      <a href="/" class="transition hover:text-[#286440]">Hobwell</a>
+  <div class="mx-auto max-w-7xl px-5 pt-7 sm:px-8 lg:px-12">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2.5 text-xs text-[#687163]">
+      <a href="/" class="transition hover:text-[#244B3D]">Hobwell</a>
       <iconify-icon icon="solar:alt-arrow-right-linear" width="13" stroke-width="1.5" aria-hidden="true"></iconify-icon>
       <span>Help &amp; information</span>
       <iconify-icon icon="solar:alt-arrow-right-linear" width="13" stroke-width="1.5" aria-hidden="true"></iconify-icon>
@@ -42,10 +57,10 @@
     </nav>
   </div>
 
-  <div class="mx-auto grid max-w-[1200px] gap-10 px-6 pb-20 pt-10 sm:px-8 md:grid-cols-[210px_minmax(0,1fr)] md:gap-14 md:pt-14 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-20">
-    <aside>
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-10 sm:px-8 lg:px-12 md:grid-cols-[210px_minmax(0,1fr)] md:gap-14 md:pt-14 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-20">
+    <aside class="min-w-0">
       <div class="md:sticky md:top-8">
-        <p class="mb-5 text-xs font-medium uppercase tracking-[0.16em] text-[#768071]">A little reassurance</p>
+        <p class="mb-5 text-xs font-medium uppercase tracking-[0.16em] text-[#687163]">A little reassurance</p>
         <nav id="support-nav" aria-label="Help and information" class="flex gap-1 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:pb-0">
           <a href="#/help" data-page="help" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
             <iconify-icon icon="solar:question-circle-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
@@ -73,51 +88,51 @@
           </a>
         </nav>
 
-        <div class="mt-8 hidden border-t border-[#19291F]/15 pt-6 md:block">
-          <a href="#/urgent" data-page="urgent" class="group flex items-start gap-3 rounded-lg border border-[#19291F]/10 bg-[#EEEADF]/70 p-4 transition hover:bg-[#EEEADF]">
-            <iconify-icon icon="solar:danger-triangle-linear" width="20" stroke-width="1.5" class="mt-0.5 shrink-0 text-[#8D6943]" aria-hidden="true"></iconify-icon>
+        <div class="mt-8 hidden border-t border-[#263E34]/15 pt-6 md:block">
+          <a href="#/urgent" data-page="urgent" class="group flex items-start gap-3 rounded-lg border border-[#263E34]/10 bg-[#F0F3E9]/70 p-4 transition hover:bg-[#F0F3E9]">
+            <iconify-icon icon="solar:danger-triangle-linear" width="20" stroke-width="1.5" class="mt-0.5 shrink-0 text-[#8A6742]" aria-hidden="true"></iconify-icon>
             <span>
               <span class="block text-sm font-medium">Something can’t wait?</span>
               <span class="mt-1.5 block text-xs leading-relaxed text-[#68705F]">Safety comes before a job brief.</span>
-              <span class="mt-3 inline-flex items-center gap-2 text-xs text-[#286440]">
+              <span class="mt-3 inline-flex items-center gap-2 text-xs text-[#244B3D]">
                 Get urgent-help guidance
                 <iconify-icon icon="solar:arrow-right-linear" width="15" stroke-width="1.5" aria-hidden="true"></iconify-icon>
               </span>
             </span>
           </a>
         </div>
-        <p class="mt-6 hidden px-3.5 text-xs leading-relaxed text-[#818678] md:block">A clearer start.<br>A better conversation.</p>
+        <p class="mt-6 hidden px-3.5 text-xs leading-relaxed text-[#6B6F64] md:block">A clearer start.<br>A better conversation.</p>
       </div>
     </aside>
 
     <main id="main-content" tabindex="-1" class="min-w-0 max-w-[650px] outline-none">
       <div class="mb-9">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#286440]/10 bg-[#E8EDE4] text-[#286440]">
+        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#244B3D]/10 bg-[#EAF0DF] text-[#244B3D]">
           <iconify-icon id="page-icon" icon="solar:question-circle-linear" width="25" stroke-width="1.5" aria-hidden="true"></iconify-icon>
         </div>
-        <p id="page-eyebrow" class="mb-3 text-xs font-medium uppercase tracking-[0.17em] text-[#286440]">Here to make things clearer</p>
+        <p id="page-eyebrow" class="mb-3 text-xs font-medium uppercase tracking-[0.17em] text-[#244B3D]">Here to make things clearer</p>
         <h1 id="page-title" class="text-4xl font-medium leading-[1.15] tracking-tight sm:text-5xl" style="font-family:'Manrope',sans-serif;">A little help.<br>A clearer next step.</h1>
         <p id="page-intro" class="mt-5 max-w-xl text-base leading-7 text-[#66705F]">From your first few words to sharing your brief. Here are the things worth knowing along the way.</p>
       </div>
 
       <div id="page-content"></div>
 
-      <section class="mt-10 flex flex-col gap-4 rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 sm:flex-row sm:items-start sm:gap-4 sm:p-6" aria-labelledby="support-title">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F0EEE7] text-[#286440]">
+      <section class="mt-10 flex flex-col gap-4 rounded-lg border border-[#263E34]/15 bg-[#FFFEFB] p-5 sm:flex-row sm:items-start sm:gap-4 sm:p-6" aria-labelledby="support-title">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDF2E5] text-[#244B3D]">
           <iconify-icon icon="solar:letter-linear" width="21" stroke-width="1.5" aria-hidden="true"></iconify-icon>
         </span>
         <div>
           <h2 id="support-title" class="text-base font-medium">Still have a question?</h2>
           <p class="mt-1.5 text-sm leading-6 text-[#66705F]">For questions about the tool, privacy or a problem with this page, email us.</p>
-          <a href="mailto:hello@hobwell.co.uk" class="mt-3 inline-flex items-center gap-2 text-sm text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">
+          <a href="mailto:hello@hobwell.co.uk" class="mt-3 inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#244B3D]/30 underline-offset-4 hover:decoration-[#244B3D]">
             hello@hobwell.co.uk
             <iconify-icon icon="solar:arrow-right-up-linear" width="16" stroke-width="1.5" aria-hidden="true"></iconify-icon>
           </a>
-          <p class="mt-3 text-xs leading-5 text-[#818678]">Not an emergency service. Please don’t send full addresses, door codes or sensitive information.</p>
+          <p class="mt-3 text-xs leading-5 text-[#6B6F64]">Not an emergency service. Please don’t send full addresses, door codes or sensitive information.</p>
         </div>
       </section>
 
-      <a href="#/urgent" class="mt-6 flex items-center justify-between gap-4 rounded-md bg-[#E8EDE4] px-5 py-4 text-sm text-[#286440] md:hidden">
+      <a href="#/urgent" class="mt-6 flex items-center justify-between gap-4 rounded-md bg-[#EAF0DF] px-5 py-4 text-sm text-[#244B3D] md:hidden">
         <span class="flex items-center gap-2"><iconify-icon icon="solar:danger-triangle-linear" width="19" stroke-width="1.5"></iconify-icon>Need urgent help?</span>
         <iconify-icon icon="solar:arrow-right-linear" width="18" stroke-width="1.5"></iconify-icon>
       </a>
@@ -129,7 +144,7 @@
       <div class="flex flex-col justify-between gap-7 sm:flex-row sm:items-start">
         <div>
           <a href="/" class="text-2xl font-semibold tracking-tighter">hobwell<span class="text-[#286440]">.</span></a>
-          <p class="mt-2 text-xs leading-6 text-[#768071]">Small jobs. Clearer conversations.</p>
+          <p class="mt-2 text-xs leading-6 text-[#687163]">Small jobs. Clearer conversations.</p>
         </div>
         <nav aria-label="Footer information" class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#52604D] sm:max-w-md sm:justify-end">
           <a href="#/help" class="hover:text-[#286440]">Help</a>
@@ -143,7 +158,7 @@
           </a>
         </nav>
       </div>
-      <div class="mt-7 flex flex-col justify-between gap-2 border-t border-[#19291F]/10 pt-5 text-xs text-[#818678] sm:flex-row">
+      <div class="mt-7 flex flex-col justify-between gap-2 border-t border-[#19291F]/10 pt-5 text-xs text-[#6B6F64] sm:flex-row">
         <p>Started in High Wycombe. Made for homes across the UK.</p>
         <p>© <span id="year"></span> Hobwell · Free to prepare. Yours to share.</p>
       </div>
@@ -151,8 +166,8 @@
   </footer>
 
   <template id="help-content">
-    <section class="flex items-start gap-3 rounded-lg border border-[#286440]/10 bg-[#E8EDE4]/80 p-5">
-      <iconify-icon icon="solar:shield-check-linear" width="22" stroke-width="1.5" class="mt-0.5 shrink-0 text-[#286440]" aria-hidden="true"></iconify-icon>
+    <section class="flex items-start gap-3 rounded-lg border border-[#244B3D]/10 bg-[#EAF0DF]/80 p-5">
+      <iconify-icon icon="solar:shield-check-linear" width="22" stroke-width="1.5" class="mt-0.5 shrink-0 text-[#244B3D]" aria-hidden="true"></iconify-icon>
       <div>
         <h2 class="text-sm font-medium">Your brief. Your choice.</h2>
         <p class="mt-1 text-sm leading-6 text-[#52604D]">Nothing is posted, sent or booked automatically. You decide what to share, when, and with whom.</p>
@@ -162,21 +177,21 @@
     <section class="mt-9" aria-labelledby="quick-start">
       <div class="flex items-center justify-between gap-4">
         <h2 id="quick-start" class="text-xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif;">The short version</h2>
-        <a href="#/how-it-works" class="inline-flex items-center gap-1.5 text-xs text-[#286440] hover:underline">How it works <iconify-icon icon="solar:arrow-right-linear" width="15" stroke-width="1.5"></iconify-icon></a>
+        <a href="#/how-it-works" class="inline-flex items-center gap-1.5 text-xs text-[#244B3D] hover:underline">How it works <iconify-icon icon="solar:arrow-right-linear" width="15" stroke-width="1.5"></iconify-icon></a>
       </div>
-      <ol class="mt-5 grid gap-5 border-b border-[#19291F]/15 pb-8 sm:grid-cols-3 sm:gap-6">
+      <ol class="mt-5 grid gap-5 border-b border-[#263E34]/15 pb-8 sm:grid-cols-3 sm:gap-6">
         <li>
-          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#19291F]/15 text-xs text-[#286440]">01</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#263E34]/15 text-xs text-[#244B3D]">01</span>
           <h3 class="mt-3 text-sm font-medium">Describe your job</h3>
           <p class="mt-1.5 text-sm leading-6 text-[#66705F]">What needs doing, and where. Everyday words are perfect.</p>
         </li>
         <li>
-          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#19291F]/15 text-xs text-[#286440]">02</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#263E34]/15 text-xs text-[#244B3D]">02</span>
           <h3 class="mt-3 text-sm font-medium">Make it yours</h3>
           <p class="mt-1.5 text-sm leading-6 text-[#66705F]">Review the details. Add what you know; leave the rest.</p>
         </li>
         <li>
-          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#19291F]/15 text-xs text-[#286440]">03</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#263E34]/15 text-xs text-[#244B3D]">03</span>
           <h3 class="mt-3 text-sm font-medium">Share when ready</h3>
           <p class="mt-1.5 text-sm leading-6 text-[#66705F]">Copy your brief into a message to a tradesperson you choose.</p>
         </li>
@@ -186,30 +201,30 @@
     <section class="mt-8" aria-labelledby="faq-heading">
       <div class="mb-5 flex items-center justify-between">
         <h2 id="faq-heading" class="text-xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif;">Good questions. Clear answers.</h2>
-        <span class="hidden text-xs text-[#818678] sm:block">A few useful things</span>
+        <span class="hidden text-xs text-[#6B6F64] sm:block">A few useful things</span>
       </div>
       <div data-faq-list="">
-        <details open="" class="group border-t border-[#19291F]/15">
+        <details open="" class="group border-t border-[#263E34]/15">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">
             What happens after I prepare my brief?
-            <iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] group-open:rotate-45 transition-transform" aria-hidden="true"></iconify-icon>
+            <iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#687163] group-open:rotate-45 transition-transform" aria-hidden="true"></iconify-icon>
           </summary>
           <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">Review your details, then copy your brief into your own message or email. Where printing is available, you can also save a copy as a PDF. Nothing is sent to tradespeople automatically, and no job is booked.</p>
         </details>
-        <details class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">What if I don’t know the trade or measurements?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
+        <details class="group border-t border-[#263E34]/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">What if I don’t know the trade or measurements?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#687163] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
           <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">Describe what you can see in everyday words. It’s fine not to know the trade, cause or exact measurements. Mark estimates as approximate, and never investigate something unsafe just to complete a brief.</p>
         </details>
-        <details class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Can I come back to my draft?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
+        <details class="group border-t border-[#263E34]/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Can I come back to my draft?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#687163] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
           <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Copy your brief before leaving; there is no account or saved-draft service.</p>
         </details>
-        <details class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Does Hobwell find or check tradespeople?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
+        <details class="group border-t border-[#263E34]/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Does Hobwell find or check tradespeople?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#687163] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
           <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">No. Hobwell helps you describe a job, not choose or verify a tradesperson. Check qualifications, insurance and references yourself. Agree the work, price and timing directly before anything starts.</p>
         </details>
-        <details class="group border-y border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Is a price guide the same as a quote?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
+        <details class="group border-y border-[#263E34]/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Is a price guide the same as a quote?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#687163] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
           <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
         </details>
       </div>
@@ -218,12 +233,12 @@
 
   <script>
     const section = (heading, text) => `
-      <section class="border-t border-[#19291F]/15 pt-6">
+      <section class="border-t border-[#263E34]/15 pt-6">
         <h2 class="text-xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif;">${heading}</h2>
         <div class="mt-3 space-y-3 text-sm leading-7 text-[#66705F]">${text}</div>
       </section>`;
-    const note = text => `<div class="rounded-lg border border-[#286440]/10 bg-[#E8EDE4] p-5 text-sm leading-6 text-[#52604D]">${text}</div>`;
-    const link = (path, text) => `<a href="#/${path}" class="text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">${text}</a>`;
+    const note = text => `<div class="rounded-lg border border-[#244B3D]/10 bg-[#EAF0DF] p-5 text-sm leading-6 text-[#52604D]">${text}</div>`;
+    const link = (path, text) => `<a href="#/${path}" class="text-[#244B3D] underline decoration-[#244B3D]/30 underline-offset-4 hover:decoration-[#244B3D]">${text}</a>`;
     const pages = {
       help: {
         label: 'Help with your brief',
@@ -289,12 +304,12 @@
         title: 'Some jobs<br>shouldn’t wait.',
         intro: 'If there is immediate danger, fire or a risk to life, get to safety and call emergency services. Don’t wait for a reply from Hobwell.',
         icon: 'danger-triangle',
-        content: `<div class="rounded-lg border border-[#19291F]/15 bg-[#EFDA82]/65 p-6">
+        content: `<div class="rounded-lg border border-[#263E34]/15 bg-[#EFDA82]/65 p-6">
             <h2 class="text-lg font-medium">Immediate danger? Call 999.</h2>
             <p class="mt-2 text-sm leading-6 text-[#52604D]">If there is a fire, get everyone out, stay out and call from a safe place.</p>
-            <a href="tel:999" class="mt-4 inline-flex items-center gap-3 rounded-sm bg-[#19291F] px-5 py-3 text-sm text-[#FFFDF8]"><iconify-icon icon="solar:phone-calling-linear" width="18" stroke-width="1.5"></iconify-icon>Call 999</a>
+            <a href="tel:999" class="mt-4 inline-flex items-center gap-3 rounded-full bg-[#263E34] px-5 py-3 text-sm text-[#FFFEFB]"><iconify-icon icon="solar:phone-calling-linear" width="18" stroke-width="1.5"></iconify-icon>Call 999</a>
           </div>`
-          + section('Smell gas?', '<p>Do not use flames, electrical switches or a phone inside the affected property. Open doors and windows if safe, leave the property and call from outside.</p><p><a href="tel:0800111999" class="font-medium text-[#286440] underline underline-offset-4">0800 111 999</a> — National Gas Emergency Service, Great Britain, 24/7.</p><p>In Northern Ireland, call <a href="tel:0800002001" class="font-medium text-[#286440] underline underline-offset-4">0800 002 001</a>. For LPG, contact your supplier’s emergency service from a safe place.</p>')
+          + section('Smell gas?', '<p>Do not use flames, electrical switches or a phone inside the affected property. Open doors and windows if safe, leave the property and call from outside.</p><p><a href="tel:0800111999" class="font-medium text-[#244B3D] underline underline-offset-4">0800 111 999</a> — National Gas Emergency Service, Great Britain, 24/7.</p><p>In Northern Ireland, call <a href="tel:0800002001" class="font-medium text-[#244B3D] underline underline-offset-4">0800 002 001</a>. For LPG, contact your supplier’s emergency service from a safe place.</p>')
           + section('Sparks, smoke or a burning smell?', '<p>Keep away from the source. Do not touch damaged equipment or exposed wiring. If there is smoke or fire, leave, stay out and call 999. Never use water on an electrical fire.</p>')
           + section('Water pouring out?', '<p>Turn off the water at the stopcock only if it is safe to reach. Keep away from wet electrics and contact an emergency plumber. If water is near electricity, do not touch switches or equipment.</p>')
           + note('UK guidance only. If you are elsewhere, use the local emergency number. Support email is not monitored as an emergency channel.')
@@ -323,11 +338,11 @@
       else content.innerHTML = page.content;
       document.querySelectorAll('#support-nav a').forEach(anchor => {
         const selected = anchor.dataset.page === key;
-        anchor.classList.toggle('bg-[#E8EDE4]', selected);
-        anchor.classList.toggle('text-[#286440]', selected);
+        anchor.classList.toggle('bg-[#EAF0DF]', selected);
+        anchor.classList.toggle('text-[#244B3D]', selected);
         anchor.classList.toggle('font-medium', selected);
         anchor.classList.toggle('text-[#66705F]', !selected);
-        anchor.classList.toggle('hover:bg-[#EDECE4]', !selected);
+        anchor.classList.toggle('hover:bg-[#EEF2E5]', !selected);
         if (selected) anchor.setAttribute('aria-current', 'page');
         else anchor.removeAttribute('aria-current');
       });
