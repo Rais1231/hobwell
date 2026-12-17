@@ -3,6 +3,9 @@ import { betterAuth } from 'better-auth'
 import { eq } from 'drizzle-orm'
 import { db, pool } from '@/lib/db'
 import { savedCompany } from '@/lib/db/schema'
+import { sendEmail } from '@/lib/email'
+
+const firstName = (name: string) => name.trim().split(/\s+/)[0]?.replace(/[^\p{L}'-]/gu, '').slice(0, 30) || 'there'
 
 export const auth = betterAuth({
   database: pool,
@@ -18,6 +21,23 @@ export const auth = betterAuth({
     autoSignIn: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
+    resetPasswordTokenExpiresIn: 60 * 60,
+    revokeSessionsOnPasswordReset: true,
+    // The link carries a one-time token, so it is never logged.
+    sendResetPassword: async ({ user, url }) => {
+      await sendEmail({
+        to: user.email,
+        subject: 'Reset your Hobwell password',
+        text: `Hi ${firstName(user.name)},\n\nSomeone asked to reset the password for your Hobwell account. If it was you, choose a new one here. The link works for an hour:\n\n${url}\n\nIf it wasn’t you, you can ignore this email. Your password won’t change.\n\nHobwell`,
+      })
+    },
+    onPasswordReset: async ({ user }) => {
+      await sendEmail({
+        to: user.email,
+        subject: 'Your Hobwell password was changed',
+        text: `Hi ${firstName(user.name)},\n\nThe password for your Hobwell account has just been changed, and you’ve been signed out everywhere else.\n\nIf this wasn’t you, reply to this email straight away and we’ll help you secure your account.\n\nHobwell`,
+      })
+    },
   },
   user: {
     deleteUser: {

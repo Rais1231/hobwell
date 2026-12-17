@@ -9,6 +9,8 @@ const pages = [
   { source: '/sign-in', destination: '/hobwell/auth.html' },
   { source: '/sign-up', destination: '/hobwell/auth.html' },
   { source: '/account', destination: '/hobwell/account.html' },
+  { source: '/forgot-password', destination: '/hobwell/reset.html' },
+  { source: '/reset-password', destination: '/hobwell/reset.html' },
   { source: '/check', destination: '/hobwell/check.html' },
   { source: '/check/:number', destination: '/hobwell/check.html' },
   { source: '/business', destination: '/hobwell/business.html' },
