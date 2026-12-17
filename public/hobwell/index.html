@@ -10,6 +10,40 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <style>
+      .hb-docket {
+        background: #fffefb;
+        color: #263e34;
+        box-shadow: 0 1px 0 #e7e3d6, 0 28px 60px -28px rgba(35, 62, 50, 0.45);
+      }
+      .hb-docket::before {
+        content: '';
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        border-top: 3px dotted #d6dac9;
+      }
+      .hb-ruled > li + li { border-top: 1px dashed #d6dac9; }
+      .hb-stamp {
+        color: #244b3e;
+        border: 2px solid currentColor;
+        border-radius: 6px;
+        padding: 8px 12px 6px;
+        transform: rotate(-9deg);
+        opacity: 0.82;
+        mix-blend-mode: multiply;
+        box-shadow: inset 0 0 0 2px #fffefb, inset 0 0 0 3px rgba(36, 75, 62, 0.55);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        [data-docket-photo] { animation: hb-drop 0.8s cubic-bezier(.22,1,.36,1) both; }
+        [data-docket] { animation: hb-rise 0.9s 0.15s cubic-bezier(.22,1,.36,1) both; }
+        [data-stamp] { animation: hb-stamp 0.45s 0.95s cubic-bezier(.3,1.6,.5,1) both; }
+      }
+      @keyframes hb-drop { from { opacity: 0; transform: translateY(-18px) rotate(6deg); } to { opacity: 1; transform: rotate(2.5deg); } }
+      @keyframes hb-rise { from { opacity: 0; transform: translateY(28px) rotate(0deg); } to { opacity: 1; transform: rotate(-1.25deg); } }
+      @keyframes hb-stamp { from { opacity: 0; transform: scale(1.6) rotate(-14deg); } 70% { opacity: 0.9; } to { opacity: 0.82; transform: scale(1) rotate(-9deg); } }
+    </style>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
   </head>
@@ -73,7 +107,7 @@
     </header>
 
     <main class="overflow-x-clip">
-      <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pb-20 lg:pt-20" style="background-image:radial-gradient(ellipse at 85% 30%,rgba(217,232,184,.38),transparent 58%);">
+      <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10 lg:pb-24 lg:pt-20">
         <div class="flex min-w-0 flex-col items-start lg:pt-5">
           <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe4d5] bg-[#eff2e7] px-3 py-1.5 text-xs text-[#5c6d46]">
             <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#d9e5c2]">
@@ -144,121 +178,65 @@
           </div>
         </div>
 
-        <div class="relative isolate min-w-0 lg:pl-3">
-          <div class="absolute -right-2 top-10 -z-10 h-4/5 w-4/5 rotate-3 rounded-[3rem] border border-[#dce3ce] bg-[#e9eddf] sm:-right-5"></div>
-          <div class="overflow-hidden rounded-3xl border border-[#dce0d4] bg-[#f1f3ea] p-4 shadow-[0_32px_80px_-36px_rgba(35,62,50,0.35)] sm:p-5">
-            <div class="mb-4 flex items-center justify-between gap-3 px-1 text-xs">
-              <div class="flex items-center gap-2 tracking-wide text-[#5c6b50]">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8a9e65]"></span>
-                THE WORK, NOT THE WORDS
-              </div>
-              <span class="shrink-0 rounded-full border border-[#d7ddcd] px-2 py-1 text-[#68715E]">
-                Example record
-              </span>
+        <div class="relative isolate min-w-0 pt-2 lg:pl-4">
+          <figure data-docket-photo="" class="relative z-10 ml-auto w-[82%] rotate-[2.5deg] bg-white p-2.5 pb-10 shadow-[0_22px_44px_-20px_rgba(35,62,50,0.5)] sm:w-[72%]">
+            <span aria-hidden="true" class="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[#e6dfc6]/85 shadow-sm"></span>
+            <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[4/3] w-full object-cover" fetchpriority="high" decoding="async">
+            <figcaption class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs text-[#5F665B]">
+              <span>Bishopston, Bristol</span>
+              <span>After · 14 Jun</span>
+            </figcaption>
+          </figure>
+
+          <article data-docket="" aria-labelledby="docket-title" class="hb-docket relative z-20 -mt-20 mr-3 -rotate-[1.25deg] px-5 pb-6 pt-9 sm:mr-14 sm:px-7">
+            <div class="flex items-center justify-between gap-3 border-b-2 border-[#263e34] pb-3 text-xs uppercase tracking-[0.18em]">
+              <span>Job record</span>
+              <span class="tabular-nums tracking-[0.12em]">No. 0614</span>
+            </div>
+            <div class="min-h-16 pr-36 pt-4 sm:pr-44">
+              <h2 id="docket-title" class="font-['Manrope'] text-2xl font-medium tracking-tight">Oak &amp; Form</h2>
+              <p class="mt-0.5 text-xs text-[#5F665B]">Home renovation · example business</p>
             </div>
 
-            <div class="overflow-hidden rounded-2xl border border-[#e0e3d8] bg-white shadow-sm">
-              <div class="relative h-56 overflow-hidden sm:h-64">
-                <img src="/hobwell/img/oak-and-form.webp" alt="A carefully finished, light-filled living room with natural materials" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"></div>
-                <span class="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs text-[#3b4c3c]">
-                  <iconify-icon icon="solar:map-point-linear" width="14" aria-hidden="true"></iconify-icon>
-                  Bishopston, Bristol
-                </span>
-                <span class="absolute right-4 top-4 rounded-full bg-[#244b3e] px-3 py-1.5 text-xs text-white">
-                  Work completed
-                </span>
-              </div>
+            <ol class="hb-ruled mt-4 text-sm">
+              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5">
+                <span class="tabular-nums text-[#5F665B]">04 Jun</span>
+                <span>The quote stayed the quote.</span>
+                <iconify-icon icon="solar:check-read-linear" width="18" class="text-[#4F6B3E]" aria-label="Done"></iconify-icon>
+              </li>
+              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5">
+                <span class="tabular-nums text-[#5F665B]">08 Jun</span>
+                <span>A delay, explained early.</span>
+                <iconify-icon icon="solar:check-read-linear" width="18" class="text-[#4F6B3E]" aria-label="Done"></iconify-icon>
+              </li>
+              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5">
+                <span class="tabular-nums text-[#5F665B]">11 Jun</span>
+                <span>A door started catching. Reported.</span>
+                <span class="mt-1 h-3 w-3 rounded-full border-2 border-[#9A7A45]" role="img" aria-label="Reported"></span>
+              </li>
+              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5">
+                <span class="tabular-nums text-[#5F665B]">14 Jun</span>
+                <span>Came back and adjusted it. No extra charge.</span>
+                <iconify-icon icon="solar:check-read-linear" width="18" class="text-[#4F6B3E]" aria-label="Done"></iconify-icon>
+              </li>
+            </ol>
 
-              <div class="p-5 sm:p-6">
-                <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <p class="mb-1 text-xs text-[#6C7065]">
-                      HOME RENOVATION · EXAMPLE BUSINESS
-                    </p>
-                    <h2 class="font-['Manrope'] text-xl font-medium tracking-tight">
-                      Oak &amp; Form
-                    </h2>
-                  </div>
-                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f0eee7] font-['Manrope'] text-lg tracking-tight text-[#6C715C]">
-                    of
-                  </div>
-                </div>
-
-                <div class="relative mt-6 space-y-5">
-                  <div class="absolute bottom-4 left-3 top-3 w-px bg-[#e3e8db]"></div>
-                  <div class="relative flex gap-3">
-                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
-                      <iconify-icon icon="solar:check-read-linear" width="14" class="text-[#587747]" aria-hidden="true"></iconify-icon>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-sm">The quote stayed the quote.</h3>
-                        <span class="shrink-0 text-xs text-[#6C6F65]">
-                          04 Jun
-                        </span>
-                      </div>
-                      <p class="mt-1 text-sm text-[#6A6F65]">
-                        Final invoice matched the agreed scope.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="relative flex gap-3">
-                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
-                      <iconify-icon icon="solar:check-read-linear" width="14" class="text-[#587747]" aria-hidden="true"></iconify-icon>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-sm">A delay, explained early.</h3>
-                        <span class="shrink-0 text-xs text-[#6C6F65]">
-                          08 Jun
-                        </span>
-                      </div>
-                      <p class="mt-1 text-sm text-[#6A6F65]">
-                        A new date agreed before work was affected.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="relative flex gap-3">
-                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf1df] ring-4 ring-white">
-                      <iconify-icon icon="solar:check-read-linear" width="14" class="text-[#587747]" aria-hidden="true"></iconify-icon>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-sm">The small snag? Sorted.</h3>
-                        <span class="shrink-0 text-xs text-[#6C6F65]">
-                          14 Jun
-                        </span>
-                      </div>
-                      <p class="mt-1 text-sm text-[#6A6F65]">
-                        Returned to adjust a door. No extra charge.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <button data-record="Oak &amp; Form" class="mt-6 flex w-full items-center justify-between gap-3 rounded-xl bg-[#f5f6ef] px-4 py-3 text-left text-sm transition hover:bg-[#e9eddf]">
-                  See the story behind the work
-                  <iconify-icon icon="solar:arrow-right-up-linear" width="16" class="shrink-0" aria-hidden="true"></iconify-icon>
-                </button>
-              </div>
+            <div data-stamp="" aria-hidden="true" class="hb-stamp pointer-events-none absolute right-4 top-[4.75rem] sm:right-6">
+              <span class="block text-base font-semibold uppercase leading-none tracking-[0.22em] sm:text-lg">Put right</span>
+              <span class="mt-1 block text-center text-[0.625rem] uppercase tracking-[0.3em]">14 · 06 · 26</span>
             </div>
+            <p class="sr-only">Status: put right on 14 June.</p>
 
-            <div class="flex items-center gap-2.5 px-1 pb-0.5 pt-4 text-xs leading-relaxed text-[#69715F]">
-              <iconify-icon icon="solar:layers-linear" width="16" class="shrink-0" aria-hidden="true"></iconify-icon>
-              Customer experience + supporting evidence + business response.
-            </div>
-          </div>
-          <div class="relative -mt-2 ml-6 mr-2 flex items-center gap-3 rounded-xl border border-[#e5dfce] bg-[#fffdf4] px-4 py-4 shadow-[0_12px_28px_-14px_rgba(50,50,30,0.22)] sm:ml-12">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3ead2] text-[#7D6C3F]">
-              <iconify-icon icon="solar:leaf-linear" width="20" aria-hidden="true"></iconify-icon>
-            </span>
-            <p class="text-sm text-[#6D705E]">
-              Not perfect.
-              <span class="text-[#475440]">
-                Accountable. That’s the difference.
-              </span>
-            </p>
-          </div>
+            <button data-record="Oak &amp; Form" class="mt-5 flex w-full items-center justify-between gap-3 rounded-lg border border-[#263e34]/15 bg-[#f5f6ef] px-4 py-3 text-left text-sm transition hover:border-[#263e34]/30 hover:bg-[#ecefe3]">
+              See the story behind the work
+              <iconify-icon icon="solar:arrow-right-up-linear" width="16" class="shrink-0" aria-hidden="true"></iconify-icon>
+            </button>
+          </article>
+
+          <p class="mr-3 mt-5 flex items-center justify-end gap-2 text-sm text-[#5F665B] sm:mr-14">
+            Not perfect.
+            <span class="text-[#263e34]">Accountable. That’s the difference.</span>
+          </p>
         </div>
       </section>
 
