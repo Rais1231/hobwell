@@ -19,5 +19,19 @@ header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: s
   header nav[aria-label="Main navigation"] > a::after { transition: none; }
 }
 
+/* Page-to-page transitions: the header stays put while the page content crossfades. */
+@view-transition { navigation: auto; }
+body > header { view-transition-name: site-header; }
+body > [data-site-banner] { view-transition-name: site-banner; }
+::view-transition-old(root) { animation: 140ms ease-out both hobwell-page-out; }
+::view-transition-new(root) { animation: 280ms cubic-bezier(.22,1,.36,1) both hobwell-page-in; }
+::view-transition-group(site-header),
+::view-transition-group(site-banner) { animation-duration: 200ms; }
+@keyframes hobwell-page-out { to { opacity: 0; } }
+@keyframes hobwell-page-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* Form fields flagged by validation get a visible warm border so the message has something to point at. */
 [aria-invalid="true"] { border-color: #866941 !important; box-shadow: 0 0 0 2px #86694133; }

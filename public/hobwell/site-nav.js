@@ -36,21 +36,38 @@
     location.href = url.pathname + url.search;
   });
 
-  let pending = null;
-  try {
-    pending = sessionStorage.getItem(STORAGE_KEY);
-    sessionStorage.removeItem(STORAGE_KEY);
-  } catch {}
-  if (pending) {
+  // Start loading a page when someone hovers or presses on its link, so it opens almost instantly.
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({
+      prerender: [{
+        where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }, { not: { selector_matches: '[download], [target="_blank"]' } }] },
+        eagerness: 'moderate',
+      }],
+    });
+    document.head.append(rules);
+  }
+
+  function arriveAtSection() {
+    let pending = null;
+    try {
+      pending = sessionStorage.getItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {}
+    if (!pending) return;
     const arrive = () => {
       const target = targetFor(pending);
       if (!target) return;
       history.replaceState(null, '', `${location.pathname}${location.search}#${pending}`);
-      setTimeout(() => glideTo(target), reduced.matches ? 0 : 250);
+      setTimeout(() => glideTo(target), reduced.matches ? 0 : 320);
     };
     if (document.readyState === 'complete') arrive();
     else addEventListener('load', arrive, { once: true });
   }
+  // A page loaded ahead of time must wait until it's actually shown before reading where to scroll.
+  if (document.prerendering) document.addEventListener('prerenderingchange', arriveAtSection, { once: true });
+  else arriveAtSection();
 
   document.addEventListener('click', event => {
     const button = document.getElementById('menu-button');
