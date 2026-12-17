@@ -19,18 +19,47 @@ header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: s
   header nav[aria-label="Main navigation"] > a::after { transition: none; }
 }
 
-/* Page-to-page transitions: the header stays put while the page content crossfades. */
+/* The menu button: the three lines turn into a cross, and the button fills green while the menu is open. */
+.menu-toggle { position: relative; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 160ms ease; }
+.menu-toggle:hover { background: #F0F3E9; border-color: #929E73; }
+.menu-toggle:active { transform: scale(0.93); }
+.menu-toggle[aria-expanded="true"] { background: #244B3D; border-color: #244B3D; color: #FFFFFF; }
+.menu-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity 200ms ease, transform 320ms cubic-bezier(.22,1,.36,1); }
+.menu-icon-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.menu-toggle[aria-expanded="true"] .menu-icon-open { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.menu-toggle[aria-expanded="true"] .menu-icon-close { opacity: 1; transform: none; }
+
+/* The menu panel: grows out from the button, then its links follow one after another. */
+#mobile-menu { transform-origin: top right; }
+#mobile-menu.menu-open { animation: hobwell-menu-in 300ms cubic-bezier(.22,1,.36,1) both; }
+#mobile-menu.menu-open > * { animation: hobwell-menu-item-in 360ms cubic-bezier(.22,1,.36,1) both; animation-delay: calc(50ms + var(--i, 0) * 28ms); }
+#mobile-menu.menu-closing { animation: hobwell-menu-out 180ms ease-in both; }
+#mobile-menu a { transition: color 200ms ease, transform 240ms cubic-bezier(.22,1,.36,1); }
+#mobile-menu a:hover { color: #244B3D; transform: translateX(4px); }
+@keyframes hobwell-menu-in { from { opacity: 0; transform: translateY(-10px) scale(0.96); } }
+@keyframes hobwell-menu-out { to { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes hobwell-menu-item-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Page-to-page transitions: the header stays put while the page underneath swaps quickly and lifts into place. */
 @view-transition { navigation: auto; }
 body > header { view-transition-name: site-header; }
 body > [data-site-banner] { view-transition-name: site-banner; }
-::view-transition-old(root) { animation: 140ms ease-out both hobwell-page-out; }
-::view-transition-new(root) { animation: 280ms cubic-bezier(.22,1,.36,1) both hobwell-page-in; }
+::view-transition-old(root) { animation: 110ms ease-out both hobwell-page-out; }
+::view-transition-new(root) { animation: 260ms cubic-bezier(.22,1,.36,1) 40ms both hobwell-page-in; }
 ::view-transition-group(site-header),
-::view-transition-group(site-banner) { animation-duration: 200ms; }
-@keyframes hobwell-page-out { to { opacity: 0; } }
-@keyframes hobwell-page-in { from { opacity: 0; transform: translateY(6px); } }
+::view-transition-group(site-banner) { animation-duration: 160ms; }
+@keyframes hobwell-page-out { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes hobwell-page-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* A slim line along the top the moment a link is clicked. */
+#nav-progress { position: fixed; top: 0; left: 0; z-index: 60; height: 2px; width: 100%; background: #929E73; transform-origin: left; animation: hobwell-nav-progress 900ms cubic-bezier(.22,1,.36,1) both; pointer-events: none; }
+@keyframes hobwell-nav-progress { from { transform: scaleX(0); } to { transform: scaleX(0.85); } }
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+  .menu-icon, .menu-toggle, #mobile-menu a { transition: none; }
+  #mobile-menu.menu-open, #mobile-menu.menu-open > *, #mobile-menu.menu-closing, #nav-progress { animation: none; }
+  #mobile-menu a:hover { transform: none; }
 }
 
 /* Form fields flagged by validation get a visible warm border so the message has something to point at. */

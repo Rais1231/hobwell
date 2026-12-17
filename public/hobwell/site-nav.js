@@ -60,11 +60,12 @@
   if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
     const rules = document.createElement('script');
     rules.type = 'speculationrules';
+    const sameSitePages = [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }, { not: { selector_matches: '[download], [target="_blank"]' } }];
     rules.textContent = JSON.stringify({
-      prerender: [{
-        where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }, { not: { selector_matches: '[download], [target="_blank"]' } }] },
-        eagerness: 'moderate',
-      }],
+      // Header and menu pages are fetched quietly as soon as the browser is idle.
+      prefetch: [{ where: { and: [...sameSitePages, { selector_matches: 'header a' }] }, eagerness: 'eager' }],
+      // Any link is fully prepared on hover or press, so it opens almost instantly.
+      prerender: [{ where: { and: sameSitePages }, eagerness: 'moderate' }],
     });
     document.head.append(rules);
   }
@@ -89,11 +90,73 @@
   if (document.prerendering) document.addEventListener('prerenderingchange', arriveAtSection, { once: true });
   else arriveAtSection();
 
-  document.addEventListener('click', event => {
-    const button = document.getElementById('menu-button');
+  // The menu: fades and slides in from the button with its links following one by one, and fades out on close.
+  // This replaces each page's simple show/hide so every page animates the same way.
+  function setUpMenu() {
+    const original = document.getElementById('menu-button');
     const menu = document.getElementById('mobile-menu');
-    if (!button || !menu || button.getAttribute('aria-expanded') !== 'true') return;
-    if (menu.contains(event.target) || button.contains(event.target)) return;
-    button.click();
+    if (!original || !menu) return;
+    const button = original.cloneNode(true);
+    original.replaceWith(button);
+
+    const openIcon = document.createElement('span');
+    openIcon.className = 'menu-icon menu-icon-open';
+    openIcon.setAttribute('aria-hidden', 'true');
+    while (button.firstChild) openIcon.append(button.firstChild);
+    const closeIcon = document.createElement('span');
+    closeIcon.className = 'menu-icon menu-icon-close';
+    closeIcon.setAttribute('aria-hidden', 'true');
+    closeIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+    button.classList.add('menu-toggle');
+    button.append(openIcon, closeIcon);
+    [...menu.children].forEach((item, index) => item.style.setProperty('--i', String(index)));
+
+    let closing = 0;
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const open = () => {
+      clearTimeout(closing);
+      menu.classList.remove('hidden', 'menu-closing');
+      void menu.offsetWidth;
+      menu.classList.add('menu-open');
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', 'Close menu');
+    };
+    const close = returnFocus => {
+      if (!isOpen()) return;
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Open menu');
+      menu.classList.remove('menu-open');
+      menu.classList.add('menu-closing');
+      closing = setTimeout(() => {
+        menu.classList.add('hidden');
+        menu.classList.remove('menu-closing');
+      }, reduced.matches ? 0 : 180);
+      if (returnFocus) button.focus();
+    };
+
+    button.addEventListener('click', () => (isOpen() ? close() : open()));
+    menu.addEventListener('click', event => { if (event.target.closest('a, button')) close(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen()) close(true); });
+    document.addEventListener('click', event => {
+      if (!isOpen() || menu.contains(event.target) || button.contains(event.target)) return;
+      close();
+    });
+  }
+  setUpMenu();
+
+  // A slim progress line the moment someone clicks to another page, so the click always feels answered.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search) || url.pathname.startsWith('/api/')) return;
+    if (document.getElementById('nav-progress')) return;
+    const bar = document.createElement('div');
+    bar.id = 'nav-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.append(bar);
   });
+  // Coming back with the browser's back button can restore the old page, progress line and all.
+  addEventListener('pageshow', event => { if (event.persisted) document.getElementById('nav-progress')?.remove(); });
 })();

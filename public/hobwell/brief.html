@@ -52,14 +52,16 @@
           <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
           <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
         </nav>
-        <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
         <button data-edit="" class="hidden shrink-0 whitespace-nowrap items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
           Edit your brief
           <i data-lucide="pencil" class="h-4 w-4"></i>
         </button>
-        <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
-          <i data-lucide="menu" class="h-5 w-5"></i>
-        </button>
+        <div data-account-group="" class="flex shrink-0 items-center gap-4">
+          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
+          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
       </div>
       <nav id="mobile-menu" aria-label="Site menu" class="hidden flex flex-col gap-4 border-t border-[#DDE2D5] px-5 py-5 lg:absolute lg:right-[max(3rem,calc((100%_-_80rem)/2_+_3rem))] lg:top-full lg:z-40 lg:mt-2 lg:w-72 lg:rounded-2xl lg:border lg:border-[#DDE2D5] lg:bg-[#FAF9F6] lg:p-6 lg:shadow-[0_24px_48px_-28px_#263E3466]">
         <a href="/#explore" class="block lg:hidden">Explore the work</a>
