@@ -23,1156 +23,633 @@
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
   </head>
 
-  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#293E35] antialiased selection:bg-[#DDE6C9]">
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
     <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
     <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to main content
     </a>
 
     <div class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#EEF1DF] sm:text-sm">
-      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D0E7A3]"></span>
-      <p>A little help. A clearer next step.</p>
-      <a href="#common-questions" class="hidden items-center gap-1.5 border-b border-white/40 sm:inline-flex">
-        Find an answer
-        <iconify-icon icon="solar:arrow-right-down-linear" width="14" aria-hidden="true"></iconify-icon>
-      </a>
+      <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EEF1DF]"></span>
+      <p>Better standards start with what we make visible.</p>
+      <a href="/#how-it-works" class="hidden items-center gap-1.5 border-b border-[#EEF1DF]/40 sm:inline-flex">See how it works <span aria-hidden="true">→</span></a>
     </div>
 
-    <header class="relative z-30 border-b border-[#E3E4DC] bg-[#FAF9F6]/95">
+    <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263e34]">
-          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#8d9b66]"></iconify-icon>
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
           hobwell
-          <span class="text-[#8d9b66]">.</span>
+          <span class="text-[#929E73]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5F665B] lg:flex xl:gap-7 xl:text-base">
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-7 xl:text-base">
           <a href="/#explore" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Explore</span><span class="hidden xl:inline">Explore the work</span></a>
           <a href="/#how-it-works" class="transition hover:text-[#244B3D]">How it works</a>
           <a href="/#standards" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Standard</span><span class="hidden xl:inline">The standard</span></a>
           <a href="/guides" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Guides</span><span class="hidden xl:inline">The guides</span></a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
           <a href="/help" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
-          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
         </nav>
-        <a href="#contact-support" class="group hidden items-center gap-5 rounded-full border border-[#D9DCD1] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F2E9] sm:inline-flex">
+        <a href="#contact-support" class="group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
           Get in touch
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
         </a>
-        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] lg:hidden">
+        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5] lg:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#E3E4DC] px-5 py-5 lg:hidden">
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#DDE2D5] px-5 py-5 lg:hidden">
         <a href="/#explore" class="block">Explore the work</a>
         <a href="/#how-it-works" class="block">How it works</a>
         <a href="/#standards" class="block">The standard</a>
         <a href="/guides" class="block">The guides</a>
         <a href="/experiences" class="block">Experiences</a>
         <a href="/help" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
-        <a href="/privacy" class="block">Privacy</a>
         <a href="#contact-support" class="block">Get in touch</a>
       </nav>
     </header>
 
-    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-14 outline-none sm:px-8 lg:px-12">
-      <div data-reveal="" class="flex flex-wrap items-center justify-between gap-4 py-7">
-        <a href="/#explore" class="group inline-flex items-center gap-2 text-sm text-[#667063] transition hover:text-[#244B3D]">
-          <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          Back to exploring
-        </a>
-        <span class="rounded-full border border-[#E1E4DA] px-3 py-1.5 text-xs text-[#667063]">
-          Hobwell / Help &amp; support
-        </span>
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-16 outline-none sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-[#5E6A5B]">
+            <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+            <li aria-hidden="true"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i></li>
+            <li aria-current="page" class="text-[#263E34]">Help</li>
+          </ol>
+        </nav>
+        <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#5E6A5B]">Answers &amp; guidance</span>
       </div>
 
-      <section data-reveal="" aria-labelledby="business-title" class="relative isolate overflow-hidden rounded-3xl border border-[#DDE2D4] bg-[#F0F3E9] px-6 py-12 sm:px-9 sm:py-16 group/hero transition-shadow duration-700 hover:shadow-[0_24px_80px_-48px_#59674855]">
-        <div data-help-light="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-700 motion-reduce:hidden" style="background:radial-gradient(480px circle at var(--light-x,70%) var(--light-y,50%),rgba(255,255,255,.85),transparent 75%)"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full border border-[#929E73]/15"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -bottom-48 -right-8 -z-10 h-96 w-96 rounded-full border border-[#929E73]/20 bg-[#DDE6C9]/25"></div>
-        <div id="cover" class="relative h-56 overflow-hidden sm:h-72 lg:h-80 hidden">
-          <img id="cover-image" src="/hobwell/img/oak-and-form.webp" alt="" width="1344" height="756" loading="lazy" class="h-full w-full scale-110 object-cover object-[center_57%] will-change-transform motion-reduce:transform-none">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#182D22]/25 via-transparent to-transparent"></div>
-          <span class="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#FAF9F6]/90 px-3 py-1.5 text-xs text-[#52604B] backdrop-blur-md">
-            <i data-lucide="image" class="h-3.5 w-3.5"></i>
-            Illustrative project photograph
-          </span>
-          <div data-cover-glow="" aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 motion-reduce:hidden"></div>
-        </div>
-
-        <div class="relative">
-          <div data-monogram="" class="-mt-9 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border-[5px] border-[#F3F5EE] bg-[#E2E8D4] text-2xl font-light tracking-tight text-[#607156] shadow-sm hidden">
-            of
-          </div>
-          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p class="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-[#607254]">
-                Hobwell / A little guidance
-              </p>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <h1 id="business-title" class="text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
-                  A little help.
-                  <br>
-                  A clearer next step.
-                </h1>
-              </div>
-              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#657062]">
-                From your first look to sharing your experience. Straightforward
-                answers, a little guidance, and a clearer next step.
-              </p>
-            </div>
-            <div class="flex shrink-0 items-center gap-3 lg:flex-col lg:items-end lg:gap-6">
-              <div data-record-sculpture="" aria-hidden="true" class="relative hidden h-56 w-64 lg:block" style="perspective:1000px">
-                <div class="absolute inset-x-4 bottom-2 h-12 rounded-[50%] bg-[#929E73]/15 blur-xl"></div>
-                <div data-record-layer="back" class="absolute inset-x-5 top-5 h-44 rounded-2xl border border-[#C6D0B7] bg-[#DDE6C9]" style="transform:rotate(-9deg) translate(-10px,9px)"></div>
-                <div data-record-layer="middle" class="absolute inset-x-5 top-5 h-44 rounded-2xl border border-[#D5DDC8] bg-[#F0F3E9]" style="transform:rotate(6deg) translate(10px,0)"></div>
-                <div data-record-layer="front" class="absolute inset-x-3 top-4 rounded-2xl border border-[#DDE2D4] bg-[#FAFBF7] p-5 shadow-[0_18px_40px_-24px_#293E3560]" style="transform:rotate(-3deg)">
-                  <div class="flex items-center justify-between border-b border-[#E1E5D8] pb-3">
-                    <span class="text-xs tracking-tight text-[#627259]">
-                      The whole picture.
-                    </span>
-                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#E2E8D4] text-xs text-[#627259]">
-                      ✓
-                    </span>
-                  </div>
-                  <div class="relative mt-4 space-y-4 pl-5">
-                    <span class="absolute bottom-2 left-[3px] top-2 w-px bg-[#D5DDC8]"></span>
-                    <div class="relative">
-                      <span class="absolute -left-5 top-1 h-[7px] w-[7px] rounded-full bg-[#929E73]"></span>
-                      <p class="text-[10px] uppercase tracking-widest text-[#60705E]">
-                        01 / The work
-                      </p>
-                      <div class="mt-2 h-1 w-28 rounded-full bg-[#DDE2D4]"></div>
-                    </div>
-                    <div class="relative">
-                      <span class="absolute -left-5 top-1 h-[7px] w-[7px] rounded-full bg-[#929E73]"></span>
-                      <p class="text-[10px] uppercase tracking-widest text-[#60705E]">
-                        02 / The experience
-                      </p>
-                      <div class="mt-2 h-1 w-36 rounded-full bg-[#DDE2D4]"></div>
-                    </div>
-                    <div class="relative">
-                      <span class="absolute -left-5 top-1 h-[7px] w-[7px] rounded-full border border-[#929E73] bg-[#FAFBF7]"></span>
-                      <p class="text-[10px] uppercase tracking-widest text-[#627259]">
-                        03 / What happened next
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <button id="share-button" aria-label="Share this business record" class="flex h-12 w-12 items-center justify-center rounded-full border border-[#D5DCCD] bg-[#FAFBF7] transition duration-300 hover:-translate-y-0.5 hover:border-[#929E73] hover:shadow-sm motion-reduce:transform-none hidden">
-                <i data-lucide="share-2" class="h-5 w-5"></i>
-              </button>
-              <a href="#common-questions" class="group inline-flex items-center gap-4 rounded-full bg-[#244B3D] px-5 py-3.5 text-white transition hover:bg-[#183D2F]">
-                Find an answer
-                <i data-lucide="arrow-down" class="h-4 w-4"></i>
-              </a>
-            </div>
+      <section data-reveal="" aria-labelledby="page-title" class="grid items-center gap-10 border-b border-[#DDE2D5] pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Help</p>
+          <h1 id="page-title" class="mt-4 text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Help &amp; answers
+          </h1>
+          <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">
+            Straight answers about work records, preparing a brief, sharing
+            safely, and what to do when something can’t wait.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#common-questions" class="inline-flex items-center gap-4 rounded-full bg-[#244B3D] px-5 py-3.5 text-white transition hover:bg-[#1B3B30]">
+              Find an answer
+              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+            <a href="#urgent" class="inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">
+              <i data-lucide="triangle-alert" class="h-4 w-4"></i>
+              Something can’t wait?
+            </a>
           </div>
         </div>
+        <figure class="overflow-hidden rounded-2xl">
+          <img src="/hobwell/img/help.webp" width="1344" height="1008" fetchpriority="high" alt="A kitchen table with handwritten job notes, a tape measure, reading glasses and a mug of tea in soft daylight" class="aspect-[4/3] w-full object-cover">
+        </figure>
       </section>
 
-      <div data-reveal="" class="mt-6 flex items-start gap-3 rounded-xl border border-[#DDE2D4] bg-[#F0F3E9] px-5 py-4 text-sm leading-relaxed text-[#657062]">
-        <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
-        <p>
-          <strong class="font-medium text-[#627259]">
-            Your first time here?
-          </strong>
-          Start with the short version below. No jargon, no star scores — just a
-          clearer picture of the work.
-        </p>
-      </div>
-
-      <div class="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
+      <div class="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
         <div class="min-w-0">
-          <div data-reveal="" class="flex items-center justify-between gap-4 border-b border-[#DDE2D6]">
-            <div role="tablist" aria-label="Business information" class="relative flex gap-7">
-              <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-base text-[#293E35] transition-colors">
+          <div class="flex items-center justify-between gap-4 border-b border-[#DDE2D5]">
+            <div role="tablist" aria-label="Help sections" class="relative flex gap-7">
+              <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-base text-[#263E34] transition-colors">
                 Common questions
               </button>
-              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#637063] transition-colors hover:text-[#293E35]">
+              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#5E6A5B] transition-colors hover:text-[#263E34]">
                 About Hobwell
               </button>
               <span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute bottom-[-1px] left-0 h-px bg-[#244B3D] transition-all duration-500 motion-reduce:transition-none"></span>
             </div>
-            <span class="hidden text-xs text-[#616F61] sm:block">
-              A little clarity goes a long way
-            </span>
           </div>
 
           <section id="record-panel" role="tabpanel" aria-labelledby="record-tab" class="outline-none" tabindex="0">
-            <div data-reveal="" class="pb-6 pt-8">
-              <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#60705E]">
-                Start here
-              </p>
-              <h2 class="mt-3 text-3xl font-normal leading-tight tracking-tight sm:text-4xl">
-                Good questions. Clear answers.
-              </h2>
-              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#657062]">
-                The essentials, all in one place. Search a question or choose a
-                topic to find your next step.
+            <div class="pb-6 pt-8">
+              <h2 class="text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Common questions</h2>
+              <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
+                Search, or jump to a topic.
               </p>
             </div>
 
-            <div class="mb-6 flex flex-wrap gap-2" aria-label="Popular help questions">
-              <a href="#help-sharing" onclick="document.getElementById('help-search').value='';document.getElementById('help-search').dispatchEvent(new Event('input'));document.getElementById('help-sharing').open=true" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D4] px-3.5 py-2 text-sm text-[#627259] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9] focus-visible:outline-offset-4">
+            <div class="mb-6 flex flex-wrap gap-2" aria-label="Help topics">
+              <a href="#topic-records" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="file-pen-line" class="h-3.5 w-3.5"></i>
-                Sharing an experience
+                Work records
               </a>
-              <a href="#help-evidence" onclick="document.getElementById('help-search').value='';document.getElementById('help-search').dispatchEvent(new Event('input'));document.getElementById('help-evidence').open=true" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D4] px-3.5 py-2 text-sm text-[#627259] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9] focus-visible:outline-offset-4">
+              <a href="#topic-brief" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+                <i data-lucide="clipboard-list" class="h-3.5 w-3.5"></i>
+                Your brief
+              </a>
+              <a href="#help-evidence" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="paperclip" class="h-3.5 w-3.5"></i>
                 Understanding evidence
               </a>
-              <a href="#help-privacy" onclick="document.getElementById('help-search').value='';document.getElementById('help-search').dispatchEvent(new Event('input'));document.getElementById('help-privacy').open=true" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D4] px-3.5 py-2 text-sm text-[#627259] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9] focus-visible:outline-offset-4">
+              <a href="#help-privacy" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="lock-keyhole" class="h-3.5 w-3.5"></i>
                 Privacy &amp; drafts
               </a>
             </div>
-            <div id="common-questions" class="mb-6 scroll-mt-6">
-              <label for="help-search" class="mb-2 block text-sm text-[#58694F]">
-                What can we help you with?
-              </label>
+
+            <div id="common-questions" class="mb-8 scroll-mt-6">
+              <label for="help-search" class="mb-2 block text-sm text-[#5E6A5B]">What can we help you with?</label>
               <div class="relative">
-                <i data-lucide="search" class="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#929E73]"></i>
-                <input id="help-search" type="search" placeholder="Try “evidence”, “privacy” or “business response”" aria-controls="experience-list" class="w-full rounded-xl border border-[#DCE1D1] bg-white py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#616F62] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]" oninput="const terms=this.value.trim().toLowerCase().split(/\s+/);let count=0;document.querySelectorAll('#experience-list details').forEach(item=&gt;{const match=terms.every(term=&gt;item.textContent.toLowerCase().includes(term));item.hidden=!match;if(match)count++;});document.getElementById('help-search-status').textContent=count ? count+' answers available' : 'No matching answers. Try a different word, or use the support section below.';">
+                <i data-lucide="search" class="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#5E6A5B]"></i>
+                <input id="help-search" type="search" autocomplete="off" placeholder="Try “evidence”, “quote” or “draft”" aria-controls="faq-list" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
               </div>
-              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#637160]">
-                6 answers available
-              </p>
+              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#5E6A5B]">11 answers available</p>
             </div>
 
-            <div id="experience-list" class="space-y-5">
-              <div class="overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white shadow-[0_8px_32px_-24px_#59674840]">
-                <details id="help-records" open="" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg text-[#293E35] [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
-                    What makes a work record different?
-                    <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#657062]">
-                    A work record brings together a customer’s firsthand
-                    experience, the business’s response and what happened next.
-                    Rather than reducing everything to a star rating, it keeps
-                    the details and follow-through in view. It is a record of
-                    experiences, not a recommendation or guarantee.
-                  </p>
-                </details>
-                <details id="help-sharing" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
-                    What should I include in my experience?
-                    <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
-                    Describe the work you agreed, what actually happened and
-                    where things stand now. Keep it specific and in your own
-                    words. If something was put right, include that too. Leave
-                    out addresses, payment details and other people’s private
-                    information.
-                  </p>
-                </details>
-                <details id="help-evidence" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
-                    What does “evidence described” mean?
-                    <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
-                    In this illustrative version, an account may describe a
-                    quote, invoice or follow-up message. It does not mean
-                    documents have been uploaded or independently verified. Open
-                    the evidence note on a record to understand exactly what is
-                    being described.
-                  </p>
-                </details>
-                <details id="help-responses" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
-                    Can a business share its side of the story?
-                    <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
-                    A useful record leaves room for a business response,
-                    clarification and follow-up. The example records show these
-                    alongside the customer’s account, so you can understand both
-                    the experience and the response.
-                  </p>
-                </details>
-                <details id="help-resolution" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
-                    Does resolving a problem remove it from the record?
-                    <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
-                    No. The original experience and the resolution belong
-                    together. Showing what happened next adds important context
-                    without erasing what happened before.
-                  </p>
-                </details>
-                <details id="help-privacy" class="group scroll-mt-6 p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
-                    Is anything I write here published?
-                    <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
-                    No. This is an illustrative interface, not a live publishing
-                    service. The experience editor saves private drafts in your
-                    current browser tab for the session, where storage is
-                    available. Nothing is submitted or sent, and you can
-                    download a copy of your words.
-                    <a href="/privacy" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Read the full privacy notice</a>.
-                  </p>
-                </details>
-              </div>
+            <div id="faq-list" class="space-y-10">
+              <section data-faq-group="" aria-labelledby="topic-records" class="scroll-mt-6">
+                <h3 id="topic-records" class="scroll-mt-6 text-xs uppercase tracking-widest text-[#5E6A5B]">Work records &amp; experiences</h3>
+                <div class="mt-3 border-t border-[#DDE2D5]">
+                  <details id="help-records" open="" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What makes a work record different?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">A work record brings together a customer’s firsthand experience, the business’s response and what happened next. Rather than reducing everything to a star rating, it keeps the details and follow-through in view. It is a record of experiences, not a recommendation or guarantee.</p>
+                  </details>
+                  <details id="help-sharing" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What should I include in my experience?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Describe the work you agreed, what actually happened and where things stand now. Keep it specific and in your own words. If something was put right, include that too. Leave out addresses, payment details and other people’s private information.</p>
+                  </details>
+                  <details id="help-evidence" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What does “evidence described” mean?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">In this illustrative version, an account may describe a quote, invoice or follow-up message. It does not mean documents have been uploaded or independently verified. Open the evidence note on a record to understand exactly what is being described.</p>
+                  </details>
+                  <details id="help-responses" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Can a business share its side of the story?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">A useful record leaves room for a business response, clarification and follow-up. The example records show these alongside the customer’s account, so you can understand both the experience and the response.</p>
+                  </details>
+                  <details id="help-resolution" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Does resolving a problem remove it from the record?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. The original experience and the resolution belong together. Showing what happened next adds important context without erasing what happened before.</p>
+                  </details>
+                  <details id="help-privacy" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Is anything I write here published?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. This is an illustrative interface, not a live publishing service. Drafts stay in your current browser tab, nothing is submitted or sent, and you can download a copy of your words. <a href="/privacy" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Read the privacy notice</a>.</p>
+                  </details>
+                </div>
+              </section>
 
-              <div class="flex items-center gap-3 px-1 pt-3">
-                <span class="h-px flex-1 bg-[#DDE2D4]"></span>
-                <p class="text-xs uppercase tracking-widest text-[#60705E]">
-                  A work record, in practice
-                </p>
-                <span class="h-px flex-1 bg-[#DDE2D4]"></span>
-              </div>
-              <article data-reveal="" data-experience="promise" data-hover-card="" class="relative isolate overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white p-6 transition-[border-color,box-shadow] duration-500 hover:border-[#B7C3A4] hover:shadow-[0_16px_45px_-32px_#59674870] sm:p-7">
-                <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
-                <div class="flex items-center justify-between gap-3">
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#5D7253]">
-                    <i data-lucide="badge-check" class="h-3.5 w-3.5"></i>
-                    Promise kept
-                  </span>
-                  <time datetime="2026-05-28" class="text-xs text-[#627164]">
-                    28 May
-                  </time>
+              <section data-faq-group="" aria-labelledby="topic-brief" class="scroll-mt-6">
+                <h3 id="topic-brief" class="scroll-mt-6 text-xs uppercase tracking-widest text-[#5E6A5B]">Your brief</h3>
+                <div class="mt-3 border-t border-[#DDE2D5]">
+                  <details id="help-after-brief" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What happens after I prepare my brief?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Review your details, then copy your brief into your own message or email. Where printing is available, you can also save a copy as a PDF. Nothing is sent to tradespeople automatically, and no job is booked.</p>
+                  </details>
+                  <details id="help-unknowns" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What if I don’t know the trade or measurements?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Describe what you can see in everyday words. It’s fine not to know the trade, cause or exact measurements. Mark estimates as approximate, and never investigate something unsafe just to complete a brief.</p>
+                  </details>
+                  <details id="help-draft" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Can I come back to my draft?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Copy your brief before leaving; there is no account or saved-draft service.</p>
+                  </details>
+                  <details id="help-checking" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Does Hobwell find or check tradespeople?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. Hobwell helps you describe a job, not choose or verify a tradesperson. Check qualifications, insurance and references yourself. Agree the work, price and timing directly before anything starts.</p>
+                  </details>
+                  <details id="help-quote" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Is a price guide the same as a quote?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
+                  </details>
                 </div>
-                <h3 class="mt-5 text-2xl font-normal leading-snug tracking-tight sm:text-3xl">
-                  “A clear quote. No surprises at the end.”
-                </h3>
-                <p class="mt-4 text-lg leading-relaxed text-[#657062]">
-                  Built-in shelving for an awkward alcove. The materials and
-                  timing were explained upfront, and the final invoice matched
-                  what we agreed.
-                </p>
-                <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-[#627164]">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F2E9] text-xs text-[#607254]">
-                    AM
-                  </span>
-                  <span>Customer account: A. M.</span>
-                  <span class="ml-auto">Redland, Bristol</span>
-                </div>
-                <div class="mt-5 border-t border-[#E8EBE1] pt-4">
-                  <button data-evidence="second" aria-expanded="false" aria-controls="evidence-second" class="group inline-flex items-center gap-2 text-sm text-[#5F705C] transition hover:text-[#3F5E43]">
-                    <i data-lucide="paperclip" class="h-4 w-4"></i>
-                    Agreed quote &amp; final invoice described
-                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                  </button>
-                  <div id="evidence-second" hidden="" class="mt-3 rounded-xl border border-[#E4E7DD] bg-[#F8F9F4] p-4 text-sm leading-relaxed text-[#657062]">
-                    This illustrative account describes a written quote setting
-                    out the materials, scope and price, followed by an invoice
-                    for the same amount. No actual documents have been uploaded
-                    or independently verified.
-                  </div>
-                </div>
-              </article>
+              </section>
             </div>
 
-            <p class="mt-5 flex items-start gap-2.5 text-sm leading-relaxed text-[#627064]">
+            <p class="mt-8 flex items-start gap-2.5 text-sm leading-relaxed text-[#5E6A5B]">
               <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
-              This help page explains the illustrative Hobwell experience. Live
-              publishing and dispute resolution are not available.
+              This help page explains an illustrative concept. Live publishing
+              and dispute resolution are not available.
             </p>
           </section>
 
           <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-8 outline-none">
-            <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#60705E]">
-              <span class="h-px w-5 bg-[#929E73]"></span>
-              Behind the work
+            <h2 class="text-3xl font-normal tracking-tight sm:text-4xl">About Hobwell</h2>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
+              Hobwell helps homeowners put small jobs into words, and shows how
+              customer experiences can sit alongside what happened next,
+              without reducing the story to a star rating.
             </p>
-            <h2 class="mt-3 text-3xl font-normal tracking-tight">
-              A clearer picture of good work.
-            </h2>
-            <p class="mt-4 text-lg leading-relaxed text-[#657062]">
-              Hobwell explores a more thoughtful way to share customer
-              experiences. Work records bring together what was agreed, what
-              happened, and the follow-through — without reducing the whole
-              story to a star rating.
-            </p>
-            <div class="mt-7 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
-                <i data-lucide="hammer" class="h-6 w-6 text-[#607254]"></i>
-                <h3 class="mt-4 text-lg font-medium">Details over ratings</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#657062]">
-                  Specific, firsthand accounts help people understand an
-                  experience in context.
-                </p>
+            <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">What Hobwell does</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">A free preparation tool that turns your description into an editable brief, ready for a conversation with a tradesperson. No account is needed, and nothing is published or sent automatically.</p>
               </div>
-              <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
-                <i data-lucide="map-pin" class="h-6 w-6 text-[#607254]"></i>
-                <h3 class="mt-4 text-lg font-medium">
-                  An illustrative concept
-                </h3>
-                <p class="mt-2 text-base leading-relaxed text-[#657062]">
-                  The businesses, events and evidence descriptions shown in this
-                  demo are examples, not verified records.
-                </p>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">What Hobwell doesn’t do</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">We are not a marketplace, booking or emergency service. We don’t supply, recommend or verify tradespeople, diagnose faults, inspect work or guarantee prices.</p>
+              </div>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">The next step is yours</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Choose who to contact, check their qualifications, insurance and references, and agree the scope and cost in writing.</p>
+              </div>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">An illustrative concept</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The businesses, events and evidence descriptions in this demo are examples, not verified records.</p>
               </div>
             </div>
           </section>
         </div>
 
-        <aside class="space-y-5 lg:sticky lg:top-7">
-          <nav aria-label="Help topics" class="rounded-2xl border border-[#DDE2D4] bg-[#F0F3E9] p-6 shadow-[0_8px_32px_-24px_#59674840]">
-            <p class="text-xs uppercase tracking-widest text-[#607254]">
-              A little guidance
-            </p>
-            <h2 class="mt-3 text-xl font-normal">Find your way</h2>
-            <div class="mt-5 space-y-1 text-sm text-[#62715D]">
-              <a href="#common-questions" class="flex items-center gap-3 rounded-lg bg-[#E2E8D4] px-3 py-3 text-[#40523A]">
-                <i data-lucide="circle-help" class="h-4 w-4"></i>
-                Common questions
-              </a>
-              <a href="#how-it-works" class="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-[#E2E8D4]">
-                <i data-lucide="list-checks" class="h-4 w-4"></i>
-                Sharing an experience
-              </a>
-              <a href="#help-privacy" onclick="document.getElementById('record-tab').click();document.getElementById('help-privacy').open=true" class="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-[#E2E8D4]">
-                <i data-lucide="lock-keyhole" class="h-4 w-4"></i>
-                Privacy &amp; drafts
-              </a>
-              <a href="#contact-support" class="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-[#E2E8D4]">
-                <i data-lucide="message-circle" class="h-4 w-4"></i>
-                Still need a hand?
-              </a>
-            </div>
+        <aside class="flex flex-col gap-10 lg:sticky lg:top-8">
+          <nav aria-label="On this page" class="border-l border-[#DDE2D5] pl-5">
+            <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">On this page</p>
+            <ul class="mt-4 flex flex-col gap-3 text-sm text-[#5E6A5B]">
+              <li><a href="#common-questions" class="transition hover:text-[#244B3D]">Common questions</a></li>
+              <li><a href="#briefs" class="transition hover:text-[#244B3D]">How briefs work</a></li>
+              <li><a href="#sharing" class="transition hover:text-[#244B3D]">Sharing safely</a></li>
+              <li><a href="#how-it-works" class="transition hover:text-[#244B3D]">Sharing an experience</a></li>
+              <li><a href="#urgent" class="transition hover:text-[#244B3D]">Something can’t wait?</a></li>
+              <li><a href="#contact-support" class="transition hover:text-[#244B3D]">Still need a hand?</a></li>
+            </ul>
           </nav>
 
-          <section data-reveal="" data-hover-card="" class="group relative isolate overflow-hidden rounded-2xl border border-[#DDE2D4] bg-white p-6 transition-shadow duration-500 hover:shadow-[0_16px_40px_-28px_#59674860]">
-            <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
-            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E7257]">
-              <i data-lucide="message-circle-plus" class="h-5 w-5 transition-transform duration-500 group-hover:-rotate-12 motion-reduce:transform-none"></i>
-            </span>
-            <h2 class="mt-5 text-2xl font-normal tracking-tight">
-              Your experience adds context.
-            </h2>
-            <p class="mt-3 text-base leading-relaxed text-[#637160]">
-              A kept promise. A problem put right. Tell the next person what
-              happened.
-            </p>
-            <a href="/?add=1" data-shine="" class="relative mt-5 flex w-full items-center justify-between overflow-hidden rounded-xl bg-[#244B3D] px-4 py-3.5 text-base text-white transition hover:bg-[#183D2F]">
+          <div class="border-t border-[#DDE2D5] pt-6">
+            <h2 class="text-xl font-normal tracking-tight">Your experience adds context.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A kept promise. A problem put right. Tell the next person what happened.</p>
+            <a href="/?add=1" class="mt-5 flex w-full items-center justify-between rounded-xl bg-[#244B3D] px-4 py-3.5 text-base text-white transition hover:bg-[#1B3B30]">
               Add your experience
               <i data-lucide="plus" class="h-4 w-4"></i>
-              <span data-shine-layer="" aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/15 to-transparent"></span>
             </a>
-            <p class="mt-3 text-xs text-[#627064]">
-              Your words. The whole picture.
-            </p>
-          </section>
+          </div>
 
-          <div data-reveal="" class="flex items-start gap-3 px-1">
-            <i data-lucide="shield-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#5E705D]"></i>
-            <div>
-              <h3 class="text-base font-normal text-[#62715B]">
-                Fairness is part of the record.
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#627064]">
-                A useful record leaves room for context, a business response,
-                and what happened next.
-              </p>
-              <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#62715B] hover:text-[#244B3D]">
-                How records should work
-                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-              </button>
-            </div>
+          <div class="border-t border-[#DDE2D5] pt-6">
+            <h2 class="text-base font-normal">Fairness is part of the record.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A useful record leaves room for context, a business response, and what happened next.</p>
+            <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">
+              How records should work
+              <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+            </button>
           </div>
         </aside>
       </div>
 
-      <section id="how-it-works" data-reveal="" class="mt-14 scroll-mt-8 border-t border-[#E1E5D8] py-10 sm:mt-16">
+      <section id="briefs" data-reveal="" aria-labelledby="briefs-title" class="mt-20 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p class="text-xs uppercase tracking-widest text-[#607254]">
-              A record, not just a reaction
-            </p>
-            <h2 class="mt-3 text-3xl font-normal tracking-tight">
-              A few details make the difference.
-            </h2>
-          </div>
-          <p class="max-w-xs text-base leading-relaxed text-[#62705F]">
-            Honest, specific and in your own words. That’s a useful place to
-            start.
-          </p>
-        </div>
-        <div class="mt-8 grid gap-7 sm:grid-cols-3">
-          <div data-step="" class="border-t border-[#DFE4D5] pt-5">
-            <span class="text-sm text-[#5E705D]">01 / The work</span>
-            <h3 class="mt-3 text-lg font-normal">What did you agree?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#637160]">
-              The job, the expectations and the details that mattered to you.
-            </p>
-            <details data-step-tip="" class="group mt-4 text-sm text-[#627259]">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg py-2 outline-none transition-colors hover:text-[#244B3D] focus-visible:ring-2 focus-visible:ring-[#929E73] [&amp;::-webkit-details-marker]:hidden">
-                Find a starting point
-                <span aria-hidden="true" class="text-lg transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
-                  +
-                </span>
-              </summary>
-              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#637160]">
-                Try: “We agreed on…” Include the scope, timing or price that
-                mattered to you.
-              </p>
-            </details>
-          </div>
-          <div data-step="" class="border-t border-[#DFE4D5] pt-5">
-            <span class="text-sm text-[#5E705D]">02 / The experience</span>
-            <h3 class="mt-3 text-lg font-normal">What actually happened?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#637160]">
-              Be specific. Describe what you experienced rather than guessing
-              why.
-            </p>
-            <details data-step-tip="" class="group mt-4 text-sm text-[#627259]">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg py-2 outline-none transition-colors hover:text-[#244B3D] focus-visible:ring-2 focus-visible:ring-[#929E73] [&amp;::-webkit-details-marker]:hidden">
-                Bring the details into focus
-                <span aria-hidden="true" class="text-lg transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
-                  +
-                </span>
-              </summary>
-              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#637160]">
-                Try: “What stood out was…” Choose one specific moment and
-                explain what happened.
-              </p>
-            </details>
-          </div>
-          <div data-step="" class="border-t border-[#DFE4D5] pt-5">
-            <span class="text-sm text-[#5E705D]">03 / The follow-through</span>
-            <h3 class="mt-3 text-lg font-normal">Where do things stand?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#637160]">
-              The response and resolution belong in the story, too.
-            </p>
-            <details data-step-tip="" class="group mt-4 text-sm text-[#627259]">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg py-2 outline-none transition-colors hover:text-[#244B3D] focus-visible:ring-2 focus-visible:ring-[#929E73] [&amp;::-webkit-details-marker]:hidden">
-                Complete the picture
-                <span aria-hidden="true" class="text-lg transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
-                  +
-                </span>
-              </summary>
-              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#637160]">
-                Try: “Since then…” Describe any response, what was put right, or
-                what is still unresolved.
-              </p>
-            </details>
-          </div>
-        </div>
-        <div class="mt-7 flex flex-wrap items-center gap-4">
-          <a href="/?add=1" class="group inline-flex items-center gap-4 rounded-full border border-[#CBD5BD] px-5 py-3 text-sm text-[#40523A] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9] focus-visible:outline-offset-4">
-            Put your experience into words
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              →
-            </span>
+          <h2 id="briefs-title" class="text-3xl font-normal tracking-tight sm:text-4xl">How briefs work</h2>
+          <a href="/brief" class="inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">
+            Start your brief
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
-          <span class="text-xs text-[#62705F]">
-            A private draft. Nothing is published or sent.
-          </span>
+        </div>
+        <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 1</span>
+            <h3 class="mt-2 text-lg font-normal">Describe what needs doing</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Say what the problem is, where it is and when you noticed it. A postcode is enough location to start; leave out your full address.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 2</span>
+            <h3 class="mt-2 text-lg font-normal">Add the details you know</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Approximate measurements, materials, preferred timing and access notes. Never remove covers, touch wiring or investigate a hazard for a better description.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 3</span>
+            <h3 class="mt-2 text-lg font-normal">Check and share</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Read every detail, then send it through your own email or messaging app to a tradesperson you choose.</p>
+          </li>
+        </ol>
+        <p class="mt-8 max-w-3xl text-base leading-relaxed text-[#5E6A5B]">
+          A brief is a conversation starter, not a quote, diagnosis, booking or
+          contract. Agree the final scope, price and timing directly with your
+          tradesperson.
+        </p>
+      </section>
+
+      <section id="sharing" data-reveal="" aria-labelledby="sharing-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <h2 id="sharing-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing your brief safely</h2>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Share the job, not your whole life. Nothing is shared automatically; you choose where to paste and send it.</p>
+        <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="check" class="h-4 w-4 text-[#244B3D]"></i>Keep the useful details</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The work you want done, an approximate location, rough measurements and preferred timing. Say when something is uncertain, and whether materials or waste removal should be included.</p>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="x" class="h-4 w-4 text-[#244B3D]"></i>Leave sensitive details out</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Door or alarm codes, payment details, identity documents, health information, or times your home will be empty. Check photos for faces, documents and location data first.</p>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="eye" class="h-4 w-4 text-[#244B3D]"></i>Check before you send</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Read the whole brief and confirm the recipient. Once sent, that copy is handled by your messaging provider and the person receiving it.</p>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="handshake" class="h-4 w-4 text-[#244B3D]"></i>Agree the details directly</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Ask for a written scope and quote, including materials, VAT and any call-out charge. Never feel pressured to pay or decide immediately.</p>
+          </div>
         </div>
       </section>
 
-      <section id="contact-support" class="mt-3 scroll-mt-8 rounded-2xl border border-[#244B3D] bg-[#244B3D] p-7 sm:p-9 lg:p-12 relative overflow-hidden" data-reveal="">
-        <div class="flex items-start gap-4">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAFBF6] text-[#607254]">
-            <i data-lucide="message-circle" class="h-5 w-5"></i>
-          </span>
-          <div>
-            <p class="text-xs uppercase tracking-widest text-[#DDE6C9]">
-              A little more help
-            </p>
-            <h2 class="mt-2 text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-4xl">
-              Still have a question?
-            </h2>
-            <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#DDE2D4]">
-              Tell us what you were trying to do and where you got stuck. Please
-              leave out personal, payment or sensitive information.
-            </p>
-            <p class="mt-2 text-sm leading-relaxed text-[#DDE2D4]">
-              This is a demo: live support is not connected. You can prepare a
-              note below, but it will not be saved or sent.
-            </p>
+      <section id="how-it-works" data-reveal="" aria-labelledby="experience-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <h2 id="experience-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing an experience</h2>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Honest, specific and in your own words. Three questions are a useful place to start.</p>
+        <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <h3 class="text-lg font-normal">What did you agree?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The job, the expectations and the details that mattered to you.</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “We agreed on…” and include the scope, timing or price.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <h3 class="text-lg font-normal">What actually happened?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe what you experienced rather than guessing why.</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “What stood out was…” and pick one specific moment.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <h3 class="text-lg font-normal">Where do things stand?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The response and resolution belong in the story, too.</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “Since then…” and say what was put right, or what is still open.</p>
+          </li>
+        </ol>
+        <a href="/?add=1" class="mt-8 inline-flex items-center gap-4 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9]">
+          Put your experience into words
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+      </section>
+
+      <section id="urgent" data-reveal="" aria-labelledby="urgent-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <h2 id="urgent-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Something can’t wait?</h2>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Safety comes before a job brief. Don’t wait for a reply from Hobwell.</p>
+        <div class="mt-8 grid gap-10 lg:grid-cols-[22rem_minmax(0,1fr)]">
+          <div class="rounded-2xl bg-[#FAF0DF] p-6 text-[#5C4A2E]">
+            <h3 class="flex items-center gap-2 text-xl font-medium"><i data-lucide="triangle-alert" class="h-5 w-5"></i>Immediate danger? Call 999.</h3>
+            <p class="mt-2 text-base leading-relaxed">If there is a fire, get everyone out, stay out and call from a safe place.</p>
+            <a href="tel:999" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#263E34] px-5 py-3 text-sm text-[#FFFFFF]"><i data-lucide="phone" class="h-4 w-4"></i>Call 999</a>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-3">
+            <div class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-lg font-normal">Smell gas?</h3>
+              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Don’t use flames, switches or a phone inside. Open windows if safe, leave, and call <a href="tel:0800111999" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 111 999</a> from outside. In Northern Ireland, call <a href="tel:0800002001" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 002 001</a>.</p>
+            </div>
+            <div class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-lg font-normal">Sparks, smoke or burning?</h3>
+              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Keep away from the source and don’t touch damaged equipment. If there is smoke or fire, leave and call 999. Never use water on an electrical fire.</p>
+            </div>
+            <div class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-lg font-normal">Water pouring out?</h3>
+              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Turn off the stopcock only if it’s safe to reach. Keep away from wet electrics and contact an emergency plumber.</p>
+            </div>
           </div>
         </div>
-        <label for="support-question" class="mb-2 mt-6 block text-sm text-[#FAF9F6]">
-          Your question
-        </label>
-        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" class="w-full rounded-xl border border-[#D5DDC8] bg-[#FAFBF6] p-4 text-base outline-none placeholder:text-[#616F62] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]" aria-describedby="support-character-count"></textarea>
-        <p class="mt-2 text-xs text-[#DDE2D4]">
-          For your own reference only. Copy your note before leaving this page.
+        <p class="mt-6 text-sm text-[#5E6A5B]">UK guidance only. Elsewhere, use your local emergency number.</p>
+      </section>
+
+      <section id="contact-support" data-reveal="" aria-labelledby="support-title" class="mt-16 scroll-mt-8 rounded-2xl bg-[#244B3D] p-7 sm:p-9 lg:p-12">
+        <p class="text-xs uppercase tracking-widest text-[#EEF1DF]">Still need a hand?</p>
+        <h2 id="support-title" class="mt-2 text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-4xl">Still have a question?</h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#EEF1DF]">
+          Tell us what you were trying to do and where you got stuck. Please
+          leave out personal, payment or sensitive information. This is a demo:
+          live support is not connected, so your note is not saved or sent.
         </p>
-        <p id="support-character-count" class="mt-2 text-right text-xs tabular-nums text-[#DDE2D4]">
-          0 / 2,000 characters
-        </p>
+        <label for="support-question" class="mb-2 mt-6 block text-sm text-[#FAF9F6]">Your question</label>
+        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" aria-describedby="support-character-count" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-base text-[#263E34] outline-none placeholder:text-[#5E6A5B] focus:ring-2 focus:ring-[#929E73]"></textarea>
+        <p id="support-character-count" class="mt-2 text-right text-xs tabular-nums text-[#EEF1DF]">0 / 2,000 characters</p>
         <div class="mt-5 flex flex-wrap items-center gap-4">
-          <button type="button" class="inline-flex items-center gap-3 rounded-full border border-[#CBD5BD] bg-[#FAFBF6] px-5 py-3 text-sm text-[#40523A] transition duration-300 hover:-translate-y-0.5 hover:border-[#929E73] hover:bg-white motion-reduce:transform-none" onclick="const note=document.getElementById('support-question');const status=document.getElementById('support-copy-status');if(!note.value.trim()){status.textContent='Write your question first, then copy it for your reference.';note.focus();}else if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(note.value).then(()=&gt;{status.textContent='Note copied. Nothing has been sent.';}).catch(()=&gt;{note.focus();note.select();status.textContent='Press Ctrl+C or Command+C to copy your selected note.';});}else{note.focus();note.select();status.textContent='Press Ctrl+C or Command+C to copy your selected note.';}">
+          <button id="copy-note" type="button" class="inline-flex items-center gap-3 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]">
             <i data-lucide="copy" class="h-4 w-4"></i>
             Copy your note
           </button>
-          <p id="support-copy-status" role="status" class="text-sm text-[#DDE6C9]"></p>
+          <p id="support-copy-status" role="status" class="text-sm text-[#EEF1DF]"></p>
         </div>
-        <div aria-hidden="true" class="support-border-beam pointer-events-none absolute inset-0 rounded-[inherit] p-px hidden">
-          <div class="absolute h-[100px] w-[100px] bg-gradient-to-l from-[#244B3D] via-[#929E73] to-transparent" style="offset-path:inset(0 round 16px);offset-anchor:90% 50%;animation:support-border-beam 8s linear infinite"></div>
-        </div>
-        <style>
-          .support-border-beam{mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor}@keyframes support-border-beam{from{offset-distance:0%}to{offset-distance:100%}}@media(prefers-reduced-motion:reduce){.support-border-beam{display:none}}
-        </style>
       </section>
     </main>
 
-    <footer class="border-t border-[#E3E5DA]">
+    <footer class="border-t border-[#DDE2D5]">
       <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263e34]">
-          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#8d9b66]"></iconify-icon>
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
           hobwell
-          <span class="text-[#8d9b66]">.</span>
+          <span class="text-[#929E73]">.</span>
         </a>
-        <p class="text-sm text-[#647162]">
+        <p class="text-sm text-[#5E6A5B]">
           A little detail. A lot less hassle.
         </p>
-        <p class="text-xs text-[#627064]">
+        <p class="text-xs text-[#5E6A5B]">
           Illustrative concept ·
           <span id="year"></span>
           Hobwell
         </p>
-        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#647162] hover:text-[#244B3D]">
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#5E6A5B] hover:text-[#244B3D]">
           Back to top
           <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
         </a>
+        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
+          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
+        </nav>
       </div>
     </footer>
 
-    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-[#DDE3D2] bg-[#FAF9F6] px-5 py-3.5 text-sm text-[#3F5B45] shadow-xl"></div>
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-5 py-3.5 text-sm text-[#5E6A5B] shadow-xl"></div>
 
-    <dialog id="fairness-dialog" aria-labelledby="fairness-title" class="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[#DDE3D2] bg-[#FAF9F6] p-6 text-[#293E35] shadow-2xl backdrop:bg-[#1C342B]/50 backdrop:backdrop-blur-sm sm:p-8">
+    <dialog id="fairness-dialog" aria-labelledby="fairness-title" class="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-6 text-[#263E34] shadow-2xl backdrop:bg-[#1B3B30]/50 backdrop:backdrop-blur-sm sm:p-8">
       <div class="flex items-start justify-between gap-4">
-        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#EBF0DF] text-[#607254]">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E6A5B]">
           <i data-lucide="shield-check" class="h-6 w-6"></i>
         </span>
-        <button id="close-fairness" aria-label="Close" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE1D3] hover:bg-[#EEF2E5]">
+        <button id="close-fairness" aria-label="Close" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE2D5] hover:bg-[#F0F3E9]">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
       <h2 id="fairness-title" class="mt-5 text-3xl font-normal tracking-tight">
         Room for the whole story.
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-[#657062]">
+      <p class="mt-4 text-base leading-relaxed text-[#5E6A5B]">
         A useful work record should distinguish firsthand accounts, supporting
         information, and business responses. A resolution adds context; it
         should not erase the original experience.
       </p>
-      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#657062]">
+      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#5E6A5B]">
         <li class="flex gap-3">
-          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#607254]"></i>
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
           Describe your own experience honestly and specifically.
         </li>
         <li class="flex gap-3">
-          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#607254]"></i>
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
           Leave room for a response, correction and follow-up.
         </li>
         <li class="flex gap-3">
-          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#607254]"></i>
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
           Protect personal information and avoid unsupported allegations.
         </li>
       </ul>
-      <p class="mt-6 border-t border-[#E1E5D8] pt-4 text-sm leading-relaxed text-[#607061]">
+      <p class="mt-6 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#5E6A5B]">
         This is an illustrative interface, not a live publishing or
         dispute-resolution service.
       </p>
     </dialog>
 
     <script>
-      const $ = id => document.getElementById(id);
-      const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      const running = new Set();
-      const ease = 'cubic-bezier(.22,1,.36,1)';
-      const icons = () => window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
-
-      function animate(element, frames, options = {}) {
-        if (!element || motion.matches || !element.animate) return null;
-        const animation = element.animate(frames, { duration: 650, easing: ease, ...options });
-        running.add(animation);
-        animation.onfinish = animation.oncancel = () => running.delete(animation);
-        return animation;
-      }
-
-      function reveal(element, delay = 0) {
-        animate(element, [
-          { opacity: 0, transform: 'translateY(22px)' },
+      (() => {
+        const $ = id => document.getElementById(id);
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const animate = (element, frames, options = {}) => {
+          if (!element || reduced.matches || !element.animate) return null;
+          return element.animate(frames, { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', ...options });
+        };
+        const reveal = (element, delay = 0) => animate(element, [
+          { opacity: 0, transform: 'translateY(18px)' },
           { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 850, delay, fill: 'backwards' });
-      }
+        ], { duration: 800, delay, fill: 'backwards' });
 
-      icons();
-      $('year').textContent = new Date().getFullYear();
+        window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
+        $('year').textContent = new Date().getFullYear();
 
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             observer.unobserve(entry.target);
             reveal(entry.target);
-            const steps = entry.target.querySelectorAll('[data-timeline-step], [data-step]');
-            steps.forEach((step, index) => reveal(step, 160 + index * 110));
-            const line = entry.target.querySelector('[data-timeline-line]');
-            animate(line, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 1100, delay: 200, fill: 'backwards' });
-            entry.target.querySelectorAll('[data-count]').forEach(counter => {
-              animate(counter, [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }], { delay: 200, duration: 750 });
-            });
+            entry.target.querySelectorAll('[data-step]').forEach((step, index) => reveal(step, 140 + index * 100));
+          }), { threshold: 0.08 });
+          document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+        }
+
+        const tabs = [$('record-tab'), $('about-tab')];
+        const positionIndicator = () => {
+          const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+          $('tab-indicator').style.width = `${selected.offsetWidth}px`;
+          $('tab-indicator').style.transform = `translateX(${selected.offsetLeft}px)`;
+        };
+        const selectTab = selected => {
+          tabs.forEach(tab => {
+            const active = tab === selected;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            tab.classList.toggle('text-[#263E34]', active);
+            tab.classList.toggle('text-[#5E6A5B]', !active);
+            $(tab.getAttribute('aria-controls')).hidden = !active;
           });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
-      }
-
-      animate($('cover-image'), [{ transform: 'scale(1.17)' }, { transform: 'scale(1.10)' }], { duration: 1800 });
-      animate(document.querySelector('[data-monogram]'), [
-        { opacity: 0, transform: 'translateY(12px) rotate(-5deg)' },
-        { opacity: 1, transform: 'translateY(0) rotate(0)' }
-      ], { delay: 250, duration: 1000, fill: 'backwards' });
-
-      document.querySelectorAll('[data-shine]').forEach(button => {
-        button.addEventListener('pointerenter', () => {
-          animate(button.querySelector('[data-shine-layer]'), [
-            { transform: 'translateX(-150%)' },
-            { transform: 'translateX(150%)' }
-          ], { duration: 850 });
-        });
-      });
-
-      document.querySelectorAll('[data-hover-card]').forEach(card => {
-        const light = card.querySelector('[data-spotlight]');
-        card.addEventListener('pointermove', event => {
-          if (motion.matches || event.pointerType === 'touch') return;
-          const box = card.getBoundingClientRect();
-          light.style.background = `radial-gradient(420px circle at ${event.clientX - box.left}px ${event.clientY - box.top}px, rgba(226,235,211,.42), transparent 75%)`;
-          light.style.opacity = '1';
-        });
-        card.addEventListener('pointerleave', () => light.style.opacity = '0');
-      });
-
-      let scrollFrame = 0;
-      function updateParallax() {
-        scrollFrame = 0;
-        if (motion.matches) {
-          $('cover-image').style.transform = '';
-          return;
-        }
-        const box = $('cover').getBoundingClientRect();
-        if (box.bottom < 0 || box.top > innerHeight) return;
-        const shift = Math.max(-18, Math.min(26, -box.top * 0.055));
-        $('cover-image').style.transform = `translateY(${shift}px) scale(1.10)`;
-      }
-      addEventListener('scroll', () => {
-        if (!scrollFrame) scrollFrame = requestAnimationFrame(updateParallax);
-      }, { passive: true });
-      motion.addEventListener('change', () => {
-        if (motion.matches) {
-          [...running].forEach(animation => animation.cancel());
-          document.querySelectorAll('[data-spotlight]').forEach(light => light.style.opacity = '0');
-        }
-        updateParallax();
-      });
-
-      const menuButton = $('menu-button');
-      function closeMenu() {
-        $('mobile-menu').classList.add('hidden');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
-      }
-      menuButton.addEventListener('click', () => {
-        const open = menuButton.getAttribute('aria-expanded') !== 'true';
-        $('mobile-menu').classList.toggle('hidden', !open);
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        if (open) reveal($('mobile-menu'));
-      });
-      $('mobile-menu').addEventListener('click', event => {
-        if (event.target.closest('a, button')) closeMenu();
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-          closeMenu();
-          menuButton.focus();
-        }
-      });
-
-      const tabs = [$('record-tab'), $('about-tab')];
-      function positionIndicator() {
-        const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
-        $('tab-indicator').style.width = `${selected.offsetWidth}px`;
-        $('tab-indicator').style.transform = `translateX(${selected.offsetLeft}px)`;
-      }
-      function selectTab(selected) {
-        tabs.forEach(tab => {
-          const active = tab === selected;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
-          tab.classList.toggle('text-[#293E35]', active);
-          tab.classList.toggle('text-[#637063]', !active);
-          const panel = $(tab.getAttribute('aria-controls'));
-          panel.hidden = !active;
-          if (active) reveal(panel);
+          positionIndicator();
+        };
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => selectTab(tab));
+          tab.addEventListener('keydown', event => {
+            const next = { ArrowRight: tabs[1 - index], ArrowLeft: tabs[1 - index], Home: tabs[0], End: tabs[1] }[event.key];
+            if (!next) return;
+            event.preventDefault();
+            selectTab(next);
+            next.focus();
+          });
         });
         positionIndicator();
-      }
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectTab(tab));
-        tab.addEventListener('keydown', event => {
-          let next;
-          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = tabs[1 - index];
-          if (event.key === 'Home') next = tabs[0];
-          if (event.key === 'End') next = tabs[1];
-          if (!next) return;
-          event.preventDefault();
-          selectTab(next);
-          next.focus();
-        });
-      });
-      positionIndicator();
-      document.fonts.ready.then(positionIndicator);
-      addEventListener('resize', positionIndicator);
+        document.fonts.ready.then(positionIndicator);
+        addEventListener('resize', positionIndicator);
 
-      document.querySelectorAll('[data-filter]').forEach(button => {
-        button.addEventListener('click', () => {
-          document.querySelectorAll('[data-filter]').forEach(chip => {
-            const active = chip === button;
-            chip.setAttribute('aria-pressed', String(active));
-            chip.classList.toggle('bg-[#244B3D]', active);
-            chip.classList.toggle('border-[#244B3D]', active);
-            chip.classList.toggle('text-white', active);
-            chip.classList.toggle('bg-transparent', !active);
-            chip.classList.toggle('border-[#DDE2D5]', !active);
-            chip.classList.toggle('text-[#657062]', !active);
+        const search = $('help-search');
+        const items = [...document.querySelectorAll('#faq-list details')];
+        const runSearch = () => {
+          const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          let count = 0;
+          items.forEach(item => {
+            const match = terms.every(term => item.textContent.toLowerCase().includes(term));
+            item.hidden = !match;
+            if (match) count++;
           });
-          document.querySelectorAll('[data-experience]').forEach((card, index) => {
-            const visible = button.dataset.filter === 'all' || button.dataset.filter === card.dataset.experience;
-            card.hidden = !visible;
-            if (visible) reveal(card, index * 55);
+          document.querySelectorAll('[data-faq-group]').forEach(group => {
+            group.hidden = !group.querySelector('details:not([hidden])');
           });
-        });
-      });
+          $('help-search-status').textContent = count
+            ? `${count} answer${count === 1 ? '' : 's'} available`
+            : 'No matching answers. Try a different word, or ask in the support section below.';
+        };
+        search.addEventListener('input', runSearch);
 
-      document.querySelectorAll('[data-evidence]').forEach(button => {
-        button.addEventListener('click', () => {
-          const content = $(button.getAttribute('aria-controls'));
-          const opening = button.getAttribute('aria-expanded') !== 'true';
-          button.setAttribute('aria-expanded', String(opening));
-          content.hidden = !opening;
-          if (opening) {
-            animate(content, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 350 });
+        const showTarget = hash => {
+          const target = hash && document.querySelector(hash);
+          if (!target || !target.closest('#record-panel')) return;
+          selectTab(tabs[0]);
+          if (search.value) { search.value = ''; runSearch(); }
+          if (target.tagName === 'DETAILS') target.open = true;
+        };
+        document.querySelectorAll('[data-topic]').forEach(link => link.addEventListener('click', () => showTarget(link.getAttribute('href'))));
+        document.querySelectorAll('a[href="#common-questions"]').forEach(link => link.addEventListener('click', () => selectTab(tabs[0])));
+        showTarget(location.hash);
+
+        const fairness = $('fairness-dialog');
+        $('fairness-button').addEventListener('click', () => fairness.showModal());
+        $('close-fairness').addEventListener('click', () => fairness.close());
+        fairness.addEventListener('close', () => $('fairness-button').focus());
+        fairness.addEventListener('click', event => {
+          if (event.target !== fairness) return;
+          const box = fairness.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) fairness.close();
+        });
+
+        const note = $('support-question');
+        const status = $('support-copy-status');
+        const updateCount = () => $('support-character-count').textContent = `${note.value.length.toLocaleString()} / 2,000 characters`;
+        note.addEventListener('input', updateCount);
+        updateCount();
+        $('copy-note').addEventListener('click', async () => {
+          if (!note.value.trim()) {
+            status.textContent = 'Write your question first, then copy it for your reference.';
+            note.focus();
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(note.value);
+            status.textContent = 'Note copied. Nothing has been sent.';
+          } catch {
+            note.focus();
+            note.select();
+            status.textContent = 'Press Ctrl+C or Command+C to copy your selected note.';
           }
         });
-      });
 
-      let toastTimer;
-      function notify(text) {
-        clearTimeout(toastTimer);
-        $('toast').textContent = text;
-        $('toast').classList.remove('hidden');
-        animate($('toast'), [{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 350 });
-        toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 4500);
-      }
-
-      $('share-button').addEventListener('click', async () => {
-        if (!/^https?:$/.test(location.protocol)) {
-          notify('Open this page on a website to share its link.');
-          return;
-        }
-        try {
-          const url = new URL(location.href);
-          url.hash = '';
-          if (navigator.share) {
-            await navigator.share({ title: 'Oak & Form — The work record', url: url.href });
-          } else {
-            await navigator.clipboard.writeText(url.href);
-            notify('Business record link copied.');
-          }
-        } catch (error) {
-          if (error.name !== 'AbortError') notify('Sharing is unavailable. Copy the page address from your browser.');
-        }
-      });
-
-      async function closeDialog(dialog) {
-        const animation = animate(dialog, [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(10px) scale(.985)' }], { duration: 180 });
-        if (animation) await animation.finished.catch(() => {});
-        dialog.close();
-      }
-
-      const fairness = $('fairness-dialog');
-      $('fairness-button').addEventListener('click', () => {
-        fairness.showModal();
-        reveal(fairness);
-      });
-      $('close-fairness').addEventListener('click', () => closeDialog(fairness));
-      fairness.addEventListener('close', () => $('fairness-button').focus());
-
-      [fairness].forEach(dialog => {
-        dialog.addEventListener('click', event => {
-          if (event.target !== dialog) return;
-          const box = dialog.getBoundingClientRect();
-          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeDialog(dialog);
-        });
-      });
-    </script>
-    <!-- Ready for the whole story: thoughtful motion, firsthand experiences and a private space to write. -->
-
-    <script>
-      (() => {
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-        const active = new Map();
-        const easing = 'cubic-bezier(.22,1,.36,1)';
-        function tween(element, frames, duration = 300, persist = false) {
-          if (!element || reduced.matches || !element.animate) return;
-          const previous = active.get(element);
-          if (previous) previous.cancel();
-          const animation = element.animate(frames, { duration, easing, fill: persist ? 'forwards' : 'none' });
-          active.set(element, animation);
-          animation.onfinish = () => {
-            if (!persist && active.get(element) === animation) active.delete(element);
-          };
-        }
-
-        document.querySelectorAll('[data-hover-card]').forEach(card => {
-          card.addEventListener('pointerenter', () => {
-            if (!finePointer.matches) return;
-            tween(card, { translate: ['0 0', '0 -4px'] }, 380, true);
-          });
-          card.addEventListener('pointerleave', () => {
-            tween(card, { translate: [getComputedStyle(card).translate, '0 0'] }, 420, true);
-          });
-        });
-
-        document.querySelectorAll('button').forEach(button => {
-          button.addEventListener('pointerdown', event => {
-            if (event.button !== 0 || button.disabled) return;
-            tween(button, { scale: ['1', '.97'] }, 120, true);
-          });
-          const release = () => {
-            if (!active.has(button)) return;
-            tween(button, { scale: [getComputedStyle(button).scale, '1.015', '1'] }, 320);
-          };
-          button.addEventListener('pointerup', release);
-          button.addEventListener('pointerleave', release);
-          button.addEventListener('pointercancel', release);
-        });
-
-        document.querySelectorAll('[data-evidence]').forEach(button => {
-          button.addEventListener('click', () => {
-            const icon = button.lastElementChild;
-            const open = button.getAttribute('aria-expanded') === 'true';
-            tween(icon, { rotate: [getComputedStyle(icon).rotate, open ? '45deg' : '0deg'] }, 300, true);
-          });
-        });
-
-        const progress = document.getElementById('reading-progress');
+        const progress = $('reading-progress');
         let frame = 0;
-        function updateProgress() {
+        const updateProgress = () => {
           frame = 0;
           const distance = document.documentElement.scrollHeight - innerHeight;
-          const fraction = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
-          progress.style.transform = `scaleX(${fraction})`;
-        }
-        function scheduleProgress() {
-          if (!frame) frame = requestAnimationFrame(updateProgress);
-        }
-        addEventListener('scroll', scheduleProgress, { passive: true });
-        addEventListener('resize', scheduleProgress, { passive: true });
-        addEventListener('load', scheduleProgress, { once: true });
-        if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
-        reduced.addEventListener('change', () => {
-          if (reduced.matches) {
-            active.forEach(animation => animation.cancel());
-            active.clear();
-          }
-        });
+          progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
+        };
+        addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateProgress); }, { passive: true });
         updateProgress();
-      })();
-    </script>
 
-    <script>
-      (() => {
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        const fine = matchMedia('(hover: hover) and (pointer: fine)');
-        const cover = document.getElementById('cover');
-        const glow = cover.querySelector('[data-cover-glow]');
-        const monogram = document.querySelector('[data-monogram]');
-        const effects = new Set();
-        let frame;
-
-        cover.addEventListener('pointermove', event => {
-          if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
-          cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => {
-            const box = cover.getBoundingClientRect();
-            const x = event.clientX - box.left;
-            const y = event.clientY - box.top;
-            glow.style.background = `radial-gradient(380px circle at ${x}px ${y}px, rgba(255,248,220,.23), transparent 75%)`;
-            glow.style.opacity = '1';
-            monogram.style.transition = 'rotate 600ms cubic-bezier(.22,1,.36,1)';
-            monogram.style.rotate = `${(x / box.width - .5) * 7}deg`;
-          });
-        });
-
-        function resetCover() {
-          cancelAnimationFrame(frame);
-          glow.style.opacity = '0';
-          monogram.style.rotate = '0deg';
-        }
-        cover.addEventListener('pointerleave', resetCover);
-        cover.addEventListener('pointercancel', resetCover);
-
-        document.querySelectorAll('button[data-shine]').forEach(button => {
-          button.addEventListener('pointerdown', event => {
-            if (reduced.matches || event.button !== 0 || button.disabled || !button.animate) return;
-            const box = button.getBoundingClientRect();
-            const diameter = Math.max(box.width, box.height) * 2;
-            const clip = document.createElement('span');
-            clip.setAttribute('aria-hidden', 'true');
-            clip.style.cssText = 'position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;';
-            const ripple = document.createElement('span');
-            ripple.style.cssText = `position:absolute;left:${event.clientX - box.left - diameter / 2}px;top:${event.clientY - box.top - diameter / 2}px;width:${diameter}px;height:${diameter}px;border-radius:50%;background:rgba(255,255,255,.2);`;
-            clip.append(ripple);
-            button.append(clip);
-            const animation = ripple.animate([
-              { transform: 'scale(0)', opacity: 1 },
-              { transform: 'scale(1)', opacity: 0 }
-            ], { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' });
-            effects.add(animation);
-            const cleanup = () => { clip.remove(); effects.delete(animation); };
-            animation.onfinish = cleanup;
-            animation.oncancel = cleanup;
-          });
-        });
-
-        reduced.addEventListener('change', () => {
-          if (!reduced.matches) return;
-          resetCover();
-          monogram.style.transition = 'none';
-          effects.forEach(animation => animation.cancel());
+        const menuButton = $('menu-button');
+        const menu = $('mobile-menu');
+        const setMenu = open => {
+          menu.classList.toggle('hidden', !open);
+          menuButton.setAttribute('aria-expanded', String(open));
+          menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        };
+        menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); }
         });
       })();
     </script>
-
-    <script>
-      (() => {
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        const fine = matchMedia('(hover: hover) and (pointer: fine)');
-        const easing = 'cubic-bezier(.22,1,.36,1)';
-        const active = new Set();
-        function play(element, frames, options = {}) {
-          if (reduced.matches || !element.animate) return null;
-          const animation = element.animate(frames, { duration: 380, easing, ...options });
-          active.add(animation);
-          const cleanup = () => active.delete(animation);
-          animation.addEventListener('finish', cleanup);
-          animation.addEventListener('cancel', cleanup);
-          return animation;
-        }
-
-        const accordions = new WeakMap();
-        document.querySelectorAll('#experience-list details').forEach(details => {
-          const summary = details.querySelector('summary');
-          summary.addEventListener('click', event => {
-            if (reduced.matches || !details.animate || event.defaultPrevented) return;
-            event.preventDefault();
-            const previous = accordions.get(details);
-            const opening = previous ? !previous.opening : !details.open;
-            const start = details.getBoundingClientRect().height;
-            if (previous) previous.animation.cancel();
-            const originalOverflow = details.style.overflow;
-            details.open = true;
-            const expanded = details.getBoundingClientRect().height;
-            details.open = false;
-            const collapsed = details.getBoundingClientRect().height;
-            details.open = true;
-            details.style.overflow = 'hidden';
-            const animation = play(details, [
-              { height: start + 'px' },
-              { height: (opening ? expanded : collapsed) + 'px' }
-            ], { duration: opening ? 460 : 320 });
-            accordions.set(details, { animation, opening });
-            animation.addEventListener('finish', () => {
-              details.open = opening;
-              details.style.overflow = originalOverflow;
-              accordions.delete(details);
-            });
-            animation.addEventListener('cancel', () => {
-              details.style.overflow = originalOverflow;
-            });
-            if (opening) {
-              const answer = summary.nextElementSibling;
-              if (answer) play(answer, [
-                { opacity: 0, transform: 'translateY(7px)' },
-                { opacity: 1, transform: 'translateY(0)' }
-              ], { duration: 400, delay: 70, fill: 'backwards' });
-            }
-          });
-        });
-
-        const search = document.getElementById('help-search');
-        let searchTimer;
-        search.addEventListener('input', () => {
-          clearTimeout(searchTimer);
-          searchTimer = setTimeout(() => {
-            document.querySelectorAll('#experience-list details:not([hidden])').forEach((item, index) => {
-              play(item, [
-                { opacity: .45, transform: 'translateY(5px)' },
-                { opacity: 1, transform: 'translateY(0)' }
-              ], { duration: 300, delay: index * 35, fill: 'backwards' });
-            });
-          }, 100);
-        });
-
-        document.querySelectorAll('nav[aria-label="Help topics"] a, #main-content a[href="#common-questions"], header a[href="#contact-support"]').forEach(link => {
-          const icon = link.querySelector('svg, i');
-          if (!icon) return;
-          let movement;
-          const shift = engaged => {
-            if (!fine.matches || reduced.matches) return;
-            const start = getComputedStyle(icon).translate;
-            if (movement) movement.cancel();
-            movement = play(icon, [
-              { translate: start === 'none' ? '0 0' : start },
-              { translate: engaged ? '3px 0' : '0 0' }
-            ], { duration: 320, fill: 'forwards' });
-          };
-          link.addEventListener('pointerenter', () => shift(true));
-          link.addEventListener('pointerleave', () => shift(false));
-          link.addEventListener('focus', () => shift(true));
-          link.addEventListener('blur', () => shift(false));
-        });
-
-        document.querySelectorAll('#help-search, #support-question').forEach(field => {
-          field.addEventListener('focus', () => {
-            play(field, [
-              { boxShadow: '0 0 0 0 rgba(146,158,115,0)' },
-              { boxShadow: '0 0 0 5px rgba(146,158,115,.12)', offset: .45 },
-              { boxShadow: '0 0 0 2px rgba(146,158,115,.08)' }
-            ], { duration: 650 });
-          });
-        });
-
-        reduced.addEventListener('change', () => {
-          if (reduced.matches) [...active].forEach(animation => animation.finish());
-        });
-      })();
-    </script>
-
-    <script>
-      (()=>{const hero=document.querySelector('section[aria-labelledby="business-title"]');const sculpture=document.querySelector('[data-record-sculpture]');const light=document.querySelector('[data-help-light]');const reduce=matchMedia('(prefers-reduced-motion: reduce)');const fine=matchMedia('(hover:hover) and (pointer:fine)');if(!hero||!sculpture)return;let frame=0;let x=0,y=0,tx=0,ty=0;const layers=[...sculpture.querySelectorAll('[data-record-layer]')];function render(){x+=(tx-x)*.075;y+=(ty-y)*.075;sculpture.style.transform=`rotateX(${-y*7}deg) rotateY(${x*10}deg)`;layers[0].style.transform=`translate(${-10-x*12}px,${9-y*8}px) rotate(${-9-x*5}deg)`;layers[1].style.transform=`translate(${10+x*9}px,${y*5}px) rotate(${6+x*4}deg)`;layers[2].style.transform=`translate(${x*4}px,${y*3}px) rotate(-3deg)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.001)frame=requestAnimationFrame(render);else frame=0;}function schedule(){if(!frame)frame=requestAnimationFrame(render);}hero.addEventListener('pointermove',e=>{if(reduce.matches||!fine.matches||e.pointerType==='touch')return;const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;light.style.setProperty('--light-x',`${e.clientX-r.left}px`);light.style.setProperty('--light-y',`${e.clientY-r.top}px`);light.style.opacity='1';schedule();});hero.addEventListener('pointerleave',()=>{tx=ty=0;light.style.opacity='0';schedule();});if(!reduce.matches&&sculpture.animate){layers.forEach((layer,i)=>layer.animate([{opacity:0,translate:`0 ${20+i*8}px`},{opacity:1,translate:'0 0'}],{duration:1100,delay:180+i*130,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));}const cta=hero.querySelector('a[href="#common-questions"]');let magnetic;function reset(){if(magnetic)magnetic.cancel();cta.style.translate='';}cta.addEventListener('pointermove',e=>{if(reduce.matches||!fine.matches)return;const r=cta.getBoundingClientRect();if(magnetic)magnetic.cancel();magnetic=cta.animate({translate:[getComputedStyle(cta).translate,`${(e.clientX-r.left-r.width/2)*.12}px ${(e.clientY-r.top-r.height/2)*.18}px`]},{duration:400,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});});cta.addEventListener('pointerleave',()=>{if(reduce.matches||!cta.animate){reset();return;}const start=getComputedStyle(cta).translate;if(magnetic)magnetic.cancel();magnetic=cta.animate({translate:[start,'0 0']},{duration:650,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});});reduce.addEventListener('change',()=>{if(!reduce.matches)return;cancelAnimationFrame(frame);frame=0;x=y=tx=ty=0;sculpture.style.transform='';light.style.opacity='0';layers[0].style.transform='rotate(-9deg) translate(-10px,9px)';layers[1].style.transform='rotate(6deg) translate(10px,0)';layers[2].style.transform='rotate(-3deg)';reset();});})();
-    </script>
-
-    <script>
-      (()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)');const fine=matchMedia('(hover: hover) and (pointer: fine)');const active=new Set();function play(el,frames,options={}){if(reduced.matches||!el||!el.animate)return;const animation=el.animate(frames,{duration:420,easing:'cubic-bezier(.22,1,.36,1)',...options});active.add(animation);const clean=()=>active.delete(animation);animation.addEventListener('finish',clean);animation.addEventListener('cancel',clean);return animation;}document.querySelectorAll('#how-it-works [data-step]').forEach(step=>{let lift;const move=engaged=>{if(!fine.matches||reduced.matches)return;const start=getComputedStyle(step).translate;if(lift)lift.cancel();lift=play(step,[{translate:start==='none'?'0 0':start},{translate:engaged?'0 -4px':'0 0'}],{fill:'forwards'});};step.addEventListener('pointerenter',()=>move(true));step.addEventListener('pointerleave',()=>move(false));step.addEventListener('focusin',()=>move(true));step.addEventListener('focusout',event=>{if(!step.contains(event.relatedTarget))move(false);});});document.querySelectorAll('[data-step-tip]').forEach(details=>{details.addEventListener('toggle',()=>{if(details.open)play(details.querySelector('p'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}]);});});const field=document.getElementById('support-question');const count=document.getElementById('support-character-count');function updateCount(){count.textContent=field.value.length.toLocaleString()+' / 2,000 characters';}field.addEventListener('input',updateCount);updateCount();if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;observer.unobserve(entry.target);const elements=entry.target.id==='contact-support'?[entry.target.querySelector('label'),field,entry.target.querySelector('button')]:[...entry.target.children];elements.forEach((element,index)=>play(element,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:600,delay:index*85,fill:'backwards'}));});},{threshold:.12});observer.observe(document.getElementById('contact-support'));observer.observe(document.querySelector('footer > div'));}reduced.addEventListener('change',()=>{if(reduced.matches){active.forEach(animation=>animation.cancel());active.clear();}});})();
-    </script>
-  
-</body></html>
+  </body></html>
