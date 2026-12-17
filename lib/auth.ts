@@ -7,15 +7,54 @@ import { sendEmail } from '@/lib/email'
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0]?.replace(/[^\p{L}'-]/gu, '').slice(0, 30) || 'there'
 
+const baseURL =
+  process.env.BETTER_AUTH_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : process.env.V0_RUNTIME_URL)
+
+const siteLink = (path: string) => `${(baseURL ?? 'https://hobwell.co.uk').replace(/\/$/, '')}${path}`
+
+async function sendWelcome(user: { email: string; name: string }) {
+  await sendEmail({
+    to: user.email,
+    subject: 'Welcome to Hobwell',
+    text: `Hi ${firstName(user.name)},
+
+Welcome to Hobwell. Your account is ready.
+
+Here’s what you can do with it:
+
+• Check a business before you pay it. You’ll see what the official record says in seconds, then press Save to keep it on your list.
+  ${siteLink('/check')}
+
+• Use the free tools: check whether a quote is fair, make a home emergency card for the fridge, or write a firm letter when a job goes wrong.
+  ${siteLink('/tools')}
+
+• See your saved companies any time in your account.
+  ${siteLink('/account')}
+
+Questions, or something not working? Just reply to this email. A real person reads every one.
+
+Hobwell`,
+  })
+}
+
 export const auth = betterAuth({
   database: pool,
-  baseURL:
-    process.env.BETTER_AUTH_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : process.env.V0_RUNTIME_URL),
+  baseURL,
+  databaseHooks: {
+    user: {
+      create: {
+        // A failed welcome email never blocks sign-up; sendEmail logs and returns false instead of throwing.
+        after: async user => {
+          await sendWelcome(user)
+        },
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
