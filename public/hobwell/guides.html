@@ -70,7 +70,7 @@
 
         <section class="relative grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.12fr_1fr] lg:gap-20 lg:pb-24 lg:pt-14">
           <div>
-            <span class="inline-flex items-center gap-2 rounded-full border border-[#E0E5D5] bg-[#F0F3E9] px-3 py-1.5 text-sm text-[#6D7958]">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#E0E5D5] bg-[#F0F3E9] px-3 py-1.5 text-sm text-[#6D7958] hobwell-shimmer">
               <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#E0E8CD]">
                 <i data-lucide="check-check" class="h-3.5 w-3.5"></i>
               </span>
@@ -115,7 +115,7 @@
 
           <aside class="relative mx-auto w-full max-w-lg">
             <div aria-hidden="true" class="absolute -inset-8 -z-10 rounded-full bg-[#EAF0DA]/60 blur-3xl"></div>
-            <div class="rounded-[1.75rem] border border-[#DFE3D5] bg-[#F1F3EA] p-4 shadow-[0_18px_55px_-30px_#59674840] sm:p-5">
+            <div class="rounded-[1.75rem] border border-[#DFE3D5] bg-[#F1F3EA] p-4 shadow-[0_18px_55px_-30px_#59674840] sm:p-5 hobwell-feature-card">
               <div class="mb-4 flex items-center justify-between gap-3 px-1 text-xs text-[#6D775E]">
                 <span class="inline-flex items-center gap-2 uppercase tracking-wide">
                   <span class="h-1.5 w-1.5 rounded-full bg-[#939F74]"></span>
@@ -1089,6 +1089,128 @@
           document.getElementById('copy-status').textContent = 'Your text-file download has started. Review your details before sharing it with a professional.';
         });
         refreshIcons();
+      })();
+    </script>
+
+    <style>
+      .hobwell-shimmer { position: relative; overflow: hidden; }
+      .hobwell-shimmer::after { content: ''; pointer-events: none; position: absolute; inset: 0; transform: translateX(-140%); background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.65) 50%, transparent 75%); animation: hobwell-shimmer 8s ease-in-out infinite; }
+      @keyframes hobwell-shimmer { 0%, 65% { transform: translateX(-140%); } 85%, 100% { transform: translateX(140%); } }
+      .hobwell-feature-card { transition: transform 500ms cubic-bezier(.22,1,.36,1), box-shadow 500ms ease; }
+      #job-cards > button { position: relative; overflow: hidden; isolation: isolate; }
+      #job-cards > button::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(221,230,201,.55), transparent 75%); transition: opacity 350ms ease; }
+      #job-cards > button:focus-visible::before { opacity: 1; }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .hobwell-feature-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px -30px #59674855; }
+        #job-cards > button:hover::before { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hobwell-shimmer::after { animation: none; display: none; }
+        .hobwell-feature-card, #job-cards > button::before { transition: none; }
+      }
+    </style>
+    <script>
+      (() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const cards = document.getElementById('job-cards');
+        cards.addEventListener('pointermove', event => {
+          if (reducedMotion.matches || event.pointerType === 'touch') return;
+          const card = event.target.closest('button[data-job]');
+          if (!card) return;
+          const bounds = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+          card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+        });
+        cards.addEventListener('pointerleave', () => {
+          cards.querySelectorAll('button[data-job]').forEach(card => {
+            card.style.removeProperty('--spot-x');
+            card.style.removeProperty('--spot-y');
+          });
+        });
+        if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+        const animations = new Set();
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            if (reducedMotion.matches) return;
+            const animation = entry.target.animate([
+              { opacity: 0, transform: 'translateY(18px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ], { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' });
+            animations.add(animation);
+            animation.onfinish = () => animations.delete(animation);
+          });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('#how-it-works > div:last-child > div').forEach(step => observer.observe(step));
+        reducedMotion.addEventListener('change', () => {
+          if (reducedMotion.matches) {
+            animations.forEach(animation => animation.cancel());
+            animations.clear();
+          }
+        });
+      })();
+    </script>
+
+    <style>
+      #main-content > div > section:first-of-type aside img { transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+      header nav[aria-label="Main navigation"] > a { position: relative; }
+      header nav[aria-label="Main navigation"] > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: #929E73; transform: scaleX(0); transform-origin: left; transition: transform 260ms ease; }
+      header nav[aria-label="Main navigation"] > a[aria-current="page"]::after, header nav[aria-label="Main navigation"] > a:hover::after, header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: scaleX(1); }
+      #main-content a.bg-\[\#244B3D\], #main-content button.bg-\[\#244B3D\]:not([role="tab"]) { position: relative; overflow: hidden; isolation: isolate; transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease; }
+      #main-content a.bg-\[\#244B3D\]::after, #main-content button.bg-\[\#244B3D\]:not([role="tab"])::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.16) 50%, transparent 75%); transform: translateX(-150%); }
+      #service-options:not(.hidden), #brief-service-options:not(.hidden) { transform-origin: top; animation: hobwell-unfold 220ms cubic-bezier(.22,1,.36,1) both; }
+      #builder[open] { animation: hobwell-dialog-in 280ms cubic-bezier(.22,1,.36,1) both; }
+      #builder[open]::backdrop { animation: hobwell-backdrop-in 280ms ease both; }
+      #guide-search-results:not(.hidden) { animation: hobwell-unfold 220ms ease both; }
+      #checklist label > span:first-of-type { transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease; }
+      #checklist input:checked + span { animation: hobwell-check-pop 260ms ease; }
+      @keyframes hobwell-unfold { from { opacity: 0; transform: translateY(-5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes hobwell-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes hobwell-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes hobwell-check-pop { 50% { transform: scale(1.15); } }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        #main-content > div > section:first-of-type aside:hover img { transform: scale(1.045); }
+        #main-content a.bg-\[\#244B3D\]:hover, #main-content button.bg-\[\#244B3D\]:not([role="tab"]):hover { transform: translateY(-2px); box-shadow: 0 9px 22px -12px #244B3D90; }
+        #main-content a.bg-\[\#244B3D\]:hover::after, #main-content button.bg-\[\#244B3D\]:not([role="tab"]):hover::after { transform: translateX(150%); transition: transform 700ms ease; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #main-content > div > section:first-of-type aside img, header nav[aria-label="Main navigation"] > a::after, #main-content a.bg-\[\#244B3D\], #main-content button.bg-\[\#244B3D\]:not([role="tab"]), #checklist label > span:first-of-type { transition: none; }
+        #service-options:not(.hidden), #brief-service-options:not(.hidden), #guide-search-results:not(.hidden), #builder[open], #builder[open]::backdrop, #checklist input:checked + span { animation: none; }
+      }
+    </style>
+    <script>
+      (() => {
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!Element.prototype.animate) return;
+        const running = new Set();
+        const reveal = (element, delay = 0) => {
+          if (!element || motion.matches) return;
+          const animation = element.animate([
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 700, delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+          running.add(animation);
+          animation.onfinish = () => running.delete(animation);
+          animation.oncancel = () => running.delete(animation);
+        };
+        document.querySelectorAll('#main-content > div > section:first-of-type > div:first-child > *').forEach((element, index) => reveal(element, index * 65));
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              observer.unobserve(entry.target);
+              reveal(entry.target);
+            });
+          }, { threshold: .12 });
+          document.querySelectorAll('section[aria-labelledby="example-title"], #safety, #how-it-works + section').forEach(element => observer.observe(element));
+        }
+        motion.addEventListener('change', () => {
+          if (motion.matches) {
+            running.forEach(animation => animation.cancel());
+            running.clear();
+          }
+        });
       })();
     </script>
   
