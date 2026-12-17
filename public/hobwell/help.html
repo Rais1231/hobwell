@@ -29,6 +29,15 @@
       Skip to main content
     </a>
 
+    <div class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#EEF1DF] sm:text-sm">
+      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D0E7A3]"></span>
+      <p>A little help. A clearer next step.</p>
+      <a href="#common-questions" class="hidden items-center gap-1.5 border-b border-white/40 sm:inline-flex">
+        Find an answer
+        <iconify-icon icon="solar:arrow-right-down-linear" width="14" aria-hidden="true"></iconify-icon>
+      </a>
+    </div>
+
     <header class="relative z-30 border-b border-[#E3E4DC] bg-[#FAF9F6]/95">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
         <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263e34]">
@@ -36,11 +45,11 @@
           hobwell
           <span class="text-[#8d9b66]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-7 text-base text-[#5F665B] xl:flex">
-          <a href="/#explore" class="transition hover:text-[#244B3D]">Explore the work</a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5F665B] lg:flex xl:gap-7 xl:text-base">
+          <a href="/#explore" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Explore</span><span class="hidden xl:inline">Explore the work</span></a>
           <a href="/#how-it-works" class="transition hover:text-[#244B3D]">How it works</a>
-          <a href="/#standards" class="transition hover:text-[#244B3D]">The standard</a>
-          <a href="/guides" class="transition hover:text-[#244B3D]">The guides</a>
+          <a href="/#standards" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Standard</span><span class="hidden xl:inline">The standard</span></a>
+          <a href="/guides" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Guides</span><span class="hidden xl:inline">The guides</span></a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
           <a href="/help" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
           <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
@@ -49,11 +58,11 @@
           Get in touch
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
         </a>
-        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] xl:hidden">
+        <button id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9DCD1] lg:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#E3E4DC] px-5 py-5 xl:hidden">
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden space-y-4 border-t border-[#E3E4DC] px-5 py-5 lg:hidden">
         <a href="/#explore" class="block">Explore the work</a>
         <a href="/#how-it-works" class="block">How it works</a>
         <a href="/#standards" class="block">The standard</a>
@@ -67,11 +76,11 @@
 
     <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-14 outline-none sm:px-8 lg:px-12">
       <div data-reveal="" class="flex flex-wrap items-center justify-between gap-4 py-7">
-        <a href="/#explore" class="group inline-flex items-center gap-2 text-sm text-[#818577] transition hover:text-[#244B3D]">
+        <a href="/#explore" class="group inline-flex items-center gap-2 text-sm text-[#667063] transition hover:text-[#244B3D]">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           Back to exploring
         </a>
-        <span class="rounded-full border border-[#E1E4DA] px-3 py-1.5 text-xs text-[#818577]">
+        <span class="rounded-full border border-[#E1E4DA] px-3 py-1.5 text-xs text-[#667063]">
           Hobwell / Help &amp; support
         </span>
       </div>
@@ -91,12 +100,12 @@
         </div>
 
         <div class="relative">
-          <div data-monogram="" class="-mt-9 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border-[5px] border-[#F3F5EE] bg-[#E2E8D4] text-2xl font-light tracking-tight text-[#7E8B67] shadow-sm hidden">
+          <div data-monogram="" class="-mt-9 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border-[5px] border-[#F3F5EE] bg-[#E2E8D4] text-2xl font-light tracking-tight text-[#607156] shadow-sm hidden">
             of
           </div>
           <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p class="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-[#87946A]">
+              <p class="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-[#607254]">
                 Hobwell / A little guidance
               </p>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -106,7 +115,7 @@
                   A clearer next step.
                 </h1>
               </div>
-              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#7B8272]">
+              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#657062]">
                 From your first look to sharing your experience. Straightforward
                 answers, a little guidance, and a clearer next step.
               </p>
@@ -129,14 +138,14 @@
                     <span class="absolute bottom-2 left-[3px] top-2 w-px bg-[#D5DDC8]"></span>
                     <div class="relative">
                       <span class="absolute -left-5 top-1 h-[7px] w-[7px] rounded-full bg-[#929E73]"></span>
-                      <p class="text-[10px] uppercase tracking-widest text-[#929B81]">
+                      <p class="text-[10px] uppercase tracking-widest text-[#60705E]">
                         01 / The work
                       </p>
                       <div class="mt-2 h-1 w-28 rounded-full bg-[#DDE2D4]"></div>
                     </div>
                     <div class="relative">
                       <span class="absolute -left-5 top-1 h-[7px] w-[7px] rounded-full bg-[#929E73]"></span>
-                      <p class="text-[10px] uppercase tracking-widest text-[#929B81]">
+                      <p class="text-[10px] uppercase tracking-widest text-[#60705E]">
                         02 / The experience
                       </p>
                       <div class="mt-2 h-1 w-36 rounded-full bg-[#DDE2D4]"></div>
@@ -162,7 +171,7 @@
         </div>
       </section>
 
-      <div data-reveal="" class="mt-6 flex items-start gap-3 rounded-xl border border-[#DDE2D4] bg-[#F0F3E9] px-5 py-4 text-sm leading-relaxed text-[#7B8272]">
+      <div data-reveal="" class="mt-6 flex items-start gap-3 rounded-xl border border-[#DDE2D4] bg-[#F0F3E9] px-5 py-4 text-sm leading-relaxed text-[#657062]">
         <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
         <p>
           <strong class="font-medium text-[#627259]">
@@ -180,25 +189,25 @@
               <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-base text-[#293E35] transition-colors">
                 Common questions
               </button>
-              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#8B9183] transition-colors hover:text-[#293E35]">
+              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#637063] transition-colors hover:text-[#293E35]">
                 About Hobwell
               </button>
               <span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute bottom-[-1px] left-0 h-px bg-[#244B3D] transition-all duration-500 motion-reduce:transition-none"></span>
             </div>
-            <span class="hidden text-xs text-[#949988] sm:block">
+            <span class="hidden text-xs text-[#616F61] sm:block">
               A little clarity goes a long way
             </span>
           </div>
 
           <section id="record-panel" role="tabpanel" aria-labelledby="record-tab" class="outline-none" tabindex="0">
             <div data-reveal="" class="pb-6 pt-8">
-              <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#929B81]">
+              <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#60705E]">
                 Start here
               </p>
               <h2 class="mt-3 text-3xl font-normal leading-tight tracking-tight sm:text-4xl">
                 Good questions. Clear answers.
               </h2>
-              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#7B8272]">
+              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#657062]">
                 The essentials, all in one place. Search a question or choose a
                 topic to find your next step.
               </p>
@@ -224,9 +233,9 @@
               </label>
               <div class="relative">
                 <i data-lucide="search" class="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#929E73]"></i>
-                <input id="help-search" type="search" placeholder="Try “evidence”, “privacy” or “business response”" aria-controls="experience-list" class="w-full rounded-xl border border-[#DCE1D1] bg-white py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#A0A593] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]" oninput="const terms=this.value.trim().toLowerCase().split(/\s+/);let count=0;document.querySelectorAll('#experience-list details').forEach(item=&gt;{const match=terms.every(term=&gt;item.textContent.toLowerCase().includes(term));item.hidden=!match;if(match)count++;});document.getElementById('help-search-status').textContent=count ? count+' answers available' : 'No matching answers. Try a different word, or use the support section below.';">
+                <input id="help-search" type="search" placeholder="Try “evidence”, “privacy” or “business response”" aria-controls="experience-list" class="w-full rounded-xl border border-[#DCE1D1] bg-white py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#616F62] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]" oninput="const terms=this.value.trim().toLowerCase().split(/\s+/);let count=0;document.querySelectorAll('#experience-list details').forEach(item=&gt;{const match=terms.every(term=&gt;item.textContent.toLowerCase().includes(term));item.hidden=!match;if(match)count++;});document.getElementById('help-search-status').textContent=count ? count+' answers available' : 'No matching answers. Try a different word, or use the support section below.';">
               </div>
-              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#8B937E]">
+              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#637160]">
                 6 answers available
               </p>
             </div>
@@ -234,13 +243,13 @@
             <div id="experience-list" class="space-y-5">
               <div class="overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white shadow-[0_8px_32px_-24px_#59674840]">
                 <details id="help-records" open="" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg text-[#293E35] [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#87946A]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg text-[#293E35] [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
                     What makes a work record different?
                     <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#7B8272]">
+                  <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#657062]">
                     A work record brings together a customer’s firsthand
                     experience, the business’s response and what happened next.
                     Rather than reducing everything to a star rating, it keeps
@@ -249,13 +258,13 @@
                   </p>
                 </details>
                 <details id="help-sharing" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#87946A]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
                     What should I include in my experience?
                     <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#7B8272]">
+                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
                     Describe the work you agreed, what actually happened and
                     where things stand now. Keep it specific and in your own
                     words. If something was put right, include that too. Leave
@@ -264,13 +273,13 @@
                   </p>
                 </details>
                 <details id="help-evidence" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#87946A]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
                     What does “evidence described” mean?
                     <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#7B8272]">
+                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
                     In this illustrative version, an account may describe a
                     quote, invoice or follow-up message. It does not mean
                     documents have been uploaded or independently verified. Open
@@ -279,13 +288,13 @@
                   </p>
                 </details>
                 <details id="help-responses" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#87946A]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
                     Can a business share its side of the story?
                     <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#7B8272]">
+                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
                     A useful record leaves room for a business response,
                     clarification and follow-up. The example records show these
                     alongside the customer’s account, so you can understand both
@@ -293,26 +302,26 @@
                   </p>
                 </details>
                 <details id="help-resolution" class="group scroll-mt-6 border-b border-[#E8EBE1] p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#87946A]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
                     Does resolving a problem remove it from the record?
                     <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#7B8272]">
+                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
                     No. The original experience and the resolution belong
                     together. Showing what happened next adds important context
                     without erasing what happened before.
                   </p>
                 </details>
                 <details id="help-privacy" class="group scroll-mt-6 p-5 sm:p-6">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#87946A]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg [&amp;::-webkit-details-marker]:hidden transition-colors duration-200 hover:text-[#607254]">
                     Is anything I write here published?
                     <span class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p class="mt-3 text-base leading-relaxed text-[#7B8272]">
+                  <p class="mt-3 text-base leading-relaxed text-[#657062]">
                     No. This is an illustrative interface, not a live publishing
                     service. The experience editor saves private drafts in your
                     current browser tab for the session, where storage is
@@ -325,7 +334,7 @@
 
               <div class="flex items-center gap-3 px-1 pt-3">
                 <span class="h-px flex-1 bg-[#DDE2D4]"></span>
-                <p class="text-xs uppercase tracking-widest text-[#929B81]">
+                <p class="text-xs uppercase tracking-widest text-[#60705E]">
                   A work record, in practice
                 </p>
                 <span class="h-px flex-1 bg-[#DDE2D4]"></span>
@@ -333,36 +342,36 @@
               <article data-reveal="" data-experience="promise" data-hover-card="" class="relative isolate overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white p-6 transition-[border-color,box-shadow] duration-500 hover:border-[#B7C3A4] hover:shadow-[0_16px_45px_-32px_#59674870] sm:p-7">
                 <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
                 <div class="flex items-center justify-between gap-3">
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#778A61]">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2E5] px-2.5 py-1.5 text-xs text-[#5D7253]">
                     <i data-lucide="badge-check" class="h-3.5 w-3.5"></i>
                     Promise kept
                   </span>
-                  <time datetime="2026-05-28" class="text-xs text-[#969C8D]">
+                  <time datetime="2026-05-28" class="text-xs text-[#627164]">
                     28 May
                   </time>
                 </div>
                 <h3 class="mt-5 text-2xl font-normal leading-snug tracking-tight sm:text-3xl">
                   “A clear quote. No surprises at the end.”
                 </h3>
-                <p class="mt-4 text-lg leading-relaxed text-[#7B8272]">
+                <p class="mt-4 text-lg leading-relaxed text-[#657062]">
                   Built-in shelving for an awkward alcove. The materials and
                   timing were explained upfront, and the final invoice matched
                   what we agreed.
                 </p>
-                <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-[#969C8D]">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F2E9] text-xs text-[#87946A]">
+                <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-[#627164]">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F2E9] text-xs text-[#607254]">
                     AM
                   </span>
                   <span>Customer account: A. M.</span>
                   <span class="ml-auto">Redland, Bristol</span>
                 </div>
                 <div class="mt-5 border-t border-[#E8EBE1] pt-4">
-                  <button data-evidence="second" aria-expanded="false" aria-controls="evidence-second" class="group inline-flex items-center gap-2 text-sm text-[#899579] transition hover:text-[#3F5E43]">
+                  <button data-evidence="second" aria-expanded="false" aria-controls="evidence-second" class="group inline-flex items-center gap-2 text-sm text-[#5F705C] transition hover:text-[#3F5E43]">
                     <i data-lucide="paperclip" class="h-4 w-4"></i>
                     Agreed quote &amp; final invoice described
                     <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
                   </button>
-                  <div id="evidence-second" hidden="" class="mt-3 rounded-xl border border-[#E4E7DD] bg-[#F8F9F4] p-4 text-sm leading-relaxed text-[#7B8272]">
+                  <div id="evidence-second" hidden="" class="mt-3 rounded-xl border border-[#E4E7DD] bg-[#F8F9F4] p-4 text-sm leading-relaxed text-[#657062]">
                     This illustrative account describes a written quote setting
                     out the materials, scope and price, followed by an invoice
                     for the same amount. No actual documents have been uploaded
@@ -372,7 +381,7 @@
               </article>
             </div>
 
-            <p class="mt-5 flex items-start gap-2.5 text-sm leading-relaxed text-[#9A9F91]">
+            <p class="mt-5 flex items-start gap-2.5 text-sm leading-relaxed text-[#627064]">
               <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
               This help page explains the illustrative Hobwell experience. Live
               publishing and dispute resolution are not available.
@@ -380,14 +389,14 @@
           </section>
 
           <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-8 outline-none">
-            <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#929B81]">
+            <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#60705E]">
               <span class="h-px w-5 bg-[#929E73]"></span>
               Behind the work
             </p>
             <h2 class="mt-3 text-3xl font-normal tracking-tight">
               A clearer picture of good work.
             </h2>
-            <p class="mt-4 text-lg leading-relaxed text-[#7B8272]">
+            <p class="mt-4 text-lg leading-relaxed text-[#657062]">
               Hobwell explores a more thoughtful way to share customer
               experiences. Work records bring together what was agreed, what
               happened, and the follow-through — without reducing the whole
@@ -395,19 +404,19 @@
             </p>
             <div class="mt-7 grid gap-4 sm:grid-cols-2">
               <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
-                <i data-lucide="hammer" class="h-6 w-6 text-[#87946A]"></i>
+                <i data-lucide="hammer" class="h-6 w-6 text-[#607254]"></i>
                 <h3 class="mt-4 text-lg font-medium">Details over ratings</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#7B8272]">
+                <p class="mt-2 text-base leading-relaxed text-[#657062]">
                   Specific, firsthand accounts help people understand an
                   experience in context.
                 </p>
               </div>
               <div class="rounded-2xl border border-[#DFE3D5] bg-[#F1F3EA] p-6">
-                <i data-lucide="map-pin" class="h-6 w-6 text-[#87946A]"></i>
+                <i data-lucide="map-pin" class="h-6 w-6 text-[#607254]"></i>
                 <h3 class="mt-4 text-lg font-medium">
                   An illustrative concept
                 </h3>
-                <p class="mt-2 text-base leading-relaxed text-[#7B8272]">
+                <p class="mt-2 text-base leading-relaxed text-[#657062]">
                   The businesses, events and evidence descriptions shown in this
                   demo are examples, not verified records.
                 </p>
@@ -418,11 +427,11 @@
 
         <aside class="space-y-5 lg:sticky lg:top-7">
           <nav aria-label="Help topics" class="rounded-2xl border border-[#DDE2D4] bg-[#F0F3E9] p-6 shadow-[0_8px_32px_-24px_#59674840]">
-            <p class="text-xs uppercase tracking-widest text-[#87946A]">
+            <p class="text-xs uppercase tracking-widest text-[#607254]">
               A little guidance
             </p>
             <h2 class="mt-3 text-xl font-normal">Find your way</h2>
-            <div class="mt-5 space-y-1 text-sm text-[#7E8971]">
+            <div class="mt-5 space-y-1 text-sm text-[#62715D]">
               <a href="#common-questions" class="flex items-center gap-3 rounded-lg bg-[#E2E8D4] px-3 py-3 text-[#40523A]">
                 <i data-lucide="circle-help" class="h-4 w-4"></i>
                 Common questions
@@ -444,13 +453,13 @@
 
           <section data-reveal="" data-hover-card="" class="group relative isolate overflow-hidden rounded-2xl border border-[#DDE2D4] bg-white p-6 transition-shadow duration-500 hover:shadow-[0_16px_40px_-28px_#59674860]">
             <div data-spotlight="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"></div>
-            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0F3E9] text-[#8A9B73]">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E7257]">
               <i data-lucide="message-circle-plus" class="h-5 w-5 transition-transform duration-500 group-hover:-rotate-12 motion-reduce:transform-none"></i>
             </span>
             <h2 class="mt-5 text-2xl font-normal tracking-tight">
               Your experience adds context.
             </h2>
-            <p class="mt-3 text-base leading-relaxed text-[#838B77]">
+            <p class="mt-3 text-base leading-relaxed text-[#637160]">
               A kept promise. A problem put right. Tell the next person what
               happened.
             </p>
@@ -459,22 +468,22 @@
               <i data-lucide="plus" class="h-4 w-4"></i>
               <span data-shine-layer="" aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/15 to-transparent"></span>
             </a>
-            <p class="mt-3 text-xs text-[#9A9F91]">
+            <p class="mt-3 text-xs text-[#627064]">
               Your words. The whole picture.
             </p>
           </section>
 
           <div data-reveal="" class="flex items-start gap-3 px-1">
-            <i data-lucide="shield-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#9BA78A]"></i>
+            <i data-lucide="shield-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#5E705D]"></i>
             <div>
-              <h3 class="text-base font-normal text-[#7B876C]">
+              <h3 class="text-base font-normal text-[#62715B]">
                 Fairness is part of the record.
               </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#9A9F91]">
+              <p class="mt-2 text-sm leading-relaxed text-[#627064]">
                 A useful record leaves room for context, a business response,
                 and what happened next.
               </p>
-              <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#7B876C] hover:text-[#244B3D]">
+              <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#62715B] hover:text-[#244B3D]">
                 How records should work
                 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
               </button>
@@ -486,23 +495,23 @@
       <section id="how-it-works" data-reveal="" class="mt-14 scroll-mt-8 border-t border-[#E1E5D8] py-10 sm:mt-16">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p class="text-xs uppercase tracking-widest text-[#87946A]">
+            <p class="text-xs uppercase tracking-widest text-[#607254]">
               A record, not just a reaction
             </p>
             <h2 class="mt-3 text-3xl font-normal tracking-tight">
               A few details make the difference.
             </h2>
           </div>
-          <p class="max-w-xs text-base leading-relaxed text-[#8A927C]">
+          <p class="max-w-xs text-base leading-relaxed text-[#62705F]">
             Honest, specific and in your own words. That’s a useful place to
             start.
           </p>
         </div>
         <div class="mt-8 grid gap-7 sm:grid-cols-3">
           <div data-step="" class="border-t border-[#DFE4D5] pt-5">
-            <span class="text-sm text-[#9BA689]">01 / The work</span>
+            <span class="text-sm text-[#5E705D]">01 / The work</span>
             <h3 class="mt-3 text-lg font-normal">What did you agree?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#858D78]">
+            <p class="mt-2 text-base leading-relaxed text-[#637160]">
               The job, the expectations and the details that mattered to you.
             </p>
             <details data-step-tip="" class="group mt-4 text-sm text-[#627259]">
@@ -512,16 +521,16 @@
                   +
                 </span>
               </summary>
-              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#858D78]">
+              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#637160]">
                 Try: “We agreed on…” Include the scope, timing or price that
                 mattered to you.
               </p>
             </details>
           </div>
           <div data-step="" class="border-t border-[#DFE4D5] pt-5">
-            <span class="text-sm text-[#9BA689]">02 / The experience</span>
+            <span class="text-sm text-[#5E705D]">02 / The experience</span>
             <h3 class="mt-3 text-lg font-normal">What actually happened?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#858D78]">
+            <p class="mt-2 text-base leading-relaxed text-[#637160]">
               Be specific. Describe what you experienced rather than guessing
               why.
             </p>
@@ -532,16 +541,16 @@
                   +
                 </span>
               </summary>
-              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#858D78]">
+              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#637160]">
                 Try: “What stood out was…” Choose one specific moment and
                 explain what happened.
               </p>
             </details>
           </div>
           <div data-step="" class="border-t border-[#DFE4D5] pt-5">
-            <span class="text-sm text-[#9BA689]">03 / The follow-through</span>
+            <span class="text-sm text-[#5E705D]">03 / The follow-through</span>
             <h3 class="mt-3 text-lg font-normal">Where do things stand?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#858D78]">
+            <p class="mt-2 text-base leading-relaxed text-[#637160]">
               The response and resolution belong in the story, too.
             </p>
             <details data-step-tip="" class="group mt-4 text-sm text-[#627259]">
@@ -551,7 +560,7 @@
                   +
                 </span>
               </summary>
-              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#858D78]">
+              <p class="mt-2 border-l border-[#CBD5BD] pl-3 leading-relaxed text-[#637160]">
                 Try: “Since then…” Describe any response, what was put right, or
                 what is still unresolved.
               </p>
@@ -565,7 +574,7 @@
               →
             </span>
           </a>
-          <span class="text-xs text-[#8A927C]">
+          <span class="text-xs text-[#62705F]">
             A private draft. Nothing is published or sent.
           </span>
         </div>
@@ -573,7 +582,7 @@
 
       <section id="contact-support" class="mt-3 scroll-mt-8 rounded-2xl border border-[#244B3D] bg-[#244B3D] p-7 sm:p-9 lg:p-12 relative overflow-hidden" data-reveal="">
         <div class="flex items-start gap-4">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAFBF6] text-[#87946A]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAFBF6] text-[#607254]">
             <i data-lucide="message-circle" class="h-5 w-5"></i>
           </span>
           <div>
@@ -596,7 +605,7 @@
         <label for="support-question" class="mb-2 mt-6 block text-sm text-[#FAF9F6]">
           Your question
         </label>
-        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" class="w-full rounded-xl border border-[#D5DDC8] bg-[#FAFBF6] p-4 text-base outline-none placeholder:text-[#A0A593] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]" aria-describedby="support-character-count"></textarea>
+        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" class="w-full rounded-xl border border-[#D5DDC8] bg-[#FAFBF6] p-4 text-base outline-none placeholder:text-[#616F62] focus:border-[#8D9E72] focus:ring-2 focus:ring-[#E0E8D1]" aria-describedby="support-character-count"></textarea>
         <p class="mt-2 text-xs text-[#DDE2D4]">
           For your own reference only. Copy your note before leaving this page.
         </p>
@@ -626,15 +635,15 @@
           hobwell
           <span class="text-[#8d9b66]">.</span>
         </a>
-        <p class="text-sm text-[#878D7C]">
+        <p class="text-sm text-[#647162]">
           A little detail. A lot less hassle.
         </p>
-        <p class="text-xs text-[#969B8C]">
+        <p class="text-xs text-[#627064]">
           Illustrative concept ·
           <span id="year"></span>
           Hobwell
         </p>
-        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#878D7C] hover:text-[#244B3D]">
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#647162] hover:text-[#244B3D]">
           Back to top
           <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
         </a>
@@ -645,7 +654,7 @@
 
     <dialog id="fairness-dialog" aria-labelledby="fairness-title" class="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[#DDE3D2] bg-[#FAF9F6] p-6 text-[#293E35] shadow-2xl backdrop:bg-[#1C342B]/50 backdrop:backdrop-blur-sm sm:p-8">
       <div class="flex items-start justify-between gap-4">
-        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#EBF0DF] text-[#87946A]">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#EBF0DF] text-[#607254]">
           <i data-lucide="shield-check" class="h-6 w-6"></i>
         </span>
         <button id="close-fairness" aria-label="Close" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE1D3] hover:bg-[#EEF2E5]">
@@ -655,26 +664,26 @@
       <h2 id="fairness-title" class="mt-5 text-3xl font-normal tracking-tight">
         Room for the whole story.
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-[#7B8272]">
+      <p class="mt-4 text-base leading-relaxed text-[#657062]">
         A useful work record should distinguish firsthand accounts, supporting
         information, and business responses. A resolution adds context; it
         should not erase the original experience.
       </p>
-      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#7B8272]">
+      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#657062]">
         <li class="flex gap-3">
-          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#87946A]"></i>
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#607254]"></i>
           Describe your own experience honestly and specifically.
         </li>
         <li class="flex gap-3">
-          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#87946A]"></i>
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#607254]"></i>
           Leave room for a response, correction and follow-up.
         </li>
         <li class="flex gap-3">
-          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#87946A]"></i>
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#607254]"></i>
           Protect personal information and avoid unsupported allegations.
         </li>
       </ul>
-      <p class="mt-6 border-t border-[#E1E5D8] pt-4 text-sm leading-relaxed text-[#969E8B]">
+      <p class="mt-6 border-t border-[#E1E5D8] pt-4 text-sm leading-relaxed text-[#607061]">
         This is an illustrative interface, not a live publishing or
         dispute-resolution service.
       </p>
@@ -807,7 +816,7 @@
           tab.setAttribute('aria-selected', String(active));
           tab.tabIndex = active ? 0 : -1;
           tab.classList.toggle('text-[#293E35]', active);
-          tab.classList.toggle('text-[#8B9183]', !active);
+          tab.classList.toggle('text-[#637063]', !active);
           const panel = $(tab.getAttribute('aria-controls'));
           panel.hidden = !active;
           if (active) reveal(panel);
@@ -841,7 +850,7 @@
             chip.classList.toggle('text-white', active);
             chip.classList.toggle('bg-transparent', !active);
             chip.classList.toggle('border-[#DDE2D5]', !active);
-            chip.classList.toggle('text-[#7B8272]', !active);
+            chip.classList.toggle('text-[#657062]', !active);
           });
           document.querySelectorAll('[data-experience]').forEach((card, index) => {
             const visible = button.dataset.filter === 'all' || button.dataset.filter === card.dataset.experience;
