@@ -18,3 +18,6 @@ header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: s
 @media (prefers-reduced-motion: reduce) {
   header nav[aria-label="Main navigation"] > a::after { transition: none; }
 }
+
+/* Form fields flagged by validation get a visible warm border so the message has something to point at. */
+[aria-invalid="true"] { border-color: #866941 !important; box-shadow: 0 0 0 2px #86694133; }

@@ -502,7 +502,7 @@
             : raw > tier.cap ? `The ${money(tier.cap)} cap applies (${percent} would be ${money(raw)}).`
             : `${percent} of the job total.`;
         };
-        ['calc-type', 'calc-value', 'calc-repeat'].forEach(id => $(id).addEventListener('input', calculate));
+        ['calc-type', 'calc-value', 'calc-repeat'].forEach(id => ['input', 'change'].forEach(type => $(id).addEventListener(type, calculate)));
         $('fee-calculator').addEventListener('submit', event => event.preventDefault());
         calculate();
 
@@ -523,9 +523,14 @@
         document.querySelectorAll('#join-form, #book-form').forEach(form => form.addEventListener('submit', event => {
           event.preventDefault();
           const status = form.querySelector('[data-form-status]');
+          form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
           const invalid = [...form.elements].find(field => field.willValidate && !field.checkValidity());
           if (invalid) {
-            status.textContent = invalid.type === 'checkbox' ? 'Please tick the required boxes to continue.' : 'Please complete the highlighted field to continue.';
+            const label = invalid.labels?.[0]?.textContent.trim().replace(/\s+/g, ' ') || 'this field';
+            status.textContent = invalid.type === 'checkbox' ? 'Please tick the required boxes to continue.'
+              : invalid.validity.typeMismatch ? `Please enter a valid ${label.toLowerCase()}.`
+              : `Please complete “${label}” to continue.`;
+            invalid.setAttribute('aria-invalid', 'true');
             invalid.focus();
             return;
           }
