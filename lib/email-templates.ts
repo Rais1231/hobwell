@@ -26,6 +26,7 @@ type Block =
   | { type: 'fallback-link'; href: string }
   | { type: 'list'; items: { title: string; text: string; href: string; cta: string }[] }
   | { type: 'note'; text: string }
+  | { type: 'link-line'; text: string; label: string; href: string }
 
 function renderBlock(block: Block): { html: string; text: string } {
   switch (block.type) {
@@ -58,6 +59,11 @@ function renderBlock(block: Block): { html: string; text: string } {
           )
           .join('')}</table>`,
         text: block.items.map(item => `• ${item.title}. ${item.text}\n  ${item.href}`).join('\n\n'),
+      }
+    case 'link-line':
+      return {
+        html: `<p style="margin:0 0 22px;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.muted};">${esc(block.text)} <a href="${esc(block.href)}" style="color:${C.deep};text-decoration:underline;text-decoration-color:${C.sage};text-underline-offset:4px;">${esc(block.label)}&nbsp;&rarr;</a></p>`,
+        text: `${block.text} ${block.label}: ${block.href}`,
       }
     case 'note':
       return {
@@ -127,6 +133,7 @@ export function welcomeEmail(user: { name: string }, link: (path: string) => str
           { title: 'Find your saved companies', text: 'Everything you save is waiting in your account, with its latest verdict.', href: link('/account'), cta: 'Go to your account' },
         ],
       },
+      { type: 'link-line', text: 'New to Hobwell?', label: 'Read our two-minute introduction', href: link('/about') },
     ],
     reason: 'You’re getting this because you created a Hobwell account.',
     siteUrl: link('/'),
