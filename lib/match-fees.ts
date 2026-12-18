@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, desc, eq, inArray, lt, or } from 'drizzle-orm'
+import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
 import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { matchFee, tradeBilling, user } from '@/lib/db/schema'
@@ -27,21 +27,30 @@ const fail = (reason: string, message?: string) => ({ ok: false as const, reason
 
 const STALE_MS = 2 * 60_000
 
+/** True when the site is charging real money (live Stripe keys). */
+export const liveMode = () => !stripeTestMode()
+
+/**
+ * A person's Stripe customer and card, but only if they were saved in the mode the site is running in.
+ * Cards saved with test keys can't be charged with live keys, so after switching they count as no card.
+ */
 export async function getBilling(userId: string) {
   const [row] = await db.select().from(tradeBilling).where(eq(tradeBilling.userId, userId)).limit(1)
-  return row ?? null
+  return row && row.livemode === liveMode() ? row : null
 }
 
 async function ensureCustomer(client: Stripe, userId: string) {
   const existing = await getBilling(userId)
   if (existing) return existing
   const [person] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, userId)).limit(1)
-  // The same key for the same person, so a retried request can't create a second customer.
+  // The same key for the same person and mode, so a retried request can't create a second customer.
   const customer = await client.customers.create(
     { email: person?.email, name: person?.name, metadata: { userId } },
-    { idempotencyKey: `hobwell-customer:${userId}` },
+    { idempotencyKey: `hobwell-customer:${userId}:${liveMode() ? 'live' : 'test'}` },
   )
-  await db.insert(tradeBilling).values({ userId, stripeCustomerId: customer.id, livemode: customer.livemode }).onConflictDoNothing()
+  // Replaces a customer left over from the other mode, along with its card.
+  const fresh = { stripeCustomerId: customer.id, livemode: customer.livemode, paymentMethodId: null, cardBrand: null, cardLast4: null, cardExp: null, updatedAt: new Date() }
+  await db.insert(tradeBilling).values({ userId, ...fresh }).onConflictDoUpdate({ target: tradeBilling.userId, set: fresh, setWhere: sql`${tradeBilling.livemode} <> ${customer.livemode}` })
   return (await getBilling(userId))!
 }
 

@@ -6,7 +6,7 @@ import { db } from '@/lib/db'
 import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail } from '@/lib/email-templates'
-import { bandForJobTotal, chargeMatchFee, refundMatchFee } from '@/lib/match-fees'
+import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
 import { redactContacts } from '@/lib/redact'
 
 type Result<T> = { ok: true; value: T } | { ok: false; reason: string }
@@ -46,7 +46,7 @@ export async function readiness(userId: string) {
   if (!account) return null
   const [credentials, [billing]] = await Promise.all([
     db.select().from(tradeCredential).where(eq(tradeCredential.userId, userId)),
-    db.select({ card: tradeBilling.paymentMethodId }).from(tradeBilling).where(eq(tradeBilling.userId, userId)).limit(1),
+    db.select({ card: tradeBilling.paymentMethodId }).from(tradeBilling).where(and(eq(tradeBilling.userId, userId), eq(tradeBilling.livemode, liveMode()))).limit(1),
   ])
   const verified = verifiedTypes(credentials)
   const missing: string[] = []
@@ -106,7 +106,14 @@ async function qualifiedTrades(service: string, outward: string, requirements: C
     .select({ userId: tradeAccount.userId, pausedUntil: tradeAccount.pausedUntil, phone: tradeAccount.phone })
     .from(tradeAccount)
     .innerJoin(tradeBilling, eq(tradeBilling.userId, tradeAccount.userId))
-    .where(and(arrayContains(tradeAccount.services, [service]), arrayContains(tradeAccount.areas, [outward]), sql`${tradeBilling.paymentMethodId} is not null`))
+    .where(
+      and(
+        arrayContains(tradeAccount.services, [service]),
+        arrayContains(tradeAccount.areas, [outward]),
+        sql`${tradeBilling.paymentMethodId} is not null`,
+        eq(tradeBilling.livemode, liveMode()),
+      ),
+    )
   const available = candidates.filter(c => c.phone && (!c.pausedUntil || c.pausedUntil.getTime() < Date.now()))
   if (!available.length) return []
 
