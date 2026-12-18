@@ -62,5 +62,33 @@ body > [data-site-banner] { view-transition-name: site-banner; }
   #mobile-menu a:hover { transform: none; }
 }
 
+/* A fine paper grain on the deep green panels and the top banner: a tiny SVG noise drawn by the browser,
+   with no file to download and no ongoing work once it's painted. */
+[data-site-banner],
+[class~="bg-[#244B3D]"]:is([class~="rounded-2xl"], [class~="rounded-3xl"]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Scroll effects, in plain CSS with no script: sections rise gently into place as they come into view,
+   and photos drift slightly inside their frames. Browsers without scroll-driven animations simply show the page as it is. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    main section:not([data-reveal], [data-reveal] section, section section, [hidden]) {
+      animation: hobwell-rise linear both;
+      animation-timeline: view();
+      /* A fixed distance, so tall sections settle as quickly as short ones. */
+      animation-range: entry 0px entry 220px;
+    }
+    img[data-depth] {
+      animation: hobwell-depth linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes hobwell-rise { from { opacity: 0.001; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hobwell-depth { from { translate: 0 -3%; scale: 1.08; } to { translate: 0 3%; scale: 1.08; } }
+
 /* Form fields flagged by validation get a visible warm border so the message has something to point at. */
 [aria-invalid="true"] { border-color: #866941 !important; box-shadow: 0 0 0 2px #86694133; }
