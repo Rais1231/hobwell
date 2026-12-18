@@ -1,0 +1,526 @@
+import 'server-only'
+import { randomBytes } from 'node:crypto'
+import { and, arrayContains, desc, eq, gte, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
+import { BASE_CREDENTIALS, CREDENTIALS, SERVICES, type CredentialType, outwardCode, requirementsFor } from '@/lib/credentials'
+import { db } from '@/lib/db'
+import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
+import { sendEmail } from '@/lib/email'
+import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail } from '@/lib/email-templates'
+import { bandForJobTotal, chargeMatchFee, refundMatchFee } from '@/lib/match-fees'
+import { redactContacts } from '@/lib/redact'
+
+type Result<T> = { ok: true; value: T } | { ok: false; reason: string }
+const fail = (reason: string) => ({ ok: false as const, reason })
+
+const MAX_MATCHES = 3
+const NO_REPLY_AFTER_DAYS = 7
+const NO_REPLY_UNTIL_DAYS = 30
+const FOLLOW_UP_AFTER_DAYS = 3
+const DAY = 86_400_000
+const today = () => new Date().toISOString().slice(0, 10)
+
+// ---------- Credentials ----------
+
+type CredentialRow = typeof tradeCredential.$inferSelect
+
+/** "verified" only when the team has checked it and it hasn't expired. */
+export function credentialState(row: CredentialRow) {
+  if (row.status !== 'verified') return row.status
+  if (row.expiresOn && row.expiresOn < today()) return 'expired'
+  return 'verified'
+}
+
+const verifiedTypes = (rows: CredentialRow[]) => new Set(rows.filter(row => credentialState(row) === 'verified').map(row => row.type as CredentialType))
+
+/** Staff are listed by email in HOBWELL_STAFF_EMAILS, and must have confirmed that email. */
+export async function isStaff(userId: string) {
+  const allowed = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
+  if (!allowed.length) return false
+  const [person] = await db.select({ email: user.email, verified: user.emailVerified }).from(user).where(eq(user.id, userId)).limit(1)
+  return Boolean(person?.verified && allowed.includes(person.email.toLowerCase()))
+}
+
+/** What a trade account still needs before jobs can be sent to it. */
+export async function readiness(userId: string) {
+  const [account] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
+  if (!account) return null
+  const [credentials, [billing]] = await Promise.all([
+    db.select().from(tradeCredential).where(eq(tradeCredential.userId, userId)),
+    db.select({ card: tradeBilling.paymentMethodId }).from(tradeBilling).where(eq(tradeBilling.userId, userId)).limit(1),
+  ])
+  const verified = verifiedTypes(credentials)
+  const missing: string[] = []
+  if (!account.phone) missing.push('phone')
+  if (!account.areas.length) missing.push('areas')
+  if (!account.services.length) missing.push('services')
+  if (!billing?.card) missing.push('card')
+  for (const type of BASE_CREDENTIALS) if (!verified.has(type)) missing.push(type)
+  return { account, credentials, verified, missing, ready: missing.length === 0 }
+}
+
+// ---------- Briefs ----------
+
+const PHONE = /^(?:\+44|0)\d{9,10}$/
+const clean = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, max) : '')
+
+export type BriefInput = {
+  service: string
+  title: string
+  job: string
+  scope: string
+  access: string
+  timing: string
+  location: string
+  address: string
+  phone: string
+  range: [number, number] | null
+}
+
+export function parseBrief(body: Record<string, unknown>): Result<BriefInput> {
+  const service = clean(body.service, 60)
+  if (!(SERVICES as readonly string[]).includes(service)) return fail('bad-service')
+  const title = clean(body.title, 120)
+  if (title.length < 3) return fail('bad-title')
+  const job = clean(body.job, 2000)
+  if (job.length < 10) return fail('bad-job')
+  const location = clean(body.location, 120)
+  if (!outwardCode(location)) return fail('bad-location')
+  const phone = clean(body.phone, 30).replace(/[\s()-]/g, '')
+  if (!PHONE.test(phone)) return fail('bad-phone')
+  let range: [number, number] | null = null
+  if (Array.isArray(body.range) && body.range.length === 2) {
+    const [low, high] = body.range.map(Number)
+    if (Number.isInteger(low) && Number.isInteger(high) && low > 0 && high >= low && high <= 1_000_000) range = [low, high]
+  }
+  return {
+    ok: true,
+    value: { service, title, job, scope: clean(body.scope, 2000), access: clean(body.access, 1000), timing: clean(body.timing, 60), location, address: clean(body.address, 200), phone, range },
+  }
+}
+
+const newRef = () => 'HB-' + randomBytes(5).toString('base64url').replace(/[-_]/g, '').toUpperCase().slice(0, 6).padEnd(6, '7')
+
+/** Up to three qualified, available trades for a brief, spreading work fairly between them. */
+async function qualifiedTrades(service: string, outward: string, requirements: CredentialType[]) {
+  const candidates = await db
+    .select({ userId: tradeAccount.userId, pausedUntil: tradeAccount.pausedUntil, phone: tradeAccount.phone })
+    .from(tradeAccount)
+    .innerJoin(tradeBilling, eq(tradeBilling.userId, tradeAccount.userId))
+    .where(and(arrayContains(tradeAccount.services, [service]), arrayContains(tradeAccount.areas, [outward]), sql`${tradeBilling.paymentMethodId} is not null`))
+  const available = candidates.filter(c => c.phone && (!c.pausedUntil || c.pausedUntil.getTime() < Date.now()))
+  if (!available.length) return []
+
+  const ids = available.map(c => c.userId)
+  const credentials = await db.select().from(tradeCredential).where(inArray(tradeCredential.userId, ids))
+  const needed = [...BASE_CREDENTIALS, ...requirements]
+  const qualified = ids.filter(id => {
+    const verified = verifiedTypes(credentials.filter(row => row.userId === id))
+    return needed.every(type => verified.has(type))
+  })
+  if (!qualified.length) return []
+
+  const recent = await db
+    .select({ userId: briefMatch.tradeUserId, count: sql<number>`count(*)::int` })
+    .from(briefMatch)
+    .where(and(inArray(briefMatch.tradeUserId, qualified), gte(briefMatch.createdAt, new Date(Date.now() - 14 * DAY))))
+    .groupBy(briefMatch.tradeUserId)
+  const load = new Map(recent.map(r => [r.userId, r.count]))
+  return qualified
+    .map(id => ({ id, load: load.get(id) ?? 0, tie: Math.random() }))
+    .sort((a, b) => a.load - b.load || a.tie - b.tie)
+    .slice(0, MAX_MATCHES)
+    .map(t => t.id)
+}
+
+/** Saves a customer's brief and sends it to qualified trades nearby. */
+export async function createBrief(userId: string, input: BriefInput, link: (path: string) => string) {
+  const outward = outwardCode(input.location)!
+  const requirements = requirementsFor(input.service, [input.title, input.job, input.scope].join(' '))
+  let brief: typeof jobBrief.$inferSelect | undefined
+  for (let attempt = 0; attempt < 4 && !brief; attempt++) {
+    ;[brief] = await db
+      .insert(jobBrief)
+      .values({
+        ref: newRef(),
+        userId,
+        service: input.service,
+        title: input.title,
+        job: input.job,
+        scope: input.scope || null,
+        access: input.access || null,
+        timing: input.timing || null,
+        location: input.location,
+        outward,
+        address: input.address || null,
+        phone: input.phone,
+        rangeLow: input.range?.[0] ?? null,
+        rangeHigh: input.range?.[1] ?? null,
+        requirements,
+      })
+      .onConflictDoNothing()
+      .returning()
+  }
+  if (!brief) throw new Error('Could not create a brief reference')
+
+  const trades = await qualifiedTrades(input.service, outward, requirements)
+  if (trades.length) {
+    await db.insert(briefMatch).values(trades.map(tradeUserId => ({ briefId: brief!.id, tradeUserId }))).onConflictDoNothing()
+    const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, trades))
+    await Promise.all(people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title: input.title, area: outward }, link) })))
+  } else {
+    await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
+  }
+  return { ref: brief.ref, id: brief.id, matched: trades.length, requirements }
+}
+
+/**
+ * Tries again for recent briefs nobody could take, for example after a tradesperson's credentials are verified.
+ * Each brief is claimed before routing, so two runs can't send it twice.
+ */
+export async function retryUnmatched(link: (path: string) => string) {
+  const waiting = await db
+    .select()
+    .from(jobBrief)
+    .where(and(eq(jobBrief.status, 'unmatched'), gte(jobBrief.createdAt, new Date(Date.now() - 14 * DAY))))
+    .limit(50)
+  let matched = 0
+  for (const brief of waiting) {
+    const trades = await qualifiedTrades(brief.service, brief.outward, brief.requirements as CredentialType[])
+    if (!trades.length) continue
+    const [claimed] = await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, brief.id), eq(jobBrief.status, 'unmatched'))).returning()
+    if (!claimed) continue
+    await db.insert(briefMatch).values(trades.map(tradeUserId => ({ briefId: brief.id, tradeUserId }))).onConflictDoNothing()
+    const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, [...trades, brief.userId]))
+    await Promise.all(
+      people.map(p =>
+        sendEmail({
+          to: p.email,
+          ...(p.id === brief.userId ? matchedLaterEmail({ name: p.name }, { title: brief.title, count: trades.length }, link) : newJobEmail({ name: p.name }, { title: brief.title, area: brief.outward }, link)),
+        }),
+      ),
+    )
+    matched++
+  }
+  return matched
+}
+
+/** The area a trade sees before being chosen: the postcode district and town, never the full postcode or address. */
+function publicArea(brief: typeof jobBrief.$inferSelect) {
+  const town = brief.location.replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/gi, '').replace(/^[\s·,.-]+|[\s·,.-]+$/g, '')
+  return town && town.toUpperCase() !== brief.outward ? `${brief.outward} · ${redactContacts(town).text}` : brief.outward
+}
+
+// ---------- The trade's side ----------
+
+export async function tradeJobs(tradeUserId: string) {
+  const rows = await db
+    .select({ match: briefMatch, brief: jobBrief, customer: { name: user.name, email: user.email } })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .innerJoin(user, eq(user.id, jobBrief.userId))
+    .where(eq(briefMatch.tradeUserId, tradeUserId))
+    .orderBy(desc(briefMatch.createdAt))
+    .limit(50)
+  const fees = rows.length
+    ? await db.select().from(matchFee).where(and(eq(matchFee.userId, tradeUserId), inArray(matchFee.matchRef, rows.map(r => `match:${r.match.id}`))))
+    : []
+  return rows.map(({ match, brief, customer }) => {
+    const chosen = match.status === 'chosen'
+    const fee = fees.find(f => f.matchRef === `match:${match.id}`)
+    const chosenAt = match.chosenAt?.getTime() ?? 0
+    return {
+      id: match.id,
+      status: match.status,
+      briefStatus: brief.status,
+      ref: brief.ref,
+      service: brief.service,
+      title: redactContacts(brief.title).text,
+      job: redactContacts(brief.job).text,
+      scope: brief.scope ? redactContacts(brief.scope).text : null,
+      access: brief.access ? redactContacts(brief.access).text : null,
+      timing: brief.timing,
+      area: publicArea(brief),
+      range: brief.rangeLow && brief.rangeHigh ? [brief.rangeLow, brief.rangeHigh] : null,
+      requirements: brief.requirements.map(type => CREDENTIALS[type as CredentialType]?.short ?? type),
+      quote: match.quotePence ? { pence: match.quotePence, message: match.quoteMessage, availability: match.quoteAvailability, flagged: match.quoteFlagged } : null,
+      fee: fee ? { id: fee.id, status: fee.status, amountPence: fee.amountPence } : null,
+      customer: chosen ? { name: customer.name, email: customer.email, phone: brief.phone, address: brief.address, location: brief.location } : null,
+      chosenAt: match.chosenAt?.toISOString() ?? null,
+      inTouch: Boolean(match.customerInTouchAt),
+      outcome: match.outcome,
+      canReportNoReply:
+        chosen && !match.customerInTouchAt && !match.noReplyReportedAt && fee?.status === 'succeeded' && Date.now() - chosenAt >= NO_REPLY_AFTER_DAYS * DAY && Date.now() - chosenAt <= NO_REPLY_UNTIL_DAYS * DAY,
+      noReplyFrom: chosen ? new Date(chosenAt + NO_REPLY_AFTER_DAYS * DAY).toISOString() : null,
+    }
+  })
+}
+
+export function parseQuote(body: Record<string, unknown>) {
+  const pounds = Number(body.price)
+  if (!Number.isFinite(pounds) || pounds < 1 || pounds > 100_000) return fail('bad-price')
+  const message = clean(body.message, 1000)
+  if (message.length < 10) return fail('bad-message')
+  const availability = clean(body.availability, 120)
+  return { ok: true as const, value: { pence: Math.round(pounds * 100), message, availability } }
+}
+
+/** Saves or updates a trade's quote. Contact details are removed before the customer can see it. */
+export async function sendQuote(tradeUserId: string, matchId: number, quote: { pence: number; message: string; availability: string }, link?: (path: string) => string) {
+  const message = redactContacts(quote.message)
+  const availability = redactContacts(quote.availability)
+  const [before] = await db.select({ status: briefMatch.status }).from(briefMatch).where(and(eq(briefMatch.id, matchId), eq(briefMatch.tradeUserId, tradeUserId))).limit(1)
+  const [updated] = await db
+    .update(briefMatch)
+    .set({
+      status: 'quoted',
+      quotePence: quote.pence,
+      quoteMessage: message.text,
+      quoteAvailability: availability.text || null,
+      quoteFlagged: message.removed || availability.removed,
+      quotedAt: new Date(),
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(briefMatch.id, matchId),
+        eq(briefMatch.tradeUserId, tradeUserId),
+        inArray(briefMatch.status, ['sent', 'quoted']),
+        sql`exists (select 1 from ${jobBrief} where ${jobBrief.id} = ${briefMatch.briefId} and ${jobBrief.status} = 'open')`,
+      ),
+    )
+    .returning()
+  if (!updated) return fail('not-open')
+  if (before?.status === 'sent' && link) {
+    const [row] = await db
+      .select({ title: jobBrief.title, email: user.email, name: user.name, businessName: tradeAccount.businessName })
+      .from(jobBrief)
+      .innerJoin(user, eq(user.id, jobBrief.userId))
+      .innerJoin(tradeAccount, eq(tradeAccount.userId, tradeUserId))
+      .where(eq(jobBrief.id, updated.briefId))
+      .limit(1)
+    if (row) await sendEmail({ to: row.email, ...quoteReceivedEmail({ name: row.name }, { title: row.title, businessName: row.businessName, pence: quote.pence }, link) })
+  }
+  return { ok: true as const, value: { removed: message.removed || availability.removed } }
+}
+
+export async function declineMatch(tradeUserId: string, matchId: number) {
+  const [updated] = await db
+    .update(briefMatch)
+    .set({ status: 'declined', updatedAt: new Date() })
+    .where(and(eq(briefMatch.id, matchId), eq(briefMatch.tradeUserId, tradeUserId), inArray(briefMatch.status, ['sent', 'quoted'])))
+    .returning()
+  return updated ? { ok: true as const, value: true } : fail('not-open')
+}
+
+/** Refunds the match fee when the customer never got in touch: only after 7 days, and only if they haven't said they're in touch. */
+export async function reportNoReply(tradeUserId: string, matchId: number) {
+  const [claimed] = await db
+    .update(briefMatch)
+    .set({ noReplyReportedAt: new Date(), outcome: 'no_reply', outcomeAt: new Date(), updatedAt: new Date() })
+    .where(
+      and(
+        eq(briefMatch.id, matchId),
+        eq(briefMatch.tradeUserId, tradeUserId),
+        eq(briefMatch.status, 'chosen'),
+        isNull(briefMatch.customerInTouchAt),
+        isNull(briefMatch.noReplyReportedAt),
+        lte(briefMatch.chosenAt, new Date(Date.now() - NO_REPLY_AFTER_DAYS * DAY)),
+        gte(briefMatch.chosenAt, new Date(Date.now() - NO_REPLY_UNTIL_DAYS * DAY)),
+      ),
+    )
+    .returning()
+  if (!claimed) return fail('not-eligible')
+  const [fee] = await db.select().from(matchFee).where(and(eq(matchFee.matchRef, `match:${matchId}`), eq(matchFee.userId, tradeUserId))).limit(1)
+  if (!fee) return fail('no-fee')
+  const refund = await refundMatchFee(tradeUserId, fee.id)
+  if (!refund.ok) {
+    await db.update(briefMatch).set({ noReplyReportedAt: null, outcome: null, outcomeAt: null }).where(eq(briefMatch.id, matchId))
+    return fail(refund.reason)
+  }
+  return { ok: true as const, value: true }
+}
+
+// ---------- The customer's side ----------
+
+export async function customerBriefs(userId: string) {
+  const briefs = await db.select().from(jobBrief).where(eq(jobBrief.userId, userId)).orderBy(desc(jobBrief.createdAt)).limit(20)
+  if (!briefs.length) return []
+  const matches = await db
+    .select({ match: briefMatch, trade: tradeAccount, email: user.email })
+    .from(briefMatch)
+    .innerJoin(tradeAccount, eq(tradeAccount.userId, briefMatch.tradeUserId))
+    .innerJoin(user, eq(user.id, briefMatch.tradeUserId))
+    .where(inArray(briefMatch.briefId, briefs.map(b => b.id)))
+  const tradeIds = [...new Set(matches.map(m => m.match.tradeUserId))]
+  const credentials = tradeIds.length ? await db.select().from(tradeCredential).where(inArray(tradeCredential.userId, tradeIds)) : []
+
+  return briefs.map(brief => {
+    const mine = matches.filter(m => m.match.briefId === brief.id)
+    return {
+      id: brief.id,
+      ref: brief.ref,
+      service: brief.service,
+      title: brief.title,
+      location: brief.location,
+      status: brief.status,
+      createdAt: brief.createdAt.toISOString(),
+      sentTo: mine.length,
+      waiting: mine.filter(m => m.match.status === 'sent').length,
+      followUpDue: mine.some(m => m.match.status === 'chosen' && !m.match.outcome && m.match.chosenAt && Date.now() - m.match.chosenAt.getTime() >= FOLLOW_UP_AFTER_DAYS * DAY),
+      quotes: mine
+        .filter(m => ['quoted', 'chosen', 'awaiting_fee', 'unavailable', 'lost'].includes(m.match.status) && m.match.quotePence)
+        .map(({ match, trade, email }) => {
+          const chosen = match.status === 'chosen'
+          return {
+            id: match.id,
+            status: match.status,
+            businessName: trade.businessName,
+            trade: trade.trade,
+            companyNumber: trade.companyNumber,
+            pence: match.quotePence!,
+            message: match.quoteMessage,
+            availability: match.quoteAvailability,
+            quotedAt: match.quotedAt?.toISOString() ?? null,
+            credentials: credentials
+              .filter(c => c.userId === match.tradeUserId && credentialState(c) === 'verified')
+              .map(c => ({
+                label: CREDENTIALS[c.type as CredentialType]?.short ?? c.type,
+                scheme: c.scheme,
+                reference: c.type === 'identity' || c.type === 'insurance' ? null : c.reference,
+                checkedOn: c.checkedAt?.toISOString().slice(0, 10) ?? null,
+              })),
+            contact: chosen ? { phone: trade.phone, email } : null,
+            inTouch: Boolean(match.customerInTouchAt),
+            outcome: match.outcome,
+          }
+        }),
+    }
+  })
+}
+
+async function finalizeMatch(matchId: number, link: (path: string) => string) {
+  const [match] = await db
+    .update(briefMatch)
+    .set({ status: 'chosen', chosenAt: new Date(), updatedAt: new Date() })
+    .where(and(eq(briefMatch.id, matchId), inArray(briefMatch.status, ['quoted', 'awaiting_fee'])))
+    .returning()
+  if (!match) return false
+  await db.update(briefMatch).set({ status: 'lost', updatedAt: new Date() }).where(and(eq(briefMatch.briefId, match.briefId), ne(briefMatch.id, match.id), inArray(briefMatch.status, ['sent', 'quoted'])))
+  const [brief] = await db.update(jobBrief).set({ status: 'matched', updatedAt: new Date() }).where(eq(jobBrief.id, match.briefId)).returning()
+
+  const [[customer], [tradePerson], [trade]] = await Promise.all([
+    db.select().from(user).where(eq(user.id, brief.userId)).limit(1),
+    db.select().from(user).where(eq(user.id, match.tradeUserId)).limit(1),
+    db.select().from(tradeAccount).where(eq(tradeAccount.userId, match.tradeUserId)).limit(1),
+  ])
+  await Promise.all([
+    sendEmail({ to: customer.email, ...chosenCustomerEmail({ name: customer.name }, { title: brief.title, businessName: trade.businessName, phone: trade.phone ?? '', email: tradePerson.email }, link) }),
+    sendEmail({
+      to: tradePerson.email,
+      ...chosenTradeEmail({ name: tradePerson.name }, { title: brief.title, customerName: customer.name, phone: brief.phone, email: customer.email, address: brief.address ?? brief.location }, link),
+    }),
+  ])
+  return true
+}
+
+/**
+ * The customer chooses a quote. The trade's match fee is charged first; contact details are only shared once it's paid.
+ * Choosing again after an unclear result is safe: the fee for a match can only ever be charged once.
+ */
+export async function chooseQuote(customerId: string, matchId: number, link: (path: string) => string): Promise<Result<{ state: 'chosen' | 'awaiting_fee' }>> {
+  const [row] = await db
+    .select({ match: briefMatch, brief: jobBrief })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .where(and(eq(briefMatch.id, matchId), eq(jobBrief.userId, customerId)))
+    .limit(1)
+  if (!row) return fail('not-found')
+  if (row.match.status !== 'quoted' || !row.match.quotePence) return fail('not-available')
+
+  // Only one choice at a time per brief.
+  const [locked] = await db
+    .update(jobBrief)
+    .set({ status: 'choosing', updatedAt: new Date() })
+    .where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'open')))
+    .returning()
+  if (!locked) return fail('already-choosing')
+
+  const charge = await chargeMatchFee({ matchRef: `match:${matchId}`, userId: row.match.tradeUserId, band: bandForJobTotal(row.match.quotePence / 100) })
+  const status = charge.ok ? charge.value.status : charge.reason
+
+  if (status === 'succeeded') {
+    await finalizeMatch(matchId, link)
+    return { ok: true, value: { state: 'chosen' } }
+  }
+  if (status === 'needs_authentication' || status === 'processing') {
+    await db.update(briefMatch).set({ status: 'awaiting_fee', updatedAt: new Date() }).where(eq(briefMatch.id, matchId))
+    await db.update(jobBrief).set({ status: 'awaiting_fee', updatedAt: new Date() }).where(eq(jobBrief.id, row.brief.id))
+    const [tradePerson] = await db.select().from(user).where(eq(user.id, row.match.tradeUserId)).limit(1)
+    if (tradePerson) await sendEmail({ to: tradePerson.email, ...feeApprovalEmail({ name: tradePerson.name }, { title: row.brief.title }, link) })
+    return { ok: true, value: { state: 'awaiting_fee' } }
+  }
+  if (status === 'uncertain' || status === 'charging') {
+    await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(eq(jobBrief.id, row.brief.id))
+    return fail('try-again')
+  }
+  // Declined card, no card, or any other failure: this trade can't take it, so the customer can choose someone else.
+  await db.update(briefMatch).set({ status: 'unavailable', updatedAt: new Date() }).where(eq(briefMatch.id, matchId))
+  await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(eq(jobBrief.id, row.brief.id))
+  return fail('trade-unavailable')
+}
+
+/** A trade approved a fee their bank wanted to check. Completes the match, or refunds if the customer has since moved on. */
+export async function onFeeApproved(tradeUserId: string, fee: typeof matchFee.$inferSelect, link: (path: string) => string) {
+  if (!fee.matchRef.startsWith('match:') || fee.status !== 'succeeded') return
+  const matchId = Number(fee.matchRef.slice('match:'.length))
+  const [match] = await db.select().from(briefMatch).where(and(eq(briefMatch.id, matchId), eq(briefMatch.tradeUserId, tradeUserId))).limit(1)
+  if (match?.status === 'awaiting_fee' && (await finalizeMatch(matchId, link))) return
+  if (match?.status !== 'chosen') await refundMatchFee(tradeUserId, fee.id)
+}
+
+/** The customer gives up waiting for a trade to approve their fee and goes back to the other quotes. */
+export async function cancelAwaiting(customerId: string, matchId: number) {
+  const [row] = await db
+    .select({ match: briefMatch, brief: jobBrief })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .where(and(eq(briefMatch.id, matchId), eq(jobBrief.userId, customerId), eq(briefMatch.status, 'awaiting_fee')))
+    .limit(1)
+  if (!row) return fail('not-found')
+  await db.update(briefMatch).set({ status: 'unavailable', updatedAt: new Date() }).where(eq(briefMatch.id, matchId))
+  await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'awaiting_fee')))
+  return { ok: true as const, value: true }
+}
+
+const OUTCOMES = ['in_touch', 'went_ahead', 'didnt_go_ahead'] as const
+export const isOutcome = (value: unknown): value is (typeof OUTCOMES)[number] => typeof value === 'string' && (OUTCOMES as readonly string[]).includes(value)
+
+/** The customer tells us how it went. Saying they're in touch also stops a no-reply refund. */
+export async function recordOutcome(customerId: string, matchId: number, outcome: (typeof OUTCOMES)[number]) {
+  const owned = sql`exists (select 1 from ${jobBrief} where ${jobBrief.id} = ${briefMatch.briefId} and ${jobBrief.userId} = ${customerId})`
+  const set =
+    outcome === 'in_touch'
+      ? { customerInTouchAt: sql`coalesce(${briefMatch.customerInTouchAt}, now())`, updatedAt: new Date() }
+      : { outcome, outcomeAt: new Date(), customerInTouchAt: sql`coalesce(${briefMatch.customerInTouchAt}, now())`, updatedAt: new Date() }
+  const [updated] = await db.update(briefMatch).set(set).where(and(eq(briefMatch.id, matchId), eq(briefMatch.status, 'chosen'), owned)).returning()
+  return updated ? { ok: true as const, value: true } : fail('not-found')
+}
+
+/** Daily: asks customers chosen a few days ago whether the job went ahead. */
+export async function sendFollowUps(link: (path: string) => string) {
+  const due = await db
+    .select({ brief: jobBrief, customer: { name: user.name, email: user.email }, businessName: tradeAccount.businessName })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .innerJoin(user, eq(user.id, jobBrief.userId))
+    .innerJoin(tradeAccount, eq(tradeAccount.userId, briefMatch.tradeUserId))
+    .where(and(eq(briefMatch.status, 'chosen'), isNull(briefMatch.outcome), isNull(jobBrief.followupSentAt), lte(briefMatch.chosenAt, new Date(Date.now() - FOLLOW_UP_AFTER_DAYS * DAY))))
+    .limit(200)
+  let sent = 0
+  for (const row of due) {
+    const [claimed] = await db.update(jobBrief).set({ followupSentAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), isNull(jobBrief.followupSentAt))).returning()
+    if (!claimed) continue
+    if (await sendEmail({ to: row.customer.email, ...followUpEmail({ name: row.customer.name }, { title: row.brief.title, businessName: row.businessName }, link) })) sent++
+  }
+  return { due: due.length, sent }
+}

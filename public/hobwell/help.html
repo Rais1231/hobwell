@@ -1,343 +1,732 @@
-<html lang="en"><head>
-  <!-- A little reassurance, in a quieter corner. -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F6F4EF">
-  <title>Help with your brief — Hobwell</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-</head>
-<body class="bg-[#F6F4EF] text-[#19291F] antialiased selection:bg-[#EFDA82]/70" style="font-family:'DM Sans',sans-serif;">
-  <a href="#main-content" class="sr-only z-50 rounded bg-[#19291F] p-4 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="description" content="Straightforward answers about Hobwell work records: what to include in an experience, what evidence means, business responses and privacy.">
+    <title>Help &amp; support — Hobwell</title>
+    <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hobwell">
+    <meta property="og:title" content="Help &amp; support — Hobwell">
+    <meta property="og:description" content="Straightforward answers about Hobwell work records: what to include in an experience, what evidence means, business responses and privacy.">
+    <meta property="og:image" content="/hobwell/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <link rel="stylesheet" href="/hobwell/site-nav.css">
+    <script src="/hobwell/vendor/lucide.min.js"></script>
+    <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
+    <script src="/hobwell/site-nav.js" defer></script>
+  </head>
 
-  <header class="bg-[#FAF7F2]">
-    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-6 border-b border-[#19291F]/15 px-6 py-6 sm:px-8">
-      <a href="/" aria-label="Hobwell home" class="inline-flex items-baseline text-3xl font-semibold tracking-tighter">
-        hobwell<span class="text-[#286440]">.</span>
-      </a>
-      <nav aria-label="Main navigation" class="flex items-center gap-7 text-sm">
-        <a href="#/about" class="hidden text-[#52604D] transition hover:text-[#286440] sm:block">About Hobwell</a>
-        <a href="#/help" class="hidden text-[#286440] md:block">Help &amp; information</a>
-        <a href="#/how-it-works" class="inline-flex items-center gap-3 rounded-sm bg-[#286440] px-4 py-3 text-[#FFFDF8] transition hover:bg-[#19291F] sm:px-5">
-          <span>How briefs work</span>
-          <iconify-icon icon="solar:arrow-right-linear" width="18" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-        </a>
-      </nav>
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+    <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
+    <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      Skip to main content
+    </a>
+
+    <div class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#EEF1DF] sm:text-sm">
+      <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EEF1DF]"></span>
+      <p>Better standards start with what we make visible.</p>
+      <a href="/#how-it-works" class="hidden items-center gap-1.5 border-b border-[#EEF1DF]/40 sm:inline-flex">See how it works <span aria-hidden="true">→</span></a>
     </div>
-  </header>
 
-  <div class="mx-auto max-w-[1200px] px-6 pt-7 sm:px-8">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2.5 text-xs text-[#768071]">
-      <a href="/" class="transition hover:text-[#286440]">Hobwell</a>
-      <iconify-icon icon="solar:alt-arrow-right-linear" width="13" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-      <span>Help &amp; information</span>
-      <iconify-icon icon="solar:alt-arrow-right-linear" width="13" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-      <span id="breadcrumb-current" class="text-[#52604D]">Help with your brief</span>
-    </nav>
-  </div>
-
-  <div class="mx-auto grid max-w-[1200px] gap-10 px-6 pb-20 pt-10 sm:px-8 md:grid-cols-[210px_minmax(0,1fr)] md:gap-14 md:pt-14 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-20">
-    <aside>
-      <div class="md:sticky md:top-8">
-        <p class="mb-5 text-xs font-medium uppercase tracking-[0.16em] text-[#768071]">A little reassurance</p>
-        <nav id="support-nav" aria-label="Help and information" class="flex gap-1 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:pb-0">
-          <a href="#/help" data-page="help" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
-            <iconify-icon icon="solar:question-circle-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            Help with your brief
-          </a>
-          <a href="#/how-it-works" data-page="how-it-works" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
-            <iconify-icon icon="solar:clipboard-text-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            How briefs work
-          </a>
-          <a href="#/about" data-page="about" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
-            <iconify-icon icon="solar:hand-heart-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            About Hobwell
-          </a>
-          <a href="#/sharing" data-page="sharing" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
-            <iconify-icon icon="solar:plain-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            Sharing your brief
-          </a>
-          <a href="#/privacy" data-page="privacy" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
-            <iconify-icon icon="solar:shield-check-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            Privacy
-          </a>
-          <a href="#/terms" data-page="terms" class="flex shrink-0 items-center gap-3 rounded-md px-3.5 py-3 text-sm transition">
-            <iconify-icon icon="solar:document-text-linear" width="19" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            Using this tool
-          </a>
+    <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+          hobwell
+          <span class="text-[#929E73]">.</span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+          <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
+          <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
+          <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/tools" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Tools</span><span class="hidden xl:inline">Free tools</span></a>
+          <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
+          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
         </nav>
-
-        <div class="mt-8 hidden border-t border-[#19291F]/15 pt-6 md:block">
-          <a href="#/urgent" data-page="urgent" class="group flex items-start gap-3 rounded-lg border border-[#19291F]/10 bg-[#EEEADF]/70 p-4 transition hover:bg-[#EEEADF]">
-            <iconify-icon icon="solar:danger-triangle-linear" width="20" stroke-width="1.5" class="mt-0.5 shrink-0 text-[#8D6943]" aria-hidden="true"></iconify-icon>
-            <span>
-              <span class="block text-sm font-medium">Something can’t wait?</span>
-              <span class="mt-1.5 block text-xs leading-relaxed text-[#68705F]">Safety comes before a job brief.</span>
-              <span class="mt-3 inline-flex items-center gap-2 text-xs text-[#286440]">
-                Get urgent-help guidance
-                <iconify-icon icon="solar:arrow-right-linear" width="15" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-              </span>
-            </span>
-          </a>
+        <a href="#contact-support" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+          Get in touch
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+        <div data-account-group="" class="flex shrink-0 items-center gap-4">
+          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
+          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
         </div>
-        <p class="mt-6 hidden px-3.5 text-xs leading-relaxed text-[#818678] md:block">A clearer start.<br>A better conversation.</p>
       </div>
-    </aside>
+      <nav id="mobile-menu" aria-label="Site menu" class="hidden flex flex-col gap-4 border-t border-[#DDE2D5] px-5 py-5 lg:absolute lg:right-[max(3rem,calc((100%_-_80rem)/2_+_3rem))] lg:top-full lg:z-40 lg:mt-2 lg:w-72 lg:rounded-2xl lg:border lg:border-[#DDE2D5] lg:bg-[#FAF9F6] lg:p-6 lg:shadow-[0_24px_48px_-28px_#263E3466]">
+        <a href="/#explore" class="block lg:hidden">Explore the work</a>
+        <a href="/guides" class="block lg:hidden">The guides</a>
+        <a href="/experiences" class="block lg:hidden">Experiences</a>
+        <a href="/tools" class="block lg:hidden">Free tools</a>
+        <a href="/check" class="block lg:hidden">Check a business</a>
+        <a href="/business" class="block lg:hidden">For businesses</a>
+        <hr class="border-[#DDE2D5] lg:hidden">
+        <a href="/about" class="block">About Hobwell</a>
+        <a href="/#how-it-works" class="block">How it works</a>
+        <a href="/help" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Help</a>
+        <a href="/contact" class="block">Contact</a>
+        <a href="/privacy" class="block">Privacy</a>
+        <a href="/sign-in" data-account-link="" class="block">Sign in</a>
+        <a href="#contact-support" class="block lg:hidden">Get in touch</a>
+      </nav>
+    </header>
 
-    <main id="main-content" tabindex="-1" class="min-w-0 max-w-[650px] outline-none">
-      <div class="mb-9">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#286440]/10 bg-[#E8EDE4] text-[#286440]">
-          <iconify-icon id="page-icon" icon="solar:question-circle-linear" width="25" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-        </div>
-        <p id="page-eyebrow" class="mb-3 text-xs font-medium uppercase tracking-[0.17em] text-[#286440]">Here to make things clearer</p>
-        <h1 id="page-title" class="text-4xl font-medium leading-[1.15] tracking-tight sm:text-5xl" style="font-family:'Manrope',sans-serif;">A little help.<br>A clearer next step.</h1>
-        <p id="page-intro" class="mt-5 max-w-xl text-base leading-7 text-[#66705F]">From your first few words to sharing your brief. Here are the things worth knowing along the way.</p>
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-16 outline-none sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-[#5E6A5B]">
+            <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+            <li aria-hidden="true"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i></li>
+            <li aria-current="page" class="text-[#263E34]">Help</li>
+          </ol>
+        </nav>
+        <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#5E6A5B]">Answers &amp; guidance</span>
       </div>
 
-      <div id="page-content"></div>
-
-      <section class="mt-10 flex flex-col gap-4 rounded-lg border border-[#19291F]/15 bg-[#FFFDF8] p-5 sm:flex-row sm:items-start sm:gap-4 sm:p-6" aria-labelledby="support-title">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F0EEE7] text-[#286440]">
-          <iconify-icon icon="solar:letter-linear" width="21" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-        </span>
+      <section data-reveal="" aria-labelledby="page-title" class="grid items-center gap-10 border-b border-[#DDE2D5] pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
         <div>
-          <h2 id="support-title" class="text-base font-medium">Still have a question?</h2>
-          <p class="mt-1.5 text-sm leading-6 text-[#66705F]">For questions about the tool, privacy or a problem with this page, email us.</p>
-          <a href="mailto:hello@hobwell.co.uk" class="mt-3 inline-flex items-center gap-2 text-sm text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">
-            hello@hobwell.co.uk
-            <iconify-icon icon="solar:arrow-right-up-linear" width="16" stroke-width="1.5" aria-hidden="true"></iconify-icon>
+          <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Help</p>
+          <h1 id="page-title" class="mt-4 text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Help &amp; answers
+          </h1>
+          <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">
+            Straight answers about work records, preparing a brief, sharing
+            safely, and what to do when something can’t wait.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#common-questions" class="inline-flex items-center gap-4 rounded-full bg-[#244B3D] px-5 py-3.5 text-white transition hover:bg-[#1B3B30]">
+              Find an answer
+              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+            <a href="#urgent" class="inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">
+              <i data-lucide="triangle-alert" class="h-4 w-4"></i>
+              Something can’t wait?
+            </a>
+          </div>
+        </div>
+        <figure class="overflow-hidden rounded-2xl">
+          <img data-depth="" src="/hobwell/img/help.webp" width="1344" height="1008" fetchpriority="high" alt="A kitchen table with handwritten job notes, a tape measure, reading glasses and a mug of tea in soft daylight" class="aspect-[4/3] w-full object-cover">
+        </figure>
+      </section>
+
+      <div class="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+        <div class="min-w-0">
+          <div class="flex items-center justify-between gap-4 border-b border-[#DDE2D5]">
+            <div role="tablist" aria-label="Help sections" class="relative flex gap-7">
+              <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-base text-[#263E34] transition-colors">
+                Common questions
+              </button>
+              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#5E6A5B] transition-colors hover:text-[#263E34]">
+                About Hobwell
+              </button>
+              <span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute bottom-[-1px] left-0 h-px bg-[#244B3D] transition-all duration-500 motion-reduce:transition-none"></span>
+            </div>
+          </div>
+
+          <section id="record-panel" role="tabpanel" aria-labelledby="record-tab" class="outline-none" tabindex="0">
+            <div class="pb-6 pt-8">
+              <h2 class="text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Common questions</h2>
+              <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
+                Search, or jump to a topic.
+              </p>
+            </div>
+
+            <div class="mb-6 flex flex-wrap gap-2" aria-label="Help topics">
+              <a href="#topic-records" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+                <i data-lucide="file-pen-line" class="h-3.5 w-3.5"></i>
+                Work records
+              </a>
+              <a href="#topic-brief" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+                <i data-lucide="clipboard-list" class="h-3.5 w-3.5"></i>
+                Your brief
+              </a>
+              <a href="#help-evidence" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+                <i data-lucide="paperclip" class="h-3.5 w-3.5"></i>
+                Understanding evidence
+              </a>
+              <a href="#help-privacy" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+                <i data-lucide="lock-keyhole" class="h-3.5 w-3.5"></i>
+                Privacy &amp; drafts
+              </a>
+            </div>
+
+            <div id="common-questions" class="mb-8 scroll-mt-6">
+              <label for="help-search" class="mb-2 block text-sm text-[#5E6A5B]">What can we help you with?</label>
+              <div class="relative">
+                <i data-lucide="search" class="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#5E6A5B]"></i>
+                <input id="help-search" type="search" autocomplete="off" placeholder="Try “evidence”, “quote” or “draft”" aria-controls="faq-list" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
+              </div>
+              <p id="help-search-status" role="status" class="mt-2 text-xs text-[#5E6A5B]">13 answers available</p>
+            </div>
+
+            <div id="faq-list" class="space-y-10">
+              <section data-faq-group="" aria-labelledby="topic-records" class="scroll-mt-6">
+                <h3 id="topic-records" class="scroll-mt-6 text-xs uppercase tracking-widest text-[#5E6A5B]">Work records &amp; experiences</h3>
+                <div class="mt-3 border-t border-[#DDE2D5]">
+                  <details id="help-records" open="" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What makes a work record different?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">A work record brings together a customer’s firsthand experience, the business’s response and what happened next. Rather than reducing everything to a star rating, it keeps the details and follow-through in view. It is a record of experiences, not a recommendation or guarantee.</p>
+                  </details>
+                  <details id="help-sharing" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What should I include in my experience?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Describe the work you agreed, what actually happened and where things stand now. Keep it specific and in your own words. If something was put right, include that too. Leave out addresses, payment details and other people’s private information.</p>
+                  </details>
+                  <details id="help-evidence" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What does “evidence described” mean?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">In this illustrative version, an account may describe a quote, invoice or follow-up message. It does not mean documents have been uploaded or independently verified. Open the evidence note on a record to understand exactly what is being described.</p>
+                  </details>
+                  <details id="help-responses" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Can a business share its side of the story?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">A useful record leaves room for a business response, clarification and follow-up. The example records show these alongside the customer’s account, so you can understand both the experience and the response.</p>
+                  </details>
+                  <details id="help-resolution" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Does resolving a problem remove it from the record?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. The original experience and the resolution belong together. Showing what happened next adds important context without erasing what happened before.</p>
+                  </details>
+                  <details id="help-privacy" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Is anything I write here published?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. This is an illustrative interface, not a live publishing service. Drafts stay in your current browser tab, nothing is submitted or sent, and you can download a copy of your words. <a href="/privacy" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Read the privacy notice</a>.</p>
+                  </details>
+                </div>
+              </section>
+
+              <section data-faq-group="" aria-labelledby="topic-brief" class="scroll-mt-6">
+                <h3 id="topic-brief" class="scroll-mt-6 text-xs uppercase tracking-widest text-[#5E6A5B]">Your brief</h3>
+                <div class="mt-3 border-t border-[#DDE2D5]">
+                  <details id="help-after-brief" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What happens after I prepare my brief?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Submit it to Hobwell. We check it within one working day, then match you with up to three checked local professionals, who send written quotes through Hobwell. Nothing is booked until you accept a quote. You can also copy or email your brief yourself. <a href="#briefs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See all six steps</a>.</p>
+                  </details>
+                  <details id="help-unknowns" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      What if I don’t know the trade or measurements?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Describe what you can see in everyday words. It’s fine not to know the trade, cause or exact measurements. Mark estimates as approximate, and never investigate something unsafe just to complete a brief.</p>
+                  </details>
+                  <details id="help-draft" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Can I come back to my draft?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Submit or copy your brief before leaving; there’s no saved-draft account yet.</p>
+                  </details>
+                  <details id="help-checking" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Does Hobwell check the professionals?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Yes. Professionals are checked before they receive any briefs: their ID, insurance, and any qualifications or registrations their trade needs, such as Gas Safe for gas work. It’s still worth asking about relevant experience, and agreeing the scope, price and timing in the written quote.</p>
+                  </details>
+                  <details id="help-quote" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Is a price guide the same as a quote?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
+                  </details>
+                  <details id="help-fees" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      How does Hobwell make money?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Posting a brief is free for homeowners, with no booking fees. When you choose a professional’s quote, they pay Hobwell one fixed match fee, from £9 for a small job to £95 for a major one, and it’s refunded to them if you don’t reply within 7 days. Hobwell never takes a share of your job, and fees never affect who you’re matched with. Like any business cost, it may be reflected in a professional’s prices. <a href="/business#fees" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the full fee table</a>.</p>
+                  </details>
+                  <details id="help-start-business" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                      Can Hobwell help me start or grow a business?
+                      <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
+                    </summary>
+                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Yes. The Hobwell team offers fixed-price support, from a £75 sounding board call to a start-up pack, monthly admin help and growth planning. Support is paid upfront before work begins, and if you’re buying as an individual you can cancel within 14 days. <a href="/business#grow" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the packages</a>.</p>
+                  </details>
+                </div>
+              </section>
+            </div>
+
+            <p class="mt-8 flex items-start gap-2.5 text-sm leading-relaxed text-[#5E6A5B]">
+              <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
+              Hobwell is in preview. Live submissions, payments and publishing
+              aren’t switched on yet.
+            </p>
+          </section>
+
+          <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-8 outline-none">
+            <h2 class="text-3xl font-normal tracking-tight sm:text-4xl">About Hobwell</h2>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
+              Hobwell connects people who need a job done with checked local
+              professionals, and helps people starting or growing a business.
+              Every job builds a work record, so the next person starts better
+              informed.
+            </p>
+            <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">For customers</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe your job once, get matched with up to three checked professionals, compare written quotes and pay securely through Hobwell. Free to post, no booking fees.</p>
+              </div>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">For businesses</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Professionals receive clear, checked briefs and pay one fixed match fee only when a customer chooses them. The Hobwell team also offers business support, paid upfront. <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">For businesses</a>.</p>
+              </div>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">What Hobwell doesn’t do</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">We’re not an emergency service, and we don’t diagnose faults, inspect work or give regulated tax, legal or financial advice. The professional you choose is responsible for their work.</p>
+              </div>
+              <div class="border-t border-[#DDE2D5] pt-5">
+                <h3 class="text-lg font-medium">An illustrative concept</h3>
+                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The businesses, events and evidence descriptions in this demo are examples, not verified records.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="flex flex-col gap-10 lg:sticky lg:top-8">
+          <nav aria-label="On this page" class="border-l border-[#DDE2D5] pl-5">
+            <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">On this page</p>
+            <ul class="mt-4 flex flex-col gap-3 text-sm text-[#5E6A5B]">
+              <li><a href="#common-questions" class="transition hover:text-[#244B3D]">Common questions</a></li>
+              <li><a href="#briefs" class="transition hover:text-[#244B3D]">How briefs work</a></li>
+              <li><a href="#help-fees" data-topic="" class="transition hover:text-[#244B3D]">How Hobwell is paid</a></li>
+              <li><a href="#sharing" class="transition hover:text-[#244B3D]">Sharing safely</a></li>
+              <li><a href="#how-it-works" class="transition hover:text-[#244B3D]">Sharing an experience</a></li>
+              <li><a href="#urgent" class="transition hover:text-[#244B3D]">Something can’t wait?</a></li>
+              <li><a href="#contact-support" class="transition hover:text-[#244B3D]">Still need a hand?</a></li>
+            </ul>
+          </nav>
+
+          <div class="border-t border-[#DDE2D5] pt-6">
+            <h2 class="text-xl font-normal tracking-tight">Your experience adds context.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A kept promise. A problem put right. Tell the next person what happened.</p>
+            <a href="/?add=1" class="mt-5 flex w-full items-center justify-between rounded-xl bg-[#244B3D] px-4 py-3.5 text-base text-white transition hover:bg-[#1B3B30]">
+              Add your experience
+              <i data-lucide="plus" class="h-4 w-4"></i>
+            </a>
+          </div>
+
+          <div class="border-t border-[#DDE2D5] pt-6">
+            <h2 class="text-base font-normal">Fairness is part of the record.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A useful record leaves room for context, a business response, and what happened next.</p>
+            <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">
+              How records should work
+              <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <section id="briefs" data-reveal="" aria-labelledby="briefs-title" class="mt-20 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h2 id="briefs-title" class="text-3xl font-normal tracking-tight sm:text-4xl">How briefs work</h2>
+          <a href="/brief" class="inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">
+            Start your brief
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
-          <p class="mt-3 text-xs leading-5 text-[#818678]">Not an emergency service. Please don’t send full addresses, door codes or sensitive information.</p>
+        </div>
+        <ol class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 1</span>
+            <h3 class="mt-2 text-lg font-normal">Submit your brief</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe the job in your own words. You get a reference number and a confirmation email.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 2</span>
+            <h3 class="mt-2 text-lg font-normal">Hobwell checks it</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Within one working day, we check it’s safe and complete, and ask if anything’s missing.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 3</span>
+            <h3 class="mt-2 text-lg font-normal">We match you</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Up to three checked local professionals see your brief, without your contact details.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 4</span>
+            <h3 class="mt-2 text-lg font-normal">Compare quotes</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Written quotes arrive through Hobwell, each with the company’s check beside it. Choose one, or none. Your number is only shared with the one you choose.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 5</span>
+            <h3 class="mt-2 text-lg font-normal">Book and pay securely</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">A £10 deposit when you accept, which counts towards the job. Your payment is held until the work is done.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <span class="text-sm text-[#5E6A5B]">Step 6</span>
+            <h3 class="mt-2 text-lg font-normal">Confirm and record</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Confirm the work is complete, the professional is paid, and you can add it to their work record.</p>
+          </li>
+        </ol>
+        <p class="mt-8 max-w-3xl text-base leading-relaxed text-[#5E6A5B]">
+          If nobody suitable is available, you’ll hear within three working
+          days, and you won’t pay anything.
+        </p>
+        <div class="mt-8 max-w-3xl border-t border-[#DDE2D5] pt-6">
+          <h3 class="text-lg font-normal">Writing a useful brief</h3>
+          <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Say what the problem is, where it is and when you noticed it. Add approximate measurements, materials, timing and access notes. A postcode is enough location to start. Never remove covers, touch wiring or investigate a hazard for a better description.</p>
         </div>
       </section>
 
-      <a href="#/urgent" class="mt-6 flex items-center justify-between gap-4 rounded-md bg-[#E8EDE4] px-5 py-4 text-sm text-[#286440] md:hidden">
-        <span class="flex items-center gap-2"><iconify-icon icon="solar:danger-triangle-linear" width="19" stroke-width="1.5"></iconify-icon>Need urgent help?</span>
-        <iconify-icon icon="solar:arrow-right-linear" width="18" stroke-width="1.5"></iconify-icon>
-      </a>
-    </main>
-  </div>
-
-  <footer class="border-t border-[#19291F]/15 bg-[#F1EFE8]">
-    <div class="mx-auto max-w-[1200px] px-6 py-9 sm:px-8">
-      <div class="flex flex-col justify-between gap-7 sm:flex-row sm:items-start">
-        <div>
-          <a href="/" class="text-2xl font-semibold tracking-tighter">hobwell<span class="text-[#286440]">.</span></a>
-          <p class="mt-2 text-xs leading-6 text-[#768071]">Small jobs. Clearer conversations.</p>
+      <section id="sharing" data-reveal="" aria-labelledby="sharing-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <h2 id="sharing-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing your brief safely</h2>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Share the job, not your whole life, whether you submit your brief to Hobwell or send it yourself.</p>
+        <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="check" class="h-4 w-4 text-[#244B3D]"></i>Keep the useful details</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The work you want done, an approximate location, rough measurements and preferred timing. Say when something is uncertain, and whether materials or waste removal should be included.</p>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="x" class="h-4 w-4 text-[#244B3D]"></i>Leave sensitive details out</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Door or alarm codes, payment details, identity documents, health information, or times your home will be empty. Check photos for faces, documents and location data first.</p>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="eye" class="h-4 w-4 text-[#244B3D]"></i>Check before you send</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Read the whole brief and confirm the recipient. Once sent, that copy is handled by your messaging provider and the person receiving it.</p>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="handshake" class="h-4 w-4 text-[#244B3D]"></i>Agree the details directly</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Ask for a written scope and quote, including materials, VAT and any call-out charge. Never feel pressured to pay or decide immediately.</p>
+          </div>
         </div>
-        <nav aria-label="Footer information" class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#52604D] sm:max-w-md sm:justify-end">
-          <a href="#/help" class="hover:text-[#286440]">Help</a>
-          <a href="#/about" class="hover:text-[#286440]">About</a>
-          <a href="#/sharing" class="hover:text-[#286440]">Sharing guidance</a>
-          <a href="#/privacy" class="hover:text-[#286440]">Privacy</a>
-          <a href="#/terms" class="hover:text-[#286440]">Terms</a>
-          <a href="#/urgent" class="inline-flex items-center gap-1.5 text-[#286440]">
-            <iconify-icon icon="solar:danger-triangle-linear" width="14" stroke-width="1.5" aria-hidden="true"></iconify-icon>
-            Urgent help
-          </a>
+      </section>
+
+      <section id="how-it-works" data-reveal="" aria-labelledby="experience-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <h2 id="experience-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing an experience</h2>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Honest, specific and in your own words. Three questions are a useful place to start.</p>
+        <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <h3 class="text-lg font-normal">What did you agree?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The job, the expectations and the details that mattered to you.</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “We agreed on…” and include the scope, timing or price.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <h3 class="text-lg font-normal">What actually happened?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe what you experienced rather than guessing why.</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “What stood out was…” and pick one specific moment.</p>
+          </li>
+          <li data-step="" class="border-t border-[#DDE2D5] pt-5">
+            <h3 class="text-lg font-normal">Where do things stand?</h3>
+            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The response and resolution belong in the story, too.</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “Since then…” and say what was put right, or what is still open.</p>
+          </li>
+        </ol>
+        <a href="/?add=1" class="mt-8 inline-flex items-center gap-4 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9]">
+          Put your experience into words
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+      </section>
+
+      <section id="urgent" data-reveal="" aria-labelledby="urgent-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+        <h2 id="urgent-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Something can’t wait?</h2>
+        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Safety comes before a job brief. Don’t wait for a reply from Hobwell.</p>
+        <div class="mt-8 grid gap-10 lg:grid-cols-[22rem_minmax(0,1fr)]">
+          <div class="rounded-2xl bg-[#FAF0DF] p-6 text-[#5C4A2E]">
+            <h3 class="flex items-center gap-2 text-xl font-medium"><i data-lucide="triangle-alert" class="h-5 w-5"></i>Immediate danger? Call 999.</h3>
+            <p class="mt-2 text-base leading-relaxed">If there is a fire, get everyone out, stay out and call from a safe place.</p>
+            <a href="tel:999" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#263E34] px-5 py-3 text-sm text-[#FFFFFF]"><i data-lucide="phone" class="h-4 w-4"></i>Call 999</a>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-3">
+            <div class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-lg font-normal">Smell gas?</h3>
+              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Don’t use flames, switches or a phone inside. Open windows if safe, leave, and call <a href="tel:0800111999" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 111 999</a> from outside. In Northern Ireland, call <a href="tel:0800002001" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 002 001</a>.</p>
+            </div>
+            <div class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-lg font-normal">Sparks, smoke or burning?</h3>
+              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Keep away from the source and don’t touch damaged equipment. If there is smoke or fire, leave and call 999. Never use water on an electrical fire.</p>
+            </div>
+            <div class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-lg font-normal">Water pouring out?</h3>
+              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Turn off the stopcock only if it’s safe to reach. Keep away from wet electrics and contact an emergency plumber.</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-6 text-sm text-[#5E6A5B]">UK guidance only. Elsewhere, use your local emergency number.</p>
+      </section>
+
+      <section id="contact-support" data-reveal="" aria-labelledby="support-title" class="mt-16 scroll-mt-8 rounded-2xl bg-[#244B3D] p-7 sm:p-9 lg:p-12">
+        <p class="text-xs uppercase tracking-widest text-[#EEF1DF]">Still need a hand?</p>
+        <h2 id="support-title" class="mt-2 text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-4xl">Still have a question?</h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#EEF1DF]">
+          Tell us what you were trying to do and where you got stuck, then
+          send it on WhatsApp or by email. A real person replies within 2
+          working hours, Mon–Sat, 8am–6pm. Please leave out payment details.
+        </p>
+        <p class="mt-3 text-sm text-[#EEF1DF]">
+          WhatsApp or call <a href="tel:+447561453337" class="tabular-nums text-[#FFFFFF] underline underline-offset-4">07561 453337</a>
+          · <a href="mailto:hello@hobwell.co.uk" class="text-[#FFFFFF] underline underline-offset-4">hello@hobwell.co.uk</a>
+          · <a href="/contact" class="text-[#FFFFFF] underline underline-offset-4">All contact options</a>
+        </p>
+        <label for="support-question" class="mb-2 mt-6 block text-sm text-[#FAF9F6]">Your question</label>
+        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" aria-describedby="support-character-count" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-base text-[#263E34] outline-none placeholder:text-[#5E6A5B] focus:ring-2 focus:ring-[#929E73]"></textarea>
+        <p id="support-character-count" class="mt-2 text-right text-xs tabular-nums text-[#EEF1DF]">0 / 2,000 characters</p>
+        <div class="mt-5 flex flex-wrap items-center gap-4">
+          <button id="send-whatsapp" type="button" class="inline-flex items-center gap-3 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            Send on WhatsApp
+          </button>
+          <button id="send-email" type="button" class="inline-flex items-center gap-3 rounded-full border border-[#EEF1DF]/40 px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#FFFFFF]/10">
+            <i data-lucide="mail" class="h-4 w-4"></i>
+            Email it
+          </button>
+          <button id="copy-note" type="button" class="inline-flex items-center gap-2 text-sm text-[#EEF1DF] underline decoration-[#EEF1DF]/40 underline-offset-4 hover:text-[#FFFFFF]">
+            <i data-lucide="copy" class="h-4 w-4"></i>
+            Copy your note
+          </button>
+          <p id="support-copy-status" role="status" class="text-sm text-[#EEF1DF]"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#DDE2D5]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+          hobwell
+          <span class="text-[#929E73]">.</span>
+        </a>
+        <p class="text-sm text-[#5E6A5B]">
+          A little detail. A lot less hassle.
+        </p>
+        <p class="text-xs text-[#5E6A5B]">
+          Illustrative concept ·
+          <span id="year"></span>
+          Hobwell
+        </p>
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#5E6A5B] hover:text-[#244B3D]">
+          Back to top
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
+        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+          <a href="/about" class="transition hover:text-[#244B3D]">About</a>
+          <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
+          <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
+          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
+          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
         </nav>
       </div>
-      <div class="mt-7 flex flex-col justify-between gap-2 border-t border-[#19291F]/10 pt-5 text-xs text-[#818678] sm:flex-row">
-        <p>Started in High Wycombe. Made for homes across the UK.</p>
-        <p>© <span id="year"></span> Hobwell · Free to prepare. Yours to share.</p>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <template id="help-content">
-    <section class="flex items-start gap-3 rounded-lg border border-[#286440]/10 bg-[#E8EDE4]/80 p-5">
-      <iconify-icon icon="solar:shield-check-linear" width="22" stroke-width="1.5" class="mt-0.5 shrink-0 text-[#286440]" aria-hidden="true"></iconify-icon>
-      <div>
-        <h2 class="text-sm font-medium">Your brief. Your choice.</h2>
-        <p class="mt-1 text-sm leading-6 text-[#52604D]">Nothing is posted, sent or booked automatically. You decide what to share, when, and with whom.</p>
-      </div>
-    </section>
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-5 py-3.5 text-sm text-[#5E6A5B] shadow-xl"></div>
 
-    <section class="mt-9" aria-labelledby="quick-start">
-      <div class="flex items-center justify-between gap-4">
-        <h2 id="quick-start" class="text-xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif;">The short version</h2>
-        <a href="#/how-it-works" class="inline-flex items-center gap-1.5 text-xs text-[#286440] hover:underline">How it works <iconify-icon icon="solar:arrow-right-linear" width="15" stroke-width="1.5"></iconify-icon></a>
+    <dialog id="fairness-dialog" aria-labelledby="fairness-title" class="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-6 text-[#263E34] shadow-2xl backdrop:bg-[#1B3B30]/50 backdrop:backdrop-blur-sm sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E6A5B]">
+          <i data-lucide="shield-check" class="h-6 w-6"></i>
+        </span>
+        <button id="close-fairness" aria-label="Close" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE2D5] hover:bg-[#F0F3E9]">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
       </div>
-      <ol class="mt-5 grid gap-5 border-b border-[#19291F]/15 pb-8 sm:grid-cols-3 sm:gap-6">
-        <li>
-          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#19291F]/15 text-xs text-[#286440]">01</span>
-          <h3 class="mt-3 text-sm font-medium">Describe your job</h3>
-          <p class="mt-1.5 text-sm leading-6 text-[#66705F]">What needs doing, and where. Everyday words are perfect.</p>
+      <h2 id="fairness-title" class="mt-5 text-3xl font-normal tracking-tight">
+        Room for the whole story.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#5E6A5B]">
+        A useful work record should distinguish firsthand accounts, supporting
+        information, and business responses. A resolution adds context; it
+        should not erase the original experience.
+      </p>
+      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#5E6A5B]">
+        <li class="flex gap-3">
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
+          Describe your own experience honestly and specifically.
         </li>
-        <li>
-          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#19291F]/15 text-xs text-[#286440]">02</span>
-          <h3 class="mt-3 text-sm font-medium">Make it yours</h3>
-          <p class="mt-1.5 text-sm leading-6 text-[#66705F]">Review the details. Add what you know; leave the rest.</p>
+        <li class="flex gap-3">
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
+          Leave room for a response, correction and follow-up.
         </li>
-        <li>
-          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#19291F]/15 text-xs text-[#286440]">03</span>
-          <h3 class="mt-3 text-sm font-medium">Share when ready</h3>
-          <p class="mt-1.5 text-sm leading-6 text-[#66705F]">Copy your brief into a message to a tradesperson you choose.</p>
+        <li class="flex gap-3">
+          <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
+          Protect personal information and avoid unsupported allegations.
         </li>
-      </ol>
-    </section>
+      </ul>
+      <p class="mt-6 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#5E6A5B]">
+        This is an illustrative interface, not a live publishing or
+        dispute-resolution service.
+      </p>
+    </dialog>
 
-    <section class="mt-8" aria-labelledby="faq-heading">
-      <div class="mb-5 flex items-center justify-between">
-        <h2 id="faq-heading" class="text-xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif;">Good questions. Clear answers.</h2>
-        <span class="hidden text-xs text-[#818678] sm:block">A few useful things</span>
-      </div>
-      <div data-faq-list="">
-        <details open="" class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">
-            What happens after I prepare my brief?
-            <iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] group-open:rotate-45 transition-transform" aria-hidden="true"></iconify-icon>
-          </summary>
-          <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">Review your details, then copy your brief into your own message or email. Where printing is available, you can also save a copy as a PDF. Nothing is sent to tradespeople automatically, and no job is booked.</p>
-        </details>
-        <details class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">What if I don’t know the trade or measurements?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
-          <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">Describe what you can see in everyday words. It’s fine not to know the trade, cause or exact measurements. Mark estimates as approximate, and never investigate something unsafe just to complete a brief.</p>
-        </details>
-        <details class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Can I come back to my draft?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
-          <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Copy your brief before leaving; there is no account or saved-draft service.</p>
-        </details>
-        <details class="group border-t border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Does Hobwell find or check tradespeople?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
-          <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">No. Hobwell helps you describe a job, not choose or verify a tradesperson. Check qualifications, insurance and references yourself. Agree the work, price and timing directly before anything starts.</p>
-        </details>
-        <details class="group border-y border-[#19291F]/15">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium [&amp;::-webkit-details-marker]:hidden">Is a price guide the same as a quote?<iconify-icon icon="solar:add-linear" width="19" stroke-width="1.5" class="shrink-0 text-[#768071] transition-transform group-open:rotate-45" aria-hidden="true"></iconify-icon></summary>
-          <p class="pb-5 pr-7 text-sm leading-6 text-[#66705F]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
-        </details>
-      </div>
-    </section>
-  </template>
+    <script>
+      (() => {
+        const $ = id => document.getElementById(id);
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const animate = (element, frames, options = {}) => {
+          if (!element || reduced.matches || !element.animate) return null;
+          return element.animate(frames, { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', ...options });
+        };
+        const reveal = (element, delay = 0) => animate(element, [
+          { opacity: 0, transform: 'translateY(18px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 800, delay, fill: 'backwards' });
 
-  <script>
-    const section = (heading, text) => `
-      <section class="border-t border-[#19291F]/15 pt-6">
-        <h2 class="text-xl font-medium tracking-tight" style="font-family:'Manrope',sans-serif;">${heading}</h2>
-        <div class="mt-3 space-y-3 text-sm leading-7 text-[#66705F]">${text}</div>
-      </section>`;
-    const note = text => `<div class="rounded-lg border border-[#286440]/10 bg-[#E8EDE4] p-5 text-sm leading-6 text-[#52604D]">${text}</div>`;
-    const link = (path, text) => `<a href="#/${path}" class="text-[#286440] underline decoration-[#286440]/30 underline-offset-4 hover:decoration-[#286440]">${text}</a>`;
-    const pages = {
-      help: {
-        label: 'Help with your brief',
-        eyebrow: 'Here to make things clearer',
-        title: 'A little help.<br>A clearer next step.',
-        intro: 'From your first few words to sharing your brief. Here are the things worth knowing along the way.',
-        icon: 'question-circle'
-      },
-      'how-it-works': {
-        label: 'How briefs work', eyebrow: 'Less wondering. More doing.',
-        title: 'From a to-do<br>to a clear brief.',
-        intro: 'You don’t need the right terminology. Start with what you know, and bring the useful details together.',
-        icon: 'clipboard-text',
-        content: section('01 / Describe what needs doing', '<p>Say what the problem is, where it is in your home and when you noticed it. A postcode gives enough location information to start; leave out your full address.</p>')
-          + section('02 / Add the details you know', '<p>Include approximate measurements, materials you already have, preferred timing and general access notes. Optional details can wait. Never remove covers, touch wiring or investigate a hazard for a better description.</p>')
-          + section('03 / Check and share', `<p>Read every detail before copying your brief. Send it through your own email or messaging app to a tradesperson you choose. ${link('sharing', 'Read our sharing guidance')} before sending.</p>`)
-          + note('A brief is a conversation starter, not a quote, diagnosis, booking or contract. Agree the final scope, price and timing directly with your tradesperson.')
-      },
-      about: {
-        label: 'About Hobwell', eyebrow: 'A better place to start',
-        title: 'Small jobs deserve<br>a clear beginning.',
-        intro: 'That dripping tap. The shelves you’ve been meaning to put up. We help you put the job into words, without making it a bigger thing.',
-        icon: 'hand-heart',
-        content: section('What Hobwell does', '<p>Hobwell is a free preparation tool for homeowners. It brings your description and useful details into an editable brief, ready for a conversation with a tradesperson.</p><p>You stay in control of the wording and who receives it. No account is needed, and nothing is automatically published or sent.</p>')
-          + section('What Hobwell doesn’t do', '<p>We are not a marketplace, booking service or emergency service. We don’t supply, match, recommend or verify tradespeople, or confirm their availability.</p><p>We don’t diagnose faults, inspect work or guarantee prices. A brief and any illustrative price guide do not replace professional advice or an on-site assessment.</p>')
-          + section('The next step is yours', `<p>Choose who to contact and check their relevant qualifications, insurance and references. Agree the scope and cost in writing. ${link('how-it-works', 'See how briefs work')}.</p>`)
-      },
-      sharing: {
-        label: 'Sharing your brief', eyebrow: 'A better conversation starts here',
-        title: 'Share the job.<br>Not your whole life.',
-        intro: 'A few useful details are enough to begin. You can share more privately once you know who you’re dealing with.',
-        icon: 'plain',
-        content: note('Nothing is shared automatically. Copying a brief puts text on your device’s clipboard; you choose where to paste and send it.')
-          + section('Keep the useful details', '<p>Include the work you want done, an approximate location, rough measurements and preferred timing. Say when something is uncertain, and mention whether materials or waste removal should be included.</p>')
-          + section('Leave sensitive details out', '<p>Don’t include door or alarm codes, payment details, identity documents, health information or times when your home will be empty. A postcode is enough for a first conversation.</p><p>If you attach photos in your own messaging app, check for faces, documents, valuables and location information first.</p>')
-          + section('Check before you send', '<p>Read the whole brief and confirm the recipient. Your email or messaging provider, and the person receiving it, handle the shared copy under their own practices. Hobwell cannot recall or delete that copy.</p>')
-          + section('Agree the details directly', '<p>Ask for a written scope and quote, including materials, VAT and any call-out charge. Check credentials and insurance before agreeing to work. Never feel pressured to pay or decide immediately.</p>')
-      },
-      privacy: {
-        label: 'Privacy', eyebrow: 'Your details, your choice',
-        title: 'A little less data.<br>A little more peace of mind.',
-        intro: 'Here’s what happens to your information when you use the brief builder and these supporting pages.',
-        icon: 'shield-check',
-        content: note('No account. No automatically published jobs. No saved-draft service.')
-          + section('Your brief stays in your browser', '<p>The brief builder processes your entries in your browser. It does not submit your job details to a server or save them in browser storage. A draft remains available while that page is open; refreshing or leaving can lose it.</p>')
-          + section('Copying, printing and sharing', '<p>Copying places your brief on your device’s clipboard, which may be available to other apps or clipboard-sync services on your device. Printing uses your browser and chosen print destination.</p><p>Once you send a brief, the receiving person or service handles that copy. Check what you’re sharing and avoid sensitive information.</p>')
-          + section('Third-party page resources', '<p>These pages load fonts from Google Fonts, icons from Iconify and a styling script from a content-delivery provider. Those providers receive normal connection information, such as your IP address and browser information. Their own privacy policies apply.</p><p>These supporting pages do not set application cookies, save information in local storage or include analytics code. Hosting and external providers may keep technical access logs.</p>')
-          + section('When you contact support', '<p>Email is handled by your email provider and the receiving mailbox provider. Share only what is needed to explain the issue. Never email door codes, payment details or sensitive documents.</p><p>For privacy questions or a request about information you have emailed us, use the support email below. This tool cannot delete copies held by someone you have shared with.</p>')
-      },
-      terms: {
-        label: 'Using this tool', eyebrow: 'Plain-language terms',
-        title: 'A useful starting point.<br>Not a promise of work.',
-        intro: 'Please keep these things in mind when preparing or using a Hobwell brief.',
-        icon: 'document-text',
-        content: section('Use your own judgement', '<p>Hobwell helps organise the information you provide. Check the brief for accuracy and completeness before using it. Only include information you have permission to share.</p>')
-          + section('Guidance, not professional advice', '<p>A brief is not a diagnosis, safety assessment, quote or contract. Any price range is illustrative and is not live pricing, a valuation or a guarantee. Get advice from a suitably qualified professional for your situation.</p>')
-          + section('You arrange the work', '<p>You choose and check your tradesperson. Any agreement for work is between you and them, including scope, price, payment, timing and resolving problems. Hobwell does not verify qualifications or guarantee work.</p>')
-          + section('Keep a copy', '<p>The tool is provided without a promise of uninterrupted availability or saved drafts. Copy important work before leaving the builder. Don’t rely on it as your only record.</p>')
-          + section('Safety and your rights', `<p>Do not use the tool to manage an emergency. ${link('urgent', 'Get urgent-help guidance')} instead. Nothing on this page excludes rights or responsibilities that cannot lawfully be excluded, including your statutory rights.</p>`)
-      },
-      urgent: {
-        label: 'Urgent help', eyebrow: 'Safety first. The brief can wait.',
-        title: 'Some jobs<br>shouldn’t wait.',
-        intro: 'If there is immediate danger, fire or a risk to life, get to safety and call emergency services. Don’t wait for a reply from Hobwell.',
-        icon: 'danger-triangle',
-        content: `<div class="rounded-lg border border-[#19291F]/15 bg-[#EFDA82]/65 p-6">
-            <h2 class="text-lg font-medium">Immediate danger? Call 999.</h2>
-            <p class="mt-2 text-sm leading-6 text-[#52604D]">If there is a fire, get everyone out, stay out and call from a safe place.</p>
-            <a href="tel:999" class="mt-4 inline-flex items-center gap-3 rounded-sm bg-[#19291F] px-5 py-3 text-sm text-[#FFFDF8]"><iconify-icon icon="solar:phone-calling-linear" width="18" stroke-width="1.5"></iconify-icon>Call 999</a>
-          </div>`
-          + section('Smell gas?', '<p>Do not use flames, electrical switches or a phone inside the affected property. Open doors and windows if safe, leave the property and call from outside.</p><p><a href="tel:0800111999" class="font-medium text-[#286440] underline underline-offset-4">0800 111 999</a> — National Gas Emergency Service, Great Britain, 24/7.</p><p>In Northern Ireland, call <a href="tel:0800002001" class="font-medium text-[#286440] underline underline-offset-4">0800 002 001</a>. For LPG, contact your supplier’s emergency service from a safe place.</p>')
-          + section('Sparks, smoke or a burning smell?', '<p>Keep away from the source. Do not touch damaged equipment or exposed wiring. If there is smoke or fire, leave, stay out and call 999. Never use water on an electrical fire.</p>')
-          + section('Water pouring out?', '<p>Turn off the water at the stopcock only if it is safe to reach. Keep away from wet electrics and contact an emergency plumber. If water is near electricity, do not touch switches or equipment.</p>')
-          + note('UK guidance only. If you are elsewhere, use the local emergency number. Support email is not monitored as an emergency channel.')
-      }
-    };
+        window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
+        $('year').textContent = new Date().getFullYear();
 
-    const titles = document.getElementById('page-title');
-    function renderPage(moveFocus = false) {
-      const route = location.hash.replace(/^#\/?/, '');
-      if (route === 'main-content') {
-        document.getElementById('main-content').focus();
-        return;
-      }
-      const key = Object.hasOwn(pages, route) ? route : 'help';
-      const page = pages[key];
-      document.title = `${page.label} — Hobwell`;
-      document.getElementById('breadcrumb-current').textContent = page.label;
-      document.getElementById('page-eyebrow').textContent = page.eyebrow;
-      titles.innerHTML = page.title;
-      document.getElementById('page-intro').textContent = page.intro;
-      document.getElementById('page-icon').setAttribute('icon', `solar:${page.icon}-linear`);
-      const content = document.getElementById('page-content');
-      content.className = key === 'help' ? '' : 'space-y-7';
-      content.replaceChildren();
-      if (key === 'help') content.append(document.getElementById('help-content').content.cloneNode(true));
-      else content.innerHTML = page.content;
-      document.querySelectorAll('#support-nav a').forEach(anchor => {
-        const selected = anchor.dataset.page === key;
-        anchor.classList.toggle('bg-[#E8EDE4]', selected);
-        anchor.classList.toggle('text-[#286440]', selected);
-        anchor.classList.toggle('font-medium', selected);
-        anchor.classList.toggle('text-[#66705F]', !selected);
-        anchor.classList.toggle('hover:bg-[#EDECE4]', !selected);
-        if (selected) anchor.setAttribute('aria-current', 'page');
-        else anchor.removeAttribute('aria-current');
-      });
-      if (moveFocus) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        document.getElementById('main-content').focus({ preventScroll: true });
-      }
-    }
-    window.addEventListener('hashchange', () => renderPage(true));
-    document.getElementById('year').textContent = new Date().getFullYear();
-    renderPage();
-  </script>
-  <!-- A clearer start. A better conversation. -->
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            reveal(entry.target);
+            entry.target.querySelectorAll('[data-step]').forEach((step, index) => reveal(step, 140 + index * 100));
+          }), { threshold: 0.08 });
+          document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+        }
 
-</body></html>
+        const tabs = [$('record-tab'), $('about-tab')];
+        const positionIndicator = () => {
+          const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+          $('tab-indicator').style.width = `${selected.offsetWidth}px`;
+          $('tab-indicator').style.transform = `translateX(${selected.offsetLeft}px)`;
+        };
+        const selectTab = selected => {
+          tabs.forEach(tab => {
+            const active = tab === selected;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            tab.classList.toggle('text-[#263E34]', active);
+            tab.classList.toggle('text-[#5E6A5B]', !active);
+            $(tab.getAttribute('aria-controls')).hidden = !active;
+          });
+          positionIndicator();
+        };
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => selectTab(tab));
+          tab.addEventListener('keydown', event => {
+            const next = { ArrowRight: tabs[1 - index], ArrowLeft: tabs[1 - index], Home: tabs[0], End: tabs[1] }[event.key];
+            if (!next) return;
+            event.preventDefault();
+            selectTab(next);
+            next.focus();
+          });
+        });
+        positionIndicator();
+        document.fonts.ready.then(positionIndicator);
+        addEventListener('resize', positionIndicator);
+
+        const search = $('help-search');
+        const items = [...document.querySelectorAll('#faq-list details')];
+        const runSearch = () => {
+          const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          let count = 0;
+          items.forEach(item => {
+            const match = terms.every(term => item.textContent.toLowerCase().includes(term));
+            item.hidden = !match;
+            if (match) count++;
+          });
+          document.querySelectorAll('[data-faq-group]').forEach(group => {
+            group.hidden = !group.querySelector('details:not([hidden])');
+          });
+          $('help-search-status').textContent = count
+            ? `${count} answer${count === 1 ? '' : 's'} available`
+            : 'No matching answers. Try a different word, or ask in the support section below.';
+        };
+        search.addEventListener('input', runSearch);
+
+        // Look the target up by id: a link fragment like "#1" isn't a valid CSS selector and would stop the page's setup.
+        const showTarget = hash => {
+          let target = null;
+          try { target = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch {}
+          if (!target || !target.closest('#record-panel')) return;
+          selectTab(tabs[0]);
+          if (search.value) { search.value = ''; runSearch(); }
+          if (target.tagName === 'DETAILS') target.open = true;
+        };
+        document.querySelectorAll('[data-topic]').forEach(link => link.addEventListener('click', () => showTarget(link.getAttribute('href'))));
+        document.querySelectorAll('a[href="#common-questions"]').forEach(link => link.addEventListener('click', () => selectTab(tabs[0])));
+        showTarget(location.hash);
+
+        const fairness = $('fairness-dialog');
+        $('fairness-button').addEventListener('click', () => fairness.showModal());
+        $('close-fairness').addEventListener('click', () => fairness.close());
+        fairness.addEventListener('close', () => $('fairness-button').focus());
+        fairness.addEventListener('click', event => {
+          if (event.target !== fairness) return;
+          const box = fairness.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) fairness.close();
+        });
+
+        const note = $('support-question');
+        const status = $('support-copy-status');
+        const updateCount = () => $('support-character-count').textContent = `${note.value.length.toLocaleString()} / 2,000 characters`;
+        note.addEventListener('input', updateCount);
+        updateCount();
+        const sendNote = buildUrl => {
+          const text = note.value.trim();
+          if (!text) {
+            status.textContent = 'Write your question first.';
+            note.focus();
+            return;
+          }
+          window.open(buildUrl(text), '_blank', 'noopener');
+          status.textContent = 'Opening your app. Check the message, then press send.';
+        };
+        $('send-whatsapp').addEventListener('click', () => sendNote(text => `https://wa.me/447561453337?text=${encodeURIComponent(text)}`));
+        $('send-email').addEventListener('click', () => sendNote(text => `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent('Question from the Hobwell help page')}&body=${encodeURIComponent(text)}`));
+        $('copy-note').addEventListener('click', async () => {
+          if (!note.value.trim()) {
+            status.textContent = 'Write your question first, then copy it for your reference.';
+            note.focus();
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(note.value);
+            status.textContent = 'Note copied. Paste it into WhatsApp or an email to send it.';
+          } catch {
+            note.focus();
+            note.select();
+            status.textContent = 'Press Ctrl+C or Command+C to copy your selected note.';
+          }
+        });
+
+        const progress = $('reading-progress');
+        let frame = 0;
+        const updateProgress = () => {
+          frame = 0;
+          const distance = document.documentElement.scrollHeight - innerHeight;
+          progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
+        };
+        addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateProgress); }, { passive: true });
+        updateProgress();
+
+        const menuButton = $('menu-button');
+        const menu = $('mobile-menu');
+        const setMenu = open => {
+          menu.classList.toggle('hidden', !open);
+          menuButton.setAttribute('aria-expanded', String(open));
+          menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
+        menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); }
+        });
+      })();
+    </script>
+  </body></html>

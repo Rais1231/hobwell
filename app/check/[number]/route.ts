@@ -1,0 +1,154 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { normaliseNumber } from '@/lib/check/companies-house'
+import { niceName, publicReport, siteOrigin, type PublicReport } from '@/lib/check/public-report'
+import { buildReport } from '@/lib/check/report'
+import { clientIp, limited } from '@/lib/rate-limit'
+
+// Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
+// so search engines and link previews can read it. The page then renders from the embedded data without refetching.
+
+let template: Promise<string> | null = null
+const loadTemplate = () => (template ??= readFile(path.join(process.cwd(), 'public', 'hobwell', 'check.html'), 'utf8'))
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] as string)
+
+// JSON inside a <script> tag: escape anything that could close the tag or start a comment.
+const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
+
+function setMeta(html: string, attr: 'name' | 'property', key: string, value: string) {
+  const tag = `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
+  const pattern = new RegExp(`<meta ${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" content="[^"]*">`)
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
+function fillText(html: string, id: string, text: string) {
+  return html.replace(new RegExp(`(<[a-z0-9]+ id="${id}"[^>]*>)(</[a-z0-9]+>)`), (_, open: string, close: string) => `${open}${escapeHtml(text)}${close}`)
+}
+
+function describe(r: PublicReport) {
+  const asks = r.signals.filter(s => s.severity !== 'good').length
+  const detail =
+    r.band === 'clear'
+      ? 'keeps up with its legal obligations'
+      : `has ${asks} ${asks === 1 ? 'thing' : 'things'} worth asking about`
+  return `${niceName(r.name)} (company ${r.number}) is ${r.status.toLowerCase()} and judged “${r.label}”: it ${detail}. Filings, insolvency, directors and payment record, read from Companies House. Free, no sign-up.`
+}
+
+function render(html: string, origin: string, r: PublicReport) {
+  const name = niceName(r.name)
+  const title = `${name}: is it legit? Company check — Hobwell`
+  const description = describe(r)
+  const url = `${origin}/check/${r.number}`
+  const image = `${origin}/check/${r.number}/og`
+
+  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+  out = setMeta(out, 'name', 'description', description)
+  out = setMeta(out, 'property', 'og:type', 'article')
+  out = setMeta(out, 'property', 'og:title', `${name}: ${r.label}`)
+  out = setMeta(out, 'property', 'og:description', description)
+  out = setMeta(out, 'property', 'og:url', url)
+  out = setMeta(out, 'property', 'og:image', image)
+  out = setMeta(out, 'name', 'twitter:title', `${name}: ${r.label}`)
+  out = setMeta(out, 'name', 'twitter:description', description)
+  out = setMeta(out, 'name', 'twitter:image', image)
+
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Check a business', item: `${origin}/check` },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  }
+  out = out.replace(
+    '</head>',
+    `    <link rel="canonical" href="${escapeHtml(url)}">\n    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`,
+  )
+
+  // Show the report straight away instead of the search view and the loading message.
+  out = out
+    .replace('<div id="search-view">', '<div id="search-view" hidden="">')
+    .replace('<div id="report-view" hidden="">', '<div id="report-view">')
+    .replace('<div id="report-loading" role="status" class="', '<div id="report-loading" role="status" hidden="" class="')
+    .replace('<article id="report" hidden="" ', '<article id="report" ')
+  out = fillText(out, 'company-meta', `Company ${r.number} · ${r.status}`)
+  out = fillText(out, 'company-name', name)
+  out = fillText(out, 'verdict-label', r.label)
+  out = fillText(out, 'verdict-summary', r.summary)
+
+  return out.replace(/(<body[^>]*>)/, `$1\n    <script id="report-data" type="application/json">${safeJson(r)}</script>`)
+}
+
+const noIndex = (html: string) => setMeta(html, 'name', 'robots', 'noindex')
+
+// Search engines and link-preview bots, which need the finished page in one go.
+const CRAWLER = /bot|crawl|spider|slurp|facebookexternalhit|facebot|whatsapp|telegram|twitter|linkedin|slack|discord|embedly|pinterest|skype|vkshare|redditbot|applebot|bingpreview|google-inspectiontool|lighthouse|headless|preview/i
+// How long to wait for the record before sending the page ahead of it.
+const FAST_MS = 250
+
+/** The page with its loading outline showing, ready for the report to arrive later in the same response. */
+function loadingPage(html: string, origin: string, number: string) {
+  const url = `${origin}/check/${number}`
+  let out = html.replace(/<title>[^<]*<\/title>/, `<title>Company ${escapeHtml(number)}: company check — Hobwell</title>`)
+  out = out.replace('</head>', `    <link rel="canonical" href="${escapeHtml(url)}">\n  </head>`)
+  out = out
+    .replace('<div id="search-view">', '<div id="search-view" hidden="">')
+    .replace('<div id="report-view" hidden="">', '<div id="report-view">')
+  return out.replace(/(<body[^>]*>)/, `$1\n    <script>window.__hobwellReportStreaming=${safeJson(number)}</script>`)
+}
+
+function streamPage(html: string, origin: string, number: string, reportPromise: ReturnType<typeof buildReport>) {
+  const page = loadingPage(html, origin, number)
+  const split = page.lastIndexOf('</body>')
+  const encoder = new TextEncoder()
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      controller.enqueue(encoder.encode(page.slice(0, split)))
+      let payload: unknown
+      try {
+        const result = await reportPromise
+        payload = result.ok ? publicReport(number, result.report) : { error: result.reason, number }
+      } catch {
+        payload = { error: 'failed', number }
+      }
+      controller.enqueue(encoder.encode(`<script>window.__hobwellReport=${safeJson(payload)};dispatchEvent(new Event('hobwell:report'))</script>\n${page.slice(split)}`))
+      controller.close()
+    },
+  })
+  return new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Accel-Buffering': 'no' } })
+}
+
+export async function GET(req: Request, { params }: { params: Promise<{ number: string }> }) {
+  const html = await loadTemplate()
+  const headers = { 'Content-Type': 'text/html; charset=utf-8' }
+  // Next.js has already decoded the segment; decoding again would throw on inputs like "%".
+  const raw = (await params).number.slice(0, 20)
+  const number = normaliseNumber(raw)
+
+  // Invalid numbers and unknown companies still get the page (it explains the problem), but as a 404 that isn't indexed.
+  if (!number) return new Response(noIndex(html), { status: 404, headers: { ...headers, 'Cache-Control': 'public, max-age=300' } })
+  if (number !== raw) return Response.redirect(new URL(`/check/${number}`, siteOrigin(req)), 308)
+
+  if (await limited(`page:${clientIp(req)}`, 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
+
+  const reportPromise = buildReport(number)
+
+  // People get the page straight away if Companies House is slow; the report follows in the same response.
+  // Search engines and link previews always wait, so titles and share cards are complete.
+  if (!CRAWLER.test(req.headers.get('user-agent') ?? '')) {
+    const quick = await Promise.race([reportPromise, new Promise<null>(resolve => setTimeout(() => resolve(null), FAST_MS))])
+    if (quick === null) return streamPage(html, siteOrigin(req), number, reportPromise)
+  }
+
+  const result = await reportPromise
+  if (!result.ok) {
+    const status = result.reason === 'not-found' ? 404 : 503
+    return new Response(noIndex(html), { status, headers: { ...headers, 'Cache-Control': status === 404 ? 'public, max-age=300' : 'no-store' } })
+  }
+
+  const page = render(html, siteOrigin(req), publicReport(number, result.report))
+  return new Response(page, { status: 200, headers: { ...headers, 'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400' } })
+}

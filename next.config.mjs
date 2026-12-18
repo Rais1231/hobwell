@@ -1,9 +1,54 @@
+// Pages from the previous hobwell.co.uk site, sent permanently to their closest page here so links
+// and search rankings carry over. More specific entries come first.
+const previousSiteRedirects = [
+  ...['plumbers', 'heating-engineers', 'electricians', 'carpenters'].map(trade => ({ source: `/${trade}/:area*`, destination: '/', permanent: true })),
+  { source: '/services/:slug*', destination: '/', permanent: true },
+  { source: '/find', destination: '/', permanent: true },
+  { source: '/post', destination: '/brief', permanent: true },
+  { source: '/cost/:slug*', destination: '/tools#tool-quote', permanent: true },
+  { source: '/tools/fair-quote', destination: '/tools#tool-quote', permanent: true },
+  { source: '/tools/home-card', destination: '/tools#tool-home-card', permanent: true },
+  { source: '/tools/home-health', destination: '/tools#tool-health', permanent: true },
+  { source: '/tools/home-costs', destination: '/tools#tool-costs', permanent: true },
+  { source: '/tools/my-year', destination: '/tools#tool-year', permanent: true },
+  { source: '/tools/your-rights', destination: '/tools#tool-rights', permanent: true },
+  { source: '/tools/late-payment', destination: '/tools#tool-rights', permanent: true },
+  { source: '/tools/:slug(trade-desk|deadlines|sole-trader-or-limited)', destination: '/business', permanent: true },
+  { source: '/tools/:slug+', destination: '/tools', permanent: true },
+  { source: '/your-home', destination: '/tools', permanent: true },
+  { source: '/guides/:slug+', destination: '/guides', permanent: true },
+  { source: '/notes/:slug*', destination: '/guides', permanent: true },
+  { source: '/why-hobwell', destination: '/about', permanent: true },
+  { source: '/standard', destination: '/about', permanent: true },
+  { source: '/pros', destination: '/business', permanent: true },
+  { source: '/prices', destination: '/business#fees', permanent: true },
+  { source: '/terms', destination: '/privacy', permanent: true },
+  { source: '/cookies', destination: '/privacy', permanent: true },
+  { source: '/accessibility', destination: '/help', permanent: true },
+  { source: '/corrections', destination: '/contact', permanent: true },
+]
+
 /** @type {import('next').NextConfig} */
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
   { source: '/brief', destination: '/hobwell/brief.html' },
   { source: '/guides', destination: '/hobwell/guides.html' },
   { source: '/help', destination: '/hobwell/help.html' },
+  { source: '/privacy', destination: '/hobwell/privacy.html' },
+  { source: '/experiences', destination: '/hobwell/experiences.html' },
+  { source: '/about', destination: '/hobwell/about.html' },
+  { source: '/sign-in', destination: '/hobwell/auth.html' },
+  { source: '/sign-up', destination: '/hobwell/auth.html' },
+  { source: '/account', destination: '/hobwell/account.html' },
+  { source: '/trade', destination: '/hobwell/trade.html' },
+  { source: '/jobs', destination: '/hobwell/jobs.html' },
+  { source: '/admin', destination: '/hobwell/admin.html' },
+  { source: '/forgot-password', destination: '/hobwell/reset.html' },
+  { source: '/reset-password', destination: '/hobwell/reset.html' },
+  { source: '/check', destination: '/hobwell/check.html' },
+  { source: '/business', destination: '/hobwell/business.html' },
+  { source: '/tools', destination: '/hobwell/tools.html' },
+  { source: '/contact', destination: '/hobwell/contact.html' },
 ]
 
 const nextConfig = {
@@ -12,6 +57,10 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+  },
+  // The server-built company page reads this template at request time.
+  outputFileTracingIncludes: {
+    '/check/[number]': ['./public/hobwell/check.html'],
   },
   async rewrites() {
     return { beforeFiles: pages }
@@ -22,6 +71,12 @@ const nextConfig = {
       { source: '/brief.html', destination: '/brief', permanent: true },
       { source: '/guides.html', destination: '/guides', permanent: true },
       { source: '/help.html', destination: '/help', permanent: true },
+      { source: '/privacy.html', destination: '/privacy', permanent: true },
+      { source: '/experiences.html', destination: '/experiences', permanent: true },
+      { source: '/business.html', destination: '/business', permanent: true },
+      { source: '/tools.html', destination: '/tools', permanent: true },
+      { source: '/contact.html', destination: '/contact', permanent: true },
+      ...previousSiteRedirects,
     ]
   },
   async headers() {
@@ -31,6 +86,28 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+          // Accounts and forms live here, so other sites may not frame the pages (clickjacking).
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // The site only uses the clipboard; everything else is switched off.
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
+          // Report-only while it's tuned: it logs what it would block without blocking anything.
+          // Switch the key to Content-Security-Policy once the browser console stays clean.
+          {
+            key: 'Content-Security-Policy-Report-Only',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data:",
+              "connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://vitals.vercel-insights.com",
+              "frame-ancestors 'self'",
+              "base-uri 'self'",
+              "form-action 'self'",
+              "object-src 'none'",
+            ].join('; '),
+          },
         ],
       },
     ]

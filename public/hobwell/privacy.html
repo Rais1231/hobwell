@@ -1,0 +1,230 @@
+<html lang="en"><head>
+  <!-- A little reassurance, in a quieter corner. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>Privacy — Hobwell</title>
+  <meta name="description" content="How Hobwell handles your information, what stays in your browser, sharing safely, terms, and what to do when something can’t wait.">
+  <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hobwell">
+  <meta property="og:title" content="Privacy — Hobwell">
+  <meta property="og:description" content="How Hobwell handles your information, what stays in your browser, sharing safely, terms, and what to do when something can’t wait.">
+  <meta property="og:image" content="/hobwell/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <link rel="stylesheet" href="/hobwell/site-nav.css">
+  <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
+  <script src="/hobwell/site-nav.js" defer></script>
+</head>
+<body class="bg-[#FAF9F6] text-[#263E34] antialiased selection:bg-[#E2E8D4]" style="font-family:'DM Sans',sans-serif;">
+  <a href="#main-content" class="sr-only z-50 rounded bg-[#263E34] p-4 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+
+  <div class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#EEF1DF] sm:text-sm">
+      <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EEF1DF]"></span>
+      <p>Better standards start with what we make visible.</p>
+      <a href="/#how-it-works" class="hidden items-center gap-1.5 border-b border-[#EEF1DF]/40 sm:inline-flex">See how it works <span aria-hidden="true">→</span></a>
+    </div>
+
+  <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
+      <a href="/" aria-label="Hobwell home" class="whitespace-nowrap text-3xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">
+        <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+        hobwell
+        <span class="text-[#929E73]">.</span>
+      </a>
+      <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+          <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
+          <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
+          <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/tools" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Tools</span><span class="hidden xl:inline">Free tools</span></a>
+          <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
+          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
+        </nav>
+      <a href="/help#briefs" class="hidden shrink-0 items-center gap-3 sm:inline-flex rounded-full border border-[#DDE2D5] px-5 py-3 text-sm transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
+        How briefs work
+        <iconify-icon icon="solar:arrow-right-linear" width="18" aria-hidden="true"></iconify-icon>
+      </a>
+      <div data-account-group="" class="flex shrink-0 items-center gap-4">
+        <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
+        <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5]">
+            <iconify-icon icon="solar:hamburger-menu-linear" width="20" aria-hidden="true"></iconify-icon>
+          </button>
+      </div>
+      </div>
+    <nav id="mobile-menu" aria-label="Site menu" class="hidden flex flex-col gap-4 border-t border-[#DDE2D5] px-5 py-5 lg:absolute lg:right-[max(3rem,calc((100%_-_80rem)/2_+_3rem))] lg:top-full lg:z-40 lg:mt-2 lg:w-72 lg:rounded-2xl lg:border lg:border-[#DDE2D5] lg:bg-[#FAF9F6] lg:p-6 lg:shadow-[0_24px_48px_-28px_#263E3466]">
+        <a href="/#explore" class="block lg:hidden">Explore the work</a>
+        <a href="/guides" class="block lg:hidden">The guides</a>
+        <a href="/experiences" class="block lg:hidden">Experiences</a>
+        <a href="/tools" class="block lg:hidden">Free tools</a>
+        <a href="/check" class="block lg:hidden">Check a business</a>
+        <a href="/business" class="block lg:hidden">For businesses</a>
+        <hr class="border-[#DDE2D5] lg:hidden">
+        <a href="/about" class="block">About Hobwell</a>
+        <a href="/#how-it-works" class="block">How it works</a>
+        <a href="/help" class="block">Help</a>
+        <a href="/contact" class="block">Contact</a>
+        <a href="/privacy" aria-current="page" class="block text-[#244B3D] underline decoration-[#929E73] underline-offset-8">Privacy</a>
+        <a href="/sign-in" data-account-link="" class="block">Sign in</a>
+      </nav>
+    </header>
+
+  <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-20 outline-none sm:px-8 lg:px-12">
+    <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-[#5E6A5B]">
+          <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+          <li aria-hidden="true"><iconify-icon icon="solar:alt-arrow-right-linear" width="14"></iconify-icon></li>
+          <li aria-current="page" class="text-[#263E34]">Privacy</li>
+        </ol>
+      </nav>
+      <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#5E6A5B]">Updated June 2026</span>
+    </div>
+
+    <article class="mx-auto max-w-2xl pt-8">
+      <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Privacy &amp; terms</p>
+      <h1 class="mt-4 text-balance text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl" style="font-family:'Manrope',sans-serif;">What happens to your information</h1>
+      <p class="mt-6 text-lg leading-relaxed text-[#5E6A5B]">The short version: your brief stays in your browser until you submit it. Once you do, it’s shared only with Hobwell and up to three matched professionals, who don’t see your contact details until you accept a quote.</p>
+      <p class="mt-4 rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm leading-relaxed text-[#5C4A2E]">Hobwell is in preview. Submissions, accounts and payments aren’t switched on yet, so nothing you enter is currently sent to us.</p>
+
+      <nav aria-label="On this page" class="mt-10 border-y border-[#DDE2D5] py-5">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <li><a href="#your-brief" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Your brief</a></li>
+          <li><a href="#submitting" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">When you submit</a></li>
+          <li><a href="#payments" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Payments</a></li>
+          <li><a href="#sharing" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Copying &amp; sharing</a></li>
+          <li><a href="#resources" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Page resources</a></li>
+          <li><a href="#contact" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Contacting us</a></li>
+          <li><a href="#terms" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Using this tool</a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-12 flex flex-col gap-12 text-base leading-relaxed text-[#5E6A5B]">
+        <section id="your-brief" class="scroll-mt-8">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">Before you submit, your brief stays in your browser</h2>
+          <p class="mt-4">The brief builder processes your entries in your browser. It does not submit your job details to a server or save them in browser storage. A draft remains available while that page is open; refreshing or leaving can lose it.</p>
+          <p class="mt-4">The experience editor keeps private drafts in your current browser tab for the session, where storage is available. Nothing is submitted or published.</p>
+        </section>
+
+        <section id="submitting" class="scroll-mt-8">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">When you submit a brief</h2>
+          <p class="mt-4">Hobwell stores your brief and contact details so we can check the job, match you with professionals, and handle quotes, bookings and payments.</p>
+          <p class="mt-4">Up to three matched professionals see the job details and your approximate location, such as a postcode area. They don’t see your name, email or phone number until you accept a quote from them.</p>
+          <p class="mt-4">We keep job records for as long as we need them to provide the service, resolve problems and meet legal and tax obligations. You can ask us to see or delete your information at any time, except where the law requires us to keep it.</p>
+          <p class="mt-4">We’ll only tell you about business support if you tick the box on your brief, and you can say no at any time.</p>
+        </section>
+
+        <section id="payments" class="scroll-mt-8">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">Payments</h2>
+          <p class="mt-4">Card payments will be handled by a secure payment provider. Hobwell never sees or stores your full card details.</p>
+          <p class="mt-4">For jobs paid through Hobwell, your payment is held until you confirm the work is complete, then passed to the professional in full. For business support, payment is taken upfront when you book.</p>
+        </section>
+
+        <section id="sharing" class="scroll-mt-8">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">Copying, printing and sharing</h2>
+          <p class="mt-4">Copying places your brief on your device’s clipboard, which may be available to other apps or clipboard-sync services on your device. Printing uses your browser and chosen print destination.</p>
+          <p class="mt-4">Once you send a brief, the receiving person or service handles that copy. Check what you’re sharing and avoid sensitive information. <a href="/help#sharing" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Read our sharing guidance</a>.</p>
+        </section>
+
+        <section id="resources" class="scroll-mt-8">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">Page resources</h2>
+          <p class="mt-4">Fonts, icons, styles and images on these pages are served by Hobwell itself, so loading a page does not contact Google Fonts, icon services or other content-delivery providers.</p>
+          <p class="mt-4">These pages do not set application cookies or include analytics code. Hosting and external providers may keep technical access logs.</p>
+        </section>
+
+        <section id="contact" class="scroll-mt-8">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">When you contact us</h2>
+          <p class="mt-4">Email is handled by your email provider and the receiving mailbox provider. Share only what is needed to explain the issue, and never email door codes, payment details or sensitive documents.</p>
+          <p class="mt-4">For privacy questions or a request about information you have emailed us, write to <a href="mailto:hello@hobwell.co.uk" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">hello@hobwell.co.uk</a>. We can’t delete copies held by someone you have shared with.</p>
+        </section>
+
+        <section id="terms" class="scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+          <h2 class="text-2xl font-medium tracking-tight text-[#263E34]" style="font-family:'Manrope',sans-serif;">Using this tool</h2>
+          <p class="mt-4">A useful starting point, not a promise of work. Please keep these points in mind.</p>
+          <dl class="mt-6 flex flex-col gap-6">
+            <div>
+              <dt class="font-medium text-[#263E34]">Use your own judgement</dt>
+              <dd class="mt-1">Hobwell helps organise the information you provide. Check your brief for accuracy before using it, and only include information you have permission to share.</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-[#263E34]">Guidance, not professional advice</dt>
+              <dd class="mt-1">A brief is not a diagnosis, safety assessment, quote or contract. Any price range is illustrative, not live pricing or a guarantee.</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-[#263E34]">Who does the work</dt>
+              <dd class="mt-1">Hobwell checks professionals, matches you and handles payment. The professional you book is responsible for the work itself, and the agreement for the work, including scope, price and timing, is between you and them.</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-[#263E34]">Fees</dt>
+              <dd class="mt-1">Posting a brief is free, with no booking fees. When a customer chooses a professional, the professional pays Hobwell a fixed match fee set by the size of the job, refunded if the customer doesn’t reply within 7 days. A customer’s contact details are shared only with the professional they choose. Business support is paid upfront; individuals can cancel within 14 days and pay only for work already done. <a href="/business#fees" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the fee table</a>.</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-[#263E34]">Keep a copy</dt>
+              <dd class="mt-1">The tool comes without a promise of uninterrupted availability or saved drafts. Submit or copy your brief before leaving the builder.</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-[#263E34]">Safety and your rights</dt>
+              <dd class="mt-1">Don’t use this tool in an emergency; <a href="/help#urgent" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">get urgent-help guidance</a> instead. Nothing here excludes rights that cannot lawfully be excluded, including your statutory rights.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <p class="border-t border-[#DDE2D5] pt-6 text-sm">Questions about something else? <a href="/help" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Visit Help &amp; answers</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-[#263E34]/15 bg-[#F0F3E9]">
+    <div class="mx-auto max-w-[1200px] px-6 py-9 sm:px-8">
+      <div class="flex flex-col justify-between gap-7 sm:flex-row sm:items-start">
+        <div>
+          <a href="/" class="text-2xl font-semibold tracking-tighter">hobwell<span class="text-[#5E6A5B]">.</span></a>
+          <p class="mt-2 text-xs leading-6 text-[#5E6A5B]">Small jobs. Clearer conversations.</p>
+        </div>
+        <nav aria-label="Footer information" class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#5E6A5B] sm:max-w-md sm:justify-end">
+          <a href="/help" class="hover:text-[#5E6A5B]">Help</a>
+          <a href="/tools" class="hover:text-[#5E6A5B]">Free tools</a>
+          <a href="/contact" class="hover:text-[#5E6A5B]">Contact</a>
+          <a href="/about" class="hover:text-[#5E6A5B]">About</a>
+          <a href="/help#sharing" class="hover:text-[#5E6A5B]">Sharing guidance</a>
+          <a href="/privacy" class="hover:text-[#5E6A5B]">Privacy</a>
+          <a href="/privacy#terms" class="hover:text-[#5E6A5B]">Terms</a>
+          <a href="/help#urgent" class="inline-flex items-center gap-1.5 text-[#5E6A5B]">
+            <iconify-icon icon="solar:danger-triangle-linear" width="14" stroke-width="1.5" aria-hidden="true"></iconify-icon>
+            Urgent help
+          </a>
+        </nav>
+      </div>
+      <div class="mt-7 flex flex-col justify-between gap-2 border-t border-[#263E34]/10 pt-5 text-xs text-[#5E6A5B] sm:flex-row">
+        <p>Started in High Wycombe. Made for homes across the UK.</p>
+        <p>© <span id="year"></span> Hobwell · Free to prepare. Yours to share.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+    <script>
+      (() => {
+        const button = document.getElementById('menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const setOpen = open => {
+          menu.classList.toggle('hidden', !open);
+          button.setAttribute('aria-expanded', String(open));
+          button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
+        button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
+        });
+      })();
+    </script>
+  </body></html>

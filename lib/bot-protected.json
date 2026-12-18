@@ -1,0 +1,10 @@
+[
+  { "path": "/api/auth/sign-up/email", "method": "POST" },
+  { "path": "/api/auth/sign-in/email", "method": "POST" },
+  { "path": "/api/auth/request-password-reset", "method": "POST" },
+  { "path": "/api/auth/reset-password", "method": "POST" },
+  { "path": "/api/auth/send-verification-email", "method": "POST" },
+  { "path": "/api/auth/delete-user", "method": "POST" },
+  { "path": "/api/check/report", "method": "GET" },
+  { "path": "/api/check/suggest", "method": "GET" }
+]

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="description" content="Reset the password for your Hobwell account.">
+    <meta name="robots" content="noindex">
+    <title>Reset your password — Hobwell</title>
+    <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hobwell">
+    <meta property="og:title" content="Reset your password — Hobwell">
+    <meta property="og:description" content="Sign in to Hobwell, or create a free account to save the companies you check.">
+    <meta property="og:image" content="/hobwell/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <link rel="stylesheet" href="/hobwell/site-nav.css">
+    <style>[hidden] { display: none !important; }</style>
+    <script src="/hobwell/vendor/lucide.min.js"></script>
+    <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/botid.js"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js"></script>
+    <script src="/hobwell/site-nav.js" defer></script>
+  </head>
+
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+    <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
+    <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      Skip to main content
+    </a>
+
+    <div data-site-banner="" class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2.5 text-center text-xs text-[#EEF1DF] sm:text-sm">
+      <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EEF1DF]"></span>
+      <p>Better standards start with what we make visible.</p>
+      <a href="/#how-it-works" class="hidden items-center gap-1.5 border-b border-[#EEF1DF]/40 sm:inline-flex">See how it works <span aria-hidden="true">→</span></a>
+    </div>
+
+    <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+          hobwell
+          <span class="text-[#929E73]">.</span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+          <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
+          <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
+          <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
+          <a href="/tools" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Tools</span><span class="hidden xl:inline">Free tools</span></a>
+          <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
+          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
+        </nav>
+        <a href="/brief" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+          Start a brief
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+        <div data-account-group="" class="flex shrink-0 items-center gap-4">
+          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
+          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" aria-label="Site menu" class="hidden flex flex-col gap-4 border-t border-[#DDE2D5] px-5 py-5 lg:absolute lg:right-[max(3rem,calc((100%_-_80rem)/2_+_3rem))] lg:top-full lg:z-40 lg:mt-2 lg:w-72 lg:rounded-2xl lg:border lg:border-[#DDE2D5] lg:bg-[#FAF9F6] lg:p-6 lg:shadow-[0_24px_48px_-28px_#263E3466]">
+        <a href="/#explore" class="block lg:hidden">Explore the work</a>
+        <a href="/guides" class="block lg:hidden">The guides</a>
+        <a href="/experiences" class="block lg:hidden">Experiences</a>
+        <a href="/tools" class="block lg:hidden">Free tools</a>
+        <a href="/check" class="block lg:hidden">Check a business</a>
+        <a href="/business" class="block lg:hidden">For businesses</a>
+        <hr class="border-[#DDE2D5] lg:hidden">
+        <a href="/about" class="block">About Hobwell</a>
+        <a href="/#how-it-works" class="block">How it works</a>
+        <a href="/help" class="block">Help</a>
+        <a href="/contact" class="block">Contact</a>
+        <a href="/privacy" class="block">Privacy</a>
+        <a href="/sign-in" data-account-link="" class="block">Sign in</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-20 outline-none sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-[#5E6A5B]">
+            <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/sign-in" class="transition hover:text-[#244B3D]">Sign in</a></li>
+            <li aria-hidden="true">›</li>
+            <li id="reset-crumb" aria-current="page" class="text-[#263E34]">Forgotten password</li>
+          </ol>
+        </nav>
+      </div>
+
+      <section aria-labelledby="reset-title" class="max-w-md pb-10 pt-4">
+        <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Your account</p>
+        <h1 id="reset-title" class="mt-4 text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl">Forgotten your password?</h1>
+        <p id="reset-intro" class="mt-5 text-pretty text-lg leading-relaxed text-[#5E6A5B]">Enter the email you signed up with and we’ll send you a link to choose a new one.</p>
+
+        <form id="request-form" class="mt-9 flex flex-col gap-5" novalidate="">
+          <div>
+            <label for="reset-email" class="mb-2 block text-sm text-[#5E6A5B]">Email address</label>
+            <input id="reset-email" type="email" autocomplete="email" inputmode="email" maxlength="200" required="" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+          </div>
+          <p id="request-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
+          <button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#244B3D] px-6 py-4 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:cursor-wait disabled:opacity-70">
+            <span data-label="">Send the reset link</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </form>
+
+        <div id="request-sent" hidden="" role="status" class="mt-9 rounded-3xl bg-[#F0F3E9] p-7">
+          <h2 class="flex items-center gap-2 text-2xl font-normal tracking-tight"><i data-lucide="mail-check" class="h-5 w-5 text-[#244B3D]"></i>Check your inbox</h2>
+          <p class="mt-3 text-base leading-relaxed text-[#5E6A5B]">If <span id="sent-email" class="text-[#263E34]"></span> has a Hobwell account, a reset link is on its way. It works for an hour. Can’t see it? Check your spam folder, or <button id="send-again" type="button" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">try a different email</button>.</p>
+        </div>
+
+        <form id="reset-form" hidden="" class="mt-9 flex flex-col gap-5" novalidate="">
+          <div>
+            <div class="mb-2 flex items-center justify-between gap-4">
+              <label for="new-password" class="block text-sm text-[#5E6A5B]">New password</label>
+              <button id="toggle-new-password" type="button" aria-controls="new-password" aria-pressed="false" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Show</button>
+            </div>
+            <input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required="" aria-describedby="new-password-hint" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+            <p id="new-password-hint" class="mt-2 text-sm text-[#5E6A5B]">At least 8 characters. You’ll be signed out on other devices.</p>
+          </div>
+          <p id="reset-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
+          <button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#244B3D] px-6 py-4 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:cursor-wait disabled:opacity-70">
+            <span data-label="">Save new password</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </form>
+
+        <div id="reset-done" hidden="" role="status" class="mt-9 rounded-3xl bg-[#F0F3E9] p-7">
+          <h2 class="flex items-center gap-2 text-2xl font-normal tracking-tight"><i data-lucide="circle-check" class="h-5 w-5 text-[#244B3D]"></i>Password changed</h2>
+          <p class="mt-3 text-base leading-relaxed text-[#5E6A5B]">You can now sign in with your new password.</p>
+          <a href="/sign-in" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Sign in <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+
+        <div id="reset-invalid" hidden="" role="alert" class="mt-9 rounded-3xl bg-[#FAF0DF] p-7 text-[#5C4A2E]">
+          <h2 class="text-2xl font-normal tracking-tight">That link has expired</h2>
+          <p class="mt-3 text-base leading-relaxed">Reset links work once, for an hour. Ask for a fresh one and use the newest email.</p>
+          <a href="/forgot-password" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Send a new link <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+
+        <p class="mt-7 text-base text-[#5E6A5B]">Remembered it? <a href="/sign-in" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Sign in</a></p>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#DDE2D5]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+          <iconify-icon icon="solar:home-angle-linear" width="28" aria-hidden="true" class="mr-2 inline-block align-middle text-[#929E73]"></iconify-icon>
+          hobwell
+          <span class="text-[#929E73]">.</span>
+        </a>
+        <p class="text-sm text-[#5E6A5B]">
+          A little detail. A lot less hassle.
+        </p>
+        <p class="text-xs text-[#5E6A5B]">
+          Illustrative concept ·
+          <span id="year"></span>
+          Hobwell
+        </p>
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-[#5E6A5B] hover:text-[#244B3D]">
+          Back to top
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
+        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+          <a href="/about" class="transition hover:text-[#244B3D]">About</a>
+          <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
+          <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
+          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
+          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const year = document.getElementById('year');
+        if (year) year.textContent = new Date().getFullYear();
+        const button = document.getElementById('menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const setOpen = open => {
+          menu.classList.toggle('hidden', !open);
+          button.setAttribute('aria-expanded', String(open));
+          button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
+        button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
+        });
+        if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
+      })();
+    </script>
+    <script>
+      (() => {
+        const $ = id => document.getElementById(id);
+        const params = new URLSearchParams(location.search);
+        const token = params.get('token');
+        const resetMode = location.pathname.replace(/\/$/, '') === '/reset-password';
+        const busy = (form, on, text) => {
+          const button = form.querySelector('button[type="submit"]');
+          button.disabled = on;
+          button.querySelector('[data-label]').textContent = text;
+        };
+
+        if (resetMode) {
+          document.title = 'Choose a new password — Hobwell';
+          $('reset-crumb').textContent = 'New password';
+          $('request-form').hidden = true;
+          if (!token || params.get('error')) {
+            $('reset-title').textContent = 'Let’s get you a new link.';
+            $('reset-intro').textContent = '';
+            $('reset-invalid').hidden = false;
+          } else {
+            $('reset-title').textContent = 'Choose a new password.';
+            $('reset-intro').textContent = 'Pick something you haven’t used here before.';
+            $('reset-form').hidden = false;
+            // Keep the one-time token out of the address bar and browser history.
+            history.replaceState(null, '', location.pathname);
+            $('new-password').focus({ preventScroll: true });
+          }
+        } else {
+          $('reset-email').focus({ preventScroll: true });
+        }
+
+        $('request-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const email = $('reset-email').value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            $('request-error').textContent = 'Please enter a valid email address.';
+            $('reset-email').setAttribute('aria-invalid', 'true');
+            $('reset-email').focus();
+            return;
+          }
+          $('request-error').textContent = '';
+          $('reset-email').removeAttribute('aria-invalid');
+          busy(form, true, 'Sending…');
+          try {
+            const response = await fetch('/api/auth/request-password-reset', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, redirectTo: `${location.origin}/reset-password` }),
+            });
+            if (response.status === 429) {
+              $('request-error').textContent = 'Too many requests. Please wait a few minutes and try again.';
+            } else {
+              // Same message whether or not the email has an account.
+              $('sent-email').textContent = email;
+              form.hidden = true;
+              $('request-sent').hidden = false;
+            }
+          } catch {
+            $('request-error').textContent = 'Something went wrong. Check your connection and try again.';
+          }
+          busy(form, false, 'Send the reset link');
+        });
+
+        $('send-again').addEventListener('click', () => {
+          $('request-sent').hidden = true;
+          $('request-form').hidden = false;
+          $('reset-email').select();
+          $('reset-email').focus();
+        });
+
+        $('toggle-new-password').addEventListener('click', event => {
+          const field = $('new-password');
+          const show = field.type === 'password';
+          field.type = show ? 'text' : 'password';
+          event.currentTarget.textContent = show ? 'Hide' : 'Show';
+          event.currentTarget.setAttribute('aria-pressed', String(show));
+        });
+
+        $('reset-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const newPassword = $('new-password').value;
+          if (newPassword.length < 8) {
+            $('reset-error').textContent = 'Your password needs at least 8 characters.';
+            $('new-password').setAttribute('aria-invalid', 'true');
+            $('new-password').focus();
+            return;
+          }
+          $('reset-error').textContent = '';
+          busy(form, true, 'Saving…');
+          try {
+            const response = await fetch('/api/auth/reset-password', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ newPassword, token }),
+            });
+            if (response.ok) {
+              form.hidden = true;
+              $('reset-title').textContent = 'All done.';
+              $('reset-intro').textContent = '';
+              $('reset-done').hidden = false;
+              return;
+            }
+            const problem = await response.json().catch(() => null);
+            if (problem && problem.code === 'PASSWORD_COMPROMISED') {
+              $('reset-error').textContent = 'That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.';
+            } else if (response.status === 400) {
+              form.hidden = true;
+              $('reset-invalid').hidden = false;
+            } else {
+              $('reset-error').textContent = response.status === 429 ? 'Too many attempts. Please wait a minute.' : 'That didn’t work. Please try again.';
+            }
+          } catch {
+            $('reset-error').textContent = 'Something went wrong. Check your connection and try again.';
+          }
+          busy(form, false, 'Save new password');
+        });
+      })();
+    </script>
+  </body></html>
