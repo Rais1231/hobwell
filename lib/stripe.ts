@@ -1,14 +1,26 @@
 import 'server-only'
 import Stripe from 'stripe'
 
-let client: Stripe | null = null
+/**
+ * The live key is used only on the production deployment (hobwell.co.uk), so previews and
+ * local testing always stay on Stripe's test keys and can never charge a real card.
+ * A live key that isn't actually live (sk_live_ or a restricted rk_live_) is ignored.
+ */
+function secretKey() {
+  const live = process.env.STRIPE_LIVE_SECRET_KEY?.trim()
+  if (process.env.VERCEL_ENV === 'production' && live && /^(sk|rk)_live_/.test(live)) return live
+  return process.env.STRIPE_SECRET_KEY ?? ''
+}
+
+let client: { key: string; stripe: Stripe } | null = null
 
 /** The Stripe client, or null when Stripe isn't configured. Callers must fail closed on null. */
 export function stripe() {
-  const key = process.env.STRIPE_SECRET_KEY
+  const key = secretKey()
   if (!key) return null
-  return (client ??= new Stripe(key))
+  if (client?.key !== key) client = { key, stripe: new Stripe(key) }
+  return client.stripe
 }
 
-/** True when the configured key is a test (sandbox) key, so nothing real is charged. */
-export const stripeTestMode = () => (process.env.STRIPE_SECRET_KEY ?? '').startsWith('sk_test_')
+/** True when the key in use is a test (sandbox) key, so nothing real is charged. */
+export const stripeTestMode = () => /^(sk|rk)_test_/.test(secretKey())
