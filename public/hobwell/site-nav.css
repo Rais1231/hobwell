@@ -95,5 +95,15 @@ body > [data-site-banner] { view-transition-name: site-banner; }
 @keyframes hobwell-rise { from { opacity: 0.001; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
 @keyframes hobwell-depth { from { translate: 0 -3%; scale: 1.08; } to { translate: 0 3%; scale: 1.08; } }
 
+/* Loading outlines: soft placeholder shapes with a gentle sheen while content is on its way. */
+.skeleton-line, .skeleton-block {
+  background: linear-gradient(90deg, #F0F3E9 25%, #E2E8D4 50%, #F0F3E9 75%);
+  background-size: 200% 100%;
+  animation: hobwell-sheen 1.4s ease-in-out infinite;
+}
+.skeleton-line { width: min(70%, 34rem); border-radius: 0.75rem; color: transparent; }
+@keyframes hobwell-sheen { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-line, .skeleton-block { animation: none; } }
+
 /* Form fields flagged by validation get a visible warm border so the message has something to point at. */
 [aria-invalid="true"] { border-color: #866941 !important; box-shadow: 0 0 0 2px #86694133; }

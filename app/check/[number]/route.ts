@@ -84,6 +84,43 @@ function render(html: string, origin: string, r: PublicReport) {
 
 const noIndex = (html: string) => setMeta(html, 'name', 'robots', 'noindex')
 
+// Search engines and link-preview bots, which need the finished page in one go.
+const CRAWLER = /bot|crawl|spider|slurp|facebookexternalhit|facebot|whatsapp|telegram|twitter|linkedin|slack|discord|embedly|pinterest|skype|vkshare|redditbot|applebot|bingpreview|google-inspectiontool|lighthouse|headless|preview/i
+// How long to wait for the record before sending the page ahead of it.
+const FAST_MS = 250
+
+/** The page with its loading outline showing, ready for the report to arrive later in the same response. */
+function loadingPage(html: string, origin: string, number: string) {
+  const url = `${origin}/check/${number}`
+  let out = html.replace(/<title>[^<]*<\/title>/, `<title>Company ${escapeHtml(number)}: company check — Hobwell</title>`)
+  out = out.replace('</head>', `    <link rel="canonical" href="${escapeHtml(url)}">\n  </head>`)
+  out = out
+    .replace('<div id="search-view">', '<div id="search-view" hidden="">')
+    .replace('<div id="report-view" hidden="">', '<div id="report-view">')
+  return out.replace(/(<body[^>]*>)/, `$1\n    <script>window.__hobwellReportStreaming=${safeJson(number)}</script>`)
+}
+
+function streamPage(html: string, origin: string, number: string, reportPromise: ReturnType<typeof buildReport>) {
+  const page = loadingPage(html, origin, number)
+  const split = page.lastIndexOf('</body>')
+  const encoder = new TextEncoder()
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      controller.enqueue(encoder.encode(page.slice(0, split)))
+      let payload: unknown
+      try {
+        const result = await reportPromise
+        payload = result.ok ? publicReport(number, result.report) : { error: result.reason, number }
+      } catch {
+        payload = { error: 'failed', number }
+      }
+      controller.enqueue(encoder.encode(`<script>window.__hobwellReport=${safeJson(payload)};dispatchEvent(new Event('hobwell:report'))</script>\n${page.slice(split)}`))
+      controller.close()
+    },
+  })
+  return new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Accel-Buffering': 'no' } })
+}
+
 export async function GET(req: Request, { params }: { params: Promise<{ number: string }> }) {
   const html = await loadTemplate()
   const headers = { 'Content-Type': 'text/html; charset=utf-8' }
@@ -97,7 +134,16 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
 
   if (await limited(`page:${clientIp(req)}`, 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
 
-  const result = await buildReport(number)
+  const reportPromise = buildReport(number)
+
+  // People get the page straight away if Companies House is slow; the report follows in the same response.
+  // Search engines and link previews always wait, so titles and share cards are complete.
+  if (!CRAWLER.test(req.headers.get('user-agent') ?? '')) {
+    const quick = await Promise.race([reportPromise, new Promise<null>(resolve => setTimeout(() => resolve(null), FAST_MS))])
+    if (quick === null) return streamPage(html, siteOrigin(req), number, reportPromise)
+  }
+
+  const result = await reportPromise
   if (!result.ok) {
     const status = result.reason === 'not-found' ? 404 : 503
     return new Response(noIndex(html), { status, headers: { ...headers, 'Cache-Control': status === 404 ? 'public, max-age=300' : 'no-store' } })

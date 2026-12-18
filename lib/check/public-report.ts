@@ -51,6 +51,8 @@ export function niceName(name: string) {
       if (KEEP_UPPER.has(word)) return word
       if (word === 'PLC') return 'plc'
       if (word === 'LTD') return 'Ltd'
+      // Abbreviations stay in capitals: dotted ones (P.L.C.) and short ones with no vowels (BP, HSBC, BT).
+      if (/^([A-Z]\.){2,}[A-Z]?\.?$/.test(word) || (/^[B-DF-HJ-NP-TV-XZ]{2,5}$/.test(word) && !/^(MR|MRS|MS|DR)$/.test(word))) return word
       return word.charAt(0) + word.slice(1).toLowerCase()
     })
     .join('')
