@@ -318,14 +318,17 @@
         }
 
         function showVerification(user) {
-          const justConfirmed = new URLSearchParams(location.search).get('verified') === '1';
-          if (justConfirmed) history.replaceState(null, '', '/account');
+          const params = new URLSearchParams(location.search);
+          const linkFailed = params.has('error');
+          const justConfirmed = params.get('verified') === '1' && !linkFailed;
+          if (params.has('verified') || linkFailed) history.replaceState(null, '', '/account');
           if (user.emailVerified) {
             $('verified-notice').hidden = !justConfirmed;
             return;
           }
           $('verify-email').textContent = user.email;
           $('verify-notice').hidden = false;
+          if (linkFailed) $('verify-status').textContent = 'That link didn’t work or has expired. Send yourself a new one.';
           $('verify-resend').addEventListener('click', async () => {
             const button = $('verify-resend');
             button.disabled = true;
