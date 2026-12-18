@@ -314,7 +314,15 @@ export async function declineMatch(tradeUserId: string, matchId: number) {
   const [updated] = await db
     .update(briefMatch)
     .set({ status: 'declined', updatedAt: new Date() })
-    .where(and(eq(briefMatch.id, matchId), eq(briefMatch.tradeUserId, tradeUserId), inArray(briefMatch.status, ['sent', 'quoted'])))
+    .where(
+      and(
+        eq(briefMatch.id, matchId),
+        eq(briefMatch.tradeUserId, tradeUserId),
+        inArray(briefMatch.status, ['sent', 'quoted']),
+        // Not while the customer is choosing: their choice may be charging this trade's fee right now.
+        sql`not exists (select 1 from ${jobBrief} where ${jobBrief.id} = ${briefMatch.briefId} and ${jobBrief.status} in ('choosing', 'awaiting_fee'))`,
+      ),
+    )
     .returning()
   return updated ? { ok: true as const, value: true } : fail('not-open')
 }
@@ -455,12 +463,25 @@ export async function chooseQuote(customerId: string, matchId: number, link: (pa
   const charge = await chargeMatchFee({ matchRef: `match:${matchId}`, userId: row.match.tradeUserId, band: bandForJobTotal(row.match.quotePence / 100) })
   const status = charge.ok ? charge.value.status : charge.reason
 
+  // If the match changed while the fee was charged, refund it and let the customer choose again.
+  const reopen = async () => {
+    await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'choosing')))
+    return fail('trade-unavailable')
+  }
+
   if (status === 'succeeded') {
-    await finalizeMatch(matchId, link)
-    return { ok: true, value: { state: 'chosen' } }
+    if (await finalizeMatch(matchId, link)) return { ok: true, value: { state: 'chosen' } }
+    if (charge.ok) await refundMatchFee(row.match.tradeUserId, charge.value.id)
+    return reopen()
   }
   if (status === 'needs_authentication' || status === 'processing') {
-    await db.update(briefMatch).set({ status: 'awaiting_fee', updatedAt: new Date() }).where(eq(briefMatch.id, matchId))
+    // A fee approved or settled later for a match that's no longer waiting is refunded by onFeeApproved.
+    const [waiting] = await db
+      .update(briefMatch)
+      .set({ status: 'awaiting_fee', updatedAt: new Date() })
+      .where(and(eq(briefMatch.id, matchId), eq(briefMatch.status, 'quoted')))
+      .returning()
+    if (!waiting) return reopen()
     await db.update(jobBrief).set({ status: 'awaiting_fee', updatedAt: new Date() }).where(eq(jobBrief.id, row.brief.id))
     const [tradePerson] = await db.select().from(user).where(eq(user.id, row.match.tradeUserId)).limit(1)
     if (tradePerson) await sendEmail({ to: tradePerson.email, ...feeApprovalEmail({ name: tradePerson.name }, { title: row.brief.title }, link) })
@@ -519,7 +540,13 @@ export async function cancelAwaiting(customerId: string, matchId: number) {
     .where(and(eq(briefMatch.id, matchId), eq(jobBrief.userId, customerId), eq(briefMatch.status, 'awaiting_fee')))
     .limit(1)
   if (!row) return fail('not-found')
-  await db.update(briefMatch).set({ status: 'unavailable', updatedAt: new Date() }).where(eq(briefMatch.id, matchId))
+  // Only if it's still waiting: the trade may have approved the fee a moment ago and completed the match.
+  const [cancelled] = await db
+    .update(briefMatch)
+    .set({ status: 'unavailable', updatedAt: new Date() })
+    .where(and(eq(briefMatch.id, matchId), eq(briefMatch.status, 'awaiting_fee')))
+    .returning()
+  if (!cancelled) return fail('not-found')
   await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'awaiting_fee')))
   return { ok: true as const, value: true }
 }
