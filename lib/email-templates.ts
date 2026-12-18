@@ -116,26 +116,50 @@ function layout(opts: { subject: string; preheader: string; eyebrow: string; hea
   return { subject: opts.subject, html, text }
 }
 
-export function welcomeEmail(user: { name: string }, link: (path: string) => string): RenderedEmail {
+const welcomeList = (link: (path: string) => string): Block => ({
+  type: 'list',
+  items: [
+    { title: 'Check a business before you pay it', text: 'See what the official record says in seconds, then press Save to keep it on your list.', href: link('/check'), cta: 'Check a business' },
+    { title: 'Use the free tools', text: 'Check whether a quote is fair, make a home emergency card for the fridge, or write a firm letter when a job goes wrong.', href: link('/tools'), cta: 'Open the free tools' },
+    { title: 'Find your saved companies', text: 'Everything you save is waiting in your account, with its latest verdict.', href: link('/account'), cta: 'Go to your account' },
+  ],
+})
+
+/** Sent on sign-up: welcomes the person and asks them to confirm their email, in one message. */
+export function welcomeEmail(user: { name: string }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({
-    subject: 'Welcome to Hobwell',
-    preheader: 'Your account is ready. Here’s what you can do with it.',
+    subject: 'Welcome to Hobwell: please confirm your email',
+    preheader: 'Your account is ready. One quick tap to confirm your email.',
     eyebrow: 'Your account',
     heading: 'Welcome to Hobwell.',
     greeting: `Hi ${firstName(user.name)},`,
     blocks: [
-      { type: 'p', text: 'Your account is ready. Here’s what you can do with it.' },
-      {
-        type: 'list',
-        items: [
-          { title: 'Check a business before you pay it', text: 'See what the official record says in seconds, then press Save to keep it on your list.', href: link('/check'), cta: 'Check a business' },
-          { title: 'Use the free tools', text: 'Check whether a quote is fair, make a home emergency card for the fridge, or write a firm letter when a job goes wrong.', href: link('/tools'), cta: 'Open the free tools' },
-          { title: 'Find your saved companies', text: 'Everything you save is waiting in your account, with its latest verdict.', href: link('/account'), cta: 'Go to your account' },
-        ],
-      },
-      { type: 'link-line', text: 'New to Hobwell?', label: 'Read our two-minute introduction', href: link('/about') },
+      { type: 'p', text: 'Your account is ready. One quick thing first: confirm this is your email address, so password resets and updates reach you. The link works for 24 hours.' },
+      { type: 'button', label: 'Confirm my email', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'p', text: 'Here’s what you can do with your account.' },
+      welcomeList(link),
     ],
-    reason: 'You’re getting this because you created a Hobwell account.',
+    reason: 'You’re getting this because you created a Hobwell account. If that wasn’t you, ignore this email and nothing will be confirmed.',
+    siteUrl: link('/'),
+  })
+}
+
+/** Sent when someone asks for a fresh confirmation link. */
+export function confirmEmail(user: { name: string }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Confirm your email for Hobwell',
+    preheader: 'One tap to confirm your email. The link works for 24 hours.',
+    eyebrow: 'Confirm your email',
+    heading: 'Is this your email?',
+    greeting: `Hi ${firstName(user.name)},`,
+    blocks: [
+      { type: 'p', text: 'Tap the button to confirm this email address for your Hobwell account. The link works for 24 hours.' },
+      { type: 'button', label: 'Confirm my email', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'note', text: 'Didn’t ask for this? You can ignore this email. Nothing will change.' },
+    ],
+    reason: 'You’re getting this because someone asked to confirm this address for a Hobwell account.',
     siteUrl: link('/'),
   })
 }

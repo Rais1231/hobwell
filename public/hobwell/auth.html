@@ -292,13 +292,15 @@
               method: 'POST',
               credentials: 'same-origin',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(signUp ? { name, email, password } : { email, password, rememberMe: true }),
+              body: JSON.stringify(signUp ? { name, email, password, callbackURL: '/account?verified=1' } : { email, password, rememberMe: true }),
             });
             if (response.ok) {
               location.href = next;
               return;
             }
-            if (response.status === 429) fail('Too many attempts. Please wait a minute and try again.');
+            const problem = await response.json().catch(() => null);
+            if (problem && problem.code === 'PASSWORD_COMPROMISED') fail('That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.', $('auth-password'));
+            else if (response.status === 429) fail('Too many attempts. Please wait a minute and try again.');
             else if (signUp) fail('We couldn’t create an account with those details. If you already have one, sign in instead.');
             else fail('That email and password don’t match. Check them and try again.', $('auth-password'));
           } catch {

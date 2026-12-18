@@ -303,7 +303,10 @@
               $('reset-done').hidden = false;
               return;
             }
-            if (response.status === 400) {
+            const problem = await response.json().catch(() => null);
+            if (problem && problem.code === 'PASSWORD_COMPROMISED') {
+              $('reset-error').textContent = 'That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.';
+            } else if (response.status === 400) {
               form.hidden = true;
               $('reset-invalid').hidden = false;
             } else {

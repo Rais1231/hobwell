@@ -125,6 +125,21 @@
           </div>
         </section>
 
+        <div id="verify-notice" hidden="" class="mt-6 flex flex-col gap-4 rounded-2xl border border-[#EFE2C8] bg-[#FAF0DF] p-5 text-[#5C4A2E] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <p class="flex items-start gap-3 text-base leading-relaxed">
+            <i data-lucide="mail-check" class="mt-1 h-5 w-5 shrink-0"></i>
+            <span><span class="block text-[#263E34]">Please confirm your email</span>We sent a link to <span id="verify-email" class="text-[#263E34]"></span>. Confirming means password resets and updates reach you.</span>
+          </p>
+          <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+            <button id="verify-resend" type="button" class="inline-flex items-center gap-2 rounded-full border border-[#866941] px-5 py-2.5 text-sm text-[#5C4A2E] transition hover:bg-[#FFFFFF] disabled:cursor-wait disabled:opacity-70">Send a new link</button>
+            <p id="verify-status" role="status" aria-live="polite" class="min-h-5 text-sm"></p>
+          </div>
+        </div>
+        <p id="verified-notice" hidden="" role="status" class="mt-6 flex items-center gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-base text-[#244B3D]">
+          <i data-lucide="circle-check" class="h-5 w-5 shrink-0"></i>
+          Thanks, your email is confirmed.
+        </p>
+
         <section aria-labelledby="saved-title" class="py-14">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -293,6 +308,36 @@
           icons();
         }
 
+        function showVerification(user) {
+          const justConfirmed = new URLSearchParams(location.search).get('verified') === '1';
+          if (justConfirmed) history.replaceState(null, '', '/account');
+          if (user.emailVerified) {
+            $('verified-notice').hidden = !justConfirmed;
+            return;
+          }
+          $('verify-email').textContent = user.email;
+          $('verify-notice').hidden = false;
+          $('verify-resend').addEventListener('click', async () => {
+            const button = $('verify-resend');
+            button.disabled = true;
+            $('verify-status').textContent = 'Sending…';
+            try {
+              const response = await fetch('/api/auth/send-verification-email', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: user.email, callbackURL: '/account?verified=1' }),
+              });
+              $('verify-status').textContent = response.ok
+                ? 'Sent. Check your inbox, and your spam folder just in case.'
+                : response.status === 429 ? 'You’ve asked for a few links already. Please try again later.' : 'That didn’t send. Please try again.';
+            } catch {
+              $('verify-status').textContent = 'Something went wrong. Check your connection and try again.';
+            }
+            button.disabled = false;
+          });
+        }
+
         let savedItems = [];
 
         function summarise(items) {
@@ -318,6 +363,7 @@
           $('account-greeting').lastChild.textContent = ` ${greetingFor(new Date().getHours())}`;
           $('account-email').textContent = current.user.email;
           $('settings-email').textContent = current.user.email;
+          showVerification(current.user);
           try {
             const response = await fetch('/api/account/saved', { credentials: 'same-origin', cache: 'no-store' });
             if (response.status === 401) return toSignIn();
