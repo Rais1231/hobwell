@@ -198,3 +198,139 @@ export function passwordChangedEmail(user: { name: string }, link: (path: string
     siteUrl: link('/'),
   })
 }
+
+/** To a tradesperson: a new brief matched their trade, area and credentials. No customer details. */
+export function newJobEmail(person: { name: string }, job: { title: string; area: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `New job near you: ${job.title}`,
+    preheader: `A checked brief in ${job.area}, matched to your trade.`,
+    eyebrow: 'New job',
+    heading: job.title,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `A customer in ${job.area} has a job that matches your trade and credentials. It’s been sent to no more than three professionals.` },
+      { type: 'button', label: 'See the brief and quote', href: link('/trade#jobs') },
+      { type: 'note', text: 'The customer’s contact details are shared when they choose your quote, and that’s when the match fee is charged.' },
+    ],
+    reason: 'You’re getting this because you take jobs through Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the customer: who they chose and how to reach them. */
+export function chosenCustomerEmail(
+  person: { name: string },
+  job: { title: string; businessName: string; phone: string; email: string },
+  link: (path: string) => string,
+): RenderedEmail {
+  return layout({
+    subject: `You chose ${job.businessName}: here are their details`,
+    preheader: 'Their phone number and email are inside.',
+    eyebrow: 'You’ve chosen',
+    heading: job.businessName,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `You chose ${job.businessName} for “${job.title}”. They have your details too and should be in touch soon.` },
+      { type: 'note', text: `Phone: ${job.phone || 'shared on your jobs page'}\nEmail: ${job.email}` },
+      { type: 'button', label: 'See your job', href: link('/jobs') },
+      { type: 'p', text: 'Once you’ve spoken, tap “We’re in touch” on your jobs page. It helps us keep things fair for everyone.' },
+    ],
+    reason: 'You’re getting this because you chose a quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the tradesperson: they were chosen, with the customer's details. */
+export function chosenTradeEmail(
+  person: { name: string },
+  job: { title: string; customerName: string; phone: string; email: string; address: string },
+  link: (path: string) => string,
+): RenderedEmail {
+  return layout({
+    subject: `You’ve been chosen: ${job.title}`,
+    preheader: `${firstName(job.customerName)} chose your quote. Their details are inside.`,
+    eyebrow: 'You’ve been chosen',
+    heading: 'The job is yours to arrange.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `${job.customerName} chose your quote for “${job.title}”. Please get in touch with them today.` },
+      { type: 'note', text: `Phone: ${job.phone}\nEmail: ${job.email}\nWhere: ${job.address}` },
+      { type: 'button', label: 'Open the job', href: link('/trade#jobs') },
+      { type: 'p', text: 'If they don’t reply within 7 days, you can ask for your match fee back from your dashboard.' },
+    ],
+    reason: 'You’re getting this because a customer chose your quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the tradesperson: their bank wants them to approve a match fee before the customer's details can be shared. */
+export function feeApprovalEmail(person: { name: string }, job: { title: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `A customer chose you: approve the match fee to get their details`,
+    preheader: 'Your bank asked you to approve this payment.',
+    eyebrow: 'Action needed',
+    heading: 'You’ve been chosen.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `A customer chose your quote for “${job.title}”, but your bank asked you to approve the match fee first. Approve it and their details appear straight away.` },
+      { type: 'button', label: 'Approve and see the customer', href: link('/trade#billing') },
+      { type: 'note', text: 'The customer can choose someone else if you don’t approve it soon.' },
+    ],
+    reason: 'You’re getting this because a customer chose your quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the customer: a professional quoted for their job. */
+export function quoteReceivedEmail(person: { name: string }, job: { title: string; businessName: string; pence: number }, link: (path: string) => string): RenderedEmail {
+  const price = `£${(job.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: job.pence % 100 ? 2 : 0 })}`
+  return layout({
+    subject: `New quote for “${job.title}”: ${price}`,
+    preheader: `${job.businessName} has quoted. Compare it on your jobs page.`,
+    eyebrow: 'New quote',
+    heading: `${job.businessName} quoted ${price}.`,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `You have a new quote for “${job.title}”. You can see what’s included, their company check and their verified credentials side by side with any others.` },
+      { type: 'button', label: 'Compare quotes', href: link('/jobs') },
+      { type: 'note', text: 'Your details stay private until you choose someone. There’s no obligation to choose anyone.' },
+    ],
+    reason: 'You’re getting this because you sent a brief on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the customer: someone suitable can now quote on a brief nobody could take at first. */
+export function matchedLaterEmail(person: { name: string }, job: { title: string; count: number }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Good news: your brief has been sent`,
+    preheader: `“${job.title}” has gone to checked professionals near you.`,
+    eyebrow: 'Your brief',
+    heading: 'We’ve found people for your job.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `“${job.title}” has now gone to ${job.count === 1 ? 'a checked professional' : `${job.count} checked professionals`} near you, verified for this kind of work. Quotes will arrive on your jobs page.` },
+      { type: 'button', label: 'Go to your jobs', href: link('/jobs') },
+    ],
+    reason: 'You’re getting this because you sent a brief on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the customer, a few days after choosing: did the job go ahead? */
+export function followUpEmail(person: { name: string }, job: { title: string; businessName: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `How’s it going with ${job.businessName}?`,
+    preheader: 'One tap to tell us whether the job went ahead.',
+    eyebrow: 'Quick check',
+    heading: 'Did the job go ahead?',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `A few days ago you chose ${job.businessName} for “${job.title}”. Let us know how it’s going. It takes one tap and keeps Hobwell fair.` },
+      { type: 'button', label: 'Tell us how it went', href: link('/jobs') },
+      { type: 'p', text: 'If anything went wrong, reply to this email and we’ll help put it right.' },
+    ],
+    reason: 'You’re getting this because you chose a quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}

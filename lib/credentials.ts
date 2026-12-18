@@ -1,0 +1,138 @@
+// What each credential is, where Hobwell checks it, and which jobs need it.
+// Plain data with no server imports, so the dashboard and the server share one set of rules.
+
+export const SERVICES = [
+  'Plumbing',
+  'Electrical',
+  'Handyman',
+  'Air conditioning / HVAC',
+  'Gardening & fencing',
+  'Heating',
+  'Roofing & driveways',
+  'Tree removal',
+  'Roof & driveway cleaning',
+  'Move-in / move-out clearance',
+  'Mechanic',
+  'Accounting & tax',
+  'Tutoring / 11+ / GCSE / A-level',
+  'Web development / AI / software',
+] as const
+
+export type CredentialType = 'identity' | 'insurance' | 'gas_safe' | 'electrical' | 'f_gas' | 'oftec' | 'hetas' | 'waste_carrier'
+
+export const CREDENTIALS: Record<
+  CredentialType,
+  { label: string; short: string; help: string; referenceLabel: string; pattern: RegExp; schemes?: string[]; expires: boolean; register?: string }
+> = {
+  identity: {
+    label: 'Identity check',
+    short: 'ID checked',
+    help: 'We check a photo ID matches you before any jobs are sent. Give us the last 4 characters of your passport or driving licence number and we’ll arrange the check.',
+    referenceLabel: 'Last 4 characters of your ID number',
+    pattern: /^[A-Z0-9]{4}$/,
+    expires: false,
+  },
+  insurance: {
+    label: 'Public liability insurance',
+    short: 'Insured',
+    help: 'Required for everyone. We confirm the policy with your insurer.',
+    referenceLabel: 'Insurer and policy number',
+    pattern: /^[A-Z0-9][A-Z0-9 &.,'\/-]{3,79}$/,
+    expires: true,
+  },
+  gas_safe: {
+    label: 'Gas Safe registration',
+    short: 'Gas Safe',
+    help: 'The law requires it for any work on gas appliances, pipes or boilers.',
+    referenceLabel: 'Gas Safe registration number',
+    pattern: /^\d{6,7}$/,
+    expires: true,
+    register: 'https://www.gassaferegister.co.uk/find-an-engineer-or-check-the-register/',
+  },
+  electrical: {
+    label: 'Electrical competent person scheme',
+    short: 'Electrical scheme',
+    help: 'Needed to self-certify notifiable electrical work (Part P), such as new circuits, consumer units and bathrooms.',
+    referenceLabel: 'Registration number',
+    pattern: /^[A-Z0-9-]{4,20}$/,
+    schemes: ['NICEIC', 'NAPIT', 'ELECSA', 'Stroma', 'Other scheme'],
+    expires: true,
+    register: 'https://www.electricalcompetentperson.co.uk/',
+  },
+  f_gas: {
+    label: 'F-Gas certification',
+    short: 'F-Gas',
+    help: 'The law requires it to install or service air conditioning and heat pumps that use refrigerant.',
+    referenceLabel: 'F-Gas certificate or company number',
+    pattern: /^[A-Z0-9\/-]{4,20}$/,
+    schemes: ['REFCOM', 'Quidos', 'BESCA', 'Other body'],
+    expires: true,
+    register: 'https://www.refcom.org.uk/search-the-register/',
+  },
+  oftec: {
+    label: 'OFTEC registration',
+    short: 'OFTEC',
+    help: 'For oil boilers and oil tanks.',
+    referenceLabel: 'OFTEC registration number',
+    pattern: /^[A-Z]?\d{4,8}$/,
+    expires: true,
+    register: 'https://www.oftec.org/consumers/find-a-technician',
+  },
+  hetas: {
+    label: 'HETAS registration',
+    short: 'HETAS',
+    help: 'For wood burners, multi-fuel stoves and solid fuel appliances.',
+    referenceLabel: 'HETAS registration number',
+    pattern: /^[A-Z0-9]{3,12}$/,
+    expires: true,
+    register: 'https://www.hetas.co.uk/find-business/',
+  },
+  waste_carrier: {
+    label: 'Waste carrier licence',
+    short: 'Waste carrier',
+    help: 'The law requires it to take away other people’s waste, including garden waste and clearances.',
+    referenceLabel: 'Registration number (starts CBDL or CBDU)',
+    pattern: /^CB[DU][LU]\d{3,8}$/,
+    expires: true,
+    register: 'https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers',
+  },
+}
+
+export const isCredentialType = (value: unknown): value is CredentialType => typeof value === 'string' && value in CREDENTIALS
+
+/** Every tradesperson needs these before any job is sent. */
+export const BASE_CREDENTIALS: CredentialType[] = ['identity', 'insurance']
+
+const mentions = (text: string, pattern: RegExp) => pattern.test(text)
+
+/**
+ * The extra credentials a job needs, worked out from its service and what the customer wrote.
+ * Errs on the side of asking for more: a wrong extra check only narrows the match, never puts anyone at risk.
+ */
+export function requirementsFor(service: string, text: string): CredentialType[] {
+  const t = text.toLowerCase()
+  const needs = new Set<CredentialType>()
+  const oil = mentions(t, /\boil\b|kerosene|oil tank|oil boiler/)
+  const solidFuel = mentions(t, /wood ?burner|log ?burner|multi-?fuel|solid fuel|\bstove\b/)
+  const gas = mentions(t, /\bgas\b|boiler|combi|\bhob\b|cooker|gas fire|flue|meter/)
+
+  if (service === 'Heating') {
+    if (oil) needs.add('oftec')
+    else if (solidFuel) needs.add('hetas')
+    else needs.add('gas_safe')
+  }
+  if ((service === 'Plumbing' || service === 'Handyman') && gas && !oil) needs.add('gas_safe')
+  if (solidFuel && service !== 'Heating') needs.add('hetas')
+  if (service === 'Electrical') needs.add('electrical')
+  if (service === 'Air conditioning / HVAC' || mentions(t, /heat pump|air con|refrigerant/)) needs.add('f_gas')
+  if (service === 'Move-in / move-out clearance' || service === 'Tree removal' || mentions(t, /take (it )?away|remove (the )?(rubbish|waste)|skip|tip run|clearance/)) {
+    needs.add('waste_carrier')
+  }
+  return [...needs]
+}
+
+/** The postcode district ("HP11") from a UK postcode or a location like "HP11 1AB · High Wycombe". */
+export function outwardCode(location: string) {
+  const match = location.toUpperCase().match(/\b([A-Z]{1,2}\d[A-Z\d]?)(?:\s*\d[A-Z]{2})?\b/)
+  return match ? match[1] : null
+}

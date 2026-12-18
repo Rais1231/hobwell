@@ -19,6 +19,7 @@ import {
   startCardSetup,
   startFeeAuthentication,
 } from '@/lib/match-fees'
+import { onFeeApproved } from '@/lib/matching'
 import { limited } from '@/lib/rate-limit'
 import { stripe, stripeTestMode } from '@/lib/stripe'
 
@@ -106,7 +107,9 @@ async function handle(userId: string, body: Record<string, unknown>, origin: str
     case 'confirm-fee': {
       if (!sessionIdOk(body.sessionId)) return json({ error: 'bad-session' }, 400)
       const result = await confirmFeeAuthentication(userId, body.sessionId)
-      return result.ok ? json(await state(userId)) : json({ error: result.reason }, 400)
+      if (!result.ok) return json({ error: result.reason }, 400)
+      await onFeeApproved(userId, result.value, path => `${origin}${path}`)
+      return json(await state(userId))
     }
     // Sandbox only: lets you see a match fee charged and refunded before real matching exists.
     case 'test-match': {

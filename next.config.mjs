@@ -11,6 +11,8 @@ const pages = [
   { source: '/sign-up', destination: '/hobwell/auth.html' },
   { source: '/account', destination: '/hobwell/account.html' },
   { source: '/trade', destination: '/hobwell/trade.html' },
+  { source: '/jobs', destination: '/hobwell/jobs.html' },
+  { source: '/admin', destination: '/hobwell/admin.html' },
   { source: '/forgot-password', destination: '/hobwell/reset.html' },
   { source: '/reset-password', destination: '/hobwell/reset.html' },
   { source: '/check', destination: '/hobwell/check.html' },

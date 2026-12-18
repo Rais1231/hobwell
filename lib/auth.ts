@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth'
 import { haveIBeenPwned } from 'better-auth/plugins'
 import { eq } from 'drizzle-orm'
 import { db, pool } from '@/lib/db'
-import { savedCompany, tradeAccount, tradeBilling } from '@/lib/db/schema'
+import { jobBrief, savedCompany, tradeAccount, tradeBilling, tradeCredential } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { confirmEmail, passwordChangedEmail, resetPasswordEmail, welcomeEmail, type RenderedEmail } from '@/lib/email-templates'
 
@@ -74,6 +74,9 @@ export const auth = betterAuth({
         await db.delete(tradeAccount).where(eq(tradeAccount.userId, deleted.id))
         // Match fee records are kept as payment records; the link to the saved card is removed.
         await db.delete(tradeBilling).where(eq(tradeBilling.userId, deleted.id))
+        await db.delete(tradeCredential).where(eq(tradeCredential.userId, deleted.id))
+        // A customer's briefs go too; their matches are removed with them.
+        await db.delete(jobBrief).where(eq(jobBrief.userId, deleted.id))
       },
     },
   },

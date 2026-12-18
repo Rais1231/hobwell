@@ -115,7 +115,7 @@
       <div id="trade" hidden="" data-static="">
         <p class="mt-6 flex items-start gap-3 rounded-2xl border border-[#EFE2C8] bg-[#FAF0DF] px-4 py-3 text-sm leading-relaxed text-[#5C4A2E]">
           <i data-lucide="flask-conical" class="mt-0.5 h-4 w-4 shrink-0"></i>
-          <span><span class="text-[#263E34]">Preview.</span> The calls, quotes and slots below are examples, so nothing is sent to anyone. Your switches are saved. Connecting your phone and quotes comes next.</span>
+          <span><span class="text-[#263E34]">Partly a preview.</span> Jobs for you, your credentials and match fees are real. The missed calls, quiet quotes and cancelled slots further down are examples, so nothing is sent from them.</span>
         </p>
 
         <div class="mt-8 flex flex-wrap items-start justify-between gap-4">
@@ -181,6 +181,58 @@
           </div>
 
           <ul id="fee-list" aria-label="Recent match fees" class="mt-5 flex flex-col border-t border-[#DDE2D5] empty:hidden"></ul>
+        </section>
+
+        <section id="jobs" aria-labelledby="jobs-title" class="mt-12 scroll-mt-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="jobs-title" class="text-balance text-3xl font-normal tracking-tight">Jobs for you</h2>
+            <p id="jobs-count" class="text-sm text-[#5E6A5B]"></p>
+          </div>
+          <p id="jobs-status" role="status" aria-live="polite" class="mt-3 text-sm text-[#244B3D] empty:hidden"></p>
+          <p id="jobs-empty" hidden="" class="mt-4 rounded-2xl border border-dashed border-[#DDE2D5] p-5 text-base leading-relaxed text-[#5E6A5B]"></p>
+          <ul id="jobs-list" class="mt-4 flex flex-col gap-4"></ul>
+        </section>
+
+        <section id="ready" aria-labelledby="ready-title" class="mt-12 scroll-mt-6 rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 id="ready-title" class="flex items-center gap-2 text-2xl font-normal tracking-tight"><i data-lucide="badge-check" class="h-5 w-5 text-[#244B3D]"></i>Get ready for jobs</h2>
+          <p id="ready-summary" class="mt-2 text-base leading-relaxed text-[#5E6A5B]"></p>
+
+          <form id="profile-form" class="mt-6 flex flex-col gap-5 border-t border-[#DDE2D5] pt-6" novalidate="">
+            <h3 class="text-lg font-normal">Your business</h3>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="profile-phone" class="mb-2 block text-sm text-[#5E6A5B]">Business phone</label>
+                <input id="profile-phone" type="tel" autocomplete="tel" maxlength="20" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <p class="mt-1.5 text-sm text-[#5E6A5B]">Shared only with customers who choose you.</p>
+              </div>
+              <div>
+                <label for="profile-company" class="mb-2 block text-sm text-[#5E6A5B]">Company number <span class="text-[#5E6A5B]">(if you’re a limited company)</span></label>
+                <input id="profile-company" type="text" inputmode="text" maxlength="10" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3.5 text-base uppercase outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <p class="mt-1.5 text-sm text-[#5E6A5B]">Customers see your company check beside your quote.</p>
+              </div>
+            </div>
+            <div>
+              <label for="profile-areas" class="mb-2 block text-sm text-[#5E6A5B]">Postcode districts you cover</label>
+              <input id="profile-areas" type="text" autocomplete="off" placeholder="HP11, HP12, HP13, SL7" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3.5 text-base uppercase outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              <p class="mt-1.5 text-sm text-[#5E6A5B]">The first half of a postcode, separated by commas.</p>
+            </div>
+            <fieldset>
+              <legend class="mb-2 block text-sm text-[#5E6A5B]">Jobs you take</legend>
+              <div id="profile-services" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+            </fieldset>
+            <p id="profile-error" role="alert" class="text-sm text-[#7A2E22] empty:hidden"></p>
+            <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#244B3D] px-6 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-70 sm:w-fit">Save business details</button>
+          </form>
+
+          <div class="mt-8 border-t border-[#DDE2D5] pt-6">
+            <h3 class="text-lg font-normal">Your credentials</h3>
+            <p class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">The Hobwell team checks each one against the official register. Jobs that legally need a registration only go to people we’ve verified for it, and anything that expires pauses matching until it’s updated.</p>
+            <ul id="credential-list" class="mt-4 flex flex-col gap-3"></ul>
+            <details id="more-credentials" class="group mt-3">
+              <summary class="inline-flex min-h-12 cursor-pointer list-none items-center gap-2 text-base text-[#244B3D] [&amp;::-webkit-details-marker]:hidden"><i data-lucide="plus" class="h-4 w-4 transition-transform group-open:rotate-45"></i>Add another credential</summary>
+              <ul id="credential-extra" class="mt-3 flex flex-col gap-3"></ul>
+            </details>
+          </div>
         </section>
 
         <section aria-labelledby="calls-title" class="mt-12">
@@ -561,6 +613,250 @@
           renderBilling();
         });
 
+        // ---------- Get ready for jobs: business details and credentials ----------
+        let profile = null;
+        const MISSING_TEXT = { phone: 'your business phone', areas: 'the areas you cover', services: 'the jobs you take', card: 'a card for match fees', identity: 'an identity check', insurance: 'your public liability insurance' };
+        const CRED_STATE = {
+          verified: ['Verified', 'bg-[#F0F3E9] text-[#244B3D]'],
+          pending: ['Being checked', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+          rejected: ['Not accepted', 'bg-[#F6E3DF] text-[#7A2E22]'],
+          expired: ['Expired', 'bg-[#F6E3DF] text-[#7A2E22]'],
+          none: ['Not added', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+        };
+        const inputClass = 'w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-3 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]';
+
+        async function profileRequest(method, body, query = '') {
+          const res = await fetch('/api/trade/profile' + query, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw Object.assign(new Error(data.error || 'failed'), { data });
+          return data;
+        }
+
+        function credentialItem(spec, row) {
+          const state = row ? row.state : 'none';
+          const [label, tone] = CRED_STATE[state] || CRED_STATE.none;
+          const date = row && row.expiresOn ? new Date(row.expiresOn + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+          const detail = row
+            ? [row.scheme, spec.type === 'identity' ? null : row.reference, date && (state === 'expired' ? 'expired ' + date : 'until ' + date)].filter(Boolean).join(' · ')
+            : spec.help;
+          const schemes = spec.schemes ? `<div><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="cred-scheme-${spec.type}">Scheme</label><select id="cred-scheme-${spec.type}" name="scheme" required class="${inputClass}"><option value="">Choose</option>${spec.schemes.map(s => `<option${row && row.scheme === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></div>` : '';
+          const expiry = spec.expires ? `<div><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="cred-exp-${spec.type}">Valid until</label><input id="cred-exp-${spec.type}" name="expiresOn" type="date" required value="${row && row.expiresOn ? esc(row.expiresOn) : ''}" class="${inputClass}"></div>` : '';
+          return `<li class="rounded-2xl border border-[#DDE2D5] p-4">
+            <details${row && state !== 'verified' && state !== 'pending' ? ' open' : ''}>
+              <summary class="flex min-h-12 cursor-pointer list-none flex-wrap items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                <span class="min-w-0"><span class="block text-base text-[#263E34]">${esc(spec.label)}</span><span class="block text-sm leading-relaxed text-[#5E6A5B]">${esc(detail)}</span>${row && row.note ? `<span class="block text-sm text-[#7A2E22]">${esc(row.note)}</span>` : ''}</span>
+                <span class="rounded-full px-3 py-1 text-xs ${tone}">${label}</span>
+              </summary>
+              <form data-credential="${spec.type}" class="mt-4 grid gap-3 sm:grid-cols-2" novalidate>
+                ${schemes}
+                <div><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="cred-ref-${spec.type}">${esc(spec.referenceLabel)}</label><input id="cred-ref-${spec.type}" name="reference" required maxlength="80" value="${row && spec.type !== 'identity' ? esc(row.reference) : ''}" class="${inputClass}"></div>
+                ${expiry}
+                <p data-cred-error class="text-sm text-[#7A2E22] empty:hidden sm:col-span-2"></p>
+                <div class="flex flex-wrap gap-2 sm:col-span-2">
+                  <button type="submit" class="min-h-12 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] hover:bg-[#1B3B30] disabled:opacity-70">${row ? 'Update and re-check' : 'Send for checking'}</button>
+                  ${row ? `<button type="button" data-remove-credential="${spec.type}" class="min-h-12 rounded-full border border-[#DDE2D5] px-5 text-sm text-[#5E6A5B] hover:border-[#929E73]">Remove</button>` : ''}
+                </div>
+              </form>
+            </details>
+          </li>`;
+        }
+
+        function renderProfile() {
+          if (!profile) return;
+          const p = profile.profile;
+          $('profile-phone').value = p.phone || '';
+          $('profile-company').value = p.companyNumber || '';
+          $('profile-areas').value = p.areas.join(', ');
+          $('profile-services').innerHTML = profile.services.map((s, i) => `<label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#DDE2D5] px-3 transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9]"><input type="checkbox" name="services" value="${esc(s)}"${p.services.includes(s) ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]"><span class="text-base">${esc(s)}</span></label>`).join('');
+
+          const byType = Object.fromEntries(profile.credentials.map(c => [c.type, c]));
+          const main = ['identity', 'insurance', ...profile.suggested, ...profile.credentials.map(c => c.type)].filter((t, i, all) => all.indexOf(t) === i);
+          const catalog = Object.fromEntries(profile.catalog.map(c => [c.type, c]));
+          $('credential-list').innerHTML = main.filter(t => catalog[t]).map(t => credentialItem(catalog[t], byType[t])).join('');
+          const extra = profile.catalog.filter(c => !main.includes(c.type));
+          $('credential-extra').innerHTML = extra.map(c => credentialItem(c, null)).join('');
+          $('more-credentials').hidden = !extra.length;
+
+          const missing = profile.missing.map(m => MISSING_TEXT[m] || m);
+          $('ready-summary').textContent = profile.ready
+            ? 'You’re ready. Jobs that match your trade, areas and verified credentials come straight to “Jobs for you”.'
+            : `Before jobs can be sent to you, we need ${missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0]}. Anything “being checked” usually takes one working day.`;
+          icons();
+        }
+
+        async function loadProfile() {
+          try { profile = await profileRequest('GET'); } catch { profile = null; }
+          renderProfile();
+        }
+
+        $('profile-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const button = event.submitter || event.currentTarget.querySelector('button[type=submit]');
+          const areas = $('profile-areas').value.split(/[,\s]+/).map(a => a.trim().toUpperCase()).filter(Boolean);
+          const services = [...document.querySelectorAll('#profile-services input:checked')].map(i => i.value);
+          const errors = { 'bad-phone': 'Please enter a UK phone number.', 'bad-areas': 'Use postcode districts like HP11, separated by commas.', 'bad-company-number': 'That doesn’t look like a company number. It’s 8 characters, like 01234567 or SC123456.' };
+          $('profile-error').textContent = '';
+          button.disabled = true;
+          try {
+            const body = { areas, services, companyNumber: $('profile-company').value };
+            if ($('profile-phone').value.trim()) body.phone = $('profile-phone').value;
+            profile = await profileRequest('PATCH', body);
+            renderProfile();
+            $('ready-summary').textContent = 'Saved. ' + $('ready-summary').textContent;
+          } catch (error) {
+            $('profile-error').textContent = errors[error.data && error.data.error] || 'That didn’t save. Please try again.';
+          }
+          button.disabled = false;
+        });
+
+        $('ready').addEventListener('submit', async event => {
+          const form = event.target.closest('[data-credential]');
+          if (!form) return;
+          event.preventDefault();
+          const errorEl = form.querySelector('[data-cred-error]');
+          const errors = { 'bad-reference': 'Please check that number. It doesn’t match the format for this register.', 'bad-scheme': 'Please choose your scheme.', 'bad-expiry': 'Please add the date it’s valid until.' };
+          const data = Object.fromEntries(new FormData(form));
+          const button = form.querySelector('button[type=submit]');
+          button.disabled = true;
+          try {
+            profile = await profileRequest('POST', { type: form.dataset.credential, ...data });
+            renderProfile();
+          } catch (error) {
+            errorEl.textContent = errors[error.data && error.data.error] || 'That didn’t save. Please try again.';
+            button.disabled = false;
+          }
+        });
+
+        $('ready').addEventListener('click', async event => {
+          const remove = event.target.closest('[data-remove-credential]');
+          if (!remove) return;
+          remove.disabled = true;
+          try { profile = await profileRequest('DELETE', null, '?type=' + encodeURIComponent(remove.dataset.removeCredential)); renderProfile(); }
+          catch { remove.disabled = false; }
+        });
+
+        // ---------- Jobs for you ----------
+        let jobs = [];
+        const jobsStatus = text => { $('jobs-status').textContent = text; };
+        const JOB_STATE = {
+          sent: ['New', 'bg-[#244B3D] text-[#FFFFFF]'],
+          quoted: ['Quote sent', 'bg-[#F0F3E9] text-[#244B3D]'],
+          awaiting_fee: ['Chosen: approve the fee', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+          chosen: ['You were chosen', 'bg-[#244B3D] text-[#FFFFFF]'],
+          lost: ['Customer chose someone else', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          declined: ['Declined', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          unavailable: ['Not completed', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+        };
+        const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+
+        function jobCard(job) {
+          const [label, tone] = JOB_STATE[job.status] || [job.status, 'bg-[#F0F3E9] text-[#5E6A5B]'];
+          const facts = [job.timing && ['Timing', job.timing], job.range && ['Price guide', `£${job.range[0]} – £${job.range[1]}`], job.scope && ['Details', job.scope], job.access && ['Access', job.access]].filter(Boolean);
+          const open = (job.status === 'sent' || job.status === 'quoted') && job.briefStatus === 'open';
+          const quoteForm = open ? `<form data-quote="${job.id}" class="mt-5 grid gap-3 border-t border-[#DDE2D5] pt-5 sm:grid-cols-2" novalidate>
+              <div><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="q-price-${job.id}">Your price (£)</label><input id="q-price-${job.id}" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${job.quote ? job.quote.pence / 100 : ''}" class="${inputClass} tabular-nums"></div>
+              <div><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="q-when-${job.id}">When you could do it</label><input id="q-when-${job.id}" name="availability" maxlength="120" placeholder="Thursday morning" value="${job.quote && job.quote.availability ? esc(job.quote.availability) : ''}" class="${inputClass}"></div>
+              <div class="sm:col-span-2"><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="q-msg-${job.id}">What’s included</label><textarea id="q-msg-${job.id}" name="message" rows="3" maxlength="1000" required class="${inputClass} leading-relaxed">${job.quote ? esc(job.quote.message) : ''}</textarea>
+                <p class="mt-1.5 text-sm leading-relaxed text-[#5E6A5B]">Phone numbers, emails and websites are removed automatically. You’ll get the customer’s details the moment they choose you.</p></div>
+              <p data-quote-error class="text-sm text-[#7A2E22] empty:hidden sm:col-span-2"></p>
+              <div class="flex flex-wrap gap-2 sm:col-span-2">
+                <button type="submit" class="min-h-12 flex-1 rounded-full bg-[#244B3D] px-5 text-base text-[#FFFFFF] hover:bg-[#1B3B30] disabled:opacity-70 sm:flex-none">${job.quote ? 'Update quote' : 'Send quote'}</button>
+                <button type="button" data-decline="${job.id}" class="min-h-12 rounded-full border border-[#DDE2D5] px-5 text-sm text-[#5E6A5B] hover:border-[#929E73]">Not for me</button>
+              </div>
+            </form>` : '';
+          const sentQuote = !open && job.quote ? `<p class="mt-4 border-t border-[#DDE2D5] pt-4 text-sm text-[#5E6A5B]">Your quote: <span class="tabular-nums text-[#263E34]">${pence(job.quote.pence)}</span>${job.quote.availability ? ' · ' + esc(job.quote.availability) : ''}</p>` : '';
+          const customer = job.customer ? `<div class="mt-5 rounded-2xl bg-[#F0F3E9] p-4">
+              <p class="text-sm text-[#5E6A5B]">Your customer</p>
+              <p class="mt-1 text-lg text-[#263E34]">${esc(job.customer.name)}</p>
+              <p class="mt-1 text-base leading-relaxed text-[#263E34]">${esc(job.customer.address || job.customer.location)}</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a href="tel:${esc(job.customer.phone)}" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-base text-[#FFFFFF]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(job.customer.phone)}</a>
+                <a href="mailto:${esc(job.customer.email)}" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-base text-[#244B3D]"><i data-lucide="mail" class="h-4 w-4"></i>Email</a>
+              </div>
+              ${job.inTouch ? '<p class="mt-3 text-sm text-[#244B3D]">The customer says you’re in touch.</p>'
+                : job.canReportNoReply ? `<button type="button" data-no-reply="${job.id}" class="mt-3 min-h-12 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] hover:border-[#929E73]">They haven’t replied: refund my fee</button>`
+                : job.outcome === 'no_reply' ? '<p class="mt-3 text-sm text-[#5E6A5B]">Match fee refunded because the customer didn’t reply.</p>'
+                : job.noReplyFrom ? `<p class="mt-3 text-sm text-[#5E6A5B]">If they haven’t replied by ${esc(fmtDate(job.noReplyFrom))}, you can ask for your match fee back here.</p>` : ''}
+            </div>` : '';
+          const approve = job.status === 'awaiting_fee' ? `<p class="mt-4 rounded-2xl bg-[#FAF0DF] p-4 text-sm leading-relaxed text-[#5C4A2E]">The customer chose you, but your bank asked you to approve the match fee. Approve it under Match fees above and their details appear here straight away.</p>` : '';
+          return `<li class="rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm text-[#5E6A5B]">${esc(job.service)} · ${esc(job.area)}</p>
+              <span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>
+            </div>
+            <h3 class="mt-2 text-balance text-xl font-normal">${esc(job.title)}</h3>
+            <p class="mt-2 whitespace-pre-line text-base leading-relaxed text-[#263E34]">${esc(job.job)}</p>
+            ${facts.length ? `<dl class="mt-3 grid gap-2 text-sm sm:grid-cols-2">${facts.map(([k, v]) => `<div><dt class="text-[#5E6A5B]">${esc(k)}</dt><dd class="whitespace-pre-line text-[#263E34]">${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+            ${job.requirements.length ? `<p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-[#5E6A5B]">Needs: ${job.requirements.map(r => `<span class="rounded-full border border-[#DDE2D5] px-2.5 py-0.5 text-xs text-[#244B3D]">${esc(r)}</span>`).join('')}</p>` : ''}
+            ${quoteForm}${sentQuote}${approve}${customer}
+          </li>`;
+        }
+
+        function renderJobs() {
+          const active = jobs.filter(j => ['sent', 'quoted', 'awaiting_fee', 'chosen'].includes(j.status));
+          const past = jobs.filter(j => !active.includes(j));
+          const newCount = jobs.filter(j => j.status === 'sent').length;
+          $('jobs-count').textContent = jobs.length ? `${newCount} new · ${jobs.filter(j => j.status === 'chosen').length} chosen` : '';
+          $('jobs-empty').hidden = jobs.length > 0;
+          $('jobs-empty').textContent = profile && !profile.ready
+            ? 'No jobs yet. Once you’re ready below, briefs that match your trade, areas and credentials arrive here, with an email to let you know.'
+            : 'No jobs yet. New briefs that match your trade, areas and credentials arrive here, with an email to let you know.';
+          $('jobs-list').innerHTML = [...active, ...past.slice(0, 5)].map(jobCard).join('');
+          icons();
+        }
+
+        async function loadJobs() {
+          try {
+            const res = await fetch('/api/trade/jobs', { credentials: 'same-origin', cache: 'no-store' });
+            jobs = res.ok ? (await res.json()).jobs : [];
+          } catch { jobs = []; }
+          renderJobs();
+        }
+
+        async function jobsRequest(body) {
+          const res = await fetch('/api/trade/jobs', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw Object.assign(new Error(data.error || 'failed'), { data });
+          return data;
+        }
+
+        $('jobs').addEventListener('submit', async event => {
+          const form = event.target.closest('[data-quote]');
+          if (!form) return;
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(form));
+          const errors = { 'bad-price': 'Please enter your price in pounds.', 'bad-message': 'Please say what’s included, in a sentence or two.', 'not-open': 'This job is no longer open for quotes.' };
+          const button = form.querySelector('button[type=submit]');
+          button.disabled = true;
+          try {
+            const result = await jobsRequest({ action: 'quote', matchId: Number(form.dataset.quote), price: Number(data.price), message: data.message, availability: data.availability });
+            jobs = result.jobs;
+            renderJobs();
+            jobsStatus(result.result.removed ? 'Quote sent. We removed contact details from it: the customer gets yours when they choose you.' : 'Quote sent. We’ll email you if the customer chooses you.');
+          } catch (error) {
+            form.querySelector('[data-quote-error]').textContent = errors[error.data && error.data.error] || 'That didn’t send. Please try again.';
+            button.disabled = false;
+          }
+        });
+
+        $('jobs').addEventListener('click', async event => {
+          const decline = event.target.closest('[data-decline]');
+          const noReply = event.target.closest('[data-no-reply]');
+          const target = decline || noReply;
+          if (!target) return;
+          target.disabled = true;
+          try {
+            const result = await jobsRequest({ action: decline ? 'decline' : 'no-reply', matchId: Number((decline || noReply).dataset.decline || noReply.dataset.noReply) });
+            jobs = result.jobs;
+            renderJobs();
+            jobsStatus(decline ? 'Job declined. It won’t count against you.' : 'Your match fee has been refunded.');
+            if (noReply) loadBilling();
+          } catch (error) {
+            jobsStatus(error.data && error.data.error === 'not-eligible' ? 'That job can’t be refunded: the customer says you’re in touch, or it’s too early or too late.' : 'That didn’t work. Please try again.');
+            target.disabled = false;
+          }
+        });
+
         function show(account, user) {
           settings = account;
           const first = String(user.name || '').trim().split(/\s+/)[0];
@@ -576,6 +872,7 @@
           $('trade').hidden = false;
           renderAll();
           loadBilling();
+          loadProfile().then(loadJobs);
         }
 
         $('setup-form').addEventListener('submit', async event => {

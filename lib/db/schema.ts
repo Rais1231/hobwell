@@ -1,4 +1,4 @@
-import { boolean, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
+import { boolean, date, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 // Better Auth tables, shared with the existing hobwell.co.uk database. Column names match the live schema.
 export const user = pgTable('user', {
@@ -56,9 +56,83 @@ export const tradeAccount = pgTable('trade_account', {
   autoQuotes: boolean('auto_quotes').notNull().default(false),
   autoGaps: boolean('auto_gaps').notNull().default(false),
   pausedUntil: timestamp('paused_until', { withTimezone: true }),
+  phone: text('phone'),
+  // Postcode districts covered, like "HP11". Briefs are only routed inside these.
+  areas: text('areas').array().notNull().default([]),
+  // Brief services this business takes, from the list on the brief page.
+  services: text('services').array().notNull().default([]),
+  companyNumber: text('company_number'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
+
+// A registration, licence or check a tradesperson has given us. Only "verified" and unexpired ones count for matching.
+export const tradeCredential = pgTable(
+  'trade_credential',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    userId: text('userId').notNull(),
+    type: text('type').notNull(),
+    scheme: text('scheme'),
+    reference: text('reference').notNull(),
+    expiresOn: date('expires_on'),
+    status: text('status').notNull().default('pending'),
+    note: text('note'),
+    checkedAt: timestamp('checked_at', { withTimezone: true }),
+    checkedBy: text('checked_by'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  table => [uniqueIndex('trade_credential_user_id_type_key').on(table.userId, table.type)],
+)
+
+// A customer's job. Trades only ever see the redacted text and the postcode district until they're chosen.
+export const jobBrief = pgTable('job_brief', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  ref: text('ref').notNull().unique(),
+  userId: text('userId').notNull(),
+  service: text('service').notNull(),
+  title: text('title').notNull(),
+  job: text('job').notNull(),
+  scope: text('scope'),
+  access: text('access'),
+  timing: text('timing'),
+  location: text('location').notNull(),
+  outward: text('outward').notNull(),
+  address: text('address'),
+  phone: text('phone').notNull(),
+  rangeLow: integer('range_low'),
+  rangeHigh: integer('range_high'),
+  requirements: text('requirements').array().notNull().default([]),
+  status: text('status').notNull().default('open'),
+  followupSentAt: timestamp('followup_sent_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// One row per tradesperson a brief was sent to, carrying their quote and what happened next.
+export const briefMatch = pgTable(
+  'brief_match',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    briefId: integer('brief_id').notNull(),
+    tradeUserId: text('tradeUserId').notNull(),
+    status: text('status').notNull().default('sent'),
+    quotePence: integer('quote_pence'),
+    quoteMessage: text('quote_message'),
+    quoteAvailability: text('quote_availability'),
+    quoteFlagged: boolean('quote_flagged').notNull().default(false),
+    quotedAt: timestamp('quoted_at', { withTimezone: true }),
+    chosenAt: timestamp('chosen_at', { withTimezone: true }),
+    customerInTouchAt: timestamp('customer_in_touch_at', { withTimezone: true }),
+    outcome: text('outcome'),
+    outcomeAt: timestamp('outcome_at', { withTimezone: true }),
+    noReplyReportedAt: timestamp('no_reply_reported_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  table => [uniqueIndex('brief_match_brief_id_tradeUserId_key').on(table.briefId, table.tradeUserId)],
+)
 
 // A tradesperson's Stripe customer and the card match fees are charged to.
 export const tradeBilling = pgTable('trade_billing', {

@@ -271,9 +271,21 @@
               I’m self-employed or planning to start a business. Tell me about Hobwell business support.
             </label>
 
-            <button id="submit-button" type="button" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-4 py-4 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
+            <div id="contact-fields" class="mt-5 flex flex-col gap-4 border-t border-[#DDE2D5] pt-4">
+              <p class="flex items-start gap-2 text-sm leading-relaxed text-[#5E6A5B]"><i data-lucide="lock-keyhole" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]"></i>Only the professional you choose sees these.</p>
+              <div>
+                <label for="contact-phone" class="mb-1.5 block text-sm text-[#263E34]">Your phone number</label>
+                <input id="contact-phone" type="tel" autocomplete="tel" maxlength="20" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              </div>
+              <div>
+                <label for="contact-address" class="mb-1.5 block text-sm text-[#263E34]">Full address <span class="text-[#5E6A5B]">(optional)</span></label>
+                <input id="contact-address" type="text" autocomplete="street-address" maxlength="200" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              </div>
+            </div>
+
+            <button id="submit-button" type="button" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-4 py-4 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73] disabled:opacity-70">
               <i data-lucide="send" class="h-4 w-4"></i>
-              Submit to Hobwell
+              <span id="submit-label">Submit to Hobwell</span>
             </button>
             <p id="submit-status" role="status" class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">You’ll see quotes before anything is booked.</p>
 
@@ -373,35 +385,32 @@
             <ol class="mt-8 border-t border-[#DDE2D5]">
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#244B3D] text-[#FFFFFF]"><i data-lucide="check" class="h-4 w-4"></i></span>
-                <div><h3 class="text-lg font-normal">Submit your brief</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Done. You’ll get a confirmation email with your reference.</p></div>
+                <div><h3 class="text-lg font-normal">Submit your brief</h3><p id="submitted-sent" class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Done.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">2</span>
-                <div><h3 class="text-lg font-normal">Hobwell checks it</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Within one working day, we check it’s safe and complete, and ask if anything’s missing.</p></div>
+                <div><h3 class="text-lg font-normal">Only qualified professionals see it</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Up to three checked professionals nearby, verified for exactly this kind of work, see your brief and your postcode district. Never your name, number or address.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">3</span>
-                <div><h3 class="text-lg font-normal">We match you</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Up to three checked local professionals see your brief, without your contact details.</p></div>
+                <div><h3 class="text-lg font-normal">Compare quotes</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Quotes arrive on your jobs page with each company’s check and credentials beside them. Choose one, or none.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">4</span>
-                <div><h3 class="text-lg font-normal">Compare quotes</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Written quotes arrive through Hobwell. Choose one, or none, with no obligation.</p></div>
+                <div><h3 class="text-lg font-normal">Get in touch</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">When you choose, you both get each other’s details straight away. You pay Hobwell nothing.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">5</span>
-                <div><h3 class="text-lg font-normal">Book and pay securely</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">A £10 deposit when you accept a quote, which counts towards the job. Your payment is held until the work is done.</p></div>
-              </li>
-              <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">6</span>
-                <div><h3 class="text-lg font-normal">Confirm and record</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Confirm the work is complete, the professional is paid, and you can add it to their work record.</p></div>
+                <div><h3 class="text-lg font-normal">Tell us how it went</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">A few days later we’ll ask if the job went ahead, so problems get spotted and put right.</p></div>
               </li>
             </ol>
-            <p class="mt-5 text-base leading-relaxed text-[#5E6A5B]">If nobody suitable is available, you’ll hear within three working days, and you won’t pay anything.</p>
+            <p id="submitted-unmatched" hidden="" class="mt-5 rounded-2xl bg-[#FAF0DF] p-4 text-base leading-relaxed text-[#5C4A2E]"></p>
           </div>
           <aside class="flex flex-col gap-8 lg:pt-10">
-            <div class="rounded-2xl bg-[#FAF0DF] p-5 text-sm leading-relaxed text-[#5C4A2E]">
-              <p class="flex items-center gap-2 font-medium"><i data-lucide="info" class="h-4 w-4"></i>Preview only</p>
-              <p class="mt-2">Submissions aren’t live yet, so this brief hasn’t been sent and no email is on its way. Copy your brief if you’d like to keep it.</p>
+            <div class="rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
+              <p class="text-sm text-[#EEF1DF]">Quotes arrive here</p>
+              <a href="/jobs" class="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-base text-[#244B3D]">Go to your jobs <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+              <p class="mt-3 text-sm leading-relaxed text-[#EEF1DF]">We’ll email you when the first quote comes in.</p>
             </div>
             <div id="submitted-support" hidden="" class="border-t border-[#DDE2D5] pt-6">
               <h3 class="text-xl font-normal tracking-tight">Business support</h3>
@@ -760,7 +769,25 @@
         target.focus({ preventScroll: true });
         target.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'center' });
       }
-      $('submit-button').addEventListener('click', () => {
+      const signedIn = (window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null));
+      signedIn.then(current => {
+        if (current) return;
+        $('submit-label').textContent = 'Sign in to send it';
+        $('submit-status').textContent = 'A free account lets you see quotes and choose one. Your brief stays saved while you sign in.';
+      });
+      const SUBMIT_ERRORS = {
+        'bad-phone': ['Please add a UK phone number.', 'contact-phone'],
+        'bad-location': ['Please add your postcode to the location, using Edit details, so we can find people nearby.', null],
+        'bad-title': ['Please give the job a short title, using Edit details.', null],
+        'bad-job': ['Please describe the job in a little more detail, using Edit details.', null],
+        'bad-service': ['Please choose a service, using Edit details.', null],
+        'rate-limited': ['You’ve sent a few briefs today. Please try again tomorrow, or contact us.', null],
+      };
+      $('submit-button').addEventListener('click', async () => {
+        if (!(await signedIn)) {
+          location.href = '/sign-in?next=' + encodeURIComponent('/brief');
+          return;
+        }
         const checks = [...document.querySelectorAll('[data-review]')];
         const unchecked = checks.find(checkbox => !checkbox.checked);
         if (unchecked) {
@@ -768,10 +795,43 @@
           unchecked.focus();
           return;
         }
-        $('submitted-ref').textContent = `HB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-        $('submitted-support').hidden = !$('support-optin').checked;
-        $('submit-status').textContent = 'You’ll see quotes before anything is booked.';
-        showSubmitted(true);
+        const phone = $('contact-phone').value.trim();
+        if (!/^(?:\+44|0)\d{9,10}$/.test(phone.replace(/[\s()-]/g, ''))) {
+          $('submit-status').textContent = SUBMIT_ERRORS['bad-phone'][0];
+          $('contact-phone').focus();
+          return;
+        }
+        $('submit-button').disabled = true;
+        $('submit-label').textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/briefs', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'create', service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const [message, field] = SUBMIT_ERRORS[data.error] || ['That didn’t send. Please try again.', null];
+            $('submit-status').textContent = message;
+            if (field) $(field).focus();
+            return;
+          }
+          $('submitted-ref').textContent = data.ref;
+          $('submitted-sent').textContent = data.matched
+            ? `Done. It’s gone to ${data.matched === 1 ? 'one checked professional' : data.matched + ' checked professionals'} nearby.`
+            : 'Done. It’s saved with your reference.';
+          $('submitted-unmatched').hidden = data.matched > 0;
+          $('submitted-unmatched').textContent = 'No one verified for this kind of work covers your area just yet. Your brief is saved, the Hobwell team has been told, and we’ll email you as soon as someone suitable can quote.';
+          $('submitted-support').hidden = !$('support-optin').checked;
+          $('submit-status').textContent = 'You’ll see quotes before anything is booked.';
+          showSubmitted(true);
+        } catch {
+          $('submit-status').textContent = 'That didn’t send. Check your connection and try again.';
+        } finally {
+          $('submit-button').disabled = false;
+          $('submit-label').textContent = 'Submit to Hobwell';
+        }
       });
       $('back-to-brief').addEventListener('click', () => showSubmitted(false));
       function progress() {
