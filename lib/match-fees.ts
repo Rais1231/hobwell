@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, desc, eq, inArray, lt, or } from 'drizzle-orm'
+import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
 import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { matchFee, tradeBilling, user } from '@/lib/db/schema'
@@ -27,21 +27,30 @@ const fail = (reason: string, message?: string) => ({ ok: false as const, reason
 
 const STALE_MS = 2 * 60_000
 
+/** True when the site is charging real money (live Stripe keys). */
+export const liveMode = () => !stripeTestMode()
+
+/**
+ * A person's Stripe customer and card, but only if they were saved in the mode the site is running in.
+ * Cards saved with test keys can't be charged with live keys, so after switching they count as no card.
+ */
 export async function getBilling(userId: string) {
   const [row] = await db.select().from(tradeBilling).where(eq(tradeBilling.userId, userId)).limit(1)
-  return row ?? null
+  return row && row.livemode === liveMode() ? row : null
 }
 
 async function ensureCustomer(client: Stripe, userId: string) {
   const existing = await getBilling(userId)
   if (existing) return existing
   const [person] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, userId)).limit(1)
-  // The same key for the same person, so a retried request can't create a second customer.
+  // The same key for the same person and mode, so a retried request can't create a second customer.
   const customer = await client.customers.create(
     { email: person?.email, name: person?.name, metadata: { userId } },
-    { idempotencyKey: `hobwell-customer:${userId}` },
+    { idempotencyKey: `hobwell-customer:${userId}:${liveMode() ? 'live' : 'test'}` },
   )
-  await db.insert(tradeBilling).values({ userId, stripeCustomerId: customer.id, livemode: customer.livemode }).onConflictDoNothing()
+  // Replaces a customer left over from the other mode, along with its card.
+  const fresh = { stripeCustomerId: customer.id, livemode: customer.livemode, paymentMethodId: null, cardBrand: null, cardLast4: null, cardExp: null, updatedAt: new Date() }
+  await db.insert(tradeBilling).values({ userId, ...fresh }).onConflictDoUpdate({ target: tradeBilling.userId, set: fresh, setWhere: sql`${tradeBilling.livemode} <> ${customer.livemode}` })
   return (await getBilling(userId))!
 }
 
@@ -252,6 +261,47 @@ export async function refundMatchFee(userId: string, feeId: number): Promise<Res
     await db.update(matchFee).set({ status: 'succeeded', updatedAt: new Date() }).where(eq(matchFee.id, fee.id))
     return fail('refund-failed', (error as Error).message)
   }
+}
+
+/**
+ * The fee a Stripe webhook message is about, if it's one still waiting on the bank ("processing") and the payment
+ * has now ended. Fees mid-charge are left to the charge itself; settled or refunded fees are never touched again.
+ */
+export async function pendingFeeForIntent(intent: Stripe.PaymentIntent) {
+  if (intent.status !== 'succeeded' && intent.status !== 'canceled' && intent.status !== 'requires_payment_method') return null
+  const [fee] = await db
+    .select()
+    .from(matchFee)
+    .where(and(eq(matchFee.paymentIntentId, intent.id), eq(matchFee.status, 'processing')))
+    .limit(1)
+  if (!fee || fee.livemode !== intent.livemode || intent.amount !== fee.amountPence || intent.currency !== fee.currency) return null
+  return fee
+}
+
+/** Records how a pending fee ended, as Stripe reported it. Only applies while the fee is still processing. */
+export async function settleFromStripe(fee: Fee, intent: Stripe.PaymentIntent) {
+  const [current] = await db.select({ status: matchFee.status }).from(matchFee).where(eq(matchFee.id, fee.id)).limit(1)
+  return current?.status === 'processing' ? settle(fee, intent) : null
+}
+
+/** A refund made outside the site (for example in the Stripe dashboard) shows on the fee too. */
+export async function refundedByStripe(paymentIntentId: string, refundId: string | null) {
+  const [updated] = await db
+    .update(matchFee)
+    .set({ status: 'refunded', refundId, refundedAt: new Date(), updatedAt: new Date() })
+    .where(and(eq(matchFee.paymentIntentId, paymentIntentId), inArray(matchFee.status, ['succeeded', 'refunding', 'disputed'])))
+    .returning()
+  return updated ?? null
+}
+
+/** The card holder disputed a match fee with their bank. Flagged for the Hobwell team; never refunded automatically. */
+export async function disputedByStripe(paymentIntentId: string) {
+  const [updated] = await db
+    .update(matchFee)
+    .set({ status: 'disputed', updatedAt: new Date() })
+    .where(and(eq(matchFee.paymentIntentId, paymentIntentId), eq(matchFee.status, 'succeeded')))
+    .returning()
+  return updated ?? null
 }
 
 /** A person's recent match fees, newest first. Fees still being processed by the bank are re-checked with Stripe. */
