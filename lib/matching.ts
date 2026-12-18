@@ -485,6 +485,31 @@ export async function onFeeApproved(tradeUserId: string, fee: typeof matchFee.$i
   if (match?.status !== 'chosen') await refundMatchFee(tradeUserId, fee.id)
 }
 
+/** True while the customer's "choose this quote" request is still finishing for this fee's match. */
+export async function matchBeingChosen(fee: typeof matchFee.$inferSelect) {
+  if (!fee.matchRef.startsWith('match:')) return false
+  const matchId = Number(fee.matchRef.slice('match:'.length))
+  const [row] = await db
+    .select({ match: briefMatch.status, brief: jobBrief.status })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .where(eq(briefMatch.id, matchId))
+    .limit(1)
+  return row?.match === 'quoted' && row.brief === 'choosing'
+}
+
+/** A delayed match fee payment failed: the trade can't be matched, so the customer's other quotes open up again. */
+export async function onFeeFailed(tradeUserId: string, fee: typeof matchFee.$inferSelect) {
+  if (!fee.matchRef.startsWith('match:') || fee.status !== 'failed') return
+  const matchId = Number(fee.matchRef.slice('match:'.length))
+  const [match] = await db
+    .update(briefMatch)
+    .set({ status: 'unavailable', updatedAt: new Date() })
+    .where(and(eq(briefMatch.id, matchId), eq(briefMatch.tradeUserId, tradeUserId), eq(briefMatch.status, 'awaiting_fee')))
+    .returning()
+  if (match) await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, match.briefId), eq(jobBrief.status, 'awaiting_fee')))
+}
+
 /** The customer gives up waiting for a trade to approve their fee and goes back to the other quotes. */
 export async function cancelAwaiting(customerId: string, matchId: number) {
   const [row] = await db

@@ -24,3 +24,12 @@ export function stripe() {
 
 /** True when the key in use is a test (sandbox) key, so nothing real is charged. */
 export const stripeTestMode = () => /^(sk|rk)_test_/.test(secretKey())
+
+/**
+ * The signing secret for Stripe's webhook messages. Test and live webhook endpoints have different secrets,
+ * so it follows the key in use. Empty when not set, and the webhook then refuses everything.
+ */
+export function webhookSecret() {
+  const secret = stripeTestMode() ? process.env.STRIPE_WEBHOOK_SECRET : process.env.STRIPE_LIVE_WEBHOOK_SECRET
+  return secret?.trim().startsWith('whsec_') ? secret.trim() : ''
+}

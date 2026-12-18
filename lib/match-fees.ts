@@ -263,6 +263,47 @@ export async function refundMatchFee(userId: string, feeId: number): Promise<Res
   }
 }
 
+/**
+ * The fee a Stripe webhook message is about, if it's one still waiting on the bank ("processing") and the payment
+ * has now ended. Fees mid-charge are left to the charge itself; settled or refunded fees are never touched again.
+ */
+export async function pendingFeeForIntent(intent: Stripe.PaymentIntent) {
+  if (intent.status !== 'succeeded' && intent.status !== 'canceled' && intent.status !== 'requires_payment_method') return null
+  const [fee] = await db
+    .select()
+    .from(matchFee)
+    .where(and(eq(matchFee.paymentIntentId, intent.id), eq(matchFee.status, 'processing')))
+    .limit(1)
+  if (!fee || fee.livemode !== intent.livemode || intent.amount !== fee.amountPence || intent.currency !== fee.currency) return null
+  return fee
+}
+
+/** Records how a pending fee ended, as Stripe reported it. Only applies while the fee is still processing. */
+export async function settleFromStripe(fee: Fee, intent: Stripe.PaymentIntent) {
+  const [current] = await db.select({ status: matchFee.status }).from(matchFee).where(eq(matchFee.id, fee.id)).limit(1)
+  return current?.status === 'processing' ? settle(fee, intent) : null
+}
+
+/** A refund made outside the site (for example in the Stripe dashboard) shows on the fee too. */
+export async function refundedByStripe(paymentIntentId: string, refundId: string | null) {
+  const [updated] = await db
+    .update(matchFee)
+    .set({ status: 'refunded', refundId, refundedAt: new Date(), updatedAt: new Date() })
+    .where(and(eq(matchFee.paymentIntentId, paymentIntentId), inArray(matchFee.status, ['succeeded', 'refunding', 'disputed'])))
+    .returning()
+  return updated ?? null
+}
+
+/** The card holder disputed a match fee with their bank. Flagged for the Hobwell team; never refunded automatically. */
+export async function disputedByStripe(paymentIntentId: string) {
+  const [updated] = await db
+    .update(matchFee)
+    .set({ status: 'disputed', updatedAt: new Date() })
+    .where(and(eq(matchFee.paymentIntentId, paymentIntentId), eq(matchFee.status, 'succeeded')))
+    .returning()
+  return updated ?? null
+}
+
 /** A person's recent match fees, newest first. Fees still being processed by the bank are re-checked with Stripe. */
 export async function listFees(userId: string) {
   const fees = await db.select().from(matchFee).where(eq(matchFee.userId, userId)).orderBy(desc(matchFee.createdAt)).limit(20)
