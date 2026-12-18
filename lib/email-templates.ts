@@ -139,6 +139,8 @@ export function welcomeEmail(user: { name: string }, confirmUrl: string, link: (
       { type: 'fallback-link', href: confirmUrl },
       { type: 'p', text: 'Here’s what you can do with your account.' },
       welcomeList(link),
+      { type: 'note', text: 'Homes don’t come with a handbook. Hello, Hobwell. A dripping tap, a boiler having an off day, that little thing you’ve been meaning to sort for weeks: we make home repairs feel less like unfamiliar territory.' },
+      { type: 'link-line', text: 'Get to know us in a couple of minutes.', label: 'Read the Hobwell brochure', href: link('/about#brochure') },
     ],
     reason: 'You’re getting this because you created a Hobwell account. If that wasn’t you, ignore this email and nothing will be confirmed.',
     siteUrl: link('/'),
