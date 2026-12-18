@@ -254,6 +254,11 @@
               We’ll check your brief and match you with up to three checked
               local professionals. Free to post, no booking fees.
             </p>
+            <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-[#5E6A5B]">
+              <li class="flex gap-2"><i data-lucide="building-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]"></i><span>Each match shows the company’s check from Companies House, so you can see who you’re dealing with straight away.</span></li>
+              <li class="flex gap-2"><i data-lucide="lock-keyhole" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]"></i><span>Your number and address are shared only with the professional you choose.</span></li>
+              <li class="flex gap-2"><i data-lucide="message-circle-question" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]"></i><span>Afterwards we’ll ask if the job went ahead and how it went, so problems get spotted and put right.</span></li>
+            </ul>
 
             <div class="mt-5 border-t border-[#DDE2D5] pt-4">
               <p class="text-sm font-medium text-[#263E34]">How Hobwell is paid</p>
@@ -301,7 +306,7 @@
             </div>
             <p class="mt-5 flex items-start gap-2 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#5E6A5B]">
               <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0"></i>
-              A £10 booking deposit is paid only when you accept a quote, and it counts towards the job.
+              Paying through Hobwell is optional and free: your money is held safely until you confirm the job is done.
             </p>
           </section>
 
@@ -709,24 +714,23 @@
         }
       } catch { stored = false; }
 
-      const feeTiers = {
-        small: { label: 'small home jobs', rate: 0.15, min: 15, cap: 150 },
-        trade: { label: 'trade jobs', rate: 0.10, min: 25, cap: 500 },
-        pro: { label: 'professional services', rate: 0.15, min: 30, cap: 750 },
-      };
-      const tierFor = service => /handyman|gardening|cleaning|clearance/i.test(service) ? 'small'
-        : /accounting|tutoring|web development/i.test(service) ? 'pro' : 'trade';
+      // Match fees by estimated job total. Keep in step with the fee table on the business page.
+      const MATCH_FEES = [
+        { upTo: 300, fee: 9 },
+        { upTo: 1500, fee: 25 },
+        { upTo: 5000, fee: 49 },
+        { upTo: Infinity, fee: 95 },
+      ];
+      const matchFeeFor = value => (MATCH_FEES.find(band => value < band.upTo) || MATCH_FEES[MATCH_FEES.length - 1]).fee;
       function renderFee() {
-        const tier = feeTiers[tierFor(brief.service)];
-        const feeFor = value => Math.round(Math.min(value, tier.cap, Math.max(tier.min, value * tier.rate)));
         const range = Array.isArray(brief.range) && brief.range.every(n => Number.isFinite(n) && n > 0) ? brief.range : null;
-        let estimate = '';
+        let estimate = 'from £9 for a small job to £95 for a major one';
         if (range) {
-          const [low, high] = range.map(feeFor);
-          const amount = low === high ? `£${low}` : `£${low} – £${high}`;
-          estimate = ` For a job like this (£${range[0]} – £${range[1]} in our price guide), that’s about ${amount}${low === high && low === tier.min ? ', the minimum' : ''}.`;
+          const [low, high] = range.map(matchFeeFor);
+          const amount = low === high ? `£${low}` : `£${low} to £${high}`;
+          estimate = `for a job like this (£${range[0]} – £${range[1]} in our price guide), ${amount}`;
         }
-        $('fee-estimate').textContent = `A ${Math.round(tier.rate * 100)}% share of the final job total for ${tier.label}, with a £${tier.min} minimum and a £${tier.cap} cap.${estimate} It’s paid by the professional from the job total, never added on top.`;
+        $('fee-estimate').textContent = `The professional you choose pays Hobwell one fixed match fee, ${estimate}. It’s never added to your price or taken out of your job, and you pay nothing.`;
       }
 
       function render() {
