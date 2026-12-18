@@ -1,7 +1,8 @@
 import { and, desc, eq } from 'drizzle-orm'
 import { getUserId } from '@/lib/auth'
 import { normaliseNumber } from '@/lib/check/companies-house'
-import { buildReport, overLimit } from '@/lib/check/report'
+import { buildReport } from '@/lib/check/report'
+import { limited } from '@/lib/rate-limit'
 import { BAND } from '@/lib/check/signals'
 import { db } from '@/lib/db'
 import { savedCompany } from '@/lib/db/schema'
@@ -38,7 +39,7 @@ async function readNumber(req: Request) {
 export async function POST(req: Request) {
   const userId = await getUserId(req)
   if (!userId) return unauthorised()
-  if (overLimit(`save:${userId}`, 60)) return Response.json({ error: 'rate-limited' }, { status: 429, headers: noStore })
+  if (await limited(`save:${userId}`, 60)) return Response.json({ error: 'rate-limited' }, { status: 429, headers: noStore })
 
   const number = await readNumber(req)
   if (!number) return Response.json({ error: 'bad-number' }, { status: 400, headers: noStore })

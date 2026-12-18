@@ -10,6 +10,19 @@ fs.mkdirSync(vendorDir, { recursive: true })
 
 fs.copyFileSync(require.resolve('iconify-icon/dist/iconify-icon.min.js'), path.join(vendorDir, 'iconify-icon.min.js'))
 
+// Vercel BotID's browser script, bundled for the plain HTML pages.
+require('esbuild').buildSync({
+  entryPoints: [path.join(root, 'scripts/botid-client.js')],
+  outfile: path.join(vendorDir, 'botid.js'),
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: 'es2019',
+  // Decided in the browser by scripts/botid-env.js, since one file serves every environment.
+  define: { 'process.env.NODE_ENV': 'globalThis.__HOBWELL_BOTID_ENV__' },
+  logLevel: 'warning',
+})
+
 // Pages refer to the families as 'DM Sans' and 'Manrope', so the self-hosted faces keep those names.
 const fontsDir = path.join(vendorDir, 'fonts')
 fs.mkdirSync(fontsDir, { recursive: true })

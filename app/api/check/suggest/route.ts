@@ -1,11 +1,12 @@
+import { botResponse, isBot } from '@/lib/bot-protection'
 import { searchCompanies, STATUS_LABEL } from '@/lib/check/companies-house'
-import { overLimit } from '@/lib/check/report'
+import { clientIp, limited } from '@/lib/rate-limit'
 
 export async function GET(req: Request) {
   const q = (new URL(req.url).searchParams.get('q') ?? '').trim().slice(0, 80)
   if (q.length < 2) return Response.json({ items: [] })
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-  if (overLimit(`suggest:${ip}`, 200)) return Response.json({ error: 'rate-limited', items: [] }, { status: 429 })
+  if (await isBot()) return botResponse()
+  if (await limited(`suggest:${clientIp(req)}`, 200)) return Response.json({ error: 'rate-limited', items: [] }, { status: 429 })
 
   const r = await searchCompanies(q)
   if (!r.ok) return Response.json({ error: r.reason, items: [] }, { status: r.reason === 'not-configured' ? 503 : 502 })

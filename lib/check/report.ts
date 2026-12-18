@@ -50,16 +50,3 @@ export const buildReport = cache(async (number: string): Promise<{ ok: true; rep
   return { ok: true, report: { profile: p, officers, filings, record, payment, food, band, signals: signals.filter(s => !hidden.has(s.id)), officialUrl: url, statement: STATEMENTS[number] ?? null } }
 })
 
-const WINDOW_MS = 10 * 60_000
-const LIMIT = 40
-const hits = new Map<string, number[]>()
-
-/** Simple per-instance limiter so one visitor can't burn the shared Companies House quota. */
-export function overLimit(ip: string, limit = LIMIT) {
-  const now = Date.now()
-  const recent = (hits.get(ip) ?? []).filter(t => now - t < WINDOW_MS)
-  recent.push(now)
-  hits.set(ip, recent)
-  if (hits.size > 5000) hits.clear()
-  return recent.length > limit
-}

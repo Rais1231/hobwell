@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og'
 import { normaliseNumber } from '@/lib/check/companies-house'
 import { niceName } from '@/lib/check/public-report'
 import { buildReport } from '@/lib/check/report'
+import { clientIp, limited } from '@/lib/rate-limit'
 import { BAND, type Band } from '@/lib/check/signals'
 
 const SIZE = { width: 1200, height: 630 }
@@ -11,9 +12,12 @@ const TONE: Record<Band, { bg: string; fg: string }> = {
   serious: { bg: '#7A2E22', fg: '#FFFFFF' },
 }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ number: string }> }) {
-  const number = normaliseNumber(decodeURIComponent((await params).number).slice(0, 20))
-  const result = number ? await buildReport(number) : null
+export async function GET(req: Request, { params }: { params: Promise<{ number: string }> }) {
+  // Next.js has already decoded the segment; decoding again would throw on inputs like "%".
+  const number = normaliseNumber((await params).number.slice(0, 20))
+  // Each new company costs several Companies House requests, so past the limit the generic image is served instead.
+  const overLimit = number ? await limited(`og:${clientIp(req)}`, 60) : false
+  const result = number && !overLimit ? await buildReport(number) : null
   const report = result && result.ok ? result.report : null
   const name = report ? niceName(report.profile.company_name) : 'Check a business before you pay'
   const band = report?.band

@@ -22,6 +22,7 @@
     <style>[hidden] { display: none !important; }</style>
     <script src="/hobwell/vendor/lucide.min.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
+    <script src="/hobwell/vendor/botid.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
   </head>
@@ -116,6 +117,12 @@
               </div>
               <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required="" aria-describedby="password-hint" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
               <p id="password-hint" class="mt-2 text-sm text-[#5E6A5B]" data-signup-only="" hidden="">At least 8 characters. A short phrase is easier to remember.</p>
+            </div>
+
+            <!-- A field people never see or reach; automated scripts tend to fill in every field they find. -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+              <label for="auth-website">Leave this empty</label>
+              <input id="auth-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <p id="auth-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
@@ -231,6 +238,7 @@
       (() => {
         const $ = id => document.getElementById(id);
         const signUp = location.pathname.replace(/\/$/, '') === '/sign-up';
+        const formOpenedAt = performance.now();
         const params = new URLSearchParams(location.search);
         const rawNext = params.get('next') || '';
         // Only ever return to a page on this site.
@@ -292,7 +300,9 @@
               method: 'POST',
               credentials: 'same-origin',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(signUp ? { name, email, password, callbackURL: '/account?verified=1' } : { email, password, rememberMe: true }),
+              body: JSON.stringify(signUp
+                ? { name, email, password, callbackURL: '/account?verified=1', website: $('auth-website').value, formTime: Math.round(performance.now() - formOpenedAt) }
+                : { email, password, rememberMe: true }),
             });
             if (response.ok) {
               location.href = next;
@@ -300,6 +310,7 @@
             }
             const problem = await response.json().catch(() => null);
             if (problem && problem.code === 'PASSWORD_COMPROMISED') fail('That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.', $('auth-password'));
+            else if (response.status === 403) fail('We couldn’t confirm you’re a person. Please refresh the page and try again.');
             else if (response.status === 429) fail('Too many attempts. Please wait a minute and try again.');
             else if (signUp) fail('We couldn’t create an account with those details. If you already have one, sign in instead.');
             else fail('That email and password don’t match. Check them and try again.', $('auth-password'));

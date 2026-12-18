@@ -647,8 +647,10 @@
         };
         search.addEventListener('input', runSearch);
 
+        // Look the target up by id: a link fragment like "#1" isn't a valid CSS selector and would stop the page's setup.
         const showTarget = hash => {
-          const target = hash && document.querySelector(hash);
+          let target = null;
+          try { target = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch {}
           if (!target || !target.closest('#record-panel')) return;
           selectTab(tabs[0]);
           if (search.value) { search.value = ''; runSearch(); }

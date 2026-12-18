@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { normaliseNumber } from '@/lib/check/companies-house'
 import { niceName, publicReport, siteOrigin, type PublicReport } from '@/lib/check/public-report'
-import { buildReport, overLimit } from '@/lib/check/report'
+import { buildReport } from '@/lib/check/report'
+import { clientIp, limited } from '@/lib/rate-limit'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
 // so search engines and link previews can read it. The page then renders from the embedded data without refetching.
@@ -86,15 +87,15 @@ const noIndex = (html: string) => setMeta(html, 'name', 'robots', 'noindex')
 export async function GET(req: Request, { params }: { params: Promise<{ number: string }> }) {
   const html = await loadTemplate()
   const headers = { 'Content-Type': 'text/html; charset=utf-8' }
-  const raw = decodeURIComponent((await params).number).slice(0, 20)
+  // Next.js has already decoded the segment; decoding again would throw on inputs like "%".
+  const raw = (await params).number.slice(0, 20)
   const number = normaliseNumber(raw)
 
   // Invalid numbers and unknown companies still get the page (it explains the problem), but as a 404 that isn't indexed.
   if (!number) return new Response(noIndex(html), { status: 404, headers: { ...headers, 'Cache-Control': 'public, max-age=300' } })
   if (number !== raw) return Response.redirect(new URL(`/check/${number}`, siteOrigin(req)), 308)
 
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-  if (overLimit(`page:${ip}`, 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
+  if (await limited(`page:${clientIp(req)}`, 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
 
   const result = await buildReport(number)
   if (!result.ok) {
