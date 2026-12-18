@@ -492,7 +492,9 @@
               const data = await res.json();
               if (mine !== request) return null;
               if (!res.ok) {
-                status.textContent = res.status === 429 ? 'You’ve searched a lot in a short time. Try again in a few minutes.' : 'Companies House didn’t answer just now. Please try again in a minute.';
+                status.textContent = res.status === 429 ? 'You’ve searched a lot in a short time. Try again in a few minutes.'
+                  : data.error === 'bot-detected' ? 'We couldn’t confirm you’re a person. Please refresh the page and try again.'
+                  : 'Companies House didn’t answer just now. Please try again in a minute.';
                 return [];
               }
               return data.items || [];
@@ -854,6 +856,7 @@
           const error = data && data.error;
           if (error === 'not-found') showError(`No company ${number} on the register.`, 'Check the number on their invoice or website, or search by name below. If it’s a sole trader, they won’t be on Companies House at all.', null);
           else if (error === 'rate-limited') showError('You’ve run a lot of checks in a short time.', 'Please try again in a few minutes. You can also read the official record directly.', number);
+          else if (error === 'bot-detected') showError('We couldn’t confirm you’re a person.', 'Please refresh the page and try again. Strict privacy settings or extensions can sometimes cause this. You can also read the official record directly.', number);
           else showError('We couldn’t reach Companies House just now.', 'Please try again in a minute. You can also read the official record directly.', number);
         }
 
