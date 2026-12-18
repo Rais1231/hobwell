@@ -47,6 +47,19 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updatedAt').defaultNow(),
 })
 
+// A tradesperson's business details and dashboard switches. One row per trade account.
+export const tradeAccount = pgTable('trade_account', {
+  userId: text('userId').primaryKey(),
+  businessName: text('business_name').notNull(),
+  trade: text('trade').notNull(),
+  autoCalls: boolean('auto_calls').notNull().default(true),
+  autoQuotes: boolean('auto_quotes').notNull().default(false),
+  autoGaps: boolean('auto_gaps').notNull().default(false),
+  pausedUntil: timestamp('paused_until', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // Companies a person has saved from a company check. One row per person per company.
 export const savedCompany = pgTable(
   'saved_company',

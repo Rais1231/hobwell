@@ -46,8 +46,10 @@
   window.hobwellSession.then(current => {
     document.querySelectorAll('[data-account-link]').forEach(link => {
       if (current) {
-        link.textContent = 'Your account';
-        link.href = '/account';
+        let trade = false;
+        try { trade = sessionStorage.getItem('hobwell:kind') === 'trade'; } catch {}
+        link.textContent = trade ? 'Your dashboard' : 'Your account';
+        link.href = trade ? '/trade' : '/account';
       }
       if (new URL(link.href, location.href).pathname === location.pathname) {
         link.setAttribute('aria-current', 'page');

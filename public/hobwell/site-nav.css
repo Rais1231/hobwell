@@ -79,7 +79,7 @@ body > [data-site-banner] { view-transition-name: site-banner; }
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
     /* The section holding the page's main heading is left alone, so the first view appears instantly. */
-    main section:not([data-reveal], [data-reveal] section, section section, [hidden], :has(h1)) {
+    main section:not([data-reveal], [data-reveal] section, [data-static] section, section section, [hidden], :has(h1)) {
       animation: hobwell-rise linear both;
       animation-timeline: view();
       /* A fixed distance, so tall sections settle as quickly as short ones. */
@@ -94,6 +94,16 @@ body > [data-site-banner] { view-transition-name: site-banner; }
 }
 @keyframes hobwell-rise { from { opacity: 0.001; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
 @keyframes hobwell-depth { from { translate: 0 -3%; scale: 1.08; } to { translate: 0 3%; scale: 1.08; } }
+
+/* On/off switches: big enough for a thumb, with the knob sliding across. */
+.hb-switch { position: relative; flex: none; width: 3.75rem; height: 2.25rem; border-radius: 999px; background: #DDE2D5; transition: background-color 200ms ease; }
+.hb-switch > span { position: absolute; top: 0.25rem; left: 0.25rem; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px #263E3440; transition: transform 240ms cubic-bezier(.22,1,.36,1); }
+.hb-switch[aria-checked="true"] { background: #244B3D; }
+.hb-switch[aria-checked="true"] > span { transform: translateX(1.5rem); }
+.hb-switch-light { background: #FFFFFF33; }
+.hb-switch-light[aria-checked="true"] { background: #929E73; }
+.hb-switch:focus-visible { outline: 2px solid #929E73; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .hb-switch, .hb-switch > span { transition: none; } }
 
 /* Loading outlines: soft placeholder shapes with a gentle sheen while content is on its way. */
 .skeleton-line, .skeleton-block {

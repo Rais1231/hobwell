@@ -104,6 +104,47 @@
           <p id="auth-intro" class="mt-5 text-pretty text-lg leading-relaxed text-[#5E6A5B]">Sign in to see the companies you’ve saved.</p>
 
           <form id="auth-form" class="mt-9 flex flex-col gap-5" novalidate="">
+            <fieldset data-signup-only="" hidden="">
+              <legend class="mb-2 block text-sm text-[#5E6A5B]">I’m signing up as</legend>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex cursor-pointer flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#929E73]">
+                  <input type="radio" name="kind" value="home" checked="" class="sr-only">
+                  <span class="flex items-center gap-2 text-base text-[#263E34]"><i data-lucide="house" class="h-4 w-4 text-[#244B3D]"></i>A homeowner</span>
+                  <span class="text-sm leading-snug text-[#5E6A5B]">Check businesses and save them</span>
+                </label>
+                <label class="flex cursor-pointer flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#929E73]">
+                  <input type="radio" name="kind" value="trade" class="sr-only">
+                  <span class="flex items-center gap-2 text-base text-[#263E34]"><i data-lucide="hammer" class="h-4 w-4 text-[#244B3D]"></i>A trade business</span>
+                  <span class="text-sm leading-snug text-[#5E6A5B]">Win back jobs you’d have lost</span>
+                </label>
+              </div>
+            </fieldset>
+            <div id="trade-fields" hidden="" class="flex flex-col gap-5">
+              <div>
+                <label for="auth-business" class="mb-2 block text-sm text-[#5E6A5B]">Business name</label>
+                <input id="auth-business" name="business" type="text" autocomplete="organization" maxlength="100" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              </div>
+              <div>
+                <label for="auth-trade" class="mb-2 block text-sm text-[#5E6A5B]">Your trade</label>
+                <select id="auth-trade" name="trade" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                  <option value="">Choose your trade</option>
+                  <option>Plumbing</option>
+                  <option>Heating &amp; boilers</option>
+                  <option>Electrical</option>
+                  <option>Carpentry &amp; joinery</option>
+                  <option>Building</option>
+                  <option>Roofing</option>
+                  <option>Plastering</option>
+                  <option>Painting &amp; decorating</option>
+                  <option>Tiling &amp; flooring</option>
+                  <option>Gardening &amp; landscaping</option>
+                  <option>Handyman</option>
+                  <option>Locksmith</option>
+                  <option>Cleaning</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
             <div data-signup-only="" hidden="">
               <label for="auth-name" class="mb-2 block text-sm text-[#5E6A5B]">Your name</label>
               <input id="auth-name" name="name" type="text" autocomplete="name" maxlength="80" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
@@ -247,8 +288,30 @@
         const next = /^\/(?![\/\\])[^\s]*$/.test(rawNext) ? rawNext : '/account';
         const withNext = path => (rawNext && next === rawNext ? `${path}?next=${encodeURIComponent(next)}` : path);
 
+        // Trade accounts go to their dashboard unless they were heading somewhere specific.
+        const destination = async () => {
+          if (next !== '/account') return next;
+          try {
+            const res = await fetch('/api/trade/account', { credentials: 'same-origin', cache: 'no-store' });
+            const data = res.ok ? await res.json() : null;
+            if (data && data.trade) {
+              try { sessionStorage.setItem('hobwell:kind', 'trade'); } catch {}
+              return '/trade';
+            }
+          } catch {}
+          return next;
+        };
+
         const session = window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null);
-        session.then(current => { if (current) location.replace(next); });
+        session.then(async current => { if (current) location.replace(await destination()); });
+
+        const isTrade = () => document.querySelector('input[name="kind"]:checked')?.value === 'trade';
+        const syncKind = () => {
+          $('trade-fields').hidden = !signUp || !isTrade();
+          if (signUp) $('auth-submit-label').textContent = isTrade() ? 'Create business account' : 'Create account';
+        };
+        if (signUp && params.get('as') === 'trade') document.querySelector('input[name="kind"][value="trade"]').checked = true;
+        document.querySelectorAll('input[name="kind"]').forEach(input => input.addEventListener('change', syncKind));
 
         document.querySelectorAll('[data-signup-only]').forEach(el => { el.hidden = !signUp; });
         document.querySelectorAll('[data-signin-only]').forEach(el => { el.hidden = signUp; });
@@ -290,6 +353,10 @@
           const email = $('auth-email').value.trim();
           const password = $('auth-password').value;
           if (signUp && !name) return fail('Please add your name.', $('auth-name'));
+          const business = $('auth-business').value.trim();
+          const tradeType = $('auth-trade').value;
+          if (signUp && isTrade() && business.length < 2) return fail('Please add your business name.', $('auth-business'));
+          if (signUp && isTrade() && !tradeType) return fail('Please choose your trade.', $('auth-trade'));
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.', $('auth-email'));
           if (password.length < 8) return fail(signUp ? 'Your password needs at least 8 characters.' : 'Please enter your password.', $('auth-password'));
           fail('');
@@ -307,7 +374,20 @@
                 : { email, password, rememberMe: true }),
             });
             if (response.ok) {
-              location.href = next;
+              if (signUp && isTrade()) {
+                const created = await fetch('/api/trade/account', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ businessName: business, tradeType }),
+                }).catch(() => null);
+                if (created && created.ok) {
+                  try { sessionStorage.setItem('hobwell:kind', 'trade'); } catch {}
+                  location.href = next === '/account' ? '/trade' : next;
+                  return;
+                }
+              }
+              location.href = await destination();
               return;
             }
             const problem = await response.json().catch(() => null);
@@ -323,6 +403,7 @@
           $('auth-submit-label').textContent = signUp ? 'Create account' : 'Sign in';
         });
 
+        syncKind();
         (signUp ? $('auth-name') : $('auth-email')).focus({ preventScroll: true });
       })();
     </script>
