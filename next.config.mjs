@@ -1,3 +1,33 @@
+// Pages from the previous hobwell.co.uk site, sent permanently to their closest page here so links
+// and search rankings carry over. More specific entries come first.
+const previousSiteRedirects = [
+  ...['plumbers', 'heating-engineers', 'electricians', 'carpenters'].map(trade => ({ source: `/${trade}/:area*`, destination: '/', permanent: true })),
+  { source: '/services/:slug*', destination: '/', permanent: true },
+  { source: '/find', destination: '/', permanent: true },
+  { source: '/post', destination: '/brief', permanent: true },
+  { source: '/cost/:slug*', destination: '/tools#tool-quote', permanent: true },
+  { source: '/tools/fair-quote', destination: '/tools#tool-quote', permanent: true },
+  { source: '/tools/home-card', destination: '/tools#tool-home-card', permanent: true },
+  { source: '/tools/home-health', destination: '/tools#tool-health', permanent: true },
+  { source: '/tools/home-costs', destination: '/tools#tool-costs', permanent: true },
+  { source: '/tools/my-year', destination: '/tools#tool-year', permanent: true },
+  { source: '/tools/your-rights', destination: '/tools#tool-rights', permanent: true },
+  { source: '/tools/late-payment', destination: '/tools#tool-rights', permanent: true },
+  { source: '/tools/:slug(trade-desk|deadlines|sole-trader-or-limited)', destination: '/business', permanent: true },
+  { source: '/tools/:slug+', destination: '/tools', permanent: true },
+  { source: '/your-home', destination: '/tools', permanent: true },
+  { source: '/guides/:slug+', destination: '/guides', permanent: true },
+  { source: '/notes/:slug*', destination: '/guides', permanent: true },
+  { source: '/why-hobwell', destination: '/about', permanent: true },
+  { source: '/standard', destination: '/about', permanent: true },
+  { source: '/pros', destination: '/business', permanent: true },
+  { source: '/prices', destination: '/business#fees', permanent: true },
+  { source: '/terms', destination: '/privacy', permanent: true },
+  { source: '/cookies', destination: '/privacy', permanent: true },
+  { source: '/accessibility', destination: '/help', permanent: true },
+  { source: '/corrections', destination: '/contact', permanent: true },
+]
+
 /** @type {import('next').NextConfig} */
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
@@ -46,6 +76,7 @@ const nextConfig = {
       { source: '/business.html', destination: '/business', permanent: true },
       { source: '/tools.html', destination: '/tools', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
+      ...previousSiteRedirects,
     ]
   },
   async headers() {
