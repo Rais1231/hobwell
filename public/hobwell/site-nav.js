@@ -161,8 +161,9 @@
   });
   // Sections below the first screen fade up once, the first time they're seen, and never again,
   // so scrolling back up never makes the page shift. Ones already on screen are left alone.
+  // Phones and tablets skip it: content fading in under your thumb mid-scroll feels like it's still loading.
   const setUpReveal = () => {
-    if (reduced.matches || !('IntersectionObserver' in window)) return;
+    if (reduced.matches || matchMedia('(max-width: 767px), (pointer: coarse)').matches || !('IntersectionObserver' in window)) return;
     const sections = [...document.querySelectorAll('main section')].filter(
       section => !section.matches('[data-reveal], [data-reveal] section, [data-static] section, section section, [hidden]') && !section.querySelector('h1'),
     );
