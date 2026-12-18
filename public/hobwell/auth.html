@@ -392,6 +392,7 @@
             }
             const problem = await response.json().catch(() => null);
             if (problem && problem.code === 'PASSWORD_COMPROMISED') fail('That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.', $('auth-password'));
+            else if (problem && problem.code === 'INVALID_ORIGIN') fail('This page can’t sign you in from this web address. Please open Hobwell directly and try again.');
             else if (response.status === 403) fail('We couldn’t confirm you’re a person. Please refresh the page and try again.');
             else if (response.status === 429) fail('Too many attempts. Please wait a minute and try again.');
             else if (signUp) fail('We couldn’t create an account with those details. If you already have one, sign in instead.');
