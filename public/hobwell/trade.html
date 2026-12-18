@@ -162,6 +162,27 @@
           </div>
         </section>
 
+        <section id="billing" hidden="" aria-labelledby="billing-title" class="mt-6 rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="min-w-0">
+              <h2 id="billing-title" class="flex items-center gap-2 text-xl font-normal tracking-tight"><i data-lucide="credit-card" class="h-5 w-5 text-[#244B3D]"></i>Match fees</h2>
+              <p id="billing-summary" class="mt-1 text-sm leading-relaxed text-[#5E6A5B]"></p>
+            </div>
+            <button id="card-button" type="button" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-70">
+              <i data-lucide="credit-card" class="h-4 w-4"></i>
+              <span id="card-button-label">Add a card</span>
+            </button>
+          </div>
+          <p id="billing-status" role="status" aria-live="polite" class="mt-3 min-h-0 text-sm text-[#244B3D] empty:hidden"></p>
+
+          <div id="test-match" hidden="" class="mt-5 border-t border-[#DDE2D5] pt-5">
+            <p class="text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Test mode.</span> Try a match to see its fee charged to your saved card. Nothing real is charged. Use Stripe’s test card 4242 4242 4242 4242 with any future date and any CVC.</p>
+            <div id="test-bands" class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+          </div>
+
+          <ul id="fee-list" aria-label="Recent match fees" class="mt-5 flex flex-col border-t border-[#DDE2D5] empty:hidden"></ul>
+        </section>
+
         <section aria-labelledby="calls-title" class="mt-12">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <h2 id="calls-title" class="flex items-center gap-3 text-2xl font-normal tracking-tight sm:text-3xl"><i data-lucide="phone-missed" class="h-6 w-6 text-[#244B3D]"></i><span data-total="calls"></span></h2>
@@ -438,6 +459,108 @@
         });
         $('resume-button').addEventListener('click', () => { save({ pausedUntil: null }, 'Catching is back on.'); $('pause-button').focus(); });
 
+        // Match fees: the saved card, recent fees, and (in test mode) a way to try a match.
+        const pence = value => '£' + (value / 100).toFixed(value % 100 ? 2 : 0);
+        const FEE_STATUS = {
+          succeeded: ['Paid', 'bg-[#F0F3E9] text-[#244B3D]'],
+          refunded: ['Refunded', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          needs_authentication: ['Needs your OK', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+          failed: ['Didn’t go through', 'bg-[#F6E3DF] text-[#7A2E22]'],
+          processing: ['Processing', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          charging: ['Processing', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          refunding: ['Refunding', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          pending: ['Waiting', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+        };
+        let billing = null;
+        const billingStatus = text => { $('billing-status').textContent = text; };
+
+        async function billingRequest(body) {
+          const res = await fetch('/api/trade/billing', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw Object.assign(new Error(data.error || 'failed'), { data });
+          return data;
+        }
+
+        // Stripe's secure pages can't open inside a frame (like the preview), so open them in a new tab there.
+        const openStripe = url => { if (window.self !== window.top) window.open(url, '_blank', 'noopener'); else location.href = url; };
+
+        function renderBilling() {
+          if (!billing || !billing.configured) { $('billing').hidden = true; return; }
+          $('billing').hidden = false;
+          const card = billing.card;
+          const brand = card && card.brand ? card.brand.charAt(0).toUpperCase() + card.brand.slice(1) : '';
+          $('billing-summary').textContent = card
+            ? `${brand}${card.last4 ? ` ending ${card.last4}` : ''}${card.exp ? `, expires ${card.exp}` : ''}. Charged only when a customer chooses you: £9 to £95, refunded if they don’t reply within 7 days.`
+            : 'Add a card so customers can choose you. You’re only charged when one does: £9 to £95, refunded if they don’t reply within 7 days.';
+          $('card-button-label').textContent = card ? 'Change card' : 'Add a card';
+          $('test-match').hidden = !(billing.testMode && card);
+          $('test-bands').innerHTML = billing.bands.map(b => `<button type="button" data-test-band="${esc(b.id)}" class="min-h-12 rounded-xl border border-[#DDE2D5] px-3 text-sm transition hover:border-[#929E73] hover:bg-[#F0F3E9] disabled:opacity-60">${esc(b.label)} · ${pence(b.amountPence)}</button>`).join('');
+          $('fee-list').innerHTML = billing.fees.map(fee => {
+            const [label, tone] = FEE_STATUS[fee.status] || [fee.status, 'bg-[#F0F3E9] text-[#5E6A5B]'];
+            const when = new Date(fee.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+            const action = fee.status === 'needs_authentication'
+              ? `<button type="button" data-approve-fee="${fee.id}" class="min-h-11 rounded-full bg-[#244B3D] px-4 text-sm text-[#FFFFFF]">Approve payment</button>`
+              : fee.status === 'succeeded' && fee.test ? `<button type="button" data-refund-fee="${fee.id}" class="min-h-11 rounded-full border border-[#DDE2D5] px-4 text-sm text-[#244B3D] hover:border-[#929E73]">Refund</button>` : '';
+            return `<li class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDE2D5] py-3 last:border-b-0">
+              <span class="min-w-0"><span class="block text-base">${esc(fee.label)} · ${pence(fee.amountPence)}${fee.test ? ' <span class="text-xs text-[#5E6A5B]">(test)</span>' : ''}</span><span class="block text-sm text-[#5E6A5B]">${esc(when)}${fee.message && fee.status !== 'succeeded' ? ' · ' + esc(fee.message) : ''}</span></span>
+              <span class="flex items-center gap-3"><span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>${action}</span>
+            </li>`;
+          }).join('');
+          icons();
+        }
+
+        async function loadBilling() {
+          try {
+            const res = await fetch('/api/trade/billing', { credentials: 'same-origin', cache: 'no-store' });
+            billing = res.ok ? await res.json() : null;
+          } catch { billing = null; }
+          // Coming back from Stripe: confirm with the server, which checks with Stripe directly.
+          const params = new URLSearchParams(location.search);
+          const sessionId = params.get('session_id');
+          try {
+            if (params.get('card') === 'saved' && sessionId) { billing = await billingRequest({ action: 'confirm-card', sessionId }); billingStatus('Card saved. You’re ready to be chosen.'); }
+            else if (params.get('fee') === 'paid' && sessionId) { billing = await billingRequest({ action: 'confirm-fee', sessionId }); billingStatus('Payment approved. Thank you.'); }
+            else if (params.get('card') === 'cancelled' || params.get('fee') === 'cancelled') billingStatus('No changes made.');
+          } catch { billingStatus('We couldn’t confirm that with Stripe. If you completed it, refresh in a moment.'); }
+          if (params.has('card') || params.has('fee')) history.replaceState(null, '', '/trade');
+          renderBilling();
+        }
+
+        $('card-button').addEventListener('click', async event => {
+          const button = event.currentTarget;
+          button.disabled = true;
+          billingStatus('Opening Stripe’s secure page…');
+          try { openStripe((await billingRequest({ action: 'add-card' })).url); billingStatus(window.self !== window.top ? 'Stripe opened in a new tab. Come back here when you’re done.' : ''); }
+          catch { billingStatus('We couldn’t open Stripe just now. Please try again.'); }
+          button.disabled = false;
+        });
+
+        $('billing').addEventListener('click', async event => {
+          const test = event.target.closest('[data-test-band]');
+          const refund = event.target.closest('[data-refund-fee]');
+          const approve = event.target.closest('[data-approve-fee]');
+          const target = test || refund || approve;
+          if (!target) return;
+          target.disabled = true;
+          try {
+            if (test) {
+              billingStatus('Charging the test match fee…');
+              const data = await billingRequest({ action: 'test-match', band: test.dataset.testBand });
+              billing = data;
+              const [label] = FEE_STATUS[data.fee.status] || [data.fee.status];
+              billingStatus(`Test match: ${pence(data.fee.amountPence)} · ${label}.`);
+            } else if (refund) {
+              billing = await billingRequest({ action: 'refund', feeId: Number(refund.dataset.refundFee) });
+              billingStatus('Refunded in full.');
+            } else {
+              openStripe((await billingRequest({ action: 'approve-fee', feeId: Number(approve.dataset.approveFee) })).url);
+            }
+          } catch (error) {
+            billingStatus(error.data && error.data.error === 'no-card' ? 'Add a card first.' : 'That didn’t work. Please try again.');
+          }
+          renderBilling();
+        });
+
         function show(account, user) {
           settings = account;
           const first = String(user.name || '').trim().split(/\s+/)[0];
@@ -452,6 +575,7 @@
           $('trade-setup').hidden = true;
           $('trade').hidden = false;
           renderAll();
+          loadBilling();
         }
 
         $('setup-form').addEventListener('submit', async event => {

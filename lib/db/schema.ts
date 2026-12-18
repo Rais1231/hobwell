@@ -60,6 +60,38 @@ export const tradeAccount = pgTable('trade_account', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// A tradesperson's Stripe customer and the card match fees are charged to.
+export const tradeBilling = pgTable('trade_billing', {
+  userId: text('userId').primaryKey(),
+  stripeCustomerId: text('stripe_customer_id').notNull().unique(),
+  paymentMethodId: text('payment_method_id'),
+  cardBrand: text('card_brand'),
+  cardLast4: text('card_last4'),
+  cardExp: text('card_exp'),
+  livemode: boolean('livemode').notNull().default(false),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// One match fee per match. match_ref is the business operation, so a match can only ever be charged once.
+export const matchFee = pgTable('match_fee', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  matchRef: text('match_ref').notNull().unique(),
+  userId: text('userId').notNull(),
+  band: text('band').notNull(),
+  amountPence: integer('amount_pence').notNull(),
+  currency: text('currency').notNull().default('gbp'),
+  status: text('status').notNull().default('pending'),
+  attempt: integer('attempt').notNull().default(1),
+  paymentIntentId: text('payment_intent_id').unique(),
+  failureMessage: text('failure_message'),
+  refundId: text('refund_id'),
+  livemode: boolean('livemode').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  chargedAt: timestamp('charged_at', { withTimezone: true }),
+  refundedAt: timestamp('refunded_at', { withTimezone: true }),
+})
+
 // Companies a person has saved from a company check. One row per person per company.
 export const savedCompany = pgTable(
   'saved_company',
