@@ -83,7 +83,7 @@ body > [data-site-banner] { view-transition-name: site-banner; }
 
 /* Photos drift slightly inside their frames as the page scrolls. */
 @supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 768px) and (pointer: fine) {
     img[data-depth] {
       animation: hobwell-depth linear both;
       animation-timeline: view();
