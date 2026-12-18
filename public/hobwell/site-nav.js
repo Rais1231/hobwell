@@ -159,6 +159,32 @@
     bar.setAttribute('aria-hidden', 'true');
     document.body.append(bar);
   });
+  // Sections below the first screen fade up once, the first time they're seen, and never again,
+  // so scrolling back up never makes the page shift. Ones already on screen are left alone.
+  const setUpReveal = () => {
+    if (reduced.matches || !('IntersectionObserver' in window)) return;
+    const sections = [...document.querySelectorAll('main section')].filter(
+      section => !section.matches('[data-reveal], [data-reveal] section, [data-static] section, section section, [hidden]') && !section.querySelector('h1'),
+    );
+    const below = sections.filter(section => section.getBoundingClientRect().top > innerHeight);
+    if (!below.length) return;
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.remove('hb-waiting');
+      }),
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    below.forEach(section => {
+      section.classList.add('hb-reveal', 'hb-waiting');
+      observer.observe(section);
+    });
+    // Jumping to a section (a link or search) shows everything on the way, rather than leaving gaps.
+    addEventListener('hashchange', () => below.forEach(section => section.classList.remove('hb-waiting')), { once: true });
+  };
+  setUpReveal();
+
   // Coming back with the browser's back button can restore the old page, progress line and all.
   addEventListener('pageshow', event => { if (event.persisted) document.getElementById('nav-progress')?.remove(); });
 })();
