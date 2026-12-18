@@ -78,7 +78,8 @@ body > [data-site-banner] { view-transition-name: site-banner; }
    and photos drift slightly inside their frames. Browsers without scroll-driven animations simply show the page as it is. */
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
-    main section:not([data-reveal], [data-reveal] section, section section, [hidden]) {
+    /* The section holding the page's main heading is left alone, so the first view appears instantly. */
+    main section:not([data-reveal], [data-reveal] section, section section, [hidden], :has(h1)) {
       animation: hobwell-rise linear both;
       animation-timeline: view();
       /* A fixed distance, so tall sections settle as quickly as short ones. */
