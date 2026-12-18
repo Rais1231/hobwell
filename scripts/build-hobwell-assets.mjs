@@ -41,6 +41,11 @@ for (const [family, pkg, base, axis, style] of faces) {
     fontCss += `@font-face{font-family:'${family}';font-style:${style};font-display:swap;font-weight:200 800;src:url(/hobwell/vendor/fonts/${file}) format('woff2-variations');unicode-range:${range}}\n`
   }
 }
+// Stand-ins shown for the instant before the web fonts are ready: Arial resized to each font's measured width,
+// height and spacing, so the swap doesn't change the size of anything on the page.
+const localArial = "local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Helvetica')"
+fontCss += `@font-face{font-family:'DM Sans Fallback';src:${localArial};size-adjust:93.87%;ascent-override:105.46%;descent-override:33.02%;line-gap-override:0%}\n`
+fontCss += `@font-face{font-family:'Manrope Fallback';src:${localArial};size-adjust:103.22%;ascent-override:103.66%;descent-override:29.06%;line-gap-override:0%}\n`
 fs.writeFileSync(path.join(vendorDir, 'fonts.css'), fontCss)
 
 // Icon names can be built at runtime (e.g. `solar:${name}-linear` or a data-lucide value set

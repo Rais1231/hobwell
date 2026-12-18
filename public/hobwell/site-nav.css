@@ -1,3 +1,7 @@
+/* Font stacks with size-matched stand-ins (defined in vendor/fonts.css), so text never jumps in size while the fonts load. */
+.font-\[\'DM_Sans\'\] { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; }
+.font-\[\'Manrope\'\] { font-family: 'Manrope', 'Manrope Fallback', sans-serif; }
+
 /* Shared header menu: a second sage line grows under links on hover and stays under the current page. */
 header nav[aria-label="Main navigation"] > a { position: relative; white-space: nowrap; }
 header nav[aria-label="Main navigation"] > a::after {
