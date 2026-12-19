@@ -49,6 +49,7 @@ const pages = [
   { source: '/business', destination: '/hobwell/business.html' },
   { source: '/tools', destination: '/hobwell/tools.html' },
   { source: '/contact', destination: '/hobwell/contact.html' },
+  { source: '/open', destination: '/hobwell/open.html' },
 ]
 
 const nextConfig = {
@@ -76,6 +77,7 @@ const nextConfig = {
       { source: '/business.html', destination: '/business', permanent: true },
       { source: '/tools.html', destination: '/tools', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
+      { source: '/open.html', destination: '/open', permanent: true },
       ...previousSiteRedirects,
     ]
   },
