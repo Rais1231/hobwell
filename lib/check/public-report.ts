@@ -44,6 +44,7 @@ export function publicReport(number: string, r: Report) {
     // For a trade company the register shows has stopped trading, the page offers help to its customers.
     // The wording is the register's own ("is in liquidation"), never Hobwell's judgement.
     ceased: isTradeCompany(p.sic_codes) && standing.blocked ? standing.reason : null,
+    trade: isTradeCompany(p.sic_codes),
     // Filled in by withRecord: the business's public Hobwell record, if it has claimed this company.
     hobwellRecord: null as string | null,
     checkedAt: new Date().toISOString(),

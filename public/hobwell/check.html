@@ -303,6 +303,14 @@
             <dl id="verdict-facts" class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4"></dl>
           </section>
 
+          <section id="compare" hidden="" aria-labelledby="compare-title" class="mt-6 flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div>
+              <h2 id="compare-title" class="text-lg font-normal tracking-tight">Comparing quotes for this job?</h2>
+              <p class="mt-1 max-w-xl text-[15px] leading-relaxed text-[#5E6A5B]">Get up to three blind quotes from local professionals whose ID and insurance Hobwell has checked. Free, and nobody can pay to be first.</p>
+            </div>
+            <a href="/brief" class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get 3 blind quotes<i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          </section>
+
           <div class="mt-9 grid items-start gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
             <div class="flex min-w-0 flex-col gap-14">
               <section aria-labelledby="scan-title">
@@ -687,6 +695,8 @@
             $('rescue-title').textContent = `Companies House shows this company ${r.ceased}.`;
             $('rescue').hidden = false;
           }
+          // Someone checking a trade company is usually weighing up a quote, so offer competing ones.
+          $('compare').hidden = !(r.trade && !r.ceased);
 
           const style = BAND_STYLE[r.band] || BAND_STYLE.ask;
           $('verdict').className = `rounded-2xl p-5 sm:p-6 ${style.panel}`;
