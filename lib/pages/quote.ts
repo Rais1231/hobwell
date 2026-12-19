@@ -42,7 +42,7 @@ function checks(quote: QuoteView) {
         </aside>`
 }
 
-function actions(quote: QuoteView, mode: QuoteMode) {
+function actions(quote: QuoteView, mode: QuoteMode, origin: string) {
   const name = escapeHtml(quote.business.name)
   if (mode.kind === 'accept') {
     if (quote.status !== 'pending_accept') return `<p class="text-[15px] text-[#5E6A5B]">This link has already been used or has expired.</p>`
@@ -67,7 +67,7 @@ function actions(quote: QuoteView, mode: QuoteMode) {
     confirmed: 'Done as quoted, confirmed by the customer. Thank you.',
     problem: 'The customer reported a problem with this job.',
   }
-  if (state[quote.status]) return `<p class="text-[15px] leading-relaxed text-[#263E34]">${state[quote.status]}</p>`
+  if (state[quote.status]) return `<p class="text-[15px] leading-relaxed text-[#263E34]">${state[quote.status]}</p>${shareBlock(quote, origin)}`
   return `
           <form id="accept-form" novalidate class="flex flex-col gap-3">
             <label for="accept-email" class="text-sm text-[#5E6A5B]">Happy with it? Accept with your email</label>
@@ -77,6 +77,32 @@ function actions(quote: QuoteView, mode: QuoteMode) {
             </div>
             <p class="text-xs leading-relaxed text-[#5E6A5B]">We’ll email you a link to confirm. Then we share your email with ${name} so they can arrange the job, and ask you afterwards how it went. Nothing else. <a href="/privacy#quote-links" class="${link}">Privacy</a></p>
           </form>`
+}
+
+/**
+ * The customer's neighbour link, once the business has set the visit and while the day is still ahead. The
+ * WhatsApp message only says "this week" when it really is within 7 days, and any discount is the business's own.
+ */
+function shareBlock(quote: QuoteView, origin: string) {
+  const s = quote.share
+  if (!s || !['accepted', 'done', 'confirmed'].includes(quote.status)) return ''
+  const today = new Date().toISOString().slice(0, 10)
+  if (s.visitOn < today) return ''
+  const daysAway = Math.round((Date.parse(`${s.visitOn}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000)
+  const day = new Date(`${s.visitOn}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })
+  const url = `${origin}${s.path}`
+  const when = daysAway <= 7 ? `is already working in ${s.area} this week, on ${day}` : `is booked to be in ${s.area} on ${day}`
+  const message = `${quote.business.name} ${when}.${s.discount ? ` They're offering neighbours ${s.discount}% off if you book for the same day.` : ''} Their checks and how to ask for a visit: ${url}`
+  return `
+          <section aria-labelledby="share-title" class="mt-2 flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
+            <h2 id="share-title" class="text-lg font-normal tracking-tight">Your visit is on ${escapeHtml(day)}</h2>
+            <p class="text-[15px] leading-relaxed text-[#263E34]">If neighbours in ${escapeHtml(s.area)} need the same done, share this link.${s.discount ? ` ${escapeHtml(quote.business.name)} is offering them ${s.discount}% off for the same day.` : ''} It shows the business and the day, never your name, address or price.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" readonly value="${escapeHtml(url)}" aria-label="Your neighbour link" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]">
+              <button type="button" data-copy-share="${escapeHtml(url)}" class="${quiet} bg-[#FFFFFF]">${icon('copy', 16)}Copy</button>
+              <a href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" class="${button}">${icon('message-circle', 16)}Share on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </section>`
 }
 
 export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: string) {
@@ -97,7 +123,7 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
             <p class="mt-2 text-sm">${quote.includesVat ? 'Including VAT, if they charge it' : 'Plus VAT'} · valid until ${escapeHtml(longDate(quote.validUntil) ?? '')}</p>
           </div>
           ${details}
-          <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">${actions(quote, mode)}
+          <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">${actions(quote, mode, origin)}
             <p id="quote-status" role="status" class="text-sm text-[#5E6A5B]"></p>
           </div>
         </article>
@@ -128,6 +154,11 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
               status.textContent = 'Nearly done: check your inbox and click the link to confirm.';
             } catch (error) { status.textContent = error.message; } finally { submit.disabled = false; }
           });
+          document.querySelectorAll('[data-copy-share]').forEach(button => button.addEventListener('click', async () => {
+            await navigator.clipboard?.writeText(button.dataset.copyShare).catch(() => {});
+            button.lastChild.textContent = 'Copied';
+            setTimeout(() => { button.lastChild.textContent = 'Copy'; }, 1500);
+          }));
           document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', async () => {
             document.querySelectorAll('[data-step]').forEach(b => { b.disabled = true; });
             status.textContent = 'Saving…';

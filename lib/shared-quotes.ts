@@ -1,9 +1,9 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, desc, eq, gte, inArray } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray } from 'drizzle-orm'
 import { CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
-import { sharedQuote, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
+import { neighbourRequest, sharedQuote, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { quoteAcceptConfirmEmail, quoteAcceptedEmail, quoteOutcomeEmail } from '@/lib/email-templates'
 import { sameOwner } from '@/lib/mailbox'
@@ -73,6 +73,10 @@ export async function createQuote(userId: string, body: Record<string, unknown>)
 export async function listQuotes(userId: string, { all = false }: { all?: boolean } = {}) {
   const rows = await db.select().from(sharedQuote).where(eq(sharedQuote.tradeUserId, userId)).orderBy(desc(sharedQuote.createdAt)).limit(all ? 100_000 : 100)
   const today = isoDay(new Date())
+  // Neighbours who asked for a visit through this quote's neighbour link (lib/neighbour-links.ts).
+  const requests = rows.length
+    ? await db.select().from(neighbourRequest).where(inArray(neighbourRequest.quoteId, rows.map(q => q.id))).orderBy(asc(neighbourRequest.createdAt))
+    : []
   return rows.map(q => ({
     id: q.id,
     title: q.title,
@@ -82,6 +86,10 @@ export async function listQuotes(userId: string, { all = false }: { all?: boolea
     status: q.status === 'sent' && q.validUntil < today ? 'expired' : q.status,
     // Shown once the customer has confirmed they accept: they gave it on the quote page to be contacted about it.
     customerEmail: ['accepted', 'done', 'confirmed', 'problem'].includes(q.status) ? q.customerEmail : null,
+    visit: q.visitOn && q.visitArea ? { on: q.visitOn, area: q.visitArea, discount: q.neighbourDiscount ?? 0, sharePath: q.shareToken ? `/n/${q.shareToken}` : null } : null,
+    neighbours: requests
+      .filter(r => r.quoteId === q.id)
+      .map(r => ({ name: r.name, email: r.email, phone: r.phone, postcode: r.postcode, note: r.note, createdAt: r.createdAt.toISOString() })),
     createdAt: q.createdAt.toISOString(),
   }))
 }
@@ -147,6 +155,11 @@ export async function quoteView(id: string) {
     validUntil: quote.validUntil,
     createdAt: quote.createdAt.toISOString().slice(0, 10),
     status: quote.status === 'sent' && quote.validUntil < today ? 'expired' : quote.status,
+    // Once the tradesperson has set the visit: the customer's neighbour link and what it offers.
+    share:
+      quote.shareToken && quote.visitOn && quote.visitArea
+        ? { path: `/n/${quote.shareToken}`, visitOn: quote.visitOn, area: quote.visitArea, discount: quote.neighbourDiscount ?? 0 }
+        : null,
     business: {
       name: account.businessName,
       trade: account.trade,

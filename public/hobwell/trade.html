@@ -1049,7 +1049,34 @@
           'bad-title': 'Add a short description of the job.',
           'bad-price': 'Enter a price between £1 and £100,000.',
           'rate-limited': 'You’ve created a lot of quotes today. Try again tomorrow.',
+          'bad-visit-date': 'Pick a visit day between today and 60 days from now.',
+          'bad-area': 'Enter the postcode district, like HP13.',
+          'not-accepted': 'The customer needs to accept the quote first.',
         };
+        // Neighbour links: once accepted, set the visit day and district, and any neighbour discount of your own.
+        const visitDay = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+        const fieldClass = 'mt-1 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60';
+        function visitBlock(q) {
+          if (!['accepted', 'done', 'confirmed'].includes(q.status)) return '';
+          const v = q.visit;
+          const today = new Date().toISOString().slice(0, 10);
+          const neighbours = q.neighbours.length
+            ? `<ul class="flex flex-col gap-2">${q.neighbours.map(n => `<li class="rounded-xl bg-[#FAF9F6] p-3 text-sm"><span class="block text-[#263E34]">${esc(n.name)} · ${esc(n.postcode)}</span><span class="block text-[#5E6A5B]"><a href="mailto:${esc(n.email)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(n.email)}</a>${n.phone ? ` · <a href="tel:${esc(n.phone)}" class="text-[#244B3D]">${esc(n.phone)}</a>` : ''}</span>${n.note ? `<span class="mt-1 block text-[#5E6A5B]">“${esc(n.note)}”</span>` : ''}</li>`).join('')}</ul>`
+            : '';
+          const summary = v
+            ? `<p class="text-sm text-[#263E34]">Visit ${esc(visitDay(v.on))} in ${esc(v.area)}${v.discount ? ` · ${v.discount}% off for neighbours` : ''} · ${q.neighbours.length} neighbour request${q.neighbours.length === 1 ? '' : 's'}${v.sharePath ? ` · <a href="${esc(v.sharePath)}" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">see the neighbour page</a>` : ''}</p>`
+            : `<p class="text-sm text-[#5E6A5B]">Set the visit day to give your customer a link for their neighbours. They can ask you to call in the same day.</p>`;
+          const form = q.status === 'accepted'
+            ? `<form data-visit-form="${esc(q.id)}" class="grid gap-3 sm:grid-cols-[1fr_8rem_9rem_auto] sm:items-end" novalidate>
+                <label class="text-xs text-[#5E6A5B]">Visit day<input name="visitOn" type="date" required min="${today}" value="${esc(v ? v.on : '')}" class="${fieldClass}"></label>
+                <label class="text-xs text-[#5E6A5B]">District<input name="visitArea" type="text" required maxlength="5" placeholder="HP13" value="${esc(v ? v.area : '')}" class="${fieldClass} uppercase"></label>
+                <label class="text-xs text-[#5E6A5B]">Neighbour offer<select name="discount" class="${fieldClass}">${[0, 5, 10, 15, 20].map(d => `<option value="${d}"${(v ? v.discount : 0) === d ? ' selected' : ''}>${d ? d + '% off' : 'No discount'}</option>`).join('')}</select></label>
+                <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${v ? 'Update visit' : 'Set visit'}</button>
+                <p data-visit-status class="text-xs text-[#5E6A5B] sm:col-span-4" role="status"></p>
+              </form>`
+            : '';
+          return `<div class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-3">${summary}${form}${neighbours}</div>`;
+        }
         function renderQuoteLinks(quotes) {
           $('quote-links-list').innerHTML = quotes.map(q => {
             const [label, tone] = QUOTE_STATE[q.status] || QUOTE_STATE.sent;
@@ -1065,7 +1092,7 @@
                 <button type="button" data-quote-copy="${esc(url)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="copy" class="h-4 w-4"></i>Copy</button>
                 ${q.status === 'accepted' ? `<button type="button" data-quote-action="done" data-quote-id="${esc(q.id)}" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="check" class="h-4 w-4"></i>Mark job done</button>` : ''}
                 ${open ? `<button type="button" data-quote-action="withdraw" data-quote-id="${esc(q.id)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition hover:border-[#929E73]">Withdraw</button>` : ''}
-              </div>
+              </div>${visitBlock(q)}
             </li>`;
           }).join('');
           icons();
@@ -1099,6 +1126,28 @@
             await navigator.clipboard?.writeText(url).catch(() => {});
             $('ql-status').textContent = 'Created. The link is copied: send it to your customer by text, WhatsApp or email.';
           } catch (error) { $('ql-status').textContent = error.message; } finally { submit.disabled = false; }
+        });
+        $('quote-links-list').addEventListener('submit', async event => {
+          const form = event.target.closest('[data-visit-form]');
+          if (!form) return;
+          event.preventDefault();
+          const status = form.querySelector('[data-visit-status]');
+          const button = form.querySelector('button[type=submit]');
+          const data = new FormData(form);
+          const area = String(data.get('visitArea') || '').trim().toUpperCase();
+          if (!data.get('visitOn')) { status.textContent = QUOTE_ERRORS['bad-visit-date']; return; }
+          if (!/^[A-Z]{1,2}\d[A-Z\d]?$/.test(area)) { status.textContent = QUOTE_ERRORS['bad-area']; return; }
+          button.disabled = true;
+          status.textContent = 'Saving…';
+          try {
+            const res = await fetch(`/api/trade/quotes/${encodeURIComponent(form.dataset.visitForm)}`, {
+              method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'visit', visitOn: data.get('visitOn'), visitArea: area, discount: Number(data.get('discount')) }),
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(QUOTE_ERRORS[body.error] || 'That didn’t work. Please try again.');
+            renderQuoteLinks(body.quotes);
+          } catch (error) { status.textContent = error.message; button.disabled = false; }
         });
         $('quote-links-list').addEventListener('click', async event => {
           const copy = event.target.closest('[data-quote-copy]');

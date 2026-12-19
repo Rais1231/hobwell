@@ -8,5 +8,6 @@
   { "path": "/api/check/report", "method": "GET" },
   { "path": "/api/check/suggest", "method": "GET" },
   { "path": "/api/quotes", "method": "POST" },
+  { "path": "/api/neighbours", "method": "POST" },
   { "path": "/api/job-alerts", "method": "POST" }
 ]
