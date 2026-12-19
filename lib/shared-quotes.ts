@@ -6,6 +6,7 @@ import { db } from '@/lib/db'
 import { sharedQuote, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { quoteAcceptConfirmEmail, quoteAcceptedEmail, quoteOutcomeEmail } from '@/lib/email-templates'
+import { sameOwner } from '@/lib/mailbox'
 import { credentialState } from '@/lib/matching'
 import { openTradeById, publicIdFor } from '@/lib/open-standard'
 
@@ -68,8 +69,9 @@ export async function createQuote(userId: string, body: Record<string, unknown>)
   return { ok: true, value: { id } }
 }
 
-export async function listQuotes(userId: string) {
-  const rows = await db.select().from(sharedQuote).where(eq(sharedQuote.tradeUserId, userId)).orderBy(desc(sharedQuote.createdAt)).limit(100)
+/** The dashboard shows the latest 100; the data export passes `all` to get every one. */
+export async function listQuotes(userId: string, { all = false }: { all?: boolean } = {}) {
+  const rows = await db.select().from(sharedQuote).where(eq(sharedQuote.tradeUserId, userId)).orderBy(desc(sharedQuote.createdAt)).limit(all ? 100_000 : 100)
   const today = isoDay(new Date())
   return rows.map(q => ({
     id: q.id,
@@ -166,7 +168,8 @@ export async function requestAccept(body: Record<string, unknown> | null, link: 
   if (!quote) return fail('not-found')
   if (!['sent', 'pending_accept'].includes(quote.status) || quote.validUntil < isoDay(new Date())) return fail('not-open')
   const [owner] = await db.select({ email: user.email }).from(user).where(eq(user.id, quote.tradeUserId)).limit(1)
-  if (owner?.email.toLowerCase() === email) return fail('own-email')
+  // Aliases of the business's own inbox (name+1@…) and other addresses on its own domain count as its own email.
+  if (owner && sameOwner(owner.email, email)) return fail('own-email')
 
   const acceptToken = newToken()
   const [updated] = await db

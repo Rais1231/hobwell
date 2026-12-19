@@ -666,7 +666,7 @@
         $('resume-button').addEventListener('click', () => { save({ pausedUntil: null }, 'Catching is back on.'); $('pause-button').focus(); });
 
         // Match fees: the saved card, recent fees, and (in test mode) a way to try a match.
-        const pence = value => '£' + (value / 100).toFixed(value % 100 ? 2 : 0);
+        const pence = value => '£' + (value / 100).toLocaleString('en-GB', { minimumFractionDigits: value % 100 ? 2 : 0, maximumFractionDigits: 2 });
         const FEE_STATUS = {
           succeeded: ['Paid', 'bg-[#F0F3E9] text-[#244B3D]'],
           refunded: ['Refunded', 'bg-[#F0F3E9] text-[#5E6A5B]'],
@@ -1050,7 +1050,6 @@
           'bad-price': 'Enter a price between £1 and £100,000.',
           'rate-limited': 'You’ve created a lot of quotes today. Try again tomorrow.',
         };
-        const pence = value => '£' + (value / 100).toLocaleString('en-GB', { minimumFractionDigits: value % 100 ? 2 : 0, maximumFractionDigits: 2 });
         function renderQuoteLinks(quotes) {
           $('quote-links-list').innerHTML = quotes.map(q => {
             const [label, tone] = QUOTE_STATE[q.status] || QUOTE_STATE.sent;

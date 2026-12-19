@@ -17,7 +17,7 @@ export async function exportFor(userId: string) {
   const [saved, briefs, quotes, trade, credentials, billing, fees] = await Promise.all([
     db.select({ number: savedCompany.number, name: savedCompany.name, verdict: savedCompany.verdict, savedAt: savedCompany.createdAt }).from(savedCompany).where(eq(savedCompany.userId, userId)),
     db.select().from(jobBrief).where(eq(jobBrief.userId, userId)).orderBy(desc(jobBrief.createdAt)),
-    customerBriefs(userId),
+    customerBriefs(userId, { all: true }),
     db.select().from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1),
     db.select().from(tradeCredential).where(eq(tradeCredential.userId, userId)),
     db.select().from(tradeBilling).where(eq(tradeBilling.userId, userId)).limit(1),
@@ -63,10 +63,10 @@ export async function exportFor(userId: string) {
             createdAt: trade[0].createdAt,
           },
           credentials: credentials.map(c => ({ type: c.type, scheme: c.scheme, reference: c.reference, expiresOn: c.expiresOn, status: c.status, checkedAt: c.checkedAt, addedAt: c.createdAt })),
-          jobs: await tradeJobs(userId),
+          jobs: await tradeJobs(userId, { all: true }),
           card: billing[0] ? { brand: billing[0].cardBrand, last4: billing[0].cardLast4, expires: billing[0].cardExp, live: billing[0].livemode } : null,
           matchFees: fees.map(f => ({ band: f.band, amountPence: f.amountPence, currency: f.currency, status: f.status, chargedAt: f.chargedAt, refundedAt: f.refundedAt, createdAt: f.createdAt })),
-          quoteLinks: await listQuotes(userId),
+          quoteLinks: await listQuotes(userId, { all: true }),
         }
       : null,
   }
