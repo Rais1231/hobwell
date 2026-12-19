@@ -66,6 +66,8 @@ const nextConfig = {
     '/high-wycombe': ['./public/hobwell/town.html'],
     '/high-wycombe/[trade]': ['./public/hobwell/town.html'],
     '/q/[id]': ['./public/hobwell/town.html'],
+    '/quote-check': ['./public/hobwell/town.html', './public/hobwell/quote-jobs.js'],
+    '/quote-check/og': ['./public/hobwell/quote-jobs.js'],
     '/n/[token]': ['./public/hobwell/town.html'],
     '/jobs-waiting': ['./public/hobwell/town.html'],
   },
