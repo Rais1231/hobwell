@@ -27,32 +27,43 @@ function form(jobs: QuoteJob[], c: QuoteCheck | null) {
             <label class="flex items-center gap-2 text-sm text-[#5E6A5B]"><input type="checkbox" name="london" value="1"${c?.london ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]">I’m in or near London</label>
             <label class="flex items-center gap-2 text-sm text-[#5E6A5B]"><input type="checkbox" name="urgent" value="1"${c?.urgent ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]">Emergency, evening or weekend visit</label>
           </div>
+          <div class="grid gap-4 border-t border-[#DDE2D5] pt-4 sm:col-span-3 sm:grid-cols-2">
+            <div><label for="qc-area" class="text-sm text-[#5E6A5B]">Your postcode district (optional)</label><input id="qc-area" name="area" type="text" maxlength="5" placeholder="HP13" autocomplete="off" value="${escapeHtml(c?.area ?? '')}" aria-describedby="qc-area-help" class="${field} uppercase"><p id="qc-area-help" class="mt-1.5 text-xs text-[#5E6A5B]">The first part only, like HP13. Shown on your card.</p></div>
+            <div><label for="qc-company" class="text-sm text-[#5E6A5B]">Their company number (optional)</label><input id="qc-company" name="company" type="text" maxlength="10" placeholder="12345678" autocomplete="off" aria-describedby="qc-company-help" class="${field} uppercase"><p id="qc-company-help" class="mt-1.5 text-xs text-[#5E6A5B]">From the quote or invoice. We check its status on Companies House; your card shows the facts, never the name or number.</p></div>
+          </div>
         </form>`
 }
 
 function result(c: QuoteCheck, origin: string) {
   const url = `${origin}/quote-check?${resultQuery(c)}`
-  const shareText = `Quote check: ${money(c.price)} for "${c.job.name}" vs a typical UK range of ${money(c.low)}–${money(c.high)}${c.gap ? ` (${c.gap})` : ''}. Check yours free:`
-  const conditions = [c.london ? 'London prices' : null, c.urgent ? 'emergency or out-of-hours visit' : null].filter(Boolean).join(', ')
+  const imageUrl = `${origin}/quote-check/og?${resultQuery(c)}`
+  const shareText = `Quote check${c.area ? ` (${c.area})` : ''}: ${money(c.price)} for "${c.job.name}" vs a typical UK range of ${money(c.low)}–${money(c.high)}${c.gap ? ` (${c.gap})` : ''}.${c.company ? ` Company: ${c.company.label}.` : ''} Am I right to push back? Check yours free:`
+  const conditions = [c.area, c.london ? 'London prices' : null, c.urgent ? 'emergency or out-of-hours visit' : null].filter(Boolean).join(' · ')
   return `
         <section aria-labelledby="qc-result" class="flex flex-col gap-6">
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
             <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
             <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>
             <p class="mt-3 text-lg tabular-nums">Typical UK range ${money(c.low)}–${money(c.high)}${c.gap ? ` · ${escapeHtml(c.gap)}` : ''}</p>
+            ${c.company ? `<p class="mt-3 flex items-start gap-2 text-[15px]">${icon(c.company.active ? 'building-2' : 'triangle-alert', 16, 'mt-1')}<span>Company: ${escapeHtml(c.company.label)}</span></p>` : ''}
             <p class="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">${escapeHtml(c.detail)}</p>
             ${c.job.source ? `<p class="mt-4 text-sm opacity-80">Range from <a href="${escapeHtml(c.job.source)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit including labour.</p>` : ''}
           </div>
           <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">Share this check</h3>
-            <p class="text-sm text-[#5E6A5B]">The link shows the job and price only. It never names the business that quoted, and nothing is saved.</p>
+            <p class="text-sm text-[#5E6A5B]">Your card shows the job, price, range${c.area ? ', your district' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted, and nothing is saved.</p>
+            <img src="${escapeHtml(imageUrl)}" alt="Your shareable verdict card: ${escapeHtml(c.headline)}, typical UK range ${money(c.low)} to ${money(c.high)}." width="1200" height="630" loading="lazy" class="h-auto w-full max-w-xl rounded-xl border border-[#DDE2D5]">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="qc-share-image" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">${icon('image', 16)}Share anonymous verdict</button>
+              <p id="qc-share-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+            </div>
             <div class="flex flex-wrap items-center gap-2">
               <input type="text" readonly value="${escapeHtml(url)}" aria-label="Link to this quote check" class="min-w-0 flex-1 basis-full rounded-xl sm:basis-0 border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm outline-none focus:border-[#929E73]">
               <button type="button" id="qc-copy" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${icon('copy', 16)}Copy link</button>
               <a href="https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">${icon('message-circle', 16)}WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
               <button type="button" id="qc-share" hidden class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${icon('share-2', 16)}More</button>
             </div>
-            <script id="qc-data" type="application/json">${safeJson({ url, text: shareText })}</script>
+            <script id="qc-data" type="application/json">${safeJson({ url, text: shareText, image: imageUrl })}</script>
           </div>
           <div class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
@@ -81,11 +92,39 @@ function result(c: QuoteCheck, origin: string) {
               share.hidden = false;
               share.addEventListener('click', () => navigator.share({ title: 'Quote check', text: data.text, url: data.url }).catch(() => {}));
             }
+            // The card itself: on phones it goes straight into WhatsApp, Facebook or Reddit as an image;
+            // elsewhere it's saved as a picture and the link is copied, ready to paste with it.
+            const shareImage = document.getElementById('qc-share-image');
+            const status = document.getElementById('qc-share-status');
+            shareImage.addEventListener('click', async () => {
+              shareImage.disabled = true;
+              status.textContent = 'Making your card…';
+              try {
+                const blob = await (await fetch(data.image)).blob();
+                const file = new File([blob], 'hobwell-quote-check.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ files: [file], title: 'Quote check', text: data.text + ' ' + data.url });
+                  status.textContent = '';
+                } else {
+                  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'hobwell-quote-check.png' });
+                  document.body.append(link);
+                  link.click();
+                  link.remove();
+                  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+                  await navigator.clipboard?.writeText(data.url).catch(() => {});
+                  status.textContent = 'Card saved as a picture, and the link copied to paste with it.';
+                }
+              } catch (error) {
+                status.textContent = error && error.name === 'AbortError' ? '' : 'That didn’t work. Use Copy link instead.';
+              } finally {
+                shareImage.disabled = false;
+              }
+            });
           })();
         </script>`
 }
 
-export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, origin: string) {
+export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, origin: string, opts: { companyNotFound?: boolean } = {}) {
   const template = await loadTemplate('town')
   const body = `
       <div class="flex flex-col gap-8 py-10">
@@ -95,6 +134,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
           <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
         </div>
         ${form(jobs, c)}
+        ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}
         ${c ? result(c, origin) : ''}
         <p class="text-sm text-[#5E6A5B]">Want to compare two quotes or copy a polite message to send? <a href="/tools#tool-quote" class="${link}">Use the full quote tool</a>.</p>
       </div>`

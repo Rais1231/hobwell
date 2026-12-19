@@ -1,6 +1,9 @@
 import 'server-only'
+import { createHmac, timingSafeEqual } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { getProfile, normaliseNumber, STATUS_LABEL } from '@/lib/check/companies-house'
+import { openTrades } from '@/lib/open-standard'
 
 // Server side of "Is this quote fair?". Prices come from public/hobwell/quote-jobs.js, the one list the /tools
 // checker, the homepage form and company pages share, and the verdict rules match /tools exactly, so every
@@ -43,6 +46,11 @@ export type QuoteCheck = {
   gap: string | null
   tone: 'good' | 'fair' | 'high' | 'low'
   questions: string[]
+  /** The homeowner's postcode district, if they gave it (never a full postcode). */
+  area: string | null
+  /** Verified facts about the quoting company, if they added its number. Never its name or number. */
+  company: (CompanyFacts & { label: string }) | null
+  coToken: string | null
 }
 
 const money = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
@@ -84,13 +92,72 @@ export async function checkFromParams(params: URLSearchParams): Promise<QuoteChe
   if (p > high) questions.unshift('Could you itemise the quote so I can see what’s driving the price?')
   if (p < low * 0.7) questions.unshift('Is anything not included that might be added later?')
 
-  return { job, price: p, london, urgent, low, high, verdict, headline, detail, gap, tone, questions }
+  const areaParam = (params.get('area') ?? '').toUpperCase().replace(/\s+/g, '').slice(0, 5)
+  const area = DISTRICT.test(areaParam) ? areaParam : null
+  const coToken = (params.get('co') ?? '').slice(0, 120)
+  const company = coToken ? readCompanyToken(coToken) : null
+
+  return { job, price: p, london, urgent, low, high, verdict, headline, detail, gap, tone, questions, area, company, coToken: company ? coToken : null }
 }
 
-/** The canonical shareable link for a result. */
+/** The canonical shareable link for a result. Carries the signed company facts, never the company number. */
 export const resultQuery = (c: QuoteCheck) => {
   const q = new URLSearchParams({ job: c.job.slug, price: String(c.price) })
   if (c.london) q.set('london', '1')
   if (c.urgent) q.set('urgent', '1')
+  if (c.area) q.set('area', c.area)
+  if (c.coToken) q.set('co', c.coToken)
   return q.toString()
+}
+
+// ---------- The quoting company, shared without naming it ----------
+//
+// A homeowner can add the company number from their quote. The number is looked up once on Companies House and
+// never put in the shareable link, since anyone could use it to find the business. Instead the link carries a
+// short code with just the facts (status, company type, years trading, whether Hobwell has checked it), signed
+// with a key derived from the site's secret, so the facts on a shared card can't be edited or invented.
+
+const DISTRICT = /^[A-Z]{1,2}\d[A-Z\d]?$/
+const KIND: Record<string, string> = { ltd: 'L', plc: 'P', llp: 'LLP', 'private-limited-guarant-nsc': 'L', 'private-limited-guarant-nsc-limited-exemption': 'L' }
+const KIND_LABEL: Record<string, string> = { L: 'Ltd', P: 'plc', LLP: 'LLP', C: 'company' }
+
+export type CompanyFacts = { status: string; active: boolean; kind: string; years: number | null; checked: boolean }
+
+function signingKey() {
+  const secret = process.env.BETTER_AUTH_SECRET
+  return secret ? createHmac('sha256', secret).update('hobwell:quote-check-company').digest() : null
+}
+const sign = (key: Buffer, payload: string) => createHmac('sha256', key).update(payload).digest('base64url').slice(0, 22)
+
+/** Looks up a company number and returns the signed facts code, or null if it isn't a real company. */
+export async function companyToken(rawNumber: string): Promise<string | null> {
+  const key = signingKey()
+  const number = normaliseNumber(rawNumber.slice(0, 20))
+  if (!key || !number) return null
+  const profile = await getProfile(number).catch(() => null)
+  if (!profile?.ok) return null
+  const status = (profile.data.company_status ?? 'unknown').replace(/[^a-z-]/g, '').slice(0, 30) || 'unknown'
+  const kind = KIND[profile.data.type ?? ''] ?? 'C'
+  const incorporated = profile.data.date_of_creation
+  const years = incorporated ? Math.max(0, Math.floor((Date.now() - Date.parse(`${incorporated}T00:00:00Z`)) / (365.25 * 86_400_000))) : null
+  const checked = (await openTrades()).some(t => t.companyNumber === number)
+  const payload = [status, kind, years ?? '', checked ? 1 : 0].join('.')
+  return `${payload}.${sign(key, payload)}`
+}
+
+/** Verifies a facts code from a link. Anything edited or made up is ignored. */
+function readCompanyToken(token: string): (CompanyFacts & { label: string }) | null {
+  const key = signingKey()
+  const parts = token.split('.')
+  if (!key || parts.length !== 5) return null
+  const [status, kind, years, checked, signature] = parts
+  const expected = Buffer.from(sign(key, parts.slice(0, 4).join('.')))
+  const given = Buffer.from(signature)
+  if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null
+  if (!/^[a-z-]{1,30}$/.test(status) || !KIND_LABEL[kind] || !/^\d{0,3}$/.test(years) || !/^[01]$/.test(checked)) return null
+  const facts: CompanyFacts = { status, active: status === 'active', kind: KIND_LABEL[kind], years: years === '' ? null : Number(years), checked: checked === '1' }
+  const statusLabel = STATUS_LABEL[status] ?? status.replace(/-/g, ' ')
+  const yearsText = facts.years === null ? null : facts.years < 1 ? 'under a year trading' : `${facts.years} year${facts.years === 1 ? '' : 's'} trading`
+  const label = [`${statusLabel.charAt(0).toUpperCase()}${statusLabel.slice(1)} ${facts.kind}`, yearsText, facts.checked ? 'ID and insurance checked by Hobwell' : 'Not yet checked by Hobwell'].filter(Boolean).join(' · ')
+  return { ...facts, label }
 }
