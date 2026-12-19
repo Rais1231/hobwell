@@ -28,7 +28,7 @@
     <script src="/hobwell/site-nav.js" defer></script>
   </head>
 
-  <body id="top" class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+  <body id="top" class="bg-[#FAF9F6] font-['DM_Sans'] text-sm font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
     <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to main content
     </a>
@@ -40,13 +40,13 @@
     </div>
 
     <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/90 backdrop-blur-xl">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-xl font-medium tracking-tight text-[#263E34]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" class="mr-2 inline-block align-middle text-[#929E73]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g></svg>
           hobwell
           <span class="text-[#929E73]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-sm">
           <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
           <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
@@ -54,13 +54,13 @@
           <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
           <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
         </nav>
-        <button data-edit="" class="hidden shrink-0 whitespace-nowrap items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+        <button data-edit="" class="hidden shrink-0 whitespace-nowrap items-center gap-5 rounded-full border border-[#DDE2D5] px-4 py-2 transition hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex text-xs">
           Edit your brief
           <i data-lucide="pencil" class="h-4 w-4"></i>
         </button>
         <div data-account-group="" class="flex shrink-0 items-center gap-4">
-          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
-          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
+          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-sm">Sign in</a>
+          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE2D5]">
             <i data-lucide="menu" class="h-5 w-5"></i>
           </button>
         </div>
@@ -86,8 +86,8 @@
       </nav>
     </header>
 
-    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:px-12">
-      <div class="flex flex-wrap items-center justify-between gap-5 py-7 text-sm">
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-9 sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-5 py-5 text-sm">
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap items-center gap-2 text-sm text-[#5E6A5B]">
             <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
@@ -121,14 +121,14 @@
         </ol>
       </div>
 
-      <section class="relative pb-10 pt-5 sm:pb-12 sm:pt-8">
+      <section class="relative pb-8 pt-5 sm:pb-9 sm:pt-6">
         <p data-reveal="" class="text-xs uppercase tracking-widest text-[#5E6A5B]">Review &amp; submit</p>
-        <div class="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h1 id="brief-title" data-reveal="" class="text-balance text-4xl font-normal leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 id="brief-title" data-reveal="" class="text-balance text-2xl font-normal leading-[1.06] tracking-tight sm:text-3xl lg:text-4xl">
               Your brief, ready to send
             </h1>
-            <p data-reveal="" class="mt-5 max-w-xl text-base leading-relaxed text-[#5E6A5B] sm:text-lg">
+            <p data-reveal="" class="mt-5 max-w-xl text-sm leading-relaxed text-[#5E6A5B] sm:text-sm">
               Check the details and make it yours. Then submit it, and Hobwell
               will match you with up to three checked local professionals.
             </p>
@@ -157,7 +157,7 @@
 
           <article id="brief-paper" class="overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_2px_4px_#244B3D03,0_12px_32px_-20px_#244B3D30]">
             <div class="flex items-center justify-between gap-3 border-b border-[#DDE2D5] px-5 py-3 sm:px-6 bg-gradient-to-r from-[#F0F3E9] to-[#FFFFFF]">
-              <span class="whitespace-nowrap font-['Manrope'] text-xl font-medium tracking-tight text-[#263E34]">
+              <span class="whitespace-nowrap font-['Manrope'] text-base font-medium tracking-tight text-[#263E34]">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="mr-1.5 inline-block align-middle text-[#929E73]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g></svg>
                 hobwell
                 <span class="text-[#929E73]">.</span>
@@ -175,10 +175,10 @@
                 Prepared by you. Ready to discuss.
               </div>
               <div class="mt-4 flex items-start justify-between gap-4">
-                <h2 data-view="title" class="text-xl font-normal leading-snug tracking-tight sm:text-2xl">
+                <h2 data-view="title" class="text-base font-normal leading-snug tracking-tight sm:text-lg">
                   Repair a dripping kitchen tap
                 </h2>
-                <button data-edit="" aria-label="Edit job details" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DDE2D5] text-[#5E6A5B] transition hover:-translate-y-0.5 hover:border-[#929E73] hover:bg-[#F0F3E9] motion-reduce:transform-none">
+                <button data-edit="" aria-label="Edit job details" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DDE2D5] text-[#5E6A5B] transition hover:-translate-y-0.5 hover:border-[#929E73] hover:bg-[#F0F3E9] motion-reduce:transform-none">
                   <i data-lucide="pencil" class="h-4 w-4"></i>
                 </button>
               </div>
@@ -188,7 +188,7 @@
                   <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
                   <div>
                     <p class="text-sm text-[#5E6A5B]">Location</p>
-                    <p data-view="location" class="mt-1 text-base">
+                    <p data-view="location" class="mt-1 text-sm">
                       HP13 · High Wycombe
                     </p>
                     <p class="mt-1 text-sm text-[#5E6A5B]">
@@ -200,7 +200,7 @@
                   <i data-lucide="calendar-days" class="mt-0.5 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
                   <div>
                     <p class="text-sm text-[#5E6A5B]">Preferred timing</p>
-                    <p data-view="timing" class="mt-1 text-base">
+                    <p data-view="timing" class="mt-1 text-sm">
                       Within a week, if possible
                     </p>
                     <p class="mt-1 text-sm text-[#5E6A5B]">
@@ -211,23 +211,23 @@
               </div>
 
               <section class="border-b border-[#DDE2D5] py-5">
-                <h3 class="text-base font-medium">What needs doing</h3>
+                <h3 class="text-sm font-medium">What needs doing</h3>
                 <p data-view="job" class="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-[#5E6A5B]"></p>
               </section>
               <div class="grid gap-x-7 sm:grid-cols-2">
                 <section class="border-b border-[#DDE2D5] py-5">
-                  <h3 class="text-base font-medium">Scope &amp; materials</h3>
+                  <h3 class="text-sm font-medium">Scope &amp; materials</h3>
                   <p data-view="scope" class="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-[#5E6A5B]"></p>
                 </section>
                 <section class="border-b border-[#DDE2D5] py-5">
-                  <h3 class="text-base font-medium">
+                  <h3 class="text-sm font-medium">
                     Access &amp; useful details
                   </h3>
                   <p data-view="access" class="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-[#5E6A5B]"></p>
                 </section>
               </div>
               <section class="mt-4 rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] p-4">
-                <h3 class="flex items-center gap-2 text-base font-medium">
+                <h3 class="flex items-center gap-2 text-sm font-medium">
                   <i data-lucide="messages-square" class="h-4 w-4 text-[#5E6A5B]"></i>
                   Still to be agreed
                 </h3>
@@ -249,8 +249,8 @@
         <aside class="space-y-4 lg:sticky lg:top-6">
           <section data-reveal="" aria-labelledby="send-title" class="rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:p-7">
             <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Next step</p>
-            <h2 id="send-title" class="mt-3 text-3xl font-normal leading-tight tracking-tight">Send it to Hobwell</h2>
-            <p class="mt-3 text-base leading-relaxed text-[#5E6A5B]">
+            <h2 id="send-title" class="mt-3 text-xl font-normal leading-tight tracking-tight">Send it to Hobwell</h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">
               We’ll check your brief and match you with up to three checked
               local professionals. Free to post, no booking fees.
             </p>
@@ -275,26 +275,26 @@
               <p class="flex items-start gap-2 text-sm leading-relaxed text-[#5E6A5B]"><i data-lucide="lock-keyhole" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]"></i>Only the professional you choose sees these.</p>
               <div>
                 <label for="contact-phone" class="mb-1.5 block text-sm text-[#263E34]">Your phone number</label>
-                <input id="contact-phone" type="tel" autocomplete="tel" maxlength="20" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <input id="contact-phone" type="tel" autocomplete="tel" maxlength="20" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
               </div>
               <div>
                 <label for="contact-address" class="mb-1.5 block text-sm text-[#263E34]">Full address <span class="text-[#5E6A5B]">(optional)</span></label>
-                <input id="contact-address" type="text" autocomplete="street-address" maxlength="200" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-base outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <input id="contact-address" type="text" autocomplete="street-address" maxlength="200" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
               </div>
             </div>
 
-            <button id="submit-button" type="button" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-4 py-4 text-base text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73] disabled:opacity-70">
+            <button id="submit-button" type="button" class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-4 py-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73] disabled:opacity-70">
               <i data-lucide="send" class="h-4 w-4"></i>
               <span id="submit-label">Submit to Hobwell</span>
             </button>
             <p id="submit-status" role="status" class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">You’ll see quotes before anything is booked.</p>
 
             <p class="mt-5 border-t border-[#DDE2D5] pt-4 text-xs uppercase tracking-widest text-[#5E6A5B]">Or share it yourself</p>
-            <button id="copy-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-base transition hover:border-[#929E73] hover:bg-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
+            <button id="copy-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-sm transition hover:border-[#929E73] hover:bg-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
               <i data-lucide="copy" class="h-4 w-4"></i>
               <span id="copy-label">Copy my brief</span>
             </button>
-            <button id="email-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-base transition hover:border-[#929E73] hover:bg-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
+            <button id="email-button" class="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-sm transition hover:border-[#929E73] hover:bg-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#929E73]">
               <i data-lucide="mail" class="h-4 w-4"></i>
               Share by email
             </button>
@@ -324,7 +324,7 @@
 
           <section data-reveal="" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6 shadow-[0_4px_16px_-10px_#244B3D20]">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base font-medium">
+              <h2 class="text-sm font-medium">
                 A quick check before submitting
               </h2>
               <span id="check-count" class="text-xs text-[#5E6A5B]">0 / 3</span>
@@ -377,78 +377,78 @@
       </div>
 
       <section id="submitted" hidden="" tabindex="-1" aria-labelledby="submitted-title" class="outline-none">
-        <div class="grid gap-10 border-t border-[#DDE2D5] pt-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-16">
+        <div class="grid gap-10 border-t border-[#DDE2D5] pt-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-16">
           <div>
             <p class="flex items-center gap-2 text-sm text-[#244B3D]"><i data-lucide="circle-check" class="h-5 w-5"></i>Brief submitted</p>
-            <h2 id="submitted-title" class="mt-4 text-balance text-4xl font-normal tracking-tight sm:text-5xl">Thanks. Here’s what happens next.</h2>
-            <p class="mt-4 max-w-xl text-lg leading-relaxed text-[#5E6A5B]">Your reference is <span id="submitted-ref" class="font-medium tabular-nums text-[#263E34]"></span>. Keep it handy if you contact us about this job.</p>
-            <ol class="mt-8 border-t border-[#DDE2D5]">
+            <h2 id="submitted-title" class="mt-4 text-balance text-2xl font-normal tracking-tight sm:text-3xl">Thanks. Here’s what happens next.</h2>
+            <p class="mt-4 max-w-xl text-sm leading-relaxed text-[#5E6A5B]">Your reference is <span id="submitted-ref" class="font-medium tabular-nums text-[#263E34]"></span>. Keep it handy if you contact us about this job.</p>
+            <ol class="mt-6 border-t border-[#DDE2D5]">
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#244B3D] text-[#FFFFFF]"><i data-lucide="check" class="h-4 w-4"></i></span>
-                <div><h3 class="text-lg font-normal">Submit your brief</h3><p id="submitted-sent" class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Done.</p></div>
+                <div><h3 class="text-sm font-normal">Submit your brief</h3><p id="submitted-sent" class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">Done.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">2</span>
-                <div><h3 class="text-lg font-normal">Only qualified professionals see it</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Up to three checked professionals nearby, verified for exactly this kind of work, see your brief and your postcode district. Never your name, number or address.</p></div>
+                <div><h3 class="text-sm font-normal">Only qualified professionals see it</h3><p class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">Up to three checked professionals nearby, verified for exactly this kind of work, see your brief and your postcode district. Never your name, number or address.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">3</span>
-                <div><h3 class="text-lg font-normal">Compare quotes</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">Quotes arrive on your jobs page with each company’s check and credentials beside them. Choose one, or none.</p></div>
+                <div><h3 class="text-sm font-normal">Compare quotes</h3><p class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">Quotes arrive on your jobs page with each company’s check and credentials beside them. Choose one, or none.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">4</span>
-                <div><h3 class="text-lg font-normal">Get in touch</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">When you choose, you both get each other’s details straight away. You pay Hobwell nothing.</p></div>
+                <div><h3 class="text-sm font-normal">Get in touch</h3><p class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">When you choose, you both get each other’s details straight away. You pay Hobwell nothing.</p></div>
               </li>
               <li class="flex gap-5 border-b border-[#DDE2D5] py-5">
                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-sm tabular-nums">5</span>
-                <div><h3 class="text-lg font-normal">Tell us how it went</h3><p class="mt-1 text-base leading-relaxed text-[#5E6A5B]">A few days later we’ll ask if the job went ahead, so problems get spotted and put right.</p></div>
+                <div><h3 class="text-sm font-normal">Tell us how it went</h3><p class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">A few days later we’ll ask if the job went ahead, so problems get spotted and put right.</p></div>
               </li>
             </ol>
-            <p id="submitted-unmatched" hidden="" class="mt-5 rounded-2xl bg-[#FAF0DF] p-4 text-base leading-relaxed text-[#5C4A2E]"></p>
+            <p id="submitted-unmatched" hidden="" class="mt-5 rounded-2xl bg-[#FAF0DF] p-4 text-sm leading-relaxed text-[#5C4A2E]"></p>
           </div>
-          <aside class="flex flex-col gap-8 lg:pt-10">
+          <aside class="flex flex-col gap-8 lg:pt-8">
             <div class="rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
               <p class="text-sm text-[#EEF1DF]">Quotes arrive here</p>
-              <a href="/jobs" class="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-base text-[#244B3D]">Go to your jobs <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+              <a href="/jobs" class="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D]">Go to your jobs <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
               <p class="mt-3 text-sm leading-relaxed text-[#EEF1DF]">We’ll email you when the first quote comes in.</p>
             </div>
-            <div id="submitted-support" hidden="" class="border-t border-[#DDE2D5] pt-6">
-              <h3 class="text-xl font-normal tracking-tight">Business support</h3>
+            <div id="submitted-support" hidden="" class="border-t border-[#DDE2D5] pt-5">
+              <h3 class="text-base font-normal tracking-tight">Business support</h3>
               <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">You asked to hear about business support. Take a look at the packages any time.</p>
               <a href="/business#grow" class="mt-3 inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Grow with Hobwell <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
-            <div class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">
-              <button id="back-to-brief" type="button" class="inline-flex items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-base transition hover:border-[#929E73] hover:bg-[#FFFFFF]">
+            <div class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-5">
+              <button id="back-to-brief" type="button" class="inline-flex items-center justify-center gap-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-sm transition hover:border-[#929E73] hover:bg-[#FFFFFF]">
                 <i data-lucide="arrow-left" class="h-4 w-4"></i>
                 Back to my brief
               </button>
-              <a href="/help#briefs" class="inline-flex items-center justify-center gap-2 py-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How briefs work</a>
+              <a href="/help#briefs" class="inline-flex items-center justify-center gap-2 py-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How briefs work</a>
             </div>
           </aside>
         </div>
       </section>
 
-      <section id="next-steps" data-reveal="" aria-labelledby="next-heading" class="mt-10 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:mt-12 sm:p-8 shadow-[inset_0_1px_0_#ffffff]">
+      <section id="next-steps" data-reveal="" aria-labelledby="next-heading" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:mt-9 sm:p-8 shadow-[inset_0_1px_0_#ffffff]">
         <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
             <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">
               A little more prepared
             </p>
-            <h2 id="next-heading" class="mt-2 text-2xl font-normal tracking-tight">
+            <h2 id="next-heading" class="mt-2 text-lg font-normal tracking-tight">
               Good questions make good starting points.
             </h2>
           </div>
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-[#5E6A5B] bg-[#FFFFFF]/70 shadow-[0_4px_12px_-6px_#244B3D20]">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5] text-[#5E6A5B] bg-[#FFFFFF]/70 shadow-[0_4px_12px_-6px_#244B3D20]">
             <i data-lucide="messages-square" class="h-5 w-5"></i>
           </span>
         </div>
-        <div class="mt-6 border-t border-[#DDE2D5]">
-          <button id="questions-button" aria-expanded="false" aria-controls="questions-content" class="group flex w-full items-center justify-between gap-4 py-5 text-left text-base">
+        <div class="mt-5 border-t border-[#DDE2D5]">
+          <button id="questions-button" aria-expanded="false" aria-controls="questions-content" class="group flex w-full items-center justify-between gap-4 py-5 text-left text-sm">
             <span>What should I ask before agreeing to the work?</span>
             <i data-lucide="plus" class="h-5 w-5 shrink-0 text-[#929E73] transition-transform duration-300 motion-reduce:transition-none"></i>
           </button>
           <div id="questions-content" class="hidden overflow-hidden">
-            <ul class="grid gap-4 pb-6 text-base leading-relaxed text-[#5E6A5B] sm:grid-cols-2">
+            <ul class="grid gap-4 pb-5 text-sm leading-relaxed text-[#5E6A5B] sm:grid-cols-2">
               <li class="flex items-start gap-2.5">
                 <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
                 What’s included, and what would cost extra?
@@ -470,7 +470,7 @@
         </div>
       </section>
 
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDE2D5] pt-6 text-sm text-[#5E6A5B]">
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDE2D5] pt-5 text-sm text-[#5E6A5B]">
         <a href="/business#grow" class="inline-flex items-center gap-2 transition hover:text-[#244B3D]">
           <i data-lucide="sprout" class="h-4 w-4 text-[#929E73]"></i>
           Running a business, or thinking of starting one? See how Hobwell can help.
@@ -483,10 +483,10 @@
     </main>
 
     <footer class="border-t border-[#DDE2D5]">
-      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-6 sm:flex-row sm:items-center sm:px-8 lg:px-12">
         <a href="/" class="inline-flex items-center gap-2">
           <i data-lucide="house" class="h-6 w-6 text-[#929E73]"></i>
-          <span class="text-2xl font-normal tracking-tight">
+          <span class="text-lg font-normal tracking-tight">
             hobwell
             <span class="ml-1 text-[#929E73]">.</span>
           </span>
@@ -525,14 +525,14 @@
             <i data-lucide="x" class="h-4 w-4"></i>
           </button>
         </div>
-        <h2 id="editor-title" class="mt-6 text-3xl font-normal tracking-tight">
+        <h2 id="editor-title" class="mt-5 text-xl font-normal tracking-tight">
           The details make the difference.
         </h2>
-        <p class="mt-3 text-base leading-relaxed text-[#5E6A5B]">
+        <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">
           Change what doesn’t fit. It’s fine not to know everything. Keep
           passwords, door codes and sensitive details out.
         </p>
-        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
           <div class="relative">
             <span id="service-label" class="mb-2 block text-sm text-[#5E6A5B]">
               Service
@@ -593,8 +593,8 @@
             <textarea id="field-agreement" rows="3" class="w-full resize-y rounded-xl border border-[#DDE2D5] bg-white p-4 leading-relaxed outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#DDE2D5]"></textarea>
           </div>
         </div>
-        <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDE2D5] pt-5">
-          <button type="button" data-close="" class="rounded-xl px-3 py-3 text-base text-[#5E6A5B] hover:bg-[#F0F3E9]">
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDE2D5] pt-5">
+          <button type="button" data-close="" class="rounded-xl px-3 py-3 text-sm text-[#5E6A5B] hover:bg-[#F0F3E9]">
             Cancel
           </button>
           <button type="submit" class="inline-flex items-center gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-white transition hover:bg-[#1B3B30]">
@@ -607,20 +607,20 @@
 
     <dialog id="copy-dialog" aria-labelledby="copy-title" class="m-auto w-[calc(100%_-_2rem)] max-w-xl rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-6 text-[#263E34] shadow-2xl backdrop:bg-[#1B3B30]/50">
       <div class="flex items-center justify-between gap-4">
-        <h2 id="copy-title" class="text-2xl tracking-tight">
+        <h2 id="copy-title" class="text-lg tracking-tight">
           Your brief, ready to copy.
         </h2>
         <button id="close-copy" aria-label="Close" class="rounded-full p-2 hover:bg-[#F0F3E9]">
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
-      <p class="mt-3 text-base leading-relaxed text-[#5E6A5B]">
+      <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">
         Automatic copying isn’t available here. Select and copy the text below.
       </p>
-      <textarea id="copy-text" readonly="" rows="12" aria-label="Your prepared brief" class="mt-5 w-full rounded-xl border border-[#DDE2D5] bg-white p-4 text-base leading-relaxed focus:outline-[#929E73]"></textarea>
+      <textarea id="copy-text" readonly="" rows="12" aria-label="Your prepared brief" class="mt-5 w-full rounded-xl border border-[#DDE2D5] bg-white p-4 text-sm leading-relaxed focus:outline-[#929E73]"></textarea>
     </dialog>
 
-    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-4 bottom-6 z-50 mx-auto hidden max-w-lg items-start gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-base text-[#5E6A5B] shadow-[0_12px_45px_-12px_#244B3D40]">
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-4 bottom-6 z-50 mx-auto hidden max-w-lg items-start gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm text-[#5E6A5B] shadow-[0_12px_45px_-12px_#244B3D40]">
       <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E6A5B]">
         <i data-lucide="check" class="h-4 w-4"></i>
       </span>

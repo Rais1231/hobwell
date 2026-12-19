@@ -28,7 +28,7 @@
     <script src="/hobwell/site-nav.js" defer></script>
   </head>
 
-  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-sm font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
     <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
     <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to main content
@@ -41,13 +41,13 @@
     </div>
 
     <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-xl font-medium tracking-tight text-[#263E34]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" class="mr-2 inline-block align-middle text-[#929E73]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g></svg>
           hobwell
           <span class="text-[#929E73]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-sm">
           <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
           <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
@@ -55,13 +55,13 @@
           <a href="/check" aria-current="page" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-8"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
           <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
         </nav>
-        <a href="/brief" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+        <a href="/brief" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-4 py-2 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex text-xs">
           Start a brief
           <i data-lucide="arrow-right" class="h-4 w-4"></i>
         </a>
         <div data-account-group="" class="flex shrink-0 items-center gap-4">
-          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
-          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
+          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-sm">Sign in</a>
+          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE2D5]">
             <i data-lucide="menu" class="h-5 w-5"></i>
           </button>
         </div>
@@ -83,8 +83,8 @@
       </nav>
     </header>
 
-    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-20 outline-none sm:px-8 lg:px-12">
-      <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-16 outline-none sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-5">
         <nav aria-label="Breadcrumb">
           <ol id="breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-[#5E6A5B]">
             <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
@@ -97,23 +97,23 @@
 
       <!-- Search view -->
       <div id="search-view">
-        <section aria-labelledby="page-title" class="grid gap-10 border-b border-[#DDE2D5] pb-14 pt-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+        <section aria-labelledby="page-title" class="grid gap-10 border-b border-[#DDE2D5] pb-10 pt-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
           <div>
             <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Company check</p>
-            <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-[1.05] tracking-tight sm:text-4xl lg:text-4xl">
               Check them before you pay them.
             </h1>
-            <p class="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">
+            <p class="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-[#5E6A5B]">
               How long they’ve traded, whether they file on time and who runs
               them, read straight from Companies House. A clear answer in
               seconds, with no star ratings.
             </p>
 
-            <form data-check-search="" role="search" class="mt-9 max-w-2xl" novalidate="">
+            <form data-check-search="" role="search" class="mt-7 max-w-2xl" novalidate="">
               <label for="check-input" class="mb-2 block text-sm text-[#5E6A5B]">Company name or number</label>
               <div class="relative">
                 <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#929E73]"></i>
-                <input id="check-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-options" placeholder="e.g. Oak & Form Joinery, or 01840419" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-4 pl-12 pr-32 text-lg outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <input id="check-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-options" placeholder="e.g. Oak & Form Joinery, or 01840419" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-4 pl-12 pr-32 text-sm outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
                 <button type="submit" class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
                   Check
                   <i data-lucide="arrow-right" class="h-4 w-4"></i>
@@ -137,13 +137,13 @@
               <i data-lucide="circle-check" class="h-4 w-4"></i>
               What you’ll see
             </p>
-            <h2 id="sample-title" class="mt-4 text-3xl font-normal leading-tight tracking-tight">In good standing</h2>
+            <h2 id="sample-title" class="mt-4 text-xl font-normal leading-tight tracking-tight">In good standing</h2>
             <p class="mt-3 text-sm leading-relaxed text-[#EEF1DF]">
               One of three plain answers, judged by the published Hobwell
               Standard. Then exactly why, with a link to the official record for
               every point.
             </p>
-            <ul class="mt-6 flex flex-col gap-3 border-t border-[#EEF1DF]/25 pt-5 text-sm">
+            <ul class="mt-5 flex flex-col gap-3 border-t border-[#EEF1DF]/25 pt-5 text-sm">
               <li class="flex items-start gap-3"><i data-lucide="octagon-alert" class="mt-0.5 h-4 w-4 shrink-0"></i><span><span class="block">Serious warning signs</span><span class="text-[#EEF1DF]">Stop and understand it before paying</span></span></li>
               <li class="flex items-start gap-3"><i data-lucide="circle-help" class="mt-0.5 h-4 w-4 shrink-0"></i><span><span class="block">Ask questions first</span><span class="text-[#EEF1DF]">Things a good business can explain in a sentence</span></span></li>
               <li class="flex items-start gap-3"><i data-lucide="circle-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span><span class="block">In good standing</span><span class="text-[#EEF1DF]">Keeps up with its legal obligations</span></span></li>
@@ -151,16 +151,16 @@
           </aside>
         </section>
 
-        <section id="results" aria-labelledby="results-title" hidden="" class="border-b border-[#DDE2D5] py-12">
-          <h2 id="results-title" class="text-2xl font-normal tracking-tight">Results</h2>
-          <ul id="results-list" class="mt-6 flex flex-col border-t border-[#DDE2D5]"></ul>
+        <section id="results" aria-labelledby="results-title" hidden="" class="border-b border-[#DDE2D5] py-9">
+          <h2 id="results-title" class="text-lg font-normal tracking-tight">Results</h2>
+          <ul id="results-list" class="mt-5 flex flex-col border-t border-[#DDE2D5]"></ul>
         </section>
 
-        <section aria-labelledby="reads-title" class="grid gap-10 border-b border-[#DDE2D5] py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <section aria-labelledby="reads-title" class="grid gap-10 border-b border-[#DDE2D5] py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div>
             <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">What we read</p>
-            <h2 id="reads-title" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Ten checks, from the official record.</h2>
-            <p class="mt-4 max-w-md text-base leading-relaxed text-[#5E6A5B]">
+            <h2 id="reads-title" class="mt-3 text-balance text-xl font-normal leading-tight tracking-tight sm:text-2xl">Ten checks, from the official record.</h2>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-[#5E6A5B]">
               The public record shows whether a company keeps its legal
               obligations and how stable it is. It can’t tell you whether its
               work is any good, so we never pretend it does.
@@ -180,11 +180,11 @@
           </ul>
         </section>
 
-        <section id="sole-traders" aria-labelledby="sole-title" class="scroll-mt-8 grid gap-10 border-b border-[#DDE2D5] py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <section id="sole-traders" aria-labelledby="sole-title" class="scroll-mt-8 grid gap-10 border-b border-[#DDE2D5] py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div>
             <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Sole traders</p>
-            <h2 id="sole-title" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Not a company? Check the trade registers.</h2>
-            <p class="mt-4 max-w-md text-base leading-relaxed text-[#5E6A5B]">
+            <h2 id="sole-title" class="mt-3 text-balance text-xl font-normal leading-tight tracking-tight sm:text-2xl">Not a company? Check the trade registers.</h2>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-[#5E6A5B]">
               Sole traders and partnerships aren’t on Companies House. Ask for
               their full name and trading address, then check whichever of these
               fits the job.
@@ -209,35 +209,35 @@
 
       <!-- Report view -->
       <div id="report-view" hidden="">
-        <div id="report-loading" role="status" class="pb-14 pt-4">
+        <div id="report-loading" role="status" class="pb-10 pt-4">
           <p class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#5E6A5B]">
             <i data-lucide="loader" class="h-4 w-4 animate-spin motion-reduce:animate-none"></i>
             Reading the public record…
           </p>
-          <p id="loading-name" aria-hidden="true" class="skeleton-line mt-4 max-w-4xl text-balance text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">&nbsp;</p>
-          <div aria-hidden="true" class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <p id="loading-name" aria-hidden="true" class="skeleton-line mt-4 max-w-4xl text-balance text-2xl font-normal leading-[1.08] tracking-tight sm:text-3xl lg:text-4xl">&nbsp;</p>
+          <div aria-hidden="true" class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <div class="skeleton-block h-72 rounded-3xl"></div>
             <div class="flex flex-col gap-3">
-              <div class="skeleton-block h-12 rounded-xl"></div>
-              <div class="skeleton-block h-12 rounded-xl"></div>
-              <div class="skeleton-block h-12 rounded-xl"></div>
-              <div class="skeleton-block h-12 rounded-xl"></div>
-              <div class="skeleton-block h-12 rounded-xl"></div>
+              <div class="skeleton-block h-10 rounded-xl"></div>
+              <div class="skeleton-block h-10 rounded-xl"></div>
+              <div class="skeleton-block h-10 rounded-xl"></div>
+              <div class="skeleton-block h-10 rounded-xl"></div>
+              <div class="skeleton-block h-10 rounded-xl"></div>
             </div>
           </div>
         </div>
 
-        <section id="report-error" hidden="" role="alert" class="border-b border-[#DDE2D5] pb-14 pt-4">
-          <h1 id="report-error-title" class="max-w-3xl text-balance text-4xl font-normal leading-tight tracking-tight sm:text-5xl"></h1>
-          <p id="report-error-text" class="mt-5 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]"></p>
-          <a id="report-error-link" href="#" target="_blank" rel="noopener noreferrer" hidden="" class="mt-6 inline-flex items-center gap-2 text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Open it on Companies House <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+        <section id="report-error" hidden="" role="alert" class="border-b border-[#DDE2D5] pb-10 pt-4">
+          <h1 id="report-error-title" class="max-w-3xl text-balance text-2xl font-normal leading-tight tracking-tight sm:text-3xl"></h1>
+          <p id="report-error-text" class="mt-5 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]"></p>
+          <a id="report-error-link" href="#" target="_blank" rel="noopener noreferrer" hidden="" class="mt-5 inline-flex items-center gap-2 text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Open it on Companies House <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
         </section>
 
         <article id="report" hidden="" aria-labelledby="company-name">
-          <header class="pb-8 pt-4">
+          <header class="pb-6 pt-4">
             <p id="company-meta" class="text-xs uppercase tracking-widest text-[#5E6A5B]"></p>
-            <h1 id="company-name" class="mt-4 max-w-4xl text-balance text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"></h1>
-            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <h1 id="company-name" class="mt-4 max-w-4xl text-balance text-2xl font-normal leading-[1.08] tracking-tight sm:text-3xl lg:text-4xl"></h1>
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
               <button id="save-company" type="button" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] aria-pressed:border-[#244B3D] aria-pressed:bg-[#F0F3E9] disabled:cursor-wait disabled:opacity-70">
                 <span id="save-icon"><i data-lucide="bookmark" class="h-4 w-4"></i></span>
                 <span id="save-label">Save to your account</span>
@@ -253,8 +253,8 @@
                   <span id="verdict-icon"></span>
                   Judged by the Hobwell Standard
                 </p>
-                <h2 id="verdict-label" class="mt-4 text-balance text-4xl font-normal leading-tight tracking-tight sm:text-5xl"></h2>
-                <p id="verdict-summary" class="mt-4 max-w-xl text-pretty text-base leading-relaxed opacity-90"></p>
+                <h2 id="verdict-label" class="mt-4 text-balance text-2xl font-normal leading-tight tracking-tight sm:text-3xl"></h2>
+                <p id="verdict-summary" class="mt-4 max-w-xl text-pretty text-sm leading-relaxed opacity-90"></p>
               </div>
               <div aria-hidden="true">
                 <div class="relative h-2.5">
@@ -268,29 +268,29 @@
                 </div>
               </div>
             </div>
-            <dl id="verdict-facts" class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4"></dl>
+            <dl id="verdict-facts" class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4"></dl>
           </section>
 
-          <div class="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
+          <div class="mt-9 grid items-start gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
             <div class="flex min-w-0 flex-col gap-14">
               <section aria-labelledby="scan-title">
-                <h2 id="scan-title" class="text-2xl font-normal tracking-tight">The record, point by point</h2>
+                <h2 id="scan-title" class="text-lg font-normal tracking-tight">The record, point by point</h2>
                 <ul id="scan-list" class="mt-5 grid border-t border-[#DDE2D5] sm:grid-cols-2 sm:gap-x-8"></ul>
               </section>
 
               <div id="signal-groups" class="flex flex-col gap-12"></div>
 
               <section id="filing-section" aria-labelledby="filing-title" hidden="">
-                <h2 id="filing-title" class="text-2xl font-normal tracking-tight">How quickly it files its accounts</h2>
-                <p id="filing-intro" class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]"></p>
-                <ol id="filing-list" class="mt-6 flex flex-col gap-3"></ol>
+                <h2 id="filing-title" class="text-lg font-normal tracking-tight">How quickly it files its accounts</h2>
+                <p id="filing-intro" class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]"></p>
+                <ol id="filing-list" class="mt-5 flex flex-col gap-3"></ol>
                 <p class="mt-4 flex items-center gap-2 text-xs text-[#5E6A5B]"><span aria-hidden="true" class="inline-block h-3 w-px bg-[#263E34]"></span><span id="filing-limit-note"></span></p>
               </section>
 
               <section id="questions-section" aria-labelledby="questions-title" hidden="">
-                <h2 id="questions-title" class="text-2xl font-normal tracking-tight">Questions worth asking them</h2>
+                <h2 id="questions-title" class="text-lg font-normal tracking-tight">Questions worth asking them</h2>
                 <ul id="questions-list" class="mt-5 flex flex-col gap-3"></ul>
-                <label for="questions-message" class="mt-7 block text-sm text-[#5E6A5B]">A polite message to send them</label>
+                <label for="questions-message" class="mt-5 block text-sm text-[#5E6A5B]">A polite message to send them</label>
                 <textarea id="questions-message" rows="8" class="mt-2 w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm leading-relaxed outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]"></textarea>
                 <div class="mt-3 flex flex-wrap items-center gap-4">
                   <button id="copy-questions" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
@@ -301,12 +301,12 @@
                 </div>
               </section>
 
-              <section id="statement-section" aria-labelledby="statement-title" hidden="" class="border-t border-[#DDE2D5] pt-6">
+              <section id="statement-section" aria-labelledby="statement-title" hidden="" class="border-t border-[#DDE2D5] pt-5">
                 <h2 id="statement-title" class="text-xs uppercase tracking-widest text-[#5E6A5B]"></h2>
-                <p id="statement-text" class="mt-3 whitespace-pre-line text-base leading-relaxed"></p>
+                <p id="statement-text" class="mt-3 whitespace-pre-line text-sm leading-relaxed"></p>
               </section>
 
-              <p class="max-w-2xl border-t border-[#DDE2D5] pt-6 text-sm leading-relaxed text-[#5E6A5B]">
+              <p class="max-w-2xl border-t border-[#DDE2D5] pt-5 text-sm leading-relaxed text-[#5E6A5B]">
                 The public record shows whether a company keeps its legal
                 obligations and how stable it is. It can’t tell you whether its
                 work is any good. Always get a written quote, and never pay in
@@ -331,7 +331,7 @@
                 </div>
               </details>
 
-              <a id="official-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+              <a id="official-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
                 Full record on Companies House
                 <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                 <span class="sr-only">(opens in a new tab)</span>
@@ -341,13 +341,13 @@
           </div>
         </article>
 
-        <section aria-labelledby="again-title" class="mt-16 border-t border-[#DDE2D5] pt-12">
-          <h2 id="again-title" class="text-2xl font-normal tracking-tight">Check another business</h2>
+        <section aria-labelledby="again-title" class="mt-12 border-t border-[#DDE2D5] pt-9">
+          <h2 id="again-title" class="text-lg font-normal tracking-tight">Check another business</h2>
           <form data-check-search="" role="search" class="mt-5 max-w-2xl" novalidate="">
             <label for="check-again-input" class="sr-only">Company name or number</label>
             <div class="relative">
               <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#929E73]"></i>
-              <input id="check-again-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-again-options" placeholder="Company name or number" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-4 pl-12 pr-32 text-lg outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              <input id="check-again-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-again-options" placeholder="Company name or number" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-4 pl-12 pr-32 text-sm outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
               <button type="submit" class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
                 Check
                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
@@ -359,12 +359,12 @@
         </section>
       </div>
 
-      <section aria-labelledby="pay-title" class="mt-16 grid gap-10 rounded-3xl bg-[#F0F3E9] p-7 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <section aria-labelledby="pay-title" class="mt-12 grid gap-10 rounded-3xl bg-[#F0F3E9] p-7 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <h2 id="pay-title" class="text-balance text-3xl font-normal leading-tight tracking-tight">Before you pay anyone</h2>
-          <p class="mt-3 max-w-md text-base leading-relaxed text-[#5E6A5B]">A clean record is a good start. These four habits protect you whatever it says.</p>
+          <h2 id="pay-title" class="text-balance text-xl font-normal leading-tight tracking-tight">Before you pay anyone</h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-[#5E6A5B]">A clean record is a good start. These four habits protect you whatever it says.</p>
         </div>
-        <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           <li><span class="block">Get the full price in writing</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">What’s included, what isn’t, and whether VAT is on top.</span></li>
           <li><span class="block">Match the company number</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">The one on the invoice should be the one you checked here.</span></li>
           <li><span class="block">Never pay it all upfront</span><span class="mt-1 block text-sm leading-relaxed text-[#5E6A5B]">A deposit for materials is normal. The full price before work starts isn’t.</span></li>
@@ -374,8 +374,8 @@
     </main>
 
     <footer class="border-t border-[#DDE2D5]">
-      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-6 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-xl font-medium tracking-tight text-[#263E34]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" class="mr-2 inline-block align-middle text-[#929E73]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g></svg>
           hobwell
           <span class="text-[#929E73]">.</span>
@@ -572,7 +572,7 @@
             <li class="border-b border-[#DDE2D5]">
               <a href="/check/${encodeURIComponent(item.number)}" data-warm="${esc(item.number)}" data-name="${esc(item.name)}" class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                 <span class="min-w-0">
-                  <span class="block text-lg group-hover:underline group-hover:decoration-[#929E73] group-hover:underline-offset-4">${esc(niceName(item.name))}</span>
+                  <span class="block text-sm group-hover:underline group-hover:decoration-[#929E73] group-hover:underline-offset-4">${esc(niceName(item.name))}</span>
                   <span class="block text-sm text-[#5E6A5B]">${esc(item.number)}${item.since ? ` · since ${esc(item.since)}` : ''}${item.place ? ` · ${esc(item.place)}` : ''}</span>
                 </span>
                 <span class="flex shrink-0 items-center gap-4">
@@ -650,7 +650,7 @@
           $('verdict-facts').innerHTML = facts.map(([value, label]) => `
             <div class="border-t border-current/25 pt-4">
               <dt class="sr-only">${esc(label)}</dt>
-              <dd><span class="block text-3xl leading-none tracking-tight tabular-nums">${esc(value)}</span><span class="mt-2 block text-sm leading-snug opacity-85">${esc(label)}</span></dd>
+              <dd><span class="block text-xl leading-none tracking-tight tabular-nums">${esc(value)}</span><span class="mt-2 block text-sm leading-snug opacity-85">${esc(label)}</span></dd>
             </div>`).join('');
 
           $('scan-list').innerHTML = r.scan.map(item => {
@@ -665,12 +665,12 @@
             const signals = r.signals.filter(s => s.severity === severity);
             if (!signals.length) return '';
             return `<section aria-label="${esc(title)}">
-              <h2 class="flex items-center gap-2 text-2xl font-normal tracking-tight"><i data-lucide="${icon}" class="h-5 w-5 ${tone}"></i>${esc(title)}</h2>
+              <h2 class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="${icon}" class="h-5 w-5 ${tone}"></i>${esc(title)}</h2>
               <ul class="mt-5 flex flex-col border-t border-[#DDE2D5]">
                 ${signals.map(s => `<li class="flex flex-col gap-3 border-b border-[#DDE2D5] py-5 md:flex-row md:justify-between md:gap-8">
                   <div class="min-w-0">
-                    <h3 class="text-pretty text-lg leading-snug">${esc(s.title)}</h3>
-                    <p class="mt-1.5 max-w-2xl text-pretty text-base leading-relaxed text-[#5E6A5B]">${esc(s.why)}</p>
+                    <h3 class="text-pretty text-sm leading-snug">${esc(s.title)}</h3>
+                    <p class="mt-1.5 max-w-2xl text-pretty text-sm leading-relaxed text-[#5E6A5B]">${esc(s.why)}</p>
                   </div>
                   <a href="${esc(safeUrl(s.source.href))}" target="_blank" rel="noopener noreferrer" class="h-fit shrink-0 whitespace-nowrap text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">${esc(s.source.label)} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
                 </li>`).join('')}
@@ -725,7 +725,7 @@
             const p = r.payment;
             $('payment').innerHTML = `
               <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">How it pays its suppliers</p>
-              <p class="text-3xl leading-none tracking-tight tabular-nums">${p.avgDays ?? '—'} <span class="text-base">days on average</span></p>
+              <p class="text-xl leading-none tracking-tight tabular-nums">${p.avgDays ?? '—'} <span class="text-sm">days on average</span></p>
               <ul class="flex flex-col gap-1 text-sm text-[#5E6A5B]">
                 ${p.pctWithin30 !== null ? `<li>${esc(p.pctWithin30)}% of invoices paid within 30 days</li>` : ''}
                 ${p.pctLate !== null ? `<li>${esc(p.pctLate)}% not paid within agreed terms</li>` : ''}

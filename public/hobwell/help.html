@@ -26,7 +26,7 @@
     <script src="/hobwell/site-nav.js" defer></script>
   </head>
 
-  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-base font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-sm font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
     <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
     <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to main content
@@ -39,13 +39,13 @@
     </div>
 
     <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-xl font-medium tracking-tight text-[#263E34]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" class="mr-2 inline-block align-middle text-[#929E73]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g></svg>
           hobwell
           <span class="text-[#929E73]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-base">
+        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-sm text-[#5E6A5B] lg:flex xl:gap-5 xl:text-sm">
           <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
           <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
           <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
@@ -53,13 +53,13 @@
           <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
           <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
         </nav>
-        <a href="#contact-support" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-5 py-3 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex">
+        <a href="#contact-support" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-4 py-2 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex text-xs">
           Get in touch
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
         </a>
         <div data-account-group="" class="flex shrink-0 items-center gap-4">
-          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-base">Sign in</a>
-          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#DDE2D5]">
+          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-sm text-[#263E34] transition hover:text-[#244B3D] lg:inline xl:text-sm">Sign in</a>
+          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE2D5]">
             <i data-lucide="menu" class="h-5 w-5"></i>
           </button>
         </div>
@@ -82,8 +82,8 @@
       </nav>
     </header>
 
-    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-16 outline-none sm:px-8 lg:px-12">
-      <div class="flex flex-wrap items-center justify-between gap-4 py-7">
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-5 pb-12 outline-none sm:px-8 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-5">
         <nav aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 text-sm text-[#5E6A5B]">
             <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
@@ -94,17 +94,17 @@
         <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#5E6A5B]">Answers &amp; guidance</span>
       </div>
 
-      <section data-reveal="" aria-labelledby="page-title" class="grid items-center gap-10 border-b border-[#DDE2D5] pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+      <section data-reveal="" aria-labelledby="page-title" class="grid items-center gap-10 border-b border-[#DDE2D5] pb-10 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
         <div>
           <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Help</p>
-          <h1 id="page-title" class="mt-4 text-balance text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 id="page-title" class="mt-4 text-balance text-3xl font-normal leading-[1.05] tracking-tight sm:text-4xl lg:text-4xl">
             Help &amp; answers
           </h1>
-          <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-[#5E6A5B]">
+          <p class="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-[#5E6A5B]">
             Straight answers about work records, preparing a brief, sharing
             safely, and what to do when something can’t wait.
           </p>
-          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="#common-questions" class="inline-flex items-center gap-4 rounded-full bg-[#244B3D] px-5 py-3.5 text-white transition hover:bg-[#1B3B30]">
               Find an answer
               <i data-lucide="arrow-down" class="h-4 w-4"></i>
@@ -120,14 +120,14 @@
         </figure>
       </section>
 
-      <div class="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+      <div class="mt-9 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
         <div class="min-w-0">
           <div class="flex items-center justify-between gap-4 border-b border-[#DDE2D5]">
             <div role="tablist" aria-label="Help sections" class="relative flex gap-7">
-              <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-base text-[#263E34] transition-colors">
+              <button id="record-tab" role="tab" aria-selected="true" aria-controls="record-panel" class="relative py-4 text-sm text-[#263E34] transition-colors">
                 Common questions
               </button>
-              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-base text-[#5E6A5B] transition-colors hover:text-[#263E34]">
+              <button id="about-tab" role="tab" aria-selected="false" aria-controls="about-panel" tabindex="-1" class="relative py-4 text-sm text-[#5E6A5B] transition-colors hover:text-[#263E34]">
                 About Hobwell
               </button>
               <span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute bottom-[-1px] left-0 h-px bg-[#244B3D] transition-all duration-500 motion-reduce:transition-none"></span>
@@ -135,86 +135,86 @@
           </div>
 
           <section id="record-panel" role="tabpanel" aria-labelledby="record-tab" class="outline-none" tabindex="0">
-            <div class="pb-6 pt-8">
-              <h2 class="text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Common questions</h2>
-              <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
+            <div class="pb-5 pt-6">
+              <h2 class="text-xl font-normal leading-tight tracking-tight sm:text-2xl">Common questions</h2>
+              <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">
                 Search, or jump to a topic.
               </p>
             </div>
 
-            <div class="mb-6 flex flex-wrap gap-2" aria-label="Help topics">
-              <a href="#topic-records" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+            <div class="mb-5 flex flex-wrap gap-2" aria-label="Help topics">
+              <a href="#topic-records" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-1.5 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="file-pen-line" class="h-3.5 w-3.5"></i>
                 Work records
               </a>
-              <a href="#topic-brief" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+              <a href="#topic-brief" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-1.5 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="clipboard-list" class="h-3.5 w-3.5"></i>
                 Your brief
               </a>
-              <a href="#help-evidence" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+              <a href="#help-evidence" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-1.5 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="paperclip" class="h-3.5 w-3.5"></i>
                 Understanding evidence
               </a>
-              <a href="#help-privacy" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
+              <a href="#help-privacy" data-topic="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-3.5 py-1.5 text-sm text-[#5E6A5B] transition-colors hover:border-[#929E73] hover:text-[#244B3D]">
                 <i data-lucide="lock-keyhole" class="h-3.5 w-3.5"></i>
                 Privacy &amp; drafts
               </a>
             </div>
 
-            <div id="common-questions" class="mb-8 scroll-mt-6">
+            <div id="common-questions" class="mb-6 scroll-mt-6">
               <label for="help-search" class="mb-2 block text-sm text-[#5E6A5B]">What can we help you with?</label>
               <div class="relative">
                 <i data-lucide="search" class="pointer-events-none absolute left-4 top-4 h-5 w-5 text-[#5E6A5B]"></i>
-                <input id="help-search" type="search" autocomplete="off" placeholder="Try “evidence”, “quote” or “draft”" aria-controls="faq-list" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] py-3.5 pl-12 pr-4 text-base outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
+                <input id="help-search" type="search" autocomplete="off" placeholder="Try “evidence”, “quote” or “draft”" aria-controls="faq-list" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] py-3.5 pl-12 pr-4 text-sm outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
               </div>
               <p id="help-search-status" role="status" class="mt-2 text-xs text-[#5E6A5B]">13 answers available</p>
             </div>
 
-            <div id="faq-list" class="space-y-10">
+            <div id="faq-list" class="space-y-8">
               <section data-faq-group="" aria-labelledby="topic-records" class="scroll-mt-6">
                 <h3 id="topic-records" class="scroll-mt-6 text-xs uppercase tracking-widest text-[#5E6A5B]">Work records &amp; experiences</h3>
                 <div class="mt-3 border-t border-[#DDE2D5]">
                   <details id="help-records" open="" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       What makes a work record different?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">A work record brings together a customer’s firsthand experience, the business’s response and what happened next. Rather than reducing everything to a star rating, it keeps the details and follow-through in view. It is a record of experiences, not a recommendation or guarantee.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">A work record brings together a customer’s firsthand experience, the business’s response and what happened next. Rather than reducing everything to a star rating, it keeps the details and follow-through in view. It is a record of experiences, not a recommendation or guarantee.</p>
                   </details>
                   <details id="help-sharing" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       What should I include in my experience?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Describe the work you agreed, what actually happened and where things stand now. Keep it specific and in your own words. If something was put right, include that too. Leave out addresses, payment details and other people’s private information.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Describe the work you agreed, what actually happened and where things stand now. Keep it specific and in your own words. If something was put right, include that too. Leave out addresses, payment details and other people’s private information.</p>
                   </details>
                   <details id="help-evidence" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       What does “evidence described” mean?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">In this illustrative version, an account may describe a quote, invoice or follow-up message. It does not mean documents have been uploaded or independently verified. Open the evidence note on a record to understand exactly what is being described.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">In this illustrative version, an account may describe a quote, invoice or follow-up message. It does not mean documents have been uploaded or independently verified. Open the evidence note on a record to understand exactly what is being described.</p>
                   </details>
                   <details id="help-responses" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Can a business share its side of the story?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">A useful record leaves room for a business response, clarification and follow-up. The example records show these alongside the customer’s account, so you can understand both the experience and the response.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">A useful record leaves room for a business response, clarification and follow-up. The example records show these alongside the customer’s account, so you can understand both the experience and the response.</p>
                   </details>
                   <details id="help-resolution" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Does resolving a problem remove it from the record?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. The original experience and the resolution belong together. Showing what happened next adds important context without erasing what happened before.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">No. The original experience and the resolution belong together. Showing what happened next adds important context without erasing what happened before.</p>
                   </details>
                   <details id="help-privacy" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Is anything I write here published?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. This is an illustrative interface, not a live publishing service. Drafts stay in your current browser tab, nothing is submitted or sent, and you can download a copy of your words. <a href="/privacy" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Read the privacy notice</a>.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">No. This is an illustrative interface, not a live publishing service. Drafts stay in your current browser tab, nothing is submitted or sent, and you can download a copy of your words. <a href="/privacy" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Read the privacy notice</a>.</p>
                   </details>
                 </div>
               </section>
@@ -223,89 +223,89 @@
                 <h3 id="topic-brief" class="scroll-mt-6 text-xs uppercase tracking-widest text-[#5E6A5B]">Your brief</h3>
                 <div class="mt-3 border-t border-[#DDE2D5]">
                   <details id="help-after-brief" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       What happens after I prepare my brief?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Submit it to Hobwell. We check it within one working day, then match you with up to three checked local professionals, who send written quotes through Hobwell. Nothing is booked until you accept a quote. You can also copy or email your brief yourself. <a href="#briefs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See all six steps</a>.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Submit it to Hobwell. We check it within one working day, then match you with up to three checked local professionals, who send written quotes through Hobwell. Nothing is booked until you accept a quote. You can also copy or email your brief yourself. <a href="#briefs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See all six steps</a>.</p>
                   </details>
                   <details id="help-unknowns" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       What if I don’t know the trade or measurements?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Describe what you can see in everyday words. It’s fine not to know the trade, cause or exact measurements. Mark estimates as approximate, and never investigate something unsafe just to complete a brief.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Describe what you can see in everyday words. It’s fine not to know the trade, cause or exact measurements. Mark estimates as approximate, and never investigate something unsafe just to complete a brief.</p>
                   </details>
                   <details id="help-draft" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Can I come back to my draft?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Submit or copy your brief before leaving; there’s no saved-draft account yet.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">The brief builder keeps your draft only while its page remains open. Refreshing or leaving it can lose your work. Submit or copy your brief before leaving; there’s no saved-draft account yet.</p>
                   </details>
                   <details id="help-checking" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Does Hobwell check the professionals?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Yes. Professionals are checked before they receive any briefs: their ID, insurance, and any qualifications or registrations their trade needs, such as Gas Safe for gas work. It’s still worth asking about relevant experience, and agreeing the scope, price and timing in the written quote.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Yes. Professionals are checked before they receive any briefs: their ID, insurance, and any qualifications or registrations their trade needs, such as Gas Safe for gas work. It’s still worth asking about relevant experience, and agreeing the scope, price and timing in the written quote.</p>
                   </details>
                   <details id="help-quote" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Is a price guide the same as a quote?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">No. Any displayed range is illustrative, not live pricing or a guarantee of a fair price. Scope, location, materials, VAT and call-out charges can change the total. Ask a tradesperson for a written quote.</p>
                   </details>
                   <details id="help-fees" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       How does Hobwell make money?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Posting a brief is free for homeowners, with no booking fees. When you choose a professional’s quote, they pay Hobwell one fixed match fee, from £9 for a small job to £95 for a major one, and it’s refunded to them if you don’t reply within 7 days. Hobwell never takes a share of your job, and fees never affect who you’re matched with. Like any business cost, it may be reflected in a professional’s prices. <a href="/business#fees" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the full fee table</a>.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Posting a brief is free for homeowners, with no booking fees. When you choose a professional’s quote, they pay Hobwell one fixed match fee, from £9 for a small job to £95 for a major one, and it’s refunded to them if you don’t reply within 7 days. Hobwell never takes a share of your job, and fees never affect who you’re matched with. Like any business cost, it may be reflected in a professional’s prices. <a href="/business#fees" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the full fee table</a>.</p>
                   </details>
                   <details id="help-start-business" class="group scroll-mt-6 border-b border-[#DDE2D5] py-5">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-sm transition-colors hover:text-[#244B3D] [&amp;::-webkit-details-marker]:hidden">
                       Can Hobwell help me start or grow a business?
                       <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#5E6A5B] transition-transform group-open:rotate-45"></i>
                     </summary>
-                    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#5E6A5B]">Yes. The Hobwell team offers fixed-price support, from a £75 sounding board call to a start-up pack, monthly admin help and growth planning. Support is paid upfront before work begins, and if you’re buying as an individual you can cancel within 14 days. <a href="/business#grow" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the packages</a>.</p>
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Yes. The Hobwell team offers fixed-price support, from a £75 sounding board call to a start-up pack, monthly admin help and growth planning. Support is paid upfront before work begins, and if you’re buying as an individual you can cancel within 14 days. <a href="/business#grow" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the packages</a>.</p>
                   </details>
                 </div>
               </section>
             </div>
 
-            <p class="mt-8 flex items-start gap-2.5 text-sm leading-relaxed text-[#5E6A5B]">
+            <p class="mt-6 flex items-start gap-2.5 text-sm leading-relaxed text-[#5E6A5B]">
               <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>
               Hobwell is in preview. Live submissions, payments and publishing
               aren’t switched on yet.
             </p>
           </section>
 
-          <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-8 outline-none">
-            <h2 class="text-3xl font-normal tracking-tight sm:text-4xl">About Hobwell</h2>
-            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">
+          <section id="about-panel" role="tabpanel" aria-labelledby="about-tab" tabindex="0" hidden="" class="py-6 outline-none">
+            <h2 class="text-xl font-normal tracking-tight sm:text-2xl">About Hobwell</h2>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">
               Hobwell connects people who need a job done with checked local
               professionals, and helps people starting or growing a business.
               Every job builds a work record, so the next person starts better
               informed.
             </p>
-            <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <div class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
               <div class="border-t border-[#DDE2D5] pt-5">
-                <h3 class="text-lg font-medium">For customers</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe your job once, get matched with up to three checked professionals, compare written quotes and pay securely through Hobwell. Free to post, no booking fees.</p>
+                <h3 class="text-sm font-medium">For customers</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Describe your job once, get matched with up to three checked professionals, compare written quotes and pay securely through Hobwell. Free to post, no booking fees.</p>
               </div>
               <div class="border-t border-[#DDE2D5] pt-5">
-                <h3 class="text-lg font-medium">For businesses</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Professionals receive clear, checked briefs and pay one fixed match fee only when a customer chooses them. The Hobwell team also offers business support, paid upfront. <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">For businesses</a>.</p>
+                <h3 class="text-sm font-medium">For businesses</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Professionals receive clear, checked briefs and pay one fixed match fee only when a customer chooses them. The Hobwell team also offers business support, paid upfront. <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">For businesses</a>.</p>
               </div>
               <div class="border-t border-[#DDE2D5] pt-5">
-                <h3 class="text-lg font-medium">What Hobwell doesn’t do</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">We’re not an emergency service, and we don’t diagnose faults, inspect work or give regulated tax, legal or financial advice. The professional you choose is responsible for their work.</p>
+                <h3 class="text-sm font-medium">What Hobwell doesn’t do</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">We’re not an emergency service, and we don’t diagnose faults, inspect work or give regulated tax, legal or financial advice. The professional you choose is responsible for their work.</p>
               </div>
               <div class="border-t border-[#DDE2D5] pt-5">
-                <h3 class="text-lg font-medium">An illustrative concept</h3>
-                <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The businesses, events and evidence descriptions in this demo are examples, not verified records.</p>
+                <h3 class="text-sm font-medium">An illustrative concept</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">The businesses, events and evidence descriptions in this demo are examples, not verified records.</p>
               </div>
             </div>
           </section>
@@ -325,17 +325,17 @@
             </ul>
           </nav>
 
-          <div class="border-t border-[#DDE2D5] pt-6">
-            <h2 class="text-xl font-normal tracking-tight">Your experience adds context.</h2>
+          <div class="border-t border-[#DDE2D5] pt-5">
+            <h2 class="text-base font-normal tracking-tight">Your experience adds context.</h2>
             <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A kept promise. A problem put right. Tell the next person what happened.</p>
-            <a href="/?add=1" class="mt-5 flex w-full items-center justify-between rounded-xl bg-[#244B3D] px-4 py-3.5 text-base text-white transition hover:bg-[#1B3B30]">
+            <a href="/?add=1" class="mt-5 flex w-full items-center justify-between rounded-xl bg-[#244B3D] px-4 py-3.5 text-sm text-white transition hover:bg-[#1B3B30]">
               Add your experience
               <i data-lucide="plus" class="h-4 w-4"></i>
             </a>
           </div>
 
-          <div class="border-t border-[#DDE2D5] pt-6">
-            <h2 class="text-base font-normal">Fairness is part of the record.</h2>
+          <div class="border-t border-[#DDE2D5] pt-5">
+            <h2 class="text-sm font-normal">Fairness is part of the record.</h2>
             <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A useful record leaves room for context, a business response, and what happened next.</p>
             <button id="fairness-button" class="mt-3 inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">
               How records should work
@@ -345,136 +345,136 @@
         </aside>
       </div>
 
-      <section id="briefs" data-reveal="" aria-labelledby="briefs-title" class="mt-20 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
+      <section id="briefs" data-reveal="" aria-labelledby="briefs-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-9">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h2 id="briefs-title" class="text-3xl font-normal tracking-tight sm:text-4xl">How briefs work</h2>
+          <h2 id="briefs-title" class="text-xl font-normal tracking-tight sm:text-2xl">How briefs work</h2>
           <a href="/brief" class="inline-flex items-center gap-2 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">
             Start your brief
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
         </div>
-        <ol class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ol class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 1</span>
-            <h3 class="mt-2 text-lg font-normal">Submit your brief</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe the job in your own words. You get a reference number and a confirmation email.</p>
+            <h3 class="mt-2 text-sm font-normal">Submit your brief</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Describe the job in your own words. You get a reference number and a confirmation email.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 2</span>
-            <h3 class="mt-2 text-lg font-normal">Hobwell checks it</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Within one working day, we check it’s safe and complete, and ask if anything’s missing.</p>
+            <h3 class="mt-2 text-sm font-normal">Hobwell checks it</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Within one working day, we check it’s safe and complete, and ask if anything’s missing.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 3</span>
-            <h3 class="mt-2 text-lg font-normal">We match you</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Up to three checked local professionals see your brief, without your contact details.</p>
+            <h3 class="mt-2 text-sm font-normal">We match you</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Up to three checked local professionals see your brief, without your contact details.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 4</span>
-            <h3 class="mt-2 text-lg font-normal">Compare quotes</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Written quotes arrive through Hobwell, each with the company’s check beside it. Choose one, or none. Your number is only shared with the one you choose.</p>
+            <h3 class="mt-2 text-sm font-normal">Compare quotes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Written quotes arrive through Hobwell, each with the company’s check beside it. Choose one, or none. Your number is only shared with the one you choose.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 5</span>
-            <h3 class="mt-2 text-lg font-normal">Book and pay securely</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">A £10 deposit when you accept, which counts towards the job. Your payment is held until the work is done.</p>
+            <h3 class="mt-2 text-sm font-normal">Book and pay securely</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">A £10 deposit when you accept, which counts towards the job. Your payment is held until the work is done.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
             <span class="text-sm text-[#5E6A5B]">Step 6</span>
-            <h3 class="mt-2 text-lg font-normal">Confirm and record</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Confirm the work is complete, the professional is paid, and you can add it to their work record.</p>
+            <h3 class="mt-2 text-sm font-normal">Confirm and record</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Confirm the work is complete, the professional is paid, and you can add it to their work record.</p>
           </li>
         </ol>
-        <p class="mt-8 max-w-3xl text-base leading-relaxed text-[#5E6A5B]">
+        <p class="mt-6 max-w-3xl text-sm leading-relaxed text-[#5E6A5B]">
           If nobody suitable is available, you’ll hear within three working
           days, and you won’t pay anything.
         </p>
-        <div class="mt-8 max-w-3xl border-t border-[#DDE2D5] pt-6">
-          <h3 class="text-lg font-normal">Writing a useful brief</h3>
-          <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Say what the problem is, where it is and when you noticed it. Add approximate measurements, materials, timing and access notes. A postcode is enough location to start. Never remove covers, touch wiring or investigate a hazard for a better description.</p>
+        <div class="mt-6 max-w-3xl border-t border-[#DDE2D5] pt-5">
+          <h3 class="text-sm font-normal">Writing a useful brief</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Say what the problem is, where it is and when you noticed it. Add approximate measurements, materials, timing and access notes. A postcode is enough location to start. Never remove covers, touch wiring or investigate a hazard for a better description.</p>
         </div>
       </section>
 
-      <section id="sharing" data-reveal="" aria-labelledby="sharing-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
-        <h2 id="sharing-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing your brief safely</h2>
-        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Share the job, not your whole life, whether you submit your brief to Hobwell or send it yourself.</p>
-        <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <section id="sharing" data-reveal="" aria-labelledby="sharing-title" class="mt-12 scroll-mt-8 border-t border-[#DDE2D5] pt-9">
+        <h2 id="sharing-title" class="text-xl font-normal tracking-tight sm:text-2xl">Sharing your brief safely</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Share the job, not your whole life, whether you submit your brief to Hobwell or send it yourself.</p>
+        <div class="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
           <div>
-            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="check" class="h-4 w-4 text-[#244B3D]"></i>Keep the useful details</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The work you want done, an approximate location, rough measurements and preferred timing. Say when something is uncertain, and whether materials or waste removal should be included.</p>
+            <h3 class="flex items-center gap-2 text-sm font-normal"><i data-lucide="check" class="h-4 w-4 text-[#244B3D]"></i>Keep the useful details</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">The work you want done, an approximate location, rough measurements and preferred timing. Say when something is uncertain, and whether materials or waste removal should be included.</p>
           </div>
           <div>
-            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="x" class="h-4 w-4 text-[#244B3D]"></i>Leave sensitive details out</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Door or alarm codes, payment details, identity documents, health information, or times your home will be empty. Check photos for faces, documents and location data first.</p>
+            <h3 class="flex items-center gap-2 text-sm font-normal"><i data-lucide="x" class="h-4 w-4 text-[#244B3D]"></i>Leave sensitive details out</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Door or alarm codes, payment details, identity documents, health information, or times your home will be empty. Check photos for faces, documents and location data first.</p>
           </div>
           <div>
-            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="eye" class="h-4 w-4 text-[#244B3D]"></i>Check before you send</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Read the whole brief and confirm the recipient. Once sent, that copy is handled by your messaging provider and the person receiving it.</p>
+            <h3 class="flex items-center gap-2 text-sm font-normal"><i data-lucide="eye" class="h-4 w-4 text-[#244B3D]"></i>Check before you send</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Read the whole brief and confirm the recipient. Once sent, that copy is handled by your messaging provider and the person receiving it.</p>
           </div>
           <div>
-            <h3 class="flex items-center gap-2 text-lg font-normal"><i data-lucide="handshake" class="h-4 w-4 text-[#244B3D]"></i>Agree the details directly</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Ask for a written scope and quote, including materials, VAT and any call-out charge. Never feel pressured to pay or decide immediately.</p>
+            <h3 class="flex items-center gap-2 text-sm font-normal"><i data-lucide="handshake" class="h-4 w-4 text-[#244B3D]"></i>Agree the details directly</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Ask for a written scope and quote, including materials, VAT and any call-out charge. Never feel pressured to pay or decide immediately.</p>
           </div>
         </div>
       </section>
 
-      <section id="how-it-works" data-reveal="" aria-labelledby="experience-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
-        <h2 id="experience-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Sharing an experience</h2>
-        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Honest, specific and in your own words. Three questions are a useful place to start.</p>
-        <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+      <section id="how-it-works" data-reveal="" aria-labelledby="experience-title" class="mt-12 scroll-mt-8 border-t border-[#DDE2D5] pt-9">
+        <h2 id="experience-title" class="text-xl font-normal tracking-tight sm:text-2xl">Sharing an experience</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Honest, specific and in your own words. Three questions are a useful place to start.</p>
+        <ol class="mt-6 grid gap-8 sm:grid-cols-3">
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
-            <h3 class="text-lg font-normal">What did you agree?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The job, the expectations and the details that mattered to you.</p>
+            <h3 class="text-sm font-normal">What did you agree?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">The job, the expectations and the details that mattered to you.</p>
             <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “We agreed on…” and include the scope, timing or price.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
-            <h3 class="text-lg font-normal">What actually happened?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Describe what you experienced rather than guessing why.</p>
+            <h3 class="text-sm font-normal">What actually happened?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Describe what you experienced rather than guessing why.</p>
             <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “What stood out was…” and pick one specific moment.</p>
           </li>
           <li data-step="" class="border-t border-[#DDE2D5] pt-5">
-            <h3 class="text-lg font-normal">Where do things stand?</h3>
-            <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">The response and resolution belong in the story, too.</p>
+            <h3 class="text-sm font-normal">Where do things stand?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">The response and resolution belong in the story, too.</p>
             <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="text-[#263E34]">Try:</span> “Since then…” and say what was put right, or what is still open.</p>
           </li>
         </ol>
-        <a href="/?add=1" class="mt-8 inline-flex items-center gap-4 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9]">
+        <a href="/?add=1" class="mt-6 inline-flex items-center gap-4 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition-colors hover:border-[#929E73] hover:bg-[#F0F3E9]">
           Put your experience into words
           <i data-lucide="arrow-right" class="h-4 w-4"></i>
         </a>
       </section>
 
-      <section id="urgent" data-reveal="" aria-labelledby="urgent-title" class="mt-16 scroll-mt-8 border-t border-[#DDE2D5] pt-12">
-        <h2 id="urgent-title" class="text-3xl font-normal tracking-tight sm:text-4xl">Something can’t wait?</h2>
-        <p class="mt-3 max-w-2xl text-lg leading-relaxed text-[#5E6A5B]">Safety comes before a job brief. Don’t wait for a reply from Hobwell.</p>
-        <div class="mt-8 grid gap-10 lg:grid-cols-[22rem_minmax(0,1fr)]">
+      <section id="urgent" data-reveal="" aria-labelledby="urgent-title" class="mt-12 scroll-mt-8 border-t border-[#DDE2D5] pt-9">
+        <h2 id="urgent-title" class="text-xl font-normal tracking-tight sm:text-2xl">Something can’t wait?</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#5E6A5B]">Safety comes before a job brief. Don’t wait for a reply from Hobwell.</p>
+        <div class="mt-6 grid gap-10 lg:grid-cols-[22rem_minmax(0,1fr)]">
           <div class="rounded-2xl bg-[#FAF0DF] p-6 text-[#5C4A2E]">
-            <h3 class="flex items-center gap-2 text-xl font-medium"><i data-lucide="triangle-alert" class="h-5 w-5"></i>Immediate danger? Call 999.</h3>
-            <p class="mt-2 text-base leading-relaxed">If there is a fire, get everyone out, stay out and call from a safe place.</p>
+            <h3 class="flex items-center gap-2 text-base font-medium"><i data-lucide="triangle-alert" class="h-5 w-5"></i>Immediate danger? Call 999.</h3>
+            <p class="mt-2 text-sm leading-relaxed">If there is a fire, get everyone out, stay out and call from a safe place.</p>
             <a href="tel:999" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#263E34] px-5 py-3 text-sm text-[#FFFFFF]"><i data-lucide="phone" class="h-4 w-4"></i>Call 999</a>
           </div>
           <div class="grid gap-8 sm:grid-cols-3">
             <div class="border-t border-[#DDE2D5] pt-5">
-              <h3 class="text-lg font-normal">Smell gas?</h3>
-              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Don’t use flames, switches or a phone inside. Open windows if safe, leave, and call <a href="tel:0800111999" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 111 999</a> from outside. In Northern Ireland, call <a href="tel:0800002001" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 002 001</a>.</p>
+              <h3 class="text-sm font-normal">Smell gas?</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Don’t use flames, switches or a phone inside. Open windows if safe, leave, and call <a href="tel:0800111999" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 111 999</a> from outside. In Northern Ireland, call <a href="tel:0800002001" class="whitespace-nowrap text-[#244B3D] underline underline-offset-4">0800 002 001</a>.</p>
             </div>
             <div class="border-t border-[#DDE2D5] pt-5">
-              <h3 class="text-lg font-normal">Sparks, smoke or burning?</h3>
-              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Keep away from the source and don’t touch damaged equipment. If there is smoke or fire, leave and call 999. Never use water on an electrical fire.</p>
+              <h3 class="text-sm font-normal">Sparks, smoke or burning?</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Keep away from the source and don’t touch damaged equipment. If there is smoke or fire, leave and call 999. Never use water on an electrical fire.</p>
             </div>
             <div class="border-t border-[#DDE2D5] pt-5">
-              <h3 class="text-lg font-normal">Water pouring out?</h3>
-              <p class="mt-2 text-base leading-relaxed text-[#5E6A5B]">Turn off the stopcock only if it’s safe to reach. Keep away from wet electrics and contact an emergency plumber.</p>
+              <h3 class="text-sm font-normal">Water pouring out?</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Turn off the stopcock only if it’s safe to reach. Keep away from wet electrics and contact an emergency plumber.</p>
             </div>
           </div>
         </div>
-        <p class="mt-6 text-sm text-[#5E6A5B]">UK guidance only. Elsewhere, use your local emergency number.</p>
+        <p class="mt-5 text-sm text-[#5E6A5B]">UK guidance only. Elsewhere, use your local emergency number.</p>
       </section>
 
-      <section id="contact-support" data-reveal="" aria-labelledby="support-title" class="mt-16 scroll-mt-8 rounded-2xl bg-[#244B3D] p-7 sm:p-9 lg:p-12">
+      <section id="contact-support" data-reveal="" aria-labelledby="support-title" class="mt-12 scroll-mt-8 rounded-2xl bg-[#244B3D] p-7 sm:p-9 lg:p-12">
         <p class="text-xs uppercase tracking-widest text-[#EEF1DF]">Still need a hand?</p>
-        <h2 id="support-title" class="mt-2 text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-4xl">Still have a question?</h2>
-        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#EEF1DF]">
+        <h2 id="support-title" class="mt-2 text-xl font-normal tracking-tight text-[#FAF9F6] sm:text-2xl">Still have a question?</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#EEF1DF]">
           Tell us what you were trying to do and where you got stuck, then
           send it on WhatsApp or by email. A real person replies within 2
           working hours, Mon–Sat, 8am–6pm. Please leave out payment details.
@@ -484,8 +484,8 @@
           · <a href="mailto:hello@hobwell.co.uk" class="text-[#FFFFFF] underline underline-offset-4">hello@hobwell.co.uk</a>
           · <a href="/contact" class="text-[#FFFFFF] underline underline-offset-4">All contact options</a>
         </p>
-        <label for="support-question" class="mb-2 mt-6 block text-sm text-[#FAF9F6]">Your question</label>
-        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" aria-describedby="support-character-count" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-base text-[#263E34] outline-none placeholder:text-[#5E6A5B] focus:ring-2 focus:ring-[#929E73]"></textarea>
+        <label for="support-question" class="mb-2 mt-5 block text-sm text-[#FAF9F6]">Your question</label>
+        <textarea id="support-question" rows="3" maxlength="2000" placeholder="I’m looking for help with…" aria-describedby="support-character-count" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-sm text-[#263E34] outline-none placeholder:text-[#5E6A5B] focus:ring-2 focus:ring-[#929E73]"></textarea>
         <p id="support-character-count" class="mt-2 text-right text-xs tabular-nums text-[#EEF1DF]">0 / 2,000 characters</p>
         <div class="mt-5 flex flex-wrap items-center gap-4">
           <button id="send-whatsapp" type="button" class="inline-flex items-center gap-3 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]">
@@ -506,8 +506,8 @@
     </main>
 
     <footer class="border-t border-[#DDE2D5]">
-      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-3xl font-medium tracking-tight text-[#263E34]">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-6 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href="/" aria-label="Hobwell home" class="whitespace-nowrap font-['Manrope'] text-xl font-medium tracking-tight text-[#263E34]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" class="mr-2 inline-block align-middle text-[#929E73]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g></svg>
           hobwell
           <span class="text-[#929E73]">.</span>
@@ -538,22 +538,22 @@
 
     <dialog id="fairness-dialog" aria-labelledby="fairness-title" class="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-6 text-[#263E34] shadow-2xl backdrop:bg-[#1B3B30]/50 backdrop:backdrop-blur-sm sm:p-8">
       <div class="flex items-start justify-between gap-4">
-        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E6A5B]">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F0F3E9] text-[#5E6A5B]">
           <i data-lucide="shield-check" class="h-6 w-6"></i>
         </span>
         <button id="close-fairness" aria-label="Close" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDE2D5] hover:bg-[#F0F3E9]">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <h2 id="fairness-title" class="mt-5 text-3xl font-normal tracking-tight">
+      <h2 id="fairness-title" class="mt-5 text-xl font-normal tracking-tight">
         Room for the whole story.
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-[#5E6A5B]">
+      <p class="mt-4 text-sm leading-relaxed text-[#5E6A5B]">
         A useful work record should distinguish firsthand accounts, supporting
         information, and business responses. A resolution adds context; it
         should not erase the original experience.
       </p>
-      <ul class="mt-5 space-y-4 text-base leading-relaxed text-[#5E6A5B]">
+      <ul class="mt-5 space-y-4 text-sm leading-relaxed text-[#5E6A5B]">
         <li class="flex gap-3">
           <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#5E6A5B]"></i>
           Describe your own experience honestly and specifically.
@@ -567,7 +567,7 @@
           Protect personal information and avoid unsupported allegations.
         </li>
       </ul>
-      <p class="mt-6 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#5E6A5B]">
+      <p class="mt-5 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#5E6A5B]">
         This is an illustrative interface, not a live publishing or
         dispute-resolution service.
       </p>
