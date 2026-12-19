@@ -141,6 +141,7 @@ export async function companyContextHtml(r: PublicReport) {
             <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
               <a href="/brief" class="${button}">Get 3 blind quotes from checked professionals</a>
               ${claim}
+              <a href="/tools/company-watch?number=${encodeURIComponent(r.number)}" class="${link} text-sm">Get an email if its status changes</a>
               ${correction}
             </div>
           </section>`

@@ -1,5 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import { siteOrigin } from '@/lib/check/public-report'
+import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { checkCompanies } from '@/lib/company-watch'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
 import { retryUnmatched, sendFollowUps } from '@/lib/matching'
@@ -24,5 +25,6 @@ export async function GET(req: Request) {
   // After rematching, so only jobs still waiting are counted.
   const staffDemand = await sendStaffDemand(link)
   const jobAlerts = await sendJobAlerts(link)
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts }, { headers: { 'Cache-Control': 'no-store' } })
+  const companyAlerts = await checkCompanyAlerts(link)
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts }, { headers: { 'Cache-Control': 'no-store' } })
 }
