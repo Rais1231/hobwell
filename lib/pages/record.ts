@@ -163,23 +163,6 @@ export async function recordPage(trade: OpenTrade | null, origin: string, id: st
   return renderPage(template, meta, recordBody(trade))
 }
 
-const xml = (value: string) => value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[ch] as string)
-const clip = (value: string, max: number) => (value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value)
-
-/** The badge a business can put on its website, linking to its record. Plain SVG so it works anywhere an image does. */
-export function badgeSvg(trade: OpenTrade) {
-  const name = xml(clip(trade.businessName, 30))
-  const line = xml(trade.trackRecord.wentAhead ? `ID & insurance checked · ${trade.trackRecord.wentAhead} jobs went ahead` : 'ID & insurance checked')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="88" viewBox="0 0 320 88" role="img" aria-label="${xml(`${trade.businessName}: checked on Hobwell`)}">
-  <rect x="0.5" y="0.5" width="319" height="87" rx="14" fill="#FFFEFB" stroke="#DDE2D5"/>
-  <rect x="14" y="20" width="48" height="48" rx="12" fill="#244B3D"/>
-  <g transform="translate(26 32) scale(1)" fill="none" stroke="#EEF1DF" stroke-linecap="round" stroke-width="1.6"><path d="M7.71175 3.86711L6.32691 4.69205C4.02619 6.06258 2.87583 6.74785 2.33537 7.87519C1.79491 9.00253 1.98463 10.3211 2.36407 12.9581L2.64284 14.8955C3.13025 18.2829 3.37396 19.9766 4.54903 20.9884C5.72409 22.0002 7.44737 22.0002 10.8939 22.0002H13.1061C16.5526 22.0002 18.2759 22.0002 19.451 20.9884C20.626 19.9766 20.8697 18.2829 21.3572 14.8955L21.6359 12.9581C22.0154 10.3211 22.2051 9.00253 21.6646 7.87519C21.1242 6.74785 19.9738 6.06258 17.6731 4.69205L16.2882 3.86711C14.199 2.62253 13.1543 2.00024 12 2.00024C10.8457 2.00024 9.80104 2.62253 7.71175 3.86711Z"/><path d="M15 18H9"/></g>
-  <text x="76" y="32" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" letter-spacing="1.4" fill="#5E6A5B">CHECKED ON HOBWELL</text>
-  <text x="76" y="52" font-family="'Manrope', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#263E34">${name}</text>
-  <text x="76" y="69" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5E6A5B">${line}</text>
-</svg>`
-}
-
 /** A QR code that opens the record, for vans, invoices and business cards. */
 export function qrSvg(url: string) {
   return QRCode.toString(url, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#1B3B30', light: '#FFFFFF' } })

@@ -346,10 +346,16 @@
               </div>
               <div>
                 <p class="text-sm text-[#5E6A5B]">Badge for your website</p>
-                <img id="record-badge" alt="" width="320" height="88" class="mt-2 h-auto max-w-full">
+                <img id="record-badge" alt="" width="360" height="104" class="mt-2 h-auto max-w-full">
+                <p class="mt-2 text-xs leading-relaxed text-[#5E6A5B]">It updates itself: your Companies House status and years trading, your checks, and jobs that went ahead or were confirmed done as quoted.</p>
                 <label for="record-embed" class="mt-4 block text-sm text-[#5E6A5B]">Paste this code into your website to show the badge</label>
                 <textarea id="record-embed" readonly="" rows="3" class="mt-1.5 w-full resize-none rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 font-mono text-xs leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
                 <button type="button" data-copy="record-embed" class="mt-2 inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="code" class="h-4 w-4"></i>Copy badge code</button>
+                <div id="record-email" hidden="">
+                  <label for="record-email-embed" class="mt-4 block text-sm text-[#5E6A5B]">For your email signature (an image version email apps can show)</label>
+                  <textarea id="record-email-embed" readonly="" rows="3" class="mt-1.5 w-full resize-none rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 font-mono text-xs leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
+                  <button type="button" data-copy="record-email-embed" class="mt-2 inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="mail" class="h-4 w-4"></i>Copy signature code</button>
+                </div>
               </div>
             </div>
             <div class="flex flex-col items-start gap-2">
@@ -589,12 +595,16 @@
               : 'Turn on “List me in the open directory” in Your data below to make your record public. You can turn it off again at any time.';
             return;
           }
-          const badge = `${record.url}/badge`;
+          // Limited companies get the badge by company number (and a PNG for email); sole traders the record badge.
+          const badge = record.badge?.svg || `${record.url}/badge`;
+          const alt = `${esc(account.businessName)}: checked on Hobwell`;
           $('record-link').value = record.url;
           $('record-open').href = record.url;
           $('record-badge').src = badge;
           $('record-badge').alt = `${account.businessName}: checked on Hobwell`;
-          $('record-embed').value = `<a href="${record.url}"><img src="${badge}" alt="${esc(account.businessName)}: checked on Hobwell" width="320" height="88"></a>`;
+          $('record-embed').value = `<a href="${record.url}"><img src="${badge}" alt="${alt}" width="360" height="104"></a>`;
+          $('record-email').hidden = !record.badge?.png;
+          if (record.badge?.png) $('record-email-embed').value = `<a href="${record.url}"><img src="${record.badge.png}" alt="${alt}" width="360" height="104" style="border:0"></a>`;
           $('record-qr').src = `${record.url}/qr`;
           $('record-qr-download').href = `${record.url}/qr?download=1`;
         }
