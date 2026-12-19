@@ -81,6 +81,7 @@ export async function checkFromParams(params: URLSearchParams): Promise<QuoteChe
   const questions = ['Does the price include parts, labour and VAT?', 'Is there a call-out, minimum or disposal charge?', 'How long is the work guaranteed for, and is that in writing?', 'When can you start, and how long will it take?']
   if (job.trade === 'heating') questions.push('Can I see your Gas Safe ID card? (Required for any work on a gas boiler.)')
   if (job.trade === 'electrical') questions.push('Are you registered with a scheme such as NICEIC or NAPIT, and will I get a certificate?')
+  if (job.trade === 'glazing') questions.push('Are you FENSA or CERTASS registered, so I get a certificate for replacement windows and doors?')
   if (p > high) questions.unshift('Could you itemise the quote so I can see what’s driving the price?')
   if (p < low * 0.7) questions.unshift('Is anything not included that might be added later?')
 

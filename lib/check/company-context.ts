@@ -44,6 +44,7 @@ const PRICE_TRADES: Record<string, string[]> = {
   '43210': ['electrical'],
   '43220': ['plumbing', 'heating'],
   '43320': ['handyman'],
+  '43342': ['glazing'],
   '43910': ['roofing', 'outside'],
   '81300': ['outside'],
 }
@@ -111,7 +112,7 @@ export async function companyContextHtml(r: PublicReport) {
       guidance = `
             <h3 class="mt-6 text-base font-normal tracking-tight">Typical UK prices for ${escapeHtml(primary!.what)}</h3>
             <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]">
-              ${rows.map(row => `<li class="flex items-baseline justify-between gap-4 py-2.5 text-[15px]"><span>${escapeHtml(row.job)}</span><span class="shrink-0 tabular-nums text-[#263E34]">£${row.low}–£${row.high}</span></li>`).join('')}
+              ${rows.map(row => `<li class="flex items-baseline justify-between gap-4 py-2.5 text-[15px]"><span>${escapeHtml(row.job)}</span><span class="shrink-0 tabular-nums text-[#263E34]">£${row.low.toLocaleString('en-GB')}–£${row.high.toLocaleString('en-GB')}</span></li>`).join('')}
             </ul>
             <p class="mt-2 text-sm text-[#5E6A5B]">Single visit, standard parts, from published UK trade price guides. Prices in your area can differ. Got a quote already? <a href="/tools#tool-quote" class="${link}">Check if it’s fair</a>.</p>`
     }
