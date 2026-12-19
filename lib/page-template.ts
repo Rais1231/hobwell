@@ -27,14 +27,17 @@ export const safeJson = (value: unknown) =>
 function setMeta(html: string, attr: 'name' | 'property', key: string, value: string) {
   const tag = `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
   const pattern = new RegExp(`<meta ${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" content="[^"]*">`)
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
+  return pattern.test(html) ? html.replace(pattern, () => tag) : html.replace('</head>', () => `    ${tag}\n  </head>`)
 }
+
+// Every replacement that inserts page text uses a function, so "$&", "$'" and the like in a business name are
+// inserted literally instead of being read as replacement patterns.
 
 export type PageMeta = { title: string; description: string; url: string; image?: string; noindex?: boolean; jsonLd?: unknown[] }
 
 /** Fills the title, description, share card and canonical link, then swaps the <!--CONTENT--> marker for the body. */
 export function renderPage(template: string, meta: PageMeta, body: string) {
-  let out = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
+  let out = template.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(meta.title)}</title>`)
   out = setMeta(out, 'name', 'description', meta.description)
   out = setMeta(out, 'property', 'og:title', meta.title)
   out = setMeta(out, 'property', 'og:description', meta.description)
@@ -48,10 +51,10 @@ export function renderPage(template: string, meta: PageMeta, body: string) {
   out = setMeta(out, 'property', 'og:image:alt', meta.title)
   if (meta.noindex) out = setMeta(out, 'name', 'robots', 'noindex')
   const canonical = `<link rel="canonical" href="${escapeHtml(meta.url)}">`
-  out = /<link rel="canonical" href="[^"]*">/.test(out) ? out.replace(/<link rel="canonical" href="[^"]*">/, canonical) : out.replace('</head>', `    ${canonical}\n  </head>`)
+  out = /<link rel="canonical" href="[^"]*">/.test(out) ? out.replace(/<link rel="canonical" href="[^"]*">/, () => canonical) : out.replace('</head>', () => `    ${canonical}\n  </head>`)
   const ld = (meta.jsonLd ?? []).map(item => `    <script type="application/ld+json">${safeJson(item)}</script>\n`).join('')
-  if (ld) out = out.replace('</head>', `${ld}  </head>`)
-  return out.replace('<!--CONTENT-->', body)
+  if (ld) out = out.replace('</head>', () => `${ld}  </head>`)
+  return out.replace('<!--CONTENT-->', () => body)
 }
 
 export const htmlResponse = (html: string, status = 200, cache = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400') =>

@@ -367,11 +367,16 @@ export async function reportNoReply(tradeUserId: string, matchId: number) {
     )
     .returning()
   if (!claimed) return fail('not-eligible')
+  // If there's nothing to refund, or the refund fails, the report is undone so the job's outcome isn't recorded wrongly.
+  const undo = () => db.update(briefMatch).set({ noReplyReportedAt: null, outcome: null, outcomeAt: null }).where(eq(briefMatch.id, matchId))
   const [fee] = await db.select().from(matchFee).where(and(eq(matchFee.matchRef, `match:${matchId}`), eq(matchFee.userId, tradeUserId))).limit(1)
-  if (!fee) return fail('no-fee')
+  if (!fee) {
+    await undo()
+    return fail('no-fee')
+  }
   const refund = await refundMatchFee(tradeUserId, fee.id)
   if (!refund.ok) {
-    await db.update(briefMatch).set({ noReplyReportedAt: null, outcome: null, outcomeAt: null }).where(eq(briefMatch.id, matchId))
+    await undo()
     return fail(refund.reason)
   }
   return { ok: true as const, value: true }
