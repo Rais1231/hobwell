@@ -696,7 +696,11 @@
             $('rescue').hidden = false;
           }
           // Someone checking a trade company is usually weighing up a quote, so offer competing ones.
-          $('compare').hidden = !(r.trade && !r.ceased);
+          // Indexed companies get an "About this company" section, built and escaped on the server. It's already
+          // in the HTML for full page loads; when the report arrived later in the response, add it here.
+          if (typeof r.contextHtml === 'string' && !$('company-context')) $('compare').insertAdjacentHTML('beforebegin', r.contextHtml);
+          // That section carries its own quotes button, so the separate box only shows without it.
+          $('compare').hidden = !(r.trade && !r.ceased) || Boolean($('company-context'));
 
           const style = BAND_STYLE[r.band] || BAND_STYLE.ask;
           $('verdict').className = `rounded-2xl p-5 sm:p-6 ${style.panel}`;

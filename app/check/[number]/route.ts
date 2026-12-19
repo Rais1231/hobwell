@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { normaliseNumber } from '@/lib/check/companies-house'
+import { companyContextHtml } from '@/lib/check/company-context'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
-import { buildReport } from '@/lib/check/report'
+import { buildReport, type Report } from '@/lib/check/report'
 import { clientIp, limited } from '@/lib/rate-limit'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
@@ -43,8 +44,18 @@ const withCanonical = (html: string, url: string) => {
   return /<link rel="canonical" href="[^"]*">/.test(html) ? html.replace(/<link rel="canonical" href="[^"]*">/, () => tag) : html.replace('</head>', () => `    ${tag}\n  </head>`)
 }
 
-/** Indexed when the company is in a sector Hobwell serves, or a business on Hobwell has claimed it. */
-const isIndexed = (r: PublicReport) => r.indexedSector || Boolean(r.hobwellRecord)
+/**
+ * Indexed only for the curated set (active, in a sector Hobwell serves, registered in a covered area), or a
+ * company a checked business on Hobwell has claimed, while it's still trading. Everything else: noindex, follow.
+ * The sitemap lists exactly the same set (app/sitemap.ts), so it never points at a noindex page.
+ */
+const isIndexed = (r: PublicReport) => r.curated || (Boolean(r.hobwellRecord) && r.trading)
+
+/** The full report for one company, with its "About this company" section if the page is indexed. */
+async function fullReport(number: string, report: Report) {
+  const r = await withRecord(publicReport(number, report))
+  return isIndexed(r) ? { ...r, contextHtml: await companyContextHtml(r) } : r
+}
 
 function render(html: string, origin: string, r: PublicReport) {
   const name = niceName(r.name)
@@ -65,8 +76,10 @@ function render(html: string, origin: string, r: PublicReport) {
   out = setMeta(out, 'name', 'twitter:image', image)
   out = setMeta(out, 'property', 'og:image:alt', `${name}: ${r.label}`)
   out = withCanonical(out, url)
-  // Open to everyone who searches for it, but only indexed for the sectors Hobwell serves (links still followed).
-  if (!isIndexed(r)) out = setMeta(out, 'name', 'robots', 'noindex, follow')
+  // Open to everyone who searches for it, but only the curated set is indexed (links are still followed).
+  out = setMeta(out, 'name', 'robots', isIndexed(r) ? 'index, follow' : 'noindex, follow')
+  // In the HTML itself, so search engines read it without running the page's script.
+  if (r.contextHtml) out = out.replace('<section id="compare"', () => `${r.contextHtml}\n          <section id="compare"`)
 
   const breadcrumbs = {
     '@context': 'https://schema.org',
@@ -106,6 +119,9 @@ function loadingPage(html: string, origin: string, number: string) {
   let out = html.replace(/<title>[^<]*<\/title>/, () => `<title>Company ${escapeHtml(number)}: company check — Hobwell</title>`)
   out = withCanonical(out, url)
   out = setMeta(out, 'property', 'og:url', url)
+  // Only people get this early version (crawlers always wait for the full page), so a crawler that slips
+  // past CRAWLER must not index it before knowing whether the company is curated.
+  out = setMeta(out, 'name', 'robots', 'noindex, follow')
   out = out
     .replace('<div id="search-view">', '<div id="search-view" hidden="">')
     .replace('<div id="report-view" hidden="">', '<div id="report-view">')
@@ -122,7 +138,7 @@ function streamPage(html: string, origin: string, number: string, reportPromise:
       let payload: unknown
       try {
         const result = await reportPromise
-        payload = result.ok ? await withRecord(publicReport(number, result.report)) : { error: result.reason, number }
+        payload = result.ok ? await fullReport(number, result.report) : { error: result.reason, number }
       } catch {
         payload = { error: 'failed', number }
       }
@@ -161,7 +177,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
     return new Response(noIndex(html), { status, headers: { ...headers, 'Cache-Control': status === 404 ? 'public, max-age=300' : 'no-store' } })
   }
 
-  const report = await withRecord(publicReport(number, result.report))
+  const report = await fullReport(number, result.report)
   const page = render(html, siteOrigin(req), report)
   return new Response(page, {
     status: 200,

@@ -32,9 +32,3 @@ export function standingFrom(profile: CompanyProfile | null): Standing {
 // SIC codes for the trades Hobwell covers: construction (41–43), cleaning (812) and landscaping (813).
 const TRADE_SIC = /^(41|42|43|812|813)/
 export const isTradeCompany = (sic: string[] = []) => sic.some(code => TRADE_SIC.test(code))
-
-// Company pages open for every UK limited company, but search engines are only asked to index the sectors Hobwell
-// serves: the trades above, accountants (69201–69203), and web and software developers (62012 software, 62020 IT
-// consultancy, 62090 other IT, 63110 hosting, 63120 web portals, 74100 design).
-const INDEXED_SIC = new Set(['69201', '69202', '69203', '62012', '62020', '62090', '63110', '63120', '74100'])
-export const isIndexedSector = (sic: string[] = []) => isTradeCompany(sic) || sic.some(code => INDEXED_SIC.has(code))

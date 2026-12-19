@@ -1,7 +1,8 @@
 import 'server-only'
 import { recordIdForCompany } from '@/lib/open-standard'
 import { STATUS_LABEL } from './companies-house'
-import { isIndexedSector, isTradeCompany, standingFrom } from './standing'
+import { isCurated } from './local-companies'
+import { isTradeCompany, standingFrom } from './standing'
 import { questionsFor } from './questions'
 import type { Report } from './report'
 import { scan } from './scan'
@@ -45,8 +46,14 @@ export function publicReport(number: string, r: Report) {
     // The wording is the register's own ("is in liquidation"), never Hobwell's judgement.
     ceased: isTradeCompany(p.sic_codes) && standing.blocked ? standing.reason : null,
     trade: isTradeCompany(p.sic_codes),
-    // Whether search engines should index this page. Companies with a Hobwell record are indexed too (see render).
-    indexedSector: isIndexedSector(p.sic_codes),
+    // Still trading by the register's own terms (not closed, insolvent or being struck off).
+    trading: active && !standing.blocked,
+    sic: p.sic_codes ?? [],
+    // In the curated set search engines are asked to index (lib/check/local-companies.ts). Companies with a
+    // Hobwell record are indexed too; see isIndexed in app/check/[number]/route.ts.
+    curated: isCurated(p),
+    // Filled in by withContext for indexed pages: the server-built "About this company" section.
+    contextHtml: null as string | null,
     // Filled in by withRecord: the business's public Hobwell record, if it has claimed this company.
     hobwellRecord: null as string | null,
     checkedAt: new Date().toISOString(),
