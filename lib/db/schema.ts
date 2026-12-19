@@ -210,3 +210,27 @@ export const savedCompany = pgTable(
   },
   t => [uniqueIndex('saved_company_user_number').on(t.userId, t.number)],
 )
+
+// A quote a tradesperson sends to a customer they found themselves, as a link (/q/<id>). The customer accepts it
+// and later confirms the outcome from their own inbox, so a confirmed job can count on the business's record.
+// status: sent → pending_accept → accepted → done → confirmed | problem. Or withdrawn at any point before done.
+export const sharedQuote = pgTable('shared_quote', {
+  id: text('id').primaryKey(),
+  tradeUserId: text('trade_user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  details: text('details').notNull().default(''),
+  pricePence: integer('price_pence').notNull(),
+  includesVat: boolean('includes_vat').notNull().default(true),
+  validUntil: date('valid_until').notNull(),
+  status: text('status').notNull().default('sent'),
+  customerEmail: text('customer_email'),
+  acceptToken: text('accept_token').unique(),
+  outcomeToken: text('outcome_token').unique(),
+  acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+  doneAt: timestamp('done_at', { withTimezone: true }),
+  outcomeAt: timestamp('outcome_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})

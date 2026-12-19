@@ -1,9 +1,9 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, gte, inArray } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
-import { tradeAccount, tradeCredential } from '@/lib/db/schema'
+import { sharedQuote, tradeAccount, tradeCredential } from '@/lib/db/schema'
 import { credentialState, trackRecordsFor } from '@/lib/matching'
 
 export const OPEN_FORMAT = 'hobwell-open/1'
@@ -46,6 +46,7 @@ export const OPEN_SCHEMA = {
             periodMonths: { const: 12 },
             jobs: { type: 'integer', minimum: 0, description: 'Jobs chosen for whose outcome was reported in the period.' },
             wentAhead: { type: 'integer', minimum: 0, description: 'Of those, how many customers said went ahead.' },
+            direct: { type: 'integer', minimum: 0, description: 'Jobs arranged directly with a Hobwell quote link that the customer confirmed went as quoted. At most 3 a year count per customer.' },
           },
         },
         available: { type: 'boolean', description: 'False while the business has paused new work.' },
@@ -74,6 +75,32 @@ export const isPublicId = (value: string) => /^hw_[A-Za-z0-9_-]{16}$/.test(value
 
 export type OpenTrade = Awaited<ReturnType<typeof openTrades>>[number]
 
+const YEAR = 365 * 86_400_000
+// One customer email counts for at most this many direct jobs a year with the same business.
+const MAX_DIRECT_PER_CUSTOMER = 3
+
+/**
+ * Jobs arranged directly through a quote link (lib/shared-quotes.ts) whose outcome the customer confirmed from
+ * their own inbox in the last 12 months. Kept apart from jobs chosen through Hobwell, and capped per customer.
+ */
+async function directJobsFor(userIds: string[]) {
+  const totals = new Map<string, number>()
+  if (!userIds.length) return totals
+  const rows = await db
+    .select({ userId: sharedQuote.tradeUserId, email: sharedQuote.customerEmail })
+    .from(sharedQuote)
+    .where(and(inArray(sharedQuote.tradeUserId, userIds), eq(sharedQuote.status, 'confirmed'), gte(sharedQuote.outcomeAt, new Date(Date.now() - YEAR))))
+  const perCustomer = new Map<string, { userId: string; count: number }>()
+  for (const row of rows) {
+    const key = JSON.stringify([row.userId, row.email])
+    const entry = perCustomer.get(key) ?? { userId: row.userId, count: 0 }
+    entry.count++
+    perCustomer.set(key, entry)
+  }
+  for (const { userId, count } of perCustomer.values()) totals.set(userId, (totals.get(userId) ?? 0) + Math.min(count, MAX_DIRECT_PER_CUSTOMER))
+  return totals
+}
+
 /** One listed business by its public ID, or null if it isn't listed (not opted in, or ID and insurance not checked). */
 export async function openTradeById(id: string) {
   if (!isPublicId(id)) return null
@@ -94,7 +121,11 @@ export async function openTrades() {
   const listed = await db.select().from(tradeAccount).where(and(eq(tradeAccount.openDirectory, true), eq(tradeAccount.companyBlocked, false))).limit(5000)
   if (!listed.length) return []
   const ids = listed.map(t => t.userId)
-  const [credentials, tracks] = await Promise.all([db.select().from(tradeCredential).where(inArray(tradeCredential.userId, ids)), trackRecordsFor(ids)])
+  const [credentials, tracks, direct] = await Promise.all([
+    db.select().from(tradeCredential).where(inArray(tradeCredential.userId, ids)),
+    trackRecordsFor(ids),
+    directJobsFor(ids).catch(() => new Map<string, number>()),
+  ])
   return listed
     .map(t => {
       const verified = credentials.filter(c => c.userId === t.userId && credentialState(c) === 'verified')
@@ -115,7 +146,7 @@ export async function openTrades() {
         checkedOn: c.checkedAt?.toISOString().slice(0, 10) ?? null,
         expiresOn: c.expiresOn,
       })),
-      trackRecord: { periodMonths: 12 as const, ...(tracks.get(t.userId) ?? { jobs: 0, wentAhead: 0 }) },
+      trackRecord: { periodMonths: 12 as const, ...(tracks.get(t.userId) ?? { jobs: 0, wentAhead: 0 }), direct: direct.get(t.userId) ?? 0 },
       available: !t.pausedUntil || t.pausedUntil.getTime() < Date.now(),
       listedSince: t.createdAt.toISOString().slice(0, 7),
     }))
