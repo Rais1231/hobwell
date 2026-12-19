@@ -51,9 +51,25 @@ export function parseAlert(body: Record<string, unknown> | null): AlertInput | n
  */
 export async function requestAlert(input: AlertInput, link: (path: string) => string) {
   const [existing] = await db.select().from(jobAlert).where(and(eq(jobAlert.email, input.email), eq(jobAlert.service, input.service))).limit(1)
-  const confirmToken = newToken()
+  let confirmToken = newToken()
   if (!existing) {
-    await db.insert(jobAlert).values({ email: input.email, service: input.service, districts: input.districts, confirmToken, unsubscribeToken: newToken() }).onConflictDoNothing()
+    // Two sign-ups for the same email and service can arrive at once. On a clash, the row the other request created
+    // keeps its token and both requests email that same saved token, so every link sent works. New areas apply
+    // directly to an unconfirmed alert; on a confirmed one they wait, as below, until that address confirms them.
+    const [saved] = await db
+      .insert(jobAlert)
+      .values({ email: input.email, service: input.service, districts: input.districts, confirmToken, unsubscribeToken: newToken() })
+      .onConflictDoUpdate({
+        target: [jobAlert.email, jobAlert.service],
+        set: {
+          confirmToken: sql`COALESCE(${jobAlert.confirmToken}, excluded.confirm_token)`,
+          districts: sql`CASE WHEN ${jobAlert.confirmedAt} IS NULL THEN excluded.districts ELSE ${jobAlert.districts} END`,
+          pendingDistricts: sql`CASE WHEN ${jobAlert.confirmedAt} IS NULL THEN ${jobAlert.pendingDistricts} ELSE excluded.districts END`,
+          updatedAt: new Date(),
+        },
+      })
+      .returning({ confirmToken: jobAlert.confirmToken })
+    if (saved?.confirmToken) confirmToken = saved.confirmToken
   } else if (existing.confirmedAt) {
     await db.update(jobAlert).set({ pendingDistricts: input.districts, confirmToken, updatedAt: new Date() }).where(eq(jobAlert.id, existing.id))
   } else {
