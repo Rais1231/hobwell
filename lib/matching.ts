@@ -585,7 +585,8 @@ export async function chooseQuote(customerId: string, matchId: number, link: (pa
     return { ok: true, value: { state: 'awaiting_fee' } }
   }
   if (status === 'uncertain' || status === 'charging') {
-    await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(eq(jobBrief.id, row.brief.id))
+    // If Stripe did take the payment, its webhook settles the fee and refunds it unless this match is chosen by then.
+    await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'choosing')))
     return fail('try-again')
   }
   // Declined card, no card, or any other failure: this trade can't take it, so the customer can choose someone else.

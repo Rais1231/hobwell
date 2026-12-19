@@ -70,6 +70,15 @@ export const auth = betterAuth({
     deleteUser: {
       enabled: true,
       afterDelete: async deleted => {
+        // A customer waiting on this tradesperson to approve a fee gets their other quotes back.
+        const waitingOnThem = db
+          .select({ briefId: briefMatch.briefId })
+          .from(briefMatch)
+          .where(and(eq(briefMatch.tradeUserId, deleted.id), eq(briefMatch.status, 'awaiting_fee')))
+        await db
+          .update(jobBrief)
+          .set({ status: 'open', updatedAt: new Date() })
+          .where(and(inArray(jobBrief.id, waitingOnThem), eq(jobBrief.status, 'awaiting_fee')))
         // A tradesperson leaving mid-job: open quotes become unavailable so no customer is left waiting on them.
         await db
           .update(briefMatch)
