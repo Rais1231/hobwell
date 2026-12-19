@@ -1,6 +1,6 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
-import { eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { tradeAccount, tradeCredential } from '@/lib/db/schema'
@@ -90,7 +90,8 @@ export async function openTradesIn(districts: readonly string[], service?: strin
 
 /** Opted-in trades with checked ID and insurance. Only public, non-contact fields ever leave this function. */
 export async function openTrades() {
-  const listed = await db.select().from(tradeAccount).where(eq(tradeAccount.openDirectory, true)).limit(5000)
+  // Companies the register shows as closed, insolvent or being struck off drop out until they're active again.
+  const listed = await db.select().from(tradeAccount).where(and(eq(tradeAccount.openDirectory, true), eq(tradeAccount.companyBlocked, false))).limit(5000)
   if (!listed.length) return []
   const ids = listed.map(t => t.userId)
   const [credentials, tracks] = await Promise.all([db.select().from(tradeCredential).where(inArray(tradeCredential.userId, ids)), trackRecordsFor(ids)])

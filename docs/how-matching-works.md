@@ -12,6 +12,7 @@ When a customer sends a brief, it goes to **up to three** professionals (`MAX_MA
 4. They hold every credential the job needs, each **checked by the Hobwell team and not expired**:
    - always: an identity check and public liability insurance (`BASE_CREDENTIALS` in `lib/credentials.ts`)
    - plus whatever the job itself needs, worked out from the brief's words by `requirementsFor()` in `lib/credentials.ts`. For example, gas work needs Gas Safe registration, oil heating needs OFTEC, solid fuel needs HETAS, electrical work needs a competent-person scheme, and heat pumps or air conditioning need F-gas certification.
+5. If they trade as a limited company, the Companies House register doesn't show it as dissolved, in liquidation, receivership or administration, in insolvency proceedings or a voluntary arrangement, being struck off, or missing from the register. This is read automatically every day by `checkCompanies()` in `lib/company-watch.ts`, and straight away when a company number is changed. A blocked company also leaves the open directory and its public record goes offline. It comes back on its own as soon as the register shows it active again. Nobody at Hobwell can override this in either direction.
 
 From everyone who qualifies, the brief goes to **whoever has had the fewest briefs in the last 14 days**. Ties are broken at random. That's it.
 

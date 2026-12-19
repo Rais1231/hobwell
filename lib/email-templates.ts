@@ -266,6 +266,40 @@ export function chosenTradeEmail(
 }
 
 /** To the tradesperson: their bank wants them to approve a match fee before the customer's details can be shared. */
+export function companyBlockedEmail(person: { name: string }, company: { businessName: string; companyNumber: string; reason: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `New jobs are paused: Companies House shows ${company.businessName} ${company.reason}`,
+    preheader: 'This happens automatically when the official register changes.',
+    eyebrow: 'Jobs paused',
+    heading: 'We’ve paused new jobs for now.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Our daily check of the Companies House register shows that company ${company.companyNumber} ${company.reason}. While that’s the case, Hobwell can’t send you new briefs, and your public Hobwell record is offline.` },
+      { type: 'p', text: 'This is automatic and applies to every business the same way. As soon as the register shows the company as active again, everything switches back on without you needing to do anything. Jobs you’ve already been chosen for aren’t affected.' },
+      { type: 'button', label: 'Check your dashboard', href: link('/trade#profile') },
+      { type: 'note', text: 'If the register is wrong, or you’ve entered the wrong company number, update it on Companies House or on your dashboard.' },
+    ],
+    reason: 'You’re getting this because your business is on Hobwell with a Companies House number.',
+    siteUrl: link('/'),
+  })
+}
+
+export function companyRestoredEmail(person: { name: string }, company: { businessName: string; companyNumber: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `${company.businessName} is active again: new jobs are back on`,
+    preheader: 'Companies House shows your company as active.',
+    eyebrow: 'Jobs back on',
+    heading: 'You’re back on.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Companies House now shows company ${company.companyNumber} as active, so Hobwell can send you new briefs again and your public record is back online.` },
+      { type: 'button', label: 'Go to your dashboard', href: link('/trade') },
+    ],
+    reason: 'You’re getting this because your business is on Hobwell with a Companies House number.',
+    siteUrl: link('/'),
+  })
+}
+
 export function feeApprovalEmail(person: { name: string }, job: { title: string }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `A customer chose you: approve the match fee to get their details`,
