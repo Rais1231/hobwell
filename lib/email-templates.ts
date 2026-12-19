@@ -380,6 +380,51 @@ export function quoteOutcomeEmail(quote: { businessName: string; title: string }
   })
 }
 
+const visitDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })
+
+export function neighbourOfferEmail(visit: { businessName: string; title: string; visitOn: string; discount: number }, shareUrl: string, link: (path: string) => string): RenderedEmail {
+  const offer = visit.discount ? `, and ${visit.businessName} is offering neighbours ${visit.discount}% off if they book for the same day` : ''
+  return layout({
+    subject: `Your visit from ${visit.businessName} is on ${visitDay(visit.visitOn)}`,
+    preheader: 'A link to share with your neighbours, if you’d like to.',
+    eyebrow: 'Your visit is booked',
+    heading: 'See you on the day.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `${visit.businessName} has booked “${visit.title}” for ${visitDay(visit.visitOn)}${offer}.` },
+      { type: 'p', text: 'If neighbours need the same done, you can share this link in your street’s WhatsApp group. It shows the business, its checks and the day, never your name, address or price.' },
+      { type: 'button', label: 'See your neighbour link', href: shareUrl },
+      { type: 'fallback-link', href: shareUrl },
+      { type: 'note', text: 'Sharing is entirely up to you. Hobwell never contacts your neighbours.' },
+    ],
+    reason: 'You’re getting this because you accepted a quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+export function neighbourRequestEmail(
+  person: { name: string },
+  request: { job: string; visitOn: string; name: string; email: string; phone: string; postcode: string; note: string },
+  link: (path: string) => string,
+): RenderedEmail {
+  return layout({
+    subject: `A neighbour wants a visit on ${visitDay(request.visitOn)}`,
+    preheader: `${request.name} in ${request.postcode}.`,
+    eyebrow: 'Neighbour request',
+    heading: 'Same street, same day.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `${request.name} (${request.postcode}) saw your visit for “${request.job}” on ${visitDay(request.visitOn)} and would like you to call in too.` },
+      { type: 'p', text: `Email: ${request.email}${request.phone ? ` · Phone: ${request.phone}` : ''}` },
+      ...(request.note ? [{ type: 'note' as const, text: `They said: “${request.note}”` }] : []),
+      { type: 'p', text: 'Get in touch with them directly to arrange it. You can send them a quote link from your dashboard.' },
+      { type: 'button', label: 'Go to your quote links', href: link('/trade#quote-links') },
+    ],
+    reason: 'You’re getting this because you shared a neighbour offer through a Hobwell quote link.',
+    siteUrl: link('/'),
+  })
+}
+
 export function companyBlockedEmail(person: { name: string }, company: { businessName: string; companyNumber: string; reason: string }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `New jobs are paused: Companies House shows ${company.businessName} ${company.reason}`,

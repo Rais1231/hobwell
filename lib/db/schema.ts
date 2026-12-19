@@ -231,8 +231,28 @@ export const sharedQuote = pgTable('shared_quote', {
   acceptedAt: timestamp('accepted_at', { withTimezone: true }),
   doneAt: timestamp('done_at', { withTimezone: true }),
   outcomeAt: timestamp('outcome_at', { withTimezone: true }),
+  // Set by the tradesperson once accepted: the visit day and postcode district, and their own neighbour offer.
+  // shareToken is the customer's personal neighbour link (/n/<token>); it never reveals the quote itself.
+  visitOn: date('visit_on'),
+  visitArea: text('visit_area'),
+  neighbourDiscount: integer('neighbour_discount'),
+  shareToken: text('share_token').unique(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// A neighbour asking for a same-day visit through a customer's neighbour link. Shared only with that business.
+export const neighbourRequest = pgTable('neighbour_request', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  quoteId: text('quote_id')
+    .notNull()
+    .references(() => sharedQuote.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone'),
+  postcode: text('postcode').notNull(),
+  note: text('note').notNull().default(''),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 // A tradesperson (not necessarily on Hobwell yet) who asked to hear about jobs nobody is free for in their area.
 // Nothing is sent until they confirm by email, which is the record of their consent. Unsubscribing deletes the row.
