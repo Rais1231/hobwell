@@ -241,6 +241,18 @@ export const sharedQuote = pgTable('shared_quote', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// A phone or browser a tradesperson has allowed to receive "new job" notifications. One row per device.
+export const pushSubscription = pgTable('push_subscription', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  endpoint: text('endpoint').notNull().unique(),
+  p256dh: text('p256dh').notNull(),
+  auth: text('auth').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // A neighbour asking for a same-day visit through a customer's neighbour link. Shared only with that business.
 export const neighbourRequest = pgTable('neighbour_request', {
   id: integer('id').primaryKey().generatedByDefaultAsIdentity(),

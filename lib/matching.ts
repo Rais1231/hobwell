@@ -9,6 +9,7 @@ import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCreden
 import { sendEmail } from '@/lib/email'
 import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail } from '@/lib/email-templates'
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
+import { sendPushTo } from '@/lib/push'
 import { redactContacts } from '@/lib/redact'
 
 type Result<T> = { ok: true; value: T } | { ok: false; reason: string }
@@ -179,7 +180,11 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
     await db.insert(briefMatch).values(trades.map(tradeUserId => ({ briefId: brief!.id, tradeUserId }))).onConflictDoNothing()
     const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, trades))
     const title = redactContacts(input.title).text
-    await Promise.all(people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title, area: outward }, link) })))
+    await Promise.all([
+      ...people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title, area: outward }, link) })),
+      // Same details as the email: the job and the postcode district, nothing about the customer.
+      sendPushTo(trades, { title: 'New job near you', body: `${title} · ${outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` }),
+    ])
   } else {
     await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
   }
@@ -212,6 +217,7 @@ export async function retryUnmatched(link: (path: string) => string) {
         }),
       ),
     )
+    await sendPushTo(trades, { title: 'New job near you', body: `${redactContacts(brief.title).text} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` })
     matched++
   }
   return matched
