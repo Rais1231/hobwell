@@ -175,7 +175,8 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
   if (trades.length) {
     await db.insert(briefMatch).values(trades.map(tradeUserId => ({ briefId: brief!.id, tradeUserId }))).onConflictDoNothing()
     const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, trades))
-    await Promise.all(people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title: input.title, area: outward }, link) })))
+    const title = redactContacts(input.title).text
+    await Promise.all(people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title, area: outward }, link) })))
   } else {
     await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
   }
@@ -204,7 +205,7 @@ export async function retryUnmatched(link: (path: string) => string) {
       people.map(p =>
         sendEmail({
           to: p.email,
-          ...(p.id === brief.userId ? matchedLaterEmail({ name: p.name }, { title: brief.title, count: trades.length }, link) : newJobEmail({ name: p.name }, { title: brief.title, area: brief.outward }, link)),
+          ...(p.id === brief.userId ? matchedLaterEmail({ name: p.name }, { title: brief.title, count: trades.length }, link) : newJobEmail({ name: p.name }, { title: redactContacts(brief.title).text, area: brief.outward }, link)),
         }),
       ),
     )

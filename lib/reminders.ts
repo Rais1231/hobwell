@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, asc, count, eq, gte, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, asc, eq, gte, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { reminder, reminderPref, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
@@ -74,15 +74,23 @@ export async function listReminders(userId: string) {
 }
 
 export async function addReminders(userId: string, kind: 'home' | 'trade', items: ReminderInput[]) {
-  const [{ n }] = await db.select({ n: count() }).from(reminder).where(eq(reminder.userId, userId))
-  if (n + items.length > MAX_REMINDERS) return fail('too-many')
-  // Saving the same plan twice shouldn't double every item: skip ones already there with the same title and date.
-  const existing = await db.select({ title: reminder.title, dueOn: reminder.dueOn }).from(reminder).where(eq(reminder.userId, userId))
-  const seen = new Set(existing.map(e => `${e.title}|${e.dueOn}`))
-  const fresh = items.filter(i => !seen.has(`${i.title}|${i.dueOn}`))
-  if (fresh.length) await db.insert(reminder).values(fresh.map(i => ({ userId, kind, title: i.title, notes: i.notes, dueOn: i.dueOn, repeatMonths: i.repeatMonths })))
   await prefFor(userId)
-  return { ok: true as const, value: { added: fresh.length, skipped: items.length - fresh.length } }
+  return db.transaction(async tx => {
+    // Locking the person's preference row makes simultaneous adds wait their turn, so the cap and duplicate check hold.
+    await tx.select({ userId: reminderPref.userId }).from(reminderPref).where(eq(reminderPref.userId, userId)).for('update')
+    const existing = await tx.select({ title: reminder.title, dueOn: reminder.dueOn }).from(reminder).where(eq(reminder.userId, userId))
+    // Saving the same plan twice shouldn't double every item: skip ones already there with the same title and date.
+    const seen = new Set(existing.map(e => `${e.title}|${e.dueOn}`))
+    const fresh = items.filter(i => {
+      const key = `${i.title}|${i.dueOn}`
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    if (existing.length + fresh.length > MAX_REMINDERS) return fail('too-many')
+    if (fresh.length) await tx.insert(reminder).values(fresh.map(i => ({ userId, kind, title: i.title, notes: i.notes, dueOn: i.dueOn, repeatMonths: i.repeatMonths })))
+    return { ok: true as const, value: { added: fresh.length, skipped: items.length - fresh.length } }
+  })
 }
 
 /** Done: a repeating check-in moves to its next date (after today); a one-off is cleared. */
@@ -143,6 +151,8 @@ export async function syncCredentialReminders() {
 export async function sendDueReminders(link: (path: string) => string) {
   const today = ukToday()
   const optedOut = db.select({ userId: reminderPref.userId }).from(reminderPref).where(eq(reminderPref.emailEnabled, false))
+  // Sign-in doesn't require a confirmed email, so only send people's own text to addresses they've proved they own.
+  const confirmed = db.select({ id: user.id }).from(user).where(eq(user.emailVerified, true))
   const claimed = await db
     .update(reminder)
     .set({ lastSentOn: today })
@@ -151,6 +161,7 @@ export async function sendDueReminders(link: (path: string) => string) {
         lte(reminder.dueOn, today),
         or(isNull(reminder.lastSentOn), sql`${reminder.lastSentOn} < ${reminder.dueOn}`, lte(reminder.lastSentOn, addDays(today, -RENUDGE_DAYS))),
         sql`${reminder.userId} not in (${optedOut})`,
+        sql`${reminder.userId} in (${confirmed})`,
       ),
     )
     .returning()
