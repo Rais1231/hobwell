@@ -1,19 +1,21 @@
 import { botResponse, isBot } from '@/lib/bot-protection'
 import { siteOrigin } from '@/lib/check/public-report'
 import { clientIp, limited } from '@/lib/rate-limit'
-import { reportProblem, requestSignoff, signOff } from '@/lib/signoffs'
+import { lockScope, reportProblem, requestSignoff, signOff } from '@/lib/signoffs'
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const ACTIONS = ['request', 'lock', 'confirm', 'problem']
 
-// The customer's side of a sign-off record:
-//   request: email me a link to sign off (bot-protected; the link only goes to the address entered)
-//   confirm: the "Sign off" button on the record page, with the token from that email
-//   problem: report a problem during the warranty, with the same token
+// The customer's side of a work record (/lock/<id>):
+//   request: email me my link (bot-protected; it only goes to the address entered)
+//   lock:    "Lock this scope", with the token from that email
+//   confirm: "Sign off", with the token and the customer's answers
+//   problem: report a problem during the warranty, with the token
 export async function POST(req: Request, { params }: { params: Promise<{ action: string }> }) {
   const { action } = await params
-  if (!['request', 'confirm', 'problem'].includes(action)) return json({ error: 'not-found' }, 404)
+  if (!ACTIONS.includes(action)) return json({ error: 'not-found' }, 404)
   if (action === 'request' && (await isBot())) return botResponse()
-  if (await limited(`sign-${action}:${clientIp(req)}`, action === 'confirm' ? 20 : 10)) return json({ error: 'rate-limited' }, 429)
+  if (await limited(`sign-${action}:${clientIp(req)}`, action === 'request' || action === 'problem' ? 10 : 20)) return json({ error: 'rate-limited' }, 429)
   let body: Record<string, unknown> | null = null
   try {
     const parsed = (await req.json()) as unknown
@@ -25,7 +27,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
     const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
     if (email && (await limited(`sign-email:${email}`, 5, 3600))) return json({ error: 'rate-limited' }, 429)
   }
-  const result = action === 'request' ? await requestSignoff(body, link) : action === 'confirm' ? await signOff(String(body?.token ?? ''), link) : await reportProblem(body, link)
+  const token = String(body?.token ?? '')
+  const result =
+    action === 'request'
+      ? await requestSignoff(body, link)
+      : action === 'lock'
+        ? await lockScope(token, link)
+        : action === 'confirm'
+          ? await signOff(token, body, link)
+          : await reportProblem(body, link)
   if (!result.ok) return json({ error: result.reason }, result.reason === 'not-found' ? 404 : result.reason === 'expired' ? 410 : 400)
   return json({ ok: true })
 }

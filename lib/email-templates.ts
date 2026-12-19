@@ -288,37 +288,75 @@ export function jobAlertConfirmEmail(alert: { service: string; districts: string
 
 const dayLong = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
 
-export function signoffConfirmEmail(job: { businessName: string; title: string; completedOn: string }, url: string, link: (path: string) => string): RenderedEmail {
+export function signoffConfirmEmail(job: { businessName: string; title: string; completedOn: string | null; purpose: 'lock' | 'sign-off' }, url: string, link: (path: string) => string): RenderedEmail {
+  const lock = job.purpose === 'lock'
   return layout({
-    subject: `Sign off “${job.title}” by ${job.businessName}`,
-    preheader: `Finished on ${dayLong(job.completedOn)}. One tap for your record of the work and its warranty.`,
-    eyebrow: 'Work sign-off',
-    heading: 'Happy with the work?',
+    subject: lock ? `Lock the scope and price for “${job.title}” with ${job.businessName}` : `Sign off “${job.title}” by ${job.businessName}`,
+    preheader: lock ? 'Fix what’s been agreed before work starts. It can’t be changed afterwards.' : `Finished on ${dayLong(job.completedOn ?? '')}. One tap for your record of the work and its warranty.`,
+    eyebrow: lock ? 'Scope lock' : 'Work sign-off',
+    heading: lock ? 'Lock what’s been agreed.' : 'Happy with the work?',
     greeting: 'Hi there,',
     blocks: [
-      { type: 'p', text: `Someone, hopefully you, asked to sign off “${job.title}”, which ${job.businessName} finished on ${dayLong(job.completedOn)}.` },
-      { type: 'p', text: 'Signing off gives you a dated record of the work and any warranty, with a way to report a problem during it. Only sign off if the work is finished and you’re happy with it.' },
-      { type: 'button', label: 'Read and sign off', href: url },
+      lock
+        ? { type: 'p', text: `Someone, hopefully you, asked to lock the scope, price, dates and warranty that ${job.businessName} set out for “${job.title}”. Once locked, it can’t be changed, and you’ll sign it off when the work is finished.` }
+        : { type: 'p', text: `Someone, hopefully you, asked to sign off “${job.title}”, which ${job.businessName} finished on ${dayLong(job.completedOn ?? '')}. Only sign off if the work is finished.` },
+      { type: 'button', label: lock ? 'Read and lock the scope' : 'Read and sign off', href: url },
       { type: 'fallback-link', href: url },
-      { type: 'note', text: 'Keep this email: the same link lets you report a problem later. If you didn’t ask for this, ignore it and nothing will be recorded. The link works for 14 days.' },
+      { type: 'note', text: 'Keep this email: the same link opens your record later. If you didn’t ask for this, ignore it and nothing will be recorded. The link works for 14 days.' },
     ],
-    reason: 'You’re getting this because this address was entered on a Hobwell sign-off record.',
+    reason: 'You’re getting this because this address was entered on a Hobwell work record.',
     siteUrl: link('/'),
   })
 }
 
-export function signoffSignedEmail(person: { name: string }, job: { title: string }, link: (path: string) => string): RenderedEmail {
+export function signoffLockedEmail(person: { name: string }, job: { title: string }, link: (path: string) => string): RenderedEmail {
   return layout({
-    subject: `Your customer signed off “${job.title}”`,
-    preheader: 'It now counts on your public Hobwell record.',
-    eyebrow: 'Work sign-off',
-    heading: 'Signed off.',
+    subject: `Your customer locked the scope for “${job.title}”`,
+    preheader: 'The scope, price, dates and warranty are now fixed.',
+    eyebrow: 'Scope lock',
+    heading: 'Scope locked.',
     greeting: `Hi ${firstName(person.name)},`,
     blocks: [
-      { type: 'p', text: `Your customer signed off “${job.title}” from their own inbox. Once your ID and insurance are checked and your record is public, it counts on your track record.` },
-      { type: 'button', label: 'Go to your sign-offs', href: link('/trade#signoffs') },
+      { type: 'p', text: `Your customer locked the scope, price, dates and warranty for “${job.title}” from their own inbox. When the work is done, mark it finished on your dashboard and they’ll be asked to sign it off.` },
+      { type: 'button', label: 'Go to your work records', href: link('/trade#signoffs') },
     ],
-    reason: 'You’re getting this because you created a sign-off record on Hobwell.',
+    reason: 'You’re getting this because you created a work record on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+export function signoffFinishedEmail(job: { businessName: string; title: string }, url: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `${job.businessName} has finished “${job.title}”`,
+    preheader: 'Was it done as agreed? Sign it off for your record.',
+    eyebrow: 'Work sign-off',
+    heading: 'Was it done as agreed?',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `${job.businessName} has marked “${job.title}” as finished. You locked the scope, so you can now sign it off: two quick questions about the price and the work, and your record is complete.` },
+      { type: 'button', label: 'Sign off the work', href: url },
+      { type: 'fallback-link', href: url },
+      { type: 'note', text: 'Not finished, or not right? Don’t sign off yet; tell the business first. The link works for 14 days.' },
+    ],
+    reason: 'You’re getting this because you locked this job’s scope on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+export function signoffSignedEmail(person: { name: string }, job: { title: string; promiseKept: boolean }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: job.promiseKept ? `Your customer signed off “${job.title}”` : `Your customer signed off “${job.title}”, but says it wasn’t as agreed`,
+    preheader: job.promiseKept ? 'Promise kept. It counts on your public Hobwell record.' : 'See their answers and any private feedback on your dashboard.',
+    eyebrow: 'Work sign-off',
+    heading: job.promiseKept ? 'Signed off: promise kept.' : 'Signed off, with a concern.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      job.promiseKept
+        ? { type: 'p', text: `Your customer signed off “${job.title}” as done as agreed. Once your ID and insurance are checked and your record is public, it counts on your track record.` }
+        : { type: 'p', text: `Your customer signed off “${job.title}” but said it wasn’t done as agreed. It doesn’t count on your track record. Their answers and any private feedback are on your dashboard; it’s worth getting in touch.` },
+      { type: 'button', label: 'Go to your work records', href: link('/trade#signoffs') },
+    ],
+    reason: 'You’re getting this because you created a work record on Hobwell.',
     siteUrl: link('/'),
   })
 }
@@ -334,9 +372,9 @@ export function signoffProblemEmail(person: { name: string }, job: { title: stri
       { type: 'p', text: `The customer who signed off “${job.title}” has reported a problem under its warranty:` },
       { type: 'note', text: `“${job.note}”` },
       { type: 'p', text: `Get in touch with them at ${job.customerEmail} to arrange putting it right, then mark it as put right on your dashboard. Their record shows both dates.` },
-      { type: 'button', label: 'Go to your sign-offs', href: link('/trade#signoffs') },
+      { type: 'button', label: 'Go to your work records', href: link('/trade#signoffs') },
     ],
-    reason: 'You’re getting this because a customer reported a problem on your Hobwell sign-off record.',
+    reason: 'You’re getting this because a customer reported a problem on your Hobwell work record.',
     siteUrl: link('/'),
   })
 }

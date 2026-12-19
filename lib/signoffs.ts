@@ -1,62 +1,124 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobSignoff, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { signoffConfirmEmail, signoffProblemEmail, signoffPutRightEmail, signoffSignedEmail } from '@/lib/email-templates'
+import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffSignedEmail } from '@/lib/email-templates'
 import { sameOwner } from '@/lib/mailbox'
+import { openTrades, publicIdFor } from '@/lib/open-standard'
 import { businessViewFor } from '@/lib/shared-quotes'
 
-// Work sign-off records. A business records a finished job, however it found the customer, and shares the
-// /sign/<id> link. The customer signs it off from their own inbox, which:
-//   - gives them a dated record of completion and the warranty, with a way to report a problem during it;
-//   - counts on the business's public record (lib/open-standard.ts), with the same caps as quote links, so friends
-//     and family can't pad it.
-// Hobwell only emails the customer after they ask to sign off. Signing off is a button press on the record page,
-// never just opening an email link, because mail scanners open links on their own.
+// Scope locks and work records (/lock/<id>), for any job, however the business found the customer.
+//
+//   Before work (optional): the business shares the link; the customer confirms their email and taps "Lock this
+//   scope", fixing the scope, price, dates and warranty. After that, only the customer who locked it can sign off.
+//   After work: the business marks it finished (or creates the record afterwards), and the customer signs it off,
+//   answering whether the price stayed as agreed and the work was done as agreed.
+//   The warranty trail: problems reported during the warranty, and when they were put right, all dated.
+//
+// Signed-off jobs done as agreed count on the business's public record (lib/open-standard.ts, same caps as quote
+// links). With the customer's say-so, an anonymised record (no names, emails or addresses) is published on the
+// business's check page and the homepage. Private feedback goes both ways and is never public: the customer's
+// goes to the business; the business's note about the customer is disclosed to the customer and available to them
+// on request (/privacy#sign-offs), and is never used to block anyone.
+//
+// Hobwell only emails a customer after they've asked to on the record page. Locking and signing off are button
+// presses on that page, never just opening an email link, because mail scanners open links on their own.
 
 const DAY = 86_400_000
 const ID = /^[A-Za-z0-9_-]{16}$/
 const TOKEN = /^[A-Za-z0-9_-]{20,64}$/
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/
+const DISTRICT = /^[A-Z]{1,2}\d[A-Z\d]?$/
 const WARRANTY = [0, 1, 3, 6, 12, 24, 60, 120]
+const LINK_DAYS = 14
+
+export const CUSTOMER_TAGS = ['Communication', 'Timekeeping', 'Tidiness', 'Quality of finish', 'Clear pricing', 'Aftercare'] as const
+export const BUSINESS_TAGS = ['Clear about what they wanted', 'Easy to reach', 'Paid on time', 'Changed the scope', 'Access was difficult', 'Paid late'] as const
+
 const newId = () => randomBytes(12).toString('base64url')
 const newToken = () => randomBytes(24).toString('base64url')
 const isoDay = (d: Date) => d.toISOString().slice(0, 10)
 const clean = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, max) : '')
+const pickTags = (value: unknown, allowed: readonly string[]) => (Array.isArray(value) ? [...new Set(value.filter((t): t is string => typeof t === 'string' && allowed.includes(t)))] : [])
+const validDay = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) ? value : null)
+const linkFresh = (sentAt: Date | null) => Boolean(sentAt && sentAt.getTime() > Date.now() - LINK_DAYS * DAY)
 
 /** Adds a dated event to the record's trail in the same update, so earlier problems and fixes are never lost. */
 const appendEvent = (type: 'problem' | 'put-right') => sql`${jobSignoff.events} || ${JSON.stringify([{ type, at: new Date().toISOString() }])}::jsonb`
 
 type Fail = { ok: false; reason: string }
 const fail = (reason: string): Fail => ({ ok: false, reason })
+type Row = typeof jobSignoff.$inferSelect
 
-/** The date the warranty runs to, or null if there isn't one. */
-export function warrantyUntil(completedOn: string, months: number) {
-  if (!months) return null
+/** The date the warranty runs to, or null if there isn't one or the work isn't finished. */
+export function warrantyUntil(completedOn: string | null, months: number) {
+  if (!months || !completedOn) return null
   const d = new Date(`${completedOn}T12:00:00Z`)
   d.setUTCMonth(d.getUTCMonth() + months)
   return isoDay(d)
 }
 
+export type Stage = 'awaiting-lock' | 'locked' | 'awaiting-signoff' | 'signed' | 'problem' | 'put-right'
+function stageOf(s: Row): Stage {
+  if (s.signedAt) return s.problemAt && !s.putRightAt ? 'problem' : s.putRightAt ? 'put-right' : 'signed'
+  if (s.completedOn) return 'awaiting-signoff'
+  return s.lockedAt ? 'locked' : 'awaiting-lock'
+}
+
+async function ownerOf(tradeUserId: string) {
+  const [owner] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, tradeUserId)).limit(1)
+  return owner ?? null
+}
+
 // ---------- The business's side ----------
 
+/** `stage: 'before'` makes a scope lock for work not started yet; otherwise a record of work already finished. */
 export async function createSignoff(userId: string, body: Record<string, unknown> | null): Promise<{ ok: true; id: string } | Fail> {
-  const [account] = await db.select({ userId: tradeAccount.userId }).from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
+  const [account] = await db.select({ trade: tradeAccount.trade }).from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
   if (!account) return fail('not-a-trade-account')
+  const before = body?.stage === 'before'
   const title = clean(body?.title, 120)
   const notes = clean(body?.notes, 1000)
-  const completedOn = typeof body?.completedOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.completedOn) ? body.completedOn : ''
   const today = isoDay(new Date())
   const price = body?.price === '' || body?.price == null ? null : Number(body.price)
   const warrantyMonths = Number(body?.warrantyMonths ?? 0)
+  const areaRaw = clean(body?.postcodeArea, 5).toUpperCase().replace(/\s+/g, '')
+  if (areaRaw && !DISTRICT.test(areaRaw)) return fail('bad-area')
   if (title.length < 3) return fail('bad-title')
-  if (!completedOn || completedOn > today || completedOn < isoDay(new Date(Date.now() - 365 * DAY))) return fail('bad-date')
   if (price !== null && (!Number.isFinite(price) || price < 1 || price > 1_000_000)) return fail('bad-price')
+  if (before && price === null) return fail('price-needed')
   if (!WARRANTY.includes(warrantyMonths)) return fail('bad-warranty')
+
+  let completedOn: string | null = null
+  let startOn: string | null = null
+  let targetOn: string | null = null
+  if (before) {
+    startOn = validDay(body?.startOn)
+    targetOn = validDay(body?.targetOn)
+    if ((body?.startOn && !startOn) || (body?.targetOn && !targetOn)) return fail('bad-dates')
+    if (startOn && targetOn && targetOn < startOn) return fail('bad-dates')
+    if ((startOn && startOn < isoDay(new Date(Date.now() - 30 * DAY))) || (targetOn && targetOn > isoDay(new Date(Date.now() + 730 * DAY)))) return fail('bad-dates')
+  } else {
+    completedOn = validDay(body?.completedOn)
+    if (!completedOn || completedOn > today || completedOn < isoDay(new Date(Date.now() - 365 * DAY))) return fail('bad-date')
+  }
+
   const id = newId()
-  await db.insert(jobSignoff).values({ id, tradeUserId: userId, title, notes, completedOn, pricePence: price === null ? null : Math.round(price * 100), warrantyMonths })
+  await db.insert(jobSignoff).values({
+    id,
+    tradeUserId: userId,
+    title,
+    notes,
+    tradeCategory: account.trade,
+    postcodeArea: areaRaw || null,
+    startOn,
+    targetOn,
+    completedOn,
+    pricePence: price === null ? null : Math.round(price * 100),
+    warrantyMonths,
+  })
   return { ok: true, id }
 }
 
@@ -66,47 +128,92 @@ export async function listSignoffs(userId: string) {
   return rows.map(s => ({
     id: s.id,
     title: s.title,
+    stage: stageOf(s),
+    startOn: s.startOn,
+    targetOn: s.targetOn,
     completedOn: s.completedOn,
     pricePence: s.pricePence,
     warrantyMonths: s.warrantyMonths,
     warrantyUntil: warrantyUntil(s.completedOn, s.warrantyMonths),
-    status: s.putRightAt ? 'put-right' : s.problemAt ? 'problem' : s.signedAt ? 'signed' : 'waiting',
+    lockedAt: s.lockedAt?.toISOString() ?? null,
     signedAt: s.signedAt?.toISOString() ?? null,
+    priceKept: s.priceKept,
+    promiseKept: s.promiseKept,
+    isPublic: s.isPublic,
     problemAt: s.problemAt?.toISOString() ?? null,
-    problemNote: s.problemAt ? s.problemNote : null,
-    putRightAt: s.putRightAt?.toISOString() ?? null,
+    problemNote: s.problemAt && !s.putRightAt ? s.problemNote : null,
+    customerFeedback: s.signedAt ? { tags: s.customerFeedbackTags, note: s.customerFeedbackNote } : null,
+    businessFeedback: { tags: s.businessFeedbackTags, note: s.businessFeedbackNote },
   }))
 }
 
-/** Withdraw a record nobody has signed yet, or mark a reported problem as put right (the customer is told). */
-export async function updateSignoff(userId: string, id: string, action: unknown, link: (path: string) => string): Promise<{ ok: true } | Fail> {
+/**
+ * The business's actions on its own record:
+ *   withdraw  – delete a record no customer has locked or signed yet
+ *   finish    – mark the work finished; a customer who locked it is emailed their sign-off link
+ *   put-right – mark a reported problem as put right; the customer is told
+ *   feedback  – the business's private note about how the job went with the customer
+ */
+export async function updateSignoff(userId: string, id: string, body: Record<string, unknown> | null, link: (path: string) => string): Promise<{ ok: true } | Fail> {
   if (!ID.test(id)) return fail('not-found')
+  const action = body?.action
   const [s] = await db.select().from(jobSignoff).where(and(eq(jobSignoff.id, id), eq(jobSignoff.tradeUserId, userId))).limit(1)
   if (!s) return fail('not-found')
+  const mine = and(eq(jobSignoff.id, id), eq(jobSignoff.tradeUserId, userId))
+
   if (action === 'withdraw') {
-    if (s.signedAt) return fail('already-signed')
-    await db.delete(jobSignoff).where(and(eq(jobSignoff.id, id), eq(jobSignoff.tradeUserId, userId), isNull(jobSignoff.signedAt)))
+    if (s.signedAt || s.lockedAt) return fail('customer-has-it')
+    await db.delete(jobSignoff).where(and(mine, isNull(jobSignoff.signedAt), isNull(jobSignoff.lockedAt)))
     return { ok: true }
   }
+
+  if (action === 'finish') {
+    if (s.completedOn) return fail('already-finished')
+    const fresh = s.lockedAt && s.customerEmail ? newToken() : null
+    const [done] = await db
+      .update(jobSignoff)
+      .set({ completedOn: isoDay(new Date()), ...(fresh ? { customerToken: fresh, tokenSentAt: new Date() } : {}) })
+      .where(and(mine, isNull(jobSignoff.completedOn)))
+      .returning({ id: jobSignoff.id })
+    // The customer locked this scope, so they've asked to hear from us about it: send their sign-off link.
+    if (done && fresh && s.customerEmail) {
+      const business = await businessViewFor(userId)
+      await sendEmail({ to: s.customerEmail, ...signoffFinishedEmail({ businessName: business?.name ?? 'The business', title: s.title }, link(`/lock/${id}?t=${fresh}`), link) })
+    }
+    return { ok: true }
+  }
+
   if (action === 'put-right') {
     if (!s.problemAt || s.putRightAt) return fail('no-open-problem')
     const [done] = await db
       .update(jobSignoff)
       .set({ putRightAt: new Date(), events: appendEvent('put-right') })
-      .where(and(eq(jobSignoff.id, id), eq(jobSignoff.tradeUserId, userId), isNotNull(jobSignoff.problemAt), isNull(jobSignoff.putRightAt)))
+      .where(and(mine, isNotNull(jobSignoff.problemAt), isNull(jobSignoff.putRightAt)))
       .returning({ id: jobSignoff.id })
-    if (done && s.customerEmail) {
+    if (done && s.customerEmail && s.customerToken) {
       const business = await businessViewFor(userId)
-      await sendEmail({ to: s.customerEmail, ...signoffPutRightEmail({ businessName: business?.name ?? 'The business', title: s.title }, link(`/sign/${id}?t=${s.customerToken}`), link) })
+      await sendEmail({ to: s.customerEmail, ...signoffPutRightEmail({ businessName: business?.name ?? 'The business', title: s.title }, link(`/lock/${id}?t=${s.customerToken}`), link) })
     }
     return { ok: true }
   }
+
+  if (action === 'feedback') {
+    if (!s.completedOn) return fail('not-finished')
+    const tags = pickTags(body?.tags, BUSINESS_TAGS)
+    const note = clean(body?.note, 1000)
+    await db.update(jobSignoff).set({ businessFeedbackTags: tags, businessFeedbackNote: note || null }).where(mine)
+    return { ok: true }
+  }
+
   return fail('bad-action')
 }
 
 // ---------- The customer's side ----------
 
-/** The customer asks to sign off. The link goes only to the email they enter. */
+/**
+ * The customer asks for their link (to lock the scope, or to sign off). It goes only to the address entered. Once
+ * a customer has locked the scope, the record is theirs: only the same address can get a new link.
+ */
 export async function requestSignoff(body: Record<string, unknown> | null, link: (path: string) => string): Promise<{ ok: true } | Fail> {
   const id = typeof body?.id === 'string' ? body.id : ''
   const email = clean(body?.email, 254).toLowerCase()
@@ -115,37 +222,72 @@ export async function requestSignoff(body: Record<string, unknown> | null, link:
   const [s] = await db.select().from(jobSignoff).where(eq(jobSignoff.id, id)).limit(1)
   if (!s) return fail('not-found')
   if (s.signedAt) return fail('already-signed')
-  const [owner] = await db.select({ email: user.email }).from(user).where(eq(user.id, s.tradeUserId)).limit(1)
-  // A business can't sign off its own work, including from an alias of its own address.
+  if (s.lockedAt && s.customerEmail && s.customerEmail !== email) return fail('locked-by-another')
+  const owner = await ownerOf(s.tradeUserId)
+  // A business can't lock or sign off its own work, including from an alias of its own address.
   if (owner && sameOwner(owner.email, email)) return fail('own-email')
   const token = newToken()
   const [updated] = await db
     .update(jobSignoff)
     .set({ customerEmail: email, customerToken: token, tokenSentAt: new Date() })
-    .where(and(eq(jobSignoff.id, id), isNull(jobSignoff.signedAt)))
+    .where(and(eq(jobSignoff.id, id), isNull(jobSignoff.signedAt), s.lockedAt ? eq(jobSignoff.customerEmail, email) : isNull(jobSignoff.lockedAt)))
     .returning({ id: jobSignoff.id })
-  if (!updated) return fail('already-signed')
+  if (!updated) return fail('locked-by-another')
   const business = await businessViewFor(s.tradeUserId)
-  await sendEmail({ to: email, ...signoffConfirmEmail({ businessName: business?.name ?? 'The business', title: s.title, completedOn: s.completedOn }, link(`/sign/${id}?t=${token}`), link) })
+  const purpose = s.completedOn ? 'sign-off' : 'lock'
+  await sendEmail({ to: email, ...signoffConfirmEmail({ businessName: business?.name ?? 'The business', title: s.title, completedOn: s.completedOn, purpose }, link(`/lock/${id}?t=${token}`), link) })
   return { ok: true }
 }
 
-/** Which record a customer link opens, if the token is right. */
+/** Whether a customer link's token is right for this record. */
 export async function tokenMatches(id: string, token: string) {
   if (!ID.test(id) || !TOKEN.test(token)) return false
   const [s] = await db.select({ token: jobSignoff.customerToken }).from(jobSignoff).where(eq(jobSignoff.id, id)).limit(1)
   return Boolean(s?.token && s.token === token)
 }
 
-/** The "Sign off" button. Confirm links last 14 days; the token then stays as the customer's key for the warranty. */
-export async function signOff(token: string, link: (path: string) => string): Promise<{ ok: true; id: string } | Fail> {
+/** "Lock this scope": fixes the agreed scope, price, dates and warranty before work starts. */
+export async function lockScope(token: string, link: (path: string) => string): Promise<{ ok: true; id: string } | Fail> {
   if (!TOKEN.test(token)) return fail('expired')
   const [s] = await db.select().from(jobSignoff).where(eq(jobSignoff.customerToken, token)).limit(1)
-  if (!s || s.signedAt || !s.tokenSentAt || s.tokenSentAt.getTime() < Date.now() - 14 * DAY) return fail('expired')
-  const [done] = await db.update(jobSignoff).set({ signedAt: new Date() }).where(and(eq(jobSignoff.customerToken, token), isNull(jobSignoff.signedAt))).returning({ id: jobSignoff.id })
+  if (!s || !linkFresh(s.tokenSentAt)) return fail('expired')
+  if (s.lockedAt) return fail('already-locked')
+  if (s.completedOn) return fail('already-finished')
+  const [done] = await db
+    .update(jobSignoff)
+    .set({ lockedAt: new Date() })
+    .where(and(eq(jobSignoff.customerToken, token), isNull(jobSignoff.lockedAt), isNull(jobSignoff.completedOn)))
+    .returning({ id: jobSignoff.id })
   if (!done) return fail('expired')
-  const [owner] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, s.tradeUserId)).limit(1)
-  if (owner) await sendEmail({ to: owner.email, ...signoffSignedEmail(owner, { title: s.title }, link) })
+  const owner = await ownerOf(s.tradeUserId)
+  if (owner) await sendEmail({ to: owner.email, ...signoffLockedEmail(owner, { title: s.title }, link) })
+  return { ok: true, id: done.id }
+}
+
+/** The sign-off, with the customer's two answers, their choice to publish, and optional private feedback. */
+export async function signOff(token: string, body: Record<string, unknown> | null, link: (path: string) => string): Promise<{ ok: true; id: string } | Fail> {
+  if (!TOKEN.test(token)) return fail('expired')
+  if (typeof body?.priceKept !== 'boolean' || typeof body?.promiseKept !== 'boolean') return fail('answers-needed')
+  const [s] = await db.select().from(jobSignoff).where(eq(jobSignoff.customerToken, token)).limit(1)
+  if (!s || !linkFresh(s.tokenSentAt)) return fail('expired')
+  if (s.signedAt) return fail('already-signed')
+  if (!s.completedOn) return fail('not-finished')
+  const [done] = await db
+    .update(jobSignoff)
+    .set({
+      signedAt: new Date(),
+      // Without an agreed price, "the price stayed as agreed" can't be answered either way.
+      priceKept: s.pricePence === null ? null : body.priceKept,
+      promiseKept: body.promiseKept,
+      isPublic: body.publish === true,
+      customerFeedbackTags: pickTags(body.tags, CUSTOMER_TAGS),
+      customerFeedbackNote: clean(body.note, 1000) || null,
+    })
+    .where(and(eq(jobSignoff.customerToken, token), isNull(jobSignoff.signedAt), isNotNull(jobSignoff.completedOn)))
+    .returning({ id: jobSignoff.id })
+  if (!done) return fail('expired')
+  const owner = await ownerOf(s.tradeUserId)
+  if (owner) await sendEmail({ to: owner.email, ...signoffSignedEmail(owner, { title: s.title, promiseKept: body.promiseKept }, link) })
   return { ok: true, id: done.id }
 }
 
@@ -161,14 +303,14 @@ export async function reportProblem(body: Record<string, unknown> | null, link: 
   if (!until || until < isoDay(new Date())) return fail('out-of-warranty')
   if (s.problemAt && !s.putRightAt) return fail('already-open')
   await db.update(jobSignoff).set({ problemAt: new Date(), problemNote: note, putRightAt: null, events: appendEvent('problem') }).where(eq(jobSignoff.id, s.id))
-  const [owner] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, s.tradeUserId)).limit(1)
+  const owner = await ownerOf(s.tradeUserId)
   if (owner) await sendEmail({ to: owner.email, ...signoffProblemEmail(owner, { title: s.title, note, customerEmail: s.customerEmail ?? '' }, link) })
   return { ok: true }
 }
 
 export type SignoffView = NonNullable<Awaited<ReturnType<typeof signoffView>>>
 
-/** What /sign/<id> shows: the job, the business and its checks, and the sign-off and warranty trail. */
+/** What /lock/<id> shows: the job, the business and its checks, and the trail. Never emails or private feedback. */
 export async function signoffView(id: string) {
   if (!ID.test(id)) return null
   const [s] = await db.select().from(jobSignoff).where(eq(jobSignoff.id, id)).limit(1)
@@ -179,15 +321,79 @@ export async function signoffView(id: string) {
     id: s.id,
     title: s.title,
     notes: s.notes,
+    stage: stageOf(s),
+    postcodeArea: s.postcodeArea,
+    startOn: s.startOn,
+    targetOn: s.targetOn,
     completedOn: s.completedOn,
     pricePence: s.pricePence,
     warrantyMonths: s.warrantyMonths,
     warrantyUntil: warrantyUntil(s.completedOn, s.warrantyMonths),
+    lockedAt: s.lockedAt?.toISOString() ?? null,
     signedAt: s.signedAt?.toISOString() ?? null,
+    priceKept: s.priceKept,
+    promiseKept: s.promiseKept,
     problemAt: s.problemAt?.toISOString() ?? null,
     putRightAt: s.putRightAt?.toISOString() ?? null,
     events: (s.events ?? []).filter(e => (e.type === 'problem' || e.type === 'put-right') && typeof e.at === 'string'),
     createdAt: s.createdAt.toISOString(),
     business,
   }
+}
+
+// ---------- Public, anonymised work records ----------
+
+export type WorkRecord = {
+  title: string
+  trade: string
+  area: string | null
+  month: string
+  outcome: 'kept' | 'resolved' | 'open' | 'not-as-agreed'
+  priceKept: boolean | null
+  warrantyMonths: number
+  businessName: string
+  recordId: string
+  companyNumber: string | null
+}
+
+/**
+ * Signed-off records the customer chose to publish, from listed businesses only (ID and insurance checked), so a
+ * record can't be posted about an unchecked business. No names, emails, addresses or notes: just the job title,
+ * trade, postcode district, month and outcome.
+ */
+export async function workRecords(opts: { companyNumber?: string; limit?: number } = {}): Promise<WorkRecord[]> {
+  const listed = await openTrades()
+  const byPublicId = new Map(listed.map(t => [t.id, t]))
+  const accounts = await db
+    .select({ userId: tradeAccount.userId, companyNumber: tradeAccount.companyNumber, companyBlocked: tradeAccount.companyBlocked })
+    .from(tradeAccount)
+    .where(opts.companyNumber ? eq(tradeAccount.companyNumber, opts.companyNumber) : isNotNull(tradeAccount.userId))
+  const eligible = accounts
+    .map(a => ({ ...a, trade: byPublicId.get(publicIdFor(a.userId)) }))
+    .filter((a): a is typeof a & { trade: NonNullable<typeof a.trade> } => Boolean(a.trade) && !(opts.companyNumber && a.companyBlocked))
+  if (!eligible.length) return []
+  const byUser = new Map(eligible.map(a => [a.userId, a]))
+  const rows = await db
+    .select()
+    .from(jobSignoff)
+    .where(and(inArray(jobSignoff.tradeUserId, [...byUser.keys()]), isNotNull(jobSignoff.signedAt), eq(jobSignoff.isPublic, true)))
+    .orderBy(desc(jobSignoff.signedAt))
+    .limit(Math.min(opts.limit ?? 12, 50))
+  return rows.map(s => {
+    const a = byUser.get(s.tradeUserId)!
+    const outcome: WorkRecord['outcome'] =
+      s.problemAt && !s.putRightAt ? 'open' : s.putRightAt ? 'resolved' : s.promiseKept && s.priceKept !== false ? 'kept' : 'not-as-agreed'
+    return {
+      title: s.title,
+      trade: s.tradeCategory ?? a.trade.trade,
+      area: s.postcodeArea,
+      month: s.signedAt!.toISOString().slice(0, 7),
+      outcome,
+      priceKept: s.priceKept,
+      warrantyMonths: s.warrantyMonths,
+      businessName: a.trade.businessName,
+      recordId: a.trade.id,
+      companyNumber: a.companyBlocked ? null : a.companyNumber,
+    }
+  })
 }

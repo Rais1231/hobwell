@@ -631,7 +631,7 @@
       };
 
       document.getElementById('records').innerHTML = records.map(record => `
-        <article data-category="${record.category}" class="flex flex-col overflow-hidden rounded-2xl border border-[#DDE2D5] bg-white p-4 transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
+        <article data-category="${record.category}" data-name="${record.name}" data-text="${`${record.name} ${record.trade} Bristol ${record.quote} ${record.summary}`.toLowerCase()}" class="flex flex-col overflow-hidden rounded-2xl border border-[#DDE2D5] bg-white p-4 transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
           <a href="/experiences?business=${record.slug}" class="group -mx-4 -mt-4 mb-3 block overflow-hidden" aria-label="Open the ${record.name} work record">
             <img src="/hobwell/img/${record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 md:aspect-[2/1] group-hover:scale-[1.03] motion-reduce:transition-none">
           </a>
@@ -704,20 +704,67 @@
       });
 
       let activeFilter = 'all';
+      let recordNoun = 'example experience';
       const searchInput = document.getElementById('search');
+
+      // Real work records (lib/signoffs.ts workRecords): signed off by customers from their own inbox and published
+      // with their say-so, from businesses whose ID and insurance Hobwell has checked. They replace the examples
+      // once there are enough to be useful; until then the examples stay, clearly labelled as illustrative.
+      const REAL_OUTCOME = {
+        kept: ['Promise kept', 'check-read', 'kept'],
+        resolved: ['Put right', 'restart', 'resolved'],
+        open: ['Problem open', 'clock-circle', 'open'],
+        'not-as-agreed': ['Not as agreed', 'info-circle', 'open'],
+      };
+      const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+      const monthLabel = ym => new Date(ym + '-15T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+      fetch('/api/work-records', { headers: { Accept: 'application/json' } })
+        .then(res => (res.ok ? res.json() : { records: [] }))
+        .then(({ records: real }) => {
+          if (!Array.isArray(real) || real.length < 3) return;
+          recordNoun = 'signed-off record';
+          document.querySelector('#explore span.rounded-full').textContent = 'Real records · signed off by customers';
+          document.getElementById('records').setAttribute('aria-label', 'Work records signed off by customers');
+          document.querySelector('#empty-state h3').textContent = 'No matching records';
+          document.querySelector('#empty-state p').textContent = 'Try another trade or place, or clear your filters.';
+          document.getElementById('records').innerHTML = real.map(r => {
+            const [badge, badgeIcon, category] = REAL_OUTCOME[r.outcome] || REAL_OUTCOME.kept;
+            const detail = [r.priceKept === true ? 'Price stayed as agreed' : r.priceKept === false ? 'Price changed from the agreed price' : null, r.warrantyMonths ? `${r.warrantyMonths >= 12 ? r.warrantyMonths / 12 + '-year' : r.warrantyMonths + '-month'} warranty` : null].filter(Boolean).join(' · ');
+            const place = [r.trade, r.area].filter(Boolean).join(' · ');
+            const text = `${r.businessName} ${r.trade} ${r.area || ''} ${r.title}`.toLowerCase();
+            return `
+            <article data-category="${category}" data-name="${escapeText(r.businessName)}" data-text="${escapeText(text)}" class="flex flex-col rounded-2xl border border-[#DDE2D5] bg-white p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${r.outcome === 'kept' || r.outcome === 'resolved' ? 'bg-[#F0F3E9] text-[#5E6A5B]' : 'bg-[#FAF0DF] text-[#866941]'}">${icon(badgeIcon, 12)}${badge}</span>
+                <span class="shrink-0 text-xs text-[#5E6A5B]">${escapeText(monthLabel(r.month))}</span>
+              </div>
+              <h3 class="mt-3 font-['Manrope'] text-[15px] font-normal leading-snug tracking-tight">${escapeText(r.title)}</h3>
+              <p class="mb-3 mt-1.5 text-sm leading-relaxed text-[#5E6A5B]">${escapeText(detail || 'Signed off by the customer')}</p>
+              <div class="mb-3 flex items-center gap-1.5 text-xs text-[#5E6A5B]"><span class="flex shrink-0">${icon('shield-check', 14)}</span>Signed off by the customer from their own inbox</div>
+              <div class="mt-auto flex items-center gap-2.5 border-t border-[#DDE2D5] pt-2.5">
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm">${escapeText(r.businessName)}</p>
+                  <p class="mt-0.5 text-xs text-[#5E6A5B]">${escapeText(place)}</p>
+                </div>
+                <a href="/r/${encodeURIComponent(r.recordId)}" aria-label="See ${escapeText(r.businessName)}’s Hobwell record" class="flex shrink-0 rounded-full p-2 transition hover:bg-[#F0F3E9]">${icon('arrow-right-up', 20)}</a>
+              </div>
+            </article>`;
+          }).join('');
+          filterRecords();
+        })
+        .catch(() => {});
       const filterButtons = [...document.querySelectorAll('[data-filter]')];
 
       function filterRecords() {
         const terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         let visible = 0;
-        document.querySelectorAll('#records article').forEach((card, index) => {
-          const record = records[index];
-          const text = `${record.name} ${record.trade} Bristol ${record.quote} ${record.summary}`.toLowerCase();
-          const show = (activeFilter === 'all' || record.category === activeFilter) && terms.every(term => text.includes(term));
+        document.querySelectorAll('#records article').forEach(card => {
+          const text = card.dataset.text || '';
+          const show = (activeFilter === 'all' || card.dataset.category === activeFilter) && terms.every(term => text.includes(term));
           card.classList.toggle('hidden', !show);
           if (show) visible++;
         });
-        document.getElementById('result-count').textContent = `${visible} example experience${visible === 1 ? '' : 's'}`;
+        document.getElementById('result-count').textContent = `${visible} ${recordNoun}${visible === 1 ? '' : 's'}`;
         document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
         filterButtons.forEach(button => {
           const active = button.dataset.filter === activeFilter;
@@ -803,12 +850,13 @@
         const search = document.getElementById('search');
         const sort = document.getElementById('record-sort');
         const clear = document.getElementById('clear-record-filters');
-        const cards = [...document.querySelectorAll('#records article')];
-        const names = cards.map(card => card.querySelector('[data-record]').dataset.record);
         function updateClear() {
           clear.hidden = !search.value.trim() && document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter === 'all';
         }
         sort.addEventListener('change', () => {
+          // Read the cards now: real records can replace the examples after the page loads.
+          const cards = [...document.querySelectorAll('#records article')];
+          const names = cards.map(card => card.dataset.name || '');
           const alphabetical = [...names].sort((a, b) => a.localeCompare(b));
           cards.forEach((card, index) => {
             card.style.order = String(sort.value === 'oldest' ? cards.length - index : sort.value === 'name' ? alphabetical.indexOf(names[index]) : index);

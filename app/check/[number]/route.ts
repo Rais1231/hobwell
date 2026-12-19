@@ -4,7 +4,9 @@ import { normaliseNumber } from '@/lib/check/companies-house'
 import { companyContextHtml } from '@/lib/check/company-context'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
 import { buildReport, type Report } from '@/lib/check/report'
+import { workRecordsHtml } from '@/lib/pages/work-records'
 import { clientIp, limited } from '@/lib/rate-limit'
+import { workRecords } from '@/lib/signoffs'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
 // so search engines and link previews can read it. The page then renders from the embedded data without refetching.
@@ -57,7 +59,11 @@ const isIndexed = (r: PublicReport) => r.curated || (Boolean(r.hobwellRecord) &&
 /** The full report for one company, with its "About this company" section if the page is indexed. */
 async function fullReport(number: string, report: Report) {
   const r = await withRecord(publicReport(number, report))
-  return isIndexed(r) ? { ...r, contextHtml: await companyContextHtml(r) } : r
+  // Work records signed off by customers, when a listed business has claimed this company.
+  const records = r.hobwellRecord ? await workRecords({ companyNumber: r.number, limit: 10 }).catch(() => []) : []
+  const recordsHtml = workRecordsHtml(records)
+  const contextHtml = isIndexed(r) ? await companyContextHtml(r) : null
+  return contextHtml || recordsHtml ? { ...r, contextHtml: `${contextHtml ?? ''}${recordsHtml}` } : r
 }
 
 function render(html: string, origin: string, r: PublicReport) {

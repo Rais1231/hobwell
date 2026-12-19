@@ -242,9 +242,13 @@ export const sharedQuote = pgTable('shared_quote', {
 })
 
 // A phone or browser a tradesperson has allowed to receive "new job" notifications. One row per device.
-// Work sign-off records (/sign/<id>): a business records a finished job, however it was found, and the customer
-// signs it off from their own inbox. Signed-off jobs count on the business's public record (same caps as quotes).
-// The warranty trail: problems the customer reports during the warranty, and when the business put them right.
+// Scope locks and work records (/lock/<id>), for any job however the business found the customer:
+//   1. Before work (optional): the customer locks the scope, price, dates and warranty from their own inbox.
+//   2. After: the business marks it finished, and the customer signs it off, answering whether the price stayed
+//      as agreed and the work was done as agreed. Signed-off jobs count on the business's public record (same
+//      caps as quotes), and with the customer's say-so, an anonymised record is published.
+//   3. The warranty trail: problems the customer reports during the warranty, and when they were put right.
+// Private feedback goes both ways and is never public (see /privacy#sign-offs).
 export const jobSignoff = pgTable('job_signoff', {
   id: text('id').primaryKey(),
   tradeUserId: text('trade_user_id')
@@ -252,9 +256,22 @@ export const jobSignoff = pgTable('job_signoff', {
     .references(() => user.id, { onDelete: 'cascade' }),
   title: text('title').notNull(),
   notes: text('notes').notNull().default(''),
-  completedOn: date('completed_on').notNull(),
+  tradeCategory: text('trade_category'),
+  postcodeArea: text('postcode_area'),
+  startOn: date('start_on'),
+  targetOn: date('target_on'),
+  lockedAt: timestamp('locked_at', { withTimezone: true }),
+  /** Null until the business marks the work finished. */
+  completedOn: date('completed_on'),
   pricePence: integer('price_pence'),
   warrantyMonths: integer('warranty_months').notNull().default(0),
+  priceKept: boolean('price_kept'),
+  promiseKept: boolean('promise_kept'),
+  isPublic: boolean('is_public').notNull().default(false),
+  customerFeedbackTags: text('customer_feedback_tags').array().notNull().default([]),
+  customerFeedbackNote: text('customer_feedback_note'),
+  businessFeedbackTags: text('business_feedback_tags').array().notNull().default([]),
+  businessFeedbackNote: text('business_feedback_note'),
   customerEmail: text('customer_email'),
   // The customer's private key to this record: confirms the email, then lets them report a problem later.
   customerToken: text('customer_token').unique(),

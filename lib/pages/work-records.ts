@@ -1,0 +1,33 @@
+import 'server-only'
+import { escapeHtml } from '@/lib/page-template'
+import type { WorkRecord } from '@/lib/signoffs'
+
+// The "Work records signed off by customers" section on a company check page (/check/<number>), for a company
+// a listed business has claimed. Anonymised: job, trade, postcode district, month and the customer's answers.
+
+const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
+const OUTCOME: Record<WorkRecord['outcome'], [string, string, string]> = {
+  kept: ['Promise kept', 'check', 'bg-[#F0F3E9] text-[#244B3D]'],
+  resolved: ['Put right', 'wrench', 'bg-[#F0F3E9] text-[#244B3D]'],
+  open: ['Problem open', 'clock', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+  'not-as-agreed': ['Not as agreed', 'triangle-alert', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+}
+const month = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+
+export function workRecordsHtml(records: WorkRecord[]) {
+  if (!records.length) return ''
+  const kept = records.filter(r => r.outcome === 'kept' || r.outcome === 'resolved').length
+  const items = records
+    .map(r => {
+      const [label, iconName, tone] = OUTCOME[r.outcome]
+      const detail = [r.priceKept === true ? 'Price stayed as agreed' : r.priceKept === false ? 'Price changed from the agreed price' : null, [r.trade, r.area].filter(Boolean).join(', ')].filter(Boolean).join(' · ')
+      return `<li class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"><span class="min-w-0"><span class="block text-[15px] text-[#263E34]">${escapeHtml(r.title)}</span><span class="block text-sm text-[#5E6A5B]">${escapeHtml(detail)} · ${escapeHtml(month(r.month))}</span></span><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${tone}">${icon(iconName, 12)}${label}</span></li>`
+    })
+    .join('')
+  return `
+          <section id="work-records" aria-labelledby="work-records-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <h2 id="work-records-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('pen-line', 18, 'text-[#244B3D]')}Work records signed off by customers</h2>
+            <p class="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">${kept} of the ${records.length} most recent published ${records.length === 1 ? 'record was' : 'records were'} done as agreed or put right. Each one was signed off by the customer from their own inbox and published with their permission. Names and addresses are never shown.</p>
+            <ul class="mt-2 flex flex-col divide-y divide-[#DDE2D5]">${items}</ul>
+          </section>`
+}

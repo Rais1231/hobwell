@@ -102,7 +102,8 @@ async function directJobsFor(userIds: string[]) {
     db
       .select({ userId: jobSignoff.tradeUserId, email: jobSignoff.customerEmail })
       .from(jobSignoff)
-      .where(and(inArray(jobSignoff.tradeUserId, userIds), isNotNull(jobSignoff.signedAt), gte(jobSignoff.signedAt, since))),
+      // Only jobs the customer signed off as done as agreed.
+      .where(and(inArray(jobSignoff.tradeUserId, userIds), isNotNull(jobSignoff.signedAt), eq(jobSignoff.promiseKept, true), gte(jobSignoff.signedAt, since))),
   ])
   const rows = [...quoted, ...signed]
   const perCustomer = new Map<string, { userId: string; count: number }>()
