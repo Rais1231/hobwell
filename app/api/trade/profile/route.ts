@@ -4,6 +4,7 @@ import { CREDENTIALS, SERVICES, isCredentialType, requirementsFor } from '@/lib/
 import { db } from '@/lib/db'
 import { tradeAccount, tradeCredential } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
+import { checkCompany } from '@/lib/company-watch'
 import { credentialState, readiness, retryUnmatched } from '@/lib/matching'
 import { limited } from '@/lib/rate-limit'
 
@@ -69,6 +70,7 @@ export async function PATCH(req: Request) {
   if (!body) return json({ error: 'bad-request' }, 400)
 
   const changes: Partial<typeof tradeAccount.$inferInsert> = {}
+  let companyChanged = false
   if ('phone' in body) {
     const phone = typeof body.phone === 'string' ? body.phone.replace(/[\s()-]/g, '') : ''
     if (!PHONE.test(phone)) return json({ error: 'bad-phone' }, 400)
@@ -90,17 +92,29 @@ export async function PATCH(req: Request) {
     const raw = typeof body.companyNumber === 'string' ? body.companyNumber.trim().toUpperCase().replace(/\s+/g, '') : ''
     const number = /^\d{6,8}$/.test(raw) ? raw.padStart(8, '0') : raw
     if (number && !/^(\d{8}|[A-Z]{2}\d{6})$/.test(number)) return json({ error: 'bad-company-number' }, 400)
-    changes.companyNumber = number || null
+    const [current] = await db.select({ companyNumber: tradeAccount.companyNumber, companyBlocked: tradeAccount.companyBlocked }).from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
+    // A paused company can switch to its correct number, which is checked straight away, but can't drop the number
+    // to carry on as if it were a sole trader.
+    if (!number && current?.companyBlocked) return json({ error: 'company-blocked' }, 409)
+    if (number !== (current?.companyNumber ?? '')) {
+      changes.companyNumber = number || null
+      changes.companyStatus = null
+      // A paused company stays paused until the register confirms the new number is active.
+      changes.companyBlocked = Boolean(number) && Boolean(current?.companyBlocked)
+      changes.companyCheckedAt = null
+      companyChanged = Boolean(number)
+    }
   }
   if (!Object.keys(changes).length) return json({ error: 'nothing-to-change' }, 400)
 
   const [row] = await db.update(tradeAccount).set({ ...changes, updatedAt: new Date() }).where(eq(tradeAccount.userId, userId)).returning()
   if (!row) return json({ error: 'not-a-trade-account' }, 403)
+  const origin = siteOrigin(req)
+  const link = (path: string) => `${origin}${path}`
+  // A new company number is read from Companies House now, rather than waiting for the daily check.
+  if (companyChanged) await checkCompany(userId, link)
   const result = await view(userId)
-  if (result?.ready) {
-    const origin = siteOrigin(req)
-    await retryUnmatched(path => `${origin}${path}`)
-  }
+  if (result?.ready) await retryUnmatched(link)
   return json(result)
 }
 

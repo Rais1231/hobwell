@@ -1,5 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import { siteOrigin } from '@/lib/check/public-report'
+import { checkCompanies } from '@/lib/company-watch'
 import { retryUnmatched, sendFollowUps } from '@/lib/matching'
 import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
 
@@ -13,9 +14,11 @@ export async function GET(req: Request) {
 
   const origin = siteOrigin(req)
   const link = (path: string) => `${origin}${path}`
+  // Companies House first, so a company closed overnight isn't re-matched by retryUnmatched below.
+  const companies = await checkCompanies(link)
   const result = await sendFollowUps(link)
   const rematched = await retryUnmatched(link)
   const renewals = await syncCredentialReminders()
   const checkins = await sendDueReminders(link)
-  return Response.json({ ...result, rematched, renewals, checkins }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, rematched, renewals, checkins, companies }, { headers: { 'Cache-Control': 'no-store' } })
 }

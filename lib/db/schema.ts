@@ -62,6 +62,11 @@ export const tradeAccount = pgTable('trade_account', {
   // Brief services this business takes, from the list on the brief page.
   services: text('services').array().notNull().default([]),
   companyNumber: text('company_number'),
+  // Read from Companies House every day (lib/company-watch.ts). A company that's dissolved, in liquidation or being
+  // struck off is blocked from matching and the open directory until the register shows it active again.
+  companyStatus: text('company_status'),
+  companyBlocked: boolean('company_blocked').notNull().default(false),
+  companyCheckedAt: timestamp('company_checked_at', { withTimezone: true }),
   // Opt-in: list this business in the public open-standard feed (/api/open/v1/trades).
   openDirectory: boolean('open_directory').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

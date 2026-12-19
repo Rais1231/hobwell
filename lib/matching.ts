@@ -57,6 +57,7 @@ export async function readiness(userId: string) {
   if (!account.services.length) missing.push('services')
   if (!billing?.card) missing.push('card')
   for (const type of BASE_CREDENTIALS) if (!verified.has(type)) missing.push(type)
+  if (account.companyBlocked) missing.push('company')
   return { account, credentials, verified, missing, ready: missing.length === 0 }
 }
 
@@ -112,6 +113,8 @@ async function qualifiedTrades(service: string, outward: string, requirements: C
       and(
         arrayContains(tradeAccount.services, [service]),
         arrayContains(tradeAccount.areas, [outward]),
+        // Companies House shows the company closed, insolvent or being struck off (lib/company-watch.ts).
+        eq(tradeAccount.companyBlocked, false),
         sql`${tradeBilling.paymentMethodId} is not null`,
         eq(tradeBilling.livemode, liveMode()),
       ),
