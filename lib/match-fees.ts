@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNull, lt, or, sql } from 'drizzle-orm'
 import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { matchFee, tradeBilling, user } from '@/lib/db/schema'
@@ -264,24 +264,36 @@ export async function refundMatchFee(userId: string, feeId: number): Promise<Res
 }
 
 /**
- * The fee a Stripe webhook message is about, if it's one still waiting on the bank ("processing") and the payment
- * has now ended. Fees mid-charge are left to the charge itself; settled or refunded fees are never touched again.
+ * The fee a Stripe webhook message is about, if the payment has now ended and the fee is still unsettled here:
+ * either waiting on the bank ("processing"), or left mid-charge ("charging") because Hobwell never heard Stripe's
+ * answer, for example after a network error. Settled or refunded fees are never touched again.
  */
 export async function pendingFeeForIntent(intent: Stripe.PaymentIntent) {
   if (intent.status !== 'succeeded' && intent.status !== 'canceled' && intent.status !== 'requires_payment_method') return null
-  const [fee] = await db
+  const [processing] = await db
     .select()
     .from(matchFee)
     .where(and(eq(matchFee.paymentIntentId, intent.id), eq(matchFee.status, 'processing')))
     .limit(1)
+  const feeId = Number(intent.metadata?.feeId)
+  const [unanswered] = processing || !Number.isInteger(feeId)
+    ? []
+    : await db
+        .select()
+        .from(matchFee)
+        .where(and(eq(matchFee.id, feeId), eq(matchFee.status, 'charging'), isNull(matchFee.paymentIntentId)))
+        .limit(1)
+  const fee = processing ?? unanswered
   if (!fee || fee.livemode !== intent.livemode || intent.amount !== fee.amountPence || intent.currency !== fee.currency) return null
+  if (!processing && (intent.metadata?.matchRef !== fee.matchRef || intent.metadata?.userId !== fee.userId)) return null
   return fee
 }
 
-/** Records how a pending fee ended, as Stripe reported it. Only applies while the fee is still processing. */
+/** Records how an unsettled fee ended, as Stripe reported it. Only applies while it is still unsettled. */
 export async function settleFromStripe(fee: Fee, intent: Stripe.PaymentIntent) {
-  const [current] = await db.select({ status: matchFee.status }).from(matchFee).where(eq(matchFee.id, fee.id)).limit(1)
-  return current?.status === 'processing' ? settle(fee, intent) : null
+  const [current] = await db.select({ status: matchFee.status, paymentIntentId: matchFee.paymentIntentId }).from(matchFee).where(eq(matchFee.id, fee.id)).limit(1)
+  const unsettled = current?.status === 'processing' || (current?.status === 'charging' && !current.paymentIntentId)
+  return unsettled ? settle(fee, intent) : null
 }
 
 /** A refund made outside the site (for example in the Stripe dashboard) shows on the fee too. */
