@@ -1,5 +1,7 @@
 import 'server-only'
+import { recordIdForCompany } from '@/lib/open-standard'
 import { STATUS_LABEL } from './companies-house'
+import { isTradeCompany, standingFrom } from './standing'
 import { questionsFor } from './questions'
 import type { Report } from './report'
 import { scan } from './scan'
@@ -11,6 +13,11 @@ export function publicReport(number: string, r: Report) {
   const office = p.registered_office_address
   const directors = r.officers.filter(o => !o.resigned_on && /director/.test(o.officer_role))
   const active = p.company_status === 'active'
+  const standing = standingFrom(p)
+  // A small trade company's registered office is often the director's home, so the page shows the town and
+  // postcode area only. The full address stays one click away on Companies House.
+  const outward = office?.postal_code?.trim().toUpperCase().split(/\s+/)[0]
+  const area = [office?.locality, outward].filter(Boolean).join(', ') || null
 
   return {
     number,
@@ -25,7 +32,7 @@ export function publicReport(number: string, r: Report) {
     questions: active ? questionsFor(r.signals) : [],
     sheet: {
       incorporated: p.date_of_creation ?? null,
-      office: [office?.premises, office?.address_line_1, office?.locality, office?.postal_code].filter(Boolean).join(', ') || null,
+      office: area,
       nextAccountsDue: p.accounts?.next_due ?? null,
       nextStatementDue: p.confirmation_statement?.next_due ?? null,
       directors: directors.length,
@@ -34,8 +41,19 @@ export function publicReport(number: string, r: Report) {
     payment: r.payment,
     statement: r.statement,
     officialUrl: r.officialUrl,
+    // For a trade company the register shows has stopped trading, the page offers help to its customers.
+    // The wording is the register's own ("is in liquidation"), never Hobwell's judgement.
+    ceased: isTradeCompany(p.sic_codes) && standing.blocked ? standing.reason : null,
+    // Filled in by withRecord: the business's public Hobwell record, if it has claimed this company.
+    hobwellRecord: null as string | null,
     checkedAt: new Date().toISOString(),
   }
+}
+
+/** Adds the business's Hobwell record, if a listed business has this company number. */
+export async function withRecord<T extends { number: string; hobwellRecord: string | null }>(report: T): Promise<T> {
+  const id = await recordIdForCompany(report.number).catch(() => null)
+  return { ...report, hobwellRecord: id }
 }
 
 export type PublicReport = ReturnType<typeof publicReport>
