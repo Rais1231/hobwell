@@ -284,16 +284,17 @@ export function feeApprovalEmail(person: { name: string }, job: { title: string 
 }
 
 /** To the customer: a professional quoted for their job. */
-export function quoteReceivedEmail(person: { name: string }, job: { title: string; businessName: string; pence: number }, link: (path: string) => string): RenderedEmail {
+// Quotes are compared blind, so this email never names the business. Names appear once the customer chooses.
+export function quoteReceivedEmail(person: { name: string }, job: { title: string; pence: number }, link: (path: string) => string): RenderedEmail {
   const price = `£${(job.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: job.pence % 100 ? 2 : 0 })}`
   return layout({
     subject: `New quote for “${job.title}”: ${price}`,
-    preheader: `${job.businessName} has quoted. Compare it on your jobs page.`,
+    preheader: 'A checked professional has quoted. Compare it on your jobs page.',
     eyebrow: 'New quote',
-    heading: `${job.businessName} quoted ${price}.`,
+    heading: `A checked professional quoted ${price}.`,
     greeting: `Hi ${firstName(person.name)},`,
     blocks: [
-      { type: 'p', text: `You have a new quote for “${job.title}”. You can see what’s included, their company check and their verified credentials side by side with any others.` },
+      { type: 'p', text: `You have a new quote for “${job.title}”. Compare what’s included, their checked credentials and track record side by side with any others. Names stay hidden until you choose, so you can judge on merit.` },
       { type: 'button', label: 'Compare quotes', href: link('/jobs') },
       { type: 'note', text: 'Your details stay private until you choose someone. There’s no obligation to choose anyone.' },
     ],

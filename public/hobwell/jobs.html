@@ -171,6 +171,7 @@
         const status = text => { $('jobs-status').textContent = text; };
         let briefs = [];
         let confirming = null;
+        let byPrice = false;
 
         const BRIEF_STATE = {
           open: 'Waiting for quotes',
@@ -185,16 +186,22 @@
           const creds = q.credentials.length
             ? `<ul class="mt-4 flex flex-wrap gap-2">${q.credentials.map(c => `<li class="inline-flex items-center gap-1.5 rounded-full bg-[#F0F3E9] px-3 py-1.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="h-4 w-4"></i>${esc(c.label)}${c.scheme ? ' · ' + esc(c.scheme) : ''}${c.reference ? ' <span class="tabular-nums">' + esc(c.reference) + '</span>' : ''}${c.checkedOn ? '<span class="text-[#5E6A5B]"> · checked ' + esc(new Date(c.checkedOn).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span>' : ''}</li>`).join('')}</ul>`
             : '';
-          const company = q.companyNumber ? `<a href="/check/${encodeURIComponent(q.companyNumber)}" class="mt-3 inline-flex min-h-9 items-center gap-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4"><i data-lucide="building-2" class="h-4 w-4"></i>See their company check</a>` : '';
+          const who = q.businessName || q.label;
+          const company = q.companyNumber
+            ? `<a href="/check/${encodeURIComponent(q.companyNumber)}" class="mt-3 inline-flex min-h-9 items-center gap-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4"><i data-lucide="building-2" class="h-4 w-4"></i>See their company check</a>`
+            : q.company ? `<p class="mt-3 flex items-center gap-2 text-sm text-[#263E34]"><i data-lucide="building-2" class="h-4 w-4 text-[#244B3D]"></i>${esc([q.company.kind, q.company.years != null ? 'trading ' + (q.company.years < 1 ? 'under a year' : q.company.years + (q.company.years === 1 ? ' year' : ' years')) : null, q.company.standing ? q.company.standing.toLowerCase() : null].filter(Boolean).join(' · '))}</p>` : '';
+          const track = q.track && q.track.jobs >= 3
+            ? `<p class="mt-2 flex items-center gap-2 text-sm text-[#263E34]"><i data-lucide="circle-check" class="h-4 w-4 text-[#244B3D]"></i>${q.track.wentAhead} of ${q.track.jobs} jobs went ahead in the last year</p>`
+            : `<p class="mt-2 flex items-center gap-2 text-sm text-[#5E6A5B]"><i data-lucide="sparkles" class="h-4 w-4 text-[#929E73]"></i>New to Hobwell</p>`;
           let action = '';
           if (q.status === 'quoted' && brief.status === 'open') {
             action = confirming === q.id
-              ? `<div class="mt-5 flex flex-col gap-2 rounded-2xl bg-[#F0F3E9] p-4 sm:flex-row sm:items-center sm:justify-between"><p class="text-[15px] leading-relaxed text-[#263E34]">Share your number and address with ${esc(q.businessName)}? You pay Hobwell nothing.</p><div class="flex gap-2"><button type="button" data-confirm="${q.id}" class="min-h-10 flex-1 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] hover:bg-[#1B3B30] disabled:opacity-70">Yes, choose them</button><button type="button" data-cancel class="min-h-10 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#5E6A5B]">Not yet</button></div></div>`
-              : `<button type="button" data-choose="${q.id}" class="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#244B3D] px-6 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] sm:w-auto" aria-label="Choose the quote from ${esc(q.businessName)}">Choose this quote</button>`;
+              ? `<div class="mt-5 flex flex-col gap-2 rounded-2xl bg-[#F0F3E9] p-4 sm:flex-row sm:items-center sm:justify-between"><p class="text-[15px] leading-relaxed text-[#263E34]">Share your number and address with ${esc(who)}? Their name and company check appear once you choose. You pay Hobwell nothing.</p><div class="flex gap-2"><button type="button" data-confirm="${q.id}" class="min-h-10 flex-1 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] hover:bg-[#1B3B30] disabled:opacity-70">Yes, choose them</button><button type="button" data-cancel class="min-h-10 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#5E6A5B]">Not yet</button></div></div>`
+              : `<button type="button" data-choose="${q.id}" class="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#244B3D] px-6 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] sm:w-auto" aria-label="Choose the quote from ${esc(who)}">Choose this quote</button>`;
           } else if (q.status === 'awaiting_fee') {
             action = `<div class="mt-5 rounded-2xl bg-[#FAF0DF] p-4 text-[15px] leading-relaxed text-[#5C4A2E]"><p>You chose ${esc(q.businessName)}. They just need to confirm, usually within a few hours, then you’ll both get each other’s details.</p><button type="button" data-give-up="${q.id}" class="mt-3 min-h-9 rounded-full border border-[#E8D7B6] bg-[#FFFFFF] px-4 text-sm text-[#5C4A2E]">Choose someone else instead</button></div>`;
           } else if (q.status === 'unavailable') {
-            action = `<p class="mt-4 text-sm text-[#5E6A5B]">${esc(q.businessName)} can’t take this job right now. You can choose another quote.</p>`;
+            action = `<p class="mt-4 text-sm text-[#5E6A5B]">${esc(who)} can’t take this job right now. You can choose another quote.</p>`;
           } else if (q.status === 'chosen' && q.contact) {
             const outcome = q.outcome === 'went_ahead' ? 'Thanks: you said the job went ahead.' : q.outcome === 'didnt_go_ahead' ? 'Thanks: you said it didn’t go ahead.' : q.outcome === 'no_reply' ? 'They told us you hadn’t replied. Reply to our email if that’s not right.' : '';
             action = `<div class="mt-5 rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
@@ -218,12 +225,12 @@
           const muted = q.status === 'lost' || q.status === 'unavailable';
           return `<li class="rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6${muted ? ' opacity-70' : ''}">
             <div class="flex flex-wrap items-start justify-between gap-4">
-              <div class="min-w-0"><p class="text-base text-[#263E34]">${esc(q.businessName)}</p><p class="text-sm text-[#5E6A5B]">${esc(q.trade)}</p></div>
+              <div class="min-w-0"><p class="text-base text-[#263E34]">${esc(who)}</p><p class="text-sm text-[#5E6A5B]">${esc(q.trade)}${q.businessName ? "" : " · name shown once you choose"}</p></div>
               <p class="text-xl tabular-nums tracking-tight text-[#263E34]">${money(q.pence)}</p>
             </div>
             ${q.availability ? `<p class="mt-3 flex items-center gap-2 text-sm text-[#263E34]"><i data-lucide="calendar" class="h-4 w-4 text-[#244B3D]"></i>${esc(q.availability)}</p>` : ''}
             <p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-[#5E6A5B]">${esc(q.message)}</p>
-            ${creds}${company}${action}
+            ${company}${track}${creds}${action}
           </li>`;
         }
 
@@ -254,7 +261,7 @@
         function render() {
           $('jobs-empty').hidden = briefs.length > 0;
           $('brief-list').innerHTML = briefs.map(b => {
-            const quotes = [...b.quotes].sort((x, y) => (x.status === 'chosen' ? -1 : y.status === 'chosen' ? 1 : x.pence - y.pence));
+            const quotes = byPrice ? [...b.quotes].sort((x, y) => (x.businessName ? -1 : y.businessName ? 1 : x.pence - y.pence)) : b.quotes;
             const waiting = b.status === 'open' && b.waiting ? `<p class="mt-4 text-sm text-[#5E6A5B]">${b.quotes.length ? 'Waiting for ' + b.waiting + ' more ' + (b.waiting === 1 ? 'quote' : 'quotes') + '.' : 'Sent to ' + b.sentTo + ' checked ' + (b.sentTo === 1 ? 'professional' : 'professionals') + '. Quotes usually arrive within a day.'}</p>` : '';
             const unmatched = b.status === 'unmatched' ? '<p class="mt-4 rounded-2xl bg-[#FAF0DF] p-4 text-[15px] leading-relaxed text-[#5C4A2E]">No one verified for this kind of work covers your area yet. We’ll email you as soon as someone suitable can quote.</p>' : '';
             return `<li>
@@ -264,11 +271,18 @@
               </div>
               ${tracker(b)}
               ${waiting}${unmatched}
+              ${quotes.filter(q => !q.businessName).length > 1 ? `<div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F0F3E9] px-4 py-3"><p class="text-[15px] leading-relaxed text-[#263E34]">Names are hidden until you choose, so you compare the work, not the branding.</p><button type="button" data-sort aria-pressed="${byPrice}" class="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#244B3D]"><i data-lucide="arrow-down-up" class="h-4 w-4"></i>${byPrice ? "Showing lowest price first" : "Lowest price first"}</button></div>` : ""}
               ${quotes.length ? `<ul class="mt-5 flex flex-col gap-4" aria-label="Quotes for ${esc(b.title)}">${quotes.map(q => quoteCard(b, q)).join('')}</ul>` : ''}
             </li>`;
           }).join('');
           icons();
         }
+
+        $('brief-list').addEventListener('click', event => {
+          if (!event.target.closest('[data-sort]')) return;
+          byPrice = !byPrice;
+          render();
+        });
 
         async function request(body) {
           const res = await fetch('/api/briefs', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
