@@ -262,6 +262,25 @@ export async function tradeJobs(tradeUserId: string) {
   })
 }
 
+/** Customers whose job with this trade went ahead. They're the trade's to rebook directly, with no fee. */
+export async function tradeCustomers(tradeUserId: string) {
+  const rows = await db
+    .select({ customerId: jobBrief.userId, name: user.name, email: user.email, phone: jobBrief.phone, title: jobBrief.title, at: briefMatch.outcomeAt })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .innerJoin(user, eq(user.id, jobBrief.userId))
+    .where(and(eq(briefMatch.tradeUserId, tradeUserId), eq(briefMatch.status, 'chosen'), eq(briefMatch.outcome, 'went_ahead')))
+    .orderBy(desc(briefMatch.outcomeAt))
+    .limit(1000)
+  const byCustomer = new Map<string, { name: string; email: string; phone: string; lastJob: string; lastJobOn: string | null; jobs: number }>()
+  for (const row of rows) {
+    const existing = byCustomer.get(row.customerId)
+    if (existing) existing.jobs++
+    else byCustomer.set(row.customerId, { name: row.name, email: row.email, phone: row.phone, lastJob: row.title, lastJobOn: row.at?.toISOString().slice(0, 10) ?? null, jobs: 1 })
+  }
+  return [...byCustomer.values()]
+}
+
 export function parseQuote(body: Record<string, unknown>) {
   const pounds = Number(body.price)
   if (!Number.isFinite(pounds) || pounds < 1 || pounds > 100_000) return fail('bad-price')

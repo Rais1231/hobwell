@@ -213,9 +213,16 @@
                 Sign out
               </button>
             </div>
+            <div class="flex flex-col gap-3 border-t border-[#DDE2D5] py-5 sm:flex-row sm:items-center sm:justify-between">
+              <span><span class="block">Export everything</span><span class="mt-1 block text-sm text-[#5E6A5B]">Download all Hobwell holds about you, as one file. It’s yours to keep or take elsewhere.</span></span>
+              <a href="/api/account/export" download="" class="inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
+                <i data-lucide="download" class="h-4 w-4"></i>
+                Export my data
+              </a>
+            </div>
             <details class="group border-y border-[#DDE2D5] py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-3 [&amp;::-webkit-details-marker]:hidden">
-                <span><span class="block">Delete your account</span><span class="mt-1 block text-sm text-[#5E6A5B]">Removes your account and saved companies for good.</span></span>
+                <span><span class="block">Delete your account</span><span class="mt-1 block text-sm text-[#5E6A5B]">Removes your account, briefs and saved companies for good. Export first if you’d like a copy.</span></span>
                 <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none"></i>
               </summary>
               <form id="delete-form" class="mt-5 flex max-w-md flex-col gap-3" novalidate="">

@@ -281,6 +281,38 @@
 
         <p id="setting-status" role="status" aria-live="polite" class="sr-only"></p>
 
+        <section id="customers" aria-labelledby="customers-title" class="mt-9 scroll-mt-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="customers-title" class="flex items-center gap-3 text-lg font-normal tracking-tight sm:text-xl"><i data-lucide="users" class="h-6 w-6 text-[#244B3D]"></i>Your customers</h2>
+              <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-[#5E6A5B]">Once a job goes ahead, that customer is yours. Rebook them directly, any time, with no Hobwell fee.</p>
+            </div>
+            <button id="customers-csv" type="button" hidden="" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="download" class="h-4 w-4"></i>Download as CSV</button>
+          </div>
+          <ul id="customers-list" class="mt-4 flex flex-col gap-3"></ul>
+          <p id="customers-empty" class="mt-4 rounded-2xl border border-dashed border-[#DDE2D5] p-5 text-[15px] leading-relaxed text-[#5E6A5B]">Customers appear here after a job you were chosen for goes ahead.</p>
+        </section>
+
+        <section id="your-data" aria-labelledby="data-title" class="mt-9 rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 id="data-title" class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="shield-check" class="h-5 w-5 text-[#244B3D]"></i>Your data</h2>
+          <div class="mt-4 flex flex-col gap-3 border-t border-[#DDE2D5] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <span><span class="block">Export everything</span><span class="mt-1 block text-sm text-[#5E6A5B]">Your business details, credentials, jobs, customers and fees, as one file.</span></span>
+            <a href="/api/account/export" download="" class="inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="download" class="h-4 w-4"></i>Export my data</a>
+          </div>
+          <details class="group mt-4 border-t border-[#DDE2D5] pt-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 [&amp;::-webkit-details-marker]:hidden">
+              <span><span class="block">Delete your account</span><span class="mt-1 block text-sm text-[#5E6A5B]">Removes your business, credentials and saved card for good. Any open quotes are withdrawn, so no customer is left waiting.</span></span>
+              <i data-lucide="plus" class="h-4 w-4 shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none"></i>
+            </summary>
+            <form id="trade-delete-form" class="mt-5 flex max-w-md flex-col gap-3" novalidate="">
+              <label for="trade-delete-password" class="text-sm text-[#5E6A5B]">Enter your password to confirm</label>
+              <input id="trade-delete-password" type="password" autocomplete="current-password" maxlength="128" required="" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              <p id="trade-delete-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
+              <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#7A2E22] px-5 py-3 text-sm text-[#FFFFFF] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-70"><i data-lucide="trash-2" class="h-4 w-4"></i>Delete my account</button>
+            </form>
+          </details>
+        </section>
+
         <nav aria-label="Account" class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#DDE2D5] pt-5 text-sm">
           <a href="/account" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Saved companies and account settings</a>
           <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check a business</a>
@@ -880,7 +912,54 @@
           renderAll();
           loadBilling();
           loadProfile().then(loadJobs);
+          loadCustomers();
         }
+
+        let customers = [];
+        async function loadCustomers() {
+          try {
+            const res = await fetch('/api/trade/customers', { credentials: 'same-origin', cache: 'no-store' });
+            customers = res.ok ? (await res.json()).customers : [];
+          } catch { customers = []; }
+          $('customers-empty').hidden = customers.length > 0;
+          $('customers-csv').hidden = customers.length === 0;
+          $('customers-list').innerHTML = customers.map(c => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <span class="min-w-0"><span class="block text-[#263E34]">${esc(c.name)}</span><span class="block text-sm text-[#5E6A5B]">${esc(c.lastJob)}${c.jobs > 1 ? ' · ' + c.jobs + ' jobs' : ''}</span></span>
+            <span class="flex flex-wrap gap-2">
+              ${c.phone ? `<a href="tel:${esc(c.phone)}" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DDE2D5] px-4 text-sm text-[#244B3D]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(c.phone)}</a>` : ''}
+              <a href="mailto:${esc(c.email)}" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DDE2D5] px-4 text-sm text-[#244B3D]"><i data-lucide="mail" class="h-4 w-4"></i>${esc(c.email)}</a>
+            </span>
+          </li>`).join('');
+          icons();
+        }
+        $('customers-csv').addEventListener('click', () => {
+          // Cells starting with = + - @ are prefixed so spreadsheet apps never treat them as formulas.
+          const cell = value => { let text = String(value ?? ''); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
+          const rows = [['Name', 'Email', 'Phone', 'Last job', 'Last job date', 'Jobs together'], ...customers.map(c => [c.name, c.email, c.phone, c.lastJob, c.lastJobOn, c.jobs])];
+          const blob = new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'hobwell-customers.csv';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        });
+
+        $('trade-delete-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const password = $('trade-delete-password').value;
+          if (!password) { $('trade-delete-error').textContent = 'Enter your password to confirm.'; $('trade-delete-password').focus(); return; }
+          const button = event.currentTarget.querySelector('button');
+          button.disabled = true;
+          $('trade-delete-error').textContent = '';
+          try {
+            const response = await fetch('/api/auth/delete-user', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+            if (response.ok) { try { sessionStorage.removeItem('hobwell:kind'); } catch {} location.replace('/?account=deleted'); return; }
+            $('trade-delete-error').textContent = response.status === 429 ? 'Too many attempts. Please wait a minute.' : 'That password didn’t match. Your account hasn’t been deleted.';
+          } catch {
+            $('trade-delete-error').textContent = 'Something went wrong. Your account hasn’t been deleted.';
+          }
+          button.disabled = false;
+        });
 
         $('setup-form').addEventListener('submit', async event => {
           event.preventDefault();
