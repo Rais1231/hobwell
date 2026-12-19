@@ -29,13 +29,16 @@ function fillText(html: string, id: string, text: string) {
   return html.replace(new RegExp(`(<[a-z0-9]+ id="${id}"[^>]*>)(</[a-z0-9]+>)`), (_, open: string, close: string) => `${open}${escapeHtml(text)}${close}`)
 }
 
+/** Name first, since people search by business name; the number tells apart companies with similar names. */
+const pageTitle = (r: Pick<PublicReport, 'name' | 'number'>) => `${niceName(r.name)} (${r.number}) – Check Credentials & Work Record | Hobwell`
+
+/** Status, incorporation year, area and Hobwell verification, in the order a searcher scans for them. */
 function describe(r: PublicReport) {
-  const asks = r.signals.filter(s => s.severity !== 'good').length
-  const detail =
-    r.band === 'clear'
-      ? 'keeps up with its legal obligations'
-      : `has ${asks} ${asks === 1 ? 'thing' : 'things'} worth asking about`
-  return `${niceName(r.name)} (company ${r.number}) is ${r.status.toLowerCase()} and judged “${r.label}”: it ${detail}. Filings, insolvency, directors and payment record, read from Companies House. Free, no sign-up.`
+  const year = r.sheet.incorporated?.slice(0, 4)
+  const facts = `${niceName(r.name)} (${r.number}): ${r.status.toLowerCase()} limited company${r.sheet.office ? ` in ${r.sheet.office}` : ''}${year ? `, incorporated ${year}` : ''}.`
+  const verified = r.hobwellRecord ? 'Verified on Hobwell: ID and insurance checked.' : 'Not yet verified by Hobwell.'
+  // Kept near Google's ~160-character snippet, with the facts searchers scan for first.
+  return `${facts} ${verified} Free Companies House check.`
 }
 
 // The check page template carries its own canonical link, so swap it rather than adding a second.
@@ -59,7 +62,7 @@ async function fullReport(number: string, report: Report) {
 
 function render(html: string, origin: string, r: PublicReport) {
   const name = niceName(r.name)
-  const title = `${name}: is it legit? Company check — Hobwell`
+  const title = pageTitle(r)
   const description = describe(r)
   const url = `${origin}/check/${r.number}`
   const image = `${origin}/check/${r.number}/og`

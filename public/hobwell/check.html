@@ -673,7 +673,7 @@
         function renderReport(r) {
           const name = niceName(r.name);
           // Same as the server-built title (app/check/[number]/route.ts), since search engines also run this script.
-          document.title = `${name}: is it legit? Company check — Hobwell`;
+          document.title = `${name} (${r.number}) – Check Credentials & Work Record | Hobwell`;
           setCrumb(name);
           $('company-meta').textContent = `Company ${r.number} · ${r.status}`;
           $('company-name').textContent = name;
