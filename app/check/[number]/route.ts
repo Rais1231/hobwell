@@ -20,7 +20,8 @@ const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003
 function setMeta(html: string, attr: 'name' | 'property', key: string, value: string) {
   const tag = `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
   const pattern = new RegExp(`<meta ${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" content="[^"]*">`)
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
+  // Replacer functions, so a "$" in a company name is inserted literally rather than read as a replacement pattern.
+  return pattern.test(html) ? html.replace(pattern, () => tag) : html.replace('</head>', () => `    ${tag}\n  </head>`)
 }
 
 function fillText(html: string, id: string, text: string) {
@@ -39,7 +40,7 @@ function describe(r: PublicReport) {
 // The check page template carries its own canonical link, so swap it rather than adding a second.
 const withCanonical = (html: string, url: string) => {
   const tag = `<link rel="canonical" href="${escapeHtml(url)}">`
-  return /<link rel="canonical" href="[^"]*">/.test(html) ? html.replace(/<link rel="canonical" href="[^"]*">/, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
+  return /<link rel="canonical" href="[^"]*">/.test(html) ? html.replace(/<link rel="canonical" href="[^"]*">/, () => tag) : html.replace('</head>', () => `    ${tag}\n  </head>`)
 }
 
 function render(html: string, origin: string, r: PublicReport) {
@@ -49,7 +50,7 @@ function render(html: string, origin: string, r: PublicReport) {
   const url = `${origin}/check/${r.number}`
   const image = `${origin}/check/${r.number}/og`
 
-  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+  let out = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
   out = setMeta(out, 'name', 'description', description)
   out = setMeta(out, 'property', 'og:type', 'article')
   out = setMeta(out, 'property', 'og:title', `${name}: ${r.label}`)
@@ -71,10 +72,7 @@ function render(html: string, origin: string, r: PublicReport) {
       { '@type': 'ListItem', position: 3, name, item: url },
     ],
   }
-  out = out.replace(
-    '</head>',
-    `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`,
-  )
+  out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`)
 
   // Show the report straight away instead of the search view and the loading message.
   out = out
@@ -87,7 +85,7 @@ function render(html: string, origin: string, r: PublicReport) {
   out = fillText(out, 'verdict-label', r.label)
   out = fillText(out, 'verdict-summary', r.summary)
 
-  return out.replace(/(<body[^>]*>)/, `$1\n    <script id="report-data" type="application/json">${safeJson(r)}</script>`)
+  return out.replace(/<body[^>]*>/, body => `${body}\n    <script id="report-data" type="application/json">${safeJson(r)}</script>`)
 }
 
 const noIndex = (html: string) => setMeta(html, 'name', 'robots', 'noindex')
@@ -100,13 +98,13 @@ const FAST_MS = 250
 /** The page with its loading outline showing, ready for the report to arrive later in the same response. */
 function loadingPage(html: string, origin: string, number: string) {
   const url = `${origin}/check/${number}`
-  let out = html.replace(/<title>[^<]*<\/title>/, `<title>Company ${escapeHtml(number)}: company check — Hobwell</title>`)
+  let out = html.replace(/<title>[^<]*<\/title>/, () => `<title>Company ${escapeHtml(number)}: company check — Hobwell</title>`)
   out = withCanonical(out, url)
   out = setMeta(out, 'property', 'og:url', url)
   out = out
     .replace('<div id="search-view">', '<div id="search-view" hidden="">')
     .replace('<div id="report-view" hidden="">', '<div id="report-view">')
-  return out.replace(/(<body[^>]*>)/, `$1\n    <script>window.__hobwellReportStreaming=${safeJson(number)}</script>`)
+  return out.replace(/<body[^>]*>/, body => `${body}\n    <script>window.__hobwellReportStreaming=${safeJson(number)}</script>`)
 }
 
 function streamPage(html: string, origin: string, number: string, reportPromise: ReturnType<typeof buildReport>) {

@@ -233,10 +233,15 @@ export async function confirmFeeAuthentication(userId: string, sessionId: string
     .returning()
   if (updated) return { ok: true, value: updated }
 
-  // The fee was already settled another way, so this second payment is a duplicate: give it straight back.
-  await client.refunds.create({ payment_intent: intent.id, reason: 'duplicate' }, { idempotencyKey: `hobwell-duplicate-refund:${intent.id}` })
+  // The webhook and the trade's return to the dashboard both confirm the same payment, often at the same moment.
+  // If the other one just settled the fee with this payment, it isn't a duplicate: there's nothing to refund.
   const [current] = await db.select().from(matchFee).where(eq(matchFee.id, fee.id)).limit(1)
-  return { ok: true, value: current }
+  if (current?.paymentIntentId === intent.id) return { ok: true, value: current }
+
+  // The fee was already settled by a different payment, so this one is a duplicate: give it straight back.
+  await client.refunds.create({ payment_intent: intent.id, reason: 'duplicate' }, { idempotencyKey: `hobwell-duplicate-refund:${intent.id}` })
+  const [after] = await db.select().from(matchFee).where(eq(matchFee.id, fee.id)).limit(1)
+  return { ok: true, value: after }
 }
 
 /** Refunds a paid match fee in full, for example when the customer doesn't reply within 7 days. */
