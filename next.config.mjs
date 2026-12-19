@@ -62,6 +62,9 @@ const nextConfig = {
   // The server-built company page reads this template at request time.
   outputFileTracingIncludes: {
     '/check/[number]': ['./public/hobwell/check.html'],
+    '/r/[id]': ['./public/hobwell/record.html'],
+    '/high-wycombe': ['./public/hobwell/town.html'],
+    '/high-wycombe/[trade]': ['./public/hobwell/town.html'],
   },
   async rewrites() {
     return { beforeFiles: pages }

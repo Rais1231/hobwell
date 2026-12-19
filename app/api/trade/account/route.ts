@@ -2,6 +2,8 @@ import { eq } from 'drizzle-orm'
 import { getUserId } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { tradeAccount } from '@/lib/db/schema'
+import { siteOrigin } from '@/lib/check/public-report'
+import { openTradeById, publicIdFor } from '@/lib/open-standard'
 import { limited } from '@/lib/rate-limit'
 import { TRADES } from '@/lib/trades'
 
@@ -27,7 +29,11 @@ export async function GET(req: Request) {
   const userId = await getUserId(req)
   if (!userId) return json({ error: 'signed-out' }, 401)
   const [row] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
-  return json(row ? view(row) : { trade: false })
+  if (!row) return json({ trade: false })
+  // The public record page and badge only work while the business is listed: opted in, with ID and insurance checked.
+  const id = publicIdFor(userId)
+  const listed = row.openDirectory ? Boolean(await openTradeById(id)) : false
+  return json({ ...view(row), record: { id, url: `${siteOrigin(req)}/r/${id}`, listed } })
 }
 
 /** Turns the signed-in account into a trade account. Safe to call twice; the first details are kept. */
