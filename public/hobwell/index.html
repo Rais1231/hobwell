@@ -60,6 +60,7 @@
       @keyframes hb-rise { from { opacity: 0; transform: translateY(28px) rotate(0deg); } to { opacity: 1; transform: rotate(-1.25deg); } }
       @keyframes hb-stamp { from { opacity: 0; transform: scale(1.6) rotate(-14deg); } 70% { opacity: 0.9; } to { opacity: 0.82; transform: scale(1) rotate(-9deg); } }
     </style>
+    <script src="/hobwell/quote-jobs.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
@@ -281,6 +282,32 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <section id="quote-check" aria-labelledby="quote-check-title" class="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:px-12">
+        <div class="grid gap-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
+          <div>
+            <h2 id="quote-check-title" class="font-['Manrope'] text-xl font-normal tracking-tight sm:text-2xl">Already got a quote?</h2>
+            <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#5E6A5B]">See if the price is fair against typical UK prices, and check the company on Companies House. Free, in a few seconds.</p>
+          </div>
+          <form action="/tools#tool-quote" method="get" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto] sm:items-end">
+            <div>
+              <label for="home-quote-job" class="mb-1.5 block text-sm text-[#5E6A5B]">The job</label>
+              <select id="home-quote-job" name="job" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30"></select>
+            </div>
+            <div>
+              <label for="home-quote-price" class="mb-1.5 block text-sm text-[#5E6A5B]">They quoted (£)</label>
+              <input id="home-quote-price" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" placeholder="e.g. 140" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
+            </div>
+            <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check it</button>
+          </form>
+        </div>
+        <script>
+          (() => {
+            const select = document.getElementById('home-quote-job');
+            for (const [name] of window.HOBWELL_QUOTE_JOBS || []) select.add(new Option(name, name));
+          })();
+        </script>
       </section>
 
       <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-12 sm:px-8 lg:px-12">

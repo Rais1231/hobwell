@@ -234,3 +234,23 @@ export const sharedQuote = pgTable('shared_quote', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
+// A tradesperson (not necessarily on Hobwell yet) who asked to hear about jobs nobody is free for in their area.
+// Nothing is sent until they confirm by email, which is the record of their consent. Unsubscribing deletes the row.
+export const jobAlert = pgTable(
+  'job_alert',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    email: text('email').notNull(),
+    service: text('service').notNull(),
+    districts: text('districts').array().notNull().default([]),
+    // Areas asked for again on an already-confirmed alert. Only applied once that email address confirms them.
+    pendingDistricts: text('pending_districts').array(),
+    confirmToken: text('confirm_token').notNull().unique(),
+    unsubscribeToken: text('unsubscribe_token').notNull().unique(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    lastSentAt: timestamp('last_sent_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('job_alert_email_service_key').on(t.email, t.service)],
+)

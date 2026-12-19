@@ -1,6 +1,6 @@
 import { botResponse, isBot } from '@/lib/bot-protection'
 import { normaliseNumber } from '@/lib/check/companies-house'
-import { publicReport } from '@/lib/check/public-report'
+import { publicReport, withRecord } from '@/lib/check/public-report'
 import { buildReport } from '@/lib/check/report'
 import { clientIp, limited } from '@/lib/rate-limit'
 
@@ -16,5 +16,5 @@ export async function GET(req: Request) {
     return Response.json({ error: result.reason, number: n }, { status })
   }
 
-  return Response.json(publicReport(n, result.report), { headers: { 'Cache-Control': 'public, max-age=600, s-maxage=3600' } })
+  return Response.json(await withRecord(publicReport(n, result.report)), { headers: { 'Cache-Control': 'public, max-age=600, s-maxage=3600' } })
 }

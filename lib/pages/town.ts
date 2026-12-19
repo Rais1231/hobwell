@@ -2,6 +2,7 @@ import 'server-only'
 import { CREDENTIALS } from '@/lib/credentials'
 import { openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
+import { unmatchedDemand, type Demand } from '@/lib/recruitment'
 import { TOWN_TRADES, pricesFor, type Town, type TownTrade } from '@/lib/towns'
 
 // /high-wycombe and /high-wycombe/<trade>: local landing pages for search, built from real Hobwell data.
@@ -129,7 +130,10 @@ function tradeJoinBox(town: Town, trade: TownTrade | null) {
             <h2 class="text-lg font-normal tracking-tight">Are you a ${escapeHtml(who)} in ${escapeHtml(town.name)}?</h2>
             <p class="mt-1 text-sm text-[#5E6A5B]">No sign-up fee, no monthly fee. You only pay a fixed fee when a customer chooses your quote, refunded if they never reply.</p>
           </div>
-          <a href="/business" class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Join Hobwell free${icon('arrow-right', 16)}</a>
+          <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+            <a href="/business" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Join Hobwell free${icon('arrow-right', 16)}</a>
+            <a href="/jobs-waiting#alerts" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Not ready? Get job alerts</a>
+          </div>
         </section>`
 }
 
@@ -186,7 +190,12 @@ export async function townHubPage(town: Town, origin: string) {
 }
 
 export async function townTradePage(town: Town, trade: TownTrade, origin: string) {
-  const [template, listed] = await Promise.all([loadTemplate('town'), listedOrNone(openTradesIn(districtCodes(town), trade.service))])
+  const [template, listed, demand] = await Promise.all([
+    loadTemplate('town'),
+    listedOrNone(openTradesIn(districtCodes(town), trade.service)),
+    unmatchedDemand().catch(() => [] as Demand[]),
+  ])
+  const waiting = demand.filter(d => d.service === trade.service && districtCodes(town).includes(d.outward)).reduce((sum, d) => sum + d.count, 0)
   const townPath = `/${town.slug}`
   const path = `${townPath}/${trade.slug}`
   const prices = pricesFor(trade.group)
@@ -243,6 +252,7 @@ export async function townTradePage(town: Town, trade: TownTrade, origin: string
       <section aria-labelledby="listed-title" class="border-t border-[#DDE2D5] py-10">
         <h2 id="listed-title" class="text-xl font-normal tracking-tight">${escapeHtml(trade.plural)} with a public Hobwell record</h2>
         ${listing}
+        ${waiting ? `<p class="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-[#263E34]">${icon('bell', 16, 'mt-1 text-[#929E73]')}<span>${waiting} ${waiting === 1 ? 'homeowner' : 'homeowners'} in ${escapeHtml(town.name)} ${waiting === 1 ? 'is' : 'are'} waiting for a ${escapeHtml(trade.singular)} right now. <a href="/jobs-waiting" class="${link}">See jobs waiting</a></span></p>` : ''}
       </section>
       ${stepsSection()}
 

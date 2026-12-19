@@ -1,6 +1,7 @@
 import 'server-only'
 import { and, asc, eq, isNotNull, sql } from 'drizzle-orm'
-import { getProfile, type CompanyProfile } from '@/lib/check/companies-house'
+import { getProfile } from '@/lib/check/companies-house'
+import { standingFrom, type Standing } from '@/lib/check/standing'
 import { db } from '@/lib/db'
 import { tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
@@ -10,36 +11,13 @@ import { companyBlockedEmail, companyRestoredEmail } from '@/lib/email-templates
 // company the register shows as closed, insolvent or being struck off gets no new jobs and leaves the open directory,
 // and it comes back on its own once the register shows it active again. There is no switch for staff to override it.
 
-// Register statuses that mean the company can't be trusted with new work.
-const BLOCKING_STATUS: Record<string, string> = {
-  dissolved: 'has been dissolved',
-  liquidation: 'is in liquidation',
-  receivership: 'is in receivership',
-  administration: 'is in administration',
-  'insolvency-proceedings': 'is in insolvency proceedings',
-  'voluntary-arrangement': 'is in a voluntary arrangement with its creditors',
-  'converted-closed': 'has been closed',
-  closed: 'has been closed',
-  removed: 'has been removed from the register',
-}
-const BLOCKING_DETAIL: Record<string, string> = {
-  'active-proposal-to-strike-off': 'is being struck off the register',
-}
+// The statuses that block a company live in lib/check/standing.ts, shared with the company check pages.
 
 // Companies House allows 600 requests every 5 minutes. A daily run checks the oldest-checked companies first,
 // so with more businesses than this every company is still checked every few days.
 const PER_RUN = 200
 
-export type Standing = { blocked: boolean; status: string; reason: string | null }
-
-/** What the register says about a company. A number that isn't on the register at all is blocked too. */
-export function standingFrom(profile: CompanyProfile | null): Standing {
-  if (!profile) return { blocked: true, status: 'not-found', reason: 'isn’t on the Companies House register' }
-  const status = profile.company_status ?? 'unknown'
-  const detail = profile.company_status_detail ?? ''
-  const reason = BLOCKING_DETAIL[detail] ?? BLOCKING_STATUS[status] ?? null
-  return { blocked: Boolean(reason), status: detail ? `${status}:${detail}` : status, reason }
-}
+export { standingFrom, type Standing }
 
 /** Reads one company from the register. Null when Companies House couldn't be reached, so nothing changes. */
 async function readStanding(number: string): Promise<Standing | null> {

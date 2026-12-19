@@ -7,5 +7,6 @@
   { "path": "/api/auth/delete-user", "method": "POST" },
   { "path": "/api/check/report", "method": "GET" },
   { "path": "/api/check/suggest", "method": "GET" },
-  { "path": "/api/quotes", "method": "POST" }
+  { "path": "/api/quotes", "method": "POST" },
+  { "path": "/api/job-alerts", "method": "POST" }
 ]
