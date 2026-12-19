@@ -443,6 +443,7 @@
                 <p id="year-cost" class="mt-2 text-sm"></p>
               </div>
               <div class="no-print flex flex-wrap gap-2">
+                <button type="button" id="year-save" class="inline-flex items-center gap-2 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]"><i data-lucide="bell" class="h-4 w-4"></i>Save and email me</button>
                 <button type="button" id="year-ics" class="inline-flex items-center gap-2 rounded-full bg-[#FAF9F6] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF]"><i data-lucide="calendar-plus" class="h-4 w-4"></i>Add to my calendar</button>
                 <button type="button" data-print="year" class="inline-flex items-center gap-2 rounded-full border border-[#EEF1DF]/40 px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#FFFFFF]/10"><i data-lucide="printer" class="h-4 w-4"></i>Print</button>
               </div>
@@ -939,6 +940,35 @@
           });
           download('hobwell-home-year.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hobwell//Home year//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n'), 'text/calendar;charset=utf-8');
         });
+        // Save the plan to your account as check-ins that repeat yearly, with email nudges when each is due.
+        const yearDay = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        const saveYear = async () => {
+          const button = $('year-save');
+          const items = (renderYear.items || []).slice(0, 60).map(item => ({ title: item.title, notes: item.why, dueOn: yearDay(item.date), repeatMonths: 12 }));
+          if (!items.length) return;
+          const session = await (window.hobwellSession || Promise.resolve(null));
+          if (!session) {
+            try { sessionStorage.setItem('hobwell:save-year', '1'); } catch {}
+            location.href = '/sign-in?next=' + encodeURIComponent('/tools#tool-year');
+            return;
+          }
+          button.disabled = true;
+          const label = button.lastChild;
+          try {
+            const res = await fetch('/api/reminders', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', kind: 'home', items }) });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error);
+            label.textContent = data.added ? `Saved ${data.added}: we’ll email you` : 'Already saved';
+            button.insertAdjacentHTML('afterend', '<a href="/account#checkins" class="inline-flex items-center gap-2 rounded-full border border-[#EEF1DF]/40 px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#FFFFFF]/10">See my check-ins</a>');
+          } catch {
+            label.textContent = 'Didn’t save: try again';
+            button.disabled = false;
+          }
+        };
+        $('year-save').addEventListener('click', saveYear);
+        // Back from signing in to save: finish the save the person started.
+        try { if (sessionStorage.getItem('hobwell:save-year')) { sessionStorage.removeItem('hobwell:save-year'); (window.hobwellSession || Promise.resolve(null)).then(s => s && saveYear()); } } catch {}
+
         renderYear();
 
         // When a job goes wrong

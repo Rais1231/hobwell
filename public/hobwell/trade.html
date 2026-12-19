@@ -281,6 +281,12 @@
 
         <p id="setting-status" role="status" aria-live="polite" class="sr-only"></p>
 
+        <section id="checkins" aria-labelledby="trade-checkins-title" class="mt-9 scroll-mt-6">
+          <h2 id="trade-checkins-title" class="flex items-center gap-3 text-lg font-normal tracking-tight sm:text-xl"><i data-lucide="calendar-check" class="h-6 w-6 text-[#244B3D]"></i>Your check-ins</h2>
+          <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-[#5E6A5B]">Renewals and regular jobs for your business. We add one automatically 30 days before a checked credential expires.</p>
+          <div data-checkins="trade" class="mt-4"></div>
+        </section>
+
         <section id="customers" aria-labelledby="customers-title" class="mt-9 scroll-mt-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -995,4 +1001,5 @@
         })();
       })();
     </script>
+    <script src="/hobwell/checkins.js" defer></script>
   </body></html>

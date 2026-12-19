@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import { siteOrigin } from '@/lib/check/public-report'
 import { retryUnmatched, sendFollowUps } from '@/lib/matching'
+import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
 
 // Called daily by Vercel Cron, which sends "Authorization: Bearer <CRON_SECRET>". Refuses everything without the secret.
 export async function GET(req: Request) {
@@ -14,5 +15,7 @@ export async function GET(req: Request) {
   const link = (path: string) => `${origin}${path}`
   const result = await sendFollowUps(link)
   const rematched = await retryUnmatched(link)
-  return Response.json({ ...result, rematched }, { headers: { 'Cache-Control': 'no-store' } })
+  const renewals = await syncCredentialReminders()
+  const checkins = await sendDueReminders(link)
+  return Response.json({ ...result, rematched, renewals, checkins }, { headers: { 'Cache-Control': 'no-store' } })
 }

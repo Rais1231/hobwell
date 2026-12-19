@@ -2,6 +2,7 @@ import { desc, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobBrief, matchFee, savedCompany, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
 import { customerBriefs, tradeJobs } from '@/lib/matching'
+import { listReminders } from '@/lib/reminders'
 
 /**
  * Everything Hobwell holds about one person, as they would see it on their own pages.
@@ -21,6 +22,7 @@ export async function exportFor(userId: string) {
     db.select().from(tradeBilling).where(eq(tradeBilling.userId, userId)).limit(1),
     db.select().from(matchFee).where(eq(matchFee.userId, userId)).orderBy(desc(matchFee.createdAt)),
   ])
+  const checkins = await listReminders(userId)
   const quotesByBrief = new Map(quotes.map(b => [b.id, b.quotes]))
   const isTrade = trade.length > 0
 
@@ -30,6 +32,7 @@ export async function exportFor(userId: string) {
     note: 'Everything Hobwell holds about you. Card numbers are never stored by Hobwell; only the card brand and last four digits are.',
     account: { name: person.name, email: person.email, emailVerified: person.emailVerified, createdAt: person.createdAt },
     savedCompanies: saved,
+    checkIns: { emailReminders: checkins.emails, items: checkins.reminders },
     briefs: briefs.map(b => ({
       ref: b.ref,
       service: b.service,
