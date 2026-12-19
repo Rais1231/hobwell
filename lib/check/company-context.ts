@@ -1,0 +1,151 @@
+import 'server-only'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { escapeHtml } from '@/lib/page-template'
+import { niceName, type PublicReport } from './public-report'
+
+// The "About this company" section on indexed /check pages: what the company does in plain English, how long
+// it has traded, its filing habits, cost guidance for its trade, and what to do next. Built from the company's
+// own register entry, so each page says something specific about that company rather than repeating a template.
+
+// Plain-English descriptions of the curated SIC codes (lib/check/local-companies.ts).
+const SIC_PLAIN: Record<string, { what: string; kind: 'trade' | 'accounting' | 'web' }> = {
+  '41201': { what: 'building work on commercial buildings', kind: 'trade' },
+  '41202': { what: 'building work on homes', kind: 'trade' },
+  '43110': { what: 'demolition', kind: 'trade' },
+  '43120': { what: 'site preparation and groundwork', kind: 'trade' },
+  '43210': { what: 'electrical installation', kind: 'trade' },
+  '43220': { what: 'plumbing, heating and air conditioning', kind: 'trade' },
+  '43290': { what: 'building installation work, such as insulation', kind: 'trade' },
+  '43310': { what: 'plastering', kind: 'trade' },
+  '43320': { what: 'joinery and carpentry', kind: 'trade' },
+  '43330': { what: 'floor and wall tiling and covering', kind: 'trade' },
+  '43341': { what: 'painting', kind: 'trade' },
+  '43342': { what: 'glazing', kind: 'trade' },
+  '43390': { what: 'building finishing work', kind: 'trade' },
+  '43910': { what: 'roofing', kind: 'trade' },
+  '43991': { what: 'scaffolding', kind: 'trade' },
+  '43999': { what: 'specialist building work', kind: 'trade' },
+  '81210': { what: 'general cleaning of buildings', kind: 'trade' },
+  '81222': { what: 'specialist cleaning, such as windows, roofs and driveways', kind: 'trade' },
+  '81300': { what: 'landscaping and garden work', kind: 'trade' },
+  '69201': { what: 'accounting and auditing', kind: 'accounting' },
+  '69202': { what: 'bookkeeping', kind: 'accounting' },
+  '69203': { what: 'tax consultancy', kind: 'accounting' },
+  '62012': { what: 'software and website development', kind: 'web' },
+  '62020': { what: 'IT consultancy', kind: 'web' },
+  '62090': { what: 'IT services', kind: 'web' },
+  '63110': { what: 'data processing and web hosting', kind: 'web' },
+  '63120': { what: 'running web portals', kind: 'web' },
+  '74100': { what: 'design work, such as graphic and web design', kind: 'web' },
+}
+
+// Which price ranges from the quote checker match a trade. Only where the jobs genuinely fit.
+const PRICE_TRADES: Record<string, string[]> = {
+  '43210': ['electrical'],
+  '43220': ['plumbing', 'heating'],
+  '43320': ['handyman'],
+  '43910': ['outside'],
+  '81300': ['outside'],
+}
+
+type PriceRow = { job: string; low: number; high: number; trade: string }
+let prices: Promise<PriceRow[]> | null = null
+
+/** The quote checker's price ranges, from the one shared file both pages use. */
+function priceRows() {
+  prices ??= readFile(path.join(process.cwd(), 'public/hobwell/quote-jobs.js'), 'utf8')
+    .then(text => [...text.matchAll(/\['([^']+)',\s*(\d+),\s*(\d+),\s*'([a-z]+)'\]/g)].map(m => ({ job: m[1], low: Number(m[2]), high: Number(m[3]), trade: m[4] })))
+    .catch(() => [])
+  return prices
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const monthYear = (iso: string) => {
+  const [y, m] = iso.split('-').map(Number)
+  return `${MONTHS[m - 1]} ${y}`
+}
+const yearsSince = (iso: string) => Math.floor((Date.now() - new Date(`${iso}T00:00:00Z`).getTime()) / (365.25 * 86_400_000))
+const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
+const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]'
+const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]'
+
+const GUIDANCE: Record<'accounting' | 'web', { title: string; points: string[] }> = {
+  accounting: {
+    title: 'Before you agree a fee with an accountant',
+    points: [
+      'Ask for a fixed fee in writing, and what it covers: year-end accounts, a tax return, payroll or VAT returns.',
+      'Check they’re a member of a professional body, such as ICAEW, ACCA, AAT or CIOT, and supervised for anti-money laundering.',
+      'Ask what happens if HMRC opens an enquiry, and whether fee protection insurance is included.',
+    ],
+  },
+  web: {
+    title: 'Before you agree a price for a website or software',
+    points: [
+      'Ask for a written scope with fixed milestones, and what each payment releases.',
+      'Agree in writing that you own the code, content and domain name once you’ve paid.',
+      'Ask what hosting, updates and support cost each month after launch, and how you can leave.',
+    ],
+  },
+}
+
+/** The section's HTML. Every value from the register is escaped. */
+export async function companyContextHtml(r: PublicReport) {
+  const name = escapeHtml(niceName(r.name))
+  const primary = r.sic.map(code => ({ code, ...SIC_PLAIN[code] })).find(s => s.what)
+  const kind = primary?.kind ?? 'trade'
+  const area = r.sheet.office ? ` based in ${escapeHtml(r.sheet.office)}` : ''
+
+  const sentences = [`${name} is a limited company${area}${primary ? `${area ? ',' : ''} whose registered business is ${escapeHtml(primary.what)} (SIC ${escapeHtml(primary.code)})` : ''}.`]
+  if (r.sheet.incorporated) {
+    const years = yearsSince(r.sheet.incorporated)
+    sentences.push(`It was incorporated in ${escapeHtml(monthYear(r.sheet.incorporated))}, ${years < 1 ? 'less than a year ago' : `${years} year${years === 1 ? '' : 's'} ago`}.`)
+  }
+  sentences.push(`Companies House lists it as ${escapeHtml(r.status.toLowerCase())}${r.sheet.directors ? `, with ${r.sheet.directors} current director${r.sheet.directors === 1 ? '' : 's'}` : ''}.`)
+  if (r.record.typicalDays !== null && r.record.years.length >= 2) {
+    const months = Math.max(1, Math.round(r.record.typicalDays / 30.4))
+    const limit = Math.round(r.record.usualLimitDays / 30.4)
+    sentences.push(`Over its last ${r.record.years.length} years of accounts, it usually filed about ${months} month${months === 1 ? '' : 's'} after its year end, against the usual ${limit}-month deadline.`)
+  }
+
+  let guidance = ''
+  const priceTrades = primary ? PRICE_TRADES[primary.code] : undefined
+  if (kind === 'trade' && priceTrades) {
+    const rows = (await priceRows()).filter(row => priceTrades.includes(row.trade))
+    if (rows.length) {
+      guidance = `
+            <h3 class="mt-6 text-base font-normal tracking-tight">Typical UK prices for ${escapeHtml(primary!.what)}</h3>
+            <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]">
+              ${rows.map(row => `<li class="flex items-baseline justify-between gap-4 py-2.5 text-[15px]"><span>${escapeHtml(row.job)}</span><span class="shrink-0 tabular-nums text-[#263E34]">£${row.low}–£${row.high}</span></li>`).join('')}
+            </ul>
+            <p class="mt-2 text-sm text-[#5E6A5B]">Single visit, standard parts, from published UK trade price guides. Prices in your area can differ. Got a quote already? <a href="/tools#tool-quote" class="${link}">Check if it’s fair</a>.</p>`
+    }
+  }
+  if (!guidance && kind !== 'trade') {
+    const g = GUIDANCE[kind]
+    guidance = `
+            <h3 class="mt-6 text-base font-normal tracking-tight">${escapeHtml(g.title)}</h3>
+            <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${g.points.map(point => `<li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span><span>${escapeHtml(point)}</span></li>`).join('')}</ul>`
+  }
+  if (!guidance) {
+    guidance = `
+            <p class="mt-6 text-[15px] leading-relaxed text-[#5E6A5B]">Prices for ${escapeHtml(primary?.what ?? 'this kind of work')} depend on the size of the job and the materials. The surest way to know a fair price is to compare a few written, itemised quotes.</p>`
+  }
+
+  const claim = r.hobwellRecord
+    ? `<a href="/r/${encodeURIComponent(r.hobwellRecord)}" class="${quiet}">See its Hobwell record</a>`
+    : `<a href="/business#join" class="${quiet}">Is this your company? Claim this profile</a>`
+  const correction = `<a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Correction request: company ${r.number}`)}" class="${link} text-sm">Request a correction</a>`
+
+  return `
+          <section id="company-context" aria-labelledby="context-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <h2 id="context-title" class="text-lg font-normal tracking-tight">About ${name}</h2>
+            <p class="mt-3 max-w-3xl text-pretty text-[15px] leading-relaxed text-[#263E34]">${sentences.join(' ')}</p>
+            ${guidance}
+            <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <a href="/brief" class="${button}">Get 3 blind quotes from checked professionals</a>
+              ${claim}
+              ${correction}
+            </div>
+          </section>`
+}

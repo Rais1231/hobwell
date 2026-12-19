@@ -303,8 +303,11 @@
         const icons = () => window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
         const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         const KEEP_UPPER = new Set(['LLP', 'UK', 'CIC', 'UPVC', 'GB', 'HVAC']);
-        const niceName = name => String(name).split(/(\s+|-|\/|&)/).map(word => {
+        // Keep in step with niceName in lib/check/public-report.ts.
+        const SMALL_WORDS = new Set(['AND', 'OF', 'THE', 'IN', 'ON', 'AT', 'TO']);
+        const niceName = name => String(name).split(/(\s+|-|\/|&)/).map((word, i) => {
           if (!/[A-Z]/.test(word)) return word;
+          if (i > 0 && SMALL_WORDS.has(word)) return word.toLowerCase();
           if (KEEP_UPPER.has(word)) return word;
           if (word === 'PLC') return 'plc';
           if (word === 'LTD') return 'Ltd';
