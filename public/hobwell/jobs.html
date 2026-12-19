@@ -227,6 +227,30 @@
           </li>`;
         }
 
+        // Where each job has got to, worked out from its real status: done, happening now, or still to come.
+        function tracker(b) {
+          const chosen = b.quotes.find(q => q.status === 'chosen');
+          const pending = b.quotes.find(q => q.status === 'awaiting_fee');
+          const closed = b.status === 'closed' || b.status === 'expired';
+          const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+          const steps = [
+            { label: 'Brief sent', detail: new Date(b.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), state: 'done' },
+            b.status === 'unmatched'
+              ? { label: 'Finding professionals', detail: 'No one covers your area yet', state: 'current' }
+              : { label: 'Sent to professionals', detail: b.sentTo ? plural(b.sentTo, 'checked professional', 'checked professionals') : 'Sending now', state: b.sentTo ? 'done' : 'current' },
+            { label: 'Quotes in', detail: b.quotes.length ? b.quotes.length + ' of ' + b.sentTo + ' replied' : b.sentTo ? 'Usually within a day' : '', state: b.quotes.length ? 'done' : b.sentTo && b.status === 'open' ? 'current' : 'todo' },
+            { label: 'You choose', detail: chosen ? chosen.businessName : pending ? 'Waiting for ' + pending.businessName : b.quotes.length ? 'Compare and pick one' : '', state: chosen ? 'done' : pending || b.status === 'choosing' || (b.status === 'open' && b.quotes.length) ? 'current' : 'todo' },
+            { label: 'Job done', detail: chosen?.outcome === 'went_ahead' ? 'It went ahead' : chosen?.outcome === 'didnt_go_ahead' ? 'It didn’t go ahead' : chosen ? 'Tell us how it went' : '', state: chosen?.outcome ? 'done' : chosen ? 'current' : 'todo' },
+          ].map(step => (closed && step.state === 'current' ? { ...step, state: 'todo' } : step));
+          const tone = { done: 'bg-[#244B3D]', current: 'bg-[#929E73]', todo: 'bg-[#DDE2D5]' };
+          const spoken = { done: 'Done', current: 'In progress', todo: 'Still to come' };
+          return `<ol class="mt-5 flex flex-col gap-3 sm:grid sm:grid-cols-5 sm:gap-3" aria-label="Progress for ${esc(b.title)}">${steps.map(step => `
+            <li class="flex items-start gap-3 sm:flex-col sm:gap-2"${step.state === 'current' ? ' aria-current="step"' : ''}>
+              <span aria-hidden="true" class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full sm:mt-0 sm:h-1 sm:w-full ${tone[step.state]}"></span>
+              <span class="min-w-0"><span class="sr-only">${spoken[step.state]}: </span><span class="block text-sm ${step.state === 'todo' ? 'text-[#5E6A5B]' : 'text-[#263E34]'}">${esc(step.label)}</span>${step.detail ? `<span class="block text-xs leading-relaxed text-[#5E6A5B]">${esc(step.detail)}</span>` : ''}</span>
+            </li>`).join('')}</ol>`;
+        }
+
         function render() {
           $('jobs-empty').hidden = briefs.length > 0;
           $('brief-list').innerHTML = briefs.map(b => {
@@ -238,6 +262,7 @@
                 <div class="min-w-0"><p class="text-sm text-[#5E6A5B]">${esc(b.service)} · ${esc(b.location)} · <span class="tabular-nums">${esc(b.ref)}</span></p><h2 class="mt-1 text-balance text-lg font-normal tracking-tight">${esc(b.title)}</h2></div>
                 <span class="rounded-full bg-[#F0F3E9] px-3 py-1 text-xs text-[#244B3D]">${esc(BRIEF_STATE[b.status] || b.status)}</span>
               </div>
+              ${tracker(b)}
               ${waiting}${unmatched}
               ${quotes.length ? `<ul class="mt-5 flex flex-col gap-4" aria-label="Quotes for ${esc(b.title)}">${quotes.map(q => quoteCard(b, q)).join('')}</ul>` : ''}
             </li>`;
@@ -296,6 +321,19 @@
           $('jobs-loading').hidden = true;
           $('jobs-view').hidden = false;
           render();
+
+          // Coming back to the tab picks up new quotes without a reload, unless a choice is mid-confirmation.
+          let lastFetch = Date.now();
+          document.addEventListener('visibilitychange', async () => {
+            if (document.visibilityState !== 'visible' || confirming !== null || Date.now() - lastFetch < 15000) return;
+            lastFetch = Date.now();
+            try {
+              const res = await fetch('/api/briefs', { credentials: 'same-origin', cache: 'no-store' });
+              if (!res.ok) return;
+              const next = (await res.json()).briefs;
+              if (JSON.stringify(next) !== JSON.stringify(briefs)) { briefs = next; render(); }
+            } catch {}
+          });
         })();
       })();
     </script>
