@@ -4,7 +4,7 @@
 // offline page. What it never keeps: pages themselves, anything from /api, private links (/q/, /n/), badges and
 // sign-in pages. So no one's jobs, customers or account details are ever stored by it, and pages are always fresh.
 
-const VERSION = 'hobwell-v1'
+const VERSION = 'hobwell-v2'
 const OFFLINE = '/hobwell/offline.html'
 const PRECACHE = [
   OFFLINE,
@@ -68,4 +68,37 @@ self.addEventListener('fetch', event => {
     )
   }
   // Everything else (APIs, private links, badges, other sites) goes straight to the network, untouched.
+})
+
+// "New job" notifications (lib/push.ts). The message holds only the job type and postcode district.
+self.addEventListener('push', event => {
+  let message = {}
+  try {
+    message = event.data ? event.data.json() : {}
+  } catch {}
+  const title = typeof message.title === 'string' ? message.title.slice(0, 80) : 'Hobwell'
+  const body = typeof message.body === 'string' ? message.body.slice(0, 160) : 'You have a new job on Hobwell.'
+  // Only ever opens a page on this site.
+  const url = typeof message.url === 'string' && message.url.startsWith('/') && !message.url.startsWith('//') ? message.url : '/trade#jobs'
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: '/hobwell/icons/icon-192.png',
+      badge: '/hobwell/icons/icon-192.png',
+      tag: typeof message.tag === 'string' ? message.tag : undefined,
+      data: { url },
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  const target = new URL(event.notification.data?.url || '/trade#jobs', self.location.origin).href
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(windows => {
+      const open = windows.find(w => new URL(w.url).pathname.startsWith('/trade'))
+      if (open) return open.navigate(target).then(w => (w || open).focus())
+      return self.clients.openWindow(target)
+    }),
+  )
 })
