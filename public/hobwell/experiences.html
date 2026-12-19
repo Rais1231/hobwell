@@ -257,8 +257,8 @@
                       JL
                     </span>
                     <span>Customer account: J. L.</span>
-                    <span class="text-[#929E73]" aria-hidden="true">·</span>
-                    <span>Bishopston, Bristol</span>
+                    <span class="hidden text-[#929E73] sm:inline" aria-hidden="true">·</span>
+                    <span class="w-full pl-[2.375rem] sm:w-auto sm:pl-0">Bishopston, Bristol</span>
                   </div>
 
                   <div class="mt-4 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4">
@@ -303,7 +303,7 @@
                     </ol>
                   </div>
 
-                  <button data-evidence="first" aria-expanded="false" aria-controls="evidence-first" class="group mt-4 inline-flex items-center gap-2 text-sm text-[#5E6A5B] transition hover:text-[#5E6A5B]">
+                  <button data-evidence="first" aria-expanded="false" aria-controls="evidence-first" class="group mt-4 inline-flex items-center gap-2 text-left text-sm text-[#5E6A5B] transition hover:text-[#5E6A5B]">
                     <i data-lucide="paperclip" class="h-4 w-4"></i>
                     Quote, invoice &amp; follow-up messages described
                     <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"></i>
@@ -367,7 +367,7 @@
                   <span class="ml-auto">Redland, Bristol</span>
                 </div>
                 <div class="mt-4 border-t border-[#DDE2D5] pt-3">
-                  <button data-evidence="second" aria-expanded="false" aria-controls="evidence-second" class="group inline-flex items-center gap-2 text-sm text-[#5E6A5B] transition hover:text-[#5E6A5B]">
+                  <button data-evidence="second" aria-expanded="false" aria-controls="evidence-second" class="group inline-flex items-center gap-2 text-left text-sm text-[#5E6A5B] transition hover:text-[#5E6A5B]">
                     <i data-lucide="paperclip" class="h-4 w-4"></i>
                     Agreed quote &amp; final invoice described
                     <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
@@ -915,8 +915,8 @@
               <div class="mt-3 flex flex-wrap items-center gap-2.5 text-sm text-[#5E6A5B]">
                 <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0F3E9] text-xs text-[#5E6A5B]">${item.initials}</span>
                 <span>Customer account: ${item.person}</span>
-                <span class="text-[#929E73]" aria-hidden="true">·</span>
-                <span>${item.place}</span>
+                <span class="hidden text-[#929E73] sm:inline" aria-hidden="true">·</span>
+                <span class="w-full pl-[2.375rem] sm:w-auto sm:pl-0">${item.place}</span>
               </div>
               ${item.timeline ? `
               <div class="mt-4 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4">
@@ -926,7 +926,7 @@
                   ${item.timeline.map(step).join('')}
                 </ol>
               </div>` : ''}
-              <button data-evidence="${index}" aria-expanded="false" aria-controls="${evidenceId}" class="group mt-4 inline-flex items-center gap-2 text-sm text-[#5E6A5B] transition hover:text-[#5E6A5B]">
+              <button data-evidence="${index}" aria-expanded="false" aria-controls="${evidenceId}" class="group mt-4 inline-flex items-center gap-2 text-left text-sm text-[#5E6A5B] transition hover:text-[#5E6A5B]">
                 <i data-lucide="paperclip" class="h-4 w-4"></i>${item.evidenceLabel}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
               </button>
               <div id="${evidenceId}" hidden="" class="mt-3 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-[15px] leading-relaxed text-[#5E6A5B]">${item.evidence}</div>
