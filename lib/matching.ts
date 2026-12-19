@@ -407,7 +407,7 @@ const COMMON_NAME_WORDS = new Set([
 ])
 
 /** Jobs a trade was chosen for in the last 12 months, and how many customers said went ahead. */
-async function trackRecordsFor(tradeIds: string[]) {
+export async function trackRecordsFor(tradeIds: string[]) {
   if (!tradeIds.length) return new Map<string, { jobs: number; wentAhead: number }>()
   const rows = await db
     .select({
