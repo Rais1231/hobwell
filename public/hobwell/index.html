@@ -95,7 +95,7 @@
           <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
           <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Business</span><span class="hidden xl:inline">For businesses</span></a>
         </nav>
-        <button data-contribute="" class="flex h-8 w-8 shrink-0 items-center justify-center gap-2 rounded-full border border-[#263E34]/20 text-xs transition hover:border-[#244B3D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-3.5 sm:py-1.5 sm:text-xs">
+        <button data-contribute="" class="-mr-3 ml-auto flex h-8 w-8 shrink-0 items-center lg:mr-0 lg:ml-0 justify-center gap-2 rounded-full border border-[#263E34]/20 text-xs transition hover:border-[#244B3D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-3.5 sm:py-1.5 sm:text-xs">
           <span class="sr-only sm:not-sr-only">Add your experience</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></svg>
         </button>
@@ -155,7 +155,7 @@
               <label for="quick-job" class="sr-only">What needs doing?</label>
               <input id="quick-job" type="text" maxlength="500" placeholder="What needs doing?" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#5E6A5B]" autocomplete="off">
               <span class="h-7 w-px shrink-0 bg-[#E2E8D4]" aria-hidden="true"></span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0 text-[#5E6A5B]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="hidden shrink-0 text-[#5E6A5B] sm:inline-block" style="vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg>
               <label for="postcode" class="sr-only">Postcode</label>
               <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-20 shrink-0 bg-transparent py-2 text-sm uppercase outline-none placeholder:normal-case placeholder:text-[#5E6A5B] sm:w-24">
               <button type="submit" class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1B3B30] px-3.5 text-sm text-white transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2" aria-label="Start your brief">
@@ -324,14 +324,16 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0 text-[#5E6A5B]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>
               <input id="search" type="search" placeholder="Search records" autocomplete="off" aria-controls="records empty-state" class="w-36 bg-transparent py-1.5 text-sm text-[#263E34] outline-none placeholder:text-[#5E6A5B]">
             </form>
-            <label for="record-sort" class="text-xs text-[#5E6A5B]">
-              Sort by
-            </label>
-            <select id="record-sort" aria-controls="records" class="rounded-lg border border-[#DDE2D5] bg-white px-3 py-1.5 text-sm text-[#263E34] outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="name">Business name</option>
-            </select>
+            <div class="flex items-center gap-2">
+              <label for="record-sort" class="whitespace-nowrap text-xs text-[#5E6A5B]">
+                Sort by
+              </label>
+              <select id="record-sort" aria-controls="records" class="rounded-lg border border-[#DDE2D5] bg-white px-3 py-1.5 text-sm text-[#263E34] outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="name">Business name</option>
+              </select>
+            </div>
             <button id="clear-record-filters" type="button" hidden="" class="text-xs text-[#5E6A5B] underline underline-offset-4 hover:text-[#244B3D]">
               Clear search &amp; filters
             </button>
