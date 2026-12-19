@@ -30,6 +30,9 @@ const pounds = (value: unknown) => {
 }
 const isoDate = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) ? value : null)
 
+/** A confirm link works for CONFIRM_FOR_DAYS from when it was sent. */
+const linkFresh = (sentAt: Date | null) => Boolean(sentAt && sentAt.getTime() > Date.now() - CONFIRM_FOR_DAYS * DAY)
+
 type Fail = { ok: false; reason: string }
 const fail = (reason: string): Fail => ({ ok: false, reason })
 
@@ -71,7 +74,7 @@ export async function createAgreement(body: Record<string, unknown> | null, link
     materialsIncluded: body?.materialsIncluded !== false,
     includesVat: body?.includesVat !== false,
     createdBy: role,
-    ...(role === 'customer' ? { customerEmail: email, customerToken: token } : { businessEmail: email, businessToken: token }),
+    ...(role === 'customer' ? { customerEmail: email, customerToken: token, customerTokenSentAt: new Date() } : { businessEmail: email, businessToken: token, businessTokenSentAt: new Date() }),
   })
   await sendEmail({ to: email, ...agreementConfirmEmail({ role, customerName, businessName, scope, pricePence }, link(`/a/${id}?t=${token}`), link(`/a/${id}`), link) })
   return { ok: true, id }
@@ -87,14 +90,24 @@ export async function requestConfirm(body: Record<string, unknown> | null, link:
   const [a] = await db.select().from(workAgreement).where(eq(workAgreement.id, id)).limit(1)
   if (!a) return fail('not-found')
   if (role === 'customer' ? a.customerConfirmedAt : a.businessConfirmedAt) return fail('already-confirmed')
+  // Each side belongs to the first email it was given (the maker's from the start). Asking again only resends a
+  // fresh link to that address, so someone else with the link can't swap in their own inbox and confirm as them.
+  const current = role === 'customer' ? a.customerEmail : a.businessEmail
+  if (current && current !== email) return fail('taken')
   // The two sides must be different people.
   const other = role === 'customer' ? a.businessEmail : a.customerEmail
   if (other && sameOwner(other, email)) return fail('same-person')
   const token = newToken()
-  const set = role === 'customer' ? { customerEmail: email, customerToken: token } : { businessEmail: email, businessToken: token }
+  const set = role === 'customer' ? { customerEmail: email, customerToken: token, customerTokenSentAt: new Date() } : { businessEmail: email, businessToken: token, businessTokenSentAt: new Date() }
   const confirmedColumn = role === 'customer' ? workAgreement.customerConfirmedAt : workAgreement.businessConfirmedAt
-  const [updated] = await db.update(workAgreement).set(set).where(and(eq(workAgreement.id, id), isNull(confirmedColumn))).returning({ id: workAgreement.id })
-  if (!updated) return fail('already-confirmed')
+  const emailColumn = role === 'customer' ? workAgreement.customerEmail : workAgreement.businessEmail
+  // In the same update, so two people claiming an empty side at once can't both win.
+  const [updated] = await db
+    .update(workAgreement)
+    .set(set)
+    .where(and(eq(workAgreement.id, id), isNull(confirmedColumn), current ? eq(emailColumn, current) : isNull(emailColumn)))
+    .returning({ id: workAgreement.id })
+  if (!updated) return fail('taken')
   await sendEmail({ to: email, ...agreementConfirmEmail({ role, customerName: a.customerName, businessName: a.businessName, scope: a.scope, pricePence: a.pricePence }, link(`/a/${id}?t=${token}`), link(`/a/${id}`), link) })
   return { ok: true }
 }
@@ -102,9 +115,15 @@ export async function requestConfirm(body: Record<string, unknown> | null, link:
 /** Which side a confirmation link is for, so the record page can offer that side the confirm button. */
 export async function tokenRole(id: string, token: string): Promise<Role | null> {
   if (!ID.test(id) || !TOKEN.test(token)) return null
-  const [a] = await db.select({ customerToken: workAgreement.customerToken, businessToken: workAgreement.businessToken }).from(workAgreement).where(eq(workAgreement.id, id)).limit(1)
+  const [a] = await db
+    .select({ customerToken: workAgreement.customerToken, customerSentAt: workAgreement.customerTokenSentAt, businessToken: workAgreement.businessToken, businessSentAt: workAgreement.businessTokenSentAt })
+    .from(workAgreement)
+    .where(eq(workAgreement.id, id))
+    .limit(1)
   if (!a) return null
-  return a.customerToken === token ? 'customer' : a.businessToken === token ? 'business' : null
+  if (a.customerToken === token) return linkFresh(a.customerSentAt) ? 'customer' : null
+  if (a.businessToken === token) return linkFresh(a.businessSentAt) ? 'business' : null
+  return null
 }
 
 /**
@@ -116,9 +135,10 @@ export async function verifyConfirm(token: string): Promise<{ id: string; role: 
   for (const role of ROLES) {
     const tokenColumn = role === 'customer' ? workAgreement.customerToken : workAgreement.businessToken
     const confirmedColumn = role === 'customer' ? workAgreement.customerConfirmedAt : workAgreement.businessConfirmedAt
-    const [a] = await db.select({ id: workAgreement.id, createdAt: workAgreement.createdAt }).from(workAgreement).where(eq(tokenColumn, token)).limit(1)
+    const sentColumn = role === 'customer' ? workAgreement.customerTokenSentAt : workAgreement.businessTokenSentAt
+    const [a] = await db.select({ id: workAgreement.id, sentAt: sentColumn }).from(workAgreement).where(eq(tokenColumn, token)).limit(1)
     if (!a) continue
-    if (a.createdAt.getTime() < Date.now() - 365 * DAY) return null
+    if (!linkFresh(a.sentAt)) return null
     const set = role === 'customer' ? { customerConfirmedAt: new Date(), customerToken: null } : { businessConfirmedAt: new Date(), businessToken: null }
     const [done] = await db.update(workAgreement).set(set).where(and(eq(tokenColumn, token), isNull(confirmedColumn))).returning({ id: workAgreement.id })
     return done ? { id: done.id, role } : null
@@ -148,7 +168,7 @@ export async function agreementView(id: string) {
     includesVat: a.includesVat,
     createdBy: a.createdBy as Role,
     createdAt: a.createdAt.toISOString(),
-    customer: { confirmedAt: a.customerConfirmedAt?.toISOString() ?? null, pending: Boolean(a.customerToken) && !a.customerConfirmedAt && a.createdAt.getTime() > Date.now() - CONFIRM_FOR_DAYS * DAY },
-    business: { confirmedAt: a.businessConfirmedAt?.toISOString() ?? null, pending: Boolean(a.businessToken) && !a.businessConfirmedAt && a.createdAt.getTime() > Date.now() - CONFIRM_FOR_DAYS * DAY },
+    customer: { confirmedAt: a.customerConfirmedAt?.toISOString() ?? null, pending: Boolean(a.customerToken) && !a.customerConfirmedAt && linkFresh(a.customerTokenSentAt) },
+    business: { confirmedAt: a.businessConfirmedAt?.toISOString() ?? null, pending: Boolean(a.businessToken) && !a.businessConfirmedAt && linkFresh(a.businessTokenSentAt) },
   }
 }

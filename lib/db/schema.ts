@@ -283,9 +283,12 @@ export const workAgreement = pgTable('work_agreement', {
   createdBy: text('created_by').notNull(),
   customerEmail: text('customer_email'),
   customerToken: text('customer_token').unique(),
+  // When each side's confirm link was last sent: links work for 14 days from then.
+  customerTokenSentAt: timestamp('customer_token_sent_at', { withTimezone: true }),
   customerConfirmedAt: timestamp('customer_confirmed_at', { withTimezone: true }),
   businessEmail: text('business_email'),
   businessToken: text('business_token').unique(),
+  businessTokenSentAt: timestamp('business_token_sent_at', { withTimezone: true }),
   businessConfirmedAt: timestamp('business_confirmed_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
