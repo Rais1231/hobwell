@@ -122,7 +122,9 @@ body > [data-site-banner] { view-transition-name: site-banner; }
   footer a,
   details > summary,
   [data-example],
-  ul.flex-col > li > a[href^="#"] {
+  ul.flex-col > li > a[href^="#"],
+  #mobile-menu > a,
+  #mobile-menu > button {
     padding-block: 10px;
     margin-block: -10px;
   }
