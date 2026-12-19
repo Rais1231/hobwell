@@ -62,6 +62,8 @@ export const tradeAccount = pgTable('trade_account', {
   // Brief services this business takes, from the list on the brief page.
   services: text('services').array().notNull().default([]),
   companyNumber: text('company_number'),
+  // Opt-in: list this business in the public open-standard feed (/api/open/v1/trades).
+  openDirectory: boolean('open_directory').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
@@ -164,6 +166,30 @@ export const matchFee = pgTable('match_fee', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   chargedAt: timestamp('charged_at', { withTimezone: true }),
   refundedAt: timestamp('refunded_at', { withTimezone: true }),
+})
+
+// A check-in someone wants nudging about: a home task, or for trades a renewal. Repeats roll the due date forward.
+export const reminder = pgTable('reminder', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  userId: text('userId').notNull(),
+  kind: text('kind').notNull().default('home'),
+  title: text('title').notNull(),
+  notes: text('notes'),
+  dueOn: date('due_on').notNull(),
+  repeatMonths: integer('repeat_months'),
+  // Set for reminders Hobwell creates (e.g. "credential:insurance:2027-03-01"), so the same one is never added twice.
+  source: text('source'),
+  lastSentOn: date('last_sent_on'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// Whether someone wants reminder emails, and the private token in their unsubscribe link.
+export const reminderPref = pgTable('reminder_pref', {
+  userId: text('userId').primaryKey(),
+  emailEnabled: boolean('email_enabled').notNull().default(true),
+  unsubscribeToken: text('unsubscribe_token').notNull().unique(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
 // Companies a person has saved from a company check. One row per person per company.

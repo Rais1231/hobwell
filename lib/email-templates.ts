@@ -284,16 +284,44 @@ export function feeApprovalEmail(person: { name: string }, job: { title: string 
 }
 
 /** To the customer: a professional quoted for their job. */
-export function quoteReceivedEmail(person: { name: string }, job: { title: string; businessName: string; pence: number }, link: (path: string) => string): RenderedEmail {
+/** One email a day at most, listing the check-ins that are due. Every one carries a one-click unsubscribe. */
+export function remindersEmail(
+  person: { name: string },
+  items: { title: string; notes: string | null; dueOn: string; overdue: boolean }[],
+  link: (path: string) => string,
+  paths: { manage: string; unsubscribe: string },
+): RenderedEmail {
+  const date = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
+  const count = items.length
+  return layout({
+    subject: count === 1 ? `Check-in due: ${items[0].title}` : `${count} check-ins due`,
+    preheader: count === 1 ? items[0].title : `${items[0].title}, and ${count - 1} more.`,
+    eyebrow: 'Your check-ins',
+    heading: count === 1 ? 'One thing to look at.' : `${count} things to look at.`,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: 'You asked us to give you a nudge, so you don’t have to keep it all in your head.' },
+      { type: 'list', items: items.slice(0, 12).map(i => ({ title: i.title, text: `${i.overdue ? 'Was due' : 'Due'} ${date(i.dueOn)}.${i.notes ? ' ' + i.notes : ''}`, href: link(paths.manage), cta: 'Mark it done' })) },
+      ...(count > 12 ? [{ type: 'p' as const, text: `And ${count - 12} more on your list.` }] : []),
+      { type: 'button', label: 'See all my check-ins', href: link(paths.manage) },
+      { type: 'note', text: `Don’t want these emails? Turn them off in one click: ${link(paths.unsubscribe)}` },
+    ],
+    reason: 'You’re getting this because you saved check-ins with email reminders on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+// Quotes are compared blind, so this email never names the business. Names appear once the customer chooses.
+export function quoteReceivedEmail(person: { name: string }, job: { title: string; pence: number }, link: (path: string) => string): RenderedEmail {
   const price = `£${(job.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: job.pence % 100 ? 2 : 0 })}`
   return layout({
     subject: `New quote for “${job.title}”: ${price}`,
-    preheader: `${job.businessName} has quoted. Compare it on your jobs page.`,
+    preheader: 'A checked professional has quoted. Compare it on your jobs page.',
     eyebrow: 'New quote',
-    heading: `${job.businessName} quoted ${price}.`,
+    heading: `A checked professional quoted ${price}.`,
     greeting: `Hi ${firstName(person.name)},`,
     blocks: [
-      { type: 'p', text: `You have a new quote for “${job.title}”. You can see what’s included, their company check and their verified credentials side by side with any others.` },
+      { type: 'p', text: `You have a new quote for “${job.title}”. Compare what’s included, their checked credentials and track record side by side with any others. Names stay hidden until you choose, so you can judge on merit.` },
       { type: 'button', label: 'Compare quotes', href: link('/jobs') },
       { type: 'note', text: 'Your details stay private until you choose someone. There’s no obligation to choose anyone.' },
     ],

@@ -36,6 +36,12 @@ function describe(r: PublicReport) {
   return `${niceName(r.name)} (company ${r.number}) is ${r.status.toLowerCase()} and judged “${r.label}”: it ${detail}. Filings, insolvency, directors and payment record, read from Companies House. Free, no sign-up.`
 }
 
+// The check page template carries its own canonical link, so swap it rather than adding a second.
+const withCanonical = (html: string, url: string) => {
+  const tag = `<link rel="canonical" href="${escapeHtml(url)}">`
+  return /<link rel="canonical" href="[^"]*">/.test(html) ? html.replace(/<link rel="canonical" href="[^"]*">/, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
 function render(html: string, origin: string, r: PublicReport) {
   const name = niceName(r.name)
   const title = `${name}: is it legit? Company check — Hobwell`
@@ -53,6 +59,8 @@ function render(html: string, origin: string, r: PublicReport) {
   out = setMeta(out, 'name', 'twitter:title', `${name}: ${r.label}`)
   out = setMeta(out, 'name', 'twitter:description', description)
   out = setMeta(out, 'name', 'twitter:image', image)
+  out = setMeta(out, 'property', 'og:image:alt', `${name}: ${r.label}`)
+  out = withCanonical(out, url)
 
   const breadcrumbs = {
     '@context': 'https://schema.org',
@@ -65,7 +73,7 @@ function render(html: string, origin: string, r: PublicReport) {
   }
   out = out.replace(
     '</head>',
-    `    <link rel="canonical" href="${escapeHtml(url)}">\n    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`,
+    `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`,
   )
 
   // Show the report straight away instead of the search view and the loading message.
@@ -93,7 +101,8 @@ const FAST_MS = 250
 function loadingPage(html: string, origin: string, number: string) {
   const url = `${origin}/check/${number}`
   let out = html.replace(/<title>[^<]*<\/title>/, `<title>Company ${escapeHtml(number)}: company check — Hobwell</title>`)
-  out = out.replace('</head>', `    <link rel="canonical" href="${escapeHtml(url)}">\n  </head>`)
+  out = withCanonical(out, url)
+  out = setMeta(out, 'property', 'og:url', url)
   out = out
     .replace('<div id="search-view">', '<div id="search-view" hidden="">')
     .replace('<div id="report-view" hidden="">', '<div id="report-view">')

@@ -49,6 +49,7 @@ const pages = [
   { source: '/business', destination: '/hobwell/business.html' },
   { source: '/tools', destination: '/hobwell/tools.html' },
   { source: '/contact', destination: '/hobwell/contact.html' },
+  { source: '/open', destination: '/hobwell/open.html' },
 ]
 
 const nextConfig = {
@@ -76,6 +77,7 @@ const nextConfig = {
       { source: '/business.html', destination: '/business', permanent: true },
       { source: '/tools.html', destination: '/tools', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
+      { source: '/open.html', destination: '/open', permanent: true },
       ...previousSiteRedirects,
     ]
   },
@@ -91,10 +93,11 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           // The site only uses the clipboard; everything else is switched off.
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
-          // Report-only while it's tuned: it logs what it would block without blocking anything.
-          // Switch the key to Content-Security-Policy once the browser console stays clean.
+          // Enforced after a clean report-only run on the live pages. Scripts, fonts and data calls come only from
+          // this site (analytics included); Stripe is reached by redirect, so it needs no entry. Inline scripts stay
+          // allowed because every page uses them.
           {
-            key: 'Content-Security-Policy-Report-Only',
+            key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",

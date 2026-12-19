@@ -1,9 +1,9 @@
 import 'server-only'
 import { betterAuth } from 'better-auth'
 import { haveIBeenPwned } from 'better-auth/plugins'
-import { eq } from 'drizzle-orm'
+import { and, eq, inArray } from 'drizzle-orm'
 import { db, pool } from '@/lib/db'
-import { jobBrief, savedCompany, tradeAccount, tradeBilling, tradeCredential } from '@/lib/db/schema'
+import { briefMatch, jobBrief, savedCompany, tradeAccount, tradeBilling, tradeCredential } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { confirmEmail, passwordChangedEmail, resetPasswordEmail, welcomeEmail, type RenderedEmail } from '@/lib/email-templates'
 
@@ -70,6 +70,11 @@ export const auth = betterAuth({
     deleteUser: {
       enabled: true,
       afterDelete: async deleted => {
+        // A tradesperson leaving mid-job: open quotes become unavailable so no customer is left waiting on them.
+        await db
+          .update(briefMatch)
+          .set({ status: 'unavailable', updatedAt: new Date() })
+          .where(and(eq(briefMatch.tradeUserId, deleted.id), inArray(briefMatch.status, ['sent', 'quoted', 'awaiting_fee'])))
         await db.delete(savedCompany).where(eq(savedCompany.userId, deleted.id))
         await db.delete(tradeAccount).where(eq(tradeAccount.userId, deleted.id))
         // Match fee records are kept as payment records; the link to the saved card is removed.

@@ -114,4 +114,26 @@ body > [data-site-banner] { view-transition-name: site-banner; }
 @media (prefers-reduced-motion: reduce) { .skeleton-line, .skeleton-block { animation: none; } }
 
 /* Form fields flagged by validation get a visible warm border so the message has something to point at. */
+/* Phones and tablets: small standalone links get a thumb-sized hit area. The extra padding is cancelled
+   by an equal negative margin, so nothing on the page moves. Links inside sentences are left as they are. */
+@media (max-width: 767px), (pointer: coarse) {
+  nav[aria-label="Breadcrumb"] a,
+  header a[aria-label="Hobwell home"],
+  footer a,
+  details > summary,
+  [data-example],
+  ul.flex-col > li > a[href^="#"],
+  #mobile-menu > a,
+  #mobile-menu > button {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+  [data-record] {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 [aria-invalid="true"] { border-color: #866941 !important; box-shadow: 0 0 0 2px #86694133; }

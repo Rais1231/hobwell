@@ -1,5 +1,7 @@
 import 'server-only'
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
+import { buildReport } from '@/lib/check/report'
+import { BAND } from '@/lib/check/signals'
 import { and, arrayContains, desc, eq, gte, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, SERVICES, type CredentialType, outwardCode, requirementsFor } from '@/lib/credentials'
 import { db } from '@/lib/db'
@@ -173,7 +175,8 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
   if (trades.length) {
     await db.insert(briefMatch).values(trades.map(tradeUserId => ({ briefId: brief!.id, tradeUserId }))).onConflictDoNothing()
     const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, trades))
-    await Promise.all(people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title: input.title, area: outward }, link) })))
+    const title = redactContacts(input.title).text
+    await Promise.all(people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title, area: outward }, link) })))
   } else {
     await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
   }
@@ -202,7 +205,7 @@ export async function retryUnmatched(link: (path: string) => string) {
       people.map(p =>
         sendEmail({
           to: p.email,
-          ...(p.id === brief.userId ? matchedLaterEmail({ name: p.name }, { title: brief.title, count: trades.length }, link) : newJobEmail({ name: p.name }, { title: brief.title, area: brief.outward }, link)),
+          ...(p.id === brief.userId ? matchedLaterEmail({ name: p.name }, { title: brief.title, count: trades.length }, link) : newJobEmail({ name: p.name }, { title: redactContacts(brief.title).text, area: brief.outward }, link)),
         }),
       ),
     )
@@ -262,6 +265,25 @@ export async function tradeJobs(tradeUserId: string) {
   })
 }
 
+/** Customers whose job with this trade went ahead. They're the trade's to rebook directly, with no fee. */
+export async function tradeCustomers(tradeUserId: string) {
+  const rows = await db
+    .select({ customerId: jobBrief.userId, name: user.name, email: user.email, phone: jobBrief.phone, title: jobBrief.title, at: briefMatch.outcomeAt })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .innerJoin(user, eq(user.id, jobBrief.userId))
+    .where(and(eq(briefMatch.tradeUserId, tradeUserId), eq(briefMatch.status, 'chosen'), eq(briefMatch.outcome, 'went_ahead')))
+    .orderBy(desc(briefMatch.outcomeAt))
+    .limit(1000)
+  const byCustomer = new Map<string, { name: string; email: string; phone: string; lastJob: string; lastJobOn: string | null; jobs: number }>()
+  for (const row of rows) {
+    const existing = byCustomer.get(row.customerId)
+    if (existing) existing.jobs++
+    else byCustomer.set(row.customerId, { name: row.name, email: row.email, phone: row.phone, lastJob: row.title, lastJobOn: row.at?.toISOString().slice(0, 10) ?? null, jobs: 1 })
+  }
+  return [...byCustomer.values()]
+}
+
 export function parseQuote(body: Record<string, unknown>) {
   const pounds = Number(body.price)
   if (!Number.isFinite(pounds) || pounds < 1 || pounds > 100_000) return fail('bad-price')
@@ -305,7 +327,7 @@ export async function sendQuote(tradeUserId: string, matchId: number, quote: { p
       .innerJoin(tradeAccount, eq(tradeAccount.userId, tradeUserId))
       .where(eq(jobBrief.id, updated.briefId))
       .limit(1)
-    if (row) await sendEmail({ to: row.email, ...quoteReceivedEmail({ name: row.name }, { title: row.title, businessName: row.businessName, pence: quote.pence }, link) })
+    if (row) await sendEmail({ to: row.email, ...quoteReceivedEmail({ name: row.name }, { title: row.title, pence: quote.pence }, link) })
   }
   return { ok: true as const, value: { removed: message.removed || availability.removed } }
 }
@@ -357,6 +379,65 @@ export async function reportNoReply(tradeUserId: string, matchId: number) {
 
 // ---------- The customer's side ----------
 
+// A customer sees who a professional is once they've chosen them (including while the fee is being confirmed).
+const revealed = (status: string) => status === 'chosen' || status === 'awaiting_fee'
+
+// A stable, unguessable order and label per brief: the same on every page load, but not by price or sign-up date.
+const blindKey = (briefId: number, matchId: number) => createHash('sha256').update(`${process.env.BETTER_AUTH_SECRET ?? ''}:blind:${briefId}:${matchId}`).digest('hex')
+
+/** The quote text without the business's name or contact details, so customers judge the offer, not the brand. */
+function blindMessage(message: string | null, businessName: string) {
+  if (!message) return message
+  let text = redactContacts(message).text
+  const name = businessName.trim()
+  if (name.length >= 3) {
+    // Only the distinctive parts of a name are masked, so ordinary words like "plumbing" in the quote stay readable.
+    const words = name
+      .replace(/\b(ltd|limited|llp|plc|and|&|the|co|uk)\b\.?/gi, ' ')
+      .split(/\s+/)
+      .filter(w => w.length >= 4 && !COMMON_NAME_WORDS.has(w.toLowerCase()))
+    for (const part of [name, ...words]) text = text.replace(new RegExp(`\\b${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi'), '[name hidden]')
+    text = text.replace(/\[name hidden\](?:\s+(?:\[name hidden\]|ltd|limited|plumbing|electrical|services))+/gi, '[name hidden]')
+  }
+  return text
+}
+const COMMON_NAME_WORDS = new Set([
+  'plumbing', 'plumbers', 'heating', 'electrical', 'electrics', 'electricians', 'building', 'builders', 'services', 'solutions', 'roofing',
+  'joinery', 'carpentry', 'decorating', 'decorators', 'gardens', 'gardening', 'landscaping', 'property', 'maintenance', 'repairs',
+  'home', 'homes', 'group', 'local', 'construction', 'contractors', 'interiors', 'kitchens', 'bathrooms', 'windows', 'doors', 'gas',
+])
+
+/** Jobs a trade was chosen for in the last 12 months, and how many customers said went ahead. */
+export async function trackRecordsFor(tradeIds: string[]) {
+  if (!tradeIds.length) return new Map<string, { jobs: number; wentAhead: number }>()
+  const rows = await db
+    .select({
+      userId: briefMatch.tradeUserId,
+      jobs: sql<number>`count(*) filter (where ${briefMatch.outcome} is not null)::int`,
+      wentAhead: sql<number>`count(*) filter (where ${briefMatch.outcome} = 'went_ahead')::int`,
+    })
+    .from(briefMatch)
+    .where(and(inArray(briefMatch.tradeUserId, tradeIds), eq(briefMatch.status, 'chosen'), gte(briefMatch.chosenAt, new Date(Date.now() - 365 * DAY))))
+    .groupBy(briefMatch.tradeUserId)
+  return new Map(rows.map(r => [r.userId, { jobs: r.jobs, wentAhead: r.wentAhead }]))
+}
+
+const COMPANY_KIND: Record<string, string> = { ltd: 'Limited company', 'private-limited-guarant-nsc': 'Limited company', 'private-limited-guarant-nsc-limited-exemption': 'Limited company', llp: 'Limited liability partnership', plc: 'Public limited company' }
+
+/** "Limited company · trading 8 years · in good standing", read from the official record, with no name or number. */
+async function companySummary(number: string) {
+  try {
+    const result = await buildReport(number)
+    if (!result.ok) return null
+    const { profile, band } = result.report
+    const since = profile.date_of_creation ? new Date(profile.date_of_creation) : null
+    const years = since ? Math.max(0, Math.floor((Date.now() - since.getTime()) / (365.25 * DAY))) : null
+    return { kind: COMPANY_KIND[profile.type ?? ''] ?? 'Registered company', years, standing: BAND[band].label }
+  } catch {
+    return null
+  }
+}
+
 export async function customerBriefs(userId: string) {
   const briefs = await db.select().from(jobBrief).where(eq(jobBrief.userId, userId)).orderBy(desc(jobBrief.createdAt)).limit(20)
   if (!briefs.length) return []
@@ -368,9 +449,19 @@ export async function customerBriefs(userId: string) {
     .where(inArray(briefMatch.briefId, briefs.map(b => b.id)))
   const tradeIds = [...new Set(matches.map(m => m.match.tradeUserId))]
   const credentials = tradeIds.length ? await db.select().from(tradeCredential).where(inArray(tradeCredential.userId, tradeIds)) : []
+  const trackRecords = await trackRecordsFor(tradeIds)
+  // Anonymous company summaries for quotes the customer hasn't chosen yet. Cached Companies House reads.
+  const hiddenNumbers = [...new Set(matches.filter(m => !revealed(m.match.status) && m.trade.companyNumber).map(m => m.trade.companyNumber!))]
+  const summaries = new Map(await Promise.all(hiddenNumbers.map(async n => [n, await companySummary(n)] as const)))
 
   return briefs.map(brief => {
-    const mine = matches.filter(m => m.match.briefId === brief.id)
+    const mine = matches
+      .filter(m => m.match.briefId === brief.id)
+      // Chosen first, then a stable random order per brief, so neither price nor sign-up date nudges the choice.
+      .sort((a, b) => Number(revealed(b.match.status)) - Number(revealed(a.match.status)) || blindKey(brief.id, a.match.id).localeCompare(blindKey(brief.id, b.match.id)))
+    const labels = new Map(
+      [...mine].sort((a, b) => blindKey(brief.id, a.match.id).localeCompare(blindKey(brief.id, b.match.id))).map((m, i) => [m.match.id, `Professional ${String.fromCharCode(65 + i)}`]),
+    )
     return {
       id: brief.id,
       ref: brief.ref,
@@ -386,14 +477,19 @@ export async function customerBriefs(userId: string) {
         .filter(m => ['quoted', 'chosen', 'awaiting_fee', 'unavailable', 'lost'].includes(m.match.status) && m.match.quotePence)
         .map(({ match, trade, email }) => {
           const chosen = match.status === 'chosen'
+          // Before the customer chooses, nothing that identifies the business leaves the server.
+          const named = revealed(match.status)
           return {
             id: match.id,
             status: match.status,
-            businessName: trade.businessName,
+            label: labels.get(match.id)!,
+            businessName: named ? trade.businessName : null,
             trade: trade.trade,
-            companyNumber: trade.companyNumber,
+            companyNumber: named ? trade.companyNumber : null,
+            company: named ? null : trade.companyNumber ? (summaries.get(trade.companyNumber) ?? null) : { kind: 'Sole trader or partnership', years: null, standing: null },
+            track: trackRecords.get(match.tradeUserId) ?? { jobs: 0, wentAhead: 0 },
             pence: match.quotePence!,
-            message: match.quoteMessage,
+            message: named ? match.quoteMessage : blindMessage(match.quoteMessage, trade.businessName),
             availability: match.quoteAvailability,
             quotedAt: match.quotedAt?.toISOString() ?? null,
             credentials: credentials
@@ -401,7 +497,8 @@ export async function customerBriefs(userId: string) {
               .map(c => ({
                 label: CREDENTIALS[c.type as CredentialType]?.short ?? c.type,
                 scheme: c.scheme,
-                reference: c.type === 'identity' || c.type === 'insurance' ? null : c.reference,
+                // Registration numbers identify the business, so they only appear once chosen.
+                reference: named && c.type !== 'identity' && c.type !== 'insurance' ? c.reference : null,
                 checkedOn: c.checkedAt?.toISOString().slice(0, 10) ?? null,
               })),
             contact: chosen ? { phone: trade.phone, email } : null,

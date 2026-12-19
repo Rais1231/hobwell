@@ -56,7 +56,30 @@
         link.classList.add('text-[#244B3D]', 'underline', 'decoration-[#929E73]', 'underline-offset-8');
       }
     });
+    if (current) addSignOutToMenu();
   });
+
+  // Signed in: "Sign out" sits in the menu right under the account link, on every page.
+  function addSignOutToMenu() {
+    const menu = document.getElementById('mobile-menu');
+    if (!menu || menu.querySelector('[data-sign-out]')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.signOut = '';
+    button.className = 'block w-full text-left';
+    button.textContent = 'Sign out';
+    const account = menu.querySelector('[data-account-link]');
+    if (account) account.after(button);
+    else menu.append(button);
+    button.style.setProperty('--i', String([...menu.children].indexOf(button)));
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.textContent = 'Signing out…';
+      try { await fetch('/api/auth/sign-out', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch {}
+      try { sessionStorage.removeItem('hobwell:kind'); } catch {}
+      location.replace('/');
+    });
+  }
 
   // Start loading a page when someone hovers or presses on its link, so it opens almost instantly.
   if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
