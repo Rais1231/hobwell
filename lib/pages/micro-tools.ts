@@ -273,7 +273,7 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
               const status = document.getElementById('rec-ask-status');
               const email = document.getElementById('rec-email').value.trim();
               if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { status.textContent = 'Enter a valid email address.'; return; }
-              const ERRORS = { 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many requests just now. Please try again later.' };
+              const ERRORS = { taken: 'This side is already waiting for another email to confirm. Use that address, or ask the person who made the agreement.', 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many requests just now. Please try again later.' };
               const res = await fetch('/api/agreements/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, role: document.getElementById('rec-role').value, email }) }).catch(() => null);
               const body = res ? await res.json().catch(() => ({})) : {};
               status.textContent = res && res.ok ? 'Check your inbox for a link to confirm.' : (ERRORS[body.error] || 'That didn’t work. Please try again.');
