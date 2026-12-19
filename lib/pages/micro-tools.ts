@@ -8,7 +8,7 @@ export const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${
 export const field = 'mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
 export const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
 export const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60'
-export const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]'
+export const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] disabled:opacity-60'
 
 export function header(eyebrow: string, title: string, intro: string) {
   return `
@@ -122,6 +122,7 @@ export function builderContractBody() {
               ${text('ag-finish', 'Finish by', { type: 'date' })}
               <div><label for="ag-guarantee" class="text-sm text-[#5E6A5B]">Guarantee on workmanship</label><select id="ag-guarantee" class="${field}">${[[0, 'None beyond the law'], [3, '3 months'], [6, '6 months'], [12, '1 year'], [24, '2 years'], [60, '5 years'], [120, '10 years']].map(([v, l]) => `<option value="${v}"${v === 12 ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
             </div>
+            <p id="ag-problems" role="status" hidden class="flex items-start gap-2 rounded-xl bg-[#FAF0DF] p-3 text-sm leading-relaxed text-[#5C4A2E]"></p>
             <div class="flex flex-wrap gap-2 border-t border-[#DDE2D5] pt-4">
               <button type="button" id="ag-print" class="${button}">${icon('printer', 16)}Print or save as PDF</button>
               <button type="button" id="ag-copy" class="${quiet}">${icon('copy', 16)}Copy text</button>
@@ -173,11 +174,23 @@ const AGREEMENT_SCRIPT = `
         ['Problems', 'Either side raises any problem in writing. The business gets a fair chance to put things right before anyone goes elsewhere.'],
       ];
     }
+    // Terms that can't both be true. Printing and copying wait until they're fixed, as logging does.
+    function problems(d) {
+      const list = [];
+      if (d.pricePence && d.depositPence > d.pricePence) list.push('The deposit (' + gbp(d.depositPence) + ') is more than the total price (' + gbp(d.pricePence) + ').');
+      if (d.startOn && d.finishBy && d.finishBy < d.startOn) list.push('The finish date is before the start date.');
+      return list;
+    }
     function render() {
       const d = data();
       const doc = document.getElementById('agreement-doc');
       doc.querySelector('p.text-sm').textContent = 'Between ' + (d.customerName || 'the customer') + ' (customer) and ' + (d.businessName || 'the business') + ' (business)';
       doc.querySelector('ol').innerHTML = clauses(d).map(([t, x], i) => '<li><h3 class="text-sm uppercase tracking-widest text-[#5E6A5B]">' + (i + 1) + '. ' + t + '</h3><p class="mt-1">' + x + '</p></li>').join('');
+      const issues = problems(d);
+      const box = $('ag-problems');
+      box.hidden = !issues.length;
+      box.textContent = issues.length ? 'Check before printing: ' + issues.join(' ') : '';
+      $('ag-print').disabled = $('ag-copy').disabled = issues.length > 0;
     }
     const form = $('agreement-form');
     form.addEventListener('input', render);
@@ -197,6 +210,8 @@ const AGREEMENT_SCRIPT = `
       if (!d.customerName || !d.businessName) { status.textContent = ERRORS['bad-names']; return; }
       if (d.scope.length < 10) { status.textContent = ERRORS['bad-scope']; return; }
       if (!d.pricePence) { status.textContent = ERRORS['bad-price']; return; }
+      if (d.depositPence > d.pricePence) { status.textContent = ERRORS['bad-deposit']; return; }
+      if (d.startOn && d.finishBy && d.finishBy < d.startOn) { status.textContent = ERRORS['bad-dates']; return; }
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { status.textContent = ERRORS['bad-email']; return; }
       $('ag-log').disabled = true;
       status.textContent = 'Saving…';
