@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, count, eq } from 'drizzle-orm'
+import { and, count, eq, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { neighbourRequest, sharedQuote, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
@@ -111,7 +111,16 @@ export async function requestVisit(body: Record<string, unknown> | null, link: (
   if (owner && sameOwner(owner.email, email)) return fail('own-email')
 
   const postcode = `${postcodeMatch[1]} ${postcodeMatch[2]}`
-  await db.insert(neighbourRequest).values({ quoteId: quote.id, name, email, phone: phone || null, postcode, note })
+  // The cap is enforced again here atomically: locking the quote's row makes simultaneous requests for the same
+  // link wait their turn, so the count and the insert can't interleave and push it past MAX_REQUESTS.
+  const saved = await db.transaction(async tx => {
+    await tx.execute(sql`SELECT 1 FROM shared_quote WHERE id = ${quote.id} FOR UPDATE`)
+    const [{ requests }] = await tx.select({ requests: count() }).from(neighbourRequest).where(eq(neighbourRequest.quoteId, quote.id))
+    if (requests >= MAX_REQUESTS) return false
+    await tx.insert(neighbourRequest).values({ quoteId: quote.id, name, email, phone: phone || null, postcode, note })
+    return true
+  })
+  if (!saved) return fail('full')
   if (owner) {
     await sendEmail({ to: owner.email, ...neighbourRequestEmail(owner, { job: view.job, visitOn: view.visitOn, name, email, phone, postcode, note }, link) })
   }

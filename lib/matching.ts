@@ -500,7 +500,8 @@ export async function customerBriefs(userId: string, { all = false }: { all?: bo
             track: trackRecords.get(match.tradeUserId) ?? { jobs: 0, wentAhead: 0 },
             pence: match.quotePence!,
             message: named ? match.quoteMessage : blindMessage(match.quoteMessage, trade.businessName),
-            availability: match.quoteAvailability,
+            // Free text too, so it's blinded the same way: a business can't name itself here before it's chosen.
+            availability: named ? match.quoteAvailability : blindMessage(match.quoteAvailability, trade.businessName),
             quotedAt: match.quotedAt?.toISOString() ?? null,
             credentials: credentials
               .filter(c => c.userId === match.tradeUserId && credentialState(c) === 'verified')
