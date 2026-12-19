@@ -106,7 +106,7 @@
       <section aria-labelledby="reset-title" class="max-w-md pb-8 pt-4">
         <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Your account</p>
         <h1 id="reset-title" class="mt-4 text-balance text-3xl font-normal leading-[1.05] tracking-tight sm:text-4xl">Forgotten your password?</h1>
-        <p id="reset-intro" class="mt-5 text-pretty text-sm leading-relaxed text-[#5E6A5B]">Enter the email you signed up with and we’ll send you a link to choose a new one.</p>
+        <p id="reset-intro" class="mt-5 text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Enter the email you signed up with and we’ll send you a link to choose a new one.</p>
 
         <form id="request-form" class="mt-7 flex flex-col gap-5" novalidate="">
           <div>
@@ -122,7 +122,7 @@
 
         <div id="request-sent" hidden="" role="status" class="mt-7 rounded-3xl bg-[#F0F3E9] p-7">
           <h2 class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="mail-check" class="h-5 w-5 text-[#244B3D]"></i>Check your inbox</h2>
-          <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">If <span id="sent-email" class="text-[#263E34]"></span> has a Hobwell account, a reset link is on its way. It works for an hour. Can’t see it? Check your spam folder, or <button id="send-again" type="button" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">try a different email</button>.</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">If <span id="sent-email" class="text-[#263E34]"></span> has a Hobwell account, a reset link is on its way. It works for an hour. Can’t see it? Check your spam folder, or <button id="send-again" type="button" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">try a different email</button>.</p>
         </div>
 
         <form id="reset-form" hidden="" class="mt-7 flex flex-col gap-5" novalidate="">
@@ -143,13 +143,13 @@
 
         <div id="reset-done" hidden="" role="status" class="mt-7 rounded-3xl bg-[#F0F3E9] p-7">
           <h2 class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="circle-check" class="h-5 w-5 text-[#244B3D]"></i>Password changed</h2>
-          <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">You can now sign in with your new password.</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">You can now sign in with your new password.</p>
           <a href="/sign-in" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Sign in <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
 
         <div id="reset-invalid" hidden="" role="alert" class="mt-7 rounded-3xl bg-[#FAF0DF] p-7 text-[#5C4A2E]">
           <h2 class="text-lg font-normal tracking-tight">That link has expired</h2>
-          <p class="mt-3 text-sm leading-relaxed">Reset links work once, for an hour. Ask for a fresh one and use the newest email.</p>
+          <p class="mt-3 text-[15px] leading-relaxed">Reset links work once, for an hour. Ask for a fresh one and use the newest email.</p>
           <a href="/forgot-password" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Send a new link <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
 
