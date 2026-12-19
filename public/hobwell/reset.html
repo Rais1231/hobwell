@@ -111,16 +111,16 @@
         <form id="request-form" class="mt-7 flex flex-col gap-5" novalidate="">
           <div>
             <label for="reset-email" class="mb-2 block text-sm text-[#5E6A5B]">Email address</label>
-            <input id="reset-email" type="email" autocomplete="email" inputmode="email" maxlength="200" required="" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+            <input id="reset-email" type="email" autocomplete="email" inputmode="email" maxlength="200" required="" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
           </div>
           <p id="request-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
-          <button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#244B3D] px-6 py-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:cursor-wait disabled:opacity-70">
+          <button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#244B3D] px-6 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:cursor-wait disabled:opacity-70">
             <span data-label="">Send the reset link</span>
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </button>
         </form>
 
-        <div id="request-sent" hidden="" role="status" class="mt-7 rounded-3xl bg-[#F0F3E9] p-7">
+        <div id="request-sent" hidden="" role="status" class="mt-7 rounded-2xl bg-[#F0F3E9] p-5">
           <h2 class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="mail-check" class="h-5 w-5 text-[#244B3D]"></i>Check your inbox</h2>
           <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">If <span id="sent-email" class="text-[#263E34]"></span> has a Hobwell account, a reset link is on its way. It works for an hour. Can’t see it? Check your spam folder, or <button id="send-again" type="button" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">try a different email</button>.</p>
         </div>
@@ -131,23 +131,23 @@
               <label for="new-password" class="block text-sm text-[#5E6A5B]">New password</label>
               <button id="toggle-new-password" type="button" aria-controls="new-password" aria-pressed="false" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Show</button>
             </div>
-            <input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required="" aria-describedby="new-password-hint" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+            <input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required="" aria-describedby="new-password-hint" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
             <p id="new-password-hint" class="mt-2 text-sm text-[#5E6A5B]">At least 8 characters. You’ll be signed out on other devices.</p>
           </div>
           <p id="reset-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
-          <button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#244B3D] px-6 py-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:cursor-wait disabled:opacity-70">
+          <button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#244B3D] px-6 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:cursor-wait disabled:opacity-70">
             <span data-label="">Save new password</span>
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </button>
         </form>
 
-        <div id="reset-done" hidden="" role="status" class="mt-7 rounded-3xl bg-[#F0F3E9] p-7">
+        <div id="reset-done" hidden="" role="status" class="mt-7 rounded-2xl bg-[#F0F3E9] p-5">
           <h2 class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="circle-check" class="h-5 w-5 text-[#244B3D]"></i>Password changed</h2>
           <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">You can now sign in with your new password.</p>
           <a href="/sign-in" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Sign in <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
 
-        <div id="reset-invalid" hidden="" role="alert" class="mt-7 rounded-3xl bg-[#FAF0DF] p-7 text-[#5C4A2E]">
+        <div id="reset-invalid" hidden="" role="alert" class="mt-7 rounded-2xl bg-[#FAF0DF] p-5 text-[#5C4A2E]">
           <h2 class="text-lg font-normal tracking-tight">That link has expired</h2>
           <p class="mt-3 text-[15px] leading-relaxed">Reset links work once, for an hour. Ask for a fresh one and use the newest email.</p>
           <a href="/forgot-password" class="mt-5 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Send a new link <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
