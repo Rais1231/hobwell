@@ -583,6 +583,8 @@
         // Tool switching
         const toolIds = ['quote', 'home-card', 'health', 'costs', 'year', 'rights'];
         const showTool = (id, { scroll = false } = {}) => {
+          // Links (and redirects from the old site) use both "#year" and "#tool-year".
+          id = id.replace(/^tool-/, '');
           if (!toolIds.includes(id)) id = 'quote';
           document.querySelectorAll('[data-tool]').forEach(panel => panel.hidden = panel.dataset.tool !== id);
           document.querySelectorAll('[data-tool-link]').forEach(link => link.setAttribute('aria-current', String(link.dataset.toolLink === id)));
