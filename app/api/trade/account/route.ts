@@ -32,8 +32,11 @@ export async function GET(req: Request) {
   if (!row) return json({ trade: false })
   // The public record page and badge only work while the business is listed: opted in, with ID and insurance checked.
   const id = publicIdFor(userId)
-  const listed = row.openDirectory ? Boolean(await openTradeById(id)) : false
-  return json({ ...view(row), record: { id, url: `${siteOrigin(req)}/r/${id}`, listed } })
+  const trade = row.openDirectory ? await openTradeById(id) : null
+  const origin = siteOrigin(req)
+  // Limited companies get the badge by company number, with a PNG for email signatures. Sole traders keep /r/<id>/badge.
+  const badge = trade?.companyNumber ? { svg: `${origin}/badge/${trade.companyNumber}.svg`, png: `${origin}/badge/${trade.companyNumber}.png` } : { svg: `${origin}/r/${id}/badge`, png: null }
+  return json({ ...view(row), record: { id, url: `${origin}/r/${id}`, listed: Boolean(trade), badge } })
 }
 
 /** Turns the signed-in account into a trade account. Safe to call twice; the first details are kept. */
