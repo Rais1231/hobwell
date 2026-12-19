@@ -222,6 +222,8 @@
           } else if (q.status === 'lost') {
             action = '';
           }
+          // Big jobs: suggest stage payments through independent escrow. Hobwell never holds the money.
+          if (q.pence >= 500000 && !['lost', 'unavailable'].includes(q.status)) action += '<div class="mt-4 flex gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-4 text-[15px] leading-relaxed text-[#263E34]"><i data-lucide="shield-check" class="mt-1 h-4 w-4 shrink-0 text-[#244B3D]"></i><p><span class="block">Big job? Protect both sides.</span><span class="text-[#5E6A5B]">Agree stages and pay each through an independent escrow service, released only when you both approve. </span><a href="/tools#agreement" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Write the agreement</a></p></div>';
           const muted = q.status === 'lost' || q.status === 'unavailable';
           return `<li class="rounded-3xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6${muted ? ' opacity-70' : ''}">
             <div class="flex flex-wrap items-start justify-between gap-4">
