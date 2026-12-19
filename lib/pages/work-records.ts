@@ -21,7 +21,8 @@ export function workRecordsHtml(records: WorkRecord[]) {
     .map(r => {
       const [label, iconName, tone] = OUTCOME[r.outcome]
       const detail = [r.priceKept === true ? 'Price stayed as agreed' : r.priceKept === false ? 'Price changed from the agreed price' : null, [r.trade, r.area].filter(Boolean).join(', ')].filter(Boolean).join(' · ')
-      return `<li class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"><span class="min-w-0"><span class="block text-[15px] text-[#263E34]">${escapeHtml(r.title)}</span><span class="block text-sm text-[#5E6A5B]">${escapeHtml(detail)} · ${escapeHtml(month(r.month))}</span></span><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${tone}">${icon(iconName, 12)}${label}</span></li>`
+      const reply = r.reply ? `<blockquote class="mt-2 border-l-2 border-[#DDE2D5] pl-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="block text-xs uppercase tracking-widest">Reply from ${escapeHtml(r.businessName)} · ${escapeHtml(month(r.reply.month))}</span>${escapeHtml(r.reply.text)}</blockquote>` : ''
+      return `<li class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"><span class="min-w-0"><span class="block text-[15px] text-[#263E34]">${escapeHtml(r.title)}</span><span class="block text-sm text-[#5E6A5B]">${escapeHtml(detail)} · ${escapeHtml(month(r.month))}</span>${reply}</span><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${tone}">${icon(iconName, 12)}${label}</span></li>`
     })
     .join('')
   return `

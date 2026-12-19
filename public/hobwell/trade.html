@@ -1332,6 +1332,13 @@
                 <p class="text-xs text-[#5E6A5B]">Only you see this. Never public or shared with other businesses. The customer is told businesses can keep a note, and can ask Hobwell for a copy, so keep it factual and fair.</p>
                 <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-[#244B3D] hover:border-[#929E73]">Save note</button>
               </form></details>` : '';
+          const replyForm = s.signedAt && s.isPublic ? `<details class="rounded-xl border border-[#DDE2D5] p-3 text-sm"${s.reply ? '' : (s.promiseKept ? '' : ' open')}><summary class="cursor-pointer text-[#244B3D]">${s.reply ? 'Your public reply (posted ' + esc(shortDay(s.reply.at)) + ')' : 'Reply publicly to this record'}</summary>
+              <form data-signoff-reply="${esc(s.id)}" class="mt-3 flex flex-col gap-2">
+                <label class="sr-only" for="rp-${esc(s.id)}">Public reply</label>
+                <textarea id="rp-${esc(s.id)}" name="text" rows="3" maxlength="500" placeholder="${s.promiseKept ? 'Thanks for having us.' : 'What happened, and what you did or will do about it.'}" class="w-full rounded-xl border border-[#DDE2D5] px-3 py-2 leading-relaxed outline-none focus:border-[#929E73]">${esc(s.reply?.text || '')}</textarea>
+                <p class="text-xs text-[#5E6A5B]">Shown beside the record on your check page and the homepage, and emailed to the customer. Keep it factual and polite. Don’t include names, email addresses, phone numbers or addresses. <span data-reply-count>${(s.reply?.text || '').length}</span>/500</p>
+                <div class="flex flex-wrap items-center gap-2"><button type="submit" class="inline-flex w-fit items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-[#FFFFFF] hover:bg-[#1B3B30] disabled:opacity-60">${s.reply ? 'Update reply' : 'Post reply'}</button>${s.reply ? `<button type="button" data-reply-remove="${esc(s.id)}" class="inline-flex w-fit items-center rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-[#5E6A5B] hover:border-[#929E73]">Remove reply</button>` : ''}<p data-reply-status role="status" class="text-[#5E6A5B]"></p></div>
+              </form></details>` : '';
           return `<li class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4">
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <span class="min-w-0"><span class="block text-[#263E34]">${esc(s.title)}</span><span class="block text-sm text-[#5E6A5B]">${esc(meta)}</span>${answers ? `<span class="block text-sm text-[#5E6A5B]">${esc(answers)}</span>` : ''}</span>
@@ -1347,6 +1354,7 @@
                 ${s.stage === 'problem' ? `<button type="button" data-signoff-action="put-right" data-signoff-id="${esc(s.id)}" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="wrench" class="h-4 w-4"></i>Mark as put right</button>` : ''}
                 ${s.stage === 'awaiting-lock' || (s.stage === 'awaiting-signoff' && !s.lockedAt) ? `<button type="button" data-signoff-action="withdraw" data-signoff-id="${esc(s.id)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition hover:border-[#929E73]">Withdraw</button>` : ''}
               </div>
+              ${replyForm}
               ${noteForm}
             </li>`;
         }
@@ -1407,6 +1415,37 @@
             if (res.ok) renderSignoffs(body.signoffs);
             else button.disabled = false;
           } catch { button.disabled = false; }
+        });
+        const REPLY_ERRORS = { 'bad-reply': 'Write between 10 and 500 characters.', 'personal-details': 'Take out any email address, phone number or postcode. Replies are public.', 'not-public': 'The customer didn’t publish this record.' };
+        async function sendReply(id, text, status) {
+          const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(id)}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reply', text }) });
+          const body = await res.json().catch(() => ({}));
+          if (res.ok) { renderSignoffs(body.signoffs); return; }
+          if (status) status.textContent = REPLY_ERRORS[body.error] || 'That didn’t work. Please try again.';
+        }
+        $('signoff-list').addEventListener('input', event => {
+          const box = event.target.closest('[data-signoff-reply] textarea');
+          if (box) box.form.querySelector('[data-reply-count]').textContent = box.value.length;
+        });
+        $('signoff-list').addEventListener('click', async event => {
+          const remove = event.target.closest('[data-reply-remove]');
+          if (!remove || !confirm('Remove your public reply?')) return;
+          remove.disabled = true;
+          await sendReply(remove.dataset.replyRemove, '', remove.form.querySelector('[data-reply-status]')).catch(() => {});
+          remove.disabled = false;
+        });
+        $('signoff-list').addEventListener('submit', async event => {
+          const reply = event.target.closest('[data-signoff-reply]');
+          if (!reply) return;
+          event.preventDefault();
+          const status = reply.querySelector('[data-reply-status]');
+          const text = reply.querySelector('textarea').value.trim();
+          if (text.length < 10) { status.textContent = REPLY_ERRORS['bad-reply']; return; }
+          const submit = reply.querySelector('button[type=submit]');
+          submit.disabled = true;
+          status.textContent = 'Posting…';
+          try { await sendReply(reply.dataset.signoffReply, text, status); } catch { status.textContent = 'That didn’t work. Please try again.'; }
+          submit.disabled = false;
         });
         $('signoff-list').addEventListener('submit', async event => {
           const form = event.target.closest('[data-signoff-feedback]');

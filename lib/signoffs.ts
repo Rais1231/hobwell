@@ -4,7 +4,7 @@ import { and, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobSignoff, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffSignedEmail } from '@/lib/email-templates'
+import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffReplyEmail, signoffSignedEmail } from '@/lib/email-templates'
 import { sameOwner } from '@/lib/mailbox'
 import { openTrades, publicIdFor } from '@/lib/open-standard'
 import { businessViewFor } from '@/lib/shared-quotes'
@@ -33,6 +33,11 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/
 const DISTRICT = /^[A-Z]{1,2}\d[A-Z\d]?$/
 const WARRANTY = [0, 1, 3, 6, 12, 24, 60, 120]
 const LINK_DAYS = 14
+const PERSONAL_DETAILS = [
+  /[^\s@]+@[^\s@]+\.[^\s@]{2,}/,
+  /(?:\+?44\s?|\b0)(?:\d[\s-]?){9,10}\b/,
+  /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/i,
+]
 
 export const CUSTOMER_TAGS = ['Communication', 'Timekeeping', 'Tidiness', 'Quality of finish', 'Clear pricing', 'Aftercare'] as const
 export const BUSINESS_TAGS = ['Clear about what they wanted', 'Easy to reach', 'Paid on time', 'Changed the scope', 'Access was difficult', 'Paid late'] as const
@@ -144,6 +149,7 @@ export async function listSignoffs(userId: string) {
     problemNote: s.problemAt && !s.putRightAt ? s.problemNote : null,
     customerFeedback: s.signedAt ? { tags: s.customerFeedbackTags, note: s.customerFeedbackNote } : null,
     businessFeedback: { tags: s.businessFeedbackTags, note: s.businessFeedbackNote },
+    reply: s.businessReply ? { text: s.businessReply, at: s.businessReplyAt?.toISOString() ?? null } : null,
   }))
 }
 
@@ -193,6 +199,25 @@ export async function updateSignoff(userId: string, id: string, body: Record<str
     if (done && s.customerEmail && s.customerToken) {
       const business = await businessViewFor(userId)
       await sendEmail({ to: s.customerEmail, ...signoffPutRightEmail({ businessName: business?.name ?? 'The business', title: s.title }, link(`/lock/${id}?t=${s.customerToken}`), link) })
+    }
+    return { ok: true }
+  }
+
+  if (action === 'reply') {
+    if (!s.signedAt || !s.isPublic) return fail('not-public')
+    const text = clean(body?.text, 600).replace(/\s+/g, ' ')
+    if (!text) {
+      await db.update(jobSignoff).set({ businessReply: null, businessReplyAt: null }).where(mine)
+      return { ok: true }
+    }
+    if (text.length < 10 || text.length > 500) return fail('bad-reply')
+    // A public reply must not identify or expose the customer: no email addresses, phone numbers or full postcodes.
+    if (PERSONAL_DETAILS.some(re => re.test(text))) return fail('personal-details')
+    const first = !s.businessReply
+    await db.update(jobSignoff).set({ businessReply: text, businessReplyAt: new Date() }).where(mine)
+    if (s.customerEmail && s.customerToken) {
+      const business = await businessViewFor(userId)
+      await sendEmail({ to: s.customerEmail, ...signoffReplyEmail({ businessName: business?.name ?? 'The business', title: s.title, reply: text, first }, link(`/lock/${id}?t=${s.customerToken}`), link) })
     }
     return { ok: true }
   }
@@ -354,6 +379,8 @@ export type WorkRecord = {
   businessName: string
   recordId: string
   companyNumber: string | null
+  /** The business's public reply, if it posted one. */
+  reply: { text: string; month: string } | null
 }
 
 /**
@@ -394,6 +421,7 @@ export async function workRecords(opts: { companyNumber?: string; limit?: number
       businessName: a.trade.businessName,
       recordId: a.trade.id,
       companyNumber: a.companyBlocked ? null : a.companyNumber,
+      reply: s.businessReply ? { text: s.businessReply, month: (s.businessReplyAt ?? s.signedAt!).toISOString().slice(0, 7) } : null,
     }
   })
 }

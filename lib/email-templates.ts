@@ -343,6 +343,24 @@ export function signoffFinishedEmail(job: { businessName: string; title: string 
   })
 }
 
+export function signoffReplyEmail(job: { businessName: string; title: string; reply: string; first: boolean }, url: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `${job.businessName} ${job.first ? 'replied to' : 'updated its reply to'} your published record`,
+    preheader: job.reply.slice(0, 120),
+    eyebrow: 'Work record',
+    heading: job.first ? 'The business replied.' : 'The business updated its reply.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `You published an anonymised record of “${job.title}”. ${job.businessName} has posted this public reply beside it:` },
+      { type: 'note', text: `“${job.reply}”` },
+      { type: 'p', text: 'If the reply includes anything that identifies you, or you’d like your record unpublished, email hello@hobwell.co.uk and we’ll act on it.' },
+      { type: 'button', label: 'See your record', href: url },
+    ],
+    reason: 'You’re getting this because you published a work record on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 export function signoffSignedEmail(person: { name: string }, job: { title: string; promiseKept: boolean }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: job.promiseKept ? `Your customer signed off “${job.title}”` : `Your customer signed off “${job.title}”, but says it wasn’t as agreed`,

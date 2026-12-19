@@ -272,6 +272,9 @@ export const jobSignoff = pgTable('job_signoff', {
   customerFeedbackNote: text('customer_feedback_note'),
   businessFeedbackTags: text('business_feedback_tags').array().notNull().default([]),
   businessFeedbackNote: text('business_feedback_note'),
+  // The business's public reply, shown beside a published record. No personal details (checked on save).
+  businessReply: text('business_reply'),
+  businessReplyAt: timestamp('business_reply_at', { withTimezone: true }),
   customerEmail: text('customer_email'),
   // The customer's private key to this record: confirms the email, then lets them report a problem later.
   customerToken: text('customer_token').unique(),
