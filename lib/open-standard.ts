@@ -66,8 +66,27 @@ export const OPEN_SCHEMA = {
   },
 } as const
 
-// A listing ID that's stable but reveals nothing about the account behind it.
+// A listing ID that's stable but reveals nothing about the account behind it. It's also the address of the
+// business's public record page (/r/<id>), so it must not change: badges and QR codes are printed with it.
 const publicId = (userId: string) => 'hw_' + createHash('sha256').update(`${process.env.BETTER_AUTH_SECRET ?? ''}:open:${userId}`).digest('base64url').slice(0, 16)
+export const publicIdFor = publicId
+export const isPublicId = (value: string) => /^hw_[A-Za-z0-9_-]{16}$/.test(value)
+
+export type OpenTrade = Awaited<ReturnType<typeof openTrades>>[number]
+
+/** One listed business by its public ID, or null if it isn't listed (not opted in, or ID and insurance not checked). */
+export async function openTradeById(id: string) {
+  if (!isPublicId(id)) return null
+  return (await openTrades()).find(trade => trade.id === id) ?? null
+}
+
+/** Listed businesses offering a service in any of these postcode districts, busiest track record first. */
+export async function openTradesIn(districts: readonly string[], service?: string) {
+  const wanted = new Set(districts)
+  return (await openTrades())
+    .filter(trade => trade.areas.some(area => wanted.has(area)) && (!service || trade.services.includes(service)))
+    .sort((a, b) => b.trackRecord.wentAhead - a.trackRecord.wentAhead || a.businessName.localeCompare(b.businessName))
+}
 
 /** Opted-in trades with checked ID and insurance. Only public, non-contact fields ever leave this function. */
 export async function openTrades() {
