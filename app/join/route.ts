@@ -1,0 +1,21 @@
+import { siteOrigin } from '@/lib/check/public-report'
+import { htmlResponse, loadTemplate, renderPage } from '@/lib/page-template'
+import { joinBody } from '@/lib/pages/join'
+import { qrSvg } from '@/lib/pages/record'
+
+// The pitch for tradespeople, to share as a link: hobwell.co.uk/join.
+export async function GET(req: Request) {
+  const origin = siteOrigin(req)
+  const qr = await qrSvg(`${origin}/business?ref=join`)
+  const template = await loadTemplate('town')
+  const html = renderPage(
+    template,
+    {
+      title: 'Join Hobwell: win local work without paying for leads — Hobwell',
+      description: 'For tradespeople in and around High Wycombe. Get your ID and insurance checked, quote on clear briefs, and pay one fixed match fee only when a customer picks you. No sign-up or monthly fees.',
+      url: `${origin}/join`,
+    },
+    joinBody(qr),
+  )
+  return htmlResponse(html)
+}

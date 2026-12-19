@@ -71,6 +71,7 @@ const nextConfig = {
     '/tools/cis-vat-calculator': ['./public/hobwell/town.html'],
     '/tools/company-watch': ['./public/hobwell/town.html'],
     '/tools/builder-contract': ['./public/hobwell/town.html'],
+    '/join': ['./public/hobwell/town.html'],
     '/a/[id]': ['./public/hobwell/town.html'],
     '/quote-check': ['./public/hobwell/town.html', './public/hobwell/quote-jobs.js'],
     '/quote-check/og': ['./public/hobwell/quote-jobs.js'],
