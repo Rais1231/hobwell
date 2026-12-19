@@ -8,6 +8,10 @@
     <title>Your dashboard — Hobwell</title>
     <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Hobwell">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hobwell">
     <meta property="og:locale" content="en_GB">
@@ -119,6 +123,19 @@
 
       <!-- A working screen: sections show at once rather than rising in as they scroll into view. -->
       <div id="trade" hidden="" data-static="">
+        <section id="install-app" hidden="" aria-labelledby="install-title" class="mt-5 flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-start gap-3">
+            <img src="/hobwell/icons/icon-192.png" alt="" width="40" height="40" class="shrink-0 rounded-xl">
+            <div>
+              <h2 id="install-title" class="text-[15px] text-[#263E34]">Put Hobwell on your phone</h2>
+              <p id="install-text" class="mt-0.5 text-sm leading-relaxed text-[#5E6A5B]">Open your jobs and quotes in one tap from your home screen, full screen like an app.</p>
+            </div>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" id="install-button" hidden="" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="download" class="h-4 w-4"></i>Add to home screen</button>
+            <button type="button" id="install-dismiss" class="rounded-full px-3 py-2.5 text-sm text-[#5E6A5B] transition hover:bg-[#F0F3E9]">Not now</button>
+          </div>
+        </section>
         <p class="mt-5 flex items-start gap-3 rounded-2xl border border-[#EFE2C8] bg-[#FAF0DF] px-4 py-3 text-[15px] leading-relaxed text-[#5C4A2E]">
           <i data-lucide="flask-conical" class="mt-0.5 h-4 w-4 shrink-0"></i>
           <span><span class="text-[#263E34]">Partly a preview.</span> Jobs for you, your credentials and match fees are real. The missed calls, quiet quotes and cancelled slots further down are examples, so nothing is sent from them.</span>
@@ -1035,6 +1052,7 @@
           $('trade-loading').hidden = true;
           $('trade-setup').hidden = true;
           $('trade').hidden = false;
+          showInstall();
           renderAll();
           renderRecord(account);
           loadBilling();
@@ -1042,6 +1060,40 @@
           loadCustomers();
           loadQuoteLinks();
         }
+
+        // Put Hobwell on the home screen. Chrome and Android offer a one-tap install; iPhone Safari has no install
+        // button, so it shows the Share → Add to Home Screen steps. Never shown once installed or dismissed.
+        let installPrompt = null;
+        const INSTALL_DISMISSED = 'hobwell:install-dismissed';
+        const runningAsApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        function showInstall() {
+          let dismissed = false;
+          try { dismissed = Boolean(localStorage.getItem(INSTALL_DISMISSED)); } catch {}
+          if (runningAsApp() || dismissed || $('trade').hidden) return;
+          const iPhone = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+          if (installPrompt) $('install-button').hidden = false;
+          else if (iPhone) $('install-text').textContent = 'Tap the Share button, then “Add to Home Screen”. Your jobs and quotes then open in one tap, full screen like an app.';
+          else return;
+          $('install-app').hidden = false;
+          icons();
+        }
+        addEventListener('beforeinstallprompt', event => {
+          event.preventDefault();
+          installPrompt = event;
+          showInstall();
+        });
+        addEventListener('appinstalled', () => { $('install-app').hidden = true; });
+        $('install-button').addEventListener('click', async () => {
+          if (!installPrompt) return;
+          installPrompt.prompt();
+          await installPrompt.userChoice.catch(() => null);
+          installPrompt = null;
+          $('install-app').hidden = true;
+        });
+        $('install-dismiss').addEventListener('click', () => {
+          try { localStorage.setItem(INSTALL_DISMISSED, '1'); } catch {}
+          $('install-app').hidden = true;
+        });
 
         // Quote links: quotes sent to the business's own customers, which count on its record once confirmed.
         const QUOTE_STATE = {

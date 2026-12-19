@@ -1,0 +1,24 @@
+{
+  "name": "Hobwell",
+  "short_name": "Hobwell",
+  "description": "Jobs, quotes and your public record as a checked tradesperson on Hobwell.",
+  "id": "/trade",
+  "start_url": "/trade?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "lang": "en-GB",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/hobwell/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/hobwell/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/hobwell/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Jobs", "short_name": "Jobs", "url": "/trade?source=app#jobs", "icons": [{ "src": "/hobwell/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Quote links", "short_name": "Quotes", "url": "/trade?source=app#quote-links", "icons": [{ "src": "/hobwell/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Check a business", "short_name": "Check", "url": "/check", "icons": [{ "src": "/hobwell/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

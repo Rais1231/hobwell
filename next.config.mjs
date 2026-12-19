@@ -121,6 +121,9 @@ const nextConfig = {
           },
         ],
       },
+      // The installable app: phones must always re-check these, or an old service worker could linger.
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'text/javascript; charset=utf-8' }] },
+      { source: '/manifest.webmanifest', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'application/manifest+json' }] },
     ]
   },
 }

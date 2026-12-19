@@ -1,0 +1,71 @@
+// Hobwell's service worker: makes the site installable as an app and keeps it usable on a poor signal.
+//
+// What it keeps on the phone: the site's shared look and scripts (styles, icons, fonts, vendor scripts) and an
+// offline page. What it never keeps: pages themselves, anything from /api, private links (/q/, /n/), badges and
+// sign-in pages. So no one's jobs, customers or account details are ever stored by it, and pages are always fresh.
+
+const VERSION = 'hobwell-v1'
+const OFFLINE = '/hobwell/offline.html'
+const PRECACHE = [
+  OFFLINE,
+  '/hobwell/site-nav.css',
+  '/hobwell/site-nav.js',
+  '/hobwell/vendor/hobwell.css',
+  '/hobwell/vendor/fonts.css',
+  '/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2',
+  '/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2',
+  '/hobwell/vendor/lucide.min.js',
+  '/hobwell/icons/icon-192.png',
+  '/hobwell/favicon.svg',
+]
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()))
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then(keys => Promise.all(keys.filter(key => key !== VERSION).map(key => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  )
+})
+
+// Shared files that are safe to serve from the phone and refresh in the background.
+const isSharedAsset = url =>
+  url.origin === self.location.origin &&
+  (url.pathname.startsWith('/hobwell/vendor/') ||
+    url.pathname.startsWith('/hobwell/icons/') ||
+    url.pathname.startsWith('/hobwell/img/') ||
+    url.pathname.startsWith('/_next/static/') ||
+    /^\/hobwell\/[^/]+\.(css|js|svg|png)$/.test(url.pathname))
+
+self.addEventListener('fetch', event => {
+  const request = event.request
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+
+  // Pages: always from the network. Only when there's no connection at all, show the offline page.
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).catch(() => caches.match(OFFLINE)))
+    return
+  }
+
+  // Shared look and scripts: instant from the cache, refreshed in the background (stale-while-revalidate).
+  if (isSharedAsset(url)) {
+    event.respondWith(
+      caches.open(VERSION).then(async cache => {
+        const cached = await cache.match(request)
+        const fresh = fetch(request)
+          .then(response => {
+            if (response.ok) cache.put(request, response.clone())
+            return response
+          })
+          .catch(() => cached)
+        return cached || fresh
+      }),
+    )
+  }
+  // Everything else (APIs, private links, badges, other sites) goes straight to the network, untouched.
+})
