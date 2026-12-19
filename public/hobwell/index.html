@@ -186,7 +186,7 @@
         </div>
 
         <div class="relative isolate min-w-0 pt-2 lg:pl-4">
-          <figure data-docket-photo="" class="relative z-10 ml-auto w-[82%] rotate-[2.5deg] bg-white p-2.5 pb-8 shadow-[0_22px_44px_-20px_rgba(35,62,50,0.5)] sm:w-[72%]">
+          <figure data-docket-photo="" class="relative z-10 ml-auto w-[82%] rotate-[2.5deg] bg-white p-2.5 pb-8 shadow-[0_22px_44px_-20px_rgba(35,62,50,0.5)] sm:w-[72%] lg:w-[58%]">
             <span aria-hidden="true" class="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[#E6DFC6]/85 shadow-sm"></span>
             <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[4/3] w-full object-cover" fetchpriority="high" decoding="async">
             <figcaption class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs text-[#5E6A5B]">
@@ -581,7 +581,7 @@
       document.getElementById('records').innerHTML = records.map(record => `
         <article data-category="${record.category}" class="flex flex-col overflow-hidden rounded-2xl border border-[#DDE2D5] bg-white p-6 transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-[#263e34]/5">
           <a href="/experiences?business=${record.slug}" class="group -mx-6 -mt-6 mb-5 block overflow-hidden" aria-label="Open the ${record.name} work record">
-            <img src="/hobwell/img/${record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none">
+            <img src="/hobwell/img/${record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] md:aspect-[12/5] w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none">
           </a>
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${record.badgeStyle}">${icon(record.badgeIcon, 12)}${record.badge}</span>
