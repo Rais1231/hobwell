@@ -35,7 +35,9 @@ const breadcrumbLd = (origin: string, items: { name: string; path: string }[]) =
 
 /** The quick brief form. It hands the job to the brief page the same way the homepage does. */
 function briefForm(town: Town, trade: TownTrade | null) {
-  const placeholder = trade ? `What does your ${trade.singular} need to do?` : 'What needs doing?'
+  // Short enough to fit the box on every screen; the label gives screen readers the fuller wording.
+  const placeholder = 'What needs doing?'
+  const label = trade ? `What does your ${trade.singular} need to do?` : placeholder
   const range = trade ? (() => {
     const prices = pricesFor(trade.group)
     return [Math.min(...prices.map(p => p.low)), Math.max(...prices.map(p => p.high))]
@@ -44,7 +46,7 @@ function briefForm(town: Town, trade: TownTrade | null) {
   return `
           <form id="town-brief" novalidate class="mt-6 w-full max-w-md rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
             <div class="flex items-center gap-2 pl-3">
-              <label for="town-job" class="sr-only">${escapeHtml(placeholder)}</label>
+              <label for="town-job" class="sr-only">${escapeHtml(label)}</label>
               <input id="town-job" type="text" maxlength="500" placeholder="${escapeHtml(placeholder)}" aria-describedby="town-error" autocomplete="off" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#5E6A5B]">
               <span class="h-7 w-px shrink-0 bg-[#E2E8D4]" aria-hidden="true"></span>
               <label for="town-postcode" class="sr-only">Postcode</label>
