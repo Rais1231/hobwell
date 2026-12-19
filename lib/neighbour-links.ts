@@ -49,15 +49,19 @@ export async function setVisit(userId: string, id: string, body: Record<string, 
   if (!quote) return fail('not-found')
   if (quote.status !== 'accepted' || !quote.customerEmail) return fail('not-accepted')
 
-  const firstTime = !quote.shareToken
-  const shareToken = quote.shareToken ?? randomBytes(24).toString('base64url')
-  await db
+  // The link is only ever created once: coalesce keeps an existing token, and Postgres runs simultaneous updates to
+  // this row one after the other, so a second save sees the first one's token. Only the save whose token was kept
+  // emails the customer, so they never get a link that doesn't work.
+  const candidate = randomBytes(24).toString('base64url')
+  const [saved] = await db
     .update(sharedQuote)
-    .set({ visitOn, visitArea: area, neighbourDiscount: discount || null, shareToken, updatedAt: new Date() })
+    .set({ visitOn, visitArea: area, neighbourDiscount: discount || null, shareToken: sql`coalesce(${sharedQuote.shareToken}, ${candidate})`, updatedAt: new Date() })
     .where(and(eq(sharedQuote.id, id), eq(sharedQuote.tradeUserId, userId), eq(sharedQuote.status, 'accepted')))
-  if (firstTime) {
+    .returning({ shareToken: sharedQuote.shareToken })
+  if (!saved) return fail('not-accepted')
+  if (saved.shareToken === candidate) {
     const view = await quoteView(id)
-    await sendEmail({ to: quote.customerEmail, ...neighbourOfferEmail({ businessName: view?.business.name ?? 'Your tradesperson', title: quote.title, visitOn, discount }, link(`/n/${shareToken}`), link) })
+    await sendEmail({ to: quote.customerEmail, ...neighbourOfferEmail({ businessName: view?.business.name ?? 'Your tradesperson', title: quote.title, visitOn, discount }, link(`/n/${candidate}`), link) })
   }
   return { ok: true, value: true }
 }
