@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB" class="bg-[#FAF9F6]">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#FAF9F6">
+    <title>You’re offline — Hobwell</title>
+    <link rel="icon" href="/hobwell/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
+    <link rel="stylesheet" href="/hobwell/site-nav.css">
+  </head>
+  <body class="min-h-screen bg-[#FAF9F6] font-['DM_Sans'] text-[#263E34] antialiased">
+    <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-5 px-6 py-10">
+      <img src="/hobwell/icons/icon-192.png" alt="" width="56" height="56" class="rounded-2xl">
+      <h1 class="text-balance font-['Manrope'] text-3xl font-normal leading-tight tracking-tight">No signal just now</h1>
+      <p class="text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Your jobs, quotes and messages need a connection, so they’ll be here as soon as you’re back online. Nothing you’ve done has been lost.</p>
+      <button type="button" id="retry" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Try again</button>
+      <p class="text-sm text-[#5E6A5B]">Hobwell checks the connection again by itself when it comes back.</p>
+    </main>
+    <script>
+      document.getElementById('retry').addEventListener('click', () => location.reload());
+      addEventListener('online', () => location.reload());
+    </script>
+  </body>
+</html>

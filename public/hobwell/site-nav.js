@@ -211,4 +211,7 @@
 
   // Coming back with the browser's back button can restore the old page, progress line and all.
   addEventListener('pageshow', event => { if (event.persisted) document.getElementById('nav-progress')?.remove(); });
+
+  // Installable app: the service worker (/sw.js) keeps the site's look on the phone and shows an offline page.
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 })();
