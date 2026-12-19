@@ -325,6 +325,61 @@ export function staffDemandEmail(demand: { service: string; outward: string; cou
   })
 }
 
+const pounds = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
+
+export function quoteAcceptConfirmEmail(quote: { businessName: string; title: string; pricePence: number }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Confirm you’re accepting ${quote.businessName}’s quote`,
+    preheader: `${quote.title}, ${pounds(quote.pricePence)}.`,
+    eyebrow: 'Accepting a quote',
+    heading: 'One click to confirm.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `You asked to accept ${quote.businessName}’s quote for “${quote.title}” at ${pounds(quote.pricePence)}. Confirm it and we’ll let them know, with this email address so they can get in touch.` },
+      { type: 'button', label: 'Confirm I accept', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'note', text: 'Didn’t ask for this? Ignore this email and nothing happens. The link works for 7 days. Hobwell doesn’t take payment for this job: you pay the business directly.' },
+    ],
+    reason: 'You’re getting this because this address was entered to accept a quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+export function quoteAcceptedEmail(person: { name: string }, quote: { title: string; pricePence: number; customerEmail: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Quote accepted: ${quote.title}`,
+    preheader: `${pounds(quote.pricePence)}, accepted by ${quote.customerEmail}.`,
+    eyebrow: 'Quote accepted',
+    heading: 'Your quote was accepted.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Your customer accepted your quote for “${quote.title}” at ${pounds(quote.pricePence)}. Their email is ${quote.customerEmail}.` },
+      { type: 'p', text: 'When the job’s finished, mark it done on your dashboard. We’ll ask the customer to confirm it went as quoted, and once they do it counts on your Hobwell record.' },
+      { type: 'button', label: 'Go to your quote links', href: link('/trade#quote-links') },
+    ],
+    reason: 'You’re getting this because you sent this quote with a Hobwell quote link.',
+    siteUrl: link('/'),
+  })
+}
+
+export function quoteOutcomeEmail(quote: { businessName: string; title: string }, outcomeUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Did ${quote.businessName} do the job as quoted?`,
+    preheader: 'One click. It helps the next person decide.',
+    eyebrow: 'How did it go?',
+    heading: 'Was it done as quoted?',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `${quote.businessName} says the job “${quote.title}” is finished. Was it done as quoted? Your answer goes on their public Hobwell record, without your name or email.` },
+      { type: 'button', label: 'Tell us how it went', href: outcomeUrl },
+      { type: 'fallback-link', href: outcomeUrl },
+      { type: 'note', text: 'If something went wrong, say so. It’s recorded, not published as a review, and it doesn’t affect any guarantee you have.' },
+    ],
+    reason: 'You’re getting this because you accepted this quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 export function companyBlockedEmail(person: { name: string }, company: { businessName: string; companyNumber: string; reason: string }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `New jobs are paused: Companies House shows ${company.businessName} ${company.reason}`,

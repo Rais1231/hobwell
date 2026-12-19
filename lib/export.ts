@@ -3,6 +3,7 @@ import { db } from '@/lib/db'
 import { jobBrief, matchFee, savedCompany, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
 import { customerBriefs, tradeJobs } from '@/lib/matching'
 import { listReminders } from '@/lib/reminders'
+import { listQuotes } from '@/lib/shared-quotes'
 
 /**
  * Everything Hobwell holds about one person, as they would see it on their own pages.
@@ -65,6 +66,7 @@ export async function exportFor(userId: string) {
           jobs: await tradeJobs(userId),
           card: billing[0] ? { brand: billing[0].cardBrand, last4: billing[0].cardLast4, expires: billing[0].cardExp, live: billing[0].livemode } : null,
           matchFees: fees.map(f => ({ band: f.band, amountPence: f.amountPence, currency: f.currency, status: f.status, chargedAt: f.chargedAt, refundedAt: f.refundedAt, createdAt: f.createdAt })),
+          quoteLinks: await listQuotes(userId),
         }
       : null,
   }

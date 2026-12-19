@@ -287,6 +287,37 @@
           <div data-checkins="trade" class="mt-4"></div>
         </section>
 
+        <section id="quote-links" aria-labelledby="quote-links-title" class="mt-9 scroll-mt-6">
+          <h2 id="quote-links-title" class="flex items-center gap-3 text-lg font-normal tracking-tight sm:text-xl"><i data-lucide="link" class="h-6 w-6 text-[#244B3D]"></i>Quote links</h2>
+          <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">For customers you found yourself. Send them a link to your quote: they see your checks, accept it with their email, and confirm afterwards that it went as quoted. Confirmed jobs count on your public record. No fee, ever. Hobwell never contacts your customer about other quotes.</p>
+          <form id="quote-link-form" novalidate class="mt-4 grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="ql-title" class="text-sm text-[#5E6A5B]">The job</label>
+              <input id="ql-title" type="text" required maxlength="120" placeholder="e.g. Replace kitchen mixer tap" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="ql-details" class="text-sm text-[#5E6A5B]">What’s included (optional)</label>
+              <textarea id="ql-details" rows="4" maxlength="2000" placeholder="Parts, labour, what’s not included, how long it takes" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-relaxed outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60"></textarea>
+            </div>
+            <div>
+              <label for="ql-price" class="text-sm text-[#5E6A5B]">Price (£)</label>
+              <input id="ql-price" type="number" inputmode="decimal" required min="1" max="100000" step="0.01" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+              <label class="mt-2 flex items-center gap-2 text-sm text-[#5E6A5B]"><input id="ql-vat" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Includes VAT, if you charge it</label>
+            </div>
+            <div>
+              <label for="ql-valid" class="text-sm text-[#5E6A5B]">Valid for</label>
+              <select id="ql-valid" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+                <option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60"><i data-lucide="link" class="h-4 w-4"></i>Create quote link</button>
+              <p id="ql-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+            </div>
+          </form>
+          <ul id="quote-links-list" class="mt-4 flex flex-col gap-3"></ul>
+        </section>
+
         <section id="customers" aria-labelledby="customers-title" class="mt-9 scroll-mt-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -999,7 +1030,97 @@
           loadBilling();
           loadProfile().then(loadJobs);
           loadCustomers();
+          loadQuoteLinks();
         }
+
+        // Quote links: quotes sent to the business's own customers, which count on its record once confirmed.
+        const QUOTE_STATE = {
+          sent: ['Sent', 'bg-[#F0F3E9] text-[#244B3D]'],
+          pending_accept: ['Customer confirming', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+          accepted: ['Accepted', 'bg-[#244B3D] text-[#FFFFFF]'],
+          done: ['Waiting for the customer to confirm', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+          confirmed: ['Confirmed: counts on your record', 'bg-[#244B3D] text-[#FFFFFF]'],
+          problem: ['Customer reported a problem', 'bg-[#F6E3DE] text-[#7A2E21]'],
+          withdrawn: ['Withdrawn', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          expired: ['Expired', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+        };
+        const QUOTE_ERRORS = {
+          'identity-not-verified': 'Quote links need your ID check verified first, so customers can see who you are.',
+          'bad-title': 'Add a short description of the job.',
+          'bad-price': 'Enter a price between £1 and £100,000.',
+          'rate-limited': 'You’ve created a lot of quotes today. Try again tomorrow.',
+        };
+        const pence = value => '£' + (value / 100).toLocaleString('en-GB', { minimumFractionDigits: value % 100 ? 2 : 0, maximumFractionDigits: 2 });
+        function renderQuoteLinks(quotes) {
+          $('quote-links-list').innerHTML = quotes.map(q => {
+            const [label, tone] = QUOTE_STATE[q.status] || QUOTE_STATE.sent;
+            const url = `${location.origin}/q/${encodeURIComponent(q.id)}`;
+            const open = ['sent', 'pending_accept', 'accepted'].includes(q.status);
+            return `<li class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <span class="min-w-0"><span class="block text-[#263E34]">${esc(q.title)}</span><span class="block text-sm text-[#5E6A5B]">${esc(pence(q.pricePence))} · valid until ${esc(q.validUntil)}${q.customerEmail ? ` · <a href="mailto:${esc(q.customerEmail)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(q.customerEmail)}</a>` : ''}</span></span>
+                <span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" readonly value="${esc(url)}" aria-label="Quote link for ${esc(q.title)}" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]">
+                <button type="button" data-quote-copy="${esc(url)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="copy" class="h-4 w-4"></i>Copy</button>
+                ${q.status === 'accepted' ? `<button type="button" data-quote-action="done" data-quote-id="${esc(q.id)}" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="check" class="h-4 w-4"></i>Mark job done</button>` : ''}
+                ${open ? `<button type="button" data-quote-action="withdraw" data-quote-id="${esc(q.id)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition hover:border-[#929E73]">Withdraw</button>` : ''}
+              </div>
+            </li>`;
+          }).join('');
+          icons();
+        }
+        async function loadQuoteLinks() {
+          try {
+            const res = await fetch('/api/trade/quotes', { credentials: 'same-origin', cache: 'no-store' });
+            renderQuoteLinks(res.ok ? (await res.json()).quotes : []);
+          } catch { renderQuoteLinks([]); }
+        }
+        $('quote-link-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const submit = event.target.querySelector('button[type=submit]');
+          const price = Number($('ql-price').value);
+          if ($('ql-title').value.trim().length < 3) { $('ql-status').textContent = QUOTE_ERRORS['bad-title']; return; }
+          if (!(price >= 1 && price <= 100000)) { $('ql-status').textContent = QUOTE_ERRORS['bad-price']; return; }
+          submit.disabled = true;
+          $('ql-status').textContent = 'Creating…';
+          try {
+            const res = await fetch('/api/trade/quotes', {
+              method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ title: $('ql-title').value, details: $('ql-details').value, price, includesVat: $('ql-vat').checked, validDays: Number($('ql-valid').value) }),
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(QUOTE_ERRORS[body.error] || 'That didn’t work. Please try again.');
+            renderQuoteLinks(body.quotes);
+            event.target.reset();
+            $('ql-vat').checked = true;
+            $('ql-valid').value = '30';
+            const url = `${location.origin}/q/${body.id}`;
+            await navigator.clipboard?.writeText(url).catch(() => {});
+            $('ql-status').textContent = 'Created. The link is copied: send it to your customer by text, WhatsApp or email.';
+          } catch (error) { $('ql-status').textContent = error.message; } finally { submit.disabled = false; }
+        });
+        $('quote-links-list').addEventListener('click', async event => {
+          const copy = event.target.closest('[data-quote-copy]');
+          if (copy) {
+            await navigator.clipboard?.writeText(copy.dataset.quoteCopy).catch(() => {});
+            copy.lastChild.textContent = 'Copied';
+            setTimeout(() => { copy.lastChild.textContent = 'Copy'; }, 1500);
+            return;
+          }
+          const action = event.target.closest('[data-quote-action]');
+          if (!action) return;
+          if (action.dataset.quoteAction === 'withdraw' && !confirm('Withdraw this quote? The customer will no longer be able to accept it.')) return;
+          action.disabled = true;
+          try {
+            const res = await fetch(`/api/trade/quotes/${encodeURIComponent(action.dataset.quoteId)}`, {
+              method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: action.dataset.quoteAction }),
+            });
+            const body = await res.json().catch(() => ({}));
+            if (res.ok) renderQuoteLinks(body.quotes); else action.disabled = false;
+          } catch { action.disabled = false; }
+        });
 
         let customers = [];
         async function loadCustomers() {

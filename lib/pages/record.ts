@@ -18,9 +18,13 @@ export const recordUrl = (origin: string, id: string) => `${origin}/r/${id}`
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
 
 function trackSentence(trade: OpenTrade) {
-  const { jobs, wentAhead } = trade.trackRecord
-  if (!jobs) return 'No Hobwell jobs with a reported outcome in the last 12 months yet.'
-  return `${jobs} ${jobs === 1 ? 'job' : 'jobs'} chosen through Hobwell in the last 12 months. ${wentAhead} of them went ahead, as reported by the customer.`
+  const { jobs, wentAhead, direct } = trade.trackRecord
+  const matched = jobs
+    ? `${jobs} ${jobs === 1 ? 'job' : 'jobs'} chosen through Hobwell in the last 12 months. ${wentAhead} of them went ahead, as reported by the customer.`
+    : 'No Hobwell jobs with a reported outcome in the last 12 months yet.'
+  // Counted separately: arranged directly with a Hobwell quote link, confirmed by the customer from their own email.
+  const arranged = direct ? ` Plus ${direct} ${direct === 1 ? 'job' : 'jobs'} arranged directly with a Hobwell quote, confirmed by the customer as done as quoted.` : ''
+  return matched + arranged
 }
 
 function recordBody(trade: OpenTrade) {
