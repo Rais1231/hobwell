@@ -41,6 +41,7 @@ function result(c: QuoteCheck, origin: string) {
             <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>
             <p class="mt-3 text-lg tabular-nums">Typical UK range ${money(c.low)}–${money(c.high)}${c.gap ? ` · ${escapeHtml(c.gap)}` : ''}</p>
             <p class="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">${escapeHtml(c.detail)}</p>
+            ${c.job.source ? `<p class="mt-4 text-sm opacity-80">Range from <a href="${escapeHtml(c.job.source)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit including labour.</p>` : ''}
           </div>
           <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">Share this check</h3>
@@ -91,7 +92,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Free quote check</p>
           <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Is this quote fair?</h1>
-          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Compare a price you’ve been quoted with typical UK prices for a single visit with standard parts, from published trade price guides. Prices in your area can differ.</p>
+          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
         </div>
         ${form(jobs, c)}
         ${c ? result(c, origin) : ''}

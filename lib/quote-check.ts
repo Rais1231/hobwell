@@ -9,18 +9,20 @@ import path from 'node:path'
 // The ranges are typical UK prices from published trade price guides, so results always say "typical UK range",
 // never a local average. Nothing is stored: the job and price live only in the shareable link.
 
-export type QuoteJob = { name: string; slug: string; low: number; high: number; trade: string }
+/** `source` is the cost guide a bigger job's range comes from, shown with the result. */
+export type QuoteJob = { name: string; slug: string; low: number; high: number; trade: string; source: string | null }
 
 let jobs: Promise<QuoteJob[]> | null = null
 export function quoteJobs() {
   jobs ??= readFile(path.join(process.cwd(), 'public/hobwell/quote-jobs.js'), 'utf8')
     .then(text =>
-      [...text.matchAll(/\['([^']+)',\s*(\d+),\s*(\d+),\s*'([a-z]+)'\]/g)].map(m => ({
+      [...text.matchAll(/\['([^']+)',\s*(\d+),\s*(\d+),\s*'([a-z]+)'(?:,\s*'(https:\/\/[^']+)')?\]/g)].map(m => ({
         name: m[1],
         slug: m[1].toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
         low: Number(m[2]),
         high: Number(m[3]),
         trade: m[4],
+        source: m[5] ?? null,
       })),
     )
     .catch(() => [])

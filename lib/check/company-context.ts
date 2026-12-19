@@ -44,7 +44,7 @@ const PRICE_TRADES: Record<string, string[]> = {
   '43210': ['electrical'],
   '43220': ['plumbing', 'heating'],
   '43320': ['handyman'],
-  '43910': ['outside'],
+  '43910': ['roofing', 'outside'],
   '81300': ['outside'],
 }
 
