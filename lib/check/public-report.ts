@@ -70,12 +70,16 @@ export type PublicReport = ReturnType<typeof publicReport>
 
 const KEEP_UPPER = new Set(['LLP', 'UK', 'CIC', 'UPVC', 'GB', 'HVAC'])
 
+// Linking words read naturally in lower case mid-name: "G. AND S. ACCOUNTANTS" → "G. and S. Accountants".
+const SMALL_WORDS = new Set(['AND', 'OF', 'THE', 'IN', 'ON', 'AT', 'TO'])
+
 /** "OAK & FORM JOINERY LTD" → "Oak & Form Joinery Ltd", matching how the page shows names. */
 export function niceName(name: string) {
   return name
     .split(/(\s+|-|\/|&)/)
-    .map(word => {
+    .map((word, i) => {
       if (!/[A-Z]/.test(word)) return word
+      if (i > 0 && SMALL_WORDS.has(word)) return word.toLowerCase()
       if (KEEP_UPPER.has(word)) return word
       if (word === 'PLC') return 'plc'
       if (word === 'LTD') return 'Ltd'

@@ -455,8 +455,11 @@
         const shortDate = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
         const months = days => Math.max(1, Math.round(days / 30.44));
         const KEEP_UPPER = new Set(['LLP', 'PLC', 'UK', 'CIC', 'LTD.', 'UPVC', 'GB', 'HVAC']);
-        const niceName = name => String(name).split(/(\s+|-|\/|&)/).map(word => {
+        // Keep in step with niceName in lib/check/public-report.ts, which builds the same name into the page title.
+        const SMALL_WORDS = new Set(['AND', 'OF', 'THE', 'IN', 'ON', 'AT', 'TO']);
+        const niceName = name => String(name).split(/(\s+|-|\/|&)/).map((word, i) => {
           if (!/[A-Z]/.test(word)) return word;
+          if (i > 0 && SMALL_WORDS.has(word)) return word.toLowerCase();
           if (KEEP_UPPER.has(word)) return word === 'PLC' ? 'plc' : word;
           if (word === 'LTD') return 'Ltd';
           // Abbreviations stay in capitals: dotted ones (P.L.C.) and short ones with no vowels (BP, HSBC, BT).
@@ -669,7 +672,8 @@
 
         function renderReport(r) {
           const name = niceName(r.name);
-          document.title = `${name}: company check — Hobwell`;
+          // Same as the server-built title (app/check/[number]/route.ts), since search engines also run this script.
+          document.title = `${name}: is it legit? Company check — Hobwell`;
           setCrumb(name);
           $('company-meta').textContent = `Company ${r.number} · ${r.status}`;
           $('company-name').textContent = name;
