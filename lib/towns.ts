@@ -1,5 +1,6 @@
 // Towns and trades with their own landing pages (/high-wycombe and /high-wycombe/plumbers).
-// Add a town here, then a route folder for it under app/, and its pages and sitemap entries follow.
+// Add a town here, then a route folder for it under app/ (two one-line files, see app/marlow), and add its slug to
+// TOWN_SLUGS in next.config.mjs. Its pages, nearby links and sitemap entries follow.
 
 export type Town = {
   slug: string
@@ -7,6 +8,13 @@ export type Town = {
   county: string
   /** Postcode districts the town page covers. Businesses listed for any of these show on its pages. */
   districts: readonly { code: string; places: string }[]
+  /** Other towns, nearest first, for the "Nearby areas" links at the foot of each page. */
+  nearby: readonly string[]
+  /**
+   * Whether this town's local companies join the curated set of /check pages search engines index (and the
+   * sitemap). Only High Wycombe: new town pages must not grow that set, which is capped deliberately.
+   */
+  curatedCompanies?: boolean
 }
 
 export const TOWNS: readonly Town[] = [
@@ -22,8 +30,94 @@ export const TOWNS: readonly Town[] = [
       { code: 'HP14', places: 'West Wycombe, Stokenchurch, Naphill' },
       { code: 'HP15', places: 'Hazlemere, Holmer Green, Widmer End' },
     ],
+    nearby: ['marlow', 'beaconsfield', 'amersham', 'maidenhead', 'aylesbury', 'slough', 'reading', 'oxford'],
+    curatedCompanies: true,
+  },
+  {
+    slug: 'marlow',
+    name: 'Marlow',
+    county: 'Buckinghamshire',
+    districts: [{ code: 'SL7', places: 'Marlow, Marlow Bottom, Bisham, Little Marlow' }],
+    nearby: ['high-wycombe', 'maidenhead', 'beaconsfield', 'slough', 'reading', 'amersham', 'aylesbury', 'oxford'],
+  },
+  {
+    slug: 'beaconsfield',
+    name: 'Beaconsfield',
+    county: 'Buckinghamshire',
+    districts: [{ code: 'HP9', places: 'Beaconsfield, Seer Green, Jordans, Penn' }],
+    nearby: ['high-wycombe', 'amersham', 'slough', 'marlow', 'maidenhead', 'aylesbury', 'reading', 'oxford'],
+  },
+  {
+    slug: 'amersham',
+    name: 'Amersham',
+    county: 'Buckinghamshire',
+    districts: [
+      { code: 'HP6', places: 'Amersham-on-the-Hill, Chesham Bois, Hyde Heath' },
+      { code: 'HP7', places: 'Old Amersham, Little Chalfont, Coleshill' },
+    ],
+    nearby: ['beaconsfield', 'high-wycombe', 'aylesbury', 'marlow', 'slough', 'maidenhead', 'reading', 'oxford'],
+  },
+  {
+    slug: 'maidenhead',
+    name: 'Maidenhead',
+    county: 'Berkshire',
+    districts: [{ code: 'SL6', places: 'Town centre, Cookham, Bray, Holyport, Furze Platt' }],
+    nearby: ['marlow', 'slough', 'reading', 'high-wycombe', 'beaconsfield', 'amersham', 'aylesbury', 'oxford'],
+  },
+  {
+    slug: 'reading',
+    name: 'Reading',
+    county: 'Berkshire',
+    districts: [
+      { code: 'RG1', places: 'Town centre, Katesgrove, Coley' },
+      { code: 'RG2', places: 'Whitley, Lower Earley, Shinfield' },
+      { code: 'RG4', places: 'Caversham, Emmer Green, Sonning Common' },
+      { code: 'RG5', places: 'Woodley' },
+      { code: 'RG6', places: 'Earley, Whiteknights' },
+      { code: 'RG30', places: 'Tilehurst, Southcote, Coley Park' },
+      { code: 'RG31', places: 'Tilehurst, Calcot, Purley on Thames' },
+    ],
+    nearby: ['maidenhead', 'marlow', 'slough', 'high-wycombe', 'oxford', 'beaconsfield', 'amersham', 'aylesbury'],
+  },
+  {
+    slug: 'slough',
+    name: 'Slough',
+    county: 'Berkshire',
+    districts: [
+      { code: 'SL1', places: 'Town centre, Cippenham, Burnham, Chalvey' },
+      { code: 'SL2', places: 'Farnham Royal, Stoke Poges, Wexham' },
+      { code: 'SL3', places: 'Langley, Colnbrook, Datchet' },
+    ],
+    nearby: ['maidenhead', 'beaconsfield', 'marlow', 'high-wycombe', 'amersham', 'reading', 'aylesbury', 'oxford'],
+  },
+  {
+    slug: 'oxford',
+    name: 'Oxford',
+    county: 'Oxfordshire',
+    districts: [
+      { code: 'OX1', places: 'City centre, Grandpont, St Ebbe’s' },
+      { code: 'OX2', places: 'Jericho, Summertown, Botley' },
+      { code: 'OX3', places: 'Headington, Marston, Barton' },
+      { code: 'OX4', places: 'Cowley, Iffley, Blackbird Leys' },
+    ],
+    nearby: ['aylesbury', 'high-wycombe', 'reading', 'marlow', 'amersham', 'beaconsfield', 'maidenhead', 'slough'],
+  },
+  {
+    slug: 'aylesbury',
+    name: 'Aylesbury',
+    county: 'Buckinghamshire',
+    districts: [
+      { code: 'HP19', places: 'Quarrendon, Fairford Leys, Watermead' },
+      { code: 'HP20', places: 'Town centre, Elmhurst' },
+      { code: 'HP21', places: 'Bedgrove, Southcourt, Walton Court' },
+      { code: 'HP22', places: 'Stoke Mandeville, Weston Turville, Wendover' },
+    ],
+    nearby: ['amersham', 'high-wycombe', 'beaconsfield', 'oxford', 'marlow', 'maidenhead', 'slough', 'reading'],
   },
 ]
+
+/** The towns whose local companies are in the curated, indexed /check set. See Town.curatedCompanies. */
+export const CURATED_TOWNS = TOWNS.filter(town => town.curatedCompanies)
 
 export const townBySlug = (slug: string) => TOWNS.find(town => town.slug === slug) ?? null
 

@@ -1,3 +1,6 @@
+// Town landing pages (lib/towns.ts TOWNS). Each one's routes read the shared town.html template at runtime.
+const TOWN_SLUGS = ['high-wycombe', 'marlow', 'beaconsfield', 'amersham', 'maidenhead', 'reading', 'slough', 'oxford', 'aylesbury']
+
 // Pages from the previous hobwell.co.uk site, sent permanently to their closest page here so links
 // and search rankings carry over. More specific entries come first.
 const previousSiteRedirects = [
@@ -64,8 +67,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/check/[number]': ['./public/hobwell/check.html', './public/hobwell/quote-jobs.js'],
     '/r/[id]': ['./public/hobwell/record.html'],
-    '/high-wycombe': ['./public/hobwell/town.html'],
-    '/high-wycombe/[trade]': ['./public/hobwell/town.html'],
+    ...Object.fromEntries(TOWN_SLUGS.flatMap(slug => [[`/${slug}`, ['./public/hobwell/town.html']], [`/${slug}/[trade]`, ['./public/hobwell/town.html']]])),
+    '/accountants': ['./public/hobwell/town.html'],
+    '/web-developers': ['./public/hobwell/town.html'],
     '/q/[id]': ['./public/hobwell/town.html'],
     '/lock/[id]': ['./public/hobwell/town.html'],
     '/tools/cis-vat-calculator': ['./public/hobwell/town.html'],
