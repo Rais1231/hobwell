@@ -14,6 +14,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/check', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/tools', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/quote-check', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },

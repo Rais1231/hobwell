@@ -1,6 +1,5 @@
 import 'server-only'
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
+import { quoteJobs } from '@/lib/quote-check'
 import { escapeHtml } from '@/lib/page-template'
 import { niceName, type PublicReport } from './public-report'
 
@@ -45,19 +44,15 @@ const PRICE_TRADES: Record<string, string[]> = {
   '43210': ['electrical'],
   '43220': ['plumbing', 'heating'],
   '43320': ['handyman'],
-  '43910': ['outside'],
+  '43910': ['roofing', 'outside'],
   '81300': ['outside'],
 }
 
 type PriceRow = { job: string; low: number; high: number; trade: string }
-let prices: Promise<PriceRow[]> | null = null
 
 /** The quote checker's price ranges, from the one shared file both pages use. */
-function priceRows() {
-  prices ??= readFile(path.join(process.cwd(), 'public/hobwell/quote-jobs.js'), 'utf8')
-    .then(text => [...text.matchAll(/\['([^']+)',\s*(\d+),\s*(\d+),\s*'([a-z]+)'\]/g)].map(m => ({ job: m[1], low: Number(m[2]), high: Number(m[3]), trade: m[4] })))
-    .catch(() => [])
-  return prices
+async function priceRows(): Promise<PriceRow[]> {
+  return (await quoteJobs()).map(j => ({ job: j.name, low: j.low, high: j.high, trade: j.trade }))
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

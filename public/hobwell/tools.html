@@ -163,7 +163,7 @@
             <div>
               <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Free tool</p>
               <h2 id="quote-title" class="mt-2 text-2xl font-normal tracking-tight">Is this quote fair?</h2>
-              <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">Pick the job, type the price you were quoted, and see where it sits against typical UK prices for a single visit, parts included.</p>
+              <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">Pick the job, type the price you were quoted, and see where it sits against typical UK prices, parts and labour included.</p>
             </div>
             <div>
               <label for="quote-job" class="mb-2 block text-sm text-[#5E6A5B]">The job</label>
@@ -199,6 +199,7 @@
             <div class="rounded-2xl bg-[#244B3D] p-5 text-[#EEF1DF] sm:p-6" aria-live="polite">
               <p class="text-sm">Typical price for this job</p>
               <p id="quote-range" class="mt-1 text-2xl font-normal tabular-nums tracking-tight text-[#FFFFFF]">£95–£175</p>
+              <p id="quote-source" hidden="" class="mt-1 text-sm">Range from <a id="quote-source-link" href="/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit.</p>
               <p id="quote-verdict" class="mt-5 text-base text-[#FFFFFF]">Type the price you were quoted to see where it sits.</p>
               <p id="quote-detail" class="mt-2 text-[15px] leading-relaxed"></p>
               <p id="quote-compare" class="mt-4 hidden border-t border-[#EEF1DF]/25 pt-4 text-[15px] leading-relaxed"></p>
@@ -218,7 +219,7 @@
                 <p data-copy-status="quote-message" role="status" class="text-sm text-[#5E6A5B]"></p>
               </div>
             </div>
-            <p class="text-[15px] leading-relaxed text-[#5E6A5B]">Typical UK prices from published trade price guides, for a single visit with standard parts. Your area, access and the parts needed can change the total. A guide, not a valuation.</p>
+            <p class="text-[15px] leading-relaxed text-[#5E6A5B]">Typical UK prices from published trade price guides: a single visit with standard parts for everyday jobs, and supply and fit for bigger ones, with the guide linked. Your area, access and the parts needed can change the total. A guide, not a valuation.</p>
           </div>
         </div>
       </section>
@@ -709,7 +710,9 @@
           return ['High: ask why', 'Well above the usual range. Ask for an itemised quote, and get a second one before you agree.'];
         };
         const renderQuote = () => {
-          const [name, baseLow, baseHigh, trade] = jobs[Number($('quote-job').value) || 0];
+          const [name, baseLow, baseHigh, trade, source] = jobs[Number($('quote-job').value) || 0];
+          $('quote-source').hidden = !source;
+          if (source) $('quote-source-link').href = source;
           let factor = $('quote-london').checked ? 1.2 : 1;
           if ($('quote-urgent').checked) factor *= 1.5;
           const low = Math.round(baseLow * factor / 5) * 5;
