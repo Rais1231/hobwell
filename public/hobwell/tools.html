@@ -33,6 +33,8 @@
         [data-print-area] { box-shadow: none !important; break-inside: avoid; }
       }
     </style>
+    <script src="/hobwell/vendor/botid.js"></script>
+    <script src="/hobwell/quote-jobs.js"></script>
     <script src="/hobwell/vendor/lucide.min.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
@@ -177,6 +179,12 @@
                 <input id="quote-second" type="number" inputmode="decimal" min="0" max="100000" step="1" placeholder="Compare two" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm tabular-nums outline-none placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
               </div>
             </div>
+            <div class="relative">
+              <label for="quote-company" class="mb-2 block text-sm text-[#5E6A5B]">Their company name (optional)</label>
+              <input id="quote-company" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Oak &amp; Form Joinery Ltd" aria-describedby="quote-company-help" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
+              <ul id="quote-company-list" hidden="" aria-label="Matching companies" class="absolute left-0 right-0 z-10 mt-1 max-h-72 overflow-auto rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1 shadow-sm"></ul>
+              <p id="quote-company-help" class="mt-1.5 text-xs text-[#5E6A5B]">For limited companies. We read its status from Companies House. Sole traders aren’t on the register.</p>
+            </div>
             <label class="flex cursor-pointer items-center gap-3 text-sm text-[#5E6A5B]">
               <input id="quote-london" type="checkbox" class="h-4 w-4 accent-[#244B3D]">
               I’m in London or close by, where prices usually run higher
@@ -194,6 +202,11 @@
               <p id="quote-verdict" class="mt-5 text-base text-[#FFFFFF]">Type the price you were quoted to see where it sits.</p>
               <p id="quote-detail" class="mt-2 text-[15px] leading-relaxed"></p>
               <p id="quote-compare" class="mt-4 hidden border-t border-[#EEF1DF]/25 pt-4 text-[15px] leading-relaxed"></p>
+              <p id="quote-company-status" hidden="" class="mt-4 border-t border-[#EEF1DF]/25 pt-4 text-[15px] leading-relaxed"></p>
+            </div>
+            <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-[15px] leading-relaxed text-[#263E34]">Want something to compare it with? Get up to three blind quotes from checked local professionals. Free.</p>
+              <a href="/brief" class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get 3 blind quotes<i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
             <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
               <h3 class="text-sm">Questions worth asking</h3>
@@ -686,24 +699,7 @@
         };
 
         // Is this quote fair?
-        const jobs = [
-          ['Leaking or dripping tap', 95, 175, 'plumbing'],
-          ['Leaking pipe or joint', 100, 200, 'plumbing'],
-          ['Blocked sink, bath or shower', 80, 150, 'plumbing'],
-          ['Toilet running or not flushing', 90, 170, 'plumbing'],
-          ['Boiler losing pressure', 90, 180, 'heating'],
-          ['Boiler service', 75, 120, 'heating'],
-          ['Radiator cold, noisy or leaking', 85, 180, 'heating'],
-          ['No heating or hot water', 120, 300, 'heating'],
-          ['Fuse box keeps tripping', 90, 200, 'electrical'],
-          ['Socket or switch not working', 70, 140, 'electrical'],
-          ['New double socket', 90, 180, 'electrical'],
-          ['Light fitting replaced', 60, 130, 'electrical'],
-          ['Door won’t latch or close', 60, 120, 'handyman'],
-          ['Lock repair or replacement', 80, 180, 'handyman'],
-          ['Gutters cleared (semi-detached house)', 70, 150, 'outside'],
-          ['Fence panel replaced (one panel)', 100, 200, 'outside'],
-        ];
+        const jobs = window.HOBWELL_QUOTE_JOBS || [];
         $('quote-job').innerHTML = jobs.map(([name], index) => `<option value="${index}">${escapeHtml(name)}</option>`).join('');
         const verdictFor = (price, low, high) => {
           if (price < low * 0.7) return ['Unusually low', 'Well below the usual range. Check what’s excluded: parts, VAT, call-out or disposal. Very low prices can be a way in for extra charges later.'];
@@ -759,7 +755,73 @@
           $('quote-message').value = `Hi,\n\nThanks for ${quoted} for the ${name.toLowerCase()}. Before I go ahead, could you confirm:\n\n${questions.map(question => `• ${question}`).join('\n')}\n\nThanks very much.`;
         };
         ['quote-job', 'quote-price', 'quote-second', 'quote-london', 'quote-urgent'].forEach(id => ['input', 'change'].forEach(type => $(id).addEventListener(type, renderQuote)));
+
+        // Arriving from the homepage quick check: /tools?job=…&price=…#tool-quote
+        const quoteParams = new URLSearchParams(location.search);
+        const askedJob = jobs.findIndex(([name]) => name === quoteParams.get('job'));
+        if (askedJob >= 0) $('quote-job').value = String(askedJob);
+        const askedPrice = Number(quoteParams.get('price'));
+        if (askedPrice > 0 && askedPrice <= 100000) $('quote-price').value = String(Math.round(askedPrice));
         renderQuote();
+
+        // The company behind the quote: its status straight from Companies House, via the same lookup as /check.
+        const companyInput = $('quote-company');
+        const companyList = $('quote-company-list');
+        const companyStatus = $('quote-company-status');
+        let companyTimer = null;
+        let companyRequest = 0;
+        const hideCompanies = () => { companyList.hidden = true; companyList.replaceChildren(); };
+        const showCompanyStatus = item => {
+          const name = item.name.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/\bPlc\b/, 'plc').replace(/\bLlp\b/, 'LLP');
+          const link = document.createElement('a');
+          link.href = `/check/${encodeURIComponent(item.number)}`;
+          link.className = 'text-[#FFFFFF] underline decoration-[#929E73] underline-offset-4';
+          link.textContent = 'See the full company check';
+          const text = item.active
+            ? `Companies House: ${name} is active${item.since ? `, registered in ${item.since}` : ''}. `
+            : `Companies House shows ${name} as ${String(item.status || 'not active').toLowerCase()}. Don’t pay a deposit until you understand why. `;
+          companyStatus.replaceChildren(document.createTextNode(text), link, document.createTextNode('.'));
+          companyStatus.hidden = false;
+        };
+        companyInput.addEventListener('input', () => {
+          clearTimeout(companyTimer);
+          const q = companyInput.value.trim();
+          if (q.length < 2) { hideCompanies(); return; }
+          companyTimer = setTimeout(async () => {
+            const id = ++companyRequest;
+            try {
+              const res = await fetch(`/api/check/suggest?q=${encodeURIComponent(q)}`);
+              const data = await res.json();
+              if (id !== companyRequest) return;
+              const items = Array.isArray(data.items) ? data.items.slice(0, 6) : [];
+              if (!items.length) { hideCompanies(); return; }
+              companyList.replaceChildren(...items.map(item => {
+                const li = document.createElement('li');
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'flex w-full flex-col items-start rounded-lg px-3 py-2 text-left text-sm hover:bg-[#F0F3E9] focus:bg-[#F0F3E9] focus:outline-none';
+                const title = document.createElement('span');
+                title.textContent = item.name;
+                const meta = document.createElement('span');
+                meta.className = 'text-xs text-[#5E6A5B]';
+                meta.textContent = [item.status, item.place, item.since && `since ${item.since}`].filter(Boolean).join(' · ');
+                button.append(title, meta);
+                button.addEventListener('click', () => {
+                  companyInput.value = item.name;
+                  hideCompanies();
+                  showCompanyStatus(item);
+                });
+                li.append(button);
+                return li;
+              }));
+              companyList.hidden = false;
+            } catch {
+              hideCompanies();
+            }
+          }, 300);
+        });
+        companyInput.addEventListener('keydown', event => { if (event.key === 'Escape') hideCompanies(); });
+        document.addEventListener('click', event => { if (!companyList.contains(event.target) && event.target !== companyInput) hideCompanies(); });
 
         // Home emergency card
         const renderCard = () => {
