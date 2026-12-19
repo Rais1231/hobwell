@@ -22,7 +22,22 @@ export type CredentialType = 'identity' | 'insurance' | 'gas_safe' | 'electrical
 
 export const CREDENTIALS: Record<
   CredentialType,
-  { label: string; short: string; help: string; referenceLabel: string; pattern: RegExp; schemes?: string[]; expires: boolean; register?: string }
+  {
+    label: string
+    short: string
+    help: string
+    referenceLabel: string
+    pattern: RegExp
+    schemes?: string[]
+    expires: boolean
+    register?: string
+    /** Where to look each scheme up, when the schemes keep separate public directories. Falls back to register. */
+    schemeRegisters?: Record<string, string>
+    /** What the team must confirm before verifying. The server refuses "verified" until every item is ticked. */
+    reviewChecklist?: { key: string; label: string }[]
+    /** One-tap reasons for the admin queue's reject note (shown to the business). */
+    rejectReasons?: string[]
+  }
 > = {
   identity: {
     label: 'Identity check',
@@ -107,6 +122,28 @@ export const CREDENTIALS: Record<
     schemes: ['ICAEW', 'ACCA', 'AAT', 'ICAS', 'CIOT', 'ATT', 'CIMA', 'Other body'],
     expires: true,
     register: 'https://find.icaew.com/',
+    // Each body's own public directory (checked December 2026). "Other body": ask for evidence by email.
+    schemeRegisters: {
+      ICAEW: 'https://find.icaew.com/',
+      ACCA: 'https://www.accaglobal.com/gb/en/member/find-an-accountant.html',
+      AAT: 'https://www.aat.org.uk/find-an-accountant-or-bookkeeper',
+      ICAS: 'https://www.icas.com/members-membership/find-a-ca',
+      CIOT: 'https://pilot-portal.tax.org.uk/utilities/ciot/find-a-member/',
+      ATT: 'https://pilot-portal.tax.org.uk/utilities/att/find-a-member/',
+      CIMA: 'https://www.aicpa-cima.com/resources/landing/find-a-cpa-or-cgma',
+    },
+    reviewChecklist: [
+      { key: 'listed', label: 'Listed in the body’s public directory with this membership or firm number' },
+      { key: 'name', label: 'The name or firm matches this Hobwell business (and its company number, if it has one)' },
+      { key: 'current', label: 'Membership is current, with no suspension or disciplinary note showing' },
+      { key: 'practising', label: 'Licensed to offer accountancy to the public: a practising certificate, or the firm is registered for practice with the body' },
+    ],
+    rejectReasons: [
+      'We couldn’t find this membership or firm number in the body’s public directory.',
+      'The name in the directory doesn’t match this business. Add the number for the member or firm who will do the work.',
+      'The directory doesn’t show a practising certificate or firm registration, which is needed to offer accountancy to the public.',
+      'The membership shows as lapsed or suspended.',
+    ],
   },
 }
 
