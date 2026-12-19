@@ -50,7 +50,12 @@ fs.writeFileSync(path.join(vendorDir, 'fonts.css'), fontCss)
 
 // Icon names can be built at runtime (e.g. `solar:${name}-linear` or a data-lucide value set
 // from script), so collect every quoted token in the pages and keep the names that exist.
-const html = fs.readdirSync(pagesDir).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(path.join(pagesDir, f), 'utf8')).join('\n')
+// The server-built pages in lib/pages (records, towns, jobs waiting) use icons too.
+const serverPagesDir = path.join(root, 'lib/pages')
+const html = [
+  ...fs.readdirSync(pagesDir).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(path.join(pagesDir, f), 'utf8')),
+  ...fs.readdirSync(serverPagesDir).filter(f => f.endsWith('.ts')).map(f => fs.readFileSync(path.join(serverPagesDir, f), 'utf8')),
+].join('\n')
 const quoted = new Set([...html.matchAll(/['"`]([a-z0-9-]+)['"`]/g)].map(m => m[1]))
 
 const lucide = require('lucide/dist/umd/lucide.js')

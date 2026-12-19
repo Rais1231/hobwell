@@ -266,6 +266,65 @@ export function chosenTradeEmail(
 }
 
 /** To the tradesperson: their bank wants them to approve a match fee before the customer's details can be shared. */
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+
+export function jobAlertConfirmEmail(alert: { service: string; districts: string[] }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Confirm your Hobwell job alerts',
+    preheader: `${alert.service} jobs in ${alert.districts.join(', ')}.`,
+    eyebrow: 'Job alerts',
+    heading: 'One click to switch them on.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Someone, hopefully you, asked for an email when homeowners in ${alert.districts.join(', ')} post a ${alert.service.toLowerCase()} job that no checked professional is free to take.` },
+      { type: 'button', label: 'Confirm job alerts', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'note', text: 'At most one email a day, only when there’s a new job. If you didn’t ask for this, ignore this email and nothing will be sent. The link works for 7 days.' },
+    ],
+    reason: 'You’re getting this because this address was entered on hobwell.co.uk/jobs-waiting.',
+    siteUrl: link('/'),
+  })
+}
+
+export function jobAlertEmail(alert: { service: string; counts: { outward: string; count: number }[] }, link: (path: string) => string, unsubscribePath: string): RenderedEmail {
+  const total = alert.counts.reduce((sum, c) => sum + c.count, 0)
+  const where = alert.counts.map(c => `${c.outward} (${c.count})`).join(', ')
+  return layout({
+    subject: `${plural(total, 'homeowner', 'homeowners')} near you ${total === 1 ? 'needs' : 'need'} ${alert.service.toLowerCase()} help`,
+    preheader: `New ${alert.service.toLowerCase()} jobs in ${where}, with no checked professional free.`,
+    eyebrow: 'Jobs waiting',
+    heading: `${plural(total, 'new job', 'new jobs')} near you.`,
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Homeowners posted ${plural(total, `a ${alert.service.toLowerCase()} job`, `${alert.service.toLowerCase()} jobs`)} in ${where}, and no checked professional on Hobwell is free to take ${total === 1 ? 'it' : 'them'} yet.` },
+      { type: 'p', text: 'Join free to be sent jobs like these. No sign-up or monthly fee: you only pay a fixed fee when a customer chooses your quote, refunded if they never reply. Jobs go out once your ID and insurance are checked.' },
+      { type: 'button', label: 'Join Hobwell free', href: link('/business') },
+      { type: 'note', text: `Don’t want these emails? Unsubscribe in one click: ${link(unsubscribePath)}` },
+    ],
+    reason: 'You’re getting this because you asked for Hobwell job alerts and confirmed your email.',
+    siteUrl: link('/'),
+  })
+}
+
+export function staffDemandEmail(demand: { service: string; outward: string; count: number; oldest: Date }[], link: (path: string) => string): RenderedEmail {
+  const total = demand.reduce((sum, d) => sum + d.count, 0)
+  const days = (d: Date) => Math.max(0, Math.floor((Date.now() - d.getTime()) / 86_400_000))
+  return layout({
+    subject: `${plural(total, 'job is', 'jobs are')} waiting for a professional`,
+    preheader: demand.slice(0, 3).map(d => `${d.service} in ${d.outward}`).join(', '),
+    eyebrow: 'For the Hobwell team',
+    heading: 'Where to recruit today.',
+    greeting: 'Morning,',
+    blocks: [
+      { type: 'p', text: 'These briefs from the last two weeks have no checked professional free. Each one is retried daily, so anyone you sign up and check today gets them straight away.' },
+      { type: 'list', items: demand.map(d => ({ title: `${d.service} · ${d.outward}`, text: `${plural(d.count, 'job', 'jobs')}, oldest ${days(d.oldest) === 0 ? 'today' : `${plural(days(d.oldest), 'day', 'days')} ago`}.`, href: link('/admin'), cta: 'Open admin' })) },
+      { type: 'link-line', text: 'The same counts are public, to share with tradespeople:', label: 'hobwell.co.uk/jobs-waiting', href: link('/jobs-waiting') },
+    ],
+    reason: 'You’re getting this because your address is in HOBWELL_STAFF_EMAILS.',
+    siteUrl: link('/'),
+  })
+}
+
 export function companyBlockedEmail(person: { name: string }, company: { businessName: string; companyNumber: string; reason: string }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `New jobs are paused: Companies House shows ${company.businessName} ${company.reason}`,
