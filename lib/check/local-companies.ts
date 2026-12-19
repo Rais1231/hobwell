@@ -24,14 +24,25 @@ const COVERED_DISTRICTS = new Set(TOWNS.flatMap(town => town.districts.map(d => 
 const outwardOf = (postcode?: string) => postcode?.trim().toUpperCase().split(/\s+/)[0] ?? ''
 
 /**
- * Whether this company's page should be indexed: active, in a curated sector, registered in a covered area.
+ * Whether this company's page should be indexed: active, trading 2+ years, in a curated sector, registered in a
+ * covered area.
  * Deliberately the same test the sitemap's search applies ("active" status only), so no sitemap URL is ever
  * noindex. Every page that passes is in the sitemap too, unless the search's town match missed it.
  */
 export function isCurated(profile: CompanyProfile) {
-  if (profile.company_status !== 'active') return false
+  if (profile.company_status !== 'active' || !tradingLongEnough(profile.date_of_creation)) return false
   if (!(profile.sic_codes ?? []).some(code => CURATED_SIC.has(code))) return false
   return COVERED_DISTRICTS.has(outwardOf(profile.registered_office_address?.postal_code))
+}
+
+// Only companies trading at least this long are indexed: newer ones have little public record to show yet.
+// A company only gets older, so a page can join the curated set before the hourly sitemap does, never the reverse.
+const MIN_YEARS = 2
+function tradingLongEnough(incorporated?: string | null) {
+  if (!incorporated) return false
+  const cutoff = new Date()
+  cutoff.setUTCFullYear(cutoff.getUTCFullYear() - MIN_YEARS)
+  return incorporated <= cutoff.toISOString().slice(0, 10)
 }
 
 export type LocalCompany = { number: string; incorporated: string | null }
@@ -42,6 +53,6 @@ export async function localCompanies(town: Town): Promise<LocalCompany[]> {
   if (!result.ok) return []
   const districts = new Set(town.districts.map(d => d.code))
   return result.items
-    .filter(item => districts.has(outwardOf(item.registered_office_address?.postal_code)))
+    .filter(item => districts.has(outwardOf(item.registered_office_address?.postal_code)) && tradingLongEnough(item.date_of_creation))
     .map(item => ({ number: item.company_number, incorporated: item.date_of_creation ?? null }))
 }
