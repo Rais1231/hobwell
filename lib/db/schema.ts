@@ -241,6 +241,55 @@ export const sharedQuote = pgTable('shared_quote', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// Company status alerts (/tools/company-watch): anyone can watch a UK company and get an email if the register
+// changes. Nothing is sent until the address confirms; unsubscribing deletes the row.
+export const companyAlert = pgTable(
+  'company_alert',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    email: text('email').notNull(),
+    number: text('number').notNull(),
+    name: text('name').notNull(),
+    // The last state seen: standing status (e.g. "active:active-proposal-to-strike-off"), insolvency, overdue accounts.
+    lastStatus: text('last_status').notNull(),
+    lastInsolvency: boolean('last_insolvency').notNull().default(false),
+    lastAccountsOverdue: boolean('last_accounts_overdue').notNull().default(false),
+    confirmToken: text('confirm_token').notNull().unique(),
+    unsubscribeToken: text('unsubscribe_token').notNull().unique(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    lastCheckedAt: timestamp('last_checked_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('company_alert_email_number').on(t.email, t.number)],
+)
+
+// Home work agreements (/tools/builder-contract) logged on Hobwell. The record is fixed once anyone confirms it;
+// each side confirms from their own inbox. The address of the work is never stored.
+export const workAgreement = pgTable('work_agreement', {
+  id: text('id').primaryKey(),
+  customerName: text('customer_name').notNull(),
+  businessName: text('business_name').notNull(),
+  scope: text('scope').notNull(),
+  pricePence: integer('price_pence').notNull(),
+  depositPence: integer('deposit_pence').notNull().default(0),
+  paymentTerms: text('payment_terms').notNull().default(''),
+  startOn: date('start_on'),
+  finishBy: date('finish_by'),
+  guaranteeMonths: integer('guarantee_months').notNull().default(0),
+  materialsIncluded: boolean('materials_included').notNull().default(true),
+  includesVat: boolean('includes_vat').notNull().default(true),
+  // Who made it ("customer" or "business"); each side's email is stored only once that side asks to confirm.
+  createdBy: text('created_by').notNull(),
+  customerEmail: text('customer_email'),
+  customerToken: text('customer_token').unique(),
+  customerConfirmedAt: timestamp('customer_confirmed_at', { withTimezone: true }),
+  businessEmail: text('business_email'),
+  businessToken: text('business_token').unique(),
+  businessConfirmedAt: timestamp('business_confirmed_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // A phone or browser a tradesperson has allowed to receive "new job" notifications. One row per device.
 // Scope locks and work records (/lock/<id>), for any job however the business found the customer:
 //   1. Before work (optional): the customer locks the scope, price, dates and warranty from their own inbox.
