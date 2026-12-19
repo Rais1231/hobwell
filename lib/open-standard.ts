@@ -80,6 +80,11 @@ export async function openTradeById(id: string) {
   return (await openTrades()).find(trade => trade.id === id) ?? null
 }
 
+/** The public record ID of the listed business with this company number, if one has claimed it. */
+export async function recordIdForCompany(number: string) {
+  return (await openTrades()).find(trade => trade.companyNumber === number)?.id ?? null
+}
+
 /** Listed businesses offering a service in any of these postcode districts, busiest track record first. */
 export async function openTradesIn(districts: readonly string[], service?: string) {
   const wanted = new Set(districts)

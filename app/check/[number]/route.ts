@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { normaliseNumber } from '@/lib/check/companies-house'
-import { niceName, publicReport, siteOrigin, type PublicReport } from '@/lib/check/public-report'
+import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
 import { buildReport } from '@/lib/check/report'
 import { clientIp, limited } from '@/lib/rate-limit'
 
@@ -117,7 +117,7 @@ function streamPage(html: string, origin: string, number: string, reportPromise:
       let payload: unknown
       try {
         const result = await reportPromise
-        payload = result.ok ? publicReport(number, result.report) : { error: result.reason, number }
+        payload = result.ok ? await withRecord(publicReport(number, result.report)) : { error: result.reason, number }
       } catch {
         payload = { error: 'failed', number }
       }
@@ -156,6 +156,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
     return new Response(noIndex(html), { status, headers: { ...headers, 'Cache-Control': status === 404 ? 'public, max-age=300' : 'no-store' } })
   }
 
-  const page = render(html, siteOrigin(req), publicReport(number, result.report))
+  const page = render(html, siteOrigin(req), await withRecord(publicReport(number, result.report)))
   return new Response(page, { status: 200, headers: { ...headers, 'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400' } })
 }

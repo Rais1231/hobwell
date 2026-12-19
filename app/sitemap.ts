@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { localTradeCompanies } from '@/lib/check/local-companies'
 import { openTrades } from '@/lib/open-standard'
 import { TOWN_TRADES, TOWNS } from '@/lib/towns'
 
@@ -29,13 +30,18 @@ const TOWN_PAGES = TOWNS.flatMap(town => [
   ...TOWN_TRADES.map(trade => ({ path: `/${town.slug}/${trade.slug}`, priority: 0.7, changeFrequency: 'weekly' as const })),
 ])
 
-// Company pages are found through links and search; listing millions of them here would add nothing.
-// Business record pages are listed, since each is opted in and worth finding by name.
+// Business record pages are listed, since each is opted in and worth finding by name. Company pages are listed only
+// for active trade companies registered in the towns Hobwell covers, not every company in the country: a few
+// thousand useful local pages rather than millions of thin ones.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const records = await openTrades().catch(() => [])
+  const [records, companies] = await Promise.all([
+    openTrades().catch(() => []),
+    Promise.all(TOWNS.map(town => localTradeCompanies(town).catch(() => []))).then(lists => [...new Map(lists.flat().map(c => [c.number, c])).values()]),
+  ])
   return [
     ...[...PAGES, ...TOWN_PAGES].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
+    ...companies.map(company => ({ url: `${base}/check/${company.number}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
   ]
 }
