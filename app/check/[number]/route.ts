@@ -43,6 +43,9 @@ const withCanonical = (html: string, url: string) => {
   return /<link rel="canonical" href="[^"]*">/.test(html) ? html.replace(/<link rel="canonical" href="[^"]*">/, () => tag) : html.replace('</head>', () => `    ${tag}\n  </head>`)
 }
 
+/** Indexed when the company is in a sector Hobwell serves, or a business on Hobwell has claimed it. */
+const isIndexed = (r: PublicReport) => r.indexedSector || Boolean(r.hobwellRecord)
+
 function render(html: string, origin: string, r: PublicReport) {
   const name = niceName(r.name)
   const title = `${name}: is it legit? Company check — Hobwell`
@@ -62,6 +65,8 @@ function render(html: string, origin: string, r: PublicReport) {
   out = setMeta(out, 'name', 'twitter:image', image)
   out = setMeta(out, 'property', 'og:image:alt', `${name}: ${r.label}`)
   out = withCanonical(out, url)
+  // Open to everyone who searches for it, but only indexed for the sectors Hobwell serves (links still followed).
+  if (!isIndexed(r)) out = setMeta(out, 'name', 'robots', 'noindex, follow')
 
   const breadcrumbs = {
     '@context': 'https://schema.org',
@@ -156,6 +161,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
     return new Response(noIndex(html), { status, headers: { ...headers, 'Cache-Control': status === 404 ? 'public, max-age=300' : 'no-store' } })
   }
 
-  const page = render(html, siteOrigin(req), await withRecord(publicReport(number, result.report)))
-  return new Response(page, { status: 200, headers: { ...headers, 'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400' } })
+  const report = await withRecord(publicReport(number, result.report))
+  const page = render(html, siteOrigin(req), report)
+  return new Response(page, {
+    status: 200,
+    headers: {
+      ...headers,
+      'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400',
+      ...(isIndexed(report) ? {} : { 'X-Robots-Tag': 'noindex, follow' }),
+    },
+  })
 }
