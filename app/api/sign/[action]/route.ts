@@ -1,10 +1,10 @@
 import { botResponse, isBot } from '@/lib/bot-protection'
 import { siteOrigin } from '@/lib/check/public-report'
 import { clientIp, limited } from '@/lib/rate-limit'
-import { lockScope, reportProblem, requestSignoff, signOff } from '@/lib/signoffs'
+import { lockScope, reportProblem, requestSignoff, setPublished, signOff } from '@/lib/signoffs'
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
-const ACTIONS = ['request', 'lock', 'confirm', 'problem']
+const ACTIONS = ['request', 'lock', 'confirm', 'problem', 'publish']
 
 // The customer's side of a work record (/lock/<id>):
 //   request: email me my link (bot-protected; it only goes to the address entered)
@@ -35,7 +35,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
         ? await lockScope(token, link)
         : action === 'confirm'
           ? await signOff(token, body, link)
-          : await reportProblem(body, link)
+          : action === 'publish'
+            ? await setPublished(token, body?.publish)
+            : await reportProblem(body, link)
   if (!result.ok) return json({ error: result.reason }, result.reason === 'not-found' ? 404 : result.reason === 'expired' ? 410 : 400)
   return json({ ok: true })
 }

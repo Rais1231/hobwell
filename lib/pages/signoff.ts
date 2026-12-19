@@ -93,11 +93,16 @@ function actions(v: SignoffView, customer: boolean) {
       return v.lockedAt
         ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6"><h2 class="text-lg font-normal tracking-tight">Finished, waiting for sign-off</h2><p class="text-[15px] leading-relaxed text-[#263E34]">The customer who locked this scope signs it off. Lost the email? Enter the same address to get a new link.</p><form id="sign-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate><div class="flex-1"><label for="sign-email" class="text-sm text-[#5E6A5B]">Your email</label><input id="sign-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a new link</button></form><p id="sign-ask-status" role="status" class="text-sm text-[#5E6A5B]"></p></section>`
         : askForm('Are you the customer?', `Sign off the work from your own inbox. You get a dated record of the work${v.warrantyMonths ? ' and its warranty' : ''}, and ${name} gets it counted on their record if it was done as agreed.`, 'Email me a link to sign off')
-    default:
-      if (customer && v.warrantyUntil && v.warrantyUntil >= today && v.stage !== 'problem') {
-        return `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 class="text-lg font-normal tracking-tight">Something not right?</h2><p class="text-[15px] leading-relaxed text-[#263E34]">Under the warranty, until ${day(v.warrantyUntil)}, you can report a problem here. ${name} is emailed your message and email address so they can arrange to put it right.</p><form id="problem-form" class="flex flex-col gap-3" novalidate><label for="problem-note" class="text-sm text-[#5E6A5B]">What’s wrong</label><textarea id="problem-note" rows="3" maxlength="1000" class="${field} leading-relaxed"></textarea><button type="submit" class="${button}">${icon('triangle-alert', 16)}Report a problem</button></form><p id="problem-status" role="status" class="text-sm text-[#5E6A5B]"></p></section>`
-      }
-      return ''
+    default: {
+      if (!customer) return ''
+      const problem =
+        v.warrantyUntil && v.warrantyUntil >= today && v.stage !== 'problem'
+          ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 class="text-lg font-normal tracking-tight">Something not right?</h2><p class="text-[15px] leading-relaxed text-[#263E34]">Under the warranty, until ${day(v.warrantyUntil)}, you can report a problem here. ${name} is emailed your message and email address so they can arrange to put it right.</p><form id="problem-form" class="flex flex-col gap-3" novalidate><label for="problem-note" class="text-sm text-[#5E6A5B]">What’s wrong</label><textarea id="problem-note" rows="3" maxlength="1000" class="${field} leading-relaxed"></textarea><button type="submit" class="${button}">${icon('triangle-alert', 16)}Report a problem</button></form><p id="problem-status" role="status" class="text-sm text-[#5E6A5B]"></p></section>`
+          : ''
+      // Withdrawing consent to publish is as easy as giving it: one button on the customer's own link.
+      const publishing = `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><p class="text-[15px] leading-relaxed text-[#263E34]">${v.isPublic ? 'Your anonymised record is published on Hobwell.' : 'Your record isn’t published. You can publish an anonymised version: the job, area, month and your answers, never your name or address.'}</p><div class="flex shrink-0 flex-wrap items-center gap-3"><button type="button" id="publish-toggle" data-publish="${v.isPublic ? 'false' : 'true'}" class="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#244B3D] px-4 py-2.5 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF] disabled:opacity-60">${icon(v.isPublic ? 'eye-off' : 'eye', 16)}${v.isPublic ? 'Stop publishing my record' : 'Publish my record'}</button><p id="publish-status" role="status" class="text-sm text-[#5E6A5B]"></p></div></section>`
+      return problem + publishing
+    }
   }
 }
 
@@ -137,6 +142,16 @@ export async function signoffPage(v: SignoffView, origin: string, token: string 
             status.textContent = 'Sending…';
             const res = await post('/api/sign/request', { id: data.id, email });
             status.textContent = res.ok ? 'Check your inbox for your link. It works for 14 days.' : message(res);
+          });
+          const toggle = document.getElementById('publish-toggle');
+          toggle?.addEventListener('click', async () => {
+            toggle.disabled = true;
+            const status = document.getElementById('publish-status');
+            status.textContent = 'Saving…';
+            const res = await post('/api/sign/publish', { token: data.token, publish: toggle.dataset.publish === 'true' });
+            if (res.ok) { location.reload(); return; }
+            status.textContent = message(res);
+            toggle.disabled = false;
           });
           const lock = document.getElementById('lock-scope');
           lock?.addEventListener('click', async () => {

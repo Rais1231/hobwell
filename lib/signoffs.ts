@@ -317,6 +317,18 @@ export async function signOff(token: string, body: Record<string, unknown> | nul
 }
 
 /** During the warranty, the signed-off customer reports a problem from their link. The business is emailed. */
+/** The signed-off customer publishes or stops publishing their anonymised record, from their own link. */
+export async function setPublished(token: string, publish: unknown): Promise<{ ok: true } | Fail> {
+  if (!TOKEN.test(token)) return fail('expired')
+  if (typeof publish !== 'boolean') return fail('bad-action')
+  const [done] = await db
+    .update(jobSignoff)
+    .set({ isPublic: publish })
+    .where(and(eq(jobSignoff.customerToken, token), isNotNull(jobSignoff.signedAt)))
+    .returning({ id: jobSignoff.id })
+  return done ? { ok: true } : fail('expired')
+}
+
 export async function reportProblem(body: Record<string, unknown> | null, link: (path: string) => string): Promise<{ ok: true } | Fail> {
   const token = typeof body?.token === 'string' ? body.token : ''
   const note = clean(body?.note, 1000)
@@ -358,6 +370,7 @@ export async function signoffView(id: string) {
     signedAt: s.signedAt?.toISOString() ?? null,
     priceKept: s.priceKept,
     promiseKept: s.promiseKept,
+    isPublic: s.isPublic,
     problemAt: s.problemAt?.toISOString() ?? null,
     putRightAt: s.putRightAt?.toISOString() ?? null,
     events: (s.events ?? []).filter(e => (e.type === 'problem' || e.type === 'put-right') && typeof e.at === 'string'),

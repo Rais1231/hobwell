@@ -353,7 +353,7 @@ export function signoffReplyEmail(job: { businessName: string; title: string; re
     blocks: [
       { type: 'p', text: `You published an anonymised record of “${job.title}”. ${job.businessName} has posted this public reply beside it:` },
       { type: 'note', text: `“${job.reply}”` },
-      { type: 'p', text: 'If the reply includes anything that identifies you, or you’d like your record unpublished, email hello@hobwell.co.uk and we’ll act on it.' },
+      { type: 'p', text: 'You can stop publishing your record at any time from the link below. If the reply includes anything that identifies you, email hello@hobwell.co.uk and we’ll remove it.' },
       { type: 'button', label: 'See your record', href: url },
     ],
     reason: 'You’re getting this because you published a work record on Hobwell.',
