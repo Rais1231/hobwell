@@ -1,10 +1,10 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
-import { and, eq, gte, inArray } from 'drizzle-orm'
+import { and, eq, gte, inArray, isNotNull } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { mailboxKey } from '@/lib/mailbox'
-import { sharedQuote, tradeAccount, tradeCredential } from '@/lib/db/schema'
+import { jobSignoff, sharedQuote, tradeAccount, tradeCredential } from '@/lib/db/schema'
 import { credentialState, trackRecordsFor } from '@/lib/matching'
 
 export const OPEN_FORMAT = 'hobwell-open/1'
@@ -91,10 +91,20 @@ const MAX_DIRECT_PER_YEAR = 12
 async function directJobsFor(userIds: string[]) {
   const totals = new Map<string, number>()
   if (!userIds.length) return totals
-  const rows = await db
-    .select({ userId: sharedQuote.tradeUserId, email: sharedQuote.customerEmail })
-    .from(sharedQuote)
-    .where(and(inArray(sharedQuote.tradeUserId, userIds), eq(sharedQuote.status, 'confirmed'), gte(sharedQuote.outcomeAt, new Date(Date.now() - YEAR))))
+  // Quote-link jobs the customer confirmed went as quoted, plus jobs the customer signed off (/sign/<id>). Both are
+  // counted together per customer mailbox, so a customer can't add more by using both routes.
+  const since = new Date(Date.now() - YEAR)
+  const [quoted, signed] = await Promise.all([
+    db
+      .select({ userId: sharedQuote.tradeUserId, email: sharedQuote.customerEmail })
+      .from(sharedQuote)
+      .where(and(inArray(sharedQuote.tradeUserId, userIds), eq(sharedQuote.status, 'confirmed'), gte(sharedQuote.outcomeAt, since))),
+    db
+      .select({ userId: jobSignoff.tradeUserId, email: jobSignoff.customerEmail })
+      .from(jobSignoff)
+      .where(and(inArray(jobSignoff.tradeUserId, userIds), isNotNull(jobSignoff.signedAt), gte(jobSignoff.signedAt, since))),
+  ])
+  const rows = [...quoted, ...signed]
   const perCustomer = new Map<string, { userId: string; count: number }>()
   for (const row of rows) {
     const key = JSON.stringify([row.userId, mailboxKey(row.email ?? '')])

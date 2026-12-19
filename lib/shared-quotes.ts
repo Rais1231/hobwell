@@ -134,17 +134,24 @@ async function businessName(userId: string) {
 
 export type QuoteView = NonNullable<Awaited<ReturnType<typeof quoteView>>>
 
+/** A business as customers see it on its quote and sign-off pages: name, checks, company, public record. */
+export async function businessViewFor(tradeUserId: string) {
+  const [account] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, tradeUserId)).limit(1)
+  if (!account) return null
+  const credentials = (await db.select().from(tradeCredential).where(eq(tradeCredential.userId, tradeUserId)))
+    .filter(c => credentialState(c) === 'verified')
+    .map(c => ({ label: CREDENTIALS[c.type as CredentialType]?.label ?? c.type, scheme: c.scheme, checkedOn: c.checkedAt?.toISOString().slice(0, 10) ?? null, expiresOn: c.expiresOn }))
+  const record = await openTradeById(publicIdFor(tradeUserId))
+  return { name: account.businessName, trade: account.trade, companyNumber: account.companyNumber, companyBlocked: account.companyBlocked, credentials, recordId: record?.id ?? null }
+}
+
 /** Everything the public quote page shows. Never the tradesperson's email or phone, never the customer's email. */
 export async function quoteView(id: string) {
   if (!isQuoteId(id)) return null
   const [quote] = await db.select().from(sharedQuote).where(eq(sharedQuote.id, id)).limit(1)
   if (!quote) return null
-  const [account] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, quote.tradeUserId)).limit(1)
-  if (!account) return null
-  const credentials = (await db.select().from(tradeCredential).where(eq(tradeCredential.userId, quote.tradeUserId)))
-    .filter(c => credentialState(c) === 'verified')
-    .map(c => ({ label: CREDENTIALS[c.type as CredentialType]?.label ?? c.type, scheme: c.scheme, checkedOn: c.checkedAt?.toISOString().slice(0, 10) ?? null, expiresOn: c.expiresOn }))
-  const record = await openTradeById(publicIdFor(quote.tradeUserId))
+  const business = await businessViewFor(quote.tradeUserId)
+  if (!business) return null
   const today = isoDay(new Date())
   return {
     id: quote.id,
@@ -160,14 +167,7 @@ export async function quoteView(id: string) {
       quote.shareToken && quote.visitOn && quote.visitArea
         ? { path: `/n/${quote.shareToken}`, visitOn: quote.visitOn, area: quote.visitArea, discount: quote.neighbourDiscount ?? 0 }
         : null,
-    business: {
-      name: account.businessName,
-      trade: account.trade,
-      companyNumber: account.companyNumber,
-      companyBlocked: account.companyBlocked,
-      credentials,
-      recordId: record?.id ?? null,
-    },
+    business,
   }
 }
 

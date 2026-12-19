@@ -346,6 +346,40 @@
           <ul id="quote-links-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
 
+        <section id="signoffs" aria-labelledby="signoffs-title" class="mt-9 scroll-mt-6">
+          <h2 id="signoffs-title" class="flex items-center gap-3 text-lg font-normal tracking-tight sm:text-xl"><i data-lucide="pen-line" class="h-6 w-6 text-[#244B3D]"></i>Sign-off records</h2>
+          <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">Finished a job, however you found the customer? Send them a sign-off link. They sign it off from their own inbox and get a dated record of the work and your warranty, with a way to report a problem during it. Signed-off jobs count on your public record. Hobwell only emails your customer once they ask to sign off.</p>
+          <form id="signoff-form" novalidate class="mt-4 grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="so-title" class="text-sm text-[#5E6A5B]">The job</label>
+              <input id="so-title" type="text" required maxlength="120" placeholder="e.g. Combi boiler replaced" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="so-notes" class="text-sm text-[#5E6A5B]">What you did (optional)</label>
+              <textarea id="so-notes" rows="3" maxlength="1000" placeholder="Worcester Bosch 30kW combi, magnetic filter, system flushed, Gas Safe registered" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-relaxed outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60"></textarea>
+            </div>
+            <div>
+              <label for="so-date" class="text-sm text-[#5E6A5B]">Finished on</label>
+              <input id="so-date" type="date" required class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+            </div>
+            <div>
+              <label for="so-price" class="text-sm text-[#5E6A5B]">Price (£, optional)</label>
+              <input id="so-price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+            </div>
+            <div>
+              <label for="so-warranty" class="text-sm text-[#5E6A5B]">Your warranty on the work</label>
+              <select id="so-warranty" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+                <option value="0">None beyond the law</option><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>1 year</option><option value="24">2 years</option><option value="60">5 years</option><option value="120">10 years</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60"><i data-lucide="pen-line" class="h-4 w-4"></i>Create sign-off link</button>
+              <p id="so-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+            </div>
+          </form>
+          <ul id="signoff-list" class="mt-4 flex flex-col gap-3"></ul>
+        </section>
+
         <section id="customers" aria-labelledby="customers-title" class="mt-9 scroll-mt-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -1071,6 +1105,7 @@
           loadProfile().then(loadJobs);
           loadCustomers();
           loadQuoteLinks();
+          loadSignoffs();
         }
 
         // Put Hobwell on the home screen. Chrome and Android offer a one-tap install; iPhone Safari has no install
@@ -1242,6 +1277,89 @@
           }).join('');
           icons();
         }
+        // Sign-off records (lib/signoffs.ts): finished jobs the customer signs off from their own inbox.
+        const SIGNOFF_STATE = {
+          waiting: ['Waiting for the customer', 'bg-[#F0F3E9] text-[#5E6A5B]'],
+          signed: ['Signed off', 'bg-[#244B3D] text-[#FFFFFF]'],
+          problem: ['Problem reported', 'bg-[#FAF0DF] text-[#5C4A2E]'],
+          'put-right': ['Put right', 'bg-[#244B3D] text-[#FFFFFF]'],
+        };
+        const SIGNOFF_ERRORS = { 'bad-title': 'Add a short description of the job.', 'bad-date': 'Pick the day you finished, within the last year.', 'bad-price': 'Enter a price between £1 and £1,000,000, or leave it blank.', 'not-a-trade-account': 'Set up your business details first.', 'rate-limited': 'You’ve created a lot of sign-off links today. Try again tomorrow.' };
+        const shortDay = iso => new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
+        function renderSignoffs(list) {
+          $('signoff-list').innerHTML = list.map(s => {
+            const [label, tone] = SIGNOFF_STATE[s.status] || SIGNOFF_STATE.waiting;
+            const url = location.origin + '/sign/' + encodeURIComponent(s.id);
+            const share = 'https://wa.me/?text=' + encodeURIComponent('Thanks for having me. Could you sign off the work here? It gives you a dated record' + (s.warrantyUntil ? ' and your warranty until ' + shortDay(s.warrantyUntil) : '') + ': ' + url);
+            const meta = ['Finished ' + shortDay(s.completedOn), s.pricePence ? pence(s.pricePence) : null, s.warrantyUntil ? 'Warranty to ' + shortDay(s.warrantyUntil) : null].filter(Boolean).join(' · ');
+            return `<li class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <span class="min-w-0"><span class="block text-[#263E34]">${esc(s.title)}</span><span class="block text-sm text-[#5E6A5B]">${esc(meta)}</span></span>
+                <span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>
+              </div>
+              ${s.status === 'problem' ? `<p class="rounded-xl bg-[#FAF0DF] p-3 text-sm text-[#5C4A2E]">Reported ${esc(shortDay(s.problemAt))}: “${esc(s.problemNote || '')}”. Their email is in the message we sent you.</p>` : ''}
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" readonly value="${esc(url)}" aria-label="Sign-off link for ${esc(s.title)}" class="min-w-0 flex-1 basis-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73] sm:basis-0">
+                <button type="button" data-signoff-copy="${esc(url)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="copy" class="h-4 w-4"></i><span>Copy</span></button>
+                ${s.status === 'waiting' ? `<a href="${esc(share)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="message-circle" class="h-4 w-4"></i>WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
+                ${s.status === 'problem' ? `<button type="button" data-signoff-action="put-right" data-signoff-id="${esc(s.id)}" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="wrench" class="h-4 w-4"></i>Mark as put right</button>` : ''}
+                ${s.status === 'waiting' ? `<button type="button" data-signoff-action="withdraw" data-signoff-id="${esc(s.id)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition hover:border-[#929E73]">Withdraw</button>` : ''}
+              </div>
+            </li>`;
+          }).join('');
+          icons();
+        }
+        async function loadSignoffs() {
+          try {
+            const res = await fetch('/api/trade/signoffs', { credentials: 'same-origin', cache: 'no-store' });
+            renderSignoffs(res.ok ? (await res.json()).signoffs : []);
+          } catch { renderSignoffs([]); }
+        }
+        $('so-date').max = new Date().toISOString().slice(0, 10);
+        $('signoff-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const submit = event.target.querySelector('button[type=submit]');
+          const status = $('so-status');
+          const title = $('so-title').value.trim();
+          if (title.length < 3) { status.textContent = SIGNOFF_ERRORS['bad-title']; return; }
+          if (!$('so-date').value) { status.textContent = SIGNOFF_ERRORS['bad-date']; return; }
+          submit.disabled = true;
+          status.textContent = 'Creating…';
+          try {
+            const res = await fetch('/api/trade/signoffs', {
+              method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ title, notes: $('so-notes').value.trim(), completedOn: $('so-date').value, price: $('so-price').value, warrantyMonths: Number($('so-warranty').value) }),
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(SIGNOFF_ERRORS[body.error] || 'That didn’t work. Please try again.');
+            renderSignoffs(body.signoffs);
+            event.target.reset();
+            const url = location.origin + body.path;
+            await navigator.clipboard?.writeText(url).catch(() => {});
+            status.textContent = 'Link created and copied. Send it to your customer.';
+          } catch (error) { status.textContent = error.message; }
+          finally { submit.disabled = false; }
+        });
+        $('signoff-list').addEventListener('click', async event => {
+          const copy = event.target.closest('[data-signoff-copy]');
+          if (copy) {
+            await navigator.clipboard?.writeText(copy.dataset.signoffCopy).catch(() => {});
+            copy.lastChild.textContent = 'Copied';
+            setTimeout(() => { copy.lastChild.textContent = 'Copy'; }, 1500);
+            return;
+          }
+          const button = event.target.closest('[data-signoff-action]');
+          if (!button) return;
+          if (button.dataset.signoffAction === 'withdraw' && !confirm('Withdraw this sign-off link? Your customer won’t be able to use it.')) return;
+          button.disabled = true;
+          try {
+            const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(button.dataset.signoffId)}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: button.dataset.signoffAction }) });
+            const body = await res.json().catch(() => ({}));
+            if (res.ok) renderSignoffs(body.signoffs);
+            else button.disabled = false;
+          } catch { button.disabled = false; }
+        });
+
         async function loadQuoteLinks() {
           try {
             const res = await fetch('/api/trade/quotes', { credentials: 'same-origin', cache: 'no-store' });

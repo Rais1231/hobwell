@@ -1,4 +1,4 @@
-import { boolean, date, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
+import { boolean, date, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 // Better Auth tables, shared with the existing hobwell.co.uk database. Column names match the live schema.
 export const user = pgTable('user', {
@@ -242,6 +242,32 @@ export const sharedQuote = pgTable('shared_quote', {
 })
 
 // A phone or browser a tradesperson has allowed to receive "new job" notifications. One row per device.
+// Work sign-off records (/sign/<id>): a business records a finished job, however it was found, and the customer
+// signs it off from their own inbox. Signed-off jobs count on the business's public record (same caps as quotes).
+// The warranty trail: problems the customer reports during the warranty, and when the business put them right.
+export const jobSignoff = pgTable('job_signoff', {
+  id: text('id').primaryKey(),
+  tradeUserId: text('trade_user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  notes: text('notes').notNull().default(''),
+  completedOn: date('completed_on').notNull(),
+  pricePence: integer('price_pence'),
+  warrantyMonths: integer('warranty_months').notNull().default(0),
+  customerEmail: text('customer_email'),
+  // The customer's private key to this record: confirms the email, then lets them report a problem later.
+  customerToken: text('customer_token').unique(),
+  tokenSentAt: timestamp('token_sent_at', { withTimezone: true }),
+  signedAt: timestamp('signed_at', { withTimezone: true }),
+  problemAt: timestamp('problem_at', { withTimezone: true }),
+  problemNote: text('problem_note'),
+  putRightAt: timestamp('put_right_at', { withTimezone: true }),
+  // Every problem reported and every fix, in order, so the trail keeps its history when a problem comes back.
+  events: jsonb('events').$type<{ type: 'problem' | 'put-right'; at: string }[]>().notNull().default([]),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const pushSubscription = pgTable('push_subscription', {
   id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
   userId: text('user_id')

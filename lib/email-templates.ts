@@ -286,6 +286,78 @@ export function jobAlertConfirmEmail(alert: { service: string; districts: string
   })
 }
 
+const dayLong = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+
+export function signoffConfirmEmail(job: { businessName: string; title: string; completedOn: string }, url: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Sign off “${job.title}” by ${job.businessName}`,
+    preheader: `Finished on ${dayLong(job.completedOn)}. One tap for your record of the work and its warranty.`,
+    eyebrow: 'Work sign-off',
+    heading: 'Happy with the work?',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Someone, hopefully you, asked to sign off “${job.title}”, which ${job.businessName} finished on ${dayLong(job.completedOn)}.` },
+      { type: 'p', text: 'Signing off gives you a dated record of the work and any warranty, with a way to report a problem during it. Only sign off if the work is finished and you’re happy with it.' },
+      { type: 'button', label: 'Read and sign off', href: url },
+      { type: 'fallback-link', href: url },
+      { type: 'note', text: 'Keep this email: the same link lets you report a problem later. If you didn’t ask for this, ignore it and nothing will be recorded. The link works for 14 days.' },
+    ],
+    reason: 'You’re getting this because this address was entered on a Hobwell sign-off record.',
+    siteUrl: link('/'),
+  })
+}
+
+export function signoffSignedEmail(person: { name: string }, job: { title: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Your customer signed off “${job.title}”`,
+    preheader: 'It now counts on your public Hobwell record.',
+    eyebrow: 'Work sign-off',
+    heading: 'Signed off.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Your customer signed off “${job.title}” from their own inbox. Once your ID and insurance are checked and your record is public, it counts on your track record.` },
+      { type: 'button', label: 'Go to your sign-offs', href: link('/trade#signoffs') },
+    ],
+    reason: 'You’re getting this because you created a sign-off record on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+export function signoffProblemEmail(person: { name: string }, job: { title: string; note: string; customerEmail: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `A customer has reported a problem with “${job.title}”`,
+    preheader: job.note.slice(0, 120),
+    eyebrow: 'Warranty',
+    heading: 'A problem to put right.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `The customer who signed off “${job.title}” has reported a problem under its warranty:` },
+      { type: 'note', text: `“${job.note}”` },
+      { type: 'p', text: `Get in touch with them at ${job.customerEmail} to arrange putting it right, then mark it as put right on your dashboard. Their record shows both dates.` },
+      { type: 'button', label: 'Go to your sign-offs', href: link('/trade#signoffs') },
+    ],
+    reason: 'You’re getting this because a customer reported a problem on your Hobwell sign-off record.',
+    siteUrl: link('/'),
+  })
+}
+
+export function signoffPutRightEmail(job: { businessName: string; title: string }, url: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `${job.businessName} says the problem with “${job.title}” is put right`,
+    preheader: 'Your record shows when it was reported and when it was put right.',
+    eyebrow: 'Warranty',
+    heading: 'Marked as put right.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `${job.businessName} has marked the problem you reported with “${job.title}” as put right. Your record now shows both dates.` },
+      { type: 'p', text: 'If it isn’t fixed, you can report it again from your record while the warranty lasts.' },
+      { type: 'button', label: 'See your record', href: url },
+    ],
+    reason: 'You’re getting this because you signed off this job on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 export function jobAlertEmail(alert: { service: string; counts: { outward: string; count: number }[] }, link: (path: string) => string, unsubscribePath: string): RenderedEmail {
   const total = alert.counts.reduce((sum, c) => sum + c.count, 0)
   const where = alert.counts.map(c => `${c.outward} (${c.count})`).join(', ')
