@@ -22,8 +22,9 @@ function trackSentence(trade: OpenTrade) {
   const matched = jobs
     ? `${jobs} ${jobs === 1 ? 'job' : 'jobs'} chosen through Hobwell in the last 12 months. ${wentAhead} of them went ahead, as reported by the customer.`
     : 'No Hobwell jobs with a reported outcome in the last 12 months yet.'
-  // Counted separately: arranged directly with a Hobwell quote link, confirmed by the customer from their own email.
-  const arranged = direct ? ` Plus ${direct} ${direct === 1 ? 'job' : 'jobs'} arranged directly with a Hobwell quote, confirmed by the customer as done as quoted.` : ''
+  // Counted separately: jobs arranged directly (a Hobwell quote link or sign-off record), signed off by the customer
+  // from their own email. A customer counts for only a few jobs a year with the same business.
+  const arranged = direct ? ` Plus ${direct} ${direct === 1 ? 'job' : 'jobs'} arranged directly and signed off by the customer from their own email.` : ''
   return matched + arranged
 }
 

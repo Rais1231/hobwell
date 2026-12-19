@@ -9,7 +9,7 @@ import type { OpenTrade } from '@/lib/open-standard'
 //   - "Active Ltd · 7 years trading": the Companies House register, re-read at most daily.
 //   - "ID & insurance checked": Hobwell's own checks against the official sources.
 //   - Jobs: jobs chosen through Hobwell that went ahead, and jobs arranged directly that the customer confirmed
-//     were done as quoted (both from lib/open-standard.ts, last 12 months).
+//     were done, through quote links or sign-off records (both from lib/open-standard.ts, last 12 months).
 
 /** `track` is null until the business has jobs to show; the checks are always in the badge's heading. */
 export type BadgeFacts = { name: string; company: string | null; track: string | null; label: string }
@@ -35,7 +35,7 @@ export async function badgeFacts(trade: OpenTrade): Promise<BadgeFacts> {
     }
   }
   const { wentAhead, direct } = trade.trackRecord
-  const jobs = [wentAhead ? `${wentAhead} job${wentAhead === 1 ? '' : 's'} went ahead` : null, direct ? `${direct} done as quoted` : null].filter(Boolean)
+  const jobs = [wentAhead ? `${wentAhead} job${wentAhead === 1 ? '' : 's'} went ahead` : null, direct ? `${direct} signed off by customers` : null].filter(Boolean)
   const track = jobs.length ? jobs.join(' · ') : null
   return { name: trade.businessName, company, track, label: [`${trade.businessName}: ID and insurance checked by Hobwell`, company, track].filter(Boolean).join('. ') }
 }

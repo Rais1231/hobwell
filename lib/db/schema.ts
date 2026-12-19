@@ -1,4 +1,4 @@
-import { boolean, date, integer, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
+import { boolean, date, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 // Better Auth tables, shared with the existing hobwell.co.uk database. Column names match the live schema.
 export const user = pgTable('user', {
@@ -291,6 +291,52 @@ export const workAgreement = pgTable('work_agreement', {
 })
 
 // A phone or browser a tradesperson has allowed to receive "new job" notifications. One row per device.
+// Scope locks and work records (/lock/<id>), for any job however the business found the customer:
+//   1. Before work (optional): the customer locks the scope, price, dates and warranty from their own inbox.
+//   2. After: the business marks it finished, and the customer signs it off, answering whether the price stayed
+//      as agreed and the work was done as agreed. Signed-off jobs count on the business's public record (same
+//      caps as quotes), and with the customer's say-so, an anonymised record is published.
+//   3. The warranty trail: problems the customer reports during the warranty, and when they were put right.
+// Private feedback goes both ways and is never public (see /privacy#sign-offs).
+export const jobSignoff = pgTable('job_signoff', {
+  id: text('id').primaryKey(),
+  tradeUserId: text('trade_user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  notes: text('notes').notNull().default(''),
+  tradeCategory: text('trade_category'),
+  postcodeArea: text('postcode_area'),
+  startOn: date('start_on'),
+  targetOn: date('target_on'),
+  lockedAt: timestamp('locked_at', { withTimezone: true }),
+  /** Null until the business marks the work finished. */
+  completedOn: date('completed_on'),
+  pricePence: integer('price_pence'),
+  warrantyMonths: integer('warranty_months').notNull().default(0),
+  priceKept: boolean('price_kept'),
+  promiseKept: boolean('promise_kept'),
+  isPublic: boolean('is_public').notNull().default(false),
+  customerFeedbackTags: text('customer_feedback_tags').array().notNull().default([]),
+  customerFeedbackNote: text('customer_feedback_note'),
+  businessFeedbackTags: text('business_feedback_tags').array().notNull().default([]),
+  businessFeedbackNote: text('business_feedback_note'),
+  // The business's public reply, shown beside a published record. No personal details (checked on save).
+  businessReply: text('business_reply'),
+  businessReplyAt: timestamp('business_reply_at', { withTimezone: true }),
+  customerEmail: text('customer_email'),
+  // The customer's private key to this record: confirms the email, then lets them report a problem later.
+  customerToken: text('customer_token').unique(),
+  tokenSentAt: timestamp('token_sent_at', { withTimezone: true }),
+  signedAt: timestamp('signed_at', { withTimezone: true }),
+  problemAt: timestamp('problem_at', { withTimezone: true }),
+  problemNote: text('problem_note'),
+  putRightAt: timestamp('put_right_at', { withTimezone: true }),
+  // Every problem reported and every fix, in order, so the trail keeps its history when a problem comes back.
+  events: jsonb('events').$type<{ type: 'problem' | 'put-right'; at: string }[]>().notNull().default([]),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const pushSubscription = pgTable('push_subscription', {
   id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
   userId: text('user_id')

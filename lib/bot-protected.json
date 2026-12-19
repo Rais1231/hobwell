@@ -9,6 +9,7 @@
   { "path": "/api/check/suggest", "method": "GET" },
   { "path": "/api/quotes", "method": "POST" },
   { "path": "/api/neighbours", "method": "POST" },
+  { "path": "/api/sign/request", "method": "POST" },
   { "path": "/api/company-alerts", "method": "POST" },
   { "path": "/api/agreements", "method": "POST" },
   { "path": "/api/agreements/confirm", "method": "POST" },
