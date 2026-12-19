@@ -286,6 +286,74 @@ export function jobAlertConfirmEmail(alert: { service: string; districts: string
   })
 }
 
+export function agreementConfirmEmail(
+  a: { role: 'customer' | 'business'; customerName: string; businessName: string; scope: string; pricePence: number },
+  confirmUrl: string,
+  recordUrl: string,
+  link: (path: string) => string,
+): RenderedEmail {
+  const price = `£${(a.pricePence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const scope = a.scope.length > 160 ? `${a.scope.slice(0, 157).trimEnd()}…` : a.scope
+  const you = a.role === 'customer' ? `the customer, ${a.customerName}` : `the business, ${a.businessName}`
+  return layout({
+    subject: `Confirm the work agreement between ${a.customerName} and ${a.businessName}`,
+    preheader: `${price}: ${scope}`,
+    eyebrow: 'Home work agreement',
+    heading: 'Confirm you agree.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Someone, hopefully you, asked to confirm a work agreement on Hobwell as ${you}. The job: “${scope}”, for ${price}.` },
+      { type: 'p', text: 'Please read the full record before you confirm. Once you do, the record shows that you agreed and when, and it can’t be changed.' },
+      { type: 'button', label: 'Read and confirm', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'link-line', text: 'Just want to read it first?', label: 'Open the record', href: recordUrl },
+      { type: 'note', text: 'If you didn’t ask for this, ignore this email and nothing will be recorded for you.' },
+    ],
+    reason: 'You’re getting this because this address was entered on a Hobwell work agreement.',
+    siteUrl: link('/'),
+  })
+}
+
+export function companyAlertConfirmEmail(company: { name: string; number: string; reason: string | null }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Confirm your alert for ${company.name}`,
+    preheader: `An email if Companies House changes anything important about company ${company.number}.`,
+    eyebrow: 'Company status alert',
+    heading: 'One click to start watching.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Someone, hopefully you, asked Hobwell to watch ${company.name} (company ${company.number}) and email this address if the Companies House register changes: insolvency, a strike-off proposal, dissolution or overdue accounts.` },
+      ...(company.reason ? [{ type: 'note' as const, text: `Right now, the register shows that it ${company.reason}.` }] : []),
+      { type: 'button', label: 'Confirm alert', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'note', text: 'We only email when something changes. If you didn’t ask for this, ignore this email and nothing will be sent. The link works for 7 days.' },
+    ],
+    reason: 'You’re getting this because this address was entered on hobwell.co.uk/tools/company-watch.',
+    siteUrl: link('/'),
+  })
+}
+
+export function companyAlertChangeEmail(alert: { name: string; number: string; changes: string[]; serious: boolean }, link: (path: string) => string, unsubscribePath: string): RenderedEmail {
+  return layout({
+    subject: `${alert.serious ? 'Important: ' : ''}${alert.name} has changed at Companies House`,
+    preheader: alert.changes[0],
+    eyebrow: 'Company status alert',
+    heading: alert.serious ? 'Something important has changed.' : 'An update on a company you watch.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `The Companies House register has changed for ${alert.name} (company ${alert.number}):` },
+      ...alert.changes.map(text => ({ type: 'p' as const, text: `• ${text}` })),
+      ...(alert.serious
+        ? [{ type: 'note' as const, text: 'If they hold money of yours, such as a deposit, think about asking for it back in writing now, and keep copies of your quote, invoices and messages. Citizens Advice can help with what to do next.' }]
+        : []),
+      { type: 'button', label: 'See the full company check', href: link(`/check/${encodeURIComponent(alert.number)}`) },
+      { type: 'link-line', text: 'Don’t want these any more?', label: 'Stop watching this company', href: link(unsubscribePath) },
+    ],
+    reason: 'You’re getting this because you asked Hobwell to watch this company.',
+    siteUrl: link('/'),
+  })
+}
+
 export function jobAlertEmail(alert: { service: string; counts: { outward: string; count: number }[] }, link: (path: string) => string, unsubscribePath: string): RenderedEmail {
   const total = alert.counts.reduce((sum, c) => sum + c.count, 0)
   const where = alert.counts.map(c => `${c.outward} (${c.count})`).join(', ')
