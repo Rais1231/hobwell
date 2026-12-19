@@ -18,7 +18,7 @@ export const SERVICES = [
   'Web development / AI / software',
 ] as const
 
-export type CredentialType = 'identity' | 'insurance' | 'gas_safe' | 'electrical' | 'f_gas' | 'oftec' | 'hetas' | 'waste_carrier'
+export type CredentialType = 'identity' | 'insurance' | 'gas_safe' | 'electrical' | 'f_gas' | 'oftec' | 'hetas' | 'waste_carrier' | 'accountancy_body'
 
 export const CREDENTIALS: Record<
   CredentialType,
@@ -96,7 +96,28 @@ export const CREDENTIALS: Record<
     expires: true,
     register: 'https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers',
   },
+  // Recommended for accountants (RECOMMENDED below), not required: matching never depends on it, so briefs keep
+  // reaching accountants who haven't added it. Checked by the Hobwell team against the body's public directory.
+  accountancy_body: {
+    label: 'Professional accountancy body membership',
+    short: 'Accountancy body',
+    help: 'Membership of a professional body such as ICAEW or ACCA, checked against its public directory and shown on your quotes.',
+    referenceLabel: 'Membership or firm number',
+    pattern: /^[A-Z0-9-]{4,20}$/,
+    schemes: ['ICAEW', 'ACCA', 'AAT', 'ICAS', 'CIOT', 'ATT', 'CIMA', 'Other body'],
+    expires: true,
+    register: 'https://find.icaew.com/',
+  },
 }
+
+/**
+ * Credentials worth adding for a service, on top of what jobs require by law. The dashboard asks for them up front;
+ * matching ignores them (see requirementsFor), so they add trust without narrowing who gets a brief.
+ */
+const RECOMMENDED: Partial<Record<string, CredentialType[]>> = {
+  'Accounting & tax': ['accountancy_body'],
+}
+export const recommendedFor = (service: string): CredentialType[] => RECOMMENDED[service] ?? []
 
 export const isCredentialType = (value: unknown): value is CredentialType => typeof value === 'string' && value in CREDENTIALS
 

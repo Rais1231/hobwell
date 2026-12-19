@@ -1,6 +1,6 @@
 import { and, eq } from 'drizzle-orm'
 import { getUserId } from '@/lib/auth'
-import { CREDENTIALS, SERVICES, isCredentialType, requirementsFor } from '@/lib/credentials'
+import { CREDENTIALS, SERVICES, isCredentialType, recommendedFor, requirementsFor } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { tradeAccount, tradeCredential } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
@@ -27,7 +27,7 @@ async function view(userId: string) {
   if (!state) return null
   const { account, credentials, missing, ready } = state
   // Credentials the chosen services usually need, so the screen can ask for them up front.
-  const suggested = [...new Set(account.services.flatMap(service => requirementsFor(service, '')))]
+  const suggested = [...new Set(account.services.flatMap(service => [...requirementsFor(service, ''), ...recommendedFor(service)]))]
   return {
     profile: { phone: account.phone, areas: account.areas, services: account.services, companyNumber: account.companyNumber },
     credentials: credentials.map(row => ({

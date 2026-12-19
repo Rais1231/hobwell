@@ -1,6 +1,6 @@
 import 'server-only'
 import { advancedSearch, type CompanyProfile } from '@/lib/check/companies-house'
-import { TOWNS, type Town } from '@/lib/towns'
+import { CURATED_TOWNS, type Town } from '@/lib/towns'
 
 // The curated set of company pages Hobwell asks search engines to index: active limited companies in the sectors
 // Hobwell serves, registered in the postcode districts its towns cover. Every other /check page stays open to
@@ -20,7 +20,8 @@ export const CURATED_SIC = new Set([
   '62012', '62020', '62090', '63110', '63120', '74100',
 ])
 
-const COVERED_DISTRICTS = new Set(TOWNS.flatMap(town => town.districts.map(d => d.code)))
+// Only curated towns count. Town landing pages elsewhere (Marlow, Reading...) must not grow the indexed set.
+const COVERED_DISTRICTS = new Set(CURATED_TOWNS.flatMap(town => town.districts.map(d => d.code)))
 const outwardOf = (postcode?: string) => postcode?.trim().toUpperCase().split(/\s+/)[0] ?? ''
 
 /**

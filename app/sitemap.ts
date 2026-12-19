@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { localCompanies } from '@/lib/check/local-companies'
 import { openTrades } from '@/lib/open-standard'
-import { TOWN_TRADES, TOWNS } from '@/lib/towns'
+import { NATIONAL_SERVICES } from '@/lib/national-services'
+import { CURATED_TOWNS, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
 // Rebuilt hourly so newly listed businesses appear without a deploy.
 export const revalidate = 3600
@@ -27,11 +28,14 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/experiences', priority: 0.5, changeFrequency: 'monthly' },
 ]
 
-// Town pages, one hub per town and one page per trade in it.
-const TOWN_PAGES = TOWNS.flatMap(town => [
-  { path: `/${town.slug}`, priority: 0.8, changeFrequency: 'weekly' as const },
-  ...TOWN_TRADES.map(trade => ({ path: `/${town.slug}/${trade.slug}`, priority: 0.7, changeFrequency: 'weekly' as const })),
-])
+// Town pages, one hub per town and one page per trade in it, plus the UK-wide professional service pages.
+const TOWN_PAGES = [
+  ...TOWNS.flatMap(town => [
+    { path: `/${town.slug}`, priority: 0.8, changeFrequency: 'weekly' as const },
+    ...TOWN_TRADES.map(trade => ({ path: `/${town.slug}/${trade.slug}`, priority: 0.7, changeFrequency: 'weekly' as const })),
+  ]),
+  ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8, changeFrequency: 'weekly' as const })),
+]
 
 // Company pages: exactly the set /check/[number] marks "index, follow" (see isIndexed there). That's the curated
 // local companies in the sectors Hobwell serves, plus companies a checked, listed business on Hobwell has claimed.
@@ -40,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
   const [records, curated] = await Promise.all([
     openTrades().catch(() => []),
-    Promise.all(TOWNS.map(town => localCompanies(town).catch(() => []))).then(lists => lists.flat().map(c => c.number)),
+    Promise.all(CURATED_TOWNS.map(town => localCompanies(town).catch(() => []))).then(lists => lists.flat().map(c => c.number)),
   ])
   const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])
   return [
