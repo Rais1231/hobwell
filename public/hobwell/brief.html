@@ -837,6 +837,11 @@
           $('submitted-support').hidden = !$('support-optin').checked;
           $('submit-status').textContent = 'You’ll see quotes before anything is booked.';
           showSubmitted(true);
+          // Vercel Web Analytics: a virtual page view counts briefs on every plan, and the custom event adds detail
+          // on Pro. Only the trade, postcode district and whether anyone matched: never names, contact details or the job.
+          const district = (String(brief.location || '').toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/) || [''])[0];
+          window.va?.('pageview', { route: '/brief/submitted', path: '/brief/submitted' });
+          window.va?.('event', { name: 'Brief submitted', data: { service: String(brief.service || '').slice(0, 60), district: district || null, matched: data.matched > 0 } });
         } catch {
           $('submit-status').textContent = 'That didn’t send. Check your connection and try again.';
         } finally {
