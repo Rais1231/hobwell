@@ -6,5 +6,6 @@
   { "path": "/api/auth/send-verification-email", "method": "POST" },
   { "path": "/api/auth/delete-user", "method": "POST" },
   { "path": "/api/check/report", "method": "GET" },
-  { "path": "/api/check/suggest", "method": "GET" }
+  { "path": "/api/check/suggest", "method": "GET" },
+  { "path": "/api/job-alerts", "method": "POST" }
 ]
