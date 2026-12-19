@@ -225,7 +225,8 @@ function publicArea(brief: typeof jobBrief.$inferSelect) {
 
 // ---------- The trade's side ----------
 
-export async function tradeJobs(tradeUserId: string) {
+/** The dashboard shows the latest 50; the data export passes `all` to get every one. */
+export async function tradeJobs(tradeUserId: string, { all = false }: { all?: boolean } = {}) {
   const rows = await db
     .select({ match: briefMatch, brief: jobBrief, customer: { name: user.name, email: user.email } })
     .from(briefMatch)
@@ -233,7 +234,7 @@ export async function tradeJobs(tradeUserId: string) {
     .innerJoin(user, eq(user.id, jobBrief.userId))
     .where(eq(briefMatch.tradeUserId, tradeUserId))
     .orderBy(desc(briefMatch.createdAt))
-    .limit(50)
+    .limit(all ? 100_000 : 50)
   const fees = rows.length
     ? await db.select().from(matchFee).where(and(eq(matchFee.userId, tradeUserId), inArray(matchFee.matchRef, rows.map(r => `match:${r.match.id}`))))
     : []
@@ -446,8 +447,9 @@ async function companySummary(number: string) {
   }
 }
 
-export async function customerBriefs(userId: string) {
-  const briefs = await db.select().from(jobBrief).where(eq(jobBrief.userId, userId)).orderBy(desc(jobBrief.createdAt)).limit(20)
+/** The customer's page shows the latest 20 briefs; the data export passes `all` to get every one. */
+export async function customerBriefs(userId: string, { all = false }: { all?: boolean } = {}) {
+  const briefs = await db.select().from(jobBrief).where(eq(jobBrief.userId, userId)).orderBy(desc(jobBrief.createdAt)).limit(all ? 100_000 : 20)
   if (!briefs.length) return []
   const matches = await db
     .select({ match: briefMatch, trade: tradeAccount, email: user.email })

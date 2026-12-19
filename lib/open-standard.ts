@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { and, eq, gte, inArray } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
+import { mailboxKey } from '@/lib/mailbox'
 import { sharedQuote, tradeAccount, tradeCredential } from '@/lib/db/schema'
 import { credentialState, trackRecordsFor } from '@/lib/matching'
 
@@ -46,7 +47,7 @@ export const OPEN_SCHEMA = {
             periodMonths: { const: 12 },
             jobs: { type: 'integer', minimum: 0, description: 'Jobs chosen for whose outcome was reported in the period.' },
             wentAhead: { type: 'integer', minimum: 0, description: 'Of those, how many customers said went ahead.' },
-            direct: { type: 'integer', minimum: 0, description: 'Jobs arranged directly with a Hobwell quote link that the customer confirmed went as quoted. At most 3 a year count per customer.' },
+            direct: { type: 'integer', minimum: 0, description: 'Jobs arranged directly with a Hobwell quote link that the customer confirmed went as quoted. At most 3 a year count per customer inbox, and at most 12 a year in total.' },
           },
         },
         available: { type: 'boolean', description: 'False while the business has paused new work.' },
@@ -76,12 +77,16 @@ export const isPublicId = (value: string) => /^hw_[A-Za-z0-9_-]{16}$/.test(value
 export type OpenTrade = Awaited<ReturnType<typeof openTrades>>[number]
 
 const YEAR = 365 * 86_400_000
-// One customer email counts for at most this many direct jobs a year with the same business.
+// One customer inbox counts for at most this many direct jobs a year with the same business.
 const MAX_DIRECT_PER_CUSTOMER = 3
+// And at most this many direct jobs count a year in total, so they can never outweigh jobs chosen through
+// Hobwell, even if someone found enough separate inboxes to confirm their own quotes.
+const MAX_DIRECT_PER_YEAR = 12
 
 /**
  * Jobs arranged directly through a quote link (lib/shared-quotes.ts) whose outcome the customer confirmed from
- * their own inbox in the last 12 months. Kept apart from jobs chosen through Hobwell, and capped per customer.
+ * their own inbox in the last 12 months. Kept apart from jobs chosen through Hobwell, and capped per customer
+ * inbox (aliases like name+1@ count as one, via mailboxKey) and per year.
  */
 async function directJobsFor(userIds: string[]) {
   const totals = new Map<string, number>()
@@ -92,12 +97,12 @@ async function directJobsFor(userIds: string[]) {
     .where(and(inArray(sharedQuote.tradeUserId, userIds), eq(sharedQuote.status, 'confirmed'), gte(sharedQuote.outcomeAt, new Date(Date.now() - YEAR))))
   const perCustomer = new Map<string, { userId: string; count: number }>()
   for (const row of rows) {
-    const key = JSON.stringify([row.userId, row.email])
+    const key = JSON.stringify([row.userId, mailboxKey(row.email ?? '')])
     const entry = perCustomer.get(key) ?? { userId: row.userId, count: 0 }
     entry.count++
     perCustomer.set(key, entry)
   }
-  for (const { userId, count } of perCustomer.values()) totals.set(userId, (totals.get(userId) ?? 0) + Math.min(count, MAX_DIRECT_PER_CUSTOMER))
+  for (const { userId, count } of perCustomer.values()) totals.set(userId, Math.min(MAX_DIRECT_PER_YEAR, (totals.get(userId) ?? 0) + Math.min(count, MAX_DIRECT_PER_CUSTOMER)))
   return totals
 }
 
