@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { localCompanies } from '@/lib/check/local-companies'
+import { publishedGuides } from '@/lib/cms'
 import { listedIn } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
 import { openTrades, type OpenTrade } from '@/lib/open-standard'
@@ -58,13 +59,15 @@ function localPages(records: OpenTrade[]) {
 // Every other company page is noindex and never listed here, so Search Console sees no conflicts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const [records, curated] = await Promise.all([
+  const [records, guides, curated] = await Promise.all([
     openTrades().catch(() => []),
+    publishedGuides().catch(() => []),
     Promise.all(CURATED_TOWNS.map(town => localCompanies(town).catch(() => []))).then(lists => lists.flat().map(c => c.number)),
   ])
   const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])
   return [
     ...[...PAGES, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
+    ...guides.map(g => ({ url: `${base}/guides/${g.slug}`, lastModified: g.data.reviewed, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
     ...[...companies].map(number => ({ url: `${base}/check/${number}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
   ]

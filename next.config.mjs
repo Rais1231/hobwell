@@ -31,7 +31,8 @@ const previousSiteRedirects = [
   // Old tool addresses go to /tools; the standalone micro-tools have their own pages.
   { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$).+)', destination: '/tools', permanent: true },
   { source: '/your-home', destination: '/tools', permanent: true },
-  { source: '/guides/:slug+', destination: '/guides', permanent: true },
+  // /guides/<slug> are CMS guides now (unknown slugs go to /guides from the route); deeper old-site paths redirect here.
+  { source: '/guides/:section/:rest+', destination: '/guides', permanent: true },
   { source: '/notes/:slug*', destination: '/guides', permanent: true },
   { source: '/why-hobwell', destination: '/about', permanent: true },
   { source: '/standard', destination: '/about', permanent: true },
@@ -47,7 +48,6 @@ const previousSiteRedirects = [
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
   { source: '/brief', destination: '/hobwell/brief.html' },
-  { source: '/guides', destination: '/hobwell/guides.html' },
   { source: '/help', destination: '/hobwell/help.html' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
@@ -80,6 +80,9 @@ const nextConfig = {
     '/r/[id]': ['./public/hobwell/record.html'],
     ...Object.fromEntries(TOWN_SLUGS.map(slug => [`/${slug}`, ['./public/hobwell/town.html']])),
     ...Object.fromEntries(TRADE_SLUGS.flatMap(slug => [[`/${slug}`, ['./public/hobwell/town.html']], [`/${slug}/[location]`, ['./public/hobwell/town.html']]])),
+    '/guides': ['./public/hobwell/guides.html', './.v0-cms/**/*.md'],
+    '/guides/[slug]': ['./public/hobwell/town.html', './.v0-cms/**/*.md'],
+    '/sitemap.xml': ['./.v0-cms/**/*.md'],
     '/accountants': ['./public/hobwell/town.html'],
     '/web-developers': ['./public/hobwell/town.html'],
     '/q/[id]': ['./public/hobwell/town.html'],

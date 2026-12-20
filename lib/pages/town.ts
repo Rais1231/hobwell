@@ -28,7 +28,7 @@ const listedOrNone = (listed: Promise<OpenTrade[]>) =>
     return [] as OpenTrade[]
   })
 
-function breadcrumbs(items: { name: string; href?: string }[]) {
+export function breadcrumbs(items: { name: string; href?: string }[]) {
   const parts = items.map((item, i) =>
     i === items.length - 1
       ? `<li aria-current="page" class="text-[#263E34]">${escapeHtml(item.name)}</li>`
@@ -37,13 +37,13 @@ function breadcrumbs(items: { name: string; href?: string }[]) {
   return `<nav aria-label="Breadcrumb" class="py-5 text-sm text-[#5E6A5B]"><ol class="flex flex-wrap items-center gap-2">${parts.join('')}</ol></nav>`
 }
 
-const breadcrumbLd = (origin: string, items: { name: string; path: string }[]) => ({
+export const breadcrumbLd = (origin: string, items: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: `${origin}${item.path}` })),
 })
 
-type BriefFor = { singular: string; briefTrade: string; example: string; range: [number, number] | null }
+export type BriefFor = { singular: string; briefTrade: string; example: string; range: [number, number] | null }
 
 /** Where a page's brief comes from: the postcode shown as an example and the place name the brief page shows. */
 const townPlace = (town: Town) => ({ postcode: (town.districts[1] ?? town.districts[0])?.code ?? 'HP13', area: town.name })
@@ -100,7 +100,7 @@ const townHubLd = (origin: string, town: Town, path: string) => ({
 })
 
 /** The quick brief form. It hands the job to the brief page the same way the homepage does. */
-function briefForm(place: { postcode: string; area: string }, trade: BriefFor | null) {
+export function briefForm(place: { postcode: string; area: string }, trade: BriefFor | null) {
   // Short enough to fit the box on every screen; the label gives screen readers the fuller wording.
   const placeholder = 'What needs doing?'
   const label = trade ? `What does your ${trade.singular} need to do?` : placeholder
