@@ -251,6 +251,9 @@ const JOBS: Job[] = [
 
 export const BUILDING_REGS_JOBS = JOBS
 
+/** A link that opens the checker on one job ("/tools/building-regs#boiler"), or on the job list. */
+export const regsCheckerHref = (jobId?: string) => (jobId && JOBS.some(j => j.id === jobId) ? `/tools/building-regs#${jobId}` : '/tools/building-regs')
+
 const choice = (name: string, value: string, label: string) =>
   `<label class="hb-choice flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#263E34] transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#244B3D] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]"><input type="radio" name="${name}" value="${value}" class="sr-only">${label}</label>`
 
@@ -357,6 +360,22 @@ export function buildingRegsBody() {
             }
 
             form.addEventListener('change', render);
+            // /tools/building-regs#boiler opens on that job, so guides and trade pages can link straight to the answer.
+            const openFromHash = () => {
+              // site-nav.js takes the #fragment off links to other pages and keeps it in sessionStorage until load
+              // (so the page can glide to it), so a link from a guide arrives here without the hash.
+              let id = location.hash.slice(1);
+              if (!id) { try { id = sessionStorage.getItem('hobwell:scroll-to') || ''; } catch {} }
+              const linked = JOBS.find(j => j.id === id);
+              if (!linked) return;
+              if (location.hash !== '#' + linked.id) history.replaceState(null, '', location.pathname + location.search + '#' + linked.id);
+              form.querySelector('input[name="regs-job"][value="' + linked.id + '"]').checked = true;
+              render();
+              const next = linked.question ? $('regs-detail') : $('regs-listed');
+              next.querySelector('input').focus({ preventScroll: true });
+            };
+            openFromHash();
+            window.addEventListener('hashchange', openFromHash);
             $('regs-reset').addEventListener('click', () => {
               form.reset();
               current = null;

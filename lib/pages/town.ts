@@ -5,6 +5,7 @@ import { INDEX_MIN_LISTED, LOCATIONS, REGION_PRICE_NOTE, coverageLine, covers, i
 import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services'
 import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
+import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { unmatchedDemand, type Demand } from '@/lib/recruitment'
 import { TOWN_TRADES, TOWNS, pricesFor, townBySlug, type Town, type TownTrade } from '@/lib/towns'
 
@@ -379,6 +380,9 @@ export async function townHubPage(town: Town, origin: string) {
 
 // ---- /<trade>/<location>: plumbers in Reading, electricians in Buckinghamshire, plumbers in Manchester ----
 
+/** The Building Regulations checker answer each trade page links to. */
+const REGS_JOB_FOR_TRADE: Record<string, string> = { plumbers: 'bathroom', 'heating-engineers': 'boiler', electricians: 'electrics', handymen: 'wall', gardeners: 'fence' }
+
 const pill = 'inline-flex items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-1.5 text-sm text-[#263E34] transition hover:border-[#929E73] hover:text-[#244B3D]'
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
@@ -549,6 +553,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
           <h2 id="checks-title" class="text-base font-normal tracking-tight">What we check first</h2>
           <ul class="mt-2">${checkItems}</ul>
           <p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">Checked against the official source before any brief is sent.</p>
+          <p class="mt-3 border-t border-[#DDE2D5] pt-3 text-sm leading-relaxed"><a href="${regsCheckerHref(REGS_JOB_FOR_TRADE[trade.slug])}" class="${link} block">Does your job need Building Regulations approval?</a></p>
         </aside>
       </section>
       ${localPicture(location, trade, listed.length, activity)}

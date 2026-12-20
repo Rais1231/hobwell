@@ -3,6 +3,7 @@ import { renderMarkdown } from 'v0-cms'
 import { formatDate as cmsDate } from 'v0-cms/react'
 import { publishedGuides } from '@/lib/cms'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
+import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
 
 // /guides/<slug>: cost guides and homeowner checklists, written in the CMS (.v0-cms/guides). Each one carries a quote
@@ -74,6 +75,24 @@ function quoteBox(guide: Guide) {
         </section>`
 }
 
+// Which Building Regulations checker answer a guide's service links to. Services the checker doesn't cover (tree
+// work is about preservation orders, not Building Regulations) get no link; guides with no service get the job list.
+const REGS_JOB_FOR_SERVICE: Record<string, string | null> = { Heating: 'boiler', Electrical: 'electrics', Plumbing: 'bathroom', 'Tree removal': null }
+
+function regsCallout(guide: Guide) {
+  const service = guide.data.service
+  const job = service ? REGS_JOB_FOR_SERVICE[service] : undefined
+  if (service && !job) return ''
+  return `
+        <a href="${regsCheckerHref(job ?? undefined)}" class="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-4 transition hover:border-[#929E73]">
+          <span class="flex items-start gap-3">
+            <i data-lucide="clipboard-check" class="mt-0.5 shrink-0 text-[#244B3D]" style="width:18px;height:18px"></i>
+            <span><span class="block text-[15px] text-[#263E34]">Does this job need Building Regulations approval?</span><span class="block text-sm text-[#5E6A5B]">Check in under a minute, and see who must or should do the work.</span></span>
+          </span>
+          <i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5 group-hover:text-[#244B3D]" style="width:16px;height:16px"></i>
+        </a>`
+}
+
 function faqSection(guide: Guide) {
   if (!guide.data.faqs.length) return ''
   const items = guide.data.faqs
@@ -118,6 +137,7 @@ export async function guidePage(slug: string, origin: string) {
         ${d.description ? `<p class="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">${escapeHtml(d.description)}</p>` : ''}
         ${priceTable(guide)}
         ${quoteBox(guide)}
+        ${regsCallout(guide)}
         <div class="mt-10">${articleHtml(guide.body)}</div>
         ${faqSection(guide)}
       </article>
