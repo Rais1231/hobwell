@@ -102,6 +102,7 @@ const nextConfig = {
     '/tools/listed-building-check': ['./public/hobwell/town.html'],
     '/tools/late-payment-interest': ['./public/hobwell/town.html'],
     '/tools/mtd-check': ['./public/hobwell/town.html'],
+    '/api/open/v1/prices': ['./public/hobwell/quote-jobs.js'],
     '/tools/landlord-compliance': ['./public/hobwell/town.html'],
     '/tools/quote-analyser': ['./public/hobwell/town.html'],
     '/research': ['./public/hobwell/town.html'],
@@ -157,7 +158,9 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               // connect.facebook.net and facebook.com are the Meta Pixel, which only loads after cookie consent (site-nav.js).
-              "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://connect.facebook.net",
+              // 'wasm-unsafe-eval' lets the quote checker's photo reader (Tesseract) compile WebAssembly. It doesn't
+              // allow JavaScript eval.
+              "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://va.vercel-scripts.com https://connect.facebook.net",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
