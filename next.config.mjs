@@ -1,10 +1,21 @@
 // Town landing pages (lib/towns.ts TOWNS). Each one's routes read the shared town.html template at runtime.
 const TOWN_SLUGS = ['high-wycombe', 'marlow', 'beaconsfield', 'amersham', 'maidenhead', 'reading', 'slough', 'oxford', 'aylesbury']
+// Trades with /<trade> and /<trade>/<location> pages (lib/towns.ts TOWN_TRADES).
+const TRADE_SLUGS = ['plumbers', 'heating-engineers', 'electricians', 'handymen', 'gardeners']
+
+// Town trade pages used to live at /<town>/<trade>. They moved to /<trade>/<town> so every place (towns, counties,
+// cities) shares one structure; the old addresses redirect permanently so links carry over.
+const townTradeRedirects = TOWN_SLUGS.flatMap(slug => [
+  { source: `/${slug}/:trade(${TRADE_SLUGS.join('|')})`, destination: `/:trade/${slug}`, permanent: true },
+  { source: `/${slug}/:rest+`, destination: `/${slug}`, permanent: false },
+])
 
 // Pages from the previous hobwell.co.uk site, sent permanently to their closest page here so links
 // and search rankings carry over. More specific entries come first.
 const previousSiteRedirects = [
-  ...['plumbers', 'heating-engineers', 'electricians', 'carpenters'].map(trade => ({ source: `/${trade}/:area*`, destination: '/', permanent: true })),
+  // The old site's /plumbers/<area>, /electricians/<area> and /heating-engineers/<area> pages are real pages again
+  // (/<trade>/<location>), so only trades Hobwell has no pages for still go to the homepage.
+  ...['carpenters'].map(trade => ({ source: `/${trade}/:area*`, destination: '/', permanent: true })),
   { source: '/services/:slug*', destination: '/', permanent: true },
   { source: '/find', destination: '/', permanent: true },
   { source: '/post', destination: '/brief', permanent: true },
@@ -67,7 +78,8 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/check/[number]': ['./public/hobwell/check.html', './public/hobwell/quote-jobs.js'],
     '/r/[id]': ['./public/hobwell/record.html'],
-    ...Object.fromEntries(TOWN_SLUGS.flatMap(slug => [[`/${slug}`, ['./public/hobwell/town.html']], [`/${slug}/[trade]`, ['./public/hobwell/town.html']]])),
+    ...Object.fromEntries(TOWN_SLUGS.map(slug => [`/${slug}`, ['./public/hobwell/town.html']])),
+    ...Object.fromEntries(TRADE_SLUGS.flatMap(slug => [[`/${slug}`, ['./public/hobwell/town.html']], [`/${slug}/[location]`, ['./public/hobwell/town.html']]])),
     '/accountants': ['./public/hobwell/town.html'],
     '/web-developers': ['./public/hobwell/town.html'],
     '/q/[id]': ['./public/hobwell/town.html'],
@@ -98,6 +110,7 @@ const nextConfig = {
       { source: '/contact.html', destination: '/contact', permanent: true },
       { source: '/open.html', destination: '/open', permanent: true },
       ...previousSiteRedirects,
+      ...townTradeRedirects,
     ]
   },
   async headers() {

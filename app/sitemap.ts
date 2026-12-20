@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { localCompanies } from '@/lib/check/local-companies'
-import { openTrades } from '@/lib/open-standard'
+import { listedIn } from '@/lib/local-data'
+import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
+import { openTrades, type OpenTrade } from '@/lib/open-standard'
 import { NATIONAL_SERVICES } from '@/lib/national-services'
 import { CURATED_TOWNS, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
@@ -28,14 +30,28 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/experiences', priority: 0.5, changeFrequency: 'monthly' },
 ]
 
-// Town pages, one hub per town and one page per trade in it, plus the UK-wide professional service pages.
-const TOWN_PAGES = [
-  ...TOWNS.flatMap(town => [
-    { path: `/${town.slug}`, priority: 0.8, changeFrequency: 'weekly' as const },
-    ...TOWN_TRADES.map(trade => ({ path: `/${town.slug}/${trade.slug}`, priority: 0.7, changeFrequency: 'weekly' as const })),
-  ]),
-  ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8, changeFrequency: 'weekly' as const })),
-]
+// Local pages, following the thin-page rule in lib/locations.ts so the sitemap never lists a noindex page:
+//   - /<trade> indexes and the UK-wide professional service pages, always
+//   - /<trade>/<county>, always (regions rank first, before each town has businesses)
+//   - /<trade>/<town or city>, once INDEX_MIN_LISTED listed businesses offer that trade there
+//   - /<town> hubs, once INDEX_MIN_LISTED listed businesses of any trade cover the town
+function localPages(records: OpenTrade[]) {
+  const always = [
+    ...TOWN_TRADES.map(trade => ({ path: `/${trade.slug}`, priority: 0.8 })),
+    ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8 })),
+  ]
+  const tradePages = TOWN_TRADES.flatMap(trade =>
+    LOCATIONS.filter(location => isIndexable(location, listedIn(records, location, trade.service).length)).map(location => ({
+      path: `/${trade.slug}/${location.slug}`,
+      priority: location.kind === 'county' ? 0.8 : 0.7,
+    })),
+  )
+  const hubs = TOWNS.filter(town => {
+    const location = locationBySlug(town.slug)
+    return location && listedIn(records, location).length >= INDEX_MIN_LISTED
+  }).map(town => ({ path: `/${town.slug}`, priority: 0.8 }))
+  return [...always, ...tradePages, ...hubs].map(page => ({ ...page, changeFrequency: 'weekly' as const }))
+}
 
 // Company pages: exactly the set /check/[number] marks "index, follow" (see isIndexed there). That's the curated
 // local companies in the sectors Hobwell serves, plus companies a checked, listed business on Hobwell has claimed.
@@ -48,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
   const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])
   return [
-    ...[...PAGES, ...TOWN_PAGES].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
+    ...[...PAGES, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
     ...[...companies].map(number => ({ url: `${base}/check/${number}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
   ]

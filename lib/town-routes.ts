@@ -1,29 +1,36 @@
 import { siteOrigin } from '@/lib/check/public-report'
+import { locationBySlug } from '@/lib/locations'
 import { htmlResponse } from '@/lib/page-template'
-import { townHubPage, townTradePage } from '@/lib/pages/town'
+import { townHubPage, tradeIndexPage, tradeLocationPage } from '@/lib/pages/town'
 import { townBySlug, townTradeBySlug } from '@/lib/towns'
 
-// Route handlers for one town's pages, so each town's folder under app/ is two one-line files:
-//   app/<slug>/route.ts          export const GET = townHubRoute('<slug>')
-//   app/<slug>/[trade]/route.ts  export const GET = townTradeRoute('<slug>')
-// Each town has its own static folder, rather than one app/[town] route, so unknown top-level paths still 404.
+// Route handlers for the local pages, so each folder under app/ is one line:
+//   app/<town>/route.ts                export const GET = townHubRoute('<town>')
+//   app/<trade>/route.ts               export const GET = tradeIndexRoute('<trade>')
+//   app/<trade>/[location]/route.ts    export const GET = tradeLocationRoute('<trade>')
+// Each town and trade has its own static folder, rather than a catch-all, so unknown top-level paths still 404.
+// The old /<town>/<trade> addresses redirect permanently to /<trade>/<town> (next.config.mjs).
 
-function town(slug: string) {
-  const found = townBySlug(slug)
-  if (!found) throw new Error(`Unknown town "${slug}": add it to TOWNS in lib/towns.ts`)
-  return found
+function known<T>(value: T | null | undefined, what: string): T {
+  if (!value) throw new Error(`Unknown ${what}: add it to lib/towns.ts`)
+  return value
 }
 
 export function townHubRoute(slug: string) {
-  const t = town(slug)
-  return async (req: Request) => htmlResponse(await townHubPage(t, siteOrigin(req)))
+  const town = known(townBySlug(slug), `town "${slug}"`)
+  return async (req: Request) => htmlResponse(await townHubPage(town, siteOrigin(req)))
 }
 
-export function townTradeRoute(slug: string) {
-  const t = town(slug)
-  return async (req: Request, { params }: { params: Promise<{ trade: string }> }) => {
-    const trade = townTradeBySlug((await params).trade)
-    if (!trade) return Response.redirect(new URL(`/${t.slug}`, siteOrigin(req)), 307)
-    return htmlResponse(await townTradePage(t, trade, siteOrigin(req)))
+export function tradeIndexRoute(slug: string) {
+  const trade = known(townTradeBySlug(slug), `trade "${slug}"`)
+  return async (req: Request) => htmlResponse(await tradeIndexPage(trade, siteOrigin(req)))
+}
+
+export function tradeLocationRoute(slug: string) {
+  const trade = known(townTradeBySlug(slug), `trade "${slug}"`)
+  return async (req: Request, { params }: { params: Promise<{ location: string }> }) => {
+    const location = locationBySlug((await params).location)
+    if (!location) return Response.redirect(new URL(`/${trade.slug}`, siteOrigin(req)), 307)
+    return htmlResponse(await tradeLocationPage(location, trade, siteOrigin(req)))
   }
 }
