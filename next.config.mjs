@@ -29,10 +29,10 @@ const previousSiteRedirects = [
   { source: '/tools/home-costs', destination: '/tools#tool-costs', permanent: true },
   { source: '/tools/my-year', destination: '/tools#tool-year', permanent: true },
   { source: '/tools/your-rights', destination: '/tools#tool-rights', permanent: true },
-  { source: '/tools/late-payment', destination: '/tools#tool-rights', permanent: true },
+  { source: '/tools/late-payment', destination: '/tools/late-payment-interest', permanent: true },
   { source: '/tools/:slug(trade-desk|deadlines|sole-trader-or-limited)', destination: '/business', permanent: true },
   // Old tool addresses go to /tools; the standalone micro-tools have their own pages.
-  { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$|building-regs$|listed-building-check$).+)', destination: '/tools', permanent: true },
+  { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$|building-regs$|listed-building-check$|late-payment-interest$).+)', destination: '/tools', permanent: true },
   { source: '/your-home', destination: '/tools', permanent: true },
   // /guides/<slug> are CMS guides now (unknown slugs go to /guides from the route); deeper old-site paths redirect here.
   { source: '/guides/:section/:rest+', destination: '/guides', permanent: true },
@@ -97,6 +97,7 @@ const nextConfig = {
     '/tools/cis-vat-calculator': ['./public/hobwell/town.html'],
     '/tools/building-regs': ['./public/hobwell/town.html'],
     '/tools/listed-building-check': ['./public/hobwell/town.html'],
+    '/tools/late-payment-interest': ['./public/hobwell/town.html'],
     '/tools/company-watch': ['./public/hobwell/town.html'],
     '/tools/builder-contract': ['./public/hobwell/town.html'],
     '/join': ['./public/hobwell/town.html'],
