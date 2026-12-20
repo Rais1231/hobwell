@@ -533,7 +533,7 @@ const REMINDER_ACTION: Record<string, { label: string; path?: string; href?: str
 type SearchItem = { query: string; page: string; clicks: number; impressions: number; ctr: number; position: number }
 
 /** To the Hobwell team on Mondays: where search is closest to paying off (lib/search-console.ts). */
-export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
+export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
   const path = (page: string) => page.replace(/^https?:\/\/[^/]+/, '') || '/'
   const line = (r: SearchItem) => `“${r.query}” on ${path(r.page)}: position ${r.position.toFixed(1)}, ${r.impressions.toLocaleString('en-GB')} impressions, ${r.clicks} click${r.clicks === 1 ? '' : 's'}`
   return layout({
@@ -548,6 +548,12 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
       ...report.nearPageOne.map(r => ({ type: 'note' as const, text: line(r) })),
       { type: 'p', text: report.lowClicks.length ? 'Seen but rarely clicked (top positions, under 2% click rate). Rewrite the title and description so they match the search.' : 'No high-ranking pages with a poor click rate.' },
       ...report.lowClicks.map(r => ({ type: 'note' as const, text: `${line(r)}, ${(r.ctr * 100).toFixed(1)}% click rate` })),
+      ...(report.appearing.length
+        ? [
+            { type: 'p' as const, text: 'Searches you’re appearing for, most seen first. A page far down for a search you want is a sign to write or improve the guide for it.' },
+            ...report.appearing.map(r => ({ type: 'note' as const, text: line(r) })),
+          ]
+        : []),
     ],
     reason: 'You’re getting this because your address is in HOBWELL_STAFF_EMAILS.',
     siteUrl: link('/'),
