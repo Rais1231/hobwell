@@ -6,6 +6,8 @@ import { db } from '@/lib/db'
 import { tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { companyBlockedEmail, companyRestoredEmail } from '@/lib/email-templates'
+import { pingIndexNow } from '@/lib/indexnow'
+import { publicIdFor } from '@/lib/open-standard'
 
 // Keeps every limited company on Hobwell in step with the Companies House register. The rule is fixed in code: a
 // company the register shows as closed, insolvent or being struck off gets no new jobs and leaves the open directory,
@@ -32,6 +34,8 @@ async function apply(account: { userId: string; companyNumber: string; companyBl
     .set({ companyStatus: standing.status, companyBlocked: standing.blocked, companyCheckedAt: new Date() })
     .where(and(eq(tradeAccount.userId, account.userId), eq(tradeAccount.companyNumber, account.companyNumber)))
   if (standing.blocked === account.companyBlocked) return 'unchanged' as const
+  // The company's check page and the business's public record now say something different.
+  await pingIndexNow([`/check/${account.companyNumber}`, `/r/${publicIdFor(account.userId)}`])
 
   const [person] = await db.select({ name: user.name, email: user.email }).from(user).where(eq(user.id, account.userId)).limit(1)
   if (person) {
