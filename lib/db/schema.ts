@@ -182,10 +182,25 @@ export const matchFee = pgTable('match_fee', {
   failureMessage: text('failure_message'),
   refundId: text('refund_id'),
   livemode: boolean('livemode').notNull(),
+  /** Pass-on credit used towards this fee (lib/fee-credits.ts). amountPence is what's charged after it. */
+  creditPence: integer('credit_pence').notNull().default(0),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   chargedAt: timestamp('charged_at', { withTimezone: true }),
   refundedAt: timestamp('refunded_at', { withTimezone: true }),
+})
+
+// Credit a business earns towards its own match fees when a job it passed on goes ahead with someone else
+// (lib/fee-credits.ts). One row per paid fee that earned it, or per refunded fee whose credit is given back.
+export const feeCredit = pgTable('fee_credit', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  userId: text('user_id').notNull(),
+  sourceRef: text('source_ref').notNull().unique(),
+  amountPence: integer('amount_pence').notNull(),
+  remainingPence: integer('remaining_pence').notNull(),
+  livemode: boolean('livemode').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  voidedAt: timestamp('voided_at', { withTimezone: true }),
 })
 
 // A check-in someone wants nudging about: a home task, or for trades a renewal. Repeats roll the due date forward.
@@ -354,9 +369,24 @@ export const jobSignoff = pgTable('job_signoff', {
   events: jsonb('events').$type<{ type: 'problem' | 'put-right'; at: string }[]>().notNull().default([]),
   /** Optional, from the business when it marks the work finished: shown on the signed receipt. */
   parts: text('parts'),
+  /** Optional open-book split: how much of the fixed price is materials, and whether they're charged at cost. */
+  materialsPence: integer('materials_pence'),
+  materialsAtCost: boolean('materials_at_cost').notNull().default(false),
   /** The latest signed receipt (compact JWS, lib/receipts.ts), reissued after sign-off and each problem or fix. */
   receipt: text('receipt'),
   receiptAt: timestamp('receipt_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// Materials receipts a business attached to a work record (lib/signoff-files.ts), in the private Blob store. Only
+// the business and the customer (through their private link) can open them.
+export const signoffFile = pgTable('signoff_file', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  signoffId: text('signoff_id').notNull(),
+  pathname: text('pathname').notNull().unique(),
+  contentType: text('content_type').notNull(),
+  size: integer('size').notNull(),
+  name: text('name').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

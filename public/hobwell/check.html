@@ -332,6 +332,13 @@
                 <p class="mt-4 flex items-center gap-2 text-xs text-[#5E6A5B]"><span aria-hidden="true" class="inline-block h-3 w-px bg-[#263E34]"></span><span id="filing-limit-note"></span></p>
               </section>
 
+              <section id="deposit-section" aria-labelledby="deposit-title" hidden="" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+                <h2 id="deposit-title" class="text-lg font-normal tracking-tight">Before you pay a deposit</h2>
+                <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">Five things from the public record, in plain English. They describe the company, not the quality of its work.</p>
+                <ul id="deposit-list" class="mt-4 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></ul>
+                <p id="deposit-advice" class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#263E34]"></p>
+              </section>
+
               <section id="questions-section" aria-labelledby="questions-title" hidden="">
                 <h2 id="questions-title" class="text-lg font-normal tracking-tight">Questions worth asking them</h2>
                 <ul id="questions-list" class="mt-5 flex flex-col gap-3"></ul>
@@ -774,6 +781,39 @@
               </li>`).join('');
             $('filing-limit-note').textContent = `The line marks ${months(limit)} months, the usual deadline. Past deadlines can vary with extensions, so we don’t label past years late.`;
             $('filing-section').hidden = false;
+          }
+
+          {
+            // "Before you pay a deposit": the register's own facts, each marked fine / ask / stop. Never a judgement
+            // on the work itself.
+            const has = id => r.signals.some(s => s.id === id);
+            const years = r.sheet.incorporated ? (Date.now() - Date.parse(r.sheet.incorporated)) / (365.25 * 86400000) : null;
+            const age = years === null ? null : years < 1 ? `${Math.max(1, Math.round(years * 12))} months` : `${Math.floor(years)} year${Math.floor(years) === 1 ? '' : 's'}`;
+            const rows = [
+              !r.trading
+                ? ['stop', 'Not trading normally', `The register shows it ${r.ceased || 'isn’t active'}. Don’t pay a deposit.`]
+                : years !== null && years < 2
+                  ? ['ask', `New company: set up ${age} ago`, 'Young companies close more often. Keep any deposit small and tied to materials.']
+                  : ['ok', age ? `Trading for ${age}` : 'Trading', 'Active on the Companies House register.'],
+              has('accounts-overdue') || has('cs-overdue')
+                ? ['ask', 'Filings overdue', 'Its accounts or confirmation statement are late at Companies House. Ask why.']
+                : ['ok', 'Filings up to date', 'No overdue accounts or confirmation statement.'],
+              has('renamed') ? ['ask', 'Changed its name', 'Worth asking why, and checking reviews under the old name too.'] : ['ok', 'No recent name changes', 'Nothing to explain here.'],
+              has('churn') ? ['ask', 'Several director changes', 'Ask who you’ll be dealing with, and who stands behind the guarantee.'] : ['ok', 'Stable directors', 'No unusual turnover of directors.'],
+              r.hobwellRecord
+                ? ['ok', 'Checked on Hobwell', `<a href="/r/${encodeURIComponent(r.hobwellRecord)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See its ID, insurance and trade checks</a>.`]
+                : ['ask', 'Not checked on Hobwell', 'Ask to see proof of public liability insurance and any trade registration (Gas Safe, NICEIC, FENSA).'],
+            ];
+            const TONE = { ok: ['check', 'text-[#244B3D]', 'Fine'], ask: ['circle-help', 'text-[#5C4A2E]', 'Ask'], stop: ['octagon-x', 'text-[#7B2D22]', 'Stop'] };
+            $('deposit-list').innerHTML = rows.map(([tone, title, why]) => `
+              <li class="flex items-start gap-3 py-3">
+                <i data-lucide="${TONE[tone][0]}" class="mt-0.5 h-4 w-4 shrink-0 ${TONE[tone][1]}" aria-hidden="true"></i>
+                <span><span class="block text-[#263E34]"><span class="sr-only">${TONE[tone][2]}: </span>${esc(title)}</span><span class="mt-0.5 block text-sm leading-relaxed text-[#5E6A5B]">${tone === 'ok' && why.startsWith('<a ') ? why : esc(why)}</span></span>
+              </li>`).join('');
+            $('deposit-advice').textContent = r.trading
+              ? 'Whoever you hire: pay deposits by credit card where you can (for £100 to £30,000, Section 75 means the card company shares responsibility if things go wrong), keep the deposit to what’s needed for materials, and get the price, start date and guarantee in writing first.'
+              : 'Don’t pay a deposit to a company the register shows as closed, closing or insolvent.';
+            $('deposit-section').hidden = false;
           }
 
           if (r.questions.length) {

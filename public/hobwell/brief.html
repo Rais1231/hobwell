@@ -1160,6 +1160,9 @@
           history.replaceState(null, '', location.pathname);
         } else {
           referral = JSON.parse(sessionStorage.getItem(REFERRAL_KEY) || 'null');
+          // Links like /brief?service=Handyman (e.g. "what's next" after a sign-off) pick the trade, unless a draft is in progress.
+          const service = params.get('service');
+          if (service && services.includes(service) && !sessionStorage.getItem(key)) brief.service = service;
         }
       } catch {}
       if (referral) {
