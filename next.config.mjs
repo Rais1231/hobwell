@@ -83,6 +83,7 @@ const nextConfig = {
     '/guides': ['./public/hobwell/guides.html', './.v0-cms/**/*.md'],
     '/guides/[slug]': ['./public/hobwell/town.html', './.v0-cms/**/*.md'],
     '/sitemap.xml': ['./.v0-cms/**/*.md'],
+    '/no-lead-fees': ['./public/hobwell/town.html'],
     '/accountants': ['./public/hobwell/town.html'],
     '/web-developers': ['./public/hobwell/town.html'],
     '/q/[id]': ['./public/hobwell/town.html'],

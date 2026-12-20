@@ -25,6 +25,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/tools/company-watch', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/no-lead-fees', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/open', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/jobs-waiting', priority: 0.6, changeFrequency: 'daily' },
