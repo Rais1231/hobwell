@@ -79,7 +79,8 @@ const nextConfig = {
   },
   // The server-built company page reads this template at request time.
   outputFileTracingIncludes: {
-    '/check/[number]': ['./public/hobwell/check.html', './public/hobwell/quote-jobs.js'],
+    // Company pages also link matching guides and common jobs (lib/check/company-context.ts).
+    '/check/[number]': ['./public/hobwell/check.html', './public/hobwell/quote-jobs.js', './public/hobwell/standard-briefs.js', './.v0-cms/**/*.md'],
     '/r/[id]': ['./public/hobwell/record.html'],
     ...Object.fromEntries(TOWN_SLUGS.map(slug => [`/${slug}`, ['./public/hobwell/town.html']])),
     // Trade pages also show common jobs (lib/standard-briefs.ts), priced from the quote checker's list.

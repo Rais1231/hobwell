@@ -451,6 +451,8 @@ export type WorkRecord = {
   warrantyMonths: number
   businessName: string
   recordId: string
+  /** The job's signed receipt is at /receipt/<receiptId> (lib/receipts.ts). */
+  receiptId: string
   companyNumber: string | null
   /** The business's public reply, if it posted one. */
   reply: { text: string; month: string } | null
@@ -461,7 +463,7 @@ export type WorkRecord = {
  * record can't be posted about an unchecked business. No names, emails, addresses or notes: just the job title,
  * trade, postcode district, month and outcome.
  */
-export async function workRecords(opts: { companyNumber?: string; limit?: number } = {}): Promise<WorkRecord[]> {
+export async function workRecords(opts: { companyNumber?: string; recordId?: string; limit?: number } = {}): Promise<WorkRecord[]> {
   const listed = await openTrades()
   const byPublicId = new Map(listed.map(t => [t.id, t]))
   const accounts = await db
@@ -470,7 +472,7 @@ export async function workRecords(opts: { companyNumber?: string; limit?: number
     .where(opts.companyNumber ? eq(tradeAccount.companyNumber, opts.companyNumber) : isNotNull(tradeAccount.userId))
   const eligible = accounts
     .map(a => ({ ...a, trade: byPublicId.get(publicIdFor(a.userId)) }))
-    .filter((a): a is typeof a & { trade: NonNullable<typeof a.trade> } => Boolean(a.trade) && !(opts.companyNumber && a.companyBlocked))
+    .filter((a): a is typeof a & { trade: NonNullable<typeof a.trade> } => Boolean(a.trade) && !(opts.companyNumber && a.companyBlocked) && (!opts.recordId || a.trade?.id === opts.recordId))
   if (!eligible.length) return []
   const byUser = new Map(eligible.map(a => [a.userId, a]))
   const rows = await db
@@ -493,6 +495,7 @@ export async function workRecords(opts: { companyNumber?: string; limit?: number
       warrantyMonths: s.warrantyMonths,
       businessName: a.trade.businessName,
       recordId: a.trade.id,
+      receiptId: s.id,
       companyNumber: a.companyBlocked ? null : a.companyNumber,
       reply: s.businessReply ? { text: s.businessReply, month: (s.businessReplyAt ?? s.signedAt!).toISOString().slice(0, 7) } : null,
     }
