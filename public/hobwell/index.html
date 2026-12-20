@@ -71,6 +71,7 @@
       .hb-path:focus-visible { outline: 2px solid #929E73; outline-offset: 2px; }
     </style>
     <script src="/hobwell/quote-jobs.js"></script>
+    <script src="/hobwell/standard-briefs.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
@@ -335,6 +336,28 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <section id="common-jobs" aria-labelledby="common-jobs-title" hidden="" class="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:px-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 id="common-jobs-title" class="text-2xl font-normal tracking-tight">Common jobs, typically priced</h2>
+          <p class="text-sm text-[#5E6A5B]">Tap one and the job post is written for you. Checked local professionals quote the real price.</p>
+        </div>
+        <ul id="common-jobs-list" class="mt-5 flex flex-wrap gap-2"></ul>
+        <script>
+          (() => {
+            const jobs = window.HOBWELL_QUOTE_JOBS || [];
+            const items = (window.HOBWELL_STANDARD_BRIEFS || []).map(s => {
+              const priced = jobs.find(j => j[0] === s.job);
+              return { ...s, range: priced ? [priced[1], priced[2]] : s.range };
+            }).filter(s => Array.isArray(s.range));
+            if (!items.length) return;
+            const money = n => '£' + n.toLocaleString('en-GB');
+            const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            document.getElementById('common-jobs-list').innerHTML = items.map(s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="inline-flex rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${esc(s.title)} · ${money(s.range[0])}–${money(s.range[1])}</a></li>`).join('');
+            document.getElementById('common-jobs').hidden = false;
+          })();
+        </script>
       </section>
 
       <section id="quote-check" aria-labelledby="quote-check-title" class="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:px-12">

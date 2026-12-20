@@ -2,7 +2,7 @@ import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
 import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isOutcome, parseBrief, recordOutcome } from '@/lib/matching'
 import { after } from 'next/server'
-import { recordReferral } from '@/lib/pass-on'
+import { recordReferral, referrerFor } from '@/lib/pass-on'
 import { alertNewWaitingJob } from '@/lib/recruitment'
 import { limited } from '@/lib/rate-limit'
 
@@ -31,7 +31,9 @@ export async function POST(req: Request) {
     if (await limited(`brief-create:${userId}`, 5, 86_400)) return json({ error: 'rate-limited' }, 429)
     const input = parseBrief(body)
     if (!input.ok) return json({ error: input.reason }, 400)
-    const created = await createBrief(userId, input.value, link)
+    // "Ask this business for a quote": only a real, ID-checked, unblocked business (the same lookup as pass-on links).
+    const requested = body.requestedTrade ? await referrerFor(body.requestedTrade).catch(() => null) : null
+    const created = await createBrief(userId, input.value, link, { requestedTradeId: requested?.userId ?? (body.requestedTrade ? 'unknown' : null) })
     if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
     // Nobody free for it: tell opted-in tradespeople for that service and district now, after the response is sent.
     if (!created.matched) after(() => alertNewWaitingJob(created.ref, link))

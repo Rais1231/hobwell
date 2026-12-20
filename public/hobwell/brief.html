@@ -35,6 +35,8 @@
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
+    <script src="/hobwell/quote-jobs.js"></script>
+    <script src="/hobwell/standard-briefs.js"></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
     <link rel="canonical" href="https://hobwell.co.uk/brief">
@@ -152,6 +154,18 @@
             </span>
             <span id="save-indicator">Private draft · saved in this tab</span>
           </div>
+        </div>
+      </section>
+
+      <section id="starters" aria-labelledby="starters-title" hidden="" class="mb-6 flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 sm:p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="starters-title" class="text-base font-normal tracking-tight">Start from a common job</h2>
+          <p class="text-sm text-[#5E6A5B]">Typical UK prices. Checked professionals quote the real price.</p>
+        </div>
+        <div id="starters-list" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="starters-more" class="text-sm text-[#5E6A5B]">More jobs</label>
+          <select id="starters-more" class="min-w-0 max-w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]"></select>
         </div>
       </section>
 
@@ -756,6 +770,52 @@
         }
       } catch { stored = false; }
 
+      // Common jobs (standard-briefs.js): a ready-written brief, with the typical UK price from the same list the
+      // quote checker uses. /brief?start=<slug> opens with one filled in.
+      const STARTERS = (window.HOBWELL_STANDARD_BRIEFS || []).map(s => {
+        const priced = (window.HOBWELL_QUOTE_JOBS || []).find(j => j[0] === s.job);
+        return { ...s, range: priced ? [priced[1], priced[2]] : Array.isArray(s.range) ? s.range : null };
+      }).filter(s => services.includes(s.service) && s.range);
+      const POPULAR = ['boiler-service', 'eicr', 'dripping-tap', 'gas-safety-check', 'consumer-unit', 'gutters-cleared', 'lock-repair', 'self-assessment'];
+      let starterApplied = false;
+      // Whether there's writing of the visitor's own to protect: anything other than the example brief, until a
+      // common job replaces it, and any edit made since.
+      let userEdited = brief.title !== 'Repair a dripping kitchen tap';
+      function applyStarter(s) {
+        Object.assign(brief, {
+          service: s.service,
+          title: s.title,
+          job: s.description,
+          scope: s.scope,
+          access: '',
+          location: '',
+          timing: 'Within a month',
+          range: s.range.slice(),
+          checks: [false, false, false],
+          agreement: `Final scope, parts, total price including VAT, and a suitable visit time. Typical UK guide for this kind of job: £${s.range[0]} – £${s.range[1]}. Please confirm any call-out or minimum charge before the visit.`
+        });
+        starterApplied = true;
+        userEdited = false;
+        // The same once-per-visit "Brief started" as a first edit, marked as coming from a common job.
+        let first = true;
+        try {
+          first = !sessionStorage.getItem('hw-brief-started');
+          sessionStorage.setItem('hw-brief-started', '1');
+        } catch {}
+        if (first) window.va?.('event', { name: 'Brief started', data: { service: s.service, from: 'common-job' } });
+        window.va?.('event', { name: 'Common job chosen', data: { job: s.slug } });
+      }
+      try {
+        const wanted = new URLSearchParams(location.search).get('start');
+        const starter = wanted && STARTERS.find(s => s.slug === wanted);
+        if (starter) {
+          applyStarter(starter);
+          const url = new URL(location.href);
+          url.searchParams.delete('start');
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      } catch {}
+
       // Match fees by estimated job total. Keep in step with the fee table on the business page.
       const MATCH_FEES = [
         { upTo: 300, fee: 9 },
@@ -885,10 +945,11 @@
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id }),
+            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id }),
           });
           const data = await res.json().catch(() => ({}));
-          if (res.ok) { referral = null; try { sessionStorage.removeItem(REFERRAL_KEY); } catch {} }
+          const askedFor = requestedTrade?.name || 'The business you asked for';
+          if (res.ok) { referral = null; requestedTrade = null; try { sessionStorage.removeItem(REFERRAL_KEY); sessionStorage.removeItem(REQUEST_KEY); } catch {} }
           if (!res.ok) {
             const [message, field] = SUBMIT_ERRORS[data.error] || ['That didn’t send. Please try again.', null];
             $('submit-status').textContent = message;
@@ -897,9 +958,11 @@
           }
           const mediaNote = await uploadMedia(data.ref);
           $('submitted-ref').textContent = data.ref;
-          $('submitted-sent').textContent = data.matched
-            ? `Done. It’s gone to ${data.matched === 1 ? 'one checked professional' : data.matched + ' checked professionals'} nearby.`
-            : 'Done. It’s saved with your reference.';
+          $('submitted-sent').textContent = data.direct === 'sent'
+            ? `Done. It’s gone to ${askedFor}. If they can’t quote within two days, we’ll also ask up to two other checked professionals nearby and email you.`
+            : `${data.direct === 'not-qualified' ? `${askedFor} can’t take this job through Hobwell just now (it may be outside their area or trade). ` : ''}${data.matched
+              ? `Done. It’s gone to ${data.matched === 1 ? 'one checked professional' : data.matched + ' checked professionals'} nearby.`
+              : 'Done. It’s saved with your reference.'}`;
           $('submitted-unmatched').hidden = data.matched > 0;
           // Nobody covers it yet: the customer can invite a business they already know. Only the trade and the
           // postcode district go in the link, never who they are or what they wrote.
@@ -1176,6 +1239,8 @@
       // sent the customer here. Start a fresh brief for the suggested trade, unless they're already writing one in
       // this tab, say who passed it on, and send the referrer with the brief.
       const REFERRAL_KEY = 'hobwell:referred-by';
+      const REQUEST_KEY = 'hobwell:requested-trade';
+      let requestedTrade = null;
       let referral = null;
       let startFresh = false;
       try {
@@ -1198,7 +1263,32 @@
           if (service && services.includes(service) && !sessionStorage.getItem(key)) brief.service = service;
         }
       } catch {}
-      if (referral) {
+      // "Ask this business for a quote" (/brief?for=<public id>, from its Hobwell record): the brief goes to that
+      // business first. Kept for this tab until the brief is sent.
+      try {
+        const params = new URLSearchParams(location.search);
+        const wanted = params.get('for');
+        if (wanted && /^hw_[A-Za-z0-9_-]{16}$/.test(wanted)) {
+          requestedTrade = { id: wanted };
+          sessionStorage.setItem(REQUEST_KEY, JSON.stringify(requestedTrade));
+          params.delete('for');
+          params.delete('service');
+          history.replaceState(null, '', location.pathname + (params.toString() ? `?${params}` : '') + location.hash);
+        } else {
+          requestedTrade = JSON.parse(sessionStorage.getItem(REQUEST_KEY) || 'null');
+        }
+      } catch {}
+      if (requestedTrade) {
+        fetch('/api/pass/' + encodeURIComponent(requestedTrade.id)).then(r => (r.ok ? r.json() : null)).then(who => {
+          if (!who) { requestedTrade = null; try { sessionStorage.removeItem(REQUEST_KEY); } catch {} return; }
+          requestedTrade.name = who.name;
+          $('referral-note').querySelector('span').textContent = `This job goes to ${who.name} first. If they can’t quote within two days, Hobwell asks up to two other checked professionals nearby. Your contact details stay private until you choose a quote.`;
+          $('referral-note').hidden = false;
+          icons();
+        }).catch(() => {});
+      }
+
+      if (referral && !requestedTrade) {
         fetch('/api/pass/' + encodeURIComponent(referral.id)).then(r => (r.ok ? r.json() : null)).then(who => {
           if (!who) { referral = null; try { sessionStorage.removeItem(REFERRAL_KEY); } catch {} return; }
           $('referral-note').querySelector('span').textContent = `${who.name} couldn’t take this job on, so they’ve passed it to Hobwell. Describe what you need and we’ll find checked local professionals who can.`;
@@ -1208,10 +1298,49 @@
       }
 
       $('year').textContent = new Date().getFullYear();
+      // The "Start from a common job" row: popular jobs as chips, the rest in a list.
+      if (STARTERS.length) {
+        const label = s => `${s.title} · £${s.range[0].toLocaleString('en-GB')}–£${s.range[1].toLocaleString('en-GB')}`;
+        const popular = POPULAR.map(slug => STARTERS.find(s => s.slug === slug)).filter(Boolean);
+        $('starters-list').innerHTML = popular.map(s => `<button type="button" data-starter="${s.slug}" class="rounded-full border border-[#DDE2D5] px-3.5 py-2 text-left text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${label(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</button>`).join('');
+        const rest = STARTERS.filter(s => !POPULAR.includes(s.slug));
+        const more = $('starters-more');
+        more.add(new Option('Choose a job…', ''));
+        services.forEach(service => {
+          const jobs = rest.filter(s => s.service === service);
+          if (!jobs.length) return;
+          const group = document.createElement('optgroup');
+          group.label = service;
+          jobs.forEach(s => group.appendChild(new Option(label(s), s.slug)));
+          more.appendChild(group);
+        });
+        const choose = slug => {
+          const s = STARTERS.find(x => x.slug === slug);
+          if (!s) return;
+          if (userEdited && !confirm('Replace what you’ve written so far with this job? You can edit everything afterwards.')) return;
+          applyStarter(s);
+          render();
+          save();
+          notify('Filled in. Add your postcode, then check the details and send.');
+          $('brief-view').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
+        };
+        $('starters-list').addEventListener('click', event => {
+          const button = event.target.closest('[data-starter]');
+          if (button) choose(button.dataset.starter);
+        });
+        more.addEventListener('change', () => {
+          if (more.value) choose(more.value);
+          more.value = '';
+        });
+        $('edit-form').addEventListener('input', () => { userEdited = true; });
+        $('starters').hidden = false;
+      }
+
       render();
       save();
       icons();
       if (startFresh) setTimeout(() => openEditor(document.querySelector('[data-edit]')), 300);
+      if (starterApplied && !startFresh) notify('Filled in. Add your postcode, then check the details and send.');
 
       if ('IntersectionObserver' in window) {
         let order = 0;

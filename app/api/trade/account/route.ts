@@ -5,6 +5,7 @@ import { sendRegistration, validEventId } from '@/lib/meta-capi'
 import { creditBalance } from '@/lib/fee-credits'
 import { liveMode } from '@/lib/match-fees'
 import { passedOnCount, referrerFor } from '@/lib/pass-on'
+import { profileSlugFor } from '@/lib/profile-slug'
 import { db } from '@/lib/db'
 import { tradeAccount } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
@@ -42,7 +43,9 @@ export async function GET(req: Request) {
   // Limited companies get the badge by company number, with a PNG for email signatures. Sole traders keep /r/<id>/badge.
   const badge = trade?.companyNumber ? { svg: `${origin}/badge/${trade.companyNumber}.svg`, png: `${origin}/badge/${trade.companyNumber}.png` } : { svg: `${origin}/r/${id}/badge`, png: null }
   // The "Pass this job on" link uses the same public ID; the count is all the business ever sees of those jobs.
-  return json({ ...view(row), record: { id, url: `${origin}/r/${id}`, listed: Boolean(trade), badge }, passOn: { url: `${origin}/pass/${id}`, active: Boolean(await referrerFor(id).catch(() => null)), passedOn: await passedOnCount(userId), creditPence: await creditBalance(userId, liveMode()) } })
+  // Listed businesses get the readable /p/ address to share; it's fixed once given out (lib/profile-slug.ts).
+  const slug = trade ? await profileSlugFor(userId).catch(() => null) : null
+  return json({ ...view(row), record: { id, url: slug ? `${origin}/p/${slug}` : `${origin}/r/${id}`, listed: Boolean(trade), badge }, passOn: { url: `${origin}/pass/${id}`, active: Boolean(await referrerFor(id).catch(() => null)), passedOn: await passedOnCount(userId), creditPence: await creditBalance(userId, liveMode()) } })
 }
 
 /** Turns the signed-in account into a trade account. Safe to call twice; the first details are kept. */

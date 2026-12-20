@@ -10,6 +10,7 @@ import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { curatedTowns } from '@/lib/check/coverage'
+import { commonJobsHtml } from '@/lib/standard-briefs'
 import { unmatchedDemand, type Demand } from '@/lib/recruitment'
 import { shareImage } from '@/lib/share-cards'
 import { CURATED_TOWNS, TOWN_TRADES, TOWNS, pricesFor, townBySlug, type Town, type TownTrade } from '@/lib/towns'
@@ -231,9 +232,10 @@ const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`
 
 /** /accountants and /web-developers: the town page layout, UK-wide, for small businesses and sole traders. */
 export async function nationalServicePage(s: NationalService, origin: string) {
-  const [template, listed] = await Promise.all([
+  const [template, listed, commonJobs] = await Promise.all([
     loadTemplate('town'),
     listedOrNone(openTrades().then(all => all.filter(t => t.services.includes(s.service)).sort((a, b) => b.trackRecord.wentAhead - a.trackRecord.wentAhead || a.businessName.localeCompare(b.businessName)).slice(0, 9))),
+    commonJobsHtml(s.service).catch(() => ''),
   ])
   const path = `/${s.slug}`
   const plural = s.plural.toLowerCase()
@@ -277,6 +279,7 @@ export async function nationalServicePage(s: NationalService, origin: string) {
           <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="py-3 font-normal">Work</th><th scope="col" class="py-3 text-right font-normal">Typical price</th></tr></thead>
           <tbody>${priceRows}</tbody>
         </table>
+        ${commonJobs}
       </section>
 
       <section aria-labelledby="listed-title" class="border-t border-[#DDE2D5] py-10">
@@ -578,12 +581,13 @@ async function localCompaniesSection(location: Location, trade: TownTrade) {
 }
 
 export async function tradeLocationPage(location: Location, trade: TownTrade, origin: string) {
-  const [template, all, activity, demand, companiesSection] = await Promise.all([
+  const [template, all, activity, demand, companiesSection, commonJobs] = await Promise.all([
     loadTemplate('town'),
     allListed(),
     activityOrEmpty(trade.service, location),
     unmatchedDemand().catch(() => [] as Demand[]),
     localCompaniesSection(location, trade).catch(() => ''),
+    commonJobsHtml(trade.service).catch(() => ''),
   ])
   const listed = listedIn(all, location, trade.service).sort((a, b) => b.trackRecord.wentAhead - a.trackRecord.wentAhead || a.businessName.localeCompare(b.businessName))
   const waiting = demand.filter(d => d.service === trade.service && covers(location, d.outward)).reduce((sum, d) => sum + d.count, 0)
@@ -656,6 +660,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
           <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="py-3 font-normal">Job</th><th scope="col" class="py-3 text-right font-normal">Typical UK price</th></tr></thead>
           <tbody>${priceRows}</tbody>
         </table>
+        ${commonJobs}
       </section>
 
       <section aria-labelledby="listed-title" class="border-t border-[#DDE2D5] py-10">
@@ -700,7 +705,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
 
 /** /<trade>: every place with a page for this trade, counties first with their towns, then cities. */
 export async function tradeIndexPage(trade: TownTrade, origin: string) {
-  const [template, all] = await Promise.all([loadTemplate('town'), allListed()])
+  const [template, all, commonJobs] = await Promise.all([loadTemplate('town'), allListed(), commonJobsHtml(trade.service, 'Or start from a common job').catch(() => '')])
   const path = `/${trade.slug}`
   const offering = all.filter(t => t.services.includes(trade.service))
   const count = (l: Location) => listedIn(offering, l).length
@@ -727,6 +732,7 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
         <h1 class="mt-4 max-w-xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Checked ${escapeHtml(trade.plural.toLowerCase())} near you</h1>
         <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(trade.intro)} Describe the job and add your postcode. Hobwell sends it to up to three checked ${escapeHtml(trade.plural.toLowerCase())} who cover it, wherever you are.</p>
         ${briefForm({ postcode: 'HP13', area: '' }, tradeBrief(trade))}
+        ${commonJobs}
       </section>
 
       <section aria-labelledby="regions-title" class="py-10">

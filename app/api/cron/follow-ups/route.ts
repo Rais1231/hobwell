@@ -5,7 +5,7 @@ import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { checkCompanies } from '@/lib/company-watch'
 import { deleteOldMedia } from '@/lib/job-media'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
-import { retryUnmatched, sendFollowUps } from '@/lib/matching'
+import { expandDirectRequests, retryUnmatched, sendFollowUps } from '@/lib/matching'
 import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
 
 // Called daily by Vercel Cron, which sends "Authorization: Bearer <CRON_SECRET>". Refuses everything without the secret.
@@ -22,6 +22,11 @@ export async function GET(req: Request) {
   const companies = await checkCompanies(link)
   const result = await sendFollowUps(link)
   const rematched = await retryUnmatched(link)
+  // Briefs sent to one business by name, whose two days of first refusal are over without a quote.
+  const directExpanded = await expandDirectRequests(link).catch(error => {
+    console.warn('[cron] direct request expansion failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
   const renewals = await syncCredentialReminders()
   const checkins = await sendDueReminders(link)
   // After rematching, so only jobs still waiting are counted.
@@ -38,5 +43,5 @@ export async function GET(req: Request) {
     console.warn('[cron] demand recheck failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, mediaDeleted, demandRemoved }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
 }

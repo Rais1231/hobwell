@@ -69,6 +69,8 @@ export const tradeAccount = pgTable('trade_account', {
   companyCheckedAt: timestamp('company_checked_at', { withTimezone: true }),
   // Opt-in: list this business in the public open-standard feed (/api/open/v1/trades).
   openDirectory: boolean('open_directory').notNull().default(false),
+  /** The readable /p/<slug> address, fixed the first time it's given out so printed links keep working. */
+  profileSlug: text('profile_slug').unique(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
@@ -117,6 +119,10 @@ export const jobBrief = pgTable('job_brief', {
   referredBy: text('referred_by'),
   /** The customer said this is putting right someone else's work, so businesses know before they quote. */
   remedial: boolean('remedial').notNull().default(false),
+  // "Ask this business for a quote" (lib/matching.ts): the business the customer chose gets first refusal until
+  // exclusiveUntil; after that, or if it declines, the daily job sends the brief to others too.
+  requestedTradeId: text('requested_trade_id'),
+  exclusiveUntil: timestamp('exclusive_until', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
