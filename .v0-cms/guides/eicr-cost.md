@@ -39,6 +39,8 @@ An Electrical Installation Condition Report (EICR) is a full safety check of you
 - How long the power will be off
 - When you'll get the written report
 
+Landlord? See when your EICR, gas safety check and EPC are next due with the [landlord safety dates calculator](/tools/landlord-compliance).
+
 ## Before you agree
 
 Be wary of anyone who offers a very cheap EICR and then a long list of expensive repairs. Ask for the report before agreeing any work, and get a second quote for big remedial jobs.

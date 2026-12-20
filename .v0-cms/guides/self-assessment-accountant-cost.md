@@ -51,6 +51,8 @@ The online return for the 2025 to 2026 tax year is due by **11:59pm on 31 Januar
 - What they need from you, and by when, to meet 31 January
 - What extra work would cost, such as an HMRC enquiry
 
+Self-employed or a landlord? Check whether [Making Tax Digital applies to you](/tools/mtd-check), and when your quarterly updates start.
+
 ## Before you agree
 
 Anyone can call themselves an accountant. Look for membership of a professional body such as the ICAEW, ACCA, CIMA, AAT or the Chartered Institute of Taxation, and for professional indemnity insurance. You can [check the firm's company record free](/check) before you send any personal information.

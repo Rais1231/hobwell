@@ -1,6 +1,7 @@
 import 'server-only'
 import { getProfile } from '@/lib/check/companies-house'
 import type { OpenTrade } from '@/lib/open-standard'
+import { workRecords } from '@/lib/signoffs'
 
 // The live accountability badge a business puts on its website, quotes and email signature. Only businesses
 // listed on Hobwell (opted in, ID and insurance checked) have one, so the badge always means something.
@@ -10,6 +11,7 @@ import type { OpenTrade } from '@/lib/open-standard'
 //   - "ID & insurance checked": Hobwell's own checks against the official sources.
 //   - Jobs: jobs chosen through Hobwell that went ahead, and jobs arranged directly that the customer confirmed
 //     were done, through quote links or sign-off records (both from lib/open-standard.ts, last 12 months).
+//   - Promises kept: published records the customer signed off as done as promised, or put right.
 
 /** `track` is null until the business has jobs to show; the checks are always in the badge's heading. */
 export type BadgeFacts = { name: string; company: string | null; track: string | null; label: string }
@@ -35,7 +37,12 @@ export async function badgeFacts(trade: OpenTrade): Promise<BadgeFacts> {
     }
   }
   const { wentAhead, direct } = trade.trackRecord
-  const jobs = [wentAhead ? `${wentAhead} job${wentAhead === 1 ? '' : 's'} went ahead` : null, direct ? `${direct} signed off by customers` : null].filter(Boolean)
+  // Published, customer-signed records done as promised or put right (the same records its public page lists).
+  const kept = (await workRecords({ recordId: trade.id, limit: 50 }).catch(() => [])).filter(r => r.outcome === 'kept' || r.outcome === 'resolved').length
+  const jobs = [
+    wentAhead ? `${wentAhead} job${wentAhead === 1 ? '' : 's'} went ahead` : null,
+    kept ? `${kept} promise${kept === 1 ? '' : 's'} kept` : direct ? `${direct} signed off by customers` : null,
+  ].filter(Boolean)
   const track = jobs.length ? jobs.join(' · ') : null
   return { name: trade.businessName, company, track, label: [`${trade.businessName}: ID and insurance checked by Hobwell`, company, track].filter(Boolean).join('. ') }
 }

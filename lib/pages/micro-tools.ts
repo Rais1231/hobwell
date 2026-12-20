@@ -21,6 +21,9 @@ export function header(eyebrow: string, title: string, intro: string) {
 }
 
 const others: Record<string, { href: string; title: string; text: string }> = {
+  'quote-analyser': { href: '/tools/quote-analyser', title: 'Quote and contract checker', text: 'Paste a quote and see what’s missing before you sign: VAT, payment terms, guarantees, certificates.' },
+  'landlord-compliance': { href: '/tools/landlord-compliance', title: 'Landlord safety dates', text: 'When your gas safety check, EICR and EPC are next due in England, with calendar reminders.' },
+  'mtd-check': { href: '/tools/mtd-check', title: 'Making Tax Digital checker', text: 'When MTD for Income Tax starts for you, and your quarterly deadlines.' },
   'building-regs': { href: '/tools/building-regs', title: 'Building Regulations checker', text: 'Whether a home job needs approval, a Gas Safe engineer or a registered electrician.' },
   'late-payment-interest': { href: '/tools/late-payment-interest', title: 'Late payment interest calculator', text: 'The statutory interest and fixed compensation you can claim when a business pays you late.' },
   'listed-building-check': { href: '/tools/listed-building-check', title: 'Listed building & conservation area checker', text: 'Check your postcode against the official registers, and what it means for work on your home.' },

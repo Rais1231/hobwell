@@ -44,6 +44,8 @@ They give you a gas safety record (often called a CP12) listing each appliance a
 - **Booking with a service.** Doing the safety check and an [annual boiler service](/guides/boiler-service-cost) together is often cheaper than two visits.
 - **Faults.** Anything unsafe is priced separately. The engineer may need to turn off an appliance that's dangerous.
 
+Work out when your gas safety check, EICR and EPC are next due with the [landlord safety dates calculator](/tools/landlord-compliance), and add them to your calendar.
+
 ## Before you book
 
 - Check the engineer's Gas Safe ID card covers the appliances in the property.
