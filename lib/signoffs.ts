@@ -247,7 +247,11 @@ export async function requestSignoff(body: Record<string, unknown> | null, link:
   const [s] = await db.select().from(jobSignoff).where(eq(jobSignoff.id, id)).limit(1)
   if (!s) return fail('not-found')
   if (s.signedAt) return fail('already-signed')
-  if (s.lockedAt && s.customerEmail && s.customerEmail !== email) return fail('locked-by-another')
+  // The first address to ask for a link holds the customer slot, so a later request (from anyone who has the record's
+  // ID) can't replace the real customer and their link. A mistyped address is fixed by the business withdrawing the
+  // record and sending a new one.
+  const taken = s.lockedAt ? 'locked-by-another' : 'claimed-by-another'
+  if (s.customerEmail && s.customerEmail !== email) return fail(taken)
   const owner = await ownerOf(s.tradeUserId)
   // A business can't lock or sign off its own work, including from an alias of its own address.
   if (owner && sameOwner(owner.email, email)) return fail('own-email')
@@ -255,9 +259,9 @@ export async function requestSignoff(body: Record<string, unknown> | null, link:
   const [updated] = await db
     .update(jobSignoff)
     .set({ customerEmail: email, customerToken: token, tokenSentAt: new Date() })
-    .where(and(eq(jobSignoff.id, id), isNull(jobSignoff.signedAt), s.lockedAt ? eq(jobSignoff.customerEmail, email) : isNull(jobSignoff.lockedAt)))
+    .where(and(eq(jobSignoff.id, id), isNull(jobSignoff.signedAt), s.customerEmail ? eq(jobSignoff.customerEmail, email) : isNull(jobSignoff.customerEmail)))
     .returning({ id: jobSignoff.id })
-  if (!updated) return fail('locked-by-another')
+  if (!updated) return fail(taken)
   const business = await businessViewFor(s.tradeUserId)
   const purpose = s.completedOn ? 'sign-off' : 'lock'
   await sendEmail({ to: email, ...signoffConfirmEmail({ businessName: business?.name ?? 'The business', title: s.title, completedOn: s.completedOn, purpose }, link(`/lock/${id}?t=${token}`), link) })
