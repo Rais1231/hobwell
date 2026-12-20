@@ -115,6 +115,8 @@ export const jobBrief = pgTable('job_brief', {
   followupSentAt: timestamp('followup_sent_at', { withTimezone: true }),
   // The tradesperson who passed this job on with their /pass/<id> link (lib/pass-on.ts), if any.
   referredBy: text('referred_by'),
+  /** The customer said this is putting right someone else's work, so businesses know before they quote. */
+  remedial: boolean('remedial').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
@@ -339,6 +341,11 @@ export const jobSignoff = pgTable('job_signoff', {
   putRightAt: timestamp('put_right_at', { withTimezone: true }),
   // Every problem reported and every fix, in order, so the trail keeps its history when a problem comes back.
   events: jsonb('events').$type<{ type: 'problem' | 'put-right'; at: string }[]>().notNull().default([]),
+  /** Optional, from the business when it marks the work finished: shown on the signed receipt. */
+  parts: text('parts'),
+  /** The latest signed receipt (compact JWS, lib/receipts.ts), reissued after sign-off and each problem or fix. */
+  receipt: text('receipt'),
+  receiptAt: timestamp('receipt_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

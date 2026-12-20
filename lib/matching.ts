@@ -78,6 +78,7 @@ export type BriefInput = {
   address: string
   phone: string
   range: [number, number] | null
+  remedial: boolean
 }
 
 export function parseBrief(body: Record<string, unknown>): Result<BriefInput> {
@@ -98,7 +99,7 @@ export function parseBrief(body: Record<string, unknown>): Result<BriefInput> {
   }
   return {
     ok: true,
-    value: { service, title, job, scope: clean(body.scope, 2000), access: clean(body.access, 1000), timing: clean(body.timing, 60), location, address: clean(body.address, 200), phone, range },
+    value: { service, title, job, scope: clean(body.scope, 2000), access: clean(body.access, 1000), timing: clean(body.timing, 60), location, address: clean(body.address, 200), phone, range, remedial: body.remedial === true },
   }
 }
 
@@ -204,6 +205,7 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
         rangeLow: input.range?.[0] ?? null,
         rangeHigh: input.range?.[1] ?? null,
         requirements,
+        remedial: input.remedial,
       })
       .onConflictDoNothing()
       .returning()
@@ -294,6 +296,7 @@ export async function tradeJobs(tradeUserId: string, { all = false }: { all?: bo
       scope: brief.scope ? redactContacts(brief.scope).text : null,
       access: brief.access ? redactContacts(brief.access).text : null,
       timing: brief.timing,
+      remedial: brief.remedial,
       area: publicArea(brief),
       range: brief.rangeLow && brief.rangeHigh ? [brief.rangeLow, brief.rangeHigh] : null,
       requirements: brief.requirements.map(type => CREDENTIALS[type as CredentialType]?.short ?? type),

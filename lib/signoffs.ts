@@ -7,6 +7,7 @@ import { sendEmail } from '@/lib/email'
 import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffReplyEmail, signoffSignedEmail } from '@/lib/email-templates'
 import { after } from 'next/server'
 import { pingIndexNow } from '@/lib/indexnow'
+import { issueReceipt } from '@/lib/receipts'
 import { sameOwner } from '@/lib/mailbox'
 import { openTrades, publicIdFor } from '@/lib/open-standard'
 import { businessViewFor } from '@/lib/shared-quotes'
@@ -180,7 +181,8 @@ export async function updateSignoff(userId: string, id: string, body: Record<str
     const fresh = s.lockedAt && s.customerEmail ? newToken() : null
     const [done] = await db
       .update(jobSignoff)
-      .set({ completedOn: isoDay(new Date()), ...(fresh ? { customerToken: fresh, tokenSentAt: new Date() } : {}) })
+      // Parts or materials used, optional: shown on the signed receipt, so no personal details.
+      .set({ completedOn: isoDay(new Date()), parts: partsText(body?.parts), ...(fresh ? { customerToken: fresh, tokenSentAt: new Date() } : {}) })
       .where(and(mine, isNull(jobSignoff.completedOn)))
       .returning({ id: jobSignoff.id })
     // The customer locked this scope, so they've asked to hear from us about it: send their sign-off link.
@@ -198,6 +200,7 @@ export async function updateSignoff(userId: string, id: string, body: Record<str
       .set({ putRightAt: new Date(), events: appendEvent('put-right') })
       .where(and(mine, isNotNull(jobSignoff.problemAt), isNull(jobSignoff.putRightAt)))
       .returning({ id: jobSignoff.id })
+    if (done) refreshReceipt(id)
     if (done && s.customerEmail && s.customerToken) {
       const business = await businessViewFor(userId)
       await sendEmail({ to: s.customerEmail, ...signoffPutRightEmail({ businessName: business?.name ?? 'The business', title: s.title }, link(`/lock/${id}?t=${s.customerToken}`), link) })
@@ -319,8 +322,19 @@ export async function signOff(token: string, body: Record<string, unknown> | nul
   if (!done) return fail('expired')
   const owner = await ownerOf(s.tradeUserId)
   if (owner) await sendEmail({ to: owner.email, ...signoffSignedEmail(owner, { title: s.title, promiseKept: body.promiseKept }, link) })
+  refreshReceipt(done.id)
   if (body.publish === true) announceRecord(s.tradeUserId)
   return { ok: true, id: done.id }
+}
+
+/** Issues or reissues the job's signed receipt (lib/receipts.ts) after the response, from its current state. */
+function refreshReceipt(id: string) {
+  after(() => issueReceipt(id).then(() => undefined))
+}
+
+const partsText = (value: unknown) => {
+  const text = clean(value, 300).replace(/\s+/g, ' ')
+  return text && !PERSONAL_DETAILS.some(re => re.test(text)) ? text : null
 }
 
 /**
@@ -360,6 +374,7 @@ export async function reportProblem(body: Record<string, unknown> | null, link: 
   if (!until || until < isoDay(new Date())) return fail('out-of-warranty')
   if (s.problemAt && !s.putRightAt) return fail('already-open')
   await db.update(jobSignoff).set({ problemAt: new Date(), problemNote: note, putRightAt: null, events: appendEvent('problem') }).where(eq(jobSignoff.id, s.id))
+  refreshReceipt(s.id)
   const owner = await ownerOf(s.tradeUserId)
   if (owner) await sendEmail({ to: owner.email, ...signoffProblemEmail(owner, { title: s.title, note, customerEmail: s.customerEmail ?? '' }, link) })
   return { ok: true }

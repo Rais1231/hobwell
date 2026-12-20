@@ -123,6 +123,14 @@ export async function signoffPage(v: SignoffView, origin: string, token: string 
             <h2 id="trail-title" class="text-lg font-normal tracking-tight">The record</h2>
             ${trail(v)}
             <p class="text-sm text-[#5E6A5B]">Dates are recorded by Hobwell when each step happens and can’t be edited. The customer confirms from their own email address, which is never shown.</p>
+            ${
+              v.signedAt
+                ? `<div class="flex flex-col gap-2 rounded-xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]">
+              <p>This job has a signed receipt anyone can check, without the price or anything personal. Stick a copy inside the fuse box or boiler cupboard, so whoever lives here next knows who did it.</p>
+              <div class="flex flex-wrap gap-3 text-sm"><a href="/receipt/${encodeURIComponent(v.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the signed receipt</a><a href="/receipt/${encodeURIComponent(v.id)}/sticker" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Print a sticker</a></div>
+            </div>`
+                : ''
+            }
           </section>
         </article>
         ${checks(v)}

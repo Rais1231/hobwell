@@ -34,6 +34,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/open', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/jobs-waiting', priority: 0.6, changeFrequency: 'daily' },
   { path: '/research', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/developers', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/research/trade-closures', priority: 0.7, changeFrequency: 'daily' },
   { path: '/experiences', priority: 0.5, changeFrequency: 'monthly' },
 ]
