@@ -80,7 +80,8 @@ function calculator() {
             const set = (id, text) => { document.getElementById(id).lastChild.textContent = text; };
             const update = () => {
               const leads = Math.round(num('leads', 1000));
-              const won = Math.min(Math.round(num('won', 1000)), leads);
+              const typedWon = Math.round(num('won', 1000));
+              const won = Math.min(typedWon, leads);
               const cost = num('cost', 500);
               const monthly = num('monthly', 2000);
               const fee = FEES[form.elements.band.value] / 100;
@@ -93,7 +94,16 @@ function calculator() {
               document.getElementById('out-fee').textContent = won + ' × £' + fee + ' match fee';
               set('out-wasted', wasted ? wasted + (wasted === 1 ? ' lead' : ' leads') + ' went nowhere this month. You paid ' + gbp(wasted * cost) + ' for ' + (wasted === 1 ? 'it.' : 'them.') : 'Every lead turned into a job this month.');
               const saving = now - hobwell;
-              document.getElementById('out-saving').textContent = saving > 0 ? 'That’s ' + gbp(saving) + ' a month, or ' + gbp(saving * 12) + ' a year, you’d keep.' : '';
+              const capped = typedWon > leads ? 'You can’t win more jobs than the leads you pay for, so this counts ' + won + '. ' : '';
+              // Said plainly when Hobwell would cost more, so the comparison stays fair.
+              const verdict = saving > 0
+                ? 'That’s ' + gbp(saving) + ' a month, or ' + gbp(saving * 12) + ' a year, you’d keep.'
+                : !won
+                  ? ''
+                  : saving === 0
+                    ? 'At these numbers, both cost the same.'
+                    : 'At these numbers, paying for leads costs ' + gbp(-saving) + ' a month less. Hobwell saves most when many leads don’t turn into work.';
+              document.getElementById('out-saving').textContent = capped + verdict;
             };
             form.addEventListener('input', update);
             form.addEventListener('submit', event => event.preventDefault());

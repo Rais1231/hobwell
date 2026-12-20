@@ -143,7 +143,8 @@ export function briefForm(place: BriefPlace, trade: BriefFor | null) {
               form.addEventListener('submit', event => {
                 event.preventDefault();
                 const text = job.value.trim();
-                const code = postcode.value.trim().toUpperCase().replace(/\\s+/g, ' ');
+                // "HP135AB" becomes "HP13 5AB", so the district is always the part before the space.
+                const code = postcode.value.trim().toUpperCase().replace(/\\s+/g, ' ').replace(/^([A-Z]{1,2}\\d[A-Z\\d]?)(\\d[A-Z]{2})$/, '$1 $2');
                 if (text.length < 10) return show('Tell us a little more about the job, at least 10 characters.', job);
                 if (!pattern.test(code)) return show('Enter your postcode or the first part of it, for example ' + config.hint + '.', postcode);
                 const district = code.split(' ')[0];
@@ -618,15 +619,18 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
   const note = (l: Location) => (count(l) ? `<span class="text-xs text-[#5E6A5B]">${plural(count(l), 'listed', 'listed')}</span>` : '')
   const counties = LOCATIONS.filter(l => l.kind === 'county')
   const cities = LOCATIONS.filter(l => l.kind === 'city')
+  // Each row is one link the full width of the row, so it's an easy tap on a phone.
+  const row = (l: Location) =>
+    `<li class="border-t border-[#DDE2D5]"><a href="${path}/${l.slug}" class="group flex min-h-11 items-center justify-between gap-3 py-2 text-[15px] text-[#244B3D]"><span class="underline decoration-[#929E73] underline-offset-4 group-hover:text-[#263E34]">${escapeHtml(l.name)}</span>${note(l)}</a></li>`
   const countyBlocks = counties.map(c => {
     const towns = c.children.map(slug => locationBySlug(slug)).filter((l): l is Location => Boolean(l))
     return `
           <li class="border-t border-[#263E34] pt-4">
-            <a href="${path}/${c.slug}" class="flex items-baseline justify-between gap-3 text-lg text-[#263E34] hover:text-[#244B3D]"><span>${escapeHtml(trade.plural)} in ${escapeHtml(c.name)}</span>${note(c)}</a>
-            <ul class="mt-3 flex flex-col">${towns.map(t => `<li class="flex items-baseline justify-between gap-3 border-t border-[#DDE2D5] py-2"><a href="${path}/${t.slug}" class="${link} text-[15px]">${escapeHtml(t.name)}</a>${note(t)}</li>`).join('')}</ul>
+            <a href="${path}/${c.slug}" class="flex min-h-11 items-center justify-between gap-3 text-lg text-[#263E34] hover:text-[#244B3D]"><span>${escapeHtml(trade.plural)} in ${escapeHtml(c.name)}</span>${note(c)}</a>
+            <ul class="mt-2 flex flex-col">${towns.map(row).join('')}</ul>
           </li>`
   }).join('')
-  const cityItems = cities.map(c => `<li class="flex items-baseline justify-between gap-3 border-t border-[#DDE2D5] py-2"><a href="${path}/${c.slug}" class="${link} text-[15px]">${escapeHtml(c.name)}</a>${note(c)}</li>`).join('')
+  const cityItems = cities.map(row).join('')
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: trade.plural }])}

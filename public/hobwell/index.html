@@ -1003,7 +1003,8 @@
         form.addEventListener('submit', event => {
           event.preventDefault();
           const job = jobField.value.trim();
-          const postcode = postcodeField.value.trim().toUpperCase().replace(/\s+/g, ' ');
+          // "HP135AB" becomes "HP13 5AB": the inward part is always the last three characters.
+          const postcode = postcodeField.value.trim().toUpperCase().replace(/\s+/g, ' ').replace(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/, '$1 $2');
           if (job.length < 10) return showError('Tell us a little more about the job, at least 10 characters.', jobField);
           if (!postcodePattern.test(postcode)) return showError('Enter a UK postcode or the first part of one, for example HP13, SW1A or M1.', postcodeField);
           const letters = postcode.match(/^[A-Z]{1,2}/)?.[0] || '';

@@ -29,8 +29,11 @@ export function tradeIndexRoute(slug: string) {
 export function tradeLocationRoute(slug: string) {
   const trade = known(townTradeBySlug(slug), `trade "${slug}"`)
   return async (req: Request, { params }: { params: Promise<{ location: string }> }) => {
-    const location = locationBySlug((await params).location)
+    const slug = (await params).location
+    const location = locationBySlug(slug)
     if (!location) return Response.redirect(new URL(`/${trade.slug}`, siteOrigin(req)), 307)
+    // One address per page: /plumbers/READING goes to /plumbers/reading.
+    if (slug !== location.slug) return Response.redirect(new URL(`/${trade.slug}/${location.slug}`, siteOrigin(req)), 308)
     return htmlResponse(await tradeLocationPage(location, trade, siteOrigin(req)))
   }
 }
