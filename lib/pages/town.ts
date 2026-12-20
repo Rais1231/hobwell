@@ -46,7 +46,7 @@ export const breadcrumbLd = (origin: string, items: { name: string; path: string
 export type BriefFor = { singular: string; briefTrade: string; example: string; range: [number, number] | null }
 
 /** Where a page's brief comes from: the postcode shown as an example and the place name the brief page shows. */
-const townPlace = (town: Town) => ({ postcode: (town.districts[1] ?? town.districts[0])?.code ?? 'HP13', area: town.name })
+const townPlace = (town: Town): BriefPlace => ({ postcode: (town.districts[1] ?? town.districts[0])?.code ?? 'HP13', area: town.name, districts: districtCodes(town) })
 
 const tradeBrief = (trade: TownTrade): BriefFor => {
   const prices = pricesFor(trade.group)
@@ -100,11 +100,18 @@ const townHubLd = (origin: string, town: Town, path: string) => ({
 })
 
 /** The quick brief form. It hands the job to the brief page the same way the homepage does. */
-export function briefForm(place: { postcode: string; area: string }, trade: BriefFor | null) {
+/**
+ * Where a job box sits. `area` names the brief's location only when the typed postcode is inside the place
+ * (its `districts`, or whole `postcodeAreas` for cities), so a Marlow postcode typed on the Reading page isn't
+ * labelled "Reading". Leave both empty on pages with no single place.
+ */
+export type BriefPlace = { postcode: string; area: string; districts?: readonly string[]; postcodeAreas?: readonly string[] }
+
+export function briefForm(place: BriefPlace, trade: BriefFor | null) {
   // Short enough to fit the box on every screen; the label gives screen readers the fuller wording.
   const placeholder = 'What needs doing?'
   const label = trade ? `What does your ${trade.singular} need to do?` : placeholder
-  const config = { trade: trade?.briefTrade ?? '', range: trade?.range ?? null, example: trade?.example ?? '', area: place.area, hint: place.postcode }
+  const config = { trade: trade?.briefTrade ?? '', range: trade?.range ?? null, example: trade?.example ?? '', area: place.area, districts: place.districts ?? [], postcodeAreas: place.postcodeAreas ?? [], hint: place.postcode }
   return `
           <form id="town-brief" novalidate class="mt-6 w-full max-w-lg rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
             <div class="flex items-center gap-2 pl-3">
@@ -138,8 +145,10 @@ export function briefForm(place: { postcode: string; area: string }, trade: Brie
                 const code = postcode.value.trim().toUpperCase().replace(/\\s+/g, ' ');
                 if (text.length < 10) return show('Tell us a little more about the job, at least 10 characters.', job);
                 if (!pattern.test(code)) return show('Enter your postcode or the first part of it, for example ' + config.hint + '.', postcode);
+                const district = code.split(' ')[0];
+                const inPlace = config.districts.includes(district) || config.postcodeAreas.includes((district.match(/^[A-Z]+/) || [''])[0]);
                 try {
-                  sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({ job: text, postcode: code, trade: config.trade || 'Not specified', range: config.range, area: config.area, createdAt: Date.now() }));
+                  sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({ job: text, postcode: code, trade: config.trade || 'Not specified', range: config.range, area: inPlace ? config.area : '', createdAt: Date.now() }));
                   sessionStorage.removeItem('hobwell-brief-draft-v1');
                   sessionStorage.removeItem('hobwell-review-brief-v1');
                 } catch {}
@@ -374,9 +383,11 @@ const pill = 'inline-flex items-center rounded-full border border-[#DDE2D5] bg-[
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /** The example postcode in the job box: a real district in the place. */
-const locationPlace = (location: Location) => ({
+const locationPlace = (location: Location): BriefPlace => ({
   postcode: (location.districts[1] ?? location.districts[0])?.code ?? `${location.postcodeAreas[0] ?? 'HP'}1`,
   area: location.name,
+  districts: location.districts.map(d => d.code),
+  postcodeAreas: location.postcodeAreas,
 })
 
 const faqHtml = (faqs: string[][]) =>
