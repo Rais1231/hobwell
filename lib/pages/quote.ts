@@ -122,6 +122,7 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
             <p class="mt-1 text-3xl font-normal tabular-nums tracking-tight text-[#FFFFFF]">${pounds(quote.pricePence)}</p>
             <p class="mt-2 text-sm">${quote.includesVat ? 'Including VAT, if they charge it' : 'Plus VAT'} · valid until ${escapeHtml(longDate(quote.validUntil) ?? '')}</p>
           </div>
+          <a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>
           ${details}
           <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">${actions(quote, mode, origin)}
             <p id="quote-status" role="status" class="text-sm text-[#5E6A5B]"></p>
