@@ -75,7 +75,7 @@ export async function neighbourPage(v: NeighbourView, origin: string) {
           const data = JSON.parse(document.getElementById('n-data').textContent);
           const status = document.getElementById('n-status');
           const value = id => document.getElementById(id).value.trim();
-          const ERRORS = { 'other-area': 'This visit is only for postcodes in ' + data.area + '.', 'bad-postcode': 'Enter your full postcode, like ' + data.area + ' 1AB.', 'bad-email': 'Enter a valid email address.', 'bad-name': 'Enter your name.', 'bad-phone': 'Check your phone number.', 'own-email': 'That’s the business’s own email.', passed: 'This visit has already happened.', full: 'This visit isn’t taking more requests.', 'rate-limited': 'Too many requests just now. Please try again later.' };
+          const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', 'other-area': 'This visit is only for postcodes in ' + data.area + '.', 'bad-postcode': 'Enter your full postcode, like ' + data.area + ' 1AB.', 'bad-email': 'Enter a valid email address.', 'bad-name': 'Enter your name.', 'bad-phone': 'Check your phone number.', 'own-email': 'That’s the business’s own email.', passed: 'This visit has already happened.', full: 'This visit isn’t taking more requests.', 'rate-limited': 'Too many requests just now. Please try again later.' };
           form.addEventListener('submit', async event => {
             event.preventDefault();
             const postcode = value('n-postcode').toUpperCase();
