@@ -7,6 +7,7 @@ import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { unmatchedDemand, type Demand } from '@/lib/recruitment'
+import { shareImage } from '@/lib/share-cards'
 import { TOWN_TRADES, TOWNS, pricesFor, townBySlug, type Town, type TownTrade } from '@/lib/towns'
 
 // Local landing pages for search, built from real Hobwell data:
@@ -600,6 +601,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       description: `Find checked ${tradeName} in ${location.name}. ${trade.intro} Typical prices, what we check, and up to three local quotes with no booking fees.`,
       url: `${origin}${path}`,
       noindex: !isIndexable(location, listed.length),
+      image: shareImage(origin, 'trade', trade.slug, location.slug),
       jsonLd: [
         breadcrumbLd(origin, crumbs.map(c => ({ name: c.name, path: c.path }))),
         locationServiceLd(origin, location, trade, path),
@@ -659,6 +661,7 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
       title: `${trade.plural} near you: checked local quotes — Hobwell`,
       description: `Find checked ${trade.plural.toLowerCase()} by county, town and city. ${trade.intro} Up to three local quotes, free to post.`,
       url: `${origin}${path}`,
+      image: shareImage(origin, 'trade', trade.slug),
       jsonLd: [breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: trade.plural, path }])],
     },
     body,

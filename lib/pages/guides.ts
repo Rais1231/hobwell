@@ -5,6 +5,7 @@ import { publishedGuides } from '@/lib/cms'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
+import { shareImage } from '@/lib/share-cards'
 
 // /guides/<slug>: cost guides and homeowner checklists, written in the CMS (.v0-cms/guides). Each one carries a quote
 // box that starts a brief for the right Hobwell service, so a reader comparing prices can get real quotes in one step.
@@ -149,6 +150,7 @@ export async function guidePage(slug: string, origin: string) {
       title: `${d.title} — Hobwell`,
       description: d.description ?? d.title,
       url: `${origin}${path}`,
+      image: shareImage(origin, 'guide', guide.slug),
       jsonLd: [
         breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }, { name: d.title, path }]),
         {
