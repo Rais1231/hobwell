@@ -121,6 +121,17 @@ export const jobBrief = pgTable('job_brief', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// Photos and short videos a customer added to their brief, in the private Blob store (lib/job-media.ts). Only the
+// customer and the professionals matched to the brief can see them, and they're deleted after a few months.
+export const briefMedia = pgTable('brief_media', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  briefId: integer('brief_id').notNull(),
+  pathname: text('pathname').notNull().unique(),
+  contentType: text('content_type').notNull(),
+  size: integer('size').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // One row per tradesperson a brief was sent to, carrying their quote and what happened next.
 export const briefMatch = pgTable(
   'brief_match',

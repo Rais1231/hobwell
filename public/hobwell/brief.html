@@ -279,6 +279,13 @@
               <a href="/business#fees" class="mt-2 inline-flex items-center gap-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See all fees <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>
             </div>
 
+            <div class="mt-5 flex flex-col gap-2">
+              <label for="media-files" class="text-sm text-[#263E34]">Photos or a short video <span class="text-[#5E6A5B]">(optional)</span></label>
+              <input id="media-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" class="w-full rounded-xl border border-dashed border-[#929E73] bg-[#FFFFFF] px-4 py-3 text-sm text-[#5E6A5B] file:mr-3 file:rounded-full file:border-0 file:bg-[#F0F3E9] file:px-3 file:py-1.5 file:text-sm file:text-[#244B3D]" aria-describedby="media-help">
+              <p id="media-help" class="text-sm leading-relaxed text-[#5E6A5B]">Up to 6 photos or videos (50 MB each), so professionals can price more accurately. They’re only shown to the professionals matched to this job and deleted after four months. Avoid filming people or paperwork. Quotes may still need a quick check on arrival.</p>
+              <p id="media-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+            </div>
+
             <label class="mt-5 flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-[#5E6A5B]">
               <input id="remedial" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
               <span>This is putting right work someone else did. <span class="text-[#5E6A5B]">Professionals will see that before they quote, so they know to look at what was done.</span></span>
@@ -800,6 +807,50 @@
         'bad-service': ['Please choose a service, using Edit details.', null],
         'rate-limited': ['You’ve sent a few briefs today. Please try again tomorrow, or contact us.', null],
       };
+      // Photos and videos: checked here for a quick answer, and again on the server, which has the final say.
+      const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'video/mp4', 'video/quicktime', 'video/webm'];
+      const MEDIA_MAX = 6;
+      const MEDIA_BYTES = 50 * 1024 * 1024;
+      const chosenMedia = () => [...($('media-files').files || [])];
+      $('media-files').addEventListener('change', () => {
+        const files = chosenMedia();
+        const bad = files.filter(f => !MEDIA_TYPES.includes(f.type) || f.size > MEDIA_BYTES);
+        $('media-status').textContent = files.length > MEDIA_MAX
+          ? `Please choose up to ${MEDIA_MAX} files.`
+          : bad.length
+            ? `${bad.map(f => f.name).join(', ')}: use a photo or MP4/MOV/WebM video under 50 MB.`
+            : files.length ? `${files.length} file${files.length === 1 ? '' : 's'} ready to add.` : '';
+      });
+      let uploader = null;
+      const loadUploader = () => (uploader ??= new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '/hobwell/vendor/blob-upload.js';
+        s.onload = () => resolve(window.hobwellUpload);
+        s.onerror = reject;
+        document.head.appendChild(s);
+      }));
+      const safeName = name => (name.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/^[._]+/, '').slice(0, 80) || 'file');
+      // Returns a short note for the confirmation message, or '' when nothing was chosen.
+      async function uploadMedia(ref) {
+        const files = chosenMedia().filter(f => MEDIA_TYPES.includes(f.type) && f.size <= MEDIA_BYTES).slice(0, MEDIA_MAX);
+        if (!files.length) return '';
+        let done = 0;
+        try {
+          const put = await loadUploader();
+          for (const [i, file] of files.entries()) {
+            $('submit-label').textContent = `Adding ${i + 1} of ${files.length}…`;
+            try {
+              const blob = await put(`briefs/${ref}/${safeName(file.name)}`, file, pct => { $('submit-label').textContent = `Adding ${i + 1} of ${files.length}… ${Math.round(pct)}%`; });
+              const res = await fetch('/api/briefs/media', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pathname: blob.pathname }) });
+              if (res.ok) done++;
+            } catch {}
+          }
+        } catch {}
+        $('media-files').value = '';
+        $('media-status').textContent = '';
+        return done === files.length ? `${done} photo${done === 1 ? '' : 's'} or video${done === 1 ? '' : 's'} added.` : `${done} of ${files.length} files were added; the rest didn’t upload.`;
+      }
+
       $('submit-button').addEventListener('click', async () => {
         if (!(await signedIn)) {
           location.href = '/sign-in?next=' + encodeURIComponent('/brief');
@@ -835,6 +886,7 @@
             if (field) $(field).focus();
             return;
           }
+          const mediaNote = await uploadMedia(data.ref);
           $('submitted-ref').textContent = data.ref;
           $('submitted-sent').textContent = data.matched
             ? `Done. It’s gone to ${data.matched === 1 ? 'one checked professional' : data.matched + ' checked professionals'} nearby.`
@@ -842,7 +894,7 @@
           $('submitted-unmatched').hidden = data.matched > 0;
           $('submitted-unmatched').textContent = 'No one verified for this kind of work covers your area just yet. Your brief is saved, the Hobwell team has been told, and we’ll email you as soon as someone suitable can quote.';
           $('submitted-support').hidden = !$('support-optin').checked;
-          $('submit-status').textContent = 'You’ll see quotes before anything is booked.';
+          $('submit-status').textContent = ['You’ll see quotes before anything is booked.', mediaNote].filter(Boolean).join(' ');
           showSubmitted(true);
           // Vercel Web Analytics: a virtual page view counts briefs on every plan, and the custom event adds detail
           // on Pro. Only the trade, postcode district and whether anyone matched: never names, contact details or the job.

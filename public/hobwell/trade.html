@@ -1156,6 +1156,7 @@
             <h3 class="mt-2 text-balance text-base font-normal">${esc(job.title)}</h3>
             <p class="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-[#263E34]">${esc(job.job)}</p>
             ${facts.length ? `<dl class="mt-3 grid gap-2 text-sm sm:grid-cols-2">${facts.map(([k, v]) => `<div><dt class="text-[#5E6A5B]">${esc(k)}</dt><dd class="whitespace-pre-line text-[#263E34]">${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+            ${job.media && job.media.length ? `<div class="mt-4"><p class="text-sm text-[#5E6A5B]">From the customer (${job.media.length})</p><ul class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">${job.media.map((m, i) => `<li class="overflow-hidden rounded-xl border border-[#DDE2D5] bg-[#F0F3E9]">${m.type === 'video' ? `<video src="${esc(m.url)}" controls preload="metadata" playsinline class="aspect-video w-full bg-[#1B3B30]" aria-label="Customer video ${i + 1}"></video>` : `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="Customer photo ${i + 1} of the job" loading="lazy" class="aspect-video w-full object-cover"></a>`}</li>`).join('')}</ul></div>` : ''}
             ${job.requirements.length ? `<p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-[#5E6A5B]">Needs: ${job.requirements.map(r => `<span class="rounded-full border border-[#DDE2D5] px-2.5 py-0.5 text-xs text-[#244B3D]">${esc(r)}</span>`).join('')}</p>` : ''}
             ${quoteForm}${sentQuote}${approve}${customer}
           </li>`;
