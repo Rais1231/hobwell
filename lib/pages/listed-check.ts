@@ -70,7 +70,14 @@ export function listedCheckBody() {
                 rows.push(d.conservationAreas.length
                   ? row('landmark', 'In a conservation area: ' + d.conservationAreas.map(c => esc(c.name)).join(', '), 'Some changes that normally don’t need planning permission do here, such as cladding, dormer windows, satellite dishes facing the road, and demolishing a building or wall. Trees are protected too: tell the council six weeks before cutting or felling.' + ext(d.conservationAreas[0].url, 'Council details'), YES)
                   : row('landmark', 'No conservation area found for this postcode', 'It isn’t inside one on the official map. Some councils haven’t published theirs yet, so check your council’s website if you’re planning changes to the outside of your home.', NO));
-                if (d.article4.length) rows.push(row('file-warning', 'Article 4 direction: ' + d.article4.map(a => esc(a.name)).join(', '), 'Your council has removed some permitted development rights here, so work that’s usually allowed, such as replacing windows or doors, building a porch or paving the front garden, may need planning permission. Check which rights it covers before you start.' + ext(d.article4[0].url, 'What it covers'), WARN));
+                // Article 4 directions differ: many cover turning homes into shared houses (HMOs), some cover home
+                // improvements, others things like industrial land. Only say what we know from the direction's name.
+                for (const a of d.article4) {
+                  const hmo = /\\bHMO\\b|multiple occupation|\\bC4\\b/i.test(a.name);
+                  rows.push(row('file-warning', 'Article 4 direction: ' + esc(a.name), hmo
+                    ? 'Turning a family home into a shared house (an HMO) needs planning permission here. Ordinary home improvements aren’t affected by this direction.' + ext(a.url, 'Council details')
+                    : 'Your council has removed some permitted development rights in this area. What it covers varies: it can be home improvements such as windows, doors or porches, or something else entirely, such as a change of use. Check what this one covers before you start.' + ext(a.url, 'What it covers'), WARN));
+                }
                 $('heritage-rows').innerHTML = rows.join('');
 
                 const mine = d.listed.filter(b => matches(b.name, house));
