@@ -81,6 +81,8 @@ function result(c: QuoteCheck, origin: string) {
         <script>
           (() => {
             const data = JSON.parse(document.getElementById('qc-data').textContent);
+            // Vercel Web Analytics: a result page was viewed. Never the price or job details.
+            window.va?.('event', { name: 'Quote check run', data: { where: 'quote-check' } });
             const copy = document.getElementById('qc-copy');
             copy.addEventListener('click', async () => {
               await navigator.clipboard?.writeText(data.url).catch(() => {});

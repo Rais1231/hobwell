@@ -430,6 +430,14 @@
               </li>
             </ol>
             <p id="submitted-unmatched" hidden="" class="mt-5 rounded-2xl bg-[#FAF0DF] p-4 text-[15px] leading-relaxed text-[#5C4A2E]"></p>
+            <div id="invite-box" hidden="" class="mt-4 flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 sm:p-5">
+              <p class="text-[15px] leading-relaxed text-[#263E34]"><span class="font-medium">Have a business in mind?</span> Send them this link. If they join and pass Hobwell’s ID and insurance checks within two weeks, your job goes to them too. We never contact businesses on your behalf.</p>
+              <div class="flex flex-wrap gap-2">
+                <a id="invite-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="message-circle" class="h-4 w-4"></i>Send on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+                <a id="invite-email" href="mailto:" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="mail" class="h-4 w-4"></i>Email it</a>
+                <button type="button" id="invite-copy" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4"></i><span>Copy link</span></button>
+              </div>
+            </div>
           </div>
           <aside class="flex flex-col gap-8 lg:pt-8">
             <div class="rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
@@ -528,9 +536,10 @@
             <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
           </a>
         </div>
-        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <a href="/about" class="transition hover:text-[#244B3D]">About</a>
           <a href="/open" class="transition hover:text-[#244B3D]">In the open</a>
+          <a href="/check/companies" class="transition hover:text-[#244B3D]">Companies A–Z</a>
           <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
           <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
           <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
@@ -892,6 +901,22 @@
             ? `Done. It’s gone to ${data.matched === 1 ? 'one checked professional' : data.matched + ' checked professionals'} nearby.`
             : 'Done. It’s saved with your reference.';
           $('submitted-unmatched').hidden = data.matched > 0;
+          // Nobody covers it yet: the customer can invite a business they already know. Only the trade and the
+          // postcode district go in the link, never who they are or what they wrote.
+          $('invite-box').hidden = data.matched > 0;
+          if (!data.matched) {
+            const area = (String(brief.location || '').toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/) || [''])[0];
+            const invite = `${location.origin}/business?invite=1&service=${encodeURIComponent(brief.service || '')}${area ? `&area=${encodeURIComponent(area)}` : ''}#join`;
+            const message = `Hi, I’ve posted a ${String(brief.service || 'home').toLowerCase()} job on Hobwell${area ? ` (${area})` : ''} and I’d like you to quote. It’s free to join, with no lead fees: ${invite}`;
+            $('invite-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(message);
+            $('invite-email').href = 'mailto:?subject=' + encodeURIComponent('Could you quote for my job?') + '&body=' + encodeURIComponent(message);
+            $('invite-copy').onclick = async () => {
+              await navigator.clipboard?.writeText(invite).catch(() => {});
+              $('invite-copy').lastChild.textContent = 'Copied';
+              setTimeout(() => { $('invite-copy').lastChild.textContent = 'Copy link'; }, 1500);
+            };
+            window.va?.('event', { name: 'Invite shown', data: { service: String(brief.service || '').slice(0, 60) } });
+          }
           $('submitted-unmatched').textContent = 'No one verified for this kind of work covers your area just yet. Your brief is saved, the Hobwell team has been told, and we’ll email you as soon as someone suitable can quote.';
           $('submitted-support').hidden = !$('support-optin').checked;
           $('submit-status').textContent = ['You’ll see quotes before anything is booked.', mediaNote].filter(Boolean).join(' ');
@@ -1009,6 +1034,14 @@
         opener?.focus();
       });
       $('edit-form').addEventListener('input', event => event.target.setCustomValidity?.(''));
+      // Vercel Web Analytics: "Brief started" once per visit, on the first edit. Only the trade, never the text.
+      $('edit-form').addEventListener('input', () => {
+        try {
+          if (sessionStorage.getItem('hw-brief-started')) return;
+          sessionStorage.setItem('hw-brief-started', '1');
+        } catch {}
+        window.va?.('event', { name: 'Brief started', data: { service: String(brief.service || '').slice(0, 60) } });
+      }, { once: true });
       $('edit-form').addEventListener('submit', event => {
         event.preventDefault();
         if (!$('field-title').value.trim()) {

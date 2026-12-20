@@ -100,6 +100,7 @@ const nextConfig = {
     '/tools/listed-building-check': ['./public/hobwell/town.html'],
     '/tools/late-payment-interest': ['./public/hobwell/town.html'],
     '/research': ['./public/hobwell/town.html'],
+    '/check/companies': ['./public/hobwell/town.html'],
     '/research/trade-closures': ['./public/hobwell/town.html'],
     '/research/home-repair-prices': ['./public/hobwell/town.html'],
     '/research/new-company-survival': ['./public/hobwell/town.html'],
