@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { normaliseNumber } from '@/lib/check/companies-house'
 import { companyContextHtml } from '@/lib/check/company-context'
+import { placeForDistrict, tradesForSic } from '@/lib/check/local-links'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
 import { buildReport, type Report } from '@/lib/check/report'
 import { workRecordsHtml } from '@/lib/pages/work-records'
@@ -90,14 +91,20 @@ function render(html: string, origin: string, r: PublicReport) {
   // In the HTML itself, so search engines read it without running the page's script.
   if (r.contextHtml) out = out.replace('<section id="compare"', () => `${r.contextHtml}\n          <section id="compare"`)
 
+  // Home > Check a business > Plumbers in High Wycombe (or the town alone) > the company, from register facts only.
+  const place = placeForDistrict(r.outward)
+  const trade = tradesForSic(r.sic)[0]
+  const local = place && trade ? { name: `${trade.plural} in ${place.name}`, item: `${origin}/${trade.slug}/${place.slug}` } : place?.kind === 'town' ? { name: place.name, item: `${origin}/${place.slug}` } : null
+  const crumbs = [
+    { name: 'Home', item: `${origin}/` },
+    { name: 'Check a business', item: `${origin}/check` },
+    ...(local ? [local] : []),
+    { name, item: url },
+  ]
   const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-      { '@type': 'ListItem', position: 2, name: 'Check a business', item: `${origin}/check` },
-      { '@type': 'ListItem', position: 3, name, item: url },
-    ],
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
   }
   out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`)
 
