@@ -521,6 +521,55 @@ export function staffDemandEmail(demand: { service: string; outward: string; cou
   })
 }
 
+const reminderDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+// Where each reminder sends people to book. EPC assessors aren't a Hobwell service, so that goes to the official register.
+const REMINDER_ACTION: Record<string, { label: string; path?: string; href?: string }> = {
+  gas: { label: 'Get quotes for a gas safety check', path: '/brief?start=gas-safety-check' },
+  eicr: { label: 'Get quotes for an EICR', path: '/brief?start=eicr' },
+  epc: { label: 'Find an EPC assessor on GOV.UK', href: 'https://www.gov.uk/get-new-energy-certificate' },
+  mtd: { label: 'Get quotes from checked accountants', path: '/brief?start=self-assessment' },
+}
+
+/** Double opt-in for date reminders (lib/reminders.ts). */
+export function dateReminderConfirmEmail(reminders: { label: string; dueOn: string; remindOn: string }[], confirmUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Confirm your Hobwell reminders',
+    preheader: `${reminders.length} reminder${reminders.length === 1 ? '' : 's'}, starting ${reminderDay(reminders[0].remindOn)}.`,
+    eyebrow: 'Date reminders',
+    heading: 'One click to turn on your reminders.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: 'Someone, hopefully you, asked Hobwell to email this address before these dates:' },
+      ...reminders.map(r => ({ type: 'note' as const, text: `${r.label}: due ${reminderDay(r.dueOn)}. We’ll remind you on ${reminderDay(r.remindOn)}.` })),
+      { type: 'button', label: 'Turn on reminders', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'note', text: 'Each reminder is sent once. If you didn’t ask for this, ignore this email and nothing will be sent. The link works for 7 days.' },
+    ],
+    reason: 'You’re getting this because this address was entered on hobwell.co.uk.',
+    siteUrl: link('/'),
+  })
+}
+
+/** The reminder itself, with a one-tap way to book and a one-click unsubscribe. */
+export function dateReminderEmail(reminder: { kind: string; label: string; dueOn: string }, link: (path: string) => string, unsubscribePath: string): RenderedEmail {
+  const action = REMINDER_ACTION[reminder.kind]
+  const href = action?.href ?? link(action?.path ?? '/brief')
+  return layout({
+    subject: `Reminder: ${reminder.label} due ${reminderDay(reminder.dueOn)}`,
+    preheader: `Book it in good time: it’s due on ${reminderDay(reminder.dueOn)}.`,
+    eyebrow: 'Date reminder',
+    heading: `${reminder.label} is due on ${reminderDay(reminder.dueOn)}.`,
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: reminder.kind === 'mtd' ? 'Make sure your digital records are up to date and the update is sent through your software before the deadline.' : 'Book it now to get a date that suits you before it’s due. Remember to give your tenants a copy within 28 days.' },
+      { type: 'button', label: action?.label ?? 'Get quotes', href },
+      { type: 'link-line', text: 'Stop these reminders:', label: 'unsubscribe', href: link(unsubscribePath) },
+    ],
+    reason: 'You’re getting this because you asked Hobwell for date reminders. Each reminder is sent once.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the Hobwell team: a visitor's suggestion for the quote analyser's rules (public/hobwell/quote-rules.js). */
 export function staffQuoteFeedbackEmail(feedback: { fired: string[]; note: string }, link: (path: string) => string): RenderedEmail {
   return layout({

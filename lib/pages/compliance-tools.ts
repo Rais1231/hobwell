@@ -9,6 +9,41 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 const field = 'w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-3 text-[15px] outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
 const resultBox = 'flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7'
 
+// "Email me before each date" (lib/reminders.ts). `payload` is a JS expression giving the tool's own inputs; the
+// server works out every date again from them.
+function reminderForm(tool: 'landlord' | 'mtd', payload: string) {
+  return `
+          <form id="rm-form" class="flex flex-col gap-2 rounded-xl bg-[#F0F3E9] p-4" novalidate>
+            <label for="rm-email" class="text-sm text-[#263E34]">Email me before each date</label>
+            <div class="flex flex-col gap-2 sm:flex-row">
+              <input id="rm-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" class="${field} sm:flex-1">
+              <button type="submit" class="${button}">${icon('bell', 16)}Remind me</button>
+            </div>
+            <p id="rm-status" role="status" class="text-sm text-[#5E6A5B]">We’ll send a confirmation first. Each reminder is sent once, with a one-click unsubscribe.</p>
+          </form>
+          <script>
+            (() => {
+              const form = document.getElementById('rm-form');
+              form.addEventListener('submit', async event => {
+                event.preventDefault();
+                const status = document.getElementById('rm-status');
+                const email = document.getElementById('rm-email').value.trim();
+                if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) { status.textContent = 'Enter your email address.'; return; }
+                status.textContent = 'Sending…';
+                try {
+                  const res = await fetch('/api/date-reminders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool: '${tool}', email, ...(${payload}) }) });
+                  const data = await res.json().catch(() => ({}));
+                  status.textContent = res.ok ? 'Check your inbox and click the link to turn on ' + data.count + ' reminder' + (data.count === 1 ? '' : 's') + '.'
+                    : data.error === 'nothing-upcoming' ? 'There are no upcoming dates to remind you about.'
+                    : data.error === 'too-many' ? 'That address already has the most reminders we send. Unsubscribe from some first.'
+                    : data.error === 'rate-limited' ? 'Too many requests. Please try again later.' : 'That didn’t work. Please try again.';
+                  if (res.ok) window.va?.('event', { name: 'Reminders requested', data: { tool: '${tool}', count: data.count } });
+                } catch { status.textContent = 'That didn’t work. Please try again.'; }
+              });
+            })();
+          </script>`
+}
+
 // ---------- Making Tax Digital ----------
 
 export function mtdBody() {
@@ -44,6 +79,7 @@ export function mtdBody() {
             <a href="/brief?start=self-assessment" class="${button}">${icon('users', 16)}Get quotes from checked accountants</a>
             <a href="/guides/self-assessment-accountant-cost" class="${quiet}">What accountants charge</a>
           </div>
+          <div id="mtd-remind" hidden="">${reminderForm('mtd', '{ startYear: window.__mtdStartYear }')}</div>
         </section>
 
         <aside class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
@@ -98,6 +134,8 @@ export function mtdBody() {
                 $('mtd-summary').textContent = 'Your ' + cohort.taxYear + ' income of ' + money(cohort.income) + ' is over the ' + money(cohort.threshold) + ' threshold. ' + (started ? 'You should be keeping digital records and sending quarterly updates with compatible software.' : 'Before then, choose compatible software and start keeping digital records.') + (y === 2026 ? ' HMRC has said it won’t give penalty points for late quarterly updates in 2026 to 2027.' : '');
                 $('mtd-rows').innerHTML = dates.map(([label, value]) => row(label, value)).join('');
               }
+              window.__mtdStartYear = cohort ? cohort.year : null;
+              $('mtd-remind').hidden = !cohort;
               $('mtd-result').hidden = false;
               $('mtd-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
               window.va?.('event', { name: 'MTD checked', data: { applies: Boolean(cohort), from: cohort ? cohort.year : null } });
@@ -136,6 +174,7 @@ export function landlordBody() {
             <a href="/brief?start=gas-safety-check" class="${quiet}">Get quotes: gas safety check</a>
             <a href="/brief?start=eicr" class="${quiet}">Get quotes: EICR</a>
           </div>
+          ${reminderForm('landlord', "{ gas: document.getElementById('ll-nogas').checked ? '' : document.getElementById('ll-gas').value, eicr: document.getElementById('ll-eicr').value, eicrNext: document.getElementById('ll-eicr-next').value, epc: document.getElementById('ll-epc').value }")}
         </section>
 
         <section aria-labelledby="ll-rules-title" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
