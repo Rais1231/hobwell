@@ -386,16 +386,18 @@
             });
             if (response.ok) {
               if (signUp && isTrade()) {
+                // One ID for the browser Pixel event and the server copy, so Meta counts the sign-up once.
+                const conversionId = 'reg-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
                 const created = await fetch('/api/trade/account', {
                   method: 'POST',
                   credentials: 'same-origin',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ businessName: business, tradeType }),
+                  body: JSON.stringify({ businessName: business, tradeType, conversionId }),
                 }).catch(() => null);
                 if (created && created.ok) {
                   try { sessionStorage.setItem('hobwell:kind', 'trade'); } catch {}
                   // Held for this visit and sent from the next page if the visitor accepted cookies (site-nav.js).
-                  window.hobwellConversion?.('CompleteRegistration', { content_name: 'Trade account' }, { defer: true });
+                  window.hobwellConversion?.('CompleteRegistration', { content_name: 'Trade account' }, { defer: true, id: conversionId });
                   location.href = next === '/account' ? '/trade' : next;
                   return;
                 }
