@@ -215,3 +215,120 @@
   // Installable app: the service worker (/sw.js) keeps the site's look on the phone and shows an offline page.
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 })();
+
+// Meta Pixel, only with consent. UK rules (PECR and UK GDPR) need a clear yes before advertising cookies are set, so:
+//   - nothing loads from Meta until the visitor presses Accept, and Reject is just as easy (and deletes Meta's cookies)
+//   - a browser's Global Privacy Control signal counts as no
+//   - it only runs on hobwell.co.uk, on public marketing pages with no query string beyond ad tags. Private pages
+//     (quote links, sign-offs, accounts, briefs) carry access in their address, and the pixel sends the address to Meta.
+//   - without META_PIXEL_ID set (see /api/public-config), there's no banner and no pixel at all
+// Pages report a finished sign-up with window.hobwellConversion('CompleteRegistration'). It's held for this visit and
+// sent once the pixel is running, so a redirect straight after sign-up can't lose it.
+(() => {
+  const CHOICE_KEY = 'hobwell:marketing-cookies';
+  const PENDING_KEY = 'hobwell:pending-conversions';
+  const ID_KEY = 'hobwell:pixel-id';
+  const PUBLIC_PAGES = /^\/(?:|join|business|no-lead-fees|sign-up|sign-in|trade$|tools|guides|jobs-waiting|about|experiences|open|quote-check|plumbers|electricians|heating-engineers|handymen|gardeners|accountants|web-developers|high-wycombe|marlow|beaconsfield|amersham|maidenhead|reading|slough|oxford|aylesbury)(?:\/|$)/;
+
+  const read = (store, key) => { try { return store.getItem(key); } catch { return null; } };
+  const write = (store, key, value) => { try { value === null ? store.removeItem(key) : store.setItem(key, value); } catch {} };
+  const testing = read(localStorage, 'hobwell:pixel-test') === '1';
+  const liveSite = /(^|\.)hobwell\.co\.uk$/.test(location.hostname) || testing;
+  const adTagsOnly = [...new URLSearchParams(location.search).keys()].every(key => /^(utm_[a-z]+|fbclid|gclid)$/.test(key));
+  const allowedPage = liveSite && PUBLIC_PAGES.test(location.pathname) && adTagsOnly;
+  const choice = () => read(localStorage, CHOICE_KEY) || (navigator.globalPrivacyControl ? 'no' : null);
+
+  let pixelId = null;
+  let loaded = false;
+
+  const pending = () => { try { return JSON.parse(read(sessionStorage, PENDING_KEY) || '[]'); } catch { return []; } };
+  const savePending = list => write(sessionStorage, PENDING_KEY, list.length ? JSON.stringify(list.slice(-5)) : null);
+
+  function flush() {
+    if (!loaded) return;
+    for (const event of pending()) window.fbq('track', event.name, event.data || {}, { eventID: event.id });
+    savePending([]);
+  }
+
+  function loadPixel() {
+    if (loaded || !pixelId || !allowedPage || choice() !== 'yes') return;
+    loaded = true;
+    // Meta's standard loader.
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', pixelId);
+    window.fbq('track', 'PageView');
+    flush();
+  }
+
+  /** `defer: true` when the page is about to navigate, so the next page sends it rather than a request cut short. */
+  window.hobwellConversion = (name, data, options = {}) => {
+    if (choice() === 'no') return;
+    const id = `${name}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    savePending([...pending(), { name, data, id }]);
+    if (!options.defer) flush();
+  };
+
+  function deleteMetaCookies() {
+    const domain = location.hostname.replace(/^www\./, '');
+    for (const name of ['_fbp', '_fbc']) {
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+    }
+  }
+
+  function decide(value) {
+    write(localStorage, CHOICE_KEY, value);
+    document.getElementById('cookie-banner')?.remove();
+    if (value === 'yes') loadPixel();
+    else { savePending([]); deleteMetaCookies(); if (loaded) location.reload(); }
+  }
+
+  function showBanner() {
+    if (document.getElementById('cookie-banner')) return;
+    const banner = document.createElement('section');
+    banner.id = 'cookie-banner';
+    banner.setAttribute('aria-label', 'Cookie choice');
+    banner.style.cssText = 'position:fixed;z-index:70;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border:1px solid #DDE2D5;border-radius:16px;background:#FFFFFF;color:#263E34;box-shadow:0 12px 32px -12px rgba(38,62,52,0.35);font:inherit;font-size:14px;line-height:1.5;';
+    const button = 'flex:1 1 0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #244B3D;background:#244B3D;color:#FFFFFF;font:inherit;font-size:14px;cursor:pointer;';
+    banner.innerHTML = `
+      <p style="flex:1 1 260px;margin:0;">Can we use Meta’s advertising cookies? They show us which of our Facebook and Instagram ads bring people to Hobwell. Nothing is set unless you say yes. <a href="/privacy#cookies" style="color:#244B3D;text-decoration:underline;text-decoration-color:#929E73;text-underline-offset:4px;">Privacy</a></p>
+      <div style="display:flex;gap:8px;flex:1 1 200px;">
+        <button type="button" data-cookie-choice="yes" style="${button}">Accept</button>
+        <button type="button" data-cookie-choice="no" style="${button}">Reject</button>
+      </div>`;
+    banner.addEventListener('click', event => {
+      const picked = event.target.closest('[data-cookie-choice]');
+      if (picked) decide(picked.dataset.cookieChoice);
+    });
+    document.body.appendChild(banner);
+  }
+
+  async function configuredPixel() {
+    const cached = read(sessionStorage, ID_KEY);
+    if (cached !== null) return cached || null;
+    const id = await fetch('/api/public-config', { credentials: 'omit' }).then(r => (r.ok ? r.json() : {})).then(d => d.metaPixelId || null).catch(() => null);
+    write(sessionStorage, ID_KEY, id || '');
+    return id;
+  }
+
+  // The privacy page's "Cookie settings" button reopens the choice.
+  document.addEventListener('click', event => {
+    if (!event.target.closest('[data-cookie-settings]')) return;
+    event.preventDefault();
+    configuredPixel().then(id => {
+      if (!id) { alert('Hobwell doesn’t use any advertising cookies at the moment.'); return; }
+      pixelId = id;
+      write(localStorage, CHOICE_KEY, null);
+      showBanner();
+    });
+  });
+
+  if (!allowedPage) return;
+  configuredPixel().then(id => {
+    pixelId = id;
+    if (!pixelId) return;
+    const current = choice();
+    if (current === 'yes') loadPixel();
+    else if (current !== 'no') showBanner();
+  });
+})();
