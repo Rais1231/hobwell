@@ -138,11 +138,12 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+              // connect.facebook.net and facebook.com are the Meta Pixel, which only loads after cookie consent (site-nav.js).
+              "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://connect.facebook.net",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://vitals.vercel-insights.com",
+              "connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://vitals.vercel-insights.com https://www.facebook.com https://connect.facebook.net",
               "frame-ancestors 'self'",
               "base-uri 'self'",
               "form-action 'self'",

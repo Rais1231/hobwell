@@ -1681,6 +1681,7 @@
           try {
             const res = await fetch('/api/trade/account', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ businessName, tradeType }) });
             if (!res.ok) throw new Error('setup failed');
+            window.hobwellConversion?.('CompleteRegistration', { content_name: 'Trade account' });
             show(await res.json(), window.__hobwellUser || {});
           } catch {
             $('setup-error').textContent = 'That didn’t work. Please try again.';
