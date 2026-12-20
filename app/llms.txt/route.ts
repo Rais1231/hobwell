@@ -57,7 +57,8 @@ Key facts:
 
 ## Research
 
-- [Building trade company closures, town by town](${o}/research/trade-closures): How many building-trade limited companies opened, were dissolved and went into insolvency this year in Hobwell's towns, from the Companies House register. Updated daily, with a CSV download.${pricesLive ? `\n- [What home repairs really cost](${o}/research/home-repair-prices): What checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade.` : ''}
+- [Building trade company closures, town by town](${o}/research/trade-closures): How many building-trade limited companies opened, were dissolved and went into insolvency this year in Hobwell's towns, from the Companies House register. Updated daily, with a CSV download.
+- [How many new building companies last two years?](${o}/research/new-company-survival): Of the building-trade companies set up in those towns since 2023, how many were dissolved within two years, from Companies House.${pricesLive ? `\n- [What home repairs really cost](${o}/research/home-repair-prices): What checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade.` : ''}
 
 ## Typical UK prices for common jobs
 

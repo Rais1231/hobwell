@@ -25,7 +25,7 @@ const TRADE_SIC = TRADE_GROUPS.flatMap(g => g.sic)
 const INSOLVENT = 'liquidation,administration,receivership,voluntary-arrangement,insolvency-proceedings'
 const CACHE_MS = 24 * 60 * 60 * 1000
 
-type Hit = { company_number: string; sic_codes?: string[]; registered_office_address?: { postal_code?: string } }
+export type Hit = { company_number: string; company_status?: string; date_of_creation?: string; date_of_cessation?: string; sic_codes?: string[]; registered_office_address?: { postal_code?: string } }
 export type TownFigures = { slug: string; name: string; county: string; active: number; incorporated: number; dissolved: number; insolvent: number }
 export type GroupFigures = { label: string; active: number; incorporated: number; dissolved: number; insolvent: number }
 export type ClosuresReport = { from: string; to: string; generatedAt: string; towns: TownFigures[]; groups: GroupFigures[]; totals: Omit<TownFigures, 'slug' | 'name' | 'county'> }
@@ -35,7 +35,8 @@ let cache: { at: number; report: ClosuresReport } | null = null
 const outwardOf = (postcode?: string) => postcode?.trim().toUpperCase().split(/\s+/)[0] ?? ''
 const groupOf = (sic: string[] = []) => TRADE_GROUPS.find(g => g.sic.some(code => sic.includes(code)))?.label ?? null
 
-async function search(town: Town, params: Record<string, string>): Promise<Hit[]> {
+/** Building-trade companies matching the search, registered in one of the town's own postcode districts. */
+export async function search(town: Town, params: Record<string, string>): Promise<Hit[]> {
   const result = await advancedSearch({ sic_codes: TRADE_SIC.join(','), location: town.name, size: '5000', ...params })
   if (!result.ok) throw new Error(`Companies House search failed for ${town.name}`)
   const districts = new Set(town.districts.map(d => d.code))
@@ -43,7 +44,7 @@ async function search(town: Town, params: Record<string, string>): Promise<Hit[]
 }
 
 /** Runs async jobs a few at a time, so 36 searches don't hit the Companies House rate limit all at once. */
-async function inBatches<T>(jobs: (() => Promise<T>)[], size = 4) {
+export async function inBatches<T>(jobs: (() => Promise<T>)[], size = 4) {
   const out: T[] = []
   for (let i = 0; i < jobs.length; i += size) out.push(...(await Promise.all(jobs.slice(i, i + size).map(job => job()))))
   return out
