@@ -102,6 +102,7 @@ const nextConfig = {
     '/research': ['./public/hobwell/town.html'],
     '/research/trade-closures': ['./public/hobwell/town.html'],
     '/research/home-repair-prices': ['./public/hobwell/town.html'],
+    '/research/new-company-survival': ['./public/hobwell/town.html'],
     '/tools/company-watch': ['./public/hobwell/town.html'],
     '/tools/builder-contract': ['./public/hobwell/town.html'],
     '/join': ['./public/hobwell/town.html'],

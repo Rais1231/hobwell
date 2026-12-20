@@ -4,6 +4,7 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
 import { closureRate, type ClosuresReport } from '@/lib/research/closures'
 import { MIN_BUSINESSES, MIN_QUOTES, MIN_TRADES, type PricesReport } from '@/lib/research/prices'
+import { oneIn, pct, type SurvivalReport } from '@/lib/research/survival'
 import { shareImage } from '@/lib/share-cards'
 
 // /research: Hobwell's open data reports. Every number is computed from live data when the page renders (and cached),
@@ -14,7 +15,7 @@ const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleD
 const th = 'py-3 pr-4 text-left font-normal'
 const td = 'py-3 pr-4 tabular-nums'
 
-async function researchPage(meta: { slug: string; title: string; description: string; origin: string; noindex?: boolean; crumb: string; jsonLd?: unknown[] }, body: string) {
+async function researchPage(meta: { slug: string; title: string; description: string; origin: string; noindex?: boolean; crumb: string; jsonLd?: unknown[]; image?: string }, body: string) {
   const template = await loadTemplate('town')
   const path = meta.slug ? `/research/${meta.slug}` : '/research'
   const crumbs = [{ name: 'Home', href: '/', path: '/' }, ...(meta.slug ? [{ name: 'Research', href: '/research', path: '/research' }] : []), { name: meta.crumb, path }]
@@ -25,7 +26,7 @@ async function researchPage(meta: { slug: string; title: string; description: st
       description: meta.description,
       url: `${meta.origin}${path}`,
       noindex: meta.noindex,
-      image: shareImage(meta.origin, 'page', meta.slug ? `research-${meta.slug}` : 'research'),
+      image: meta.image ?? shareImage(meta.origin, 'page', meta.slug ? `research-${meta.slug}` : 'research'),
       jsonLd: [breadcrumbLd(meta.origin, crumbs.map(c => ({ name: c.name, path: c.path }))), ...(meta.jsonLd ?? [])],
     },
     `${breadcrumbs(crumbs)}<div class="flex flex-col gap-10 pb-12 pt-2">${body}</div>`,
@@ -182,6 +183,106 @@ export async function closuresUnavailablePage(origin: string) {
   )
 }
 
+// ---------- /research/new-company-survival ----------
+
+export async function survivalPage(r: SurvivalReport, origin: string) {
+  const t = r.totals
+  const share = pct(t.closedWithin2, t.formed)
+  const ratio = oneIn(t.closedWithin2, t.formed)
+  const cohort = `${day(r.from)} and ${day(r.to)}`
+  const towns = [...r.towns].filter(x => x.formed > 0).sort((a, b) => pct(b.closedWithin2, b.formed) - pct(a.closedWithin2, a.formed) || a.name.localeCompare(b.name))
+  const max = Math.max(...towns.map(x => pct(x.closedWithin2, x.formed)), 1)
+  const headline = `${ratio.charAt(0).toUpperCase()}${ratio.slice(1)} new building companies closed within two years`
+  const topRate = towns[0] ? pct(towns[0].closedWithin2, towns[0].formed) : 0
+  const topTowns = towns.filter(x => pct(x.closedWithin2, x.formed) === topRate).map(x => x.name)
+  const andList = (items: string[]) => items.join(', ').replace(/, ([^,]*)$/, ' and $1')
+
+  const rows = towns
+    .map(x => {
+      const rate = pct(x.closedWithin2, x.formed)
+      return `<tr class="border-b border-[#DDE2D5]">
+              <th scope="row" class="${th}"><a href="/${x.slug}" class="${link}">${escapeHtml(x.name)}</a></th>
+              <td class="${td} text-right">${n(x.formed)}</td>
+              <td class="${td} text-right">${n(x.closedWithin2)}</td>
+              <td class="${td} text-right">${n(x.stillActive)}</td>
+              <td class="${td} text-right">${n(x.insolventNow)}</td>
+              <td class="py-3"><div class="flex items-center gap-3"><span class="w-12 shrink-0 text-right tabular-nums">${rate}%</span><span aria-hidden="true" class="relative block h-2 min-w-24 flex-1 rounded-full bg-[#F0F3E9]"><span class="absolute inset-y-0 left-0 rounded-full bg-[#929E73]" style="width:${Math.max(2, Math.round((rate / max) * 100))}%"></span></span></div></td>
+            </tr>`
+    })
+    .join('')
+
+  const body = `
+        ${header('Hobwell research · Companies House data', headline, `Of the ${n(t.formed)} building-trade limited companies set up in ${r.towns.length} towns between ${escapeHtml(cohort)}, ${n(t.closedWithin2)} (${share}%) were dissolved within two years of being formed. Updated daily from the public register.`)}
+
+        <section aria-label="Key figures" class="flex flex-col gap-6">
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#DDE2D5] lg:grid-cols-4">
+            ${(
+              [
+                ['Set up', n(t.formed)],
+                ['Closed within 2 years', `${n(t.closedWithin2)} (${share}%)`],
+                ['Still trading today', `${n(t.stillActive)} (${pct(t.stillActive, t.formed)}%)`],
+                ['In insolvency now', n(t.insolventNow)],
+              ] as const
+            )
+              .map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5E6A5B]">${escapeHtml(label)}</dt><dd class="text-2xl font-normal tabular-nums tracking-tight text-[#263E34] sm:text-3xl">${escapeHtml(value)}</dd></div>`)
+              .join('')}
+          </dl>
+          <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#263E34]">
+            <p>${escapeHtml(`${ratio.charAt(0).toUpperCase()}${ratio.slice(1)} of the building-trade companies formed in these towns since the start of 2023 had already been dissolved by their second birthday.`)}${topTowns.length ? ` ${escapeHtml(andList(topTowns))} had the highest share (${topRate}%).` : ''}</p>
+            <p>For homeowners, the lesson is about deposits: a young company can be gone before the job, or its guarantee, is finished. Ask how long a business has been trading, pay deposits by card where you can, and check the company before you pay.</p>
+          </div>
+          <p><a href="/check" class="${button}">${icon('search', 16)}Check a company free</a></p>
+        </section>
+
+        <section aria-labelledby="stowns-title" class="flex flex-col gap-4">
+          <h2 id="stowns-title" class="text-xl font-normal tracking-tight">By town</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[40rem] text-[15px]">
+              <caption class="sr-only">Building-trade companies formed ${escapeHtml(cohort)} by town, highest share closed within two years first</caption>
+              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">Town</th><th scope="col" class="${th} text-right">Set up</th><th scope="col" class="${th} text-right">Closed within 2 years</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">Insolvency now</th><th scope="col" class="${th}">Share closed within 2 years</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="smethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
+          <h2 id="smethod-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
+          <p><span class="text-[#263E34]">Which companies:</span> building-trade limited companies (SIC 41201–41202 and 43110–43999) incorporated between ${escapeHtml(cohort)}, with a registered office in one of each town’s postcode districts. Only companies that have had a full two years are counted, so the newest ones can’t flatter the figure.</p>
+          <p><span class="text-[#263E34]">“Closed within two years”</span> means the register shows the company dissolved within 730 days of being formed. Most dissolutions are voluntary, and some of these companies will never have traded at all, so this isn’t a count of businesses that went bust. Insolvency (liquidation, administration and similar) is counted separately.</p>
+          <p><span class="text-[#263E34]">Small towns, small numbers:</span> where only a few dozen companies were set up, a handful more or fewer closures moves the share a lot, so compare the larger towns with more confidence.</p>
+          <p><span class="text-[#263E34]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Sole traders and partnerships aren’t on the register.</p>
+        </section>
+
+        ${useThisData('new-company-survival', null)}`
+
+  return researchPage(
+    {
+      slug: 'new-company-survival',
+      crumb: 'New company survival',
+      title: `${headline} (${r.to.slice(0, 4)} data) — Hobwell research`,
+      description: `${share}% of building-trade companies set up in ${r.towns.length} towns since 2023 were dissolved within two years, town by town, from Companies House data. What it means for your deposit.`,
+      origin,
+      image: `${origin}/research/new-company-survival/og`,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Dataset',
+          name: 'New building-trade company survival by town',
+          description: 'Building-trade limited companies formed since 2023 and how many were dissolved within two years, by town, from the Companies House register.',
+          url: `${origin}/research/new-company-survival`,
+          temporalCoverage: `${r.from}/${r.generatedAt.slice(0, 10)}`,
+          dateModified: r.generatedAt.slice(0, 10),
+          isAccessibleForFree: true,
+          license: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+          creator: { '@type': 'Organization', name: 'Hobwell', url: origin },
+          isBasedOn: 'https://find-and-update.company-information.service.gov.uk/',
+        },
+      ],
+    },
+    body,
+  )
+}
+
 // ---------- /research/home-repair-prices ----------
 
 export async function pricesPage(r: PricesReport, origin: string, { preview }: { preview: boolean }) {
@@ -258,6 +359,7 @@ export async function researchIndexPage(origin: string, { pricesLive }: { prices
         ${header('Hobwell research', 'Open data on UK home repairs and the businesses that do them', 'Reports built from public registers and Hobwell’s own data, updated daily. Free to quote and republish with a credit and a link.')}
         <ul class="grid gap-4 sm:grid-cols-2">
           ${card('/research/trade-closures', 'Building trade company closures, town by town', 'How many building-trade companies opened, closed and went into insolvency this year, from Companies House.', 'Companies House data')}
+          ${card('/research/new-company-survival', 'How many new building companies last two years?', 'Of the building-trade companies set up since 2023, how many were dissolved within two years, town by town.', 'Companies House data')}
           ${pricesLive ? card('/research/home-repair-prices', 'What home repairs really cost', 'What checked professionals actually quoted homeowners on Hobwell, by trade.', 'Hobwell quote data') : ''}
         </ul>
         ${useThisData('research', null)}`

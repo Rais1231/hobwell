@@ -49,6 +49,33 @@ function briefFor(guide: Guide): BriefFor | null {
   }
 }
 
+/**
+ * A one-sentence answer to a cost guide's title question, built from its own price table, so it always matches
+ * the table: what search answer boxes and AI overviews quote. Null for guides without prices or a "How much does"
+ * title.
+ */
+function shortAnswer(guide: Guide) {
+  const totals = guide.data.priceTable.filter(r => !r.unit)
+  const extras = guide.data.priceTable.filter(r => r.unit)
+  const m = /^How much (?:does|do|is) (?:(a|an|the) )?(.+?) cost\b/i.exec(guide.data.title)
+  if (!totals.length || !m) return null
+  const year = guide.data.reviewed.slice(0, 4)
+  const subject = `${m[1] ? `${m[1]} ` : ''}${m[2]}`
+  const cap = subject.charAt(0).toUpperCase() + subject.slice(1)
+  const low = Math.min(...totals.map(r => r.low))
+  const high = Math.max(...totals.map(r => r.high))
+  const cheapest = [...totals].sort((a, b) => a.low - b.low)[0]
+  const dearest = [...totals].sort((a, b) => b.high - a.high)[0]
+  // Lowercase a leading ordinary word only, so acronyms like "EICR" stay as they are.
+  const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)
+  const span = totals.length > 1 && cheapest !== dearest ? `, from ${pounds(cheapest.low)}–${pounds(cheapest.high)} (${lower(cheapest.item)}) to ${pounds(dearest.low)}–${pounds(dearest.high)} (${lower(dearest.item)})` : ''
+  const extra = extras[0] ? ` ${extras[0].item} adds ${pounds(extras[0].low)}–${pounds(extras[0].high)}.` : ''
+  return {
+    question: guide.data.title.replace(/\s*\(\d{4}\)\s*$/, ''),
+    answer: `${cap} typically costs ${pounds(low)}–${pounds(high)} in the UK in ${year}${span}.${extra}`,
+  }
+}
+
 function priceTable(guide: Guide) {
   const rows = guide.data.priceTable
   if (!rows.length) return ''
@@ -128,6 +155,8 @@ export async function guidePage(slug: string, origin: string) {
   const template = await loadTemplate('town')
   const path = `/guides/${guide.slug}`
   const d = guide.data
+  const short = shortAnswer(guide)
+  const faqs = short && !d.faqs.some(f => f.question.toLowerCase() === short.question.toLowerCase()) ? [short, ...d.faqs] : d.faqs
 
   const body = `
       <style>${PROSE_CSS}</style>
@@ -136,6 +165,7 @@ export async function guidePage(slug: string, origin: string) {
         <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
         <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(d.title)}</h1>
         ${d.description ? `<p class="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">${escapeHtml(d.description)}</p>` : ''}
+        ${short ? `<p id="short-answer" class="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#263E34]"><strong class="font-medium">Short answer:</strong> ${escapeHtml(short.answer)}</p>` : ''}
         ${priceTable(guide)}
         ${quoteBox(guide)}
         ${regsCallout(guide)}
@@ -164,7 +194,7 @@ export async function guidePage(slug: string, origin: string) {
           author: { '@type': 'Organization', name: 'Hobwell', url: origin },
           publisher: { '@type': 'Organization', name: 'Hobwell', url: origin, logo: { '@type': 'ImageObject', url: `${origin}/icon.svg` } },
         },
-        ...(d.faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
+        ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
       ],
     },
     body,
