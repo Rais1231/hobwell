@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm'
 import { after } from 'next/server'
 import { getUserId } from '@/lib/auth'
 import { sendRegistration, validEventId } from '@/lib/meta-capi'
+import { passedOnCount, referrerFor } from '@/lib/pass-on'
 import { db } from '@/lib/db'
 import { tradeAccount } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
@@ -38,7 +39,8 @@ export async function GET(req: Request) {
   const origin = siteOrigin(req)
   // Limited companies get the badge by company number, with a PNG for email signatures. Sole traders keep /r/<id>/badge.
   const badge = trade?.companyNumber ? { svg: `${origin}/badge/${trade.companyNumber}.svg`, png: `${origin}/badge/${trade.companyNumber}.png` } : { svg: `${origin}/r/${id}/badge`, png: null }
-  return json({ ...view(row), record: { id, url: `${origin}/r/${id}`, listed: Boolean(trade), badge } })
+  // The "Pass this job on" link uses the same public ID; the count is all the business ever sees of those jobs.
+  return json({ ...view(row), record: { id, url: `${origin}/r/${id}`, listed: Boolean(trade), badge }, passOn: { url: `${origin}/pass/${id}`, active: Boolean(await referrerFor(id).catch(() => null)), passedOn: await passedOnCount(userId) } })
 }
 
 /** Turns the signed-in account into a trade account. Safe to call twice; the first details are kept. */

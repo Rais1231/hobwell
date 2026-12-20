@@ -22,6 +22,7 @@ export function header(eyebrow: string, title: string, intro: string) {
 
 const others: Record<string, { href: string; title: string; text: string }> = {
   'building-regs': { href: '/tools/building-regs', title: 'Building Regulations checker', text: 'Whether a home job needs approval, a Gas Safe engineer or a registered electrician.' },
+  'listed-building-check': { href: '/tools/listed-building-check', title: 'Listed building & conservation area checker', text: 'Check your postcode against the official registers, and what it means for work on your home.' },
   'builder-contract': { href: '/tools/builder-contract', title: 'Home work agreement', text: 'Agree the job, price and dates in plain English, with a record both sides confirm.' },
   'cis-vat-calculator': { href: '/tools/cis-vat-calculator', title: 'CIS & reverse-charge VAT calculator', text: 'What to invoice, what’s deducted and what you’re paid, for UK subcontractors.' },
   'company-watch': { href: '/tools/company-watch', title: 'Company status alerts', text: 'An email if a company you’ve paid or work with goes into insolvency or is being struck off.' },

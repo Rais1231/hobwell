@@ -113,6 +113,8 @@ export const jobBrief = pgTable('job_brief', {
   requirements: text('requirements').array().notNull().default([]),
   status: text('status').notNull().default('open'),
   followupSentAt: timestamp('followup_sent_at', { withTimezone: true }),
+  // The tradesperson who passed this job on with their /pass/<id> link (lib/pass-on.ts), if any.
+  referredBy: text('referred_by'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })

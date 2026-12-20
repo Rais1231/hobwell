@@ -144,6 +144,7 @@
               Check the details and make it yours. Then submit it, and Hobwell
               will match you with up to three checked local professionals.
             </p>
+            <p id="referral-note" hidden="" class="mt-4 flex max-w-xl items-start gap-2.5 rounded-xl bg-[#F0F3E9] p-3.5 text-[15px] leading-relaxed text-[#263E34]"><i data-lucide="handshake" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]"></i><span></span></p>
           </div>
           <div data-reveal="" class="flex w-fit items-center gap-3 rounded-full border border-[#DDE2D5] bg-[#FFFFFF]/80 px-4 py-2.5 text-xs text-[#5E6A5B] shadow-[0_2px_8px_#244B3D04]">
             <span class="relative flex h-2 w-2">
@@ -819,9 +820,10 @@
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'create', service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range }),
+            body: JSON.stringify({ action: 'create', service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id }),
           });
           const data = await res.json().catch(() => ({}));
+          if (res.ok) { referral = null; try { sessionStorage.removeItem(REFERRAL_KEY); } catch {} }
           if (!res.ok) {
             const [message, field] = SUBMIT_ERRORS[data.error] || ['That didn’t send. Please try again.', null];
             $('submit-status').textContent = message;
@@ -1080,10 +1082,43 @@
         if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); }
       });
 
+      // "Pass this job on" links (/pass/<id> → /brief?via=…&service=…): a tradesperson who couldn't take the job
+      // sent the customer here. Start a fresh brief for the suggested trade, unless they're already writing one in
+      // this tab, say who passed it on, and send the referrer with the brief.
+      const REFERRAL_KEY = 'hobwell:referred-by';
+      let referral = null;
+      let startFresh = false;
+      try {
+        const params = new URLSearchParams(location.search);
+        const via = params.get('via');
+        if (via && /^hw_[A-Za-z0-9_-]{16}$/.test(via)) {
+          referral = { id: via };
+          sessionStorage.setItem(REFERRAL_KEY, JSON.stringify(referral));
+          if (!sessionStorage.getItem(key)) {
+            const service = params.get('service');
+            if (services.includes(service)) brief.service = service;
+            Object.assign(brief, { title: '', job: '', scope: '', access: '', timing: 'To be discussed', range: null, checks: [false, false, false], agreement: 'Final scope, parts, total price including VAT, and a suitable visit time. Please confirm any call-out or minimum charge before the visit.' });
+            startFresh = true;
+          }
+          history.replaceState(null, '', location.pathname);
+        } else {
+          referral = JSON.parse(sessionStorage.getItem(REFERRAL_KEY) || 'null');
+        }
+      } catch {}
+      if (referral) {
+        fetch('/api/pass/' + encodeURIComponent(referral.id)).then(r => (r.ok ? r.json() : null)).then(who => {
+          if (!who) { referral = null; try { sessionStorage.removeItem(REFERRAL_KEY); } catch {} return; }
+          $('referral-note').querySelector('span').textContent = `${who.name} couldn’t take this job on, so they’ve passed it to Hobwell. Describe what you need and we’ll find checked local professionals who can.`;
+          $('referral-note').hidden = false;
+          icons();
+        }).catch(() => {});
+      }
+
       $('year').textContent = new Date().getFullYear();
       render();
       save();
       icons();
+      if (startFresh) setTimeout(() => openEditor(document.querySelector('[data-edit]')), 300);
 
       if ('IntersectionObserver' in window) {
         let order = 0;

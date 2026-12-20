@@ -1,6 +1,7 @@
 import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
 import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isOutcome, parseBrief, recordOutcome } from '@/lib/matching'
+import { recordReferral } from '@/lib/pass-on'
 import { limited } from '@/lib/rate-limit'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
@@ -28,7 +29,9 @@ export async function POST(req: Request) {
     if (await limited(`brief-create:${userId}`, 5, 86_400)) return json({ error: 'rate-limited' }, 429)
     const input = parseBrief(body)
     if (!input.ok) return json({ error: input.reason }, 400)
-    return json(await createBrief(userId, input.value, link))
+    const created = await createBrief(userId, input.value, link)
+    if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
+    return json(created)
   }
 
   if (await limited(`brief-action:${userId}`, 60)) return json({ error: 'rate-limited' }, 429)
