@@ -171,6 +171,12 @@
       (() => {
         const $ = id => document.getElementById(id);
         const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        // UK numbers spaced the way people read them: 07700 900456, 020 7946 0018, 01494 123456. Links keep the raw number.
+        const ukPhone = raw => {
+          const digits = String(raw || '').replace(/\D/g, '').replace(/^44/, '0');
+          if (digits.length !== 11 || digits[0] !== '0') return String(raw || '');
+          return digits.startsWith('02') ? `${digits.slice(0, 3)} ${digits.slice(3, 7)} ${digits.slice(7)}` : `${digits.slice(0, 5)} ${digits.slice(5)}`;
+        };
         const icons = () => window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
         const money = p => '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: p % 100 ? 2 : 0 });
         const status = text => { $('jobs-status').textContent = text; };
@@ -212,7 +218,7 @@
             action = `<div class="mt-5 rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
               <p class="text-sm text-[#EEF1DF]">You chose ${esc(q.businessName)}. Their details</p>
               <div class="mt-3 flex flex-wrap gap-2">
-                ${q.contact.phone ? `<a href="tel:${esc(q.contact.phone)}" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(q.contact.phone)}</a>` : ''}
+                ${q.contact.phone ? `<a href="tel:${esc(q.contact.phone)}" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(ukPhone(q.contact.phone))}</a>` : ''}
                 <a href="mailto:${esc(q.contact.email)}" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#FFFFFF]/40 px-5 text-sm text-[#FFFFFF]"><i data-lucide="mail" class="h-4 w-4"></i>${esc(q.contact.email)}</a>
               </div>
               ${outcome ? `<p class="mt-4 text-sm text-[#EEF1DF]">${outcome}</p>` : `<div class="mt-5 border-t border-[#FFFFFF]/20 pt-4">
