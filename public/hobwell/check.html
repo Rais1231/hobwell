@@ -136,6 +136,16 @@
               <p data-check-status="" role="status" aria-live="polite" class="mt-3 min-h-5 text-sm text-[#5E6A5B]"></p>
             </form>
 
+            <form id="site-form" class="mt-2 max-w-2xl" novalidate="">
+              <label for="site-input" class="mb-2 block text-sm text-[#5E6A5B]">Or paste their website</label>
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <input id="site-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="500" placeholder="e.g. oakandform.co.uk" class="min-w-0 flex-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] disabled:opacity-60">Find the company<i data-lucide="globe" class="h-4 w-4"></i></button>
+              </div>
+              <div id="site-status" role="status" aria-live="polite" class="mt-3 min-h-5 text-sm leading-relaxed text-[#5E6A5B]"></div>
+              <p class="mt-1 text-xs leading-relaxed text-[#5E6A5B]">On a computer? Drag <a href="javascript:void(location.href='https://hobwell.co.uk/check?site='+encodeURIComponent(location.href))" class="rounded-full border border-[#DDE2D5] px-2 py-0.5 text-[#244B3D]" title="Drag me to your bookmarks bar">Check with Hobwell</a> to your bookmarks bar, then click it on any company’s website.</p>
+            </form>
+
             <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">
               Works for any UK limited company or LLP. Their number is on every
               invoice and website by law.
@@ -1070,6 +1080,65 @@
           progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
         };
         addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateProgress); }, { passive: true });
+
+        // "Or paste their website": Hobwell reads the company number from the site (UK companies must show it) and
+        // opens the check. /check?site=<url> runs it straight away, which is what the bookmarklet does.
+        const siteForm = $('site-form');
+        if (siteForm) {
+          const siteStatus = $('site-status');
+          const siteButton = siteForm.querySelector('button');
+          const searchByName = name => {
+            const input = document.querySelector('[data-check-input]');
+            if (!input) return;
+            input.value = name;
+            input.focus();
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          };
+          const lookup = async url => {
+            siteButton.disabled = true;
+            siteStatus.textContent = 'Reading their website…';
+            try {
+              const res = await fetch('/api/check/site', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) {
+                siteStatus.textContent = data.error === 'bad-url' ? 'That doesn’t look like a website address. Try something like oakandform.co.uk.'
+                  : data.error === 'rate-limited' ? 'Lots of checks just now. Please try again in a few minutes.'
+                  : 'We couldn’t read that website (some sites block automatic visits). Look for “Company No.” in its footer, or search by name above.';
+                return;
+              }
+              window.va?.('event', { name: 'Website checked', data: { found: data.companies.length } });
+              if (data.companies.length === 1) {
+                siteStatus.textContent = `Found ${data.companies[0].name}. Opening its check…`;
+                location.href = `/check/${encodeURIComponent(data.companies[0].number)}`;
+                return;
+              }
+              if (data.companies.length > 1) {
+                siteStatus.innerHTML = `This website mentions more than one company. Which one are you hiring?<ul class="mt-2 flex flex-col gap-1">${data.companies.map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(c.name)}</a> <span class="text-xs">(${esc(c.number)})</span></li>`).join('')}</ul>`;
+                return;
+              }
+              siteStatus.innerHTML = `We couldn’t find a company number on ${esc(data.host)}. UK limited companies must show it on their website, usually in the footer or on the contact page. Sole traders don’t have one. <button type="button" id="site-name-search" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Search for “${esc(data.name)}” by name</button>`;
+              $('site-name-search').addEventListener('click', () => searchByName(data.name));
+            } catch {
+              siteStatus.textContent = 'That didn’t work. Please try again.';
+            } finally {
+              siteButton.disabled = false;
+            }
+          };
+          siteForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const url = $('site-input').value.trim();
+            if (url) lookup(url);
+          });
+          try {
+            const params = new URLSearchParams(location.search);
+            const site = params.get('site');
+            if (site) {
+              $('site-input').value = site.slice(0, 500);
+              history.replaceState(null, '', location.pathname);
+              lookup(site);
+            }
+          } catch {}
+        }
 
         icons();
       })();

@@ -290,6 +290,10 @@ export const companyAlert = pgTable(
     lastStatus: text('last_status').notNull(),
     lastInsolvency: boolean('last_insolvency').notNull().default(false),
     lastAccountsOverdue: boolean('last_accounts_overdue').notNull().default(false),
+    // Also watched: the registered office and the current directors. Null until first seen, so turning these on
+    // never sends a "change" for what was always there.
+    lastOffice: text('last_office'),
+    lastDirectors: text('last_directors').array(),
     confirmToken: text('confirm_token').notNull().unique(),
     unsubscribeToken: text('unsubscribe_token').notNull().unique(),
     confirmedAt: timestamp('confirmed_at', { withTimezone: true }),

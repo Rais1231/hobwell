@@ -55,6 +55,8 @@ function briefFor(guide: Guide): BriefFor | null {
  * title.
  */
 function shortAnswer(guide: Guide) {
+  // A guide can give its own (for "what to do" guides); cost guides build theirs from the price table.
+  if (guide.data.shortAnswer?.trim()) return { question: guide.data.title.replace(/\s*\(\d{4}\)\s*$/, ''), answer: guide.data.shortAnswer.trim() }
   const totals = guide.data.priceTable.filter(r => !r.unit)
   const extras = guide.data.priceTable.filter(r => r.unit)
   const m = /^How much (?:does|do|is) (?:(a|an|the) )?(.+?) cost\b/i.exec(guide.data.title)

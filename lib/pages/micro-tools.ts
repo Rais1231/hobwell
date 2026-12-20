@@ -315,7 +315,7 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
 
 export function companyWatchBody(prefill: string) {
   return `
-        ${header('Free company alerts', 'Get an email if a company’s status changes', 'Paid a builder a deposit? Rely on a supplier or a client paying you? Enter any UK limited company and we’ll check the Companies House register every day, and email you if it goes into insolvency, is being struck off, is dissolved or falls behind with its accounts.')}
+        ${header('Free company alerts', 'Get an email if a company’s status changes', 'Paid a builder a deposit? Rely on a supplier or a client paying you? Enter any UK limited company and we’ll check the Companies House register every day, and email you if it goes into insolvency, is being struck off, is dissolved, falls behind with its accounts, changes its directors or moves its registered office.')}
         <div class="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <form id="watch-form" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6" novalidate>
             <div><label for="watch-number" class="text-sm text-[#5E6A5B]">Company number</label><input id="watch-number" type="text" required maxlength="10" autocomplete="off" placeholder="12345678" value="${escapeHtml(prefill)}" aria-describedby="watch-number-help" class="${field} uppercase"><p id="watch-number-help" class="mt-1.5 text-xs text-[#5E6A5B]">It’s on their quote, invoice, website footer or emails. Don’t know it? <a href="/check" class="${link}">Search by name</a>.</p></div>

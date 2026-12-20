@@ -109,6 +109,12 @@ export async function getOfficers(n: string) {
   return r.ok ? (r.data.items ?? []) : []
 }
 
+/** Like getOfficers, but null when the register couldn't be read, so a failed lookup is never mistaken for "no officers". */
+export async function getOfficersOrNull(n: string) {
+  const r = await ch<{ items?: Officer[] }>(`/company/${n}/officers?items_per_page=100`)
+  return r.ok ? (r.data.items ?? []) : null
+}
+
 export async function getAccountsFilings(n: string) {
   const r = await ch<{ items?: Filing[] }>(`/company/${n}/filing-history?category=accounts&items_per_page=12`)
   return r.ok ? (r.data.items ?? []) : []
