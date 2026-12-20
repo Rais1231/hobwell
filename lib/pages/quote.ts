@@ -124,6 +124,16 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
           </div>
           <a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>
           ${details}
+          <p id="clear-quote" hidden="" class="mt-4 flex items-start gap-2 rounded-xl bg-[#F0F3E9] px-3.5 py-2.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Covers Hobwell’s <a href="/tools/quote-analyser" class="underline decoration-[#929E73] underline-offset-4">clear quote checklist</a>: it says what’s included and how VAT and payment work. It checks the wording, not the work.</span></p>
+          <script src="/hobwell/quote-rules.js"></script>
+          <script src="/hobwell/clear-quote.js"></script>
+          <script id="clear-quote-text" type="application/json">${safeJson([quote.title, quote.details ?? '', quote.includesVat ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid until a set date.'].join('\n'))}</script>
+          <script>
+            (() => {
+              const text = JSON.parse(document.getElementById('clear-quote-text').textContent);
+              if (window.hobwellClearQuote && (${JSON.stringify(Boolean(quote.details && quote.details.trim().length >= 15))}) && window.hobwellClearQuote(text).clear) document.getElementById('clear-quote').hidden = false;
+            })();
+          </script>
           <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">${actions(quote, mode, origin)}
             <p id="quote-status" role="status" class="text-sm text-[#5E6A5B]"></p>
           </div>
