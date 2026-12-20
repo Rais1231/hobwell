@@ -500,6 +500,56 @@ function locationNearby(location: Location, trade: TownTrade) {
       </nav>`
 }
 
+// "Need someone urgently?": what to do in the first few minutes, from the official safety lines, and what to ask
+// about out-of-hours prices. No price figures: we don't have reliable local out-of-hours rates to quote.
+const EMERGENCY: Record<string, { first: string[]; when: string }> = {
+  plumbers: {
+    first: [
+      'Turn off the water at the stopcock, usually under the kitchen sink or where the pipe comes into the house. Turn it clockwise.',
+      'If water is near sockets, lights or the fuse box, switch the electricity off at the fuse box, if it’s safe to reach.',
+      'Open the cold taps to drain the pipes, and catch drips with towels and buckets.',
+    ],
+    when: 'A burst pipe, water coming through a ceiling, or no water at all usually can’t wait. A dripping tap or a slow drain can.',
+  },
+  'heating-engineers': {
+    first: [
+      'If you smell gas or think there’s a leak, call the National Gas emergency line on 0800 111 999, any time, day or night. It’s free.',
+      'Open doors and windows, turn off the gas at the meter if you can, and don’t use light switches, flames or electrical switches.',
+      'If anyone feels unwell (headache, dizziness, nausea), get them into fresh air: it can be carbon monoxide.',
+    ],
+    when: 'A gas smell is always an emergency: call 0800 111 999 first. No heating or hot water in winter, especially with young children or older people at home, usually can’t wait either.',
+  },
+  electricians: {
+    first: [
+      'If something is sparking, smoking or smells of burning, switch off at the fuse box (consumer unit) if it’s safe to reach. If there’s a fire, call 999.',
+      'If the power is off in your whole street, it’s a power cut: call 105, the free national power cut line.',
+      'If one circuit keeps tripping, leave it off and unplug everything on it before trying again.',
+    ],
+    when: 'Sparking, burning smells, or water near electrics need help straight away. A single socket that’s stopped working can wait.',
+  },
+}
+
+function emergencySection(location: Location, trade: TownTrade) {
+  const e = EMERGENCY[trade.slug]
+  if (!e) return ''
+  return `
+      <section aria-labelledby="urgent-title" class="border-t border-[#DDE2D5] py-10">
+        <h2 id="urgent-title" class="flex items-center gap-2 text-xl font-normal tracking-tight">${icon('siren', 20, 'text-[#5C4A2E]')}Need ${escapeHtml(withArticle(trade.singular))} urgently in ${escapeHtml(location.name)}?</h2>
+        <div class="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
+          <div>
+            <h3 class="text-base font-normal tracking-tight">Do this first</h3>
+            <ol class="mt-3 flex flex-col gap-3">${e.first.map((step, i) => `<li class="flex items-start gap-3 text-[15px] leading-relaxed text-[#263E34]"><span aria-hidden="true" class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FAF0DF] text-xs text-[#5C4A2E]">${i + 1}</span><span>${escapeHtml(step)}</span></li>`).join('')}</ol>
+            <p class="mt-4 text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(e.when)}</p>
+          </div>
+          <div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
+            <h3 class="text-base font-normal tracking-tight">Evenings, weekends and call-outs</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Out-of-hours visits usually cost noticeably more than daytime ones, with a call-out charge and a higher hourly rate. Before anyone comes, ask for the call-out fee, the hourly rate and any minimum charge, and check their ID and insurance.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">If it can wait until a working day, post your job: checked ${escapeHtml(trade.plural.toLowerCase())} who cover your postcode quote first, so you can compare before anything is booked.</p>
+          </div>
+        </div>
+      </section>`
+}
+
 /**
  * "Local companies to check": active limited companies registered in the town whose SIC codes match this trade,
  * each linking to its /check page. Only for curated towns, so the set search engines index stays the capped one
@@ -561,6 +611,9 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         : `For common single-visit jobs, typical UK prices run from £${Math.min(...prices.map(p => p.low))} to £${Math.max(...prices.map(p => p.high))} with standard parts. ${REGION_PRICE_NOTE[location.region]} Evening, weekend and emergency visits usually cost more.`,
     ],
     ...localFaqs(location, trade),
+    ...(EMERGENCY[trade.slug]
+      ? [[`What should I do in a ${trade.singular} emergency in ${location.name}?`, `${EMERGENCY[trade.slug].first[0]} ${EMERGENCY[trade.slug].when} Out-of-hours call-outs usually cost more, so ask for the call-out fee, hourly rate and any minimum charge before anyone comes.`]]
+      : []),
     [`How does Hobwell check ${tradeName}?`, `Every professional’s ID and public liability insurance are checked before they receive a brief.${trade.extraCheck ? ` We also check ${trade.extraCheck.charAt(0).toLowerCase()}${trade.extraCheck.slice(1)}` : ''} Checks that expire are removed from matching until they’re renewed.`],
     ['Does it cost anything to post a job?', 'No. Posting a brief is free and nothing is booked until you choose a quote. The professional you choose pays Hobwell one fixed fee, which is never added to your price.'],
   ]
@@ -609,6 +662,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         ${listing}
         ${waiting ? `<p class="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-[#263E34]">${icon('bell', 16, 'mt-1 text-[#929E73]')}<span>${plural(waiting, 'homeowner', 'homeowners')} in ${escapeHtml(location.name)} ${waiting === 1 ? 'is' : 'are'} waiting for ${escapeHtml(withArticle(trade.singular))} right now. <a href="/jobs-waiting" class="${link}">See jobs waiting</a></span></p>` : ''}
       </section>
+      ${emergencySection(location, trade)}
       ${companiesSection}
       ${coverageSection(location, trade)}
       ${stepsSection()}

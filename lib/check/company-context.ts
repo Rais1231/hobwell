@@ -1,6 +1,8 @@
 import 'server-only'
 import { quoteJobs } from '@/lib/quote-check'
 import { escapeHtml } from '@/lib/page-template'
+import { CURATED_TOWNS } from '@/lib/towns'
+import { localCompanies } from './local-companies'
 import { nationalPageForSic, placeForDistrict, tradesForSic } from './local-links'
 import { niceName, type PublicReport } from './public-report'
 
@@ -141,6 +143,25 @@ export async function companyContextHtml(r: PublicReport) {
     ...(nationalPageForSic(r.sic) ? [nationalPageForSic(r.sic)!] : []),
     ...(place?.kind === 'town' ? [{ href: `/${place.slug}`, label: `Local guide to ${place.name}` }] : []),
   ]
+  // Other active companies doing the same registered work in the same postcode district (curated towns only, from
+  // the cached register search in lib/check/local-companies.ts), longest trading first.
+  const town = r.outward ? CURATED_TOWNS.find(t => t.districts.some(d => d.code === r.outward)) : undefined
+  const similar = town
+    ? (await localCompanies(town).catch(() => []))
+        .filter(c => c.number !== r.number && c.sic.some(code => r.sic.includes(code)) && c.number)
+        .filter(c => r.outward && c.district === r.outward)
+        .sort((a, b) => (a.incorporated ?? '9999').localeCompare(b.incorporated ?? '9999'))
+        .slice(0, 5)
+    : []
+  const similarHtml = similar.length
+    ? `
+            <nav aria-label="Similar companies nearby" class="mt-6 border-t border-[#DDE2D5] pt-4">
+              <p class="text-sm text-[#5E6A5B]">Other active companies doing ${escapeHtml(primary?.what ?? 'this work')} in ${escapeHtml(r.outward ?? '')}</p>
+              <ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${similar.map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="${link}">${escapeHtml(niceName(c.name))}</a>${c.incorporated ? ` <span class="text-sm text-[#5E6A5B]">· since ${escapeHtml(c.incorporated.slice(0, 4))}</span>` : ''}</li>`).join('')}</ul>
+              <p class="mt-2 text-xs text-[#5E6A5B]">From the Companies House register. Not an endorsement.</p>
+            </nav>`
+    : ''
+
   const localLinks = local.length
     ? `
             <nav aria-label="Compare locally" class="mt-6 border-t border-[#DDE2D5] pt-4">
@@ -161,5 +182,6 @@ export async function companyContextHtml(r: PublicReport) {
               ${correction}
             </div>
             ${localLinks}
+            ${similarHtml}
           </section>`
 }

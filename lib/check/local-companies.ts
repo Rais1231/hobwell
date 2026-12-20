@@ -46,7 +46,7 @@ function tradingLongEnough(incorporated?: string | null) {
   return incorporated <= cutoff.toISOString().slice(0, 10)
 }
 
-export type LocalCompany = { number: string; incorporated: string | null; name: string; sic: string[] }
+export type LocalCompany = { number: string; incorporated: string | null; name: string; sic: string[]; district: string }
 
 // The sitemap and the town trade pages both ask for these, so one search per town is kept for a few hours.
 const CACHE_MS = 6 * 60 * 60 * 1000
@@ -61,7 +61,7 @@ export async function localCompanies(town: Town): Promise<LocalCompany[]> {
   const districts = new Set(town.districts.map(d => d.code))
   const value = result.items
     .filter(item => districts.has(outwardOf(item.registered_office_address?.postal_code)) && tradingLongEnough(item.date_of_creation))
-    .map(item => ({ number: item.company_number, incorporated: item.date_of_creation ?? null, name: item.company_name, sic: item.sic_codes ?? [] }))
+    .map(item => ({ number: item.company_number, incorporated: item.date_of_creation ?? null, name: item.company_name, sic: item.sic_codes ?? [], district: outwardOf(item.registered_office_address?.postal_code) }))
   cache.set(town.slug, { at: Date.now(), value })
   return value
 }

@@ -24,6 +24,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/tools/cis-vat-calculator', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/building-regs', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/listed-building-check', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/tools/late-payment-interest', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/company-watch', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
