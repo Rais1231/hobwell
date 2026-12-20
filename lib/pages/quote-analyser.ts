@@ -9,7 +9,12 @@ export function quoteAnalyserBody() {
   return `
         ${header('Free tool · before you sign', 'Quote and contract checker', 'Paste the text of a quote, estimate, web proposal or accountant’s engagement letter. In seconds you’ll see what’s clear, what’s missing and what to ask, with the company checked if its number is there. The text stays in your browser.')}
         <form id="qa-form" class="flex flex-col gap-4" novalidate>
-          <label for="qa-text" class="text-sm text-[#5E6A5B]">The quote or contract text</label>
+          <div class="flex flex-col gap-2 rounded-2xl border border-dashed border-[#C9D1BD] bg-[#FAF9F6] p-4">
+            <label for="qa-file" class="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]">${icon('camera', 16)}Upload a photo or PDF of the quote<input id="qa-file" type="file" accept="image/*,application/pdf" class="sr-only"></label>
+            <p class="text-sm text-[#5E6A5B]">We read it on your device, so the quote isn’t uploaded anywhere. Clear photos of printed quotes work best.</p>
+            <div id="qa-file-progress" hidden="" class="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8D4]"><div class="h-full w-0 rounded-full bg-[#244B3D] transition-[width]"></div></div>
+          </div>
+          <label for="qa-text" class="text-sm text-[#5E6A5B]">Or paste the quote or contract text</label>
           <textarea id="qa-text" rows="10" maxlength="30000" placeholder="Paste the quote here. Copy it from the email or PDF, or type the main parts: the work, the price, payment terms and any small print." class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-[15px] leading-relaxed outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60"></textarea>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="${button}">${icon('scan-search', 16)}Check it</button>
@@ -99,6 +104,89 @@ export function quoteAnalyserBody() {
               if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
               $('qa-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
               window.va?.('event', { name: 'Quote analysed', data: { kind, warn, ask } });
+            });
+            // Reading a photo or PDF, all on the device. pdf.js and Tesseract load only when first needed.
+            const progress = $('qa-file-progress');
+            const setProgress = (fraction, text) => {
+              progress.hidden = fraction === null;
+              progress.firstElementChild.style.width = Math.round((fraction || 0) * 100) + '%';
+              if (text !== undefined) $('qa-status').textContent = text;
+            };
+            let pdfLib = null, ocrWorker = null;
+            const loadPdf = async () => {
+              if (!pdfLib) {
+                pdfLib = await import('/hobwell/vendor/pdf/pdf.min.mjs');
+                pdfLib.GlobalWorkerOptions.workerSrc = '/hobwell/vendor/pdf/pdf.worker.min.mjs';
+              }
+              return pdfLib;
+            };
+            const loadOcr = async onProgress => {
+              if (!window.Tesseract) await new Promise((resolve, reject) => { const s = Object.assign(document.createElement('script'), { src: '/hobwell/vendor/ocr/tesseract.min.js', onload: resolve, onerror: reject }); document.head.appendChild(s); });
+              if (!ocrWorker) ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: '/hobwell/vendor/ocr/worker.min.js', corePath: '/hobwell/vendor/ocr/', langPath: '/hobwell/vendor/ocr', workerBlobURL: false, gzip: true, logger: m => m.status === 'recognizing text' && onProgress(m.progress) });
+              return ocrWorker;
+            };
+            // Phone photos are huge; about 2000px on the long side reads just as well, much faster.
+            const toCanvas = source => {
+              const w = source.width, h = source.height, scale = Math.min(1, 2000 / Math.max(w, h));
+              const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(w * scale), height: Math.round(h * scale) });
+              canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+              return canvas;
+            };
+            const ocrCanvases = async canvases => {
+              setProgress(0.02, 'Getting the reader ready (first time only)…');
+              let done = 0;
+              const worker = await loadOcr(p => setProgress((done + p) / canvases.length, 'Reading the text…'));
+              let text = '';
+              for (const canvas of canvases) { const { data } = await worker.recognize(canvas); text += data.text + '\\n'; done++; }
+              return text;
+            };
+            const readPdf = async file => {
+              setProgress(0.05, 'Opening the PDF…');
+              const lib = await loadPdf();
+              const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+              const pages = Math.min(doc.numPages, 10);
+              let text = '';
+              for (let i = 1; i <= pages; i++) {
+                const content = await (await doc.getPage(i)).getTextContent();
+                text += content.items.map(item => item.str + (item.hasEOL ? '\\n' : ' ')).join('') + '\\n';
+                setProgress(i / pages, 'Reading the PDF…');
+              }
+              if (text.replace(/\\s/g, '').length >= 40) return text;
+              // A scanned PDF: no text inside, so read the first pages as images.
+              const canvases = [];
+              for (let i = 1; i <= Math.min(doc.numPages, 3); i++) {
+                const page = await doc.getPage(i);
+                const viewport = page.getViewport({ scale: 2 });
+                const canvas = Object.assign(document.createElement('canvas'), { width: viewport.width, height: viewport.height });
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                canvases.push(toCanvas(canvas));
+              }
+              return ocrCanvases(canvases);
+            };
+            const readImage = async file => {
+              const bitmap = await createImageBitmap(file);
+              const canvas = toCanvas(bitmap);
+              bitmap.close?.();
+              return ocrCanvases([canvas]);
+            };
+            $('qa-file').addEventListener('change', async () => {
+              const file = $('qa-file').files[0];
+              if (!file) return;
+              if (file.size > 25 * 1024 * 1024) { setProgress(null, 'That file is over 25 MB. Try a smaller photo or PDF.'); return; }
+              const isPdf = file.type === 'application/pdf' || /\\.pdf$/i.test(file.name);
+              try {
+                const text = (isPdf ? await readPdf(file) : await readImage(file)).replace(/[ \\t]+/g, ' ').replace(/\\n{3,}/g, '\\n\\n').trim();
+                setProgress(null, '');
+                if (text.length < 40) { $('qa-status').textContent = 'We couldn’t read much text from that. Try a sharper photo in good light, or paste the text instead.'; return; }
+                $('qa-text').value = text.slice(0, 30000);
+                window.va?.('event', { name: 'Quote file read', data: { type: isPdf ? 'pdf' : 'photo' } });
+                $('qa-form').requestSubmit();
+                $('qa-status').textContent = 'We read the text into the box above. If anything was misread, correct it and press Check it again.';
+              } catch {
+                setProgress(null, 'We couldn’t read that file. Try a photo, a PDF, or paste the text instead.');
+              } finally {
+                $('qa-file').value = '';
+              }
             });
             $('qa-feedback-form').addEventListener('submit', async event => {
               event.preventDefault();

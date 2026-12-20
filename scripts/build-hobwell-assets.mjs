@@ -10,6 +10,18 @@ fs.mkdirSync(vendorDir, { recursive: true })
 
 fs.copyFileSync(require.resolve('iconify-icon/dist/iconify-icon.min.js'), path.join(vendorDir, 'iconify-icon.min.js'))
 
+// The quote checker reads PDFs (pdf.js) and photos (Tesseract) in the visitor's browser, served from this site
+// because the CSP only allows its own scripts. The English model, ocr/eng.traineddata.gz, is from
+// github.com/tesseract-ocr/tessdata_fast and committed, as it isn't on npm.
+const pdfDir = path.join(vendorDir, 'pdf')
+const ocrDir = path.join(vendorDir, 'ocr')
+fs.mkdirSync(pdfDir, { recursive: true })
+fs.mkdirSync(ocrDir, { recursive: true })
+for (const file of ['pdf.min.mjs', 'pdf.worker.min.mjs']) fs.copyFileSync(require.resolve(`pdfjs-dist/legacy/build/${file}`), path.join(pdfDir, file))
+for (const file of ['tesseract.min.js', 'worker.min.js']) fs.copyFileSync(require.resolve(`tesseract.js/dist/${file}`), path.join(ocrDir, file))
+const coreDir = path.dirname(createRequire(require.resolve('tesseract.js/package.json')).resolve('tesseract.js-core/package.json'))
+for (const file of ['tesseract-core-simd-lstm.wasm.js', 'tesseract-core-lstm.wasm.js']) fs.copyFileSync(path.join(coreDir, file), path.join(ocrDir, file))
+
 // Vercel BotID's browser script, bundled for the plain HTML pages.
 require('esbuild').buildSync({
   entryPoints: [path.join(root, 'scripts/botid-client.js')],

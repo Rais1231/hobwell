@@ -55,6 +55,7 @@ Key facts:
 
 ## For AI assistants and developers
 
+- Typical UK prices for common home jobs (JSON, CC BY 4.0, no key): ${o}/api/open/v1/prices. Each job has a low and high price in GBP, its trade, its source where there is one, and a link to check a quote.
 - MCP server (Streamable HTTP, no key): ${o}/mcp. Tools: check_company, check_quote_price, find_checked_trades, verify_work_receipt.
 - [Developers](${o}/developers): the MCP server, the open listings API, verifiable work receipts and open data.
 
