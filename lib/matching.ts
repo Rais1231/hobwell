@@ -105,7 +105,26 @@ export function parseBrief(body: Record<string, unknown>): Result<BriefInput> {
 const newRef = () => 'HB-' + randomBytes(5).toString('base64url').replace(/[-_]/g, '').toUpperCase().slice(0, 6).padEnd(6, '7')
 
 /** Up to three qualified, available trades for a brief, spreading work fairly between them. */
+/** Up to three qualified trades for a brief, least busy first (ties at random). */
 async function qualifiedTrades(service: string, outward: string, requirements: CredentialType[]) {
+  const qualified = await qualifiedTradeIds(service, outward, requirements)
+  if (!qualified.length) return []
+
+  const recent = await db
+    .select({ userId: briefMatch.tradeUserId, count: sql<number>`count(*)::int` })
+    .from(briefMatch)
+    .where(and(inArray(briefMatch.tradeUserId, qualified), gte(briefMatch.createdAt, new Date(Date.now() - 14 * DAY))))
+    .groupBy(briefMatch.tradeUserId)
+  const load = new Map(recent.map(r => [r.userId, r.count]))
+  return qualified
+    .map(id => ({ id, load: load.get(id) ?? 0, tie: Math.random() }))
+    .sort((a, b) => a.load - b.load || a.tie - b.tie)
+    .slice(0, MAX_MATCHES)
+    .map(t => t.id)
+}
+
+/** Every trade that meets a brief's rules: service, area, card, phone, not paused or blocked, every credential. */
+async function qualifiedTradeIds(service: string, outward: string, requirements: CredentialType[]) {
   const candidates = await db
     .select({ userId: tradeAccount.userId, pausedUntil: tradeAccount.pausedUntil, phone: tradeAccount.phone })
     .from(tradeAccount)
@@ -126,23 +145,39 @@ async function qualifiedTrades(service: string, outward: string, requirements: C
   const ids = available.map(c => c.userId)
   const credentials = await db.select().from(tradeCredential).where(inArray(tradeCredential.userId, ids))
   const needed = [...BASE_CREDENTIALS, ...requirements]
-  const qualified = ids.filter(id => {
+  return ids.filter(id => {
     const verified = verifiedTypes(credentials.filter(row => row.userId === id))
     return needed.every(type => verified.has(type))
   })
-  if (!qualified.length) return []
+}
 
-  const recent = await db
-    .select({ userId: briefMatch.tradeUserId, count: sql<number>`count(*)::int` })
-    .from(briefMatch)
-    .where(and(inArray(briefMatch.tradeUserId, qualified), gte(briefMatch.createdAt, new Date(Date.now() - 14 * DAY))))
-    .groupBy(briefMatch.tradeUserId)
-  const load = new Map(recent.map(r => [r.userId, r.count]))
-  return qualified
-    .map(id => ({ id, load: load.get(id) ?? 0, tie: Math.random() }))
-    .sort((a, b) => a.load - b.load || a.tie - b.tie)
-    .slice(0, MAX_MATCHES)
-    .map(t => t.id)
+/** Whether this trade meets every rule for this brief, the same rules normal matching uses. */
+export async function isQualifiedFor(tradeUserId: string, brief: { service: string; outward: string; requirements: string[] }) {
+  return (await qualifiedTradeIds(brief.service, brief.outward, brief.requirements as CredentialType[])).includes(tradeUserId)
+}
+
+// A brief's matches that still count towards its "up to three professionals".
+const LIVE_MATCH = ['sent', 'quoted', 'awaiting_fee', 'chosen']
+
+/**
+ * Adds one more qualified trade to a brief the customer asked them onto (lib/slots.ts), as long as it still has
+ * room under the three-professional limit. The trade is told the same way as normal matching.
+ */
+export async function addTradeToBrief(briefId: number, tradeUserId: string, link: (path: string) => string) {
+  const [brief] = await db.select().from(jobBrief).where(eq(jobBrief.id, briefId)).limit(1)
+  if (!brief || !['open', 'unmatched'].includes(brief.status)) return fail('brief-closed')
+  const matches = await db.select({ tradeUserId: briefMatch.tradeUserId, status: briefMatch.status }).from(briefMatch).where(eq(briefMatch.briefId, briefId))
+  if (matches.some(m => m.tradeUserId === tradeUserId)) return { ok: true as const, value: 'already' as const }
+  if (matches.filter(m => LIVE_MATCH.includes(m.status)).length >= MAX_MATCHES) return fail('brief-full')
+  if (!(await isQualifiedFor(tradeUserId, brief))) return fail('not-qualified')
+  const [added] = await db.insert(briefMatch).values({ briefId, tradeUserId }).onConflictDoNothing().returning({ id: briefMatch.id })
+  if (!added) return { ok: true as const, value: 'already' as const }
+  if (brief.status === 'unmatched') await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, briefId), eq(jobBrief.status, 'unmatched')))
+  const [trade] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, tradeUserId)).limit(1)
+  const title = redactContacts(brief.title).text
+  if (trade) await sendEmail({ to: trade.email, ...newJobEmail({ name: trade.name }, { title, area: brief.outward }, link) })
+  await sendPushTo([tradeUserId], { title: 'New job near you', body: `${title} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${briefId}` })
+  return { ok: true as const, value: 'added' as const }
 }
 
 /** Saves a customer's brief and sends it to qualified trades nearby. */

@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth'
 import { haveIBeenPwned } from 'better-auth/plugins'
 import { and, eq, inArray } from 'drizzle-orm'
 import { db, pool } from '@/lib/db'
-import { briefMatch, invoice, jobBrief, savedCompany, tradeAccount, tradeBilling, tradeCredential } from '@/lib/db/schema'
+import { briefMatch, invoice, jobBrief, savedCompany, slotOffer, tradeAccount, tradeBilling, tradeCredential, tradeSlot } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { confirmEmail, passwordChangedEmail, resetPasswordEmail, welcomeEmail, type RenderedEmail } from '@/lib/email-templates'
 
@@ -91,6 +91,10 @@ export const auth = betterAuth({
         await db.delete(tradeCredential).where(eq(tradeCredential.userId, deleted.id))
         // Invoices hold the customer's email and address, so they go with the business, like its quote links.
         await db.delete(invoice).where(eq(invoice.tradeUserId, deleted.id))
+        // Free slots the business offered, and the homeowner links for them.
+        const slots = db.select({ id: tradeSlot.id }).from(tradeSlot).where(eq(tradeSlot.tradeUserId, deleted.id))
+        await db.delete(slotOffer).where(inArray(slotOffer.slotId, slots))
+        await db.delete(tradeSlot).where(eq(tradeSlot.tradeUserId, deleted.id))
         // A customer's briefs go too; their matches are removed with them.
         await db.delete(jobBrief).where(eq(jobBrief.userId, deleted.id))
       },

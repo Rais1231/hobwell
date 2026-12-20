@@ -92,6 +92,7 @@ const nextConfig = {
     '/web-developers': ['./public/hobwell/town.html'],
     '/q/[id]': ['./public/hobwell/town.html'],
     '/i/[id]': ['./public/hobwell/town.html'],
+    '/slot/[token]': ['./public/hobwell/town.html'],
     '/lock/[id]': ['./public/hobwell/town.html'],
     '/tools/cis-vat-calculator': ['./public/hobwell/town.html'],
     '/tools/building-regs': ['./public/hobwell/town.html'],

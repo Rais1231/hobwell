@@ -227,6 +227,20 @@
           <ul id="jobs-list" class="mt-4 flex flex-col gap-4"></ul>
         </section>
 
+        <section id="free-slot" aria-labelledby="free-slot-title" class="mt-9 scroll-mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
+          <h2 id="free-slot-title" class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="calendar-plus" class="h-5 w-5 text-[#244B3D]"></i>Got a free day?</h2>
+          <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-[#5E6A5B]">A cancellation or a quiet day? Tell homeowners who already have an open job for your trade in your areas. They can ask you to quote, and you quote as normal. Add a discount off your quote if you like.</p>
+          <form id="slot-form" class="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem_10rem_auto] sm:items-end" novalidate>
+            <label class="text-xs text-[#5E6A5B]">Day<select id="slot-date" class="mt-1 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm"></select></label>
+            <label class="text-xs text-[#5E6A5B]">When<select id="slot-part" class="mt-1 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm"><option value="day">All day</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option></select></label>
+            <label class="text-xs text-[#5E6A5B]">Offer<select id="slot-discount" class="mt-1 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm"><option value="0">No discount</option><option value="5">5% off my quote</option><option value="10">10% off my quote</option><option value="15">15% off my quote</option><option value="20">20% off my quote</option><option value="25">25% off my quote</option></select></label>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60"><i data-lucide="send" class="h-4 w-4"></i>Tell homeowners</button>
+          </form>
+          <p id="slot-status" role="status" class="mt-3 text-sm text-[#5E6A5B]"></p>
+          <ul id="slot-list" class="mt-3 flex flex-col gap-2"></ul>
+          <p class="mt-3 text-xs leading-relaxed text-[#5E6A5B]">A discount comes off the price you quote for that job, so only offer one you’ll honour. Homeowners hear about at most one free slot a day, and only for a job they’ve asked for help with.</p>
+        </section>
+
         <section id="ready" aria-labelledby="ready-title" class="mt-9 scroll-mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-5">
           <h2 id="ready-title" class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="badge-check" class="h-5 w-5 text-[#244B3D]"></i>Get ready for jobs</h2>
           <p id="ready-summary" class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]"></p>
@@ -1248,6 +1262,7 @@
           loadProfile().then(loadJobs);
           loadCustomers();
           loadQuoteLinks();
+          loadSlots();
           loadSignoffs();
         }
 
@@ -1630,6 +1645,57 @@
           } catch { submit.disabled = false; }
         });
         if (new URLSearchParams(location.search).get('new') === 'lock') setTimeout(() => $('so-title').focus(), 400);
+
+        // "Got a free day?" (lib/slots.ts): offer a slot in the next week to homeowners with a matching open brief.
+        const SLOT_ERRORS = { 'bad-date': 'Pick a day in the next week.', 'too-many-slots': 'You already have three free slots coming up. Withdraw one first.', 'no-services-or-areas': 'Add your services and postcode areas first, so we know who to tell.', 'not-a-trade-account': 'Set up your business details first.', 'rate-limited': 'You’ve offered a lot of slots today. Try again tomorrow.' };
+        (() => {
+          const select = $('slot-date');
+          for (let i = 1; i <= 7; i++) {
+            const d = new Date(Date.now() + i * 86400000);
+            const iso = d.toISOString().slice(0, 10);
+            const label = i === 1 ? `Tomorrow, ${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}` : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+            select.insertAdjacentHTML('beforeend', `<option value="${iso}">${esc(label)}</option>`);
+          }
+        })();
+        function renderSlots(slots) {
+          $('slot-list').innerHTML = (slots || []).map(s => `<li class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3.5 py-2.5">
+              <span class="text-sm text-[#263E34]">${esc(s.label)}${s.discount ? ` · ${s.discount}% off` : ''} <span class="text-[#5E6A5B]">· ${s.told} homeowner${s.told === 1 ? '' : 's'} told${s.asked ? ` · ${s.asked} asked you to quote` : ''}</span></span>
+              <button type="button" data-slot-withdraw="${s.id}" class="text-sm text-[#5E6A5B] underline decoration-[#929E73] underline-offset-4">Withdraw</button>
+            </li>`).join('');
+        }
+        async function loadSlots() {
+          try {
+            const res = await fetch('/api/trade/slots', { credentials: 'same-origin', cache: 'no-store' });
+            if (res.ok) renderSlots((await res.json()).slots);
+          } catch {}
+        }
+        $('slot-form').addEventListener('submit', async event => {
+          event.preventDefault();
+          const button = event.target.querySelector('button[type=submit]');
+          button.disabled = true;
+          $('slot-status').textContent = 'Telling homeowners…';
+          try {
+            const res = await fetch('/api/trade/slots', {
+              method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ onDate: $('slot-date').value, part: $('slot-part').value, discount: Number($('slot-discount').value) }),
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(SLOT_ERRORS[body.error] || 'That didn’t work. Please try again.');
+            renderSlots(body.slots);
+            $('slot-status').textContent = body.told
+              ? `Done. ${body.told} homeowner${body.told === 1 ? '' : 's'} with an open job for you ${body.told === 1 ? 'has' : 'have'} been told. You’ll get a new-job alert if they ask you to quote.`
+              : 'Saved. No homeowner has an open job for you in your areas right now, so nobody was told.';
+          } catch (error) { $('slot-status').textContent = error.message; } finally { button.disabled = false; }
+        });
+        $('slot-list').addEventListener('click', async event => {
+          const button = event.target.closest('[data-slot-withdraw]');
+          if (!button || !confirm('Withdraw this slot? Homeowners who were told will see it’s gone.')) return;
+          button.disabled = true;
+          try {
+            const res = await fetch(`/api/trade/slots/${encodeURIComponent(button.dataset.slotWithdraw)}`, { method: 'DELETE', credentials: 'same-origin' });
+            if (res.ok) renderSlots((await res.json()).slots); else button.disabled = false;
+          } catch { button.disabled = false; }
+        });
 
         async function loadQuoteLinks() {
           try {

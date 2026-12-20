@@ -387,6 +387,36 @@ export const jobAlert = pgTable(
   t => [uniqueIndex('job_alert_email_service_key').on(t.email, t.service)],
 )
 
+// "Free slot" offers (lib/slots.ts): a verified trade has a gap in the next few days, optionally with a discount
+// off their quote, and homeowners with a matching open brief can ask them to quote. (Not "trade_slot": an empty
+// table of that name is left over from the previous site, with a different shape.)
+export const tradeSlot = pgTable('free_slot', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  tradeUserId: text('trade_user_id').notNull(),
+  onDate: date('on_date').notNull(),
+  // 'day', 'morning' or 'afternoon'
+  part: text('part').notNull(),
+  // Percent off the trade's own quote for a job booked into this slot (0 = no discount).
+  discount: integer('discount').notNull().default(0),
+  // 'open' or 'withdrawn'
+  status: text('status').notNull().default('open'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+/** One homeowner told about one slot, for one of their open briefs. The token is their private link (/slot/<token>). */
+export const slotOffer = pgTable(
+  'free_slot_offer',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    slotId: integer('slot_id').notNull(),
+    briefId: integer('brief_id').notNull(),
+    token: text('token').notNull().unique(),
+    sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
+    askedAt: timestamp('asked_at', { withTimezone: true }),
+  },
+  t => [uniqueIndex('free_slot_offer_slot_brief_key').on(t.slotId, t.briefId)],
+)
+
 // Free invoices and receipts for jobs won with a quote link (lib/invoices.ts). Each one copies the business and job
 // details at the moment it's issued, so it never changes after the customer has it. A cancelled invoice keeps its
 // number; a quote can have one live (not cancelled) invoice at a time, enforced in the database by the partial
