@@ -48,6 +48,42 @@ const tradeBrief = (trade: TownTrade): BriefFor => {
   return { singular: trade.singular, briefTrade: trade.briefTrade, example: trade.example, range: [Math.min(...prices.map(p => p.low)), Math.max(...prices.map(p => p.high))] }
 }
 
+// Service + areaServed markup, so search engines know which trades Hobwell arranges in which towns and postcode
+// districts. Hobwell is the provider of the matching service; the work itself is done by the businesses quoting.
+const hobwellOrg = (origin: string) => ({ '@type': 'Organization', name: 'Hobwell', url: origin, logo: `${origin}/icon.svg` })
+
+const townArea = (town: Town) => [
+  { '@type': 'City', name: town.name, containedInPlace: { '@type': 'AdministrativeArea', name: town.county } },
+  ...town.districts.map(d => ({ '@type': 'Place', name: `${d.code}: ${d.places}`, address: { '@type': 'PostalAddress', postalCode: d.code, addressCountry: 'GB' } })),
+]
+
+const townServiceLd = (origin: string, town: Town, trade: TownTrade, path: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${trade.plural} in ${town.name}`,
+  serviceType: trade.service,
+  description: `${trade.intro} Up to three quotes from checked local ${trade.plural.toLowerCase()}, free to post.`,
+  url: `${origin}${path}`,
+  provider: hobwellOrg(origin),
+  areaServed: townArea(town),
+  audience: { '@type': 'Audience', audienceType: 'Homeowners and tenants' },
+})
+
+const townHubLd = (origin: string, town: Town, path: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Checked tradespeople in ${town.name}`,
+  serviceType: 'Home improvement and repair',
+  url: `${origin}${path}`,
+  provider: hobwellOrg(origin),
+  areaServed: townArea(town),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: `Trades in ${town.name}`,
+    itemListElement: TOWN_TRADES.map(t => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${t.plural} in ${town.name}`, serviceType: t.service, url: `${origin}${path}/${t.slug}` } })),
+  },
+})
+
 /** The quick brief form. It hands the job to the brief page the same way the homepage does. */
 function briefForm(place: { postcode: string; area: string }, trade: BriefFor | null) {
   // Short enough to fit the box on every screen; the label gives screen readers the fuller wording.
@@ -55,15 +91,15 @@ function briefForm(place: { postcode: string; area: string }, trade: BriefFor | 
   const label = trade ? `What does your ${trade.singular} need to do?` : placeholder
   const config = { trade: trade?.briefTrade ?? '', range: trade?.range ?? null, example: trade?.example ?? '', area: place.area, hint: place.postcode }
   return `
-          <form id="town-brief" novalidate class="mt-6 w-full max-w-md rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+          <form id="town-brief" novalidate class="mt-6 w-full max-w-lg rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
             <div class="flex items-center gap-2 pl-3">
               <label for="town-job" class="sr-only">${escapeHtml(label)}</label>
               <input id="town-job" type="text" maxlength="500" placeholder="${escapeHtml(placeholder)}" aria-describedby="town-error" autocomplete="off" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#5E6A5B]">
               <span class="h-7 w-px shrink-0 bg-[#E2E8D4]" aria-hidden="true"></span>
               <label for="town-postcode" class="sr-only">Postcode</label>
               <input id="town-postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="${escapeHtml(place.postcode)}" aria-describedby="town-error" class="w-16 shrink-0 bg-transparent py-2 text-sm uppercase outline-none placeholder:normal-case placeholder:text-[#5E6A5B] sm:w-20">
-              <button type="submit" aria-label="Start your brief" class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1B3B30] px-3.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
-                <span class="hidden sm:inline">Start brief</span>${icon('arrow-right', 18)}
+              <button type="submit" aria-label="Post a job for free" class="flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#1B3B30] px-3.5 text-sm text-[#FFFFFF] transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
+                <span class="hidden sm:inline">Post a job for free</span>${icon('arrow-right', 18)}
               </button>
             </div>
           </form>
@@ -261,6 +297,17 @@ export async function nationalServicePage(s: NationalService, origin: string) {
       url: `${origin}${path}`,
       jsonLd: [
         breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: s.plural, path }]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: s.heading,
+          serviceType: s.service,
+          description: s.intro,
+          url: `${origin}${path}`,
+          provider: hobwellOrg(origin),
+          areaServed: { '@type': 'Country', name: 'United Kingdom' },
+          audience: { '@type': 'BusinessAudience', audienceType: 'Small businesses and sole traders' },
+        },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],
     },
@@ -315,7 +362,7 @@ export async function townHubPage(town: Town, origin: string) {
       title: `Checked tradespeople in ${town.name} — Hobwell`,
       description: `Find plumbers, electricians, heating engineers and more in ${town.name}. Up to three checked local quotes, typical prices, and no booking fees.`,
       url: `${origin}${path}`,
-      jsonLd: [breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: town.name, path }])],
+      jsonLd: [breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: town.name, path }]), townHubLd(origin, town, path)],
     },
     body,
   )
@@ -408,6 +455,7 @@ export async function townTradePage(town: Town, trade: TownTrade, origin: string
       url: `${origin}${path}`,
       jsonLd: [
         breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: town.name, path: townPath }, { name: trade.plural, path }]),
+        townServiceLd(origin, town, trade, path),
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],
     },
