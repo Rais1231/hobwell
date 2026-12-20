@@ -1120,7 +1120,7 @@
 
         function jobCard(job) {
           const [label, tone] = JOB_STATE[job.status] || [job.status, 'bg-[#F0F3E9] text-[#5E6A5B]'];
-          const facts = [job.timing && ['Timing', job.timing], job.range && ['Price guide', `£${job.range[0]} – £${job.range[1]}`], job.scope && ['Details', job.scope], job.access && ['Access', job.access]].filter(Boolean);
+          const facts = [job.remedial && ['Fixing earlier work', 'The customer says this is putting right work someone else did. Worth seeing it before you price.'], job.timing && ['Timing', job.timing], job.range && ['Price guide', `£${job.range[0]} – £${job.range[1]}`], job.scope && ['Details', job.scope], job.access && ['Access', job.access]].filter(Boolean);
           const open = (job.status === 'sent' || job.status === 'quoted') && job.briefStatus === 'open';
           const quoteForm = open ? `<form data-quote="${job.id}" class="mt-5 grid gap-3 border-t border-[#DDE2D5] pt-5 sm:grid-cols-2" novalidate>
               <div><label class="mb-1.5 block text-sm text-[#5E6A5B]" for="q-price-${job.id}">Your price (£)</label><input id="q-price-${job.id}" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${job.quote ? job.quote.pence / 100 : ''}" class="${inputClass} tabular-nums"></div>
@@ -1529,6 +1529,7 @@
                 <span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>
               </div>
               ${s.stage === 'problem' ? `<p class="rounded-xl bg-[#FAF0DF] p-3 text-sm text-[#5C4A2E]">Reported ${esc(shortDay(s.problemAt))}: “${esc(s.problemNote || '')}”. Their email is in the message we sent you.</p>` : ''}
+              ${s.signedAt ? `<p class="flex flex-wrap gap-x-4 gap-y-1 text-sm"><a href="/receipt/${encodeURIComponent(s.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Signed receipt</a><a href="/receipt/${encodeURIComponent(s.id)}/sticker" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Print a fuse box sticker</a></p>` : ''}
               ${fb}
               <div class="flex flex-wrap items-center gap-2">
                 <input type="text" readonly value="${esc(url)}" aria-label="Link for ${esc(s.title)}" class="min-w-0 flex-1 basis-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73] sm:basis-0">
@@ -1591,10 +1592,15 @@
           if (!button) return;
           const action = button.dataset.signoffAction;
           if (action === 'withdraw' && !confirm('Withdraw this link? Your customer won’t be able to use it.')) return;
-          if (action === 'finish' && !confirm('Mark the work finished? If the customer locked the scope, they’ll be emailed to sign it off.')) return;
+          let parts = '';
+          if (action === 'finish') {
+            const answer = prompt('Mark the work finished? If the customer locked the scope, they’ll be emailed to sign it off.\n\nParts or materials used (optional, e.g. “Worcester Bosch 4000 30kW, Hive thermostat”). Shown on the job’s signed receipt.', '');
+            if (answer === null) return;
+            parts = answer.trim().slice(0, 300);
+          }
           button.disabled = true;
           try {
-            const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(button.dataset.signoffId)}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action }) });
+            const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(button.dataset.signoffId)}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(action === 'finish' ? { action, parts } : { action }) });
             const body = await res.json().catch(() => ({}));
             if (res.ok) renderSignoffs(body.signoffs);
             else button.disabled = false;

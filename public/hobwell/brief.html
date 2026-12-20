@@ -280,6 +280,11 @@
             </div>
 
             <label class="mt-5 flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-[#5E6A5B]">
+              <input id="remedial" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
+              <span>This is putting right work someone else did. <span class="text-[#5E6A5B]">Professionals will see that before they quote, so they know to look at what was done.</span></span>
+            </label>
+
+            <label class="mt-5 flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-[#5E6A5B]">
               <input id="support-optin" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
               I’m self-employed or planning to start a business. Tell me about Hobwell business support.
             </label>
@@ -820,7 +825,7 @@
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'create', service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id }),
+            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id }),
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok) { referral = null; try { sessionStorage.removeItem(REFERRAL_KEY); } catch {} }

@@ -50,6 +50,11 @@ Key facts:
 - [Home work agreement](${o}/tools/builder-contract): A plain-English record of the job, price and dates that both sides confirm.
 - [All free tools](${o}/tools)
 
+## For AI assistants and developers
+
+- MCP server (Streamable HTTP, no key): ${o}/mcp. Tools: check_company, check_quote_price, find_checked_trades, verify_work_receipt.
+- [Developers](${o}/developers): the MCP server, the open listings API, verifiable work receipts and open data.
+
 ## Research
 
 - [Building trade company closures, town by town](${o}/research/trade-closures): How many building-trade limited companies opened, were dissolved and went into insolvency this year in Hobwell's towns, from the Companies House register. Updated daily, with a CSV download.${pricesLive ? `\n- [What home repairs really cost](${o}/research/home-repair-prices): What checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade.` : ''}
