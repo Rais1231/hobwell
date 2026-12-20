@@ -1,5 +1,6 @@
 import 'server-only'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
+import { shareImage } from '@/lib/share-cards'
 
 // The standalone micro-tools under /tools/: each does one job well, works without an account, and links back to
 // the rest of Hobwell. Shared layout pieces live here so the three pages look and behave alike.
@@ -41,7 +42,32 @@ export function moreTools(current: string) {
 
 export async function toolPage(meta: { slug: string; title: string; description: string; origin: string }, body: string) {
   const template = await loadTemplate('town')
-  return renderPage(template, { title: meta.title, description: meta.description, url: `${meta.origin}/tools/${meta.slug}` }, `<div class="flex flex-col gap-8 py-10">${body}${moreTools(meta.slug)}</div>`)
+  const url = `${meta.origin}/tools/${meta.slug}`
+  const name = others[meta.slug]?.title ?? meta.title.replace(/ — Hobwell$/, '')
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${meta.origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Free tools', item: `${meta.origin}/tools` },
+        { '@type': 'ListItem', position: 3, name, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name,
+      description: meta.description,
+      url,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+      publisher: { '@type': 'Organization', name: 'Hobwell', url: meta.origin },
+    },
+  ]
+  return renderPage(template, { title: meta.title, description: meta.description, url, image: shareImage(meta.origin, 'page', meta.slug), jsonLd }, `<div class="flex flex-col gap-8 py-10">${body}${moreTools(meta.slug)}</div>`)
 }
 
 // ---------- Home work agreement ----------

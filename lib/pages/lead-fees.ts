@@ -2,6 +2,7 @@ import 'server-only'
 import { MATCH_FEE_BANDS, type Band } from '@/lib/match-fees'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
+import { shareImage } from '@/lib/share-cards'
 
 // /no-lead-fees: for tradespeople comparing Hobwell with paying for leads or a monthly listing.
 // Every Hobwell fact here must match the business page and lib/matching.ts (3 professionals per brief, fee charged
@@ -201,6 +202,7 @@ export async function leadFeesPage(origin: string) {
       title: 'No lead fees: only pay when you win the job — Hobwell',
       description: 'Tired of paying for leads that go nowhere? On Hobwell, tradespeople quote for free and pay one fixed fee only when a customer chooses them, refunded if they never reply.',
       url: `${origin}${path}`,
+      image: shareImage(origin, 'page', 'no-lead-fees'),
       jsonLd: [
         breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: 'For trades & professionals', path: '/business' }, { name: 'No lead fees', path }]),
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
