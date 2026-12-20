@@ -76,11 +76,11 @@ export async function searchRows(): Promise<SearchRow[] | null> {
   const day = (offset: number) => new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10)
   const accessToken = await token()
   const site = await siteFor(accessToken)
-  // Search Console data lags by about 3 days.
+  // The last 28 days including Google's newest (not yet final) data, so a young site's first searches show up.
   const res = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ startDate: day(31), endDate: day(3), dimensions: ['query', 'page'], rowLimit: 2000 }),
+    body: JSON.stringify({ startDate: day(28), endDate: day(0), dimensions: ['query', 'page'], rowLimit: 5000, dataState: 'all' }),
     signal: AbortSignal.timeout(20_000),
   })
   if (!res.ok) throw await googleError(res, 'search analytics')
@@ -88,10 +88,28 @@ export async function searchRows(): Promise<SearchRow[] | null> {
   return (data.rows ?? []).map(r => ({ query: r.keys[0], page: r.keys[1], clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position }))
 }
 
+// Searches by people, not SEO tools (site:, intitle: and similar), and not for Hobwell itself (already first).
+const isCustomerSearch = (query: string) => !/\b(?:site|intitle|inurl|intext|related|cache):/i.test(query) && !/\bhobwell\b/i.test(query)
+
 export function opportunities(rows: SearchRow[]) {
-  const nearPageOne = rows.filter(r => r.position >= 8 && r.position <= 20 && r.impressions >= 20).sort((a, b) => b.impressions - a.impressions).slice(0, 12)
-  const lowClicks = rows.filter(r => r.position < 8 && r.impressions >= 50 && r.ctr < 0.02).sort((a, b) => b.impressions - a.impressions).slice(0, 8)
-  return { nearPageOne, lowClicks }
+  const searches = rows.filter(r => isCustomerSearch(r.query))
+  // Minimums grow with the site: a young site's first searches have a handful of impressions each.
+  const total = rows.reduce((n, r) => n + r.impressions, 0)
+  const scale = total < 2_000 ? 0.1 : total < 20_000 ? 0.4 : 1
+  const nearPageOne = searches.filter(r => r.position >= 8 && r.position <= 20 && r.impressions >= Math.max(1, Math.round(20 * scale))).sort((a, b) => b.impressions - a.impressions).slice(0, 12)
+  const lowClicks = searches.filter(r => r.position < 8 && r.impressions >= Math.max(5, Math.round(50 * scale)) && r.ctr < 0.02).sort((a, b) => b.impressions - a.impressions).slice(0, 8)
+  // The searches the site is starting to appear for, each with the page Google shows for it.
+  const byQuery = new Map<string, SearchRow>()
+  for (const r of searches) {
+    const seen = byQuery.get(r.query)
+    if (!seen) byQuery.set(r.query, { ...r })
+    else {
+      const best = seen.impressions >= r.impressions ? seen : r
+      byQuery.set(r.query, { ...best, impressions: seen.impressions + r.impressions, clicks: seen.clicks + r.clicks })
+    }
+  }
+  const appearing = [...byQuery.values()].sort((a, b) => b.impressions - a.impressions || a.position - b.position).slice(0, 15)
+  return { nearPageOne, lowClicks, appearing }
 }
 
 /** Mondays only (UTC). Returns how many staff were emailed, or null when it didn't run. */
