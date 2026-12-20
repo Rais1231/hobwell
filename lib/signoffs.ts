@@ -5,6 +5,8 @@ import { db } from '@/lib/db'
 import { jobSignoff, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffReplyEmail, signoffSignedEmail } from '@/lib/email-templates'
+import { after } from 'next/server'
+import { pingIndexNow } from '@/lib/indexnow'
 import { sameOwner } from '@/lib/mailbox'
 import { openTrades, publicIdFor } from '@/lib/open-standard'
 import { businessViewFor } from '@/lib/shared-quotes'
@@ -317,7 +319,19 @@ export async function signOff(token: string, body: Record<string, unknown> | nul
   if (!done) return fail('expired')
   const owner = await ownerOf(s.tradeUserId)
   if (owner) await sendEmail({ to: owner.email, ...signoffSignedEmail(owner, { title: s.title, promiseKept: body.promiseKept }, link) })
+  if (body.publish === true) announceRecord(s.tradeUserId)
   return { ok: true, id: done.id }
+}
+
+/**
+ * A newly public work record changes the business's public record and its company check page: tell IndexNow, after
+ * the response so the customer never waits for it.
+ */
+function announceRecord(tradeUserId: string) {
+  after(async () => {
+    const [account] = await db.select({ companyNumber: tradeAccount.companyNumber }).from(tradeAccount).where(eq(tradeAccount.userId, tradeUserId)).limit(1)
+    await pingIndexNow([`/r/${publicIdFor(tradeUserId)}`, account?.companyNumber ? `/check/${account.companyNumber}` : null])
+  })
 }
 
 /** During the warranty, the signed-off customer reports a problem from their link. The business is emailed. */
@@ -329,7 +343,9 @@ export async function setPublished(token: string, publish: unknown): Promise<{ o
     .update(jobSignoff)
     .set({ isPublic: publish })
     .where(and(eq(jobSignoff.customerToken, token), isNotNull(jobSignoff.signedAt)))
-    .returning({ id: jobSignoff.id })
+    .returning({ id: jobSignoff.id, tradeUserId: jobSignoff.tradeUserId })
+  // Published or withdrawn, the public pages change either way.
+  if (done) announceRecord(done.tradeUserId)
   return done ? { ok: true } : fail('expired')
 }
 

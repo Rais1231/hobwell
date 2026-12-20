@@ -8,6 +8,7 @@ import { db } from '@/lib/db'
 import { companyAlert } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { companyAlertChangeEmail, companyAlertConfirmEmail } from '@/lib/email-templates'
+import { pingIndexNow } from '@/lib/indexnow'
 
 // Company status alerts (/tools/company-watch). Anyone can watch a UK company: a builder holding their deposit,
 // a supplier, a client. A daily check of the Companies House register emails them if it changes for the worse or
@@ -92,6 +93,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
     .limit(COMPANIES_PER_RUN)
   let checked = 0
   let emailed = 0
+  const changed: string[] = []
   for (const { number } of due) {
     const profile = await getProfile(number).catch(() => null)
     // Companies House unreachable or the company gone from the register: try again tomorrow, change nothing.
@@ -106,6 +108,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
       if (!w.lastAccountsOverdue && now.accountsOverdue) changes.push('Its accounts are now overdue at Companies House.')
       if (w.lastAccountsOverdue && !now.accountsOverdue) changes.push('Its overdue accounts have now been filed.')
       if (changes.length) {
+        if (!changed.includes(number)) changed.push(number)
         await sendEmail({ to: w.email, ...companyAlertChangeEmail({ name: w.name, number, changes, serious: Boolean(now.reason) || now.insolvency }, link, `/api/company-alerts/unsubscribe?t=${w.unsubscribeToken}`) })
         emailed++
       }
@@ -115,5 +118,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
       .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, lastCheckedAt: new Date() })
       .where(inArray(companyAlert.id, watchers.map(w => w.id).concat(-1)))
   }
+  // Their /check pages now show the new status: one IndexNow ping for the lot.
+  await pingIndexNow(changed.map(number => `/check/${number}`))
   return { checked, emailed }
 }
