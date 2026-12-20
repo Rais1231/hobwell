@@ -1,0 +1,67 @@
+import 'server-only'
+import { createSign } from 'node:crypto'
+import { sendEmail } from '@/lib/email'
+import { staffSearchReportEmail } from '@/lib/email-templates'
+
+// The weekly Search Console report for the Hobwell team (run from the daily cron, on Mondays). Two lists from the
+// last 28 days: searches close to page one (positions 8 to 20 with real impressions), where a better page could
+// win the click, and pages already near the top that few people click, where the title or description needs work.
+//
+// Needs GSC_SERVICE_ACCOUNT_JSON: a Google Cloud service account key (JSON), with the service account's email
+// added as a user on the Search Console property. GSC_SITE_URL is optional (default sc-domain:hobwell.co.uk).
+// Without the key it does nothing.
+
+export type SearchRow = { query: string; page: string; clicks: number; impressions: number; ctr: number; position: number }
+
+const b64url = (input: string | Buffer) => Buffer.from(input).toString('base64url')
+
+async function accessToken(key: { client_email: string; private_key: string }) {
+  const now = Math.floor(Date.now() / 1000)
+  const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({ iss: key.client_email, scope: 'https://www.googleapis.com/auth/webmasters.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }))}`
+  const signature = createSign('RSA-SHA256').update(unsigned).sign(key.private_key)
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${b64url(signature)}` }),
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!res.ok) throw new Error(`token ${res.status}`)
+  return ((await res.json()) as { access_token: string }).access_token
+}
+
+export async function searchRows(): Promise<SearchRow[] | null> {
+  const raw = process.env.GSC_SERVICE_ACCOUNT_JSON
+  if (!raw) return null
+  const key = JSON.parse(raw) as { client_email: string; private_key: string }
+  const site = process.env.GSC_SITE_URL || 'sc-domain:hobwell.co.uk'
+  const day = (offset: number) => new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10)
+  const token = await accessToken(key)
+  // Search Console data lags by about 3 days.
+  const res = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ startDate: day(31), endDate: day(3), dimensions: ['query', 'page'], rowLimit: 2000 }),
+    signal: AbortSignal.timeout(20_000),
+  })
+  if (!res.ok) throw new Error(`search analytics ${res.status}`)
+  const data = (await res.json()) as { rows?: { keys: [string, string]; clicks: number; impressions: number; ctr: number; position: number }[] }
+  return (data.rows ?? []).map(r => ({ query: r.keys[0], page: r.keys[1], clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position }))
+}
+
+export function opportunities(rows: SearchRow[]) {
+  const nearPageOne = rows.filter(r => r.position >= 8 && r.position <= 20 && r.impressions >= 20).sort((a, b) => b.impressions - a.impressions).slice(0, 12)
+  const lowClicks = rows.filter(r => r.position < 8 && r.impressions >= 50 && r.ctr < 0.02).sort((a, b) => b.impressions - a.impressions).slice(0, 8)
+  return { nearPageOne, lowClicks }
+}
+
+/** Mondays only (UTC). Returns how many staff were emailed, or null when it didn't run. */
+export async function sendSearchReport(link: (path: string) => string, now = new Date()) {
+  if (now.getUTCDay() !== 1 || !process.env.GSC_SERVICE_ACCOUNT_JSON) return null
+  const rows = await searchRows()
+  if (!rows) return null
+  const report = opportunities(rows)
+  const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
+  const email = staffSearchReportEmail({ ...report, totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
+  const sent = await Promise.all(staff.map(to => sendEmail({ to, ...email })))
+  return sent.filter(Boolean).length
+}

@@ -154,10 +154,9 @@
             const copy = s.mode === 'freeze'
               ? ['snowflake', 'Freezing nights are forecast' + (s.low !== null ? ', down to ' + s.low + '°C' : '') + '. Protect your pipes and boiler.', [link('/guides/frozen-condensate-pipe', 'Boiler stopped in the cold?'), link('/guides/burst-pipe', 'What to do about a burst pipe'), link('/brief', 'Get urgent help')]]
               : ['wind', 'Gales are forecast' + (s.wind ? ', with winds around ' + s.wind + ' mph' : '') + '. Check for loose tiles, fences and gutters once it’s safe.', [link('/guides/storm-damage-repair-cost', 'Storm damage: what to do and costs'), link('/guides/gutter-cleaning-cost', 'Gutters'), link('/brief', 'Get urgent help')]];
-            document.getElementById('season-text').innerHTML = '<i data-lucide="' + copy[0] + '" class="h-4 w-4 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span>' + copy[1] + '</span>';
+            document.getElementById('season-text').innerHTML = '<iconify-icon icon="solar:' + copy[0] + '-linear" width="18" aria-hidden="true" class="shrink-0 text-[#244B3D]"></iconify-icon><span>' + copy[1] + '</span>';
             document.getElementById('season-links').innerHTML = copy[2].join('');
             document.getElementById('season-banner').hidden = false;
-            if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
             window.va?.('event', { name: 'Season banner shown', data: { mode: s.mode } });
           } catch {}
         })();
