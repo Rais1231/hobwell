@@ -535,7 +535,7 @@ type SearchItem = { query: string; page: string; clicks: number; impressions: nu
 /** To the Hobwell team on Mondays: where search is closest to paying off (lib/search-console.ts). */
 export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
   const path = (page: string) => page.replace(/^https?:\/\/[^/]+/, '') || '/'
-  const line = (r: SearchItem) => `“${r.query}” on ${path(r.page)}: position ${r.position.toFixed(1)}, ${r.impressions.toLocaleString('en-GB')} impressions, ${r.clicks} clicks`
+  const line = (r: SearchItem) => `“${r.query}” on ${path(r.page)}: position ${r.position.toFixed(1)}, ${r.impressions.toLocaleString('en-GB')} impressions, ${r.clicks} click${r.clicks === 1 ? '' : 's'}`
   return layout({
     subject: `Search this week: ${report.totalClicks.toLocaleString('en-GB')} clicks from ${report.totalImpressions.toLocaleString('en-GB')} impressions`,
     preheader: `${report.nearPageOne.length} searches close to page one, ${report.lowClicks.length} pages that need a better title.`,
