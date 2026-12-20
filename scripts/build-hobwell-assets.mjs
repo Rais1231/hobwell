@@ -23,6 +23,18 @@ require('esbuild').buildSync({
   logLevel: 'warning',
 })
 
+// Vercel Blob's browser upload, for photos and videos on the brief page (scripts/blob-upload-client.js).
+require('esbuild').buildSync({
+  entryPoints: [path.join(root, 'scripts/blob-upload-client.js')],
+  outfile: path.join(vendorDir, 'blob-upload.js'),
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: 'es2019',
+  platform: 'browser',
+  logLevel: 'warning',
+})
+
 // Pages refer to the families as 'DM Sans' and 'Manrope', so the self-hosted faces keep those names.
 const fontsDir = path.join(vendorDir, 'fonts')
 fs.mkdirSync(fontsDir, { recursive: true })

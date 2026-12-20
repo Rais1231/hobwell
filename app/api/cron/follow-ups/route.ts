@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { siteOrigin } from '@/lib/check/public-report'
 import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { checkCompanies } from '@/lib/company-watch'
+import { deleteOldMedia } from '@/lib/job-media'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
 import { retryUnmatched, sendFollowUps } from '@/lib/matching'
 import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
@@ -26,5 +27,10 @@ export async function GET(req: Request) {
   const staffDemand = await sendStaffDemand(link)
   const jobAlerts = await sendJobAlerts(link)
   const companyAlerts = await checkCompanyAlerts(link)
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts }, { headers: { 'Cache-Control': 'no-store' } })
+  // Customers' job photos and videos are kept for a few months only (lib/job-media.ts).
+  const mediaDeleted = await deleteOldMedia().catch(error => {
+    console.warn('[cron] media cleanup failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, mediaDeleted }, { headers: { 'Cache-Control': 'no-store' } })
 }

@@ -9,6 +9,7 @@ import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCreden
 import { sendEmail } from '@/lib/email'
 import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail } from '@/lib/email-templates'
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
+import { mediaFor } from '@/lib/job-media'
 import { sendPushTo } from '@/lib/push'
 import { redactContacts } from '@/lib/redact'
 
@@ -278,9 +279,10 @@ export async function tradeJobs(tradeUserId: string, { all = false }: { all?: bo
     .where(eq(briefMatch.tradeUserId, tradeUserId))
     .orderBy(desc(briefMatch.createdAt))
     .limit(all ? 100_000 : 50)
-  const fees = rows.length
-    ? await db.select().from(matchFee).where(and(eq(matchFee.userId, tradeUserId), inArray(matchFee.matchRef, rows.map(r => `match:${r.match.id}`))))
-    : []
+  const [fees, media] = await Promise.all([
+    rows.length ? db.select().from(matchFee).where(and(eq(matchFee.userId, tradeUserId), inArray(matchFee.matchRef, rows.map(r => `match:${r.match.id}`)))) : [],
+    mediaFor(rows.map(r => r.brief.id)).catch((): Awaited<ReturnType<typeof mediaFor>> => new Map()),
+  ])
   return rows.map(({ match, brief, customer }) => {
     const chosen = match.status === 'chosen'
     const fee = fees.find(f => f.matchRef === `match:${match.id}`)
@@ -297,6 +299,7 @@ export async function tradeJobs(tradeUserId: string, { all = false }: { all?: bo
       access: brief.access ? redactContacts(brief.access).text : null,
       timing: brief.timing,
       remedial: brief.remedial,
+      media: (media.get(brief.id) ?? []).map(({ url, type }) => ({ url, type })),
       area: publicArea(brief),
       range: brief.rangeLow && brief.rangeHigh ? [brief.rangeLow, brief.rangeHigh] : null,
       requirements: brief.requirements.map(type => CREDENTIALS[type as CredentialType]?.short ?? type),
