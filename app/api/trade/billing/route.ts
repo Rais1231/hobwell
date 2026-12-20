@@ -31,6 +31,7 @@ const feeView = (fee: Fee) => ({
   band: fee.band,
   label: MATCH_FEE_BANDS[fee.band as Band]?.label ?? 'Match',
   amountPence: fee.amountPence,
+  creditPence: fee.creditPence,
   status: fee.status,
   message: fee.failureMessage,
   test: !fee.livemode,

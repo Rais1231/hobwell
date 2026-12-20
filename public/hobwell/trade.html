@@ -407,6 +407,12 @@
               <input id="so-price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
             </div>
             <div>
+              <label for="so-materials" class="text-sm text-[#5E6A5B]">Of which materials (£, optional)</label>
+              <input id="so-materials" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73]" aria-describedby="so-materials-help">
+              <label class="mt-2 flex items-start gap-2 text-sm text-[#5E6A5B]"><input id="so-at-cost" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-[#244B3D]">Materials charged at what I paid, and I’ll share the receipts</label>
+              <p id="so-materials-help" class="mt-1 text-xs leading-relaxed text-[#5E6A5B]">Optional. Showing labour and materials separately builds trust; you can add receipts once the record is saved.</p>
+            </div>
+            <div>
               <label for="so-area" class="text-sm text-[#5E6A5B]">Postcode district (optional)</label>
               <input id="so-area" type="text" maxlength="5" placeholder="HP13" autocomplete="off" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm uppercase outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
             </div>
@@ -464,6 +470,7 @@
             </div>
           </div>
           <p id="pass-on-count" class="mt-3 text-sm text-[#5E6A5B]"></p>
+          <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">When a job you passed on goes ahead with another checked business, you get half its match fee as credit off your own next match fees. Up to four credits a month; not for jobs you win yourself. <span id="pass-on-credit" class="text-[#244B3D]"></span></p>
         </section>
 
         <section id="record" aria-labelledby="record-title" class="mt-9 scroll-mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
@@ -735,6 +742,7 @@
           };
           select.onchange = update;
           update();
+          $('pass-on-credit').textContent = passOn.creditPence > 0 ? `Credit available: £${(passOn.creditPence / 100).toFixed(2)}.` : '';
           $('pass-on-count').textContent = passOn.passedOn == null ? '' : passOn.passedOn === 0 ? 'No jobs passed on yet.' : `You’ve passed on ${passOn.passedOn} job${passOn.passedOn === 1 ? '' : 's'}. Thank you.`;
         }
 
@@ -873,7 +881,7 @@
               ? `<button type="button" data-approve-fee="${fee.id}" class="min-h-9 rounded-full bg-[#244B3D] px-4 text-sm text-[#FFFFFF]">Approve payment</button>`
               : fee.status === 'succeeded' && fee.test ? `<button type="button" data-refund-fee="${fee.id}" class="min-h-9 rounded-full border border-[#DDE2D5] px-4 text-sm text-[#244B3D] hover:border-[#929E73]">Refund</button>` : '';
             return `<li class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDE2D5] py-3 last:border-b-0">
-              <span class="min-w-0"><span class="block text-sm">${esc(fee.label)} · ${pence(fee.amountPence)}${fee.test ? ' <span class="text-xs text-[#5E6A5B]">(test)</span>' : ''}</span><span class="block text-sm text-[#5E6A5B]">${esc(when)}${fee.message && fee.status !== 'succeeded' ? ' · ' + esc(fee.message) : ''}</span></span>
+              <span class="min-w-0"><span class="block text-sm">${esc(fee.label)} · ${pence(fee.amountPence)}${fee.creditPence > 0 ? ` <span class="text-xs text-[#244B3D]">(after ${pence(fee.creditPence)} pass-on credit)</span>` : ''}${fee.test ? ' <span class="text-xs text-[#5E6A5B]">(test)</span>' : ''}</span><span class="block text-sm text-[#5E6A5B]">${esc(when)}${fee.message && fee.status !== 'succeeded' ? ' · ' + esc(fee.message) : ''}</span></span>
               <span class="flex items-center gap-3"><span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>${action}</span>
             </li>`;
           }).join('');
@@ -1490,7 +1498,7 @@
           'put-right': ['Put right', 'bg-[#244B3D] text-[#FFFFFF]'],
         };
         const BUSINESS_TAGS = ['Clear about what they wanted', 'Easy to reach', 'Paid on time', 'Changed the scope', 'Access was difficult', 'Paid late'];
-        const SIGNOFF_ERRORS = { 'bad-title': 'Add a short description of the job.', 'bad-date': 'Pick the day you finished, within the last year.', 'bad-dates': 'Check the dates: the finish date can’t be before the start.', 'bad-price': 'Enter a price between £1 and £1,000,000.', 'price-needed': 'A scope lock needs a fixed price.', 'bad-area': 'Enter a postcode district like HP13, or leave it blank.', 'not-a-trade-account': 'Set up your business details first.', 'rate-limited': 'You’ve created a lot of links today. Try again tomorrow.' };
+        const SIGNOFF_ERRORS = { 'bad-materials': 'Materials can’t be more than the whole price.', 'bad-title': 'Add a short description of the job.', 'bad-date': 'Pick the day you finished, within the last year.', 'bad-dates': 'Check the dates: the finish date can’t be before the start.', 'bad-price': 'Enter a price between £1 and £1,000,000.', 'price-needed': 'A scope lock needs a fixed price.', 'bad-area': 'Enter a postcode district like HP13, or leave it blank.', 'not-a-trade-account': 'Set up your business details first.', 'rate-limited': 'You’ve created a lot of links today. Try again tomorrow.' };
         const shortDay = iso => new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
         const soStage = () => document.querySelector('input[name="so-stage"]:checked').value;
         function syncStage() {
@@ -1530,6 +1538,16 @@
                 <span class="rounded-full px-3 py-1 text-xs ${tone}">${esc(label)}</span>
               </div>
               ${s.stage === 'problem' ? `<p class="rounded-xl bg-[#FAF0DF] p-3 text-sm text-[#5C4A2E]">Reported ${esc(shortDay(s.problemAt))}: “${esc(s.problemNote || '')}”. Their email is in the message we sent you.</p>` : ''}
+              ${s.stage === 'awaiting-signoff' && s.completedOn ? (() => {
+                const days = Math.max(0, Math.round((Date.now() - Date.parse(s.completedOn + 'T12:00:00Z')) / 86400000));
+                return `<p class="flex items-start gap-2 rounded-xl bg-[#F0F3E9] p-3 text-sm leading-relaxed text-[#244B3D]"><i data-lucide="send" class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true"></i><span>${days >= 3 ? `Finished ${days} days ago and not signed off yet.` : 'Finished.'} Send your customer the sign-off link below: they get a dated record${s.warrantyUntil ? ' and their warranty' : ''}, and a “done as agreed” counts on your public record.</span></p>`;
+              })() : ''}
+              ${s.materialsPence != null ? `<div class="flex flex-col gap-2 rounded-xl border border-[#DDE2D5] p-3 text-sm">
+                <p class="text-[#263E34]">Materials ${pence(s.materialsPence)}${s.materialsAtCost ? ' <span class="text-[#5E6A5B]">at cost</span>' : ''} · ${s.receipts.length ? `${s.receipts.length} receipt${s.receipts.length === 1 ? '' : 's'} shared` : 'no receipts yet'}</p>
+                ${s.receipts.length ? `<ul class="flex flex-col gap-1">${s.receipts.map(r => `<li class="flex items-center justify-between gap-2"><a href="${esc(r.url)}" target="_blank" rel="noopener" class="min-w-0 truncate text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(r.name)}</a><button type="button" data-receipt-remove="${r.id}" data-signoff-id="${esc(s.id)}" class="shrink-0 text-xs text-[#5E6A5B] hover:text-[#7B2D22]">Remove</button></li>`).join('')}</ul>` : ''}
+                ${s.receipts.length < 10 ? `<label class="flex flex-col gap-1 text-[#5E6A5B]">Add a receipt (photo or PDF, up to 4 MB)<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-receipt-upload="${esc(s.id)}" class="text-sm file:mr-2 file:rounded-full file:border-0 file:bg-[#F0F3E9] file:px-3 file:py-1 file:text-[#244B3D]"></label>` : ''}
+                <p class="text-xs text-[#5E6A5B]">Only you and the customer (through their private link) can open receipts. Cover anything you don’t want to share, like account numbers.</p>
+              </div>` : ''}
               ${s.signedAt ? `<p class="flex flex-wrap gap-x-4 gap-y-1 text-sm"><a href="/receipt/${encodeURIComponent(s.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Signed receipt</a><a href="/receipt/${encodeURIComponent(s.id)}/sticker" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Print a fuse box sticker</a></p>` : ''}
               ${fb}
               <div class="flex flex-wrap items-center gap-2">
@@ -1548,6 +1566,20 @@
           $('signoff-list').innerHTML = list.map(signoffRow).join('');
           icons();
         }
+        // Materials receipts: picking a file uploads it straight away.
+        $('signoff-list').addEventListener('change', async event => {
+          const input = event.target.closest('[data-receipt-upload]');
+          if (!input || !input.files || !input.files[0]) return;
+          const file = input.files[0];
+          if (file.size > 4 * 1024 * 1024) { alert('That file is over 4 MB. Try a smaller photo or PDF.'); input.value = ''; return; }
+          input.disabled = true;
+          const form = new FormData();
+          form.append('file', file);
+          const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(input.dataset.receiptUpload)}/receipts`, { method: 'POST', credentials: 'same-origin', body: form }).catch(() => null);
+          const body = res ? await res.json().catch(() => ({})) : {};
+          if (res && res.ok) renderSignoffs(body.signoffs);
+          else { alert(body.error === 'bad-file' ? 'Use a photo (JPEG, PNG, WebP) or a PDF, up to 4 MB.' : body.error === 'too-many' ? 'Up to 10 receipts per record.' : 'That didn’t upload. Please try again.'); input.disabled = false; input.value = ''; }
+        });
         async function loadSignoffs() {
           try {
             const res = await fetch('/api/trade/signoffs', { credentials: 'same-origin', cache: 'no-store' });
@@ -1569,7 +1601,7 @@
           try {
             const res = await fetch('/api/trade/signoffs', {
               method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ stage, title, notes: $('so-notes').value.trim(), price: $('so-price').value, postcodeArea: $('so-area').value.trim(), startOn: stage === 'before' ? $('so-start').value : '', targetOn: stage === 'before' ? $('so-target').value : '', completedOn: stage === 'after' ? $('so-date').value : '', warrantyMonths: Number($('so-warranty').value) }),
+              body: JSON.stringify({ stage, title, notes: $('so-notes').value.trim(), price: $('so-price').value, materials: $('so-materials').value, materialsAtCost: $('so-at-cost').checked, postcodeArea: $('so-area').value.trim(), startOn: stage === 'before' ? $('so-start').value : '', targetOn: stage === 'before' ? $('so-target').value : '', completedOn: stage === 'after' ? $('so-date').value : '', warrantyMonths: Number($('so-warranty').value) }),
             });
             const body = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(SIGNOFF_ERRORS[body.error] || 'That didn’t work. Please try again.');
@@ -1587,6 +1619,15 @@
             await navigator.clipboard?.writeText(copy.dataset.signoffCopy).catch(() => {});
             copy.lastChild.textContent = 'Copied';
             setTimeout(() => { copy.lastChild.textContent = 'Copy link'; }, 1500);
+            return;
+          }
+          const remove = event.target.closest('[data-receipt-remove]');
+          if (remove) {
+            if (!confirm('Remove this receipt? The customer won’t see it any more.')) return;
+            remove.disabled = true;
+            const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(remove.dataset.signoffId)}/receipts?file=${encodeURIComponent(remove.dataset.receiptRemove)}`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
+            const body = res ? await res.json().catch(() => ({})) : {};
+            if (res && res.ok) renderSignoffs(body.signoffs); else remove.disabled = false;
             return;
           }
           const button = event.target.closest('[data-signoff-action]');

@@ -3,6 +3,7 @@ import { and, desc, eq, inArray, isNull, lt, or, sql } from 'drizzle-orm'
 import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { matchFee, tradeBilling, user } from '@/lib/db/schema'
+import { applyCredit, awardPassOnCredit, reverseCreditsFor } from '@/lib/fee-credits'
 import { stripe, stripeTestMode } from '@/lib/stripe'
 
 // The single source of truth for match fee prices. The business and brief pages show the same bands.
@@ -131,6 +132,7 @@ async function settle(fee: Fee, intent: Stripe.PaymentIntent, stripeMessage?: st
     })
     .where(eq(matchFee.id, fee.id))
     .returning()
+  if (updated?.status === 'succeeded') await awardPassOnCredit(updated)
   return updated
 }
 
@@ -166,10 +168,23 @@ export async function chargeMatchFee(input: { matchRef: string; userId: string; 
     .returning()
   if (!fee) return { ok: true, value: existing }
 
+  // Pass-on credit comes off first, while this request holds the fee. Only ever on a fee's first charge attempt, so
+  // a retry (or a crashed charge picked up later) reuses exactly the same amount and Stripe idempotency key and can
+  // never become a second payment. Fully covered: nothing to charge the card.
+  const priced = existing.status === 'pending' ? await applyCredit(fee) : fee
+  if (priced.amountPence <= 0) {
+    const [paid] = await db
+      .update(matchFee)
+      .set({ status: 'succeeded', failureMessage: null, chargedAt: new Date(), updatedAt: new Date() })
+      .where(and(eq(matchFee.id, priced.id), eq(matchFee.status, 'charging')))
+      .returning()
+    return { ok: true, value: paid ?? priced }
+  }
+
   try {
     const intent = await client.paymentIntents.create(
       {
-        amount: fee.amountPence,
+        amount: priced.amountPence,
         currency: 'gbp',
         customer: billing.stripeCustomerId,
         payment_method: billing.paymentMethodId,
@@ -180,10 +195,10 @@ export async function chargeMatchFee(input: { matchRef: string; userId: string; 
       },
       { idempotencyKey: `hobwell-match-fee:${fee.id}:${fee.attempt}` },
     )
-    return { ok: true, value: await settle(fee, intent) }
+    return { ok: true, value: await settle(priced, intent) }
   } catch (error) {
     const raw = error instanceof Stripe.errors.StripeError ? (error.raw as { payment_intent?: Stripe.PaymentIntent } | undefined) : undefined
-    if (raw?.payment_intent) return { ok: true, value: await settle(fee, raw.payment_intent, (error as Error).message) }
+    if (raw?.payment_intent) return { ok: true, value: await settle(priced, raw.payment_intent, (error as Error).message) }
     if (error instanceof Stripe.errors.StripeInvalidRequestError) {
       const [failed] = await db.update(matchFee).set({ status: 'failed', failureMessage: error.message, updatedAt: new Date() }).where(eq(matchFee.id, fee.id)).returning()
       return { ok: true, value: failed }
@@ -231,7 +246,10 @@ export async function confirmFeeAuthentication(userId: string, sessionId: string
     .set({ status: 'succeeded', paymentIntentId: intent.id, failureMessage: null, chargedAt: new Date(), updatedAt: new Date() })
     .where(and(eq(matchFee.id, fee.id), eq(matchFee.status, 'needs_authentication')))
     .returning()
-  if (updated) return { ok: true, value: updated }
+  if (updated) {
+    await awardPassOnCredit(updated)
+    return { ok: true, value: updated }
+  }
 
   // The webhook and the trade's return to the dashboard both confirm the same payment, often at the same moment.
   // If the other one just settled the fee with this payment, it isn't a duplicate: there's nothing to refund.
@@ -253,7 +271,17 @@ export async function refundMatchFee(userId: string, feeId: number): Promise<Res
     .set({ status: 'refunding', updatedAt: new Date() })
     .where(and(eq(matchFee.id, feeId), eq(matchFee.userId, userId), eq(matchFee.status, 'succeeded')))
     .returning()
-  if (!fee || !fee.paymentIntentId) return fail('not-refundable')
+  if (!fee) return fail('not-refundable')
+  if (!fee.paymentIntentId) {
+    // Paid entirely with pass-on credit: the refund gives the credit back, with nothing to send to the card.
+    if (fee.creditPence <= 0) {
+      await db.update(matchFee).set({ status: 'succeeded', updatedAt: new Date() }).where(eq(matchFee.id, fee.id))
+      return fail('not-refundable')
+    }
+    const [updated] = await db.update(matchFee).set({ status: 'refunded', refundedAt: new Date(), updatedAt: new Date() }).where(eq(matchFee.id, fee.id)).returning()
+    await reverseCreditsFor(updated)
+    return { ok: true, value: updated }
+  }
   try {
     const refund = await client.refunds.create({ payment_intent: fee.paymentIntentId }, { idempotencyKey: `hobwell-match-fee-refund:${fee.id}` })
     const [updated] = await db
@@ -261,6 +289,7 @@ export async function refundMatchFee(userId: string, feeId: number): Promise<Res
       .set({ status: 'refunded', refundId: refund.id, refundedAt: new Date(), updatedAt: new Date() })
       .where(eq(matchFee.id, fee.id))
       .returning()
+    await reverseCreditsFor(updated)
     return { ok: true, value: updated }
   } catch (error) {
     await db.update(matchFee).set({ status: 'succeeded', updatedAt: new Date() }).where(eq(matchFee.id, fee.id))
@@ -308,6 +337,7 @@ export async function refundedByStripe(paymentIntentId: string, refundId: string
     .set({ status: 'refunded', refundId, refundedAt: new Date(), updatedAt: new Date() })
     .where(and(eq(matchFee.paymentIntentId, paymentIntentId), inArray(matchFee.status, ['succeeded', 'refunding', 'disputed'])))
     .returning()
+  if (updated) await reverseCreditsFor(updated)
   return updated ?? null
 }
 

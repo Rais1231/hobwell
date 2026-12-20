@@ -31,6 +31,9 @@ function checks(v: SignoffView) {
 function terms(v: SignoffView) {
   const rows = [
     ['Price', v.pricePence ? `${gbp(v.pricePence)}, fixed` : 'Not set on this record'],
+    v.pricePence && v.materialsPence !== null && v.materialsPence !== undefined
+      ? ['Breakdown', `Labour and other ${gbp(v.pricePence - v.materialsPence)} · materials ${gbp(v.materialsPence)}${v.materialsAtCost ? ', charged at what the business paid' : ''}`]
+      : null,
     v.startOn || v.targetOn ? ['Dates', [v.startOn ? `Starts ${day(v.startOn)}` : null, v.targetOn ? `finished by ${day(v.targetOn)}` : null].filter(Boolean).join(', ')] : null,
     ['Warranty', v.warrantyMonths ? `${v.warrantyMonths >= 12 && v.warrantyMonths % 12 === 0 ? `${v.warrantyMonths / 12} year${v.warrantyMonths === 12 ? '' : 's'}` : `${v.warrantyMonths} month${v.warrantyMonths === 1 ? '' : 's'}`} on the work${v.warrantyUntil ? `, until ${day(v.warrantyUntil)}` : ' from when it’s finished'}. The business will put right faults in its work during this time.` : 'None beyond your legal rights'],
     v.postcodeArea ? ['Area', v.postcodeArea] : null,
@@ -78,6 +81,28 @@ function signForm(v: SignoffView) {
           </section>`
 }
 
+// What usually comes next after a signed-off job, limited to services Hobwell covers. Matched on the business's
+// trade and the job title; the first rule that fits wins.
+const NEXT_STEPS: { match: RegExp; next: { service: string; why: string }[] }[] = [
+  { match: /bath|shower|kitchen|plumb|tap|toilet|leak/i, next: [{ service: 'Handyman', why: 'tiling, sealant, boxing in or decorating' }, { service: 'Electrical', why: 'an extractor fan or new lighting' }] },
+  { match: /rewire|consumer unit|fuse|electric|socket|lighting/i, next: [{ service: 'Handyman', why: 'filling, plastering and decorating after the cables' }, { service: 'Heating', why: 'a boiler service while the house is opened up' }] },
+  { match: /boiler|heating|radiator|gas/i, next: [{ service: 'Plumbing', why: 'radiators, valves or a power flush' }, { service: 'Electrical', why: 'a smart thermostat or wiring' }] },
+  { match: /roof|gutter|chimney|driveway/i, next: [{ service: 'Roof & driveway cleaning', why: 'moss, gutters or the driveway' }, { service: 'Handyman', why: 'fascias, sheds or small repairs' }] },
+  { match: /tree|hedge|stump/i, next: [{ service: 'Gardening & fencing', why: 'fencing, turf or a tidy-up' }] },
+  { match: /garden|fenc|lawn|patio/i, next: [{ service: 'Tree removal', why: 'trees or stumps' }, { service: 'Roof & driveway cleaning', why: 'jet-washing the patio or drive' }] },
+]
+
+/** One calm "what's next" suggestion for the customer after they've signed off. On this page only, never emailed. */
+function nextStep(v: SignoffView) {
+  const text = `${v.business.trade ?? ''} ${v.title}`
+  const rule = NEXT_STEPS.find(r => r.match.test(text))
+  if (!rule) return ''
+  const links = rule.next
+    .map(n => `<li><a href="/brief?service=${encodeURIComponent(n.service)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${escapeHtml(n.service)}</a> <span class="text-[#5E6A5B]">for ${escapeHtml(n.why)}</span></li>`)
+    .join('')
+  return `<section aria-labelledby="next-title" class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="next-title" class="text-lg font-normal tracking-tight">Anything else to finish off?</h2><p class="text-[15px] leading-relaxed text-[#5E6A5B]">Get up to three quotes from checked local professionals, free and with no calls until you choose:</p><ul class="flex flex-col gap-1.5 text-[15px] leading-relaxed">${links}</ul></section>`
+}
+
 function actions(v: SignoffView, customer: boolean) {
   const today = new Date().toISOString().slice(0, 10)
   const name = escapeHtml(v.business.name)
@@ -101,12 +126,22 @@ function actions(v: SignoffView, customer: boolean) {
           : ''
       // Withdrawing consent to publish is as easy as giving it: one button on the customer's own link.
       const publishing = `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><p class="text-[15px] leading-relaxed text-[#263E34]">${v.isPublic ? 'Your anonymised record is published on Hobwell.' : 'Your record isn’t published. You can publish an anonymised version: the job, area, month and your answers, never your name or address.'}</p><div class="flex shrink-0 flex-wrap items-center gap-3"><button type="button" id="publish-toggle" data-publish="${v.isPublic ? 'false' : 'true'}" class="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#244B3D] px-4 py-2.5 text-sm text-[#244B3D] transition hover:bg-[#FFFFFF] disabled:opacity-60">${icon(v.isPublic ? 'eye-off' : 'eye', 16)}${v.isPublic ? 'Stop publishing my record' : 'Publish my record'}</button><p id="publish-status" role="status" class="text-sm text-[#5E6A5B]"></p></div></section>`
-      return problem + publishing
+      return problem + publishing + nextStep(v)
     }
   }
 }
 
-export async function signoffPage(v: SignoffView, origin: string, token: string | null) {
+type ReceiptLink = { id: number; name: string; type: string; url: string }
+
+function receiptsSection(receipts: ReceiptLink[], total: number) {
+  if (!total) return ''
+  if (!receipts.length) {
+    return `<p class="flex items-center gap-2 text-sm text-[#5E6A5B]">${icon('receipt', 16, 'text-[#244B3D]')}${total} materials receipt${total === 1 ? '' : 's'} shared with the customer.</p>`
+  }
+  return `<section aria-labelledby="receipts-title" class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="receipts-title" class="text-lg font-normal tracking-tight">Materials receipts</h2><ul class="flex flex-col gap-1.5 text-[15px]">${receipts.map(r => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${icon(r.type === 'application/pdf' ? 'file-text' : 'image', 16)}${escapeHtml(r.name)}</a></li>`).join('')}</ul></section>`
+}
+
+export async function signoffPage(v: SignoffView, origin: string, token: string | null, extras: { receipts?: ReceiptLink[]; receiptTotal?: number } = {}) {
   const template = await loadTemplate('town')
   const customer = Boolean(token)
   const body = `
@@ -118,6 +153,7 @@ export async function signoffPage(v: SignoffView, origin: string, token: string 
             ${v.notes ? `<p class="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(v.notes)}</p>` : ''}
           </div>
           ${terms(v)}
+          ${receiptsSection(extras.receipts ?? [], extras.receiptTotal ?? 0)}
           ${actions(v, customer)}
           <section aria-labelledby="trail-title" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">
             <h2 id="trail-title" class="text-lg font-normal tracking-tight">The record</h2>

@@ -1,8 +1,9 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
+import { del } from '@vercel/blob'
 import { and, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
-import { jobSignoff, tradeAccount, user } from '@/lib/db/schema'
+import { jobSignoff, signoffFile, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffReplyEmail, signoffSignedEmail } from '@/lib/email-templates'
 import { after } from 'next/server'
@@ -98,6 +99,10 @@ export async function createSignoff(userId: string, body: Record<string, unknown
   if (price !== null && (!Number.isFinite(price) || price < 1 || price > 1_000_000)) return fail('bad-price')
   if (before && price === null) return fail('price-needed')
   if (!WARRANTY.includes(warrantyMonths)) return fail('bad-warranty')
+  // Optional open-book split: materials can't be more than the whole price.
+  const materials = body?.materials === '' || body?.materials == null ? null : Number(body.materials)
+  if (materials !== null && (price === null || !Number.isFinite(materials) || materials < 0 || materials > price)) return fail('bad-materials')
+  const materialsAtCost = materials !== null && materials > 0 && body?.materialsAtCost === true
 
   let completedOn: string | null = null
   let startOn: string | null = null
@@ -125,6 +130,8 @@ export async function createSignoff(userId: string, body: Record<string, unknown
     targetOn,
     completedOn,
     pricePence: price === null ? null : Math.round(price * 100),
+    materialsPence: materials === null ? null : Math.round(materials * 100),
+    materialsAtCost,
     warrantyMonths,
   })
   return { ok: true, id }
@@ -133,14 +140,25 @@ export async function createSignoff(userId: string, body: Record<string, unknown
 /** The business's own records for the dashboard, newest first. Customer emails are never shown here. */
 export async function listSignoffs(userId: string) {
   const rows = await db.select().from(jobSignoff).where(eq(jobSignoff.tradeUserId, userId)).orderBy(desc(jobSignoff.createdAt)).limit(100)
+  const files = rows.length
+    ? await db
+        .select({ id: signoffFile.id, signoffId: signoffFile.signoffId, name: signoffFile.name })
+        .from(signoffFile)
+        .where(inArray(signoffFile.signoffId, rows.map(r => r.id)))
+        .orderBy(signoffFile.createdAt)
+        .catch(() => [])
+    : []
   return rows.map(s => ({
     id: s.id,
     title: s.title,
     stage: stageOf(s),
+    receipts: files.filter(f => f.signoffId === s.id).map(f => ({ id: f.id, name: f.name, url: `/api/signoff-files?id=${f.id}` })),
     startOn: s.startOn,
     targetOn: s.targetOn,
     completedOn: s.completedOn,
     pricePence: s.pricePence,
+    materialsPence: s.materialsPence,
+    materialsAtCost: s.materialsAtCost,
     warrantyMonths: s.warrantyMonths,
     warrantyUntil: warrantyUntil(s.completedOn, s.warrantyMonths),
     lockedAt: s.lockedAt?.toISOString() ?? null,
@@ -172,7 +190,12 @@ export async function updateSignoff(userId: string, id: string, body: Record<str
 
   if (action === 'withdraw') {
     if (s.signedAt || s.lockedAt) return fail('customer-has-it')
-    await db.delete(jobSignoff).where(and(mine, isNull(jobSignoff.signedAt), isNull(jobSignoff.lockedAt)))
+    const [gone] = await db.delete(jobSignoff).where(and(mine, isNull(jobSignoff.signedAt), isNull(jobSignoff.lockedAt))).returning({ id: jobSignoff.id })
+    // Its materials receipts go with it.
+    if (gone) {
+      const files = await db.delete(signoffFile).where(eq(signoffFile.signoffId, gone.id)).returning({ pathname: signoffFile.pathname })
+      if (files.length) await del(files.map(f => f.pathname)).catch(() => {})
+    }
     return { ok: true }
   }
 
@@ -399,6 +422,8 @@ export async function signoffView(id: string) {
     targetOn: s.targetOn,
     completedOn: s.completedOn,
     pricePence: s.pricePence,
+    materialsPence: s.materialsPence,
+    materialsAtCost: s.materialsAtCost,
     warrantyMonths: s.warrantyMonths,
     warrantyUntil: warrantyUntil(s.completedOn, s.warrantyMonths),
     lockedAt: s.lockedAt?.toISOString() ?? null,
