@@ -40,7 +40,7 @@ export async function GET(req: Request) {
     console.warn('[cron] date reminders failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  // Mondays: the Search Console report for the team (lib/search-console.ts). Off until GSC_SERVICE_ACCOUNT_JSON is set.
+  // Mondays: the Search Console report for the team (lib/search-console.ts). Off until GSC_CLIENT_ID, GSC_CLIENT_SECRET and GSC_REFRESH_TOKEN (or GSC_SERVICE_ACCOUNT_JSON) are set.
   const searchReport = await sendSearchReport(link).catch(error => {
     console.warn('[cron] search report failed:', error instanceof Error ? error.message : error)
     return null
