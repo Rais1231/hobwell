@@ -34,7 +34,7 @@ window.HOBWELL_QUOTE_RULES = [
   // ---- Scope ----
   { id: 'materials-missing', kind: 'home', when: 'missing', find: [/\bmaterials?\b/i, /\bparts?\b/i, /\bsupply\s+(?:and|&)\s+fit\b/i, /\bsupplied\b/i, /\bfitted\b/i], tone: 'ask',
     title: 'Doesn’t say whether materials are included', advice: 'Ask whether the price includes materials and parts, and who chooses and buys them.' },
-  { id: 'waste-missing', kind: 'home', when: 'missing', tone: 'ask', find: [/\bwaste\b/i, /\bskip\b/i, /\bdisposal\b/i, /\bdispose\b/i, /\bclear(?:ance|\s+away|\s+up)\b/i, /\brubbish\b/i, /\bmake\s+good\b/i],
+  { id: 'waste-missing', kind: 'home', when: 'missing', tone: 'ask', find: [/\bwaste\b/i, /\bskip\b/i, /\bdisposal\b/i, /\bdispose\b/i, /\bclear(?:ance|\s+away|\s+up)\b/i, /\brubbish\b/i, /\bmake\s+good\b/i, /\btak(?:e|en)\s+away\b/i, /\bremov(?:e|ed|al)\s+(?:of\s+)?(?:the\s+)?old\b/i],
     title: 'Nothing about clearing up', advice: 'Ask whether removing waste, a skip and making good (filling, tidying) are included.' },
   { id: 'dates-missing', kind: 'any', when: 'missing', tone: 'ask', find: [/\bstart(?:ing)?\s+(?:date|on|from)\b/i, /\bcommenc/i, /\bweek\s+commencing\b/i, /\bw\/c\b/i, /\b\d+\s+(?:working\s+)?(?:days?|weeks?)\b/i, /\bcomplet(?:e|ion)\s+(?:by|date)\b/i, /\bdeadline\b/i],
     title: 'No start date or timescale', advice: 'Ask when they can start and how long the work will take, and put both in writing.' },
