@@ -24,6 +24,18 @@ export function tradesForSic(sic: readonly string[]): TownTrade[] {
   return slugs.map(slug => TOWN_TRADES.find(t => t.slug === slug)).filter((t): t is TownTrade => Boolean(t))
 }
 
+/**
+ * Hobwell services for a company's SIC codes, for matching guides and common jobs. As strict as the trade links,
+ * plus roofing and accountancy, which have guides but no local trade page. Vague codes get nothing.
+ */
+export function servicesForSic(sic: readonly string[]): string[] {
+  const services = tradesForSic(sic).map(t => t.service)
+  if (sic.includes('43910')) services.push('Roofing & driveways')
+  if (sic.includes('81222')) services.push('Roof & driveway cleaning')
+  if (sic.some(code => code.startsWith('6920'))) services.push('Accounting & tax')
+  return [...new Set(services)]
+}
+
 /** The SIC codes that lead to this trade page, for listing a trade's local companies. */
 export const sicForTrade = (tradeSlug: string) => Object.entries(SIC_TRADES).filter(([, slugs]) => slugs.includes(tradeSlug)).map(([code]) => code)
 

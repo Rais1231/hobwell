@@ -2,6 +2,8 @@ import 'server-only'
 import QRCode from 'qrcode'
 import type { OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, type PageMeta } from '@/lib/page-template'
+import { workRecordsHtml } from '@/lib/pages/work-records'
+import { workRecords } from '@/lib/signoffs'
 
 // A tradesperson's public Hobwell record at /r/<id>, plus the badge and QR code that link to it.
 // It shows only what the open feed already publishes for businesses that opted in: never a phone, email or address.
@@ -28,7 +30,7 @@ function trackSentence(trade: OpenTrade) {
   return matched + arranged
 }
 
-function recordBody(trade: OpenTrade) {
+function recordBody(trade: OpenTrade, recordsHtml = '') {
   const name = escapeHtml(trade.businessName)
   const tradeName = escapeHtml(trade.trade)
   const shortId = escapeHtml(trade.id.slice(3, 9).toUpperCase())
@@ -88,6 +90,7 @@ function recordBody(trade: OpenTrade) {
             <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(trackSentence(trade))}</p>
             <p class="mt-2 text-sm text-[#5E6A5B]">On Hobwell since ${escapeHtml(formatDate(trade.listedSince) ?? trade.listedSince)}.</p>
           </section>
+          ${recordsHtml}
 
           <section aria-labelledby="areas-title" class="mt-8 border-t border-[#DDE2D5] pt-6">
             <h2 id="areas-title" class="text-lg font-normal tracking-tight">Where they work</h2>
@@ -162,7 +165,9 @@ export async function recordPage(trade: OpenTrade | null, origin: string, id: st
       },
     ],
   }
-  return renderPage(template, meta, recordBody(trade))
+  // The customer-signed work records it has published, each linking to its signed receipt.
+  const records = await workRecords({ recordId: trade.id, limit: 12 }).catch(() => [])
+  return renderPage(template, meta, recordBody(trade, workRecordsHtml(records)))
 }
 
 /** A QR code that opens the record, for vans, invoices and business cards. */

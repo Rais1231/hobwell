@@ -4,7 +4,9 @@ import { escapeHtml } from '@/lib/page-template'
 import { CURATED_TOWNS } from '@/lib/towns'
 import { curatedTowns } from '@/lib/check/coverage'
 import { localCompanies } from './local-companies'
-import { nationalPageForSic, placeForDistrict, tradesForSic } from './local-links'
+import { publishedGuides } from '@/lib/cms'
+import { standardBriefs } from '@/lib/standard-briefs'
+import { nationalPageForSic, placeForDistrict, servicesForSic, tradesForSic } from './local-links'
 import { niceName, type PublicReport } from './public-report'
 
 // The "About this company" section on indexed /check pages: what the company does in plain English, how long
@@ -163,6 +165,46 @@ export async function companyContextHtml(r: PublicReport) {
             </nav>`
     : ''
 
+  // The questions people search before hiring ("is X active", "how long", "is X checked"), each answered from the
+  // register and Hobwell's own record, as headings search engines can read.
+  const years = r.sheet.incorporated ? yearsSince(r.sheet.incorporated) : null
+  const answers = [
+    {
+      q: `Is ${name} active on Companies House?`,
+      a: r.trading
+        ? `Yes. Companies House lists it as ${escapeHtml(r.status.toLowerCase())}, and it isn’t being struck off or in insolvency.`
+        : `Companies House lists it as ${escapeHtml(r.status.toLowerCase())}${r.ceased ? `: it ${escapeHtml(r.ceased)}` : ''}. Don’t pay a deposit to a company that isn’t trading.`,
+    },
+    years !== null && {
+      q: `How long has ${name} been trading?`,
+      a: `It was incorporated in ${escapeHtml(monthYear(r.sheet.incorporated!))}, ${years < 1 ? 'less than a year ago' : `${years} year${years === 1 ? '' : 's'} ago`}.${years < 2 ? ' Newer companies have less of a track record, so keep any deposit small.' : ''}`,
+    },
+    {
+      q: `Is ${name} checked on Hobwell?`,
+      a: r.hobwellRecord
+        ? `Yes. It has a <a href="/r/${encodeURIComponent(r.hobwellRecord)}" class="${link}">Hobwell record</a>, with its ID and insurance checked against the official source.`
+        : 'Not yet. Hobwell hasn’t checked its ID or insurance, so ask to see proof of public liability insurance and any trade registration before you hire.',
+    },
+  ].filter((x): x is { q: string; a: string } => Boolean(x))
+  const answersHtml = `
+            <div class="mt-6 flex flex-col gap-4 border-t border-[#DDE2D5] pt-4">
+              ${answers.map(x => `<div><h3 class="text-base font-normal tracking-tight text-[#263E34]">${x.q}</h3><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">${x.a}</p></div>`).join('')}
+            </div>`
+
+  // Guides and one-tap common jobs for the work this company is registered for (lib/check/local-links.ts).
+  const services = servicesForSic(r.sic)
+  const [guides, starters] = services.length ? await Promise.all([publishedGuides().catch(() => []), standardBriefs().catch(() => [])]) : [[], []]
+  const matchedGuides = guides.filter(g => g.data.service && services.includes(g.data.service)).slice(0, 3)
+  const matchedJobs = starters.filter(s => services.includes(s.service)).slice(0, 4)
+  const planningHtml = matchedGuides.length || matchedJobs.length
+    ? `
+            <nav aria-label="Guides and common jobs" class="mt-6 border-t border-[#DDE2D5] pt-4">
+              <p class="text-sm text-[#5E6A5B]">Planning a job like this?</p>
+              ${matchedGuides.length ? `<ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${matchedGuides.map(g => `<li><a href="/guides/${encodeURIComponent(g.slug)}" class="${link}">${escapeHtml(g.data.title.replace(/\s*\(\d{4}\)\s*$/, ''))}</a></li>`).join('')}</ul>` : ''}
+              ${matchedJobs.length ? `<ul class="mt-3 flex flex-wrap gap-2">${matchedJobs.map(s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="inline-flex rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">Get quotes: ${escapeHtml(s.title.charAt(0).toLowerCase() + s.title.slice(1))}</a></li>`).join('')}</ul>` : ''}
+            </nav>`
+    : ''
+
   const localLinks = local.length
     ? `
             <nav aria-label="Compare locally" class="mt-6 border-t border-[#DDE2D5] pt-4">
@@ -175,6 +217,7 @@ export async function companyContextHtml(r: PublicReport) {
           <section id="company-context" aria-labelledby="context-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h2 id="context-title" class="text-lg font-normal tracking-tight">About ${name}</h2>
             <p class="mt-3 max-w-3xl text-pretty text-[15px] leading-relaxed text-[#263E34]">${sentences.join(' ')}</p>
+            ${answersHtml}
             ${guidance}
             <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
               <a href="/brief" class="${button}">Get 3 blind quotes from checked professionals</a>
@@ -183,6 +226,7 @@ export async function companyContextHtml(r: PublicReport) {
               ${correction}
             </div>
             ${localLinks}
+            ${planningHtml}
             ${similarHtml}
           </section>`
 }
