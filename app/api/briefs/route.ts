@@ -1,7 +1,9 @@
 import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
 import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isOutcome, parseBrief, recordOutcome } from '@/lib/matching'
+import { after } from 'next/server'
 import { recordReferral } from '@/lib/pass-on'
+import { alertNewWaitingJob } from '@/lib/recruitment'
 import { limited } from '@/lib/rate-limit'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
@@ -31,6 +33,8 @@ export async function POST(req: Request) {
     if (!input.ok) return json({ error: input.reason }, 400)
     const created = await createBrief(userId, input.value, link)
     if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
+    // Nobody free for it: tell opted-in tradespeople for that service and district now, after the response is sent.
+    if (!created.matched) after(() => alertNewWaitingJob(created.ref, link))
     return json(created)
   }
 
