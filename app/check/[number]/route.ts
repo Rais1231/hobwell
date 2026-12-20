@@ -5,7 +5,7 @@ import { companyContextHtml } from '@/lib/check/company-context'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
 import { buildReport, type Report } from '@/lib/check/report'
 import { workRecordsHtml } from '@/lib/pages/work-records'
-import { clientIp, limited } from '@/lib/rate-limit'
+import { pageLimited } from '@/lib/verified-crawler'
 import { workRecords } from '@/lib/signoffs'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
@@ -169,7 +169,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
   if (!number) return new Response(noIndex(html), { status: 404, headers: { ...headers, 'Cache-Control': 'public, max-age=300' } })
   if (number !== raw) return Response.redirect(new URL(`/check/${number}`, siteOrigin(req)), 308)
 
-  if (await limited(`page:${clientIp(req)}`, 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
+  if (await pageLimited(req, 'page', 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
 
   const reportPromise = buildReport(number)
 
