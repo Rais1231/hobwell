@@ -166,6 +166,60 @@ window.HOBWELL_STANDARD_BRIEFS = [
     "access": "Number of storeys, and where the tiles are."
   },
   {
+    "slug": "leaking-pipe",
+    "job": "Leaking pipe or joint",
+    "service": "Plumbing",
+    "title": "Fix a leaking or burst pipe",
+    "description": "A pipe or joint is leaking, or has burst. We’d like it repaired, and the pipes nearby checked.",
+    "scope": "One leak. The water is turned off at the stopcock if it’s a burst. Please include parts, and say if anything else needs fixing before you do it.",
+    "access": "Where the pipe is (loft, kitchen, under the floor), and whether the water is turned off."
+  },
+  {
+    "slug": "boiler-losing-pressure",
+    "job": "Boiler losing pressure",
+    "service": "Heating",
+    "title": "Boiler keeps losing pressure",
+    "description": "Our boiler keeps dropping below 1 bar and we have to top it up with the filling loop. We’d like the cause found and fixed.",
+    "scope": "Please check for leaks, the pressure relief valve and the expansion vessel, and say what the repair costs before doing it.",
+    "access": "Boiler make and model, and how often you’ve had to top it up."
+  },
+  {
+    "slug": "ridge-tiles",
+    "job": "Ridge tiles repaired (1–3 tiles)",
+    "service": "Roofing & driveways",
+    "title": "Repair loose ridge tiles",
+    "description": "Some ridge tiles along the top of our roof are loose or have come off. We’d like them re-bedded or replaced.",
+    "scope": "One to three ridge tiles. Please say if scaffolding is needed, and send photos of the repair.",
+    "access": "Number of storeys, and whether any tiles have fallen."
+  },
+  {
+    "slug": "air-conditioning",
+    "service": "Air conditioning / HVAC",
+    "range": [1250, 3000],
+    "title": "Fit air conditioning in one room",
+    "description": "We’d like a wall-mounted split air conditioning unit fitted in one room, by an F-Gas certified engineer.",
+    "scope": "One room. Please include the unit make, model and kW rating, the pipe run, any electrical work, and the warranty. We’d like it to heat as well as cool if possible.",
+    "access": "Which room and floor, its rough size, and where the outdoor unit could go."
+  },
+  {
+    "slug": "patio-cleaning",
+    "service": "Roof & driveway cleaning",
+    "range": [80, 150],
+    "title": "Pressure wash a patio",
+    "description": "We’d like our patio pressure washed to remove moss, algae and weeds.",
+    "scope": "A patio of up to about 30 square metres. Please say how you’ll treat the surface, and whether re-sanding or sealing is extra.",
+    "access": "The surface (block paving, concrete, natural stone, porcelain), its rough size, and whether there’s an outside tap."
+  },
+  {
+    "slug": "driveway-clean-seal",
+    "service": "Roof & driveway cleaning",
+    "range": [300, 700],
+    "title": "Clean and seal a driveway",
+    "description": "We’d like our driveway pressure washed, the joints re-sanded, and the surface sealed.",
+    "scope": "One driveway. Please price the cleaning, re-sanding and sealing, and say whether clearing the waste is included.",
+    "access": "The surface (block paving, tarmac, concrete), its rough size, and whether there’s an outside tap."
+  },
+  {
     "slug": "self-assessment",
     "service": "Accounting & tax",
     "range": [150, 250],
