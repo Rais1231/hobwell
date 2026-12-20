@@ -352,6 +352,7 @@ export function buildingRegsBody() {
               const note = listed === 'yes' ? LISTED : listed === 'unsure' ? LISTED_UNSURE : '';
               $('regs-listed-note').hidden = !note;
               $('regs-listed-note').querySelector('span').textContent = note;
+              if (listed === 'unsure') $('regs-listed-note').querySelector('span').insertAdjacentHTML('beforeend', ' <a href="/tools/listed-building-check" class="${link}">Check your postcode now</a>.');
               $('regs-post').dataset.job = job.id;
               const wasHidden = $('regs-result').hidden;
               $('regs-result').hidden = false;
@@ -389,6 +390,8 @@ export function buildingRegsBody() {
               try {
                 sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({ job: job.example, postcode: '', trade: job.trade, range: null, area: '', createdAt: Date.now() }));
                 sessionStorage.removeItem('hobwell-brief-draft-v1');
+                // The brief page's current draft key: without clearing it, an earlier draft in this tab would win.
+                sessionStorage.removeItem('hobwell-review-brief-v1');
               } catch {}
               location.href = '/brief';
             });
