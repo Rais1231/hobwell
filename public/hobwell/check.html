@@ -696,7 +696,12 @@
           $('company-name').textContent = name;
 
           // Vercel Web Analytics: one view per company per page load. Only whether it's trading, never who.
-          if (window.__hwCheckTracked !== r.number) { window.__hwCheckTracked = r.number; window.va?.('event', { name: 'Company check viewed', data: { trading: Boolean(r.trading) } }); }
+          if (window.__hwCheckTracked !== r.number) {
+            window.__hwCheckTracked = r.number;
+            window.va?.('event', { name: 'Company check viewed', data: { trading: Boolean(r.trading) } });
+            // Counts towards indexing companies people actually check (lib/check/demand.ts). Nothing personal is sent.
+            fetch('/api/check/seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: r.number }), keepalive: true }).catch(() => {});
+          }
           // "Share this check": the phone's share sheet, or copy the link. The link's preview is the company's card.
           const shareUrl = `${location.origin}/check/${encodeURIComponent(r.number)}`;
           $('share-check').onclick = async () => {

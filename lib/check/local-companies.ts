@@ -20,20 +20,27 @@ export const CURATED_SIC = new Set([
   '62012', '62020', '62090', '63110', '63120', '74100',
 ])
 
-// Only curated towns count. Town landing pages elsewhere (Marlow, Reading...) must not grow the indexed set.
+// The towns always in the curated set. Others join automatically once enough checked businesses cover them
+// (lib/check/coverage.ts), so the page-level test that knows about those is async: see app/check/[number].
 const COVERED_DISTRICTS = new Set(CURATED_TOWNS.flatMap(town => town.districts.map(d => d.code)))
-const outwardOf = (postcode?: string) => postcode?.trim().toUpperCase().split(/\s+/)[0] ?? ''
+export const outwardOf = (postcode?: string) => postcode?.trim().toUpperCase().split(/\s+/)[0] ?? ''
 
 /**
- * Whether this company's page should be indexed: active, trading 2+ years, in a curated sector, registered in a
- * covered area.
- * Deliberately the same test the sitemap's search applies ("active" status only), so no sitemap URL is ever
- * noindex. Every page that passes is in the sitemap too, unless the search's town match missed it.
+ * The register test every indexed company page passes, wherever it is: active, trading 2+ years, in a sector
+ * Hobwell serves. Also used for companies indexed on demand (lib/check/demand.ts).
+ */
+export function qualifies(profile: CompanyProfile) {
+  if (profile.company_status !== 'active' || !tradingLongEnough(profile.date_of_creation)) return false
+  return (profile.sic_codes ?? []).some(code => CURATED_SIC.has(code))
+}
+
+/**
+ * Whether this company's page should be indexed as part of an always-curated town: it qualifies and is registered
+ * in one of those towns' districts. Deliberately the same test the sitemap's search applies ("active" status only),
+ * so no sitemap URL is ever noindex.
  */
 export function isCurated(profile: CompanyProfile) {
-  if (profile.company_status !== 'active' || !tradingLongEnough(profile.date_of_creation)) return false
-  if (!(profile.sic_codes ?? []).some(code => CURATED_SIC.has(code))) return false
-  return COVERED_DISTRICTS.has(outwardOf(profile.registered_office_address?.postal_code))
+  return qualifies(profile) && COVERED_DISTRICTS.has(outwardOf(profile.registered_office_address?.postal_code))
 }
 
 // Only companies trading at least this long are indexed: newer ones have little public record to show yet.

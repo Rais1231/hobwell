@@ -1,4 +1,5 @@
 import { timingSafeEqual } from 'node:crypto'
+import { recheckDemand } from '@/lib/check/demand'
 import { siteOrigin } from '@/lib/check/public-report'
 import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { checkCompanies } from '@/lib/company-watch'
@@ -32,5 +33,10 @@ export async function GET(req: Request) {
     console.warn('[cron] media cleanup failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, mediaDeleted }, { headers: { 'Cache-Control': 'no-store' } })
+  // Companies indexed because people looked them up drop out once they stop qualifying (lib/check/demand.ts).
+  const demandRemoved = await recheckDemand().catch(error => {
+    console.warn('[cron] demand recheck failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, mediaDeleted, demandRemoved }, { headers: { 'Cache-Control': 'no-store' } })
 }

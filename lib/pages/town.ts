@@ -9,6 +9,7 @@ import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services
 import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
+import { curatedTowns } from '@/lib/check/coverage'
 import { unmatchedDemand, type Demand } from '@/lib/recruitment'
 import { shareImage } from '@/lib/share-cards'
 import { CURATED_TOWNS, TOWN_TRADES, TOWNS, pricesFor, townBySlug, type Town, type TownTrade } from '@/lib/towns'
@@ -556,7 +557,7 @@ function emergencySection(location: Location, trade: TownTrade) {
  * (lib/check/local-companies.ts). From the register, so it says plainly they aren't Hobwell-checked or endorsed.
  */
 async function localCompaniesSection(location: Location, trade: TownTrade) {
-  const town = CURATED_TOWNS.find(t => t.slug === location.slug)
+  const town = (await curatedTowns().catch(() => CURATED_TOWNS)).find(t => t.slug === location.slug)
   const codes = sicForTrade(trade.slug)
   if (!town || !codes.length) return ''
   const companies = (await localCompanies(town).catch(() => []))

@@ -1,3 +1,5 @@
+import { curatedTowns } from '@/lib/check/coverage'
+import { demandCompanies } from '@/lib/check/demand'
 import { localCompanies } from '@/lib/check/local-companies'
 import { niceName, siteOrigin } from '@/lib/check/public-report'
 import { escapeHtml, htmlResponse, loadTemplate, renderPage } from '@/lib/page-template'
@@ -22,8 +24,12 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 export async function GET(req: Request) {
   const origin = siteOrigin(req)
-  const towns = await Promise.all(CURATED_TOWNS.map(async town => ({ town, companies: await localCompanies(town).catch(() => []) })))
-  const total = towns.reduce((n, t) => n + t.companies.length, 0)
+  const curated = await curatedTowns().catch(() => CURATED_TOWNS)
+  const [towns, demand] = await Promise.all([Promise.all(curated.map(async town => ({ town, companies: await localCompanies(town).catch(() => []) }))), demandCompanies()])
+  // Companies indexed because people looked them up (lib/check/demand.ts), unless a town list already has them.
+  const inTowns = new Set(towns.flatMap(t => t.companies.map(c => c.number)))
+  const elsewhere = demand.filter(d => !inTowns.has(d.companyNumber))
+  const total = towns.reduce((n, t) => n + t.companies.length, 0) + elsewhere.length
 
   const sections = towns
     .filter(t => t.companies.length)
@@ -50,6 +56,15 @@ export async function GET(req: Request) {
     })
     .join('')
 
+  const elsewhereHtml = elsewhere.length
+    ? `
+        <section aria-labelledby="town-elsewhere" class="flex flex-col gap-4 border-t border-[#DDE2D5] pt-8">
+          <h2 id="town-elsewhere" class="text-2xl font-normal tracking-tight">Elsewhere in the UK <span class="text-base text-[#5E6A5B]">· ${elsewhere.length.toLocaleString('en-GB')} companies</span></h2>
+          <p class="max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">Companies outside the towns above that several people have checked on Hobwell recently.</p>
+          <ul class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2 lg:grid-cols-3">${elsewhere.map(c => `<li class="min-w-0"><a href="/check/${encodeURIComponent(c.companyNumber)}" class="${link} break-words">${escapeHtml(niceName(c.name))}</a> <span class="text-xs text-[#5E6A5B]">${escapeHtml([c.district, groupOf(c.sic) === 'Other' ? null : groupOf(c.sic)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
+        </section>`
+    : ''
+
   const jump = towns
     .filter(t => t.companies.length)
     .map(({ town }) => `<a href="#town-${town.slug}" class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] hover:border-[#929E73]">${escapeHtml(town.name)}</a>`)
@@ -65,7 +80,7 @@ export async function GET(req: Request) {
     <div class="flex flex-col gap-8 pb-12 pt-2">
       ${header('Check a business', 'Local companies A–Z', `${total.toLocaleString('en-GB')} active limited companies in the trades Hobwell covers, registered in the towns we serve and trading for at least two years. Open any one for its free check: status, filings, warning signs and any Hobwell record. Inclusion isn’t an endorsement.`)}
       ${jump ? `<nav aria-label="Towns" class="flex flex-wrap gap-2">${jump}</nav>` : ''}
-      ${sections || '<p class="text-[15px] text-[#5E6A5B]">The list can’t be loaded just now. Please try again shortly, or <a href="/check" class="' + link + '">search for a company</a>.</p>'}
+      ${sections || elsewhereHtml ? `${sections}${elsewhereHtml}` : '<p class="text-[15px] text-[#5E6A5B]">The list can’t be loaded just now. Please try again shortly, or <a href="/check" class="' + link + '">search for a company</a>.</p>'}
     </div>`
 
   const template = await loadTemplate('town')

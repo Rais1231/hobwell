@@ -390,6 +390,31 @@ export const signoffFile = pgTable('signoff_file', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// Demand-driven indexing (lib/check/demand.ts). One row per company per visitor, where the visitor is a one-way
+// hash that changes every month: never an IP address, account or anything that identifies a person. Pruned
+// after 31 days.
+export const companyLookup = pgTable(
+  'company_lookup',
+  {
+    companyNumber: text('company_number').notNull(),
+    visitor: text('visitor').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('company_lookup_unique').on(t.companyNumber, t.visitor)],
+)
+
+// Companies outside the covered towns that enough different people checked, and that pass the same register
+// tests as the curated set. Indexed, in the sitemap and in /check/companies while they keep qualifying.
+export const companyDemand = pgTable('company_demand', {
+  companyNumber: text('company_number').primaryKey(),
+  name: text('name').notNull(),
+  district: text('district'),
+  sic: text('sic').array().notNull().default([]),
+  incorporated: text('incorporated'),
+  promotedAt: timestamp('promoted_at', { withTimezone: true }).notNull().defaultNow(),
+  checkedAt: timestamp('checked_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const pushSubscription = pgTable('push_subscription', {
   id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
   userId: text('user_id')
