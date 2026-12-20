@@ -45,6 +45,9 @@ Key facts:
 - [Is this quote fair?](${o}/quote-check): Compare a quote with typical UK prices for that job.
 - [Building Regulations checker](${o}/tools/building-regs): Whether a home job in England needs Building Regulations approval, a Gas Safe engineer or a registered electrician.
 - [Listed building and conservation area checker](${o}/tools/listed-building-check): Checks a postcode in England against Historic England's National Heritage List and councils' conservation and Article 4 areas.
+- [Quote and contract checker](${o}/tools/quote-analyser): Paste a builder's quote, web proposal or accountant's engagement letter and see what's missing before signing (VAT, payment terms, guarantees, certificates, cancellation rights). Runs in the browser; the text is never uploaded.
+- [Landlord safety dates calculator](${o}/tools/landlord-compliance): When a landlord's gas safety check (12 months), EICR (5 years) and EPC (10 years, minimum E) are next due in England, with a calendar file.
+- [Making Tax Digital checker](${o}/tools/mtd-check): When MTD for Income Tax starts for a sole trader or landlord (over £50,000 from April 2026, £30,000 from 2027, £20,000 from 2028) and the quarterly deadlines.
 - [Late payment interest calculator](${o}/tools/late-payment-interest): Statutory interest (8% plus the Bank of England reference rate) and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998.
 - [CIS and reverse-charge VAT calculator](${o}/tools/cis-vat-calculator): What a UK subcontractor invoices, has deducted and is paid.
 - [Home work agreement](${o}/tools/builder-contract): A plain-English record of the job, price and dates that both sides confirm.

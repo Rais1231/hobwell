@@ -521,6 +521,25 @@ export function staffDemandEmail(demand: { service: string; outward: string; cou
   })
 }
 
+/** To the Hobwell team: a visitor's suggestion for the quote analyser's rules (public/hobwell/quote-rules.js). */
+export function staffQuoteFeedbackEmail(feedback: { fired: string[]; note: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Quote checker feedback',
+    preheader: feedback.note.slice(0, 90) || 'A visitor flagged the quote checker’s results.',
+    eyebrow: 'For the Hobwell team',
+    heading: 'Feedback on the quote checker.',
+    greeting: 'Hello,',
+    blocks: [
+      { type: 'p', text: feedback.note ? `Their note: “${feedback.note}”` : 'They didn’t add a note.' },
+      { type: 'p', text: `Checks that appeared: ${feedback.fired.length ? feedback.fired.join(', ') : 'none'}.` },
+      { type: 'p', text: 'To add or improve a check, edit public/hobwell/quote-rules.js. We never receive the quote itself.' },
+      { type: 'link-line', text: 'The tool:', label: 'hobwell.co.uk/tools/quote-analyser', href: link('/tools/quote-analyser') },
+    ],
+    reason: 'You’re getting this because your address is in HOBWELL_STAFF_EMAILS.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the Hobwell team, the moment a new business account is created, so its checks can start while it's keen. */
 export function staffSignupEmail(signup: { businessName: string; trade: string; email: string }, link: (path: string) => string): RenderedEmail {
   return layout({

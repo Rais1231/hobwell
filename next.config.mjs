@@ -32,7 +32,7 @@ const previousSiteRedirects = [
   { source: '/tools/late-payment', destination: '/tools/late-payment-interest', permanent: true },
   { source: '/tools/:slug(trade-desk|deadlines|sole-trader-or-limited)', destination: '/business', permanent: true },
   // Old tool addresses go to /tools; the standalone micro-tools have their own pages.
-  { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$|building-regs$|listed-building-check$|late-payment-interest$).+)', destination: '/tools', permanent: true },
+  { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$|building-regs$|listed-building-check$|late-payment-interest$|mtd-check$|landlord-compliance$|quote-analyser$).+)', destination: '/tools', permanent: true },
   { source: '/your-home', destination: '/tools', permanent: true },
   // /guides/<slug> are CMS guides now (unknown slugs go to /guides from the route); deeper old-site paths redirect here.
   { source: '/guides/:section/:rest+', destination: '/guides', permanent: true },
@@ -101,6 +101,9 @@ const nextConfig = {
     '/tools/building-regs': ['./public/hobwell/town.html'],
     '/tools/listed-building-check': ['./public/hobwell/town.html'],
     '/tools/late-payment-interest': ['./public/hobwell/town.html'],
+    '/tools/mtd-check': ['./public/hobwell/town.html'],
+    '/tools/landlord-compliance': ['./public/hobwell/town.html'],
+    '/tools/quote-analyser': ['./public/hobwell/town.html'],
     '/research': ['./public/hobwell/town.html'],
     '/check/companies': ['./public/hobwell/town.html'],
     '/research/trade-closures': ['./public/hobwell/town.html'],

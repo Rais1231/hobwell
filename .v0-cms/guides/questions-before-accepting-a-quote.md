@@ -15,6 +15,8 @@ faqs:
 
 A clear quote now saves arguments later. Run through these before you say yes.
 
+Got the quote in writing? Paste it into the free [quote and contract checker](/tools/quote-analyser) to see which of these it already covers. It runs in your browser, so the quote isn't uploaded.
+
 ## The work
 
 1. **Is this a fixed quote or an estimate?** A quote is a fixed price. An estimate is a guess that can change.
