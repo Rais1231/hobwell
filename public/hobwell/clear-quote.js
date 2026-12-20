@@ -13,6 +13,7 @@ window.hobwellClearQuote = text => {
   });
   const ids = new Set(fired.map(r => r.id));
   const shown = fired.filter(r => !(r.id === 'vat-missing' && (ids.has('vat-included') || ids.has('vat-plus'))));
-  const gaps = shown.filter(r => r.tone === 'warn' || r.tone === 'ask');
+  // "Plus VAT" warns the customer to add 20%, but a quote that says so plainly is clear about it.
+  const gaps = shown.filter(r => (r.tone === 'warn' || r.tone === 'ask') && r.id !== 'vat-plus');
   return { kind, gaps, warn: gaps.filter(r => r.tone === 'warn').length, clear: !gaps.some(r => r.tone === 'warn') && gaps.length <= 1 };
 };

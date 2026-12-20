@@ -1759,7 +1759,7 @@
         }
         // The clear quote check (clear-quote.js): what the customer's own quote checker would flag, as they type.
         // The price, VAT choice and validity are fields here, so they're always covered.
-        const quoteCheckText = () => [$('ql-title').value, $('ql-details').value, $('ql-vat').checked ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid for ' + $('ql-valid').value + ' days.'].join('\n');
+        const quoteCheckText = () => [$('ql-title').value, $('ql-details').value, $('ql-vat').checked ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid until the date shown.'].join('\n');
         const renderQuoteChecklist = () => {
           const box = $('ql-checklist');
           if (!window.hobwellClearQuote) { box.hidden = true; return; }
