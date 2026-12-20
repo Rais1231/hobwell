@@ -652,9 +652,10 @@
           Back to top
           <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
         </a>
-        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <a href="/about" class="transition hover:text-[#244B3D]">About</a>
           <a href="/open" class="transition hover:text-[#244B3D]">In the open</a>
+          <a href="/check/companies" class="transition hover:text-[#244B3D]">Companies A–Z</a>
           <a href="/tools" aria-current="page" class="transition hover:text-[#244B3D]">Free tools</a>
           <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
           <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
@@ -751,6 +752,8 @@
           const second = Number($('quote-second').value);
           if (price > 0) {
             const [verdict, detail] = verdictFor(price, low, high);
+            // Vercel Web Analytics: one "Quote check run" per page, once a price gets a verdict. Never the price.
+            if (!window.__hwQuoteTracked) { window.__hwQuoteTracked = true; window.va?.('event', { name: 'Quote check run', data: { where: 'tools', verdict } }); }
             $('quote-verdict').textContent = `${money(price)} is ${verdict.toLowerCase().startsWith('high') ? 'high' : verdict.toLowerCase()}.`;
             if (verdict === 'High: ask why') $('quote-verdict').textContent = `${money(price)} is high. Ask why.`;
             if (verdict === 'Fair') $('quote-verdict').textContent = `${money(price)} looks fair.`;

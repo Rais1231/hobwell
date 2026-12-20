@@ -252,6 +252,10 @@
             <h1 id="company-name" class="mt-4 max-w-4xl text-balance text-2xl font-normal leading-[1.08] tracking-tight sm:text-3xl lg:text-4xl"></h1>
             <div id="data-labels" class="mt-3 flex flex-wrap items-center gap-2"></div>
             <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-3">
+              <button type="button" id="share-check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
+                <i data-lucide="share-2" class="h-4 w-4"></i>
+                <span id="share-check-label">Share this check</span>
+              </button>
               <a id="claim-link" href="/business#join" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
                 <i data-lucide="badge-check" class="h-4 w-4"></i>
                 <span id="claim-label">Claim this profile</span>
@@ -446,9 +450,10 @@
           Back to top
           <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
         </a>
-        <nav aria-label="Footer" class="flex items-center gap-5 text-sm">
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <a href="/about" class="transition hover:text-[#244B3D]">About</a>
           <a href="/open" class="transition hover:text-[#244B3D]">In the open</a>
+          <a href="/check/companies" class="transition hover:text-[#244B3D]">Companies A–Z</a>
           <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
           <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
           <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
@@ -689,6 +694,21 @@
           setCrumb(name);
           $('company-meta').textContent = `Company ${r.number} · ${r.status}`;
           $('company-name').textContent = name;
+
+          // Vercel Web Analytics: one view per company per page load. Only whether it's trading, never who.
+          if (window.__hwCheckTracked !== r.number) { window.__hwCheckTracked = r.number; window.va?.('event', { name: 'Company check viewed', data: { trading: Boolean(r.trading) } }); }
+          // "Share this check": the phone's share sheet, or copy the link. The link's preview is the company's card.
+          const shareUrl = `${location.origin}/check/${encodeURIComponent(r.number)}`;
+          $('share-check').onclick = async () => {
+            const payload = { title: `${name}: company check`, text: `Worth a look before we pay a deposit: ${name} on Hobwell`, url: shareUrl };
+            try {
+              if (navigator.share) { await navigator.share(payload); window.va?.('event', { name: 'Company check shared', data: { how: 'share' } }); return; }
+            } catch (error) { if (error && error.name === 'AbortError') return; }
+            await navigator.clipboard?.writeText(shareUrl).catch(() => {});
+            $('share-check-label').textContent = 'Link copied';
+            setTimeout(() => { $('share-check-label').textContent = 'Share this check'; }, 1800);
+            window.va?.('event', { name: 'Company check shared', data: { how: 'copy' } });
+          };
 
           // What's public and what Hobwell has checked, kept clearly apart.
           const pill = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs';

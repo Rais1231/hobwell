@@ -13,6 +13,7 @@ const SERVICES = [
   'Tree removal',
   'Roof & driveway cleaning',
   'Move-in / move-out clearance',
+  'Accounting & tax',
 ] as const
 
 export default defineConfig({
