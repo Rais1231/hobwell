@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { recheckDemand } from '@/lib/check/demand'
 import { siteOrigin } from '@/lib/check/public-report'
 import { checkCompanyAlerts } from '@/lib/company-alerts'
+import { sendDateReminders } from '@/lib/date-reminders'
 import { checkCompanies } from '@/lib/company-watch'
 import { deleteOldMedia } from '@/lib/job-media'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
@@ -33,6 +34,11 @@ export async function GET(req: Request) {
   const staffDemand = await sendStaffDemand(link)
   const jobAlerts = await sendJobAlerts(link)
   const companyAlerts = await checkCompanyAlerts(link)
+  // Landlord safety and Making Tax Digital reminders people asked for (lib/reminders.ts).
+  const dateReminders = await sendDateReminders(link).catch(error => {
+    console.warn('[cron] date reminders failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
   // Customers' job photos and videos are kept for a few months only (lib/job-media.ts).
   const mediaDeleted = await deleteOldMedia().catch(error => {
     console.warn('[cron] media cleanup failed:', error instanceof Error ? error.message : error)
@@ -43,5 +49,5 @@ export async function GET(req: Request) {
     console.warn('[cron] demand recheck failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
 }

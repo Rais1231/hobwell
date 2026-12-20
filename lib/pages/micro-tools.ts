@@ -21,6 +21,7 @@ export function header(eyebrow: string, title: string, intro: string) {
 }
 
 const others: Record<string, { href: string; title: string; text: string }> = {
+  'complaint-letter': { href: '/tools/complaint-letter', title: 'Complaint letter builder', text: 'A firm letter for poor or unfinished work, an unfair bill, a deposit back, or an unpaid invoice.' },
   'quote-analyser': { href: '/tools/quote-analyser', title: 'Quote and contract checker', text: 'Paste a quote and see what’s missing before you sign: VAT, payment terms, guarantees, certificates.' },
   'landlord-compliance': { href: '/tools/landlord-compliance', title: 'Landlord safety dates', text: 'When your gas safety check, EICR and EPC are next due in England, with calendar reminders.' },
   'mtd-check': { href: '/tools/mtd-check', title: 'Making Tax Digital checker', text: 'When MTD for Income Tax starts for you, and your quarterly deadlines.' },

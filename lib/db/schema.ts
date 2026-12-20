@@ -304,6 +304,23 @@ export const companyAlert = pgTable(
   t => [uniqueIndex('company_alert_email_number').on(t.email, t.number)],
 )
 
+// Date reminders from /tools/landlord-compliance and /tools/mtd-check (lib/reminders.ts). One sign-up is a batch
+// sharing a confirm and unsubscribe token; nothing is sent until it's confirmed, and each reminder is sent once.
+export const dateReminder = pgTable('date_reminder', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  email: text('email').notNull(),
+  // 'gas', 'eicr', 'epc' or 'mtd'
+  kind: text('kind').notNull(),
+  label: text('label').notNull(),
+  dueOn: date('due_on').notNull(),
+  remindOn: date('remind_on').notNull(),
+  confirmToken: text('confirm_token').notNull(),
+  unsubscribeToken: text('unsubscribe_token').notNull(),
+  confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+  sentAt: timestamp('sent_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // Home work agreements (/tools/builder-contract) logged on Hobwell. The record is fixed once anyone confirms it;
 // each side confirms from their own inbox. The address of the work is never stored.
 export const workAgreement = pgTable('work_agreement', {
