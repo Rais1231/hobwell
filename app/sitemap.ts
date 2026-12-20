@@ -5,6 +5,7 @@ import { listedIn } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
 import { openTrades, type OpenTrade } from '@/lib/open-standard'
 import { NATIONAL_SERVICES } from '@/lib/national-services'
+import { pricesReady } from '@/lib/research/prices'
 import { CURATED_TOWNS, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
 // Rebuilt hourly so newly listed businesses appear without a deploy.
@@ -32,6 +33,8 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/open', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/jobs-waiting', priority: 0.6, changeFrequency: 'daily' },
+  { path: '/research', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/research/trade-closures', priority: 0.7, changeFrequency: 'daily' },
   { path: '/experiences', priority: 0.5, changeFrequency: 'monthly' },
 ]
 
@@ -63,14 +66,17 @@ function localPages(records: OpenTrade[]) {
 // Every other company page is noindex and never listed here, so Search Console sees no conflicts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const [records, guides, curated] = await Promise.all([
+  const [records, guides, curated, pricesLive] = await Promise.all([
     openTrades().catch(() => []),
     publishedGuides().catch(() => []),
     Promise.all(CURATED_TOWNS.map(town => localCompanies(town).catch(() => []))).then(lists => lists.flat().map(c => c.number)),
+    pricesReady(),
   ])
   const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])
+  // The price report only joins the sitemap once it publishes itself (lib/research/prices.ts).
+  const research = pricesLive ? [{ path: '/research/home-repair-prices', priority: 0.7, changeFrequency: 'daily' as const }] : []
   return [
-    ...[...PAGES, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
+    ...[...PAGES, ...research, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
     ...guides.map(g => ({ url: `${base}/guides/${g.slug}`, lastModified: g.data.reviewed, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
     ...[...companies].map(number => ({ url: `${base}/check/${number}`, changeFrequency: 'monthly' as const, priority: 0.4 })),

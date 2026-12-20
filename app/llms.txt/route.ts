@@ -1,6 +1,7 @@
 import { siteOrigin } from '@/lib/check/public-report'
 import { publishedGuides } from '@/lib/cms'
 import { MATCH_FEE_BANDS } from '@/lib/match-fees'
+import { pricesReady } from '@/lib/research/prices'
 import { PRICE_GUIDE, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
 // /llms.txt (llmstxt.org): a plain summary of what Hobwell is and where its useful pages are, for AI assistants and
@@ -10,7 +11,7 @@ const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`
 
 export async function GET(req: Request) {
   const o = siteOrigin(req)
-  const guides = await publishedGuides().catch(() => [])
+  const [guides, pricesLive] = await Promise.all([publishedGuides().catch(() => []), pricesReady()])
   const fees = Object.values(MATCH_FEE_BANDS)
     .map(b => `${pounds(b.pence / 100)} (${Number.isFinite(b.upToPounds) ? `jobs up to ${pounds(b.upToPounds)}` : 'larger jobs'})`)
     .join(', ')
@@ -48,6 +49,10 @@ Key facts:
 - [CIS and reverse-charge VAT calculator](${o}/tools/cis-vat-calculator): What a UK subcontractor invoices, has deducted and is paid.
 - [Home work agreement](${o}/tools/builder-contract): A plain-English record of the job, price and dates that both sides confirm.
 - [All free tools](${o}/tools)
+
+## Research
+
+- [Building trade company closures, town by town](${o}/research/trade-closures): How many building-trade limited companies opened, were dissolved and went into insolvency this year in Hobwell's towns, from the Companies House register. Updated daily, with a CSV download.${pricesLive ? `\n- [What home repairs really cost](${o}/research/home-repair-prices): What checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade.` : ''}
 
 ## Typical UK prices for common jobs
 

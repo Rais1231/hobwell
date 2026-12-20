@@ -13,6 +13,24 @@ import { townTradeBySlug } from '@/lib/towns'
 export type ShareCard = { kicker: string; title: string; sub: string; footer: string }
 
 const PAGES: Record<string, ShareCard> = {
+  research: {
+    kicker: 'Hobwell research',
+    title: 'Open data on UK home repairs',
+    sub: 'Reports from public registers and Hobwell’s own data, updated daily and free to republish.',
+    footer: 'hobwell.co.uk/research',
+  },
+  'research-trade-closures': {
+    kicker: 'Hobwell research · Companies House data',
+    title: 'Building trade company closures, town by town',
+    sub: 'How many building-trade companies opened, closed and went into insolvency this year.',
+    footer: 'See the figures at hobwell.co.uk/research/trade-closures',
+  },
+  'research-home-repair-prices': {
+    kicker: 'Hobwell research',
+    title: 'What home repairs really cost',
+    sub: 'What checked professionals actually quoted homeowners, by trade.',
+    footer: 'See the figures at hobwell.co.uk/research/home-repair-prices',
+  },
   'no-lead-fees': {
     kicker: 'For tradespeople',
     title: 'Stop paying for leads that go nowhere',
