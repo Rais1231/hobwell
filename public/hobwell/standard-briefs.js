@@ -220,6 +220,24 @@ window.HOBWELL_STANDARD_BRIEFS = [
     "access": "The surface (block paving, tarmac, concrete), its rough size, and whether there’s an outside tap."
   },
   {
+    "slug": "single-storey-extension",
+    "service": "Building & extensions",
+    "range": [36000, 70000],
+    "title": "Build a single-storey extension",
+    "description": "We’d like quotes to build a single-storey extension, such as a kitchen and dining room at the back of the house.",
+    "scope": "About 20 square metres. Please price the build from our drawings, say what’s excluded (VAT, kitchen, fees), and include a stage payment schedule.",
+    "access": "House type and age, rough size, whether you have drawings and approvals, and side access."
+  },
+  {
+    "slug": "loft-conversion",
+    "service": "Building & extensions",
+    "range": [37500, 61000],
+    "title": "Convert our loft",
+    "description": "We’d like quotes for a loft conversion with a bedroom, and a shower room if there’s space.",
+    "scope": "Please say which type you recommend (rooflight, dormer, hip-to-gable), and include the stairs, fire safety work and Building Regulations sign-off.",
+    "access": "House type and age, roof shape, and the head height from the joists to the ridge if you know it."
+  },
+  {
     "slug": "self-assessment",
     "service": "Accounting & tax",
     "range": [150, 250],

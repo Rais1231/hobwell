@@ -10,6 +10,7 @@ const SERVICES = [
   'Gardening & fencing',
   'Heating',
   'Roofing & driveways',
+  'Building & extensions',
   'Tree removal',
   'Roof & driveway cleaning',
   'Move-in / move-out clearance',
