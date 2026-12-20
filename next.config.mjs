@@ -32,7 +32,7 @@ const previousSiteRedirects = [
   { source: '/tools/late-payment', destination: '/tools/late-payment-interest', permanent: true },
   { source: '/tools/:slug(trade-desk|deadlines|sole-trader-or-limited)', destination: '/business', permanent: true },
   // Old tool addresses go to /tools; the standalone micro-tools have their own pages.
-  { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$|building-regs$|listed-building-check$|late-payment-interest$|mtd-check$|landlord-compliance$|quote-analyser$|complaint-letter$).+)', destination: '/tools', permanent: true },
+  { source: '/tools/:slug((?!builder-contract$|cis-vat-calculator$|company-watch$|building-regs$|listed-building-check$|late-payment-interest$|mtd-check$|landlord-compliance$|quote-analyser$|complaint-letter$|quote-widget$).+)', destination: '/tools', permanent: true },
   { source: '/your-home', destination: '/tools', permanent: true },
   // /guides/<slug> are CMS guides now (unknown slugs go to /guides from the route); deeper old-site paths redirect here.
   { source: '/guides/:section/:rest+', destination: '/guides', permanent: true },
@@ -106,6 +106,8 @@ const nextConfig = {
     '/tools/landlord-compliance': ['./public/hobwell/town.html'],
     '/tools/quote-analyser': ['./public/hobwell/town.html'],
     '/tools/complaint-letter': ['./public/hobwell/town.html'],
+    '/tools/quote-widget': ['./public/hobwell/town.html'],
+    '/embed/quote-check': ['./public/hobwell/quote-jobs.js'],
     '/research': ['./public/hobwell/town.html'],
     '/check/companies': ['./public/hobwell/town.html'],
     '/research/trade-closures': ['./public/hobwell/town.html'],
@@ -140,6 +142,25 @@ const nextConfig = {
     ]
   },
   async headers() {
+    // Enforced after a clean report-only run on the live pages. Scripts, fonts and data calls come only from
+    // this site (analytics included); Stripe is reached by redirect, so it needs no entry. Inline scripts stay
+    // allowed because every page uses them.
+    const csp = frameAncestors =>
+      [
+        "default-src 'self'",
+        // connect.facebook.net and facebook.com are the Meta Pixel, which only loads after cookie consent (site-nav.js).
+        // 'wasm-unsafe-eval' lets the quote checker's photo reader (Tesseract) compile WebAssembly. It doesn't
+        // allow JavaScript eval.
+        "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://va.vercel-scripts.com https://connect.facebook.net",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data:",
+        "connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://vitals.vercel-insights.com https://www.facebook.com https://connect.facebook.net",
+        `frame-ancestors ${frameAncestors}`,
+        "base-uri 'self'",
+        "form-action 'self'",
+        "object-src 'none'",
+      ].join('; ')
     return [
       {
         source: '/:path*',
@@ -147,33 +168,20 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
-          // Accounts and forms live here, so other sites may not frame the pages (clickjacking).
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           // The site only uses the clipboard; everything else is switched off.
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
-          // Enforced after a clean report-only run on the live pages. Scripts, fonts and data calls come only from
-          // this site (analytics included); Stripe is reached by redirect, so it needs no entry. Inline scripts stay
-          // allowed because every page uses them.
-          {
-            key: 'Content-Security-Policy',
-            value: [
-              "default-src 'self'",
-              // connect.facebook.net and facebook.com are the Meta Pixel, which only loads after cookie consent (site-nav.js).
-              // 'wasm-unsafe-eval' lets the quote checker's photo reader (Tesseract) compile WebAssembly. It doesn't
-              // allow JavaScript eval.
-              "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://va.vercel-scripts.com https://connect.facebook.net",
-              "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https:",
-              "font-src 'self' data:",
-              "connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://vitals.vercel-insights.com https://www.facebook.com https://connect.facebook.net",
-              "frame-ancestors 'self'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "object-src 'none'",
-            ].join('; '),
-          },
         ],
       },
+      {
+        // Accounts and forms live here, so other sites may not frame the pages (clickjacking). Everything except
+        // /embed/…, the partner widgets, which have no accounts, personal data or state-changing forms.
+        source: '/:path((?!embed(?:/|$)).*)',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp("'self'") },
+        ],
+      },
+      { source: '/embed/:path*', headers: [{ key: 'Content-Security-Policy', value: csp('*') }] },
       // The installable app: phones must always re-check these, or an old service worker could linger.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'text/javascript; charset=utf-8' }] },
       { source: '/manifest.webmanifest', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'application/manifest+json' }] },

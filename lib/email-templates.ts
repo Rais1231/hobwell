@@ -530,6 +530,27 @@ const REMINDER_ACTION: Record<string, { label: string; path?: string; href?: str
   mtd: { label: 'Get quotes from checked accountants', path: '/brief?start=self-assessment' },
 }
 
+/** To the customer after they sign a job off: what to keep (lib/handover.ts), the guarantee and the receipt. */
+export function handoverEmail(job: { businessName: string; title: string; completedOn: string | null }, pack: { docs: { name: string; why: string }[]; guaranteeUntil: string | null; nextService: string | null }, receiptUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Your handover pack: ${job.title}`,
+    preheader: 'What to keep from the job, your guarantee and your signed receipt.',
+    eyebrow: 'After the job',
+    heading: 'Everything to keep from the job.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Thanks for signing off ${job.title} with ${job.businessName}${job.completedOn ? `, finished on ${reminderDay(job.completedOn)}` : ''}. Keep this email: it’s useful if anything goes wrong, and when you sell your home.` },
+      ...(pack.guaranteeUntil ? [{ type: 'note' as const, text: `Your guarantee from ${job.businessName} runs until ${pack.guaranteeUntil}. If something goes wrong before then, contact them first.` }] : []),
+      ...(pack.docs.length ? [{ type: 'p' as const, text: 'For this kind of work, you should have:' }, ...pack.docs.map(d => ({ type: 'note' as const, text: `${d.name}. ${d.why}` })), { type: 'p' as const, text: `If anything’s missing, ask ${job.businessName} for it now, while the job is fresh.` }] : []),
+      ...(pack.nextService ? [{ type: 'note' as const, text: pack.nextService }] : []),
+      { type: 'button', label: 'Your signed receipt', href: receiptUrl },
+      { type: 'link-line', text: 'Need another job done?', label: 'Get quotes from checked businesses', href: link('/brief') },
+    ],
+    reason: 'You’re getting this because you signed off a job on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 /** Double opt-in for date reminders (lib/reminders.ts). */
 export function dateReminderConfirmEmail(reminders: { label: string; dueOn: string; remindOn: string }[], confirmUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({

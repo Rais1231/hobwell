@@ -35,6 +35,8 @@
     <script src="/hobwell/vendor/botid.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
+    <script src="/hobwell/quote-rules.js" defer></script>
+    <script src="/hobwell/clear-quote.js" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
 </head>
@@ -364,6 +366,7 @@
             <div class="sm:col-span-2">
               <label for="ql-details" class="text-sm text-[#5E6A5B]">What’s included (optional)</label>
               <textarea id="ql-details" rows="4" maxlength="2000" placeholder="Parts, labour, what’s not included, how long it takes" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-relaxed outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60"></textarea>
+              <div id="ql-checklist" aria-live="polite" class="mt-2 rounded-xl bg-[#F0F3E9] px-3.5 py-3 text-sm leading-relaxed text-[#5E6A5B]"></div>
             </div>
             <div>
               <label for="ql-price" class="text-sm text-[#5E6A5B]">Price (£)</label>
@@ -1754,6 +1757,22 @@
             renderQuoteLinks(res.ok ? (await res.json()).quotes : []);
           } catch { renderQuoteLinks([]); }
         }
+        // The clear quote check (clear-quote.js): what the customer's own quote checker would flag, as they type.
+        // The price, VAT choice and validity are fields here, so they're always covered.
+        const quoteCheckText = () => [$('ql-title').value, $('ql-details').value, $('ql-vat').checked ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid until the date shown.'].join('\n');
+        const renderQuoteChecklist = () => {
+          const box = $('ql-checklist');
+          if (!window.hobwellClearQuote) { box.hidden = true; return; }
+          box.hidden = false;
+          if ($('ql-details').value.trim().length < 15) { box.innerHTML = 'Describe what’s included, and we’ll show what your customer’s quote check would flag.'; return; }
+          const result = window.hobwellClearQuote(quoteCheckText());
+          box.innerHTML = result.clear
+            ? '<span class="flex items-center gap-1.5 text-[#244B3D]"><i data-lucide="badge-check" class="h-4 w-4"></i>Clear quote: it covers Hobwell’s checklist, and your customer will see that.</span>'
+            : '<span class="block text-[#263E34]">If your customer checks this quote, it would flag:</span><ul class="mt-1 flex flex-col gap-0.5">' + result.gaps.map(g => '<li>· ' + esc(g.title) + '</li>').join('') + '</ul><span class="mt-1 block text-xs">Mention them in “What’s included” to make the quote clear.</span>';
+          if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
+        };
+        ['ql-title', 'ql-details', 'ql-vat', 'ql-valid'].forEach(id => ['input', 'change'].forEach(type => $(id).addEventListener(type, renderQuoteChecklist)));
+        addEventListener('load', renderQuoteChecklist);
         $('quote-link-form').addEventListener('submit', async event => {
           event.preventDefault();
           const submit = event.target.querySelector('button[type=submit]');

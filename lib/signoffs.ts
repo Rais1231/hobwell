@@ -5,10 +5,11 @@ import { and, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobSignoff, signoffFile, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffReplyEmail, signoffSignedEmail } from '@/lib/email-templates'
+import { handoverEmail, signoffConfirmEmail, signoffFinishedEmail, signoffLockedEmail, signoffProblemEmail, signoffPutRightEmail, signoffReplyEmail, signoffSignedEmail } from '@/lib/email-templates'
 import { after } from 'next/server'
+import { handoverFor } from '@/lib/handover'
 import { pingIndexNow } from '@/lib/indexnow'
-import { issueReceipt } from '@/lib/receipts'
+import { ISSUER, issueReceipt, receiptUrl } from '@/lib/receipts'
 import { sameOwner } from '@/lib/mailbox'
 import { openTrades, publicIdFor } from '@/lib/open-standard'
 import { businessViewFor } from '@/lib/shared-quotes'
@@ -346,8 +347,20 @@ export async function signOff(token: string, body: Record<string, unknown> | nul
   const owner = await ownerOf(s.tradeUserId)
   if (owner) await sendEmail({ to: owner.email, ...signoffSignedEmail(owner, { title: s.title, promiseKept: body.promiseKept }, link) })
   refreshReceipt(done.id)
+  sendHandover(s)
   if (body.publish === true) announceRecord(s.tradeUserId)
   return { ok: true, id: done.id }
+}
+
+/** The customer's handover pack (lib/handover.ts), after the response so signing off never waits for it. */
+function sendHandover(s: typeof jobSignoff.$inferSelect) {
+  if (!s.customerEmail) return
+  const email = s.customerEmail
+  after(async () => {
+    const business = await businessViewFor(s.tradeUserId)
+    const pack = handoverFor(s)
+    await sendEmail({ to: email, ...handoverEmail({ businessName: business?.name ?? 'The business', title: s.title, completedOn: s.completedOn }, pack, receiptUrl(s.id), path => `${ISSUER}${path}`) })
+  })
 }
 
 /** Issues or reissues the job's signed receipt (lib/receipts.ts) after the response, from its current state. */
