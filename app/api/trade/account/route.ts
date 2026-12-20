@@ -6,6 +6,7 @@ import { creditBalance } from '@/lib/fee-credits'
 import { liveMode } from '@/lib/match-fees'
 import { passedOnCount, referrerFor } from '@/lib/pass-on'
 import { profileSlugFor } from '@/lib/profile-slug'
+import { notifyStaffSignup } from '@/lib/recruitment'
 import { db } from '@/lib/db'
 import { tradeAccount } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
@@ -67,6 +68,11 @@ export async function POST(req: Request) {
   if (created.length && validEventId(eventId)) {
     const origin = siteOrigin(req)
     after(() => sendRegistration(req, origin, eventId))
+  }
+  // Tell the Hobwell team straight away, so the new business's checks can start while it's keen.
+  if (created.length) {
+    const origin = siteOrigin(req)
+    after(() => notifyStaffSignup(userId, path => `${origin}${path}`))
   }
   return json(view(row))
 }

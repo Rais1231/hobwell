@@ -3,9 +3,9 @@ import { randomBytes } from 'node:crypto'
 import { and, arrayContains, eq, gte, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { SERVICES } from '@/lib/credentials'
 import { db } from '@/lib/db'
-import { jobAlert, jobBrief } from '@/lib/db/schema'
+import { jobAlert, jobBrief, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { jobAlertConfirmEmail, jobAlertEmail, staffDemandEmail } from '@/lib/email-templates'
+import { jobAlertConfirmEmail, jobAlertEmail, staffDemandEmail, staffSignupEmail } from '@/lib/email-templates'
 
 // Real demand recruits supply, without cold outreach: staff see where jobs are waiting, the public page shows the
 // same counts, and tradespeople who asked for alerts hear about new ones. Only a service and a postcode district
@@ -158,6 +158,25 @@ export async function alertNewWaitingJob(briefRef: string, link: (path: string) 
   } catch (error) {
     console.warn('[job-alerts] instant alert failed:', error instanceof Error ? error.message : error)
     return 0
+  }
+}
+
+/** The moment a new business signs up: one email to each address in HOBWELL_STAFF_EMAILS. Never throws. */
+export async function notifyStaffSignup(userId: string, link: (path: string) => string) {
+  try {
+    const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
+    if (!staff.length) return
+    const [row] = await db
+      .select({ businessName: tradeAccount.businessName, trade: tradeAccount.trade, email: user.email })
+      .from(tradeAccount)
+      .innerJoin(user, eq(user.id, tradeAccount.userId))
+      .where(eq(tradeAccount.userId, userId))
+      .limit(1)
+    if (!row) return
+    const email = staffSignupEmail(row, link)
+    await Promise.all(staff.map(to => sendEmail({ to, ...email })))
+  } catch (error) {
+    console.warn('[recruitment] sign-up alert not sent:', error instanceof Error ? error.message : error)
   }
 }
 

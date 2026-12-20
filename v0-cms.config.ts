@@ -38,6 +38,7 @@ export default defineConfig({
         tradePlural: z.string().optional().describe('Used in the quote box: "Get up to 3 quotes from checked local …"'),
         example: z.string().optional().describe('An example job description for the quote box.'),
         faqs: z.array(z.object({ question: z.string().min(1), answer: fields.textarea() })).default([]),
+        shortAnswer: z.string().max(320).optional().describe('One or two sentences answering the title directly, shown at the top. Cost guides get one from their price table automatically.'),
       }),
     }),
   },

@@ -521,6 +521,24 @@ export function staffDemandEmail(demand: { service: string; outward: string; cou
   })
 }
 
+/** To the Hobwell team, the moment a new business account is created, so its checks can start while it's keen. */
+export function staffSignupEmail(signup: { businessName: string; trade: string; email: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `New business: ${signup.businessName} (${signup.trade})`,
+    preheader: `${signup.businessName} just signed up on Hobwell.`,
+    eyebrow: 'For the Hobwell team',
+    heading: 'A new business just signed up.',
+    greeting: 'Hello,',
+    blocks: [
+      { type: 'p', text: `${signup.businessName} · ${signup.trade} · account ${signup.email}` },
+      { type: 'p', text: 'They add their company number, areas, ID and insurance next. Checking them quickly, while they’re keen, is the best way to keep them.' },
+      { type: 'link-line', text: 'Review checks waiting:', label: 'hobwell.co.uk/admin', href: link('/admin') },
+    ],
+    reason: 'You’re getting this because your address is in HOBWELL_STAFF_EMAILS.',
+    siteUrl: link('/'),
+  })
+}
+
 const pounds = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
 
 export function quoteAcceptConfirmEmail(quote: { businessName: string; title: string; pricePence: number }, confirmUrl: string, link: (path: string) => string): RenderedEmail {

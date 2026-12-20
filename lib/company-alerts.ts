@@ -1,7 +1,7 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
 import { and, asc, count, eq, inArray, isNotNull, sql } from 'drizzle-orm'
-import { getProfile, normaliseNumber, type CompanyProfile } from '@/lib/check/companies-house'
+import { getOfficersOrNull, getProfile, normaliseNumber, type CompanyProfile } from '@/lib/check/companies-house'
 import { niceName } from '@/lib/check/public-report'
 import { standingFrom } from '@/lib/check/standing'
 import { db } from '@/lib/db'
@@ -12,16 +12,17 @@ import { pingIndexNow } from '@/lib/indexnow'
 
 // Company status alerts (/tools/company-watch). Anyone can watch a UK company: a builder holding their deposit,
 // a supplier, a client. A daily check of the Companies House register emails them if it changes for the worse or
-// better: insolvency, a strike-off proposal, dissolution, overdue accounts, or recovering from any of these.
+// better: insolvency, a strike-off proposal, dissolution, overdue accounts, or recovering from any of these. Also
+// director appointments and resignations, and a move of registered office.
 //
 // Nothing is sent until the address confirms. Each email links to a one-click unsubscribe that deletes the alert.
 
 const DAY = 86_400_000
 const CONFIRM_FOR_DAYS = 7
 const MAX_PER_EMAIL = 10
-// Companies House allows 600 requests per 5 minutes, shared with the daily business check (200). Each company is
-// read once per run however many people watch it; the longest-unchecked go first.
-const COMPANIES_PER_RUN = 250
+// Companies House allows 600 requests per 5 minutes, shared with the daily business check (200). Each company costs
+// two requests (profile and officers) once per run however many people watch it; the longest-unchecked go first.
+const COMPANIES_PER_RUN = 150
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/
 const TOKEN = /^[A-Za-z0-9_-]{20,64}$/
 const newToken = () => randomBytes(24).toString('base64url')
@@ -30,6 +31,26 @@ type Snapshot = { status: string; insolvency: boolean; accountsOverdue: boolean;
 function snapshot(profile: CompanyProfile): Snapshot {
   const standing = standingFrom(profile)
   return { status: standing.status, insolvency: Boolean(profile.has_insolvency_history), accountsOverdue: Boolean(profile.accounts?.overdue), reason: standing.reason }
+}
+
+/**
+ * The registered office, as a key to compare day to day, and the town and postcode district to show. Never the
+ * full address in an email: a small company's registered office is often a director's home.
+ */
+function officeKey(profile: CompanyProfile) {
+  const a = profile.registered_office_address
+  if (!a) return null
+  const key = [a.premises, a.address_line_1, a.address_line_2, a.locality, a.postal_code].map(p => (p ?? '').trim().toUpperCase()).join('|')
+  if (!key.replace(/\|/g, '')) return null
+  const district = a.postal_code?.trim().toUpperCase().split(/\s+/)[0]
+  return { key, area: [a.locality?.trim(), district].filter(Boolean).join(', ') || null }
+}
+
+/** "SMITH, John Paul" (the register's style) as "John Paul Smith". */
+function personName(raw: string) {
+  const [surname, given] = raw.split(',').map(s => s.trim())
+  const title = (s: string) => s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, m => m.toUpperCase())
+  return given ? `${title(given)} ${title(surname)}` : title(raw)
 }
 
 export function parseCompanyAlert(body: Record<string, unknown> | null) {
@@ -100,6 +121,11 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
     if (!profile?.ok) continue
     checked++
     const now = snapshot(profile.data)
+    const office = officeKey(profile.data)
+    // Null when Companies House didn't answer: then directors are left as they were, never reported as changed.
+    const directors = await getOfficersOrNull(number)
+      .then(list => (list ? list.filter(o => !o.resigned_on && /director/.test(o.officer_role)).map(o => personName(o.name)).sort() : null))
+      .catch(() => null)
     const watchers = await db.select().from(companyAlert).where(and(eq(companyAlert.number, number), isNotNull(companyAlert.confirmedAt)))
     for (const w of watchers) {
       const changes: string[] = []
@@ -107,6 +133,11 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
       if (!w.lastInsolvency && now.insolvency) changes.push('An insolvency history has been added to its record.')
       if (!w.lastAccountsOverdue && now.accountsOverdue) changes.push('Its accounts are now overdue at Companies House.')
       if (w.lastAccountsOverdue && !now.accountsOverdue) changes.push('Its overdue accounts have now been filed.')
+      if (w.lastOffice && office && w.lastOffice !== office.key) changes.push(`Its registered office has moved${office.area ? `, to ${office.area}` : ''}.`)
+      if (w.lastDirectors && directors) {
+        for (const name of directors.filter(d => !w.lastDirectors!.includes(d))) changes.push(`${name} has been appointed as a director.`)
+        for (const name of w.lastDirectors.filter(d => !directors.includes(d))) changes.push(`${name} is no longer a director.`)
+      }
       if (changes.length) {
         if (!changed.includes(number)) changed.push(number)
         await sendEmail({ to: w.email, ...companyAlertChangeEmail({ name: w.name, number, changes, serious: Boolean(now.reason) || now.insolvency }, link, `/api/company-alerts/unsubscribe?t=${w.unsubscribeToken}`) })
@@ -115,7 +146,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
     }
     await db
       .update(companyAlert)
-      .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, lastCheckedAt: new Date() })
+      .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, ...(office ? { lastOffice: office.key } : {}), ...(directors ? { lastDirectors: directors } : {}), lastCheckedAt: new Date() })
       .where(inArray(companyAlert.id, watchers.map(w => w.id).concat(-1)))
   }
   // Their /check pages now show the new status: one IndexNow ping for the lot.
