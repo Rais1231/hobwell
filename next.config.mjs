@@ -17,7 +17,6 @@ const previousSiteRedirects = [
   // (/<trade>/<location>), so only trades Hobwell has no pages for still go to the homepage.
   ...['carpenters'].map(trade => ({ source: `/${trade}/:area*`, destination: '/', permanent: true })),
   { source: '/services/:slug*', destination: '/', permanent: true },
-  { source: '/find', destination: '/', permanent: true },
   { source: '/post', destination: '/brief', permanent: true },
   // A short, memorable address for a scope lock / work record to paste into a Facebook or WhatsApp chat. Temporary,
   // so it can point somewhere better later.
