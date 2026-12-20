@@ -384,3 +384,40 @@ export const jobAlert = pgTable(
   },
   t => [uniqueIndex('job_alert_email_service_key').on(t.email, t.service)],
 )
+
+// Free invoices and receipts for jobs won with a quote link (lib/invoices.ts). Each one copies the business and job
+// details at the moment it's issued, so it never changes after the customer has it. A cancelled invoice keeps its
+// number; a quote can have one live (not cancelled) invoice at a time, enforced in the database by the partial
+// unique index invoice_live_quote_key ON invoice (quote_id) WHERE status <> 'void'.
+export const invoice = pgTable(
+  'invoice',
+  {
+    id: text('id').primaryKey(),
+    tradeUserId: text('trade_user_id').notNull(),
+    quoteId: text('quote_id').notNull(),
+    // Per business, in order: INV-0001, INV-0002…
+    number: text('number').notNull(),
+    businessName: text('business_name').notNull(),
+    businessAddress: text('business_address').notNull(),
+    vatNumber: text('vat_number'),
+    customerName: text('customer_name').notNull().default(''),
+    customerAddress: text('customer_address').notNull().default(''),
+    customerEmail: text('customer_email').notNull(),
+    title: text('title').notNull(),
+    details: text('details').notNull().default(''),
+    amountPence: integer('amount_pence').notNull(),
+    includesVat: boolean('includes_vat').notNull().default(true),
+    depositPaidPence: integer('deposit_paid_pence').notNull().default(0),
+    issuedOn: date('issued_on').notNull(),
+    dueOn: date('due_on').notNull(),
+    // How to pay, in the business's own words (bank details, cash on completion…). Shown only on the invoice.
+    paymentDetails: text('payment_details').notNull().default(''),
+    // issued → paid, or issued → void (cancelled).
+    status: text('status').notNull().default('issued'),
+    paidAt: timestamp('paid_at', { withTimezone: true }),
+    paidMethod: text('paid_method'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('invoice_trade_number_key').on(t.tradeUserId, t.number)],
+)

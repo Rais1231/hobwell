@@ -558,6 +558,47 @@ export function quoteAcceptedEmail(person: { name: string }, quote: { title: str
   })
 }
 
+const dayMonthYear = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+
+/** To the customer, when the business invoices a quote they accepted (lib/invoices.ts). */
+export function invoiceIssuedEmail(inv: { businessName: string; number: string; title: string; duePence: number; dueOn: string }, invoiceUrl: string, link: (path: string) => string): RenderedEmail {
+  const due = inv.dueOn <= new Date().toISOString().slice(0, 10) ? 'due now' : `due by ${dayMonthYear(inv.dueOn)}`
+  return layout({
+    subject: `Invoice ${inv.number} from ${inv.businessName}`,
+    preheader: `${pounds(inv.duePence)} for “${inv.title}”, ${due}.`,
+    eyebrow: 'Invoice',
+    heading: `${inv.businessName} sent you an invoice.`,
+    greeting: 'Hello,',
+    blocks: [
+      { type: 'p', text: `Invoice ${inv.number} is for “${inv.title}”: ${pounds(inv.duePence)} to pay, ${due}. It shows how ${inv.businessName} would like to be paid.` },
+      { type: 'button', label: 'See the invoice', href: invoiceUrl },
+      { type: 'fallback-link', href: invoiceUrl },
+      { type: 'note', text: `You pay ${inv.businessName} directly; Hobwell never takes payment for the job. When they mark it paid, we’ll email you a receipt, and the invoice page stays as your record for any warranty claim.` },
+    ],
+    reason: 'You’re getting this because you accepted this business’s quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To the customer, when the business marks the invoice paid. The invoice page now shows it as a receipt. */
+export function invoiceReceiptEmail(inv: { businessName: string; number: string; title: string; amountPence: number; method: string }, invoiceUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Receipt: invoice ${inv.number} from ${inv.businessName} is paid`,
+    preheader: `${inv.businessName} confirmed they’ve been paid for “${inv.title}”.`,
+    eyebrow: 'Receipt',
+    heading: 'Paid. Here’s your receipt.',
+    greeting: 'Hello,',
+    blocks: [
+      { type: 'p', text: `${inv.businessName} has marked invoice ${inv.number} for “${inv.title}” as paid in full (${pounds(inv.amountPence)}, ${inv.method.toLowerCase()}).` },
+      { type: 'button', label: 'See your receipt', href: invoiceUrl },
+      { type: 'fallback-link', href: invoiceUrl },
+      { type: 'note', text: 'Keep this email or the receipt page: it shows what was done, when, and what you paid, which helps with any warranty claim.' },
+    ],
+    reason: 'You’re getting this because you accepted this business’s quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 export function quoteOutcomeEmail(quote: { businessName: string; title: string }, outcomeUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `Did ${quote.businessName} do the job as quoted?`,

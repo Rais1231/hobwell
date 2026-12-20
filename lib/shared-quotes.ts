@@ -6,6 +6,7 @@ import { db } from '@/lib/db'
 import { neighbourRequest, sharedQuote, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { quoteAcceptConfirmEmail, quoteAcceptedEmail, quoteOutcomeEmail } from '@/lib/email-templates'
+import { invoicesForQuotes } from '@/lib/invoices'
 import { sameOwner } from '@/lib/mailbox'
 import { credentialState } from '@/lib/matching'
 import { openTradeById, publicIdFor } from '@/lib/open-standard'
@@ -77,6 +78,7 @@ export async function listQuotes(userId: string, { all = false }: { all?: boolea
   const requests = rows.length
     ? await db.select().from(neighbourRequest).where(inArray(neighbourRequest.quoteId, rows.map(q => q.id))).orderBy(asc(neighbourRequest.createdAt))
     : []
+  const invoices = await invoicesForQuotes(userId, rows.map(q => q.id))
   return rows.map(q => ({
     id: q.id,
     title: q.title,
@@ -90,6 +92,8 @@ export async function listQuotes(userId: string, { all = false }: { all?: boolea
     neighbours: requests
       .filter(r => r.quoteId === q.id)
       .map(r => ({ name: r.name, email: r.email, phone: r.phone, postcode: r.postcode, note: r.note, createdAt: r.createdAt.toISOString() })),
+    // The live (not cancelled) invoice for this job, if there is one (lib/invoices.ts).
+    invoice: invoices.get(q.id) ?? null,
     createdAt: q.createdAt.toISOString(),
   }))
 }
