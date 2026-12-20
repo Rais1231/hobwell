@@ -87,7 +87,7 @@ function priceTable(guide: Guide) {
           <table class="mt-3 w-full text-left text-[15px]">
             <caption class="sr-only">${escapeHtml(guide.data.title)}: typical prices</caption>
             <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="py-2.5 pr-4 font-normal">Job</th><th scope="col" class="py-2.5 text-right font-normal">Typical price</th></tr></thead>
-            <tbody>${rows.map(r => `<tr class="border-b border-[#DDE2D5] last:border-0"><td class="py-3 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3 text-right tabular-nums text-[#263E34]">${r.unit ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#5E6A5B]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
+            <tbody>${rows.map(r => `<tr class="border-b border-[#DDE2D5] last:border-0"><td class="py-3 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3 text-right tabular-nums text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#5E6A5B]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
           </table>
           ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
           <p class="mt-2 text-xs text-[#5E6A5B]">Prices checked ${escapeHtml(formatDate(guide.data.reviewed))}. Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
