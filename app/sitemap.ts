@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { curatedTowns } from '@/lib/check/coverage'
+import { demandCompanies } from '@/lib/check/demand'
 import { localCompanies } from '@/lib/check/local-companies'
 import { publishedGuides } from '@/lib/cms'
 import { listedIn } from '@/lib/local-data'
@@ -72,7 +74,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [records, guides, curated, pricesLive] = await Promise.all([
     openTrades().catch(() => []),
     publishedGuides().catch(() => []),
-    Promise.all(CURATED_TOWNS.map(town => localCompanies(town).catch(() => []))).then(lists => lists.flat().map(c => c.number)),
+    // Curated towns (always-on plus any that joined through coverage), and companies indexed on demand.
+    curatedTowns()
+      .catch(() => CURATED_TOWNS)
+      .then(towns => Promise.all([...towns.map(town => localCompanies(town).catch(() => [])), demandCompanies().then(rows => rows.map(r => ({ number: r.companyNumber })))]))
+      .then(lists => lists.flat().map(c => c.number)),
     pricesReady(),
   ])
   const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])

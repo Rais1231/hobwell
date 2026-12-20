@@ -2,6 +2,7 @@ import 'server-only'
 import { quoteJobs } from '@/lib/quote-check'
 import { escapeHtml } from '@/lib/page-template'
 import { CURATED_TOWNS } from '@/lib/towns'
+import { curatedTowns } from '@/lib/check/coverage'
 import { localCompanies } from './local-companies'
 import { nationalPageForSic, placeForDistrict, tradesForSic } from './local-links'
 import { niceName, type PublicReport } from './public-report'
@@ -145,7 +146,7 @@ export async function companyContextHtml(r: PublicReport) {
   ]
   // Other active companies doing the same registered work in the same postcode district (curated towns only, from
   // the cached register search in lib/check/local-companies.ts), longest trading first.
-  const town = r.outward ? CURATED_TOWNS.find(t => t.districts.some(d => d.code === r.outward)) : undefined
+  const town = r.outward ? (await curatedTowns().catch(() => CURATED_TOWNS)).find(t => t.districts.some(d => d.code === r.outward)) : undefined
   const similar = town
     ? (await localCompanies(town).catch(() => []))
         .filter(c => c.number !== r.number && c.sic.some(code => r.sic.includes(code)) && c.number)

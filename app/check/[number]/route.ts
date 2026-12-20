@@ -2,6 +2,9 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { normaliseNumber } from '@/lib/check/companies-house'
 import { companyContextHtml } from '@/lib/check/company-context'
+import { coveredDistricts } from '@/lib/check/coverage'
+import { inDemand } from '@/lib/check/demand'
+import { qualifies } from '@/lib/check/local-companies'
 import { placeForDistrict, tradesForSic } from '@/lib/check/local-links'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
 import { buildReport, type Report } from '@/lib/check/report'
@@ -59,7 +62,11 @@ const isIndexed = (r: PublicReport) => r.curated || (Boolean(r.hobwellRecord) &&
 
 /** The full report for one company, with its "About this company" section if the page is indexed. */
 async function fullReport(number: string, report: Report) {
-  const r = await withRecord(publicReport(number, report))
+  const base = await withRecord(publicReport(number, report))
+  // Also curated: companies in a town that has joined through coverage, or that enough people have looked up.
+  // Both still have to pass the same register test (active, 2+ years, a sector Hobwell serves).
+  const extended = !base.curated && qualifies(report.profile) && ((await coveredDistricts().catch(() => new Set<string>())).has(base.outward ?? '') || (await inDemand(number)))
+  const r = extended ? { ...base, curated: true } : base
   // Work records signed off by customers, when a listed business has claimed this company.
   const records = r.hobwellRecord ? await workRecords({ companyNumber: r.number, limit: 10 }).catch(() => []) : []
   const recordsHtml = workRecordsHtml(records)
