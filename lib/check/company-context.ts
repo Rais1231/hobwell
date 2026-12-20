@@ -1,6 +1,7 @@
 import 'server-only'
 import { quoteJobs } from '@/lib/quote-check'
 import { escapeHtml } from '@/lib/page-template'
+import { nationalPageForSic, placeForDistrict, tradesForSic } from './local-links'
 import { niceName, type PublicReport } from './public-report'
 
 // The "About this company" section on indexed /check pages: what the company does in plain English, how long
@@ -133,6 +134,21 @@ export async function companyContextHtml(r: PublicReport) {
     : `<a href="/business#join" class="${quiet}">Is this your company? Claim this profile</a>`
   const correction = `<a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Correction request: company ${r.number}`)}" class="${link} text-sm">Request a correction</a>`
 
+  // Where to compare this kind of work locally (lib/check/local-links.ts), from the register's SIC codes and district.
+  const place = placeForDistrict(r.outward)
+  const local = [
+    ...tradesForSic(r.sic).map(t => (place ? { href: `/${t.slug}/${place.slug}`, label: `${t.plural} in ${place.name}` } : { href: `/${t.slug}`, label: t.plural })),
+    ...(nationalPageForSic(r.sic) ? [nationalPageForSic(r.sic)!] : []),
+    ...(place?.kind === 'town' ? [{ href: `/${place.slug}`, label: `Local guide to ${place.name}` }] : []),
+  ]
+  const localLinks = local.length
+    ? `
+            <nav aria-label="Compare locally" class="mt-6 border-t border-[#DDE2D5] pt-4">
+              <p class="text-sm text-[#5E6A5B]">Compare before you choose</p>
+              <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">${local.map(l => `<li><a href="${l.href}" class="${link}">${escapeHtml(l.label)}</a></li>`).join('')}</ul>
+            </nav>`
+    : ''
+
   return `
           <section id="company-context" aria-labelledby="context-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h2 id="context-title" class="text-lg font-normal tracking-tight">About ${name}</h2>
@@ -144,5 +160,6 @@ export async function companyContextHtml(r: PublicReport) {
               <a href="/tools/company-watch?number=${encodeURIComponent(r.number)}" class="${link} text-sm">Get an email if its status changes</a>
               ${correction}
             </div>
+            ${localLinks}
           </section>`
 }

@@ -49,6 +49,8 @@ export function publicReport(number: string, r: Report) {
     // Still trading by the register's own terms (not closed, insolvent or being struck off).
     trading: active && !standing.blocked,
     sic: p.sic_codes ?? [],
+    // The registered office's postcode district only (already shown in the page's "office" line), for local links.
+    outward: outward ?? null,
     // In the curated set search engines are asked to index (lib/check/local-companies.ts). Companies with a
     // Hobwell record are indexed too; see isIndexed in app/check/[number]/route.ts.
     curated: isCurated(p),

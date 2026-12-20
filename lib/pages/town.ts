@@ -1,4 +1,7 @@
 import 'server-only'
+import { localCompanies } from '@/lib/check/local-companies'
+import { sicForTrade } from '@/lib/check/local-links'
+import { niceName } from '@/lib/check/public-report'
 import { CREDENTIALS } from '@/lib/credentials'
 import { activityOrEmpty, allListed, listedIn, type LocalActivity } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, REGION_PRICE_NOTE, coverageLine, covers, isIndexable, locationBySlug, type Location } from '@/lib/locations'
@@ -8,7 +11,7 @@ import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-templ
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { unmatchedDemand, type Demand } from '@/lib/recruitment'
 import { shareImage } from '@/lib/share-cards'
-import { TOWN_TRADES, TOWNS, pricesFor, townBySlug, type Town, type TownTrade } from '@/lib/towns'
+import { CURATED_TOWNS, TOWN_TRADES, TOWNS, pricesFor, townBySlug, type Town, type TownTrade } from '@/lib/towns'
 
 // Local landing pages for search, built from real Hobwell data:
 //   /<town>               town hubs (High Wycombe, Marlow, Reading...)
@@ -497,12 +500,39 @@ function locationNearby(location: Location, trade: TownTrade) {
       </nav>`
 }
 
+/**
+ * "Local companies to check": active limited companies registered in the town whose SIC codes match this trade,
+ * each linking to its /check page. Only for curated towns, so the set search engines index stays the capped one
+ * (lib/check/local-companies.ts). From the register, so it says plainly they aren't Hobwell-checked or endorsed.
+ */
+async function localCompaniesSection(location: Location, trade: TownTrade) {
+  const town = CURATED_TOWNS.find(t => t.slug === location.slug)
+  const codes = sicForTrade(trade.slug)
+  if (!town || !codes.length) return ''
+  const companies = (await localCompanies(town).catch(() => []))
+    .filter(c => c.sic.some(code => codes.includes(code)))
+    .sort((a, b) => (a.incorporated ?? '9999').localeCompare(b.incorporated ?? '9999'))
+    .slice(0, 8)
+  if (!companies.length) return ''
+  const items = companies
+    .map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="flex h-full flex-col gap-0.5 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(niceName(c.name))}</span><span class="text-sm text-[#5E6A5B]">${c.incorporated ? `Trading since ${escapeHtml(c.incorporated.slice(0, 4))} · ` : ''}Company ${escapeHtml(c.number)}</span></a></li>`)
+    .join('')
+  return `
+      <section aria-labelledby="companies-title" class="border-t border-[#DDE2D5] py-10">
+        <h2 id="companies-title" class="text-xl font-normal tracking-tight">Local companies to check before you hire</h2>
+        <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">Limited companies registered in ${escapeHtml(location.name)} for this kind of work, longest trading first. See each one’s Companies House status, filing record and any warning signs. These come from the public register: being listed here isn’t an endorsement, and Hobwell hasn’t checked them unless they have a Hobwell record.</p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">${items}</ul>
+        <p class="mt-4 text-sm"><a href="/check" class="${link}">Check any other company</a></p>
+      </section>`
+}
+
 export async function tradeLocationPage(location: Location, trade: TownTrade, origin: string) {
-  const [template, all, activity, demand] = await Promise.all([
+  const [template, all, activity, demand, companiesSection] = await Promise.all([
     loadTemplate('town'),
     allListed(),
     activityOrEmpty(trade.service, location),
     unmatchedDemand().catch(() => [] as Demand[]),
+    localCompaniesSection(location, trade).catch(() => ''),
   ])
   const listed = listedIn(all, location, trade.service).sort((a, b) => b.trackRecord.wentAhead - a.trackRecord.wentAhead || a.businessName.localeCompare(b.businessName))
   const waiting = demand.filter(d => d.service === trade.service && covers(location, d.outward)).reduce((sum, d) => sum + d.count, 0)
@@ -579,6 +609,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         ${listing}
         ${waiting ? `<p class="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-[#263E34]">${icon('bell', 16, 'mt-1 text-[#929E73]')}<span>${plural(waiting, 'homeowner', 'homeowners')} in ${escapeHtml(location.name)} ${waiting === 1 ? 'is' : 'are'} waiting for ${escapeHtml(withArticle(trade.singular))} right now. <a href="/jobs-waiting" class="${link}">See jobs waiting</a></span></p>` : ''}
       </section>
+      ${companiesSection}
       ${coverageSection(location, trade)}
       ${stepsSection()}
 

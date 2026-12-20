@@ -46,14 +46,22 @@ function tradingLongEnough(incorporated?: string | null) {
   return incorporated <= cutoff.toISOString().slice(0, 10)
 }
 
-export type LocalCompany = { number: string; incorporated: string | null }
+export type LocalCompany = { number: string; incorporated: string | null; name: string; sic: string[] }
+
+// The sitemap and the town trade pages both ask for these, so one search per town is kept for a few hours.
+const CACHE_MS = 6 * 60 * 60 * 1000
+const cache = new Map<string, { at: number; value: LocalCompany[] }>()
 
 /** Companies House caps one search at 5,000 results; a single town's districts come nowhere near that. */
 export async function localCompanies(town: Town): Promise<LocalCompany[]> {
+  const hit = cache.get(town.slug)
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.value
   const result = await advancedSearch({ company_status: 'active', sic_codes: [...CURATED_SIC].join(','), location: town.name, size: '5000' })
-  if (!result.ok) return []
+  if (!result.ok) return hit?.value ?? []
   const districts = new Set(town.districts.map(d => d.code))
-  return result.items
+  const value = result.items
     .filter(item => districts.has(outwardOf(item.registered_office_address?.postal_code)) && tradingLongEnough(item.date_of_creation))
-    .map(item => ({ number: item.company_number, incorporated: item.date_of_creation ?? null }))
+    .map(item => ({ number: item.company_number, incorporated: item.date_of_creation ?? null, name: item.company_name, sic: item.sic_codes ?? [] }))
+  cache.set(town.slug, { at: Date.now(), value })
+  return value
 }
