@@ -560,6 +560,27 @@ export function quoteAcceptedEmail(person: { name: string }, quote: { title: str
 
 const dayMonthYear = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
 
+/** To a homeowner with an open brief, when a checked professional who could take it has a free slot (lib/slots.ts). */
+export function slotOfferEmail(person: { name: string }, slot: { businessName: string; trade: string; when: string; discount: number; briefTitle: string }, offerUrl: string, link: (path: string) => string): RenderedEmail {
+  const offer = slot.discount ? ` They’re offering ${slot.discount}% off their quote for a job booked into that slot.` : ''
+  return layout({
+    subject: `A checked ${slot.trade.toLowerCase()} professional is free ${slot.when.split(',')[0]}`,
+    preheader: `${slot.businessName} could do “${slot.briefTitle}”.${offer}`,
+    eyebrow: 'Free slot',
+    heading: `${slot.businessName} has a free slot.`,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `${slot.businessName} had a gap open up on ${slot.when}, and they cover your area for “${slot.briefTitle}”.${offer} Their ID and insurance are checked by Hobwell, like everyone who quotes on your brief.` },
+      { type: 'p', text: 'If you’d like them to quote, ask them below. They’ll quote through Hobwell like the others, and nothing is booked until you choose.' },
+      { type: 'button', label: 'See the slot and ask them to quote', href: offerUrl },
+      { type: 'fallback-link', href: offerUrl },
+      { type: 'note', text: 'We only send these about a job you’ve asked for help with, at most one a day, and never once you’ve chosen someone.' },
+    ],
+    reason: 'You’re getting this because you have an open job brief on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the customer, when the business invoices a quote they accepted (lib/invoices.ts). */
 export function invoiceIssuedEmail(inv: { businessName: string; number: string; title: string; duePence: number; dueOn: string }, invoiceUrl: string, link: (path: string) => string): RenderedEmail {
   const due = inv.dueOn <= new Date().toISOString().slice(0, 10) ? 'due now' : `due by ${dayMonthYear(inv.dueOn)}`
