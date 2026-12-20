@@ -136,6 +136,31 @@
     </header>
 
     <main id="main-content" tabindex="-1" class="overflow-x-clip outline-none">
+      <!-- Seasonal alert (/api/season, lib/season.ts): shown only when freezing nights or gales are forecast. -->
+      <aside id="season-banner" hidden aria-label="Weather alert" class="border-b border-[#DDE2D5] bg-[#F0F3E9]">
+        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 text-sm leading-relaxed text-[#263E34] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:px-8 lg:px-12">
+          <p id="season-text" class="flex items-center gap-2"></p>
+          <p id="season-links" class="flex flex-wrap gap-x-4 gap-y-1"></p>
+          <p class="text-xs text-[#5E6A5B] sm:ml-auto">Forecast: MET Norway</p>
+        </div>
+      </aside>
+      <script>
+        (async () => {
+          try {
+            const res = await fetch('/api/season');
+            const s = await res.json();
+            if (!s.mode) return;
+            const link = (href, text) => '<a href="' + href + '" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">' + text + '</a>';
+            const copy = s.mode === 'freeze'
+              ? ['snowflake', 'Freezing nights are forecast' + (s.low !== null ? ', down to ' + s.low + '°C' : '') + '. Protect your pipes and boiler.', [link('/guides/frozen-condensate-pipe', 'Boiler stopped in the cold?'), link('/guides/burst-pipe', 'What to do about a burst pipe'), link('/brief', 'Get urgent help')]]
+              : ['wind', 'Gales are forecast' + (s.wind ? ', with winds around ' + s.wind + ' mph' : '') + '. Check for loose tiles, fences and gutters once it’s safe.', [link('/guides/storm-damage-repair-cost', 'Storm damage: what to do and costs'), link('/guides/gutter-cleaning-cost', 'Gutters'), link('/brief', 'Get urgent help')]];
+            document.getElementById('season-text').innerHTML = '<iconify-icon icon="solar:' + copy[0] + '-linear" width="18" aria-hidden="true" class="shrink-0 text-[#244B3D]"></iconify-icon><span>' + copy[1] + '</span>';
+            document.getElementById('season-links').innerHTML = copy[2].join('');
+            document.getElementById('season-banner').hidden = false;
+            window.va?.('event', { name: 'Season banner shown', data: { mode: s.mode } });
+          } catch {}
+        })();
+      </script>
       <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-9 sm:px-8 sm:pt-12 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-12 lg:pb-20 lg:pt-8">
         <div class="flex min-w-0 flex-col items-start lg:pt-5">
           <!-- Two journeys, chosen up front. /#for-trades opens the tradesperson side. -->

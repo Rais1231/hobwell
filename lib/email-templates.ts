@@ -530,6 +530,30 @@ const REMINDER_ACTION: Record<string, { label: string; path?: string; href?: str
   mtd: { label: 'Get quotes from checked accountants', path: '/brief?start=self-assessment' },
 }
 
+type SearchItem = { query: string; page: string; clicks: number; impressions: number; ctr: number; position: number }
+
+/** To the Hobwell team on Mondays: where search is closest to paying off (lib/search-console.ts). */
+export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
+  const path = (page: string) => page.replace(/^https?:\/\/[^/]+/, '') || '/'
+  const line = (r: SearchItem) => `“${r.query}” on ${path(r.page)}: position ${r.position.toFixed(1)}, ${r.impressions.toLocaleString('en-GB')} impressions, ${r.clicks} click${r.clicks === 1 ? '' : 's'}`
+  return layout({
+    subject: `Search this week: ${report.totalClicks.toLocaleString('en-GB')} clicks from ${report.totalImpressions.toLocaleString('en-GB')} impressions`,
+    preheader: `${report.nearPageOne.length} searches close to page one, ${report.lowClicks.length} pages that need a better title.`,
+    eyebrow: 'For the Hobwell team',
+    heading: 'Where search is closest to paying off.',
+    greeting: 'Hello,',
+    blocks: [
+      { type: 'p', text: 'From Google Search Console, the last 28 days.' },
+      { type: 'p', text: report.nearPageOne.length ? 'Close to page one (positions 8 to 20). Improve these pages: answer the search in the first lines, add an FAQ, and link to them from related pages.' : 'No searches close to page one yet with enough impressions.' },
+      ...report.nearPageOne.map(r => ({ type: 'note' as const, text: line(r) })),
+      { type: 'p', text: report.lowClicks.length ? 'Seen but rarely clicked (top positions, under 2% click rate). Rewrite the title and description so they match the search.' : 'No high-ranking pages with a poor click rate.' },
+      ...report.lowClicks.map(r => ({ type: 'note' as const, text: `${line(r)}, ${(r.ctr * 100).toFixed(1)}% click rate` })),
+    ],
+    reason: 'You’re getting this because your address is in HOBWELL_STAFF_EMAILS.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the customer after they sign a job off: what to keep (lib/handover.ts), the guarantee and the receipt. */
 export function handoverEmail(job: { businessName: string; title: string; completedOn: string | null }, pack: { docs: { name: string; why: string }[]; guaranteeUntil: string | null; nextService: string | null }, receiptUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({
