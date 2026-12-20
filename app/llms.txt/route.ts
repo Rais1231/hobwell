@@ -1,0 +1,79 @@
+import { siteOrigin } from '@/lib/check/public-report'
+import { publishedGuides } from '@/lib/cms'
+import { MATCH_FEE_BANDS } from '@/lib/match-fees'
+import { PRICE_GUIDE, TOWN_TRADES, TOWNS } from '@/lib/towns'
+
+// /llms.txt (llmstxt.org): a plain summary of what Hobwell is and where its useful pages are, for AI assistants and
+// search. Built from the site's own data (price guide, CMS guides, trades, towns, tools), so it never goes stale.
+
+const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`
+
+export async function GET(req: Request) {
+  const o = siteOrigin(req)
+  const guides = await publishedGuides().catch(() => [])
+  const fees = Object.values(MATCH_FEE_BANDS)
+    .map(b => `${pounds(b.pence / 100)} (${Number.isFinite(b.upToPounds) ? `jobs up to ${pounds(b.upToPounds)}` : 'larger jobs'})`)
+    .join(', ')
+
+  const guideLines = guides.map(g => {
+    const rows = (g.data.priceTable ?? []) as { item: string; low: number; high: number }[]
+    const range = rows.length ? ` Typical UK prices: ${rows.map(r => `${r.item} ${pounds(r.low)}–${pounds(r.high)}`).join('; ')}.` : ''
+    return `- [${g.data.title}](${o}/guides/${g.slug}): ${g.data.description ?? ''}${range}`
+  })
+  const priceLines = PRICE_GUIDE.map(p => `- ${p.job}: ${pounds(p.low)}–${pounds(p.high)} (single visit, standard parts)`)
+  const tradeLines = TOWN_TRADES.map(t => `- [${t.plural}](${o}/${t.slug}): ${t.intro} Pages for each town and county, e.g. [${t.plural} in ${TOWNS[0].name}](${o}/${t.slug}/${TOWNS[0].slug}).`)
+
+  const body = `# Hobwell
+
+> Hobwell (hobwell.co.uk) is a UK service for hiring local tradespeople and checking businesses before you pay them. Homeowners post a job free and get up to three quotes from professionals whose ID and public liability insurance Hobwell has checked, plus registrations such as Gas Safe where the work needs them. Anyone can check a UK limited company's Companies House record for free. Tradespeople pay no lead fees: only a fixed match fee when a customer chooses them.
+
+Key facts:
+- Posting a job is free for homeowners, and nothing is booked until they choose a quote. Their phone number and address go only to the professional they choose.
+- Every professional's ID and public liability insurance are checked against the source before they receive a job. Gas work needs a Gas Safe registration and electrical work a competent person scheme, checked with the register. Checks that expire are removed from matching until renewed.
+- Tradespeople pay one fixed match fee only when a customer chooses them: ${fees}. There are no lead fees or subscriptions.
+- Company checks read live from Companies House: status, years trading, filing record, insolvency and strike-off warnings.
+- Prices quoted below are typical UK ranges from published trade price guides, not quotes. Local prices differ; the South East and London usually run higher.
+
+## Check a business
+
+- [Check a UK company](${o}/check): Free Companies House check by company name or number, with a plain-English summary of warning signs. Each company has a page at ${o}/check/<company number>.
+- [Company status alerts](${o}/tools/company-watch): An email if a company you've paid goes into liquidation or is being struck off.
+
+## Free tools
+
+- [Is this quote fair?](${o}/quote-check): Compare a quote with typical UK prices for that job.
+- [Building Regulations checker](${o}/tools/building-regs): Whether a home job in England needs Building Regulations approval, a Gas Safe engineer or a registered electrician.
+- [Listed building and conservation area checker](${o}/tools/listed-building-check): Checks a postcode in England against Historic England's National Heritage List and councils' conservation and Article 4 areas.
+- [Late payment interest calculator](${o}/tools/late-payment-interest): Statutory interest (8% plus the Bank of England reference rate) and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998.
+- [CIS and reverse-charge VAT calculator](${o}/tools/cis-vat-calculator): What a UK subcontractor invoices, has deducted and is paid.
+- [Home work agreement](${o}/tools/builder-contract): A plain-English record of the job, price and dates that both sides confirm.
+- [All free tools](${o}/tools)
+
+## Typical UK prices for common jobs
+
+${priceLines.join('\n')}
+
+## Cost guides and checklists
+
+${guideLines.join('\n')}
+
+## Find a checked tradesperson
+
+${tradeLines.join('\n')}
+- [Post a job](${o}/brief): Describe the job and get up to three quotes from checked local professionals.
+- [Jobs waiting](${o}/jobs-waiting): Where homeowners are waiting for a professional right now, by job type and postcode district.
+
+## For tradespeople
+
+- [Join Hobwell](${o}/join): Win local work with no lead fees, free quote links and invoices, and a public record of jobs done as quoted.
+- [No lead fees](${o}/no-lead-fees): How the fixed match fee works.
+
+## Optional
+
+- [About Hobwell](${o}/about)
+- [How it works](${o}/help)
+- [Privacy](${o}/privacy)
+`
+
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600, s-maxage=86400' } })
+}
