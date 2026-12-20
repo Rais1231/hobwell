@@ -31,6 +31,7 @@ export function tradesForSic(sic: readonly string[]): TownTrade[] {
 export function servicesForSic(sic: readonly string[]): string[] {
   const services = tradesForSic(sic).map(t => t.service)
   if (sic.includes('43910')) services.push('Roofing & driveways')
+  if (sic.includes('41202') || sic.includes('41201')) services.push('Building & extensions')
   if (sic.includes('81222')) services.push('Roof & driveway cleaning')
   if (sic.some(code => code.startsWith('6920'))) services.push('Accounting & tax')
   return [...new Set(services)]

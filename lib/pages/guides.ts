@@ -107,7 +107,7 @@ function quoteBox(guide: Guide) {
 
 // Which Building Regulations checker answer a guide's service links to. Services the checker doesn't cover (tree
 // work is about preservation orders, not Building Regulations) get no link; guides with no service get the job list.
-const REGS_JOB_FOR_SERVICE: Record<string, string | null> = { Heating: 'boiler', Electrical: 'electrics', Plumbing: 'bathroom', 'Tree removal': null }
+const REGS_JOB_FOR_SERVICE: Record<string, string | null> = { Heating: 'boiler', Electrical: 'electrics', Plumbing: 'bathroom', 'Building & extensions': 'extension', 'Tree removal': null }
 
 function regsCallout(guide: Guide) {
   const service = guide.data.service

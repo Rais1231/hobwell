@@ -115,7 +115,7 @@
           const p = new URLSearchParams(location.search);
           if (p.get('invite') !== '1') return;
           // Only Hobwell's own services (lib/credentials.ts SERVICES), so a tampered link can't put words in our mouth.
-          const SERVICES = ['Plumbing', 'Electrical', 'Handyman', 'Air conditioning / HVAC', 'Gardening & fencing', 'Heating', 'Roofing & driveways', 'Tree removal', 'Roof & driveway cleaning', 'Move-in / move-out clearance', 'Mechanic', 'Accounting & tax', 'Tutoring / 11+ / GCSE / A-level', 'Web development / AI / software'];
+          const SERVICES = ['Plumbing', 'Electrical', 'Handyman', 'Air conditioning / HVAC', 'Gardening & fencing', 'Heating', 'Roofing & driveways', 'Building & extensions', 'Tree removal', 'Roof & driveway cleaning', 'Move-in / move-out clearance', 'Mechanic', 'Accounting & tax', 'Tutoring / 11+ / GCSE / A-level', 'Web development / AI / software'];
           const service = SERVICES.includes(p.get('service')) ? p.get('service') : '';
           const area = (p.get('area') || '').toUpperCase().slice(0, 4);
           const banner = document.getElementById('invite-banner');
