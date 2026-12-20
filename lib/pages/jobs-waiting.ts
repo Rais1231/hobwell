@@ -69,6 +69,7 @@ function alertForm() {
               try {
                 const res = await fetch('/api/job-alerts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, service, districts }) });
                 if (res.status === 429) throw new Error('Too many sign-ups just now. Please try again in a few minutes.');
+                if (res.status === 403) throw new Error('We couldn’t confirm you’re a person. Please refresh the page and try again.');
                 if (!res.ok) throw new Error('That didn’t work. Check the details and try again.');
                 form.reset();
                 status.textContent = 'Nearly done: check your inbox and click the link to confirm.';

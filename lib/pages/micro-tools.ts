@@ -229,7 +229,7 @@ const AGREEMENT_SCRIPT = `
       $('ag-copy').lastChild.textContent = 'Copied';
       setTimeout(() => { $('ag-copy').lastChild.textContent = 'Copy text'; }, 1500);
     });
-    const ERRORS = { 'bad-names': 'Add both the customer’s name and the business name.', 'bad-scope': 'Describe the work in a sentence or more.', 'bad-price': 'Enter the total price.', 'bad-deposit': 'The deposit can’t be more than the price.', 'bad-dates': 'The finish date is before the start date.', 'bad-email': 'Enter a valid email address.', 'rate-limited': 'Too many requests just now. Please try again later.' };
+    const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', 'bad-names': 'Add both the customer’s name and the business name.', 'bad-scope': 'Describe the work in a sentence or more.', 'bad-price': 'Enter the total price.', 'bad-deposit': 'The deposit can’t be more than the price.', 'bad-dates': 'The finish date is before the start date.', 'bad-email': 'Enter a valid email address.', 'rate-limited': 'Too many requests just now. Please try again later.' };
     $('ag-log').addEventListener('click', async () => {
       const d = data();
       const status = $('ag-status');
@@ -300,7 +300,7 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
               const status = document.getElementById('rec-ask-status');
               const email = document.getElementById('rec-email').value.trim();
               if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { status.textContent = 'Enter a valid email address.'; return; }
-              const ERRORS = { taken: 'This side is already waiting for another email to confirm. Use that address, or ask the person who made the agreement.', 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many requests just now. Please try again later.' };
+              const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', taken: 'This side is already waiting for another email to confirm. Use that address, or ask the person who made the agreement.', 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many requests just now. Please try again later.' };
               const res = await fetch('/api/agreements/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, role: document.getElementById('rec-role').value, email }) }).catch(() => null);
               const body = res ? await res.json().catch(() => ({})) : {};
               status.textContent = res && res.ok ? 'Check your inbox for a link to confirm.' : (ERRORS[body.error] || 'That didn’t work. Please try again.');
@@ -338,7 +338,7 @@ export function companyWatchBody(prefill: string) {
           (() => {
             const form = document.getElementById('watch-form');
             const status = document.getElementById('watch-status');
-            const ERRORS = { 'not-found': 'We couldn’t find that company number on Companies House. Check it and try again.', 'too-many': 'You’re already watching 10 companies with this email. Stop one from its alert email first.', 'rate-limited': 'Too many requests just now. Please try again later.', 'bad-request': 'Check the company number and email address.' };
+            const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', 'not-found': 'We couldn’t find that company number on Companies House. Check it and try again.', 'too-many': 'You’re already watching 10 companies with this email. Stop one from its alert email first.', 'rate-limited': 'Too many requests just now. Please try again later.', 'bad-request': 'Check the company number and email address.' };
             form.addEventListener('submit', async event => {
               event.preventDefault();
               const number = document.getElementById('watch-number').value.trim();
