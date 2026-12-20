@@ -2,7 +2,7 @@ import 'server-only'
 import { createHash, randomBytes } from 'node:crypto'
 import { buildReport } from '@/lib/check/report'
 import { BAND } from '@/lib/check/signals'
-import { and, arrayContains, desc, eq, gte, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
+import { and, arrayContains, desc, eq, gte, inArray, isNotNull, isNull, lte, ne, sql } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, SERVICES, type CredentialType, outwardCode, requirementsFor } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
@@ -182,10 +182,18 @@ export async function addTradeToBrief(briefId: number, tradeUserId: string, link
   return { ok: true as const, value: 'added' as const }
 }
 
-/** Saves a customer's brief and sends it to qualified trades nearby. */
-export async function createBrief(userId: string, input: BriefInput, link: (path: string) => string) {
+// How long a business the customer asked for by name gets the brief to itself (see createBrief).
+const DIRECT_FIRST_REFUSAL_MS = 2 * DAY
+
+/**
+ * Saves a customer's brief and sends it to qualified trades nearby. If the customer asked one business by name
+ * (its public record's "Ask for a quote"), and that business qualifies by the same rules, it gets the brief alone
+ * for two days; expandDirectRequests then sends it to others if it hasn't quoted.
+ */
+export async function createBrief(userId: string, input: BriefInput, link: (path: string) => string, opts: { requestedTradeId?: string | null } = {}) {
   const outward = outwardCode(input.location)!
   const requirements = requirementsFor(input.service, [input.title, input.job, input.scope].join(' '))
+  const requested = opts.requestedTradeId && opts.requestedTradeId !== userId && (await isQualifiedFor(opts.requestedTradeId, { service: input.service, outward, requirements })) ? opts.requestedTradeId : null
   let brief: typeof jobBrief.$inferSelect | undefined
   for (let attempt = 0; attempt < 4 && !brief; attempt++) {
     ;[brief] = await db
@@ -207,13 +215,15 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
         rangeHigh: input.range?.[1] ?? null,
         requirements,
         remedial: input.remedial,
+        requestedTradeId: requested,
+        exclusiveUntil: requested ? new Date(Date.now() + DIRECT_FIRST_REFUSAL_MS) : null,
       })
       .onConflictDoNothing()
       .returning()
   }
   if (!brief) throw new Error('Could not create a brief reference')
 
-  const trades = await qualifiedTrades(input.service, outward, requirements)
+  const trades = requested ? [requested] : await qualifiedTrades(input.service, outward, requirements)
   if (trades.length) {
     await db.insert(briefMatch).values(trades.map(tradeUserId => ({ briefId: brief!.id, tradeUserId }))).onConflictDoNothing()
     const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, trades))
@@ -226,7 +236,48 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
   } else {
     await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
   }
-  return { ref: brief.ref, id: brief.id, matched: trades.length, requirements }
+  return { ref: brief.ref, id: brief.id, matched: trades.length, requirements, direct: opts.requestedTradeId ? (requested ? ('sent' as const) : ('not-qualified' as const)) : null }
+}
+
+/**
+ * Daily: briefs whose chosen business had first refusal and either declined or let the two days pass without
+ * quoting go to up to two more checked businesses, and the customer is told. If the chosen business quoted, the
+ * customer has what they asked for, and nothing else is sent. Each brief is claimed first, so two runs can't
+ * send it twice.
+ */
+export async function expandDirectRequests(link: (path: string) => string) {
+  const due = await db
+    .select()
+    .from(jobBrief)
+    .where(and(eq(jobBrief.status, 'open'), isNotNull(jobBrief.exclusiveUntil), lte(jobBrief.exclusiveUntil, new Date())))
+    .limit(50)
+  let expanded = 0
+  for (const brief of due) {
+    const [claimed] = await db
+      .update(jobBrief)
+      .set({ exclusiveUntil: null, updatedAt: new Date() })
+      .where(and(eq(jobBrief.id, brief.id), isNotNull(jobBrief.exclusiveUntil)))
+      .returning({ id: jobBrief.id })
+    if (!claimed) continue
+    const matches = await db.select({ tradeUserId: briefMatch.tradeUserId, status: briefMatch.status }).from(briefMatch).where(eq(briefMatch.briefId, brief.id))
+    const chosen = matches.find(m => m.tradeUserId === brief.requestedTradeId)
+    if (chosen && ['quoted', 'awaiting_fee', 'chosen'].includes(chosen.status)) continue
+    const already = new Set(matches.map(m => m.tradeUserId))
+    const room = MAX_MATCHES - matches.filter(m => LIVE_MATCH.includes(m.status)).length
+    const more = (await qualifiedTradeIds(brief.service, brief.outward, brief.requirements as CredentialType[])).filter(id => !already.has(id)).slice(0, Math.max(0, room))
+    if (!more.length) continue
+    await db.insert(briefMatch).values(more.map(tradeUserId => ({ briefId: brief.id, tradeUserId }))).onConflictDoNothing()
+    const people = await db.select({ id: user.id, email: user.email, name: user.name }).from(user).where(inArray(user.id, [...more, brief.userId]))
+    const title = redactContacts(brief.title).text
+    await Promise.all(
+      people.map(p =>
+        sendEmail({ to: p.email, ...(p.id === brief.userId ? matchedLaterEmail({ name: p.name }, { title: brief.title, count: more.length }, link) : newJobEmail({ name: p.name }, { title, area: brief.outward }, link)) }),
+      ),
+    )
+    await sendPushTo(more, { title: 'New job near you', body: `${title} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` })
+    expanded++
+  }
+  return expanded
 }
 
 /**
@@ -397,7 +448,10 @@ export async function declineMatch(tradeUserId: string, matchId: number) {
       ),
     )
     .returning()
-  return updated ? { ok: true as const, value: true } : fail('not-open')
+  if (!updated) return fail('not-open')
+  // The business the customer asked for said no: end its first refusal, so the brief goes to others next run.
+  await db.update(jobBrief).set({ exclusiveUntil: new Date() }).where(and(eq(jobBrief.id, updated.briefId), eq(jobBrief.requestedTradeId, tradeUserId), isNotNull(jobBrief.exclusiveUntil)))
+  return { ok: true as const, value: true }
 }
 
 /** Refunds the match fee when the customer never got in touch: only after 7 days, and only if they haven't said they're in touch. */

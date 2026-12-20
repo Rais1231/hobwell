@@ -111,9 +111,10 @@ function recordBody(trade: OpenTrade) {
           </article>
 
           <div class="rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
-            <h2 class="text-base font-normal tracking-tight">Need a job doing?</h2>
-            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Describe it in your own words. Hobwell sends it to up to three checked professionals nearby, and you compare their quotes.</p>
-            <a href="/brief" class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Start a brief${icon('arrow-right', 16)}</a>
+            <h2 class="text-base font-normal tracking-tight">Want a quote from ${name}?</h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Describe the job in your own words. It goes to ${name} first, with your contact details kept private until you choose a quote. If they can’t quote within two days, Hobwell asks up to two other checked professionals nearby.</p>
+            <a href="/brief?for=${encodeURIComponent(trade.id)}${trade.services[0] ? `&amp;service=${encodeURIComponent(trade.services[0])}` : ''}" class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Ask ${name} for a quote${icon('arrow-right', 16)}</a>
+            <a href="/brief" class="mt-3 inline-block text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Or get up to three quotes from anyone nearby</a>
           </div>
 
           <p class="flex items-start gap-2 text-sm leading-relaxed text-[#5E6A5B]">${icon('info', 16, 'mt-0.5 text-[#929E73]')}<span>Hobwell matches every brief by fixed rules, so no business can pay to appear first. <a href="/open" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How it works</a></span></p>
