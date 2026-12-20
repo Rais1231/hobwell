@@ -261,9 +261,10 @@
   }
 
   /** `defer: true` when the page is about to navigate, so the next page sends it rather than a request cut short. */
+  // `id` lets the page send the same event ID to the server (Conversions API), so Meta counts the two copies once.
   window.hobwellConversion = (name, data, options = {}) => {
     if (choice() === 'no') return;
-    const id = `${name}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const id = options.id || `${name}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     savePending([...pending(), { name, data, id }]);
     if (!options.defer) flush();
   };
@@ -276,8 +277,17 @@
     }
   }
 
+  // The server can't read localStorage, so the choice is mirrored into a first-party cookie for the Conversions API
+  // (lib/meta-capi.ts), which sends nothing without it.
+  function mirrorConsent(value) {
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = value === 'yes' ? `hobwell_ads=1; Max-Age=31536000; path=/; SameSite=Lax${secure}` : 'hobwell_ads=; Max-Age=0; path=/';
+  }
+  if (read(localStorage, CHOICE_KEY) === 'yes' && !/(^|;\s*)hobwell_ads=1/.test(document.cookie)) mirrorConsent('yes');
+
   function decide(value) {
     write(localStorage, CHOICE_KEY, value);
+    mirrorConsent(value);
     document.getElementById('cookie-banner')?.remove();
     if (value === 'yes') loadPixel();
     else { savePending([]); deleteMetaCookies(); if (loaded) location.reload(); }
@@ -319,6 +329,7 @@
       if (!id) { alert('Hobwell doesn’t use any advertising cookies at the moment.'); return; }
       pixelId = id;
       write(localStorage, CHOICE_KEY, null);
+      mirrorConsent('no');
       showBanner();
     });
   });

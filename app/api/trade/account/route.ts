@@ -1,5 +1,7 @@
 import { eq } from 'drizzle-orm'
+import { after } from 'next/server'
 import { getUserId } from '@/lib/auth'
+import { sendRegistration, validEventId } from '@/lib/meta-capi'
 import { db } from '@/lib/db'
 import { tradeAccount } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
@@ -51,8 +53,14 @@ export async function POST(req: Request) {
   if (businessName.length < 2 || businessName.length > 100) return json({ error: 'bad-business-name' }, 400)
   if (!(TRADES as readonly string[]).includes(trade)) return json({ error: 'bad-trade' }, 400)
 
-  await db.insert(tradeAccount).values({ userId, businessName, trade }).onConflictDoNothing()
+  const created = await db.insert(tradeAccount).values({ userId, businessName, trade }).onConflictDoNothing().returning({ userId: tradeAccount.userId })
   const [row] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
+  // Only a genuinely new trade account counts as a registration, so repeating this call can't inflate it.
+  const eventId = body?.conversionId
+  if (created.length && validEventId(eventId)) {
+    const origin = siteOrigin(req)
+    after(() => sendRegistration(req, origin, eventId))
+  }
   return json(view(row))
 }
 
