@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, eq, gte, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
+import { and, arrayContains, eq, gte, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { SERVICES } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { jobAlert, jobBrief } from '@/lib/db/schema'
@@ -98,12 +98,28 @@ export async function unsubscribeAlert(token: string) {
   return deleted.length > 0
 }
 
-/** Daily: tells each confirmed sign-up about new waiting jobs in its areas, at most once a day. */
-export async function sendJobAlerts(link: (path: string) => string) {
+// Sign-ups were promised "at most one email a day" (the jobs-waiting page, the confirmation email and the privacy
+// page), so every path keeps that limit. 20 hours, so the daily run doesn't drift by a few minutes each day.
+const DAILY_GAP_MS = 20 * 3_600_000
+
+/**
+ * Tells confirmed sign-ups about new waiting jobs in their areas, at most once a day each. Either for everyone (the
+ * daily cron), or straight away for one service and district when a new brief finds no one free
+ * (alertNewWaitingJob), so the first job of the day reaches them in minutes rather than the next morning. Each email
+ * only counts jobs newer than that sign-up's last email, so the two never repeat a job.
+ */
+export async function sendJobAlerts(link: (path: string) => string, only?: { service: string; outward: string }) {
+  const gap = new Date(Date.now() - DAILY_GAP_MS)
   const due = await db
     .select()
     .from(jobAlert)
-    .where(and(isNotNull(jobAlert.confirmedAt), or(isNull(jobAlert.lastSentAt), lt(jobAlert.lastSentAt, new Date(Date.now() - 20 * 3_600_000)))))
+    .where(
+      and(
+        isNotNull(jobAlert.confirmedAt),
+        or(isNull(jobAlert.lastSentAt), lt(jobAlert.lastSentAt, gap)),
+        only ? and(eq(jobAlert.service, only.service), arrayContains(jobAlert.districts, [only.outward])) : undefined,
+      ),
+    )
     .limit(1000)
   if (!due.length) return 0
   const waiting = await db
@@ -128,6 +144,21 @@ export async function sendJobAlerts(link: (path: string) => string) {
     if (await sendEmail({ to: alert.email, ...jobAlertEmail({ service: alert.service, counts }, link, `/api/job-alerts/unsubscribe?t=${alert.unsubscribeToken}`) })) sent++
   }
   return sent
+}
+
+/**
+ * Called after a brief is created: if no checked professional was free for it, alert the sign-ups for that service
+ * and district now rather than at the next daily run. Never throws: the brief has already been sent.
+ */
+export async function alertNewWaitingJob(briefRef: string, link: (path: string) => string) {
+  try {
+    const [brief] = await db.select({ service: jobBrief.service, outward: jobBrief.outward, status: jobBrief.status }).from(jobBrief).where(eq(jobBrief.ref, briefRef)).limit(1)
+    if (!brief || brief.status !== 'unmatched') return 0
+    return await sendJobAlerts(link, { service: brief.service, outward: brief.outward })
+  } catch (error) {
+    console.warn('[job-alerts] instant alert failed:', error instanceof Error ? error.message : error)
+    return 0
+  }
 }
 
 /** Daily: the team's list of where jobs are waiting, so recruiting goes where customers already are. */
