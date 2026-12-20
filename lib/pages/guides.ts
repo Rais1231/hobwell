@@ -1,0 +1,196 @@
+import 'server-only'
+import { renderMarkdown } from 'v0-cms'
+import { formatDate as cmsDate } from 'v0-cms/react'
+import { publishedGuides } from '@/lib/cms'
+import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
+import { regsCheckerHref } from '@/lib/pages/building-regs'
+import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
+
+// /guides/<slug>: cost guides and homeowner checklists, written in the CMS (.v0-cms/guides). Each one carries a quote
+// box that starts a brief for the right Hobwell service, so a reader comparing prices can get real quotes in one step.
+
+type Guide = Awaited<ReturnType<typeof publishedGuides>>[number]
+
+const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
+const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`
+const KIND_LABEL = { 'cost-guide': 'Cost guide', checklist: 'Checklist' } as const
+
+// The CMS renders Markdown to plain HTML; these styles give it the site's type scale and rhythm.
+const PROSE_CSS = `
+  .hb-prose { color: #263E34; font-size: 16px; line-height: 1.7; }
+  .hb-prose > * + * { margin-top: 1em; }
+  .hb-prose h2 { margin-top: 2.2em; font-size: 1.35rem; line-height: 1.3; font-weight: 400; letter-spacing: -0.01em; }
+  .hb-prose h3 { margin-top: 1.8em; font-size: 1.1rem; font-weight: 500; }
+  .hb-prose p, .hb-prose li { color: #4E5B4C; }
+  .hb-prose strong { color: #263E34; font-weight: 500; }
+  .hb-prose ul, .hb-prose ol { padding-left: 1.25em; }
+  .hb-prose ul { list-style: disc; }
+  .hb-prose ol { list-style: decimal; }
+  .hb-prose li + li { margin-top: 0.45em; }
+  .hb-prose li::marker { color: #929E73; }
+  .hb-prose a { color: #244B3D; text-decoration: underline; text-decoration-color: #929E73; text-underline-offset: 4px; }
+`
+
+// Same output as the CMS's <Content> component. The pages here are HTML strings, and react-dom/server isn't
+// allowed in route handlers, so the Markdown is rendered directly.
+const articleHtml = (markdown: string) => `<div class="v0-cms-content hb-prose max-w-2xl">${renderMarkdown(markdown)}</div>`
+const formatDate = (date: string) => cmsDate(date, 'en-GB')
+
+function briefFor(guide: Guide): BriefFor | null {
+  const { service, tradePlural, example, priceTable } = guide.data
+  if (!service || !tradePlural) return null
+  const totals = priceTable.filter(r => !r.unit)
+  return {
+    singular: tradePlural.replace(/s$/, ''),
+    briefTrade: service,
+    example: example ?? '',
+    range: totals.length ? [Math.min(...totals.map(r => r.low)), Math.max(...totals.map(r => r.high))] : null,
+  }
+}
+
+function priceTable(guide: Guide) {
+  const rows = guide.data.priceTable
+  if (!rows.length) return ''
+  return `
+        <section aria-labelledby="prices-title" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 id="prices-title" class="text-lg font-normal tracking-tight">Typical UK prices at a glance</h2>
+          <table class="mt-3 w-full text-left text-[15px]">
+            <caption class="sr-only">${escapeHtml(guide.data.title)}: typical prices</caption>
+            <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="py-2.5 pr-4 font-normal">Job</th><th scope="col" class="py-2.5 text-right font-normal">Typical price</th></tr></thead>
+            <tbody>${rows.map(r => `<tr class="border-b border-[#DDE2D5] last:border-0"><td class="py-3 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3 text-right tabular-nums text-[#263E34]">${r.unit ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#5E6A5B]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
+          </table>
+          ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
+          <p class="mt-2 text-xs text-[#5E6A5B]">Prices checked ${escapeHtml(formatDate(guide.data.reviewed))}. Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
+        </section>`
+}
+
+function quoteBox(guide: Guide) {
+  const brief = briefFor(guide)
+  const who = brief ? `checked local ${guide.data.tradePlural}` : 'checked local tradespeople'
+  return `
+        <section aria-labelledby="quotes-title" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6">
+          <h2 id="quotes-title" class="text-lg font-normal tracking-tight text-balance">Get up to 3 free quotes from ${escapeHtml(who)}</h2>
+          <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-[#5E6A5B]">Every professional’s ID and insurance is checked before they see your brief. Free to post, no account needed to start, and nothing is booked until you choose.</p>
+          ${briefForm({ postcode: 'HP13', area: '' }, brief)}
+        </section>`
+}
+
+// Which Building Regulations checker answer a guide's service links to. Services the checker doesn't cover (tree
+// work is about preservation orders, not Building Regulations) get no link; guides with no service get the job list.
+const REGS_JOB_FOR_SERVICE: Record<string, string | null> = { Heating: 'boiler', Electrical: 'electrics', Plumbing: 'bathroom', 'Tree removal': null }
+
+function regsCallout(guide: Guide) {
+  const service = guide.data.service
+  const job = service ? REGS_JOB_FOR_SERVICE[service] : undefined
+  if (service && !job) return ''
+  return `
+        <a href="${regsCheckerHref(job ?? undefined)}" class="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-4 transition hover:border-[#929E73]">
+          <span class="flex items-start gap-3">
+            <i data-lucide="clipboard-check" class="mt-0.5 shrink-0 text-[#244B3D]" style="width:18px;height:18px"></i>
+            <span><span class="block text-[15px] text-[#263E34]">Does this job need Building Regulations approval?</span><span class="block text-sm text-[#5E6A5B]">Check in under a minute, and see who must or should do the work.</span></span>
+          </span>
+          <i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5 group-hover:text-[#244B3D]" style="width:16px;height:16px"></i>
+        </a>`
+}
+
+function faqSection(guide: Guide) {
+  if (!guide.data.faqs.length) return ''
+  const items = guide.data.faqs
+    .map(f => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(f.question)}<i data-lucide="plus" class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none" style="width:16px;height:16px"></i></summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(f.answer)}</p></details>`)
+    .join('')
+  return `
+        <section aria-labelledby="faq-title" class="mt-12">
+          <h2 id="faq-title" class="text-xl font-normal tracking-tight">Questions</h2>
+          <div class="mt-3 max-w-2xl border-b border-[#DDE2D5]">${items}</div>
+        </section>`
+}
+
+/** Up to four other guides, sharing the most tags first. */
+function related(guide: Guide, all: Guide[]) {
+  const others = all
+    .filter(g => g.slug !== guide.slug)
+    .map(g => ({ g, score: g.data.tags.filter(t => guide.data.tags.includes(t)).length + (g.data.kind === guide.data.kind ? 0.5 : 0) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+  if (!others.length) return ''
+  return `
+      <nav aria-labelledby="related-title" class="mt-12 border-t border-[#DDE2D5] py-8">
+        <h2 id="related-title" class="text-sm text-[#5E6A5B]">More guides</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-xs uppercase tracking-widest text-[#5E6A5B]">${KIND_LABEL[g.data.kind]}</span><span class="mt-2 text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(g.data.title)}</span></a></li>`).join('')}</ul>
+      </nav>`
+}
+
+export async function guidePage(slug: string, origin: string) {
+  const all = await publishedGuides()
+  const guide = all.find(g => g.slug === slug)
+  if (!guide) return null
+  const template = await loadTemplate('town')
+  const path = `/guides/${guide.slug}`
+  const d = guide.data
+
+  const body = `
+      <style>${PROSE_CSS}</style>
+      ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }, { name: d.title }])}
+      <article class="max-w-3xl pb-6 pt-2">
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
+        <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(d.title)}</h1>
+        ${d.description ? `<p class="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">${escapeHtml(d.description)}</p>` : ''}
+        ${priceTable(guide)}
+        ${quoteBox(guide)}
+        ${regsCallout(guide)}
+        <div class="mt-10">${articleHtml(guide.body)}</div>
+        ${faqSection(guide)}
+      </article>
+      ${related(guide, all)}`
+
+  return renderPage(
+    template,
+    {
+      title: `${d.title} — Hobwell`,
+      description: d.description ?? d.title,
+      url: `${origin}${path}`,
+      jsonLd: [
+        breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }, { name: d.title, path }]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: d.title,
+          description: d.description,
+          datePublished: d.date,
+          dateModified: d.reviewed,
+          url: `${origin}${path}`,
+          author: { '@type': 'Organization', name: 'Hobwell', url: origin },
+          publisher: { '@type': 'Organization', name: 'Hobwell', url: origin, logo: { '@type': 'ImageObject', url: `${origin}/icon.svg` } },
+        },
+        ...(d.faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
+      ],
+    },
+    body,
+  )
+}
+
+/** The cost guides and checklists, for the /guides page. */
+export async function guideListHtml() {
+  const all = await publishedGuides()
+  if (!all.length) return ''
+  const list = (kind: Guide['data']['kind']) =>
+    all
+      .filter(g => g.data.kind === kind)
+      .map(g => `<li class="border-t border-[#DDE2D5]"><a href="/guides/${g.slug}" class="group flex items-baseline justify-between gap-4 py-3.5"><span class="text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(g.data.title)}</span><i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5" style="width:16px;height:16px"></i></a></li>`)
+      .join('')
+  return `
+        <section id="cost-guides" aria-labelledby="cost-guides-title" class="scroll-mt-6 border-t border-[#DDE2D5] py-10">
+          <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 id="cost-guides-title" class="text-xl font-normal tracking-tight sm:text-2xl">UK cost guides</h2>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">What common jobs cost in 2026, what a fair quote includes, and quotes from checked local professionals.</p>
+              <ul class="mt-4 border-b border-[#DDE2D5]">${list('cost-guide')}</ul>
+            </div>
+            <div>
+              <h2 class="text-xl font-normal tracking-tight sm:text-2xl">Before you hire</h2>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Checklists for the days before you choose someone.</p>
+              <ul class="mt-4 border-b border-[#DDE2D5]">${list('checklist')}</ul>
+            </div>
+          </div>
+        </section>`
+}

@@ -1,4 +1,4 @@
-// Towns and trades with their own landing pages (/high-wycombe and /high-wycombe/plumbers).
+// Towns and trades with their own landing pages (/high-wycombe, /plumbers/high-wycombe). Counties and cities: lib/locations.ts.
 // Add a town here, then a route folder for it under app/ (two one-line files, see app/marlow), and add its slug to
 // TOWN_SLUGS in next.config.mjs. Its pages, nearby links and sitemap entries follow.
 

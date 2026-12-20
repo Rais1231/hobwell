@@ -184,9 +184,9 @@
         </div>
 
         <section aria-labelledby="hero-label" class="mt-5 rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF] sm:p-6">
-          <p id="hero-label" class="text-sm text-[#EEF1DF]">Waiting to be claimed this week</p>
-          <p id="hero-figure" class="mt-2 text-4xl tabular-nums tracking-tight sm:text-4xl">£0</p>
-          <p class="mt-3 text-[15px] leading-relaxed text-[#EEF1DF]">Work Hobwell has already caught for you. <span class="whitespace-nowrap"><span id="booked-figure" class="text-[#FFFFFF] tabular-nums">£0</span> already booked this month.</span></p>
+          <p id="hero-label" class="text-sm text-[#EEF1DF]">Jobs waiting for your quote</p>
+          <p id="hero-figure" class="mt-2 text-4xl tabular-nums tracking-tight sm:text-4xl">0</p>
+          <p id="hero-note" class="mt-3 text-[15px] leading-relaxed text-[#EEF1DF]"><span id="booked-figure" class="text-[#FFFFFF] tabular-nums">£0</span> won on Hobwell this month. <a href="#jobs-list" class="whitespace-nowrap text-[#FFFFFF] underline decoration-[#929E73] underline-offset-4">See your jobs</a></p>
           <div class="mt-5 flex items-center justify-between gap-4 rounded-2xl bg-[#FFFFFF]/10 p-4">
             <span>
               <span class="block text-sm text-[#FFFFFF]">Auto-catch missed calls</span>
@@ -249,6 +249,30 @@
               <label for="profile-areas" class="mb-2 block text-sm text-[#5E6A5B]">Postcode districts you cover</label>
               <input id="profile-areas" type="text" autocomplete="off" placeholder="HP11, HP12, HP13, SL7" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-2.5 text-sm uppercase outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
               <p class="mt-1.5 text-sm text-[#5E6A5B]">The first half of a postcode, separated by commas.</p>
+              <div id="radius-helper" class="mt-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-4">
+                <p class="text-sm text-[#263E34]">Not sure of the codes? Fill them in from your base.</p>
+                <div class="mt-3 flex flex-wrap items-end gap-3">
+                  <div class="min-w-0 flex-1 basis-36">
+                    <label for="radius-postcode" class="mb-1.5 block text-xs text-[#5E6A5B]">Base postcode</label>
+                    <input id="radius-postcode" type="text" maxlength="9" autocomplete="postal-code" placeholder="HP13 5AB" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm uppercase outline-none transition placeholder:normal-case focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                  </div>
+                  <div class="basis-32">
+                    <label for="radius-miles" class="mb-1.5 block text-xs text-[#5E6A5B]">Travel up to</label>
+                    <select id="radius-miles" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                      <option value="5">5 miles</option>
+                      <option value="10" selected>10 miles</option>
+                      <option value="15">15 miles</option>
+                    </select>
+                  </div>
+                  <button type="button" id="radius-find" class="min-h-10 rounded-xl border border-[#244B3D] bg-[#FFFFFF] px-4 text-sm text-[#244B3D] transition hover:bg-[#244B3D] hover:text-[#FFFFFF] disabled:opacity-50">Find districts</button>
+                </div>
+                <p id="radius-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#5E6A5B]"></p>
+                <fieldset id="radius-results" hidden class="mt-3">
+                  <legend class="mb-2 text-sm text-[#263E34]">Untick any you don’t want</legend>
+                  <div id="radius-list" class="flex flex-wrap gap-2"></div>
+                  <button type="button" id="radius-use" class="mt-3 min-h-10 rounded-xl bg-[#244B3D] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Add to my areas</button>
+                </fieldset>
+              </div>
             </div>
             <fieldset>
               <legend class="mb-2 block text-sm text-[#5E6A5B]">Jobs you take</legend>
@@ -533,13 +557,18 @@
         const $ = id => document.getElementById(id);
         const esc = text => String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         const money = value => '£' + Math.round(value).toLocaleString('en-GB');
+        // UK numbers spaced the way people read them: 07700 900456, 020 7946 0018, 01494 123456. Links keep the raw number.
+        const ukPhone = raw => {
+          const digits = String(raw || '').replace(/\D/g, '').replace(/^44/, '0');
+          if (digits.length !== 11 || digits[0] !== '0') return String(raw || '');
+          return digits.startsWith('02') ? `${digits.slice(0, 3)} ${digits.slice(3, 7)} ${digits.slice(7)}` : `${digits.slice(0, 5)} ${digits.slice(5)}`;
+        };
         const icons = () => window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const announce = text => { $('setting-status').textContent = text; };
 
         // Example work for the preview. Real calls, quotes and cancellations replace these once connected.
         const example = business => ({
-          booked: 3200,
           calls: [
             { id: 'c1', who: 'Priya · High Wycombe', when: 'Today, 10:42 · you were on a job', job: 'Leaking radiator valve in the hall', price: 95, slot: 'Thu 9–11am', chat: [
               ['you', `Hi, it’s ${business}. Sorry I missed you, I’m on a job. What do you need a hand with?`],
@@ -567,11 +596,6 @@
         let settings = null;
         const done = new Set();
 
-        const waiting = () =>
-          data.calls.filter(c => !done.has(c.id)).reduce((s, c) => s + c.price, 0) +
-          data.quotes.reduce((s, q) => s + q.price, 0) +
-          data.gaps.reduce((s, g) => s + g.price, 0);
-
         function tween(element, to) {
           const from = Number(element.dataset.value || 0);
           element.dataset.value = String(to);
@@ -586,9 +610,8 @@
           requestAnimationFrame(step);
         }
 
+        // Totals for the example sections only. The top card shows real jobs (see renderHero).
         function renderTotals() {
-          tween($('hero-figure'), waiting());
-          tween($('booked-figure'), data.booked);
           const calls = data.calls.filter(c => !done.has(c.id));
           const callTotal = calls.reduce((s, c) => s + c.price, 0);
           document.querySelector('[data-total="calls"]').textContent = calls.length ? `${money(callTotal)} from missed calls` : 'Missed calls: all caught up';
@@ -725,8 +748,7 @@
           done.add(id);
           if (kind === 'confirm') {
             const call = data.calls.find(c => c.id === id);
-            data.booked += call.price;
-            announce(`Booked. ${money(call.price)} added to this month.`);
+            announce(`Example booked: ${money(call.price)}. Nothing was sent.`);
           }
           renderAll();
           const cardEl = document.querySelector(`[data-card="${id}"]`);
@@ -909,7 +931,7 @@
         function renderProfile() {
           if (!profile) return;
           const p = profile.profile;
-          $('profile-phone').value = p.phone || '';
+          $('profile-phone').value = p.phone ? ukPhone(p.phone) : '';
           $('profile-company').value = p.companyNumber || '';
           $('profile-areas').value = p.areas.join(', ');
           $('profile-services').innerHTML = profile.services.map((s, i) => `<label class="flex min-h-10 cursor-pointer items-center gap-3 rounded-xl border border-[#DDE2D5] px-3 transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9]"><input type="checkbox" name="services" value="${esc(s)}"${p.services.includes(s) ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]"><span class="text-sm">${esc(s)}</span></label>`).join('');
@@ -953,6 +975,56 @@
           }
           button.disabled = false;
         });
+
+        // Fill the areas from a base postcode and travel radius. It only edits the field; saving the profile
+        // still goes through the usual checks.
+        (() => {
+          const MAX_AREAS = 40;
+          const status = text => { $('radius-status').textContent = text; };
+          const ERRORS = {
+            'bad-postcode': 'That doesn’t look like a postcode. Try one like HP13 5AB, or just HP13.',
+            'not-found': 'We couldn’t find that postcode. Please check it and try again.',
+            unavailable: 'The postcode lookup isn’t responding just now. Please try again, or type your districts above.',
+            'rate-limited': 'Too many lookups for now. Please try again in a little while.',
+          };
+          const find = async () => {
+            const postcode = $('radius-postcode').value.trim();
+            if (!postcode) { status('Enter the postcode you work from.'); $('radius-postcode').focus(); return; }
+            $('radius-find').disabled = true;
+            status('Finding districts…');
+            $('radius-results').hidden = true;
+            try {
+              const res = await fetch(`/api/trade/areas-near?postcode=${encodeURIComponent(postcode)}&miles=${$('radius-miles').value}`, { credentials: 'same-origin', cache: 'no-store' });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) { status(ERRORS[data.error] || 'That didn’t work. Please try again.'); return; }
+              const current = new Set($('profile-areas').value.split(/[,\s]+/).map(a => a.trim().toUpperCase()).filter(Boolean));
+              $('radius-list').innerHTML = data.districts.map(d => `<label class="flex cursor-pointer items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] py-1.5 pl-2.5 pr-3.5 text-sm transition has-[:checked]:border-[#244B3D]"><input type="checkbox" value="${esc(d.code)}" checked class="h-4 w-4 accent-[#244B3D]"><span class="tabular-nums text-[#263E34]">${esc(d.code)}</span><span class="text-xs text-[#5E6A5B]">${d.miles < 0.5 ? 'base' : esc(String(d.miles)) + ' mi'}${d.places ? ' · ' + esc(d.places) : ''}</span>${current.has(d.code) ? '<span class="sr-only"> (already in your areas)</span>' : ''}</label>`).join('');
+              $('radius-results').hidden = false;
+              status(`${data.districts.length} ${data.districts.length === 1 ? 'district has its' : 'districts have their'} centre within ${$('radius-miles').value} miles of ${data.base}.${data.capped ? ` That’s the nearest ${MAX_AREAS}, the most you can cover.` : ''}`);
+            } catch {
+              status(ERRORS.unavailable);
+            } finally {
+              $('radius-find').disabled = false;
+            }
+          };
+          $('radius-find').addEventListener('click', find);
+          $('radius-postcode').addEventListener('keydown', event => {
+            if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+            event.preventDefault();
+            find();
+          });
+          $('radius-use').addEventListener('click', () => {
+            const picked = [...document.querySelectorAll('#radius-list input:checked')].map(i => i.value);
+            const current = $('profile-areas').value.split(/[,\s]+/).map(a => a.trim().toUpperCase()).filter(Boolean);
+            const merged = [...new Set([...current, ...picked])];
+            const kept = merged.slice(0, MAX_AREAS);
+            $('profile-areas').value = kept.join(', ');
+            $('radius-results').hidden = true;
+            const added = kept.length - new Set(current).size;
+            status(`${added > 0 ? `Added ${added} ${added === 1 ? 'district' : 'districts'}.` : 'Those districts were already in your areas.'}${merged.length > MAX_AREAS ? ` You can cover up to ${MAX_AREAS}, so the furthest were left out.` : ''} Save your profile to keep the changes.`);
+            $('profile-areas').focus();
+          });
+        })();
 
         $('ready').addEventListener('submit', async event => {
           const form = event.target.closest('[data-credential]');
@@ -1015,7 +1087,7 @@
               <p class="mt-1 text-sm text-[#263E34]">${esc(job.customer.name)}</p>
               <p class="mt-1 text-[15px] leading-relaxed text-[#263E34]">${esc(job.customer.address || job.customer.location)}</p>
               <div class="mt-3 flex flex-wrap gap-2">
-                <a href="tel:${esc(job.customer.phone)}" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(job.customer.phone)}</a>
+                <a href="tel:${esc(job.customer.phone)}" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(ukPhone(job.customer.phone))}</a>
                 <a href="mailto:${esc(job.customer.email)}" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#244B3D]"><i data-lucide="mail" class="h-4 w-4"></i>Email</a>
               </div>
               ${job.inTouch ? '<p class="mt-3 text-sm text-[#244B3D]">The customer says you’re in touch.</p>'
@@ -1037,7 +1109,22 @@
           </li>`;
         }
 
+        // The top card, from real jobs only: briefs waiting for a quote, and the value of quotes customers chose
+        // this calendar month.
+        function renderHero() {
+          const waitingForQuote = jobs.filter(j => j.status === 'sent' && j.briefStatus === 'open').length;
+          const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime();
+          const won = jobs.filter(j => j.status === 'chosen' && j.quote && j.chosenAt && new Date(j.chosenAt).getTime() >= monthStart).reduce((sum, j) => sum + j.quote.pence / 100, 0);
+          $('hero-figure').textContent = String(waitingForQuote);
+          $('hero-label').textContent = waitingForQuote === 1 ? 'Job waiting for your quote' : 'Jobs waiting for your quote';
+          tween($('booked-figure'), won);
+          if (profile && !profile.ready && !jobs.length) {
+            $('hero-note').innerHTML = 'Finish getting ready below, and briefs that match your trade and areas start arriving here.';
+          }
+        }
+
         function renderJobs() {
+          renderHero();
           const active = jobs.filter(j => ['sent', 'quoted', 'awaiting_fee', 'chosen'].includes(j.status));
           const past = jobs.filter(j => !active.includes(j));
           const newCount = jobs.filter(j => j.status === 'sent').length;
@@ -1288,6 +1375,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <input type="text" readonly value="${esc(url)}" aria-label="Quote link for ${esc(q.title)}" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]">
                 <button type="button" data-quote-copy="${esc(url)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="copy" class="h-4 w-4"></i>Copy</button>
+                <a href="/q/${encodeURIComponent(q.id)}/pdf?download" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="file-down" class="h-4 w-4"></i>PDF</a>
                 ${q.status === 'accepted' ? `<button type="button" data-quote-action="done" data-quote-id="${esc(q.id)}" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="check" class="h-4 w-4"></i>Mark job done</button>` : ''}
                 ${open ? `<button type="button" data-quote-action="withdraw" data-quote-id="${esc(q.id)}" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#5E6A5B] transition hover:border-[#929E73]">Withdraw</button>` : ''}
               </div>${visitBlock(q)}

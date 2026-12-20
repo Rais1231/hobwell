@@ -20,6 +20,7 @@ export function header(eyebrow: string, title: string, intro: string) {
 }
 
 const others: Record<string, { href: string; title: string; text: string }> = {
+  'building-regs': { href: '/tools/building-regs', title: 'Building Regulations checker', text: 'Whether a home job needs approval, a Gas Safe engineer or a registered electrician.' },
   'builder-contract': { href: '/tools/builder-contract', title: 'Home work agreement', text: 'Agree the job, price and dates in plain English, with a record both sides confirm.' },
   'cis-vat-calculator': { href: '/tools/cis-vat-calculator', title: 'CIS & reverse-charge VAT calculator', text: 'What to invoice, what’s deducted and what you’re paid, for UK subcontractors.' },
   'company-watch': { href: '/tools/company-watch', title: 'Company status alerts', text: 'An email if a company you’ve paid or work with goes into insolvency or is being struck off.' },
@@ -34,7 +35,7 @@ export function moreTools(current: string) {
   return `
         <nav aria-labelledby="more-tools" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-8">
           <h2 id="more-tools" class="text-lg font-normal tracking-tight">More free tools</h2>
-          <ul class="grid gap-3 sm:grid-cols-3">${items}<li><a href="/tools" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">All free tools</span><span class="text-sm leading-relaxed text-[#5E6A5B]">Quote checker, home emergency card, your rights when a job goes wrong, and more.</span></a></li></ul>
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">${items}<li><a href="/tools" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">All free tools</span><span class="text-sm leading-relaxed text-[#5E6A5B]">Quote checker, home emergency card, your rights when a job goes wrong, and more.</span></a></li></ul>
         </nav>`
 }
 

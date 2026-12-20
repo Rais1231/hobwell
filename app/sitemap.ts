@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { localCompanies } from '@/lib/check/local-companies'
-import { openTrades } from '@/lib/open-standard'
+import { publishedGuides } from '@/lib/cms'
+import { listedIn } from '@/lib/local-data'
+import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
+import { openTrades, type OpenTrade } from '@/lib/open-standard'
 import { NATIONAL_SERVICES } from '@/lib/national-services'
 import { CURATED_TOWNS, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
@@ -19,36 +22,54 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/join', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/builder-contract', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/cis-vat-calculator', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/tools/building-regs', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/company-watch', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/no-lead-fees', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/open', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/jobs-waiting', priority: 0.6, changeFrequency: 'daily' },
   { path: '/experiences', priority: 0.5, changeFrequency: 'monthly' },
 ]
 
-// Town pages, one hub per town and one page per trade in it, plus the UK-wide professional service pages.
-const TOWN_PAGES = [
-  ...TOWNS.flatMap(town => [
-    { path: `/${town.slug}`, priority: 0.8, changeFrequency: 'weekly' as const },
-    ...TOWN_TRADES.map(trade => ({ path: `/${town.slug}/${trade.slug}`, priority: 0.7, changeFrequency: 'weekly' as const })),
-  ]),
-  ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8, changeFrequency: 'weekly' as const })),
-]
+// Local pages, following the thin-page rule in lib/locations.ts so the sitemap never lists a noindex page:
+//   - /<trade> indexes and the UK-wide professional service pages, always
+//   - /<trade>/<county>, always (regions rank first, before each town has businesses)
+//   - /<trade>/<town or city>, once INDEX_MIN_LISTED listed businesses offer that trade there
+//   - /<town> hubs, once INDEX_MIN_LISTED listed businesses of any trade cover the town
+function localPages(records: OpenTrade[]) {
+  const always = [
+    ...TOWN_TRADES.map(trade => ({ path: `/${trade.slug}`, priority: 0.8 })),
+    ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8 })),
+  ]
+  const tradePages = TOWN_TRADES.flatMap(trade =>
+    LOCATIONS.filter(location => isIndexable(location, listedIn(records, location, trade.service).length)).map(location => ({
+      path: `/${trade.slug}/${location.slug}`,
+      priority: location.kind === 'county' ? 0.8 : 0.7,
+    })),
+  )
+  const hubs = TOWNS.filter(town => {
+    const location = locationBySlug(town.slug)
+    return location && listedIn(records, location).length >= INDEX_MIN_LISTED
+  }).map(town => ({ path: `/${town.slug}`, priority: 0.8 }))
+  return [...always, ...tradePages, ...hubs].map(page => ({ ...page, changeFrequency: 'weekly' as const }))
+}
 
 // Company pages: exactly the set /check/[number] marks "index, follow" (see isIndexed there). That's the curated
 // local companies in the sectors Hobwell serves, plus companies a checked, listed business on Hobwell has claimed.
 // Every other company page is noindex and never listed here, so Search Console sees no conflicts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const [records, curated] = await Promise.all([
+  const [records, guides, curated] = await Promise.all([
     openTrades().catch(() => []),
+    publishedGuides().catch(() => []),
     Promise.all(CURATED_TOWNS.map(town => localCompanies(town).catch(() => []))).then(lists => lists.flat().map(c => c.number)),
   ])
   const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])
   return [
-    ...[...PAGES, ...TOWN_PAGES].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
+    ...[...PAGES, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
+    ...guides.map(g => ({ url: `${base}/guides/${g.slug}`, lastModified: g.data.reviewed, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
     ...[...companies].map(number => ({ url: `${base}/check/${number}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
   ]
