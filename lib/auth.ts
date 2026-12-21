@@ -1,9 +1,9 @@
 import 'server-only'
 import { betterAuth } from 'better-auth'
 import { haveIBeenPwned } from 'better-auth/plugins'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, or } from 'drizzle-orm'
 import { db, pool } from '@/lib/db'
-import { briefMatch, invoice, jobBrief, savedCompany, slotOffer, tradeAccount, tradeBilling, tradeCredential, tradeSlot } from '@/lib/db/schema'
+import { briefMatch, familyHelper, invoice, jobBrief, savedCompany, slotOffer, tradeAccount, tradeBilling, tradeCredential, tradeSlot } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { confirmEmail, passwordChangedEmail, resetPasswordEmail, welcomeEmail, type RenderedEmail } from '@/lib/email-templates'
 
@@ -97,6 +97,8 @@ export const auth = betterAuth({
         await db.delete(tradeSlot).where(eq(tradeSlot.tradeUserId, deleted.id))
         // A customer's briefs go too; their matches are removed with them.
         await db.delete(jobBrief).where(eq(jobBrief.userId, deleted.id))
+        // Family helper links on either side: their helpers, and anyone they were helping.
+        await db.delete(familyHelper).where(or(eq(familyHelper.userId, deleted.id), eq(familyHelper.helperUserId, deleted.id)))
       },
     },
   },

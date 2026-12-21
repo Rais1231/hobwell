@@ -268,6 +268,37 @@
           <div data-checkins="home"></div>
         </section>
 
+        <section id="helpers" aria-labelledby="helpers-title" class="grid scroll-mt-6 gap-10 border-t border-[#DDE2D5] py-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <h2 id="helpers-title" class="text-xl font-normal tracking-tight">Family helper</h2>
+            <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">Ask a son, daughter or friend to keep an eye on your jobs, even from far away. They’ll see your jobs, your quotes and who you choose. Only you can choose or change anything, and you can remove them at any time.</p>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-[#4E5B4C]">Someone at the door offering urgent work? <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check the business first</a>, or call your helper before agreeing to anything.</p>
+          </div>
+          <div class="flex flex-col gap-8">
+            <p id="helper-notice" hidden role="status" class="flex items-start gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#244B3D]"></p>
+            <div>
+              <h3 class="text-sm text-[#263E34]">Your helpers</h3>
+              <ul id="helper-list" class="mt-3 flex flex-col border-t border-[#DDE2D5]"></ul>
+              <p id="helper-empty" class="mt-3 text-sm text-[#4E5B4C]">No one yet. Add someone you trust below.</p>
+              <form id="helper-form" class="mt-4 flex max-w-lg flex-col gap-2" novalidate>
+                <label for="helper-email" class="text-sm text-[#4E5B4C]">Their email address</label>
+                <div class="flex flex-col gap-2 sm:flex-row">
+                  <input id="helper-email" type="email" autocomplete="off" inputmode="email" maxlength="254" required placeholder="name@example.com" class="w-full rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                  <button type="submit" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#263E34] disabled:cursor-wait disabled:opacity-70">
+                    <i data-lucide="user-plus" class="h-4 w-4"></i>
+                    Send invitation
+                  </button>
+                </div>
+                <p id="helper-status" role="status" aria-live="polite" class="min-h-5 text-sm text-[#4E5B4C]"></p>
+              </form>
+            </div>
+            <div id="helping-wrap" hidden>
+              <h3 class="text-sm text-[#263E34]">People you help</h3>
+              <ul id="helping-list" class="mt-3 flex flex-col border-t border-[#DDE2D5]"></ul>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="settings-title" class="grid gap-10 border-t border-[#DDE2D5] pt-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div>
             <h2 id="settings-title" class="text-xl font-normal tracking-tight">Account settings</h2>
@@ -380,7 +411,9 @@
           'Ask questions first': 'bg-[#FAF0DF] text-[#5C4A2E]',
           'Serious warning signs': 'bg-[#F6E3DE] text-[#7A2E22]',
         };
-        const toSignIn = () => location.replace('/sign-in?next=%2Faccount');
+        // A family helper invite link survives signing in (or signing up), so it can be accepted afterwards.
+        const helperToken = new URLSearchParams(location.search).get('helper');
+        const toSignIn = () => location.replace(`/sign-in?next=${encodeURIComponent(helperToken ? `/account?helper=${helperToken}` : '/account')}`);
         const session = window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null);
 
         function renderSaved(items) {
@@ -500,6 +533,7 @@
           $('settings-email').textContent = current.user.email;
           showVerification(current.user);
           const latestJob = loadLatestJob();
+          const helpers = loadHelpers();
           try {
             const response = await fetch('/api/account/saved', { credentials: 'same-origin', cache: 'no-store' });
             if (response.status === 401) return toSignIn();
@@ -509,9 +543,10 @@
             renderSaved([]);
             $('saved-status').textContent = 'We couldn’t load your saved companies just now. Please refresh to try again.';
           }
-          await latestJob;
+          await Promise.all([latestJob, helpers]);
           $('account-loading').hidden = true;
           $('account').hidden = false;
+          if (location.hash === '#helpers') $('helpers').scrollIntoView();
         }
 
         $('saved-list').addEventListener('click', async event => {
@@ -533,6 +568,160 @@
           } catch {
             button.disabled = false;
             $('saved-status').textContent = 'That didn’t work. Please try again.';
+          }
+        });
+
+        // Family helpers (lib/family-helpers.ts). Helpers only ever see; every job action stays with the homeowner.
+        const HELPER_ERRORS = {
+          'bad-email': 'That doesn’t look like an email address.',
+          self: 'That’s your own email. Enter the email of the person you’d like to help you.',
+          'already-helper': 'They’re already your helper.',
+          'too-many': 'You can have up to 3 helpers. Remove one to add someone new.',
+          'rate-limited': 'You’ve sent a few invitations today. Please try again tomorrow.',
+          'bad-link': 'That invitation link has already been used or isn’t valid. Ask them to send a new one.',
+          expired: 'That invitation has expired. Ask them to send a new one from their account.',
+          'wrong-account': 'That invitation was sent to a different email. Sign in with the email it was sent to.',
+        };
+        const helperPost = async body => {
+          const response = await fetch('/api/helpers', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          if (response.status === 401) { toSignIn(); throw new Error('signed-out'); }
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || 'failed');
+          return data;
+        };
+        const longDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        const pounds = pence => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
+        function renderHelpers(data) {
+          const STATUS = { active: 'Can see your jobs', invited: 'Invitation sent', expired: 'Invitation expired' };
+          $('helper-list').innerHTML = (data.helpers || []).map(h => `
+            <li class="flex flex-col gap-2 border-b border-[#DDE2D5] py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <span class="min-w-0"><span class="block truncate text-sm text-[#263E34]">${esc(h.email)}</span><span class="mt-0.5 block text-sm text-[#4E5B4C]">${esc(STATUS[h.status] || h.status)} · ${esc(h.status === 'active' ? 'since' : 'on')} ${esc(longDate(h.since))}</span></span>
+              <span class="flex shrink-0 items-center gap-5">
+                ${h.status !== 'active' ? `<button type="button" data-helper-resend="${esc(h.email)}" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Send again<span class="sr-only"> to ${esc(h.email)}</span></button>` : ''}
+                <button type="button" data-helper-remove="${h.id}" class="text-sm text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 transition hover:text-[#7A2E22]">Remove<span class="sr-only"> ${esc(h.email)}</span></button>
+              </span>
+            </li>`).join('');
+          $('helper-empty').hidden = (data.helpers || []).length > 0;
+          const helping = data.helping || [];
+          $('helping-wrap').hidden = helping.length === 0;
+          $('helping-list').innerHTML = helping.map(p => `
+            <li class="border-b border-[#DDE2D5] py-4" data-helping="${p.id}">
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                <span class="min-w-0"><span class="block truncate text-sm text-[#263E34]">${esc(p.name || p.email)}</span><span class="mt-0.5 block truncate text-sm text-[#4E5B4C]">${esc(p.email)}</span></span>
+                <span class="flex shrink-0 items-center gap-5">
+                  <button type="button" data-helping-show="${p.id}" aria-expanded="false" aria-controls="helping-jobs-${p.id}" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">See their jobs</button>
+                  <button type="button" data-helper-remove="${p.id}" data-helping-name="${esc(p.name || p.email)}" class="text-sm text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 transition hover:text-[#7A2E22]">Stop helping<span class="sr-only"> ${esc(p.name || p.email)}</span></button>
+                </span>
+              </div>
+              <div id="helping-jobs-${p.id}" hidden class="mt-4"></div>
+            </li>`).join('');
+          icons();
+        }
+
+        function jobStatus(brief) {
+          const quotes = brief.quotes || [];
+          const chosen = quotes.find(q => q.status === 'chosen' || q.status === 'awaiting_fee');
+          if (chosen) return `Chose ${chosen.businessName || 'a professional'}${chosen.pence ? ` at ${pounds(chosen.pence)}` : ''}.`;
+          if (quotes.length) return `${countOf(quotes.length, 'quote', 'quotes')} to compare.`;
+          if (brief.status === 'unmatched') return 'Finding checked professionals who cover the area.';
+          return brief.sentTo ? `Sent to ${countOf(brief.sentTo, 'checked professional', 'checked professionals')}. Waiting for quotes.` : 'Sending to checked professionals.';
+        }
+
+        function renderHelpingJobs(container, briefs) {
+          if (!briefs.length) { container.innerHTML = '<p class="text-sm text-[#4E5B4C]">No jobs posted yet.</p>'; return; }
+          container.innerHTML = `<ul class="flex flex-col gap-3">${briefs.map(brief => {
+            const quotes = brief.quotes || [];
+            const chosen = quotes.find(q => q.status === 'chosen');
+            return `<li class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4">
+              <p class="text-sm text-[#263E34]">${esc(brief.title)}</p>
+              <p class="mt-0.5 text-xs text-[#4E5B4C]">${esc([brief.ref, brief.location, `posted ${longDate(brief.createdAt)}`].filter(Boolean).join(' · '))}</p>
+              <p class="mt-2 text-sm text-[#244B3D]">${esc(jobStatus(brief))}</p>
+              ${quotes.length ? `<ul class="mt-3 flex flex-col border-t border-[#DDE2D5] text-sm">${quotes.map(q => `<li class="flex items-baseline justify-between gap-4 border-b border-[#DDE2D5] py-2 last:border-0"><span class="text-[#263E34]">${esc(q.businessName || q.label)}${q.track && q.track.jobs ? ` <span class="text-[#4E5B4C]">· ${esc(countOf(q.track.jobs, 'job', 'jobs'))} on Hobwell</span>` : ''}</span><span class="shrink-0 tabular-nums text-[#263E34]">${esc(pounds(q.pence))}</span></li>`).join('')}</ul>` : ''}
+              ${chosen && chosen.contact && chosen.contact.phone ? `<p class="mt-3 text-sm text-[#4E5B4C]">Their contact: <a href="tel:${esc(chosen.contact.phone.replace(/[^\d+]/g, ''))}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(chosen.contact.phone)}</a>${chosen.companyNumber ? ` · <a href="/check/${encodeURIComponent(chosen.companyNumber)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check the company</a>` : ''}</p>` : ''}
+            </li>`;
+          }).join('')}</ul>`;
+        }
+
+        async function loadHelpers() {
+          if (helperToken) {
+            history.replaceState(null, '', '/account#helpers');
+            try {
+              const data = await helperPost({ action: 'accept', token: helperToken });
+              $('helper-notice').innerHTML = `<i data-lucide="check-circle" class="mt-0.5 h-4 w-4 shrink-0"></i><span>You’re now a family helper for ${esc(data.accepted)}. Their jobs are under “People you help”.</span>`;
+              $('helper-notice').hidden = false;
+              renderHelpers(data);
+              return;
+            } catch (error) {
+              if (error.message === 'signed-out') return;
+              $('helper-notice').className = 'flex items-start gap-3 rounded-2xl bg-[#FAF0DF] p-5 text-sm leading-relaxed text-[#5C4A2E]';
+              $('helper-notice').innerHTML = `<i data-lucide="alert-circle" class="mt-0.5 h-4 w-4 shrink-0"></i><span>${esc(HELPER_ERRORS[error.message] || 'That invitation didn’t work. Please try the link again.')}</span>`;
+              $('helper-notice').hidden = false;
+            }
+          }
+          try {
+            const response = await fetch('/api/helpers', { credentials: 'same-origin', cache: 'no-store' });
+            if (response.ok) renderHelpers(await response.json());
+          } catch {}
+        }
+
+        async function sendInvite(email) {
+          const form = $('helper-form');
+          form.querySelector('button').disabled = true;
+          $('helper-status').textContent = 'Sending…';
+          try {
+            renderHelpers(await helperPost({ action: 'invite', email }));
+            $('helper-status').textContent = `Invitation sent to ${email}. It works for 14 days.`;
+            $('helper-email').value = '';
+          } catch (error) {
+            if (error.message !== 'signed-out') $('helper-status').textContent = HELPER_ERRORS[error.message] || 'That didn’t send. Please try again.';
+          }
+          form.querySelector('button').disabled = false;
+        }
+
+        $('helper-form').addEventListener('submit', event => {
+          event.preventDefault();
+          const email = $('helper-email').value.trim();
+          if (!email) { $('helper-status').textContent = 'Enter their email address.'; $('helper-email').focus(); return; }
+          sendInvite(email);
+        });
+
+        $('helpers').addEventListener('click', async event => {
+          const resend = event.target.closest('[data-helper-resend]');
+          if (resend) return sendInvite(resend.dataset.helperResend);
+
+          const show = event.target.closest('[data-helping-show]');
+          if (show) {
+            const container = $(`helping-jobs-${show.dataset.helpingShow}`);
+            const open = show.getAttribute('aria-expanded') === 'true';
+            show.setAttribute('aria-expanded', String(!open));
+            show.textContent = open ? 'See their jobs' : 'Hide their jobs';
+            container.hidden = open;
+            if (!open && !container.dataset.loaded) {
+              container.innerHTML = '<p class="text-sm text-[#4E5B4C]">Loading their jobs…</p>';
+              try {
+                const response = await fetch(`/api/helpers?for=${encodeURIComponent(show.dataset.helpingShow)}`, { credentials: 'same-origin', cache: 'no-store' });
+                if (!response.ok) throw new Error('failed');
+                renderHelpingJobs(container, (await response.json()).briefs || []);
+                container.dataset.loaded = '1';
+              } catch {
+                container.innerHTML = '<p class="text-sm text-[#4E5B4C]">We couldn’t load their jobs just now. Please try again.</p>';
+              }
+            }
+            return;
+          }
+
+          const remove = event.target.closest('[data-helper-remove]');
+          if (!remove) return;
+          const helping = remove.dataset.helpingName;
+          if (!confirm(helping ? `Stop helping ${helping}? You won’t see their jobs any more.` : 'Remove this helper? They won’t see your jobs any more.')) return;
+          remove.disabled = true;
+          try {
+            renderHelpers(await helperPost({ action: 'remove', id: Number(remove.dataset.helperRemove) }));
+            $('helper-status').textContent = helping ? `You’ve stopped helping ${helping}.` : 'Helper removed.';
+          } catch (error) {
+            remove.disabled = false;
+            if (error.message !== 'signed-out') $('helper-status').textContent = 'That didn’t work. Please try again.';
           }
         });
 

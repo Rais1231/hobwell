@@ -149,6 +149,45 @@ export function welcomeEmail(user: { name: string }, confirmUrl: string, link: (
   })
 }
 
+/** Sent to the person a homeowner invited as a family helper. */
+export function helperInviteEmail(owner: { name: string; email: string }, acceptUrl: string, link: (path: string) => string): RenderedEmail {
+  const who = owner.name.trim() || owner.email
+  return layout({
+    subject: `${who} would like your help with jobs at home`,
+    preheader: `${who} invited you to follow their home jobs on Hobwell.`,
+    eyebrow: 'Family helper',
+    heading: 'A second pair of eyes.',
+    greeting: 'Hello,',
+    blocks: [
+      { type: 'p', text: `${who} (${owner.email}) has invited you to be their family helper on Hobwell. You’ll be able to see their jobs, the quotes they get and who they choose, so you can talk things through with them, even from far away.` },
+      { type: 'p', text: 'You can only look: choosing quotes and making changes stays with them. Either of you can end it at any time.' },
+      { type: 'button', label: 'Accept the invitation', href: acceptUrl },
+      { type: 'fallback-link', href: acceptUrl },
+      { type: 'note', text: 'Sign in or create a free account with this email address to accept. The invitation works for 14 days.' },
+      { type: 'link-line', text: 'Someone at the door offering urgent work?', label: 'Check a business in seconds', href: link('/check') },
+    ],
+    reason: `You’re getting this because ${owner.email} entered this address. If you don’t know them, ignore this email and nothing will happen.`,
+    siteUrl: link('/'),
+  })
+}
+
+/** Sent to the homeowner when their family helper accepts. */
+export function helperAcceptedEmail(owner: { name: string }, helperEmail: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `${helperEmail} is now your family helper`,
+    preheader: 'They can now see your jobs and quotes. You can remove them at any time.',
+    eyebrow: 'Family helper',
+    heading: 'Your helper is set up.',
+    greeting: `Hi ${firstName(owner.name)},`,
+    blocks: [
+      { type: 'p', text: `${helperEmail} accepted your invitation. They can now see your jobs, your quotes and the business you choose. They can’t choose, change or cancel anything.` },
+      { type: 'link-line', text: 'Changed your mind? Remove them from your account.', label: 'Go to your account', href: link('/account#helpers') },
+    ],
+    reason: 'You’re getting this because you invited a family helper on Hobwell. If that wasn’t you, remove them from your account and change your password.',
+    siteUrl: link('/'),
+  })
+}
+
 /** Sent when someone asks for a fresh confirmation link. */
 export function confirmEmail(user: { name: string }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({

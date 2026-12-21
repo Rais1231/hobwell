@@ -1,6 +1,7 @@
 import { desc, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobBrief, matchFee, savedCompany, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
+import { helpersForExport } from '@/lib/family-helpers'
 import { customerBriefs, tradeJobs } from '@/lib/matching'
 import { listReminders } from '@/lib/reminders'
 import { listQuotes } from '@/lib/shared-quotes'
@@ -35,6 +36,7 @@ export async function exportFor(userId: string) {
     account: { name: person.name, email: person.email, emailVerified: person.emailVerified, createdAt: person.createdAt },
     savedCompanies: saved,
     checkIns: { emailReminders: checkins.emails, items: checkins.reminders },
+    familyHelpers: await helpersForExport(userId),
     briefs: briefs.map(b => ({
       ref: b.ref,
       service: b.service,
