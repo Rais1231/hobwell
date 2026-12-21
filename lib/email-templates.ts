@@ -184,6 +184,33 @@ export function helperAcceptedEmail(owner: { name: string }, helperEmail: string
       { type: 'link-line', text: 'Changed your mind? Remove them from your account.', label: 'Go to your account', href: link('/account#helpers') },
     ],
     reason: 'You’re getting this because you invited a family helper on Hobwell. If that wasn’t you, remove them from your account and change your password.',
+
+/** The weekly growth advisor for staff (lib/growth-advisor.ts): three changes worth making, each with its evidence. */
+export function staffGrowthAdviceEmail(
+  advice: { summary: string; actions: { title: string; why: string; evidence: string; steps: string[]; page: string | null }[] },
+  week: { from: string; to: string },
+  link: (path: string) => string,
+): RenderedEmail {
+  return layout({
+    subject: `This week’s three changes for Hobwell (${week.from} to ${week.to})`,
+    preheader: advice.actions.map(a => a.title).join(' · ').slice(0, 140),
+    eyebrow: 'Growth advisor',
+    heading: 'Three changes worth making.',
+    greeting: 'Hi team,',
+    blocks: [
+      { type: 'p', text: advice.summary },
+      {
+        type: 'list',
+        items: advice.actions.map((a, i) => ({
+          title: `${i + 1}. ${a.title}`,
+          text: `${a.why} Evidence: ${a.evidence} Steps: ${a.steps.join(' ')}`,
+          href: link(a.page && a.page.startsWith('/') ? a.page : '/admin'),
+          cta: a.page && a.page.startsWith('/') ? `Open ${a.page}` : 'Open the dashboard',
+        })),
+      },
+      { type: 'note', text: 'Written by AI from totals only: no one’s personal details are used. Check the evidence before acting on it.' },
+    ],
+    reason: 'You’re getting this because you’re on the Hobwell team.',
     siteUrl: link('/'),
   })
 }

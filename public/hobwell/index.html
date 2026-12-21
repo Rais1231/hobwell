@@ -1079,6 +1079,23 @@
           if (/garden|hedge|lawn/.test(s)) return 'Gardening';
           return '';
         };
+        // A typed job that names a common job ("boiler service") gets that job's price, the same one shown under
+        // "Common jobs, typically priced", instead of the broad trade guess above.
+        const words = text => ` ${String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+        const commonJob = text => {
+          const typed = words(text);
+          let best = null;
+          for (const s of window.HOBWELL_STANDARD_BRIEFS || []) {
+            const priced = (window.HOBWELL_QUOTE_JOBS || []).find(j => j[0] === s.job);
+            const range = priced ? [priced[1], priced[2]] : Array.isArray(s.range) ? s.range : null;
+            if (!range) continue;
+            const phrases = [s.job, s.title, String(s.title).replace(/^(repair|fix|replace|fit|clear|build|convert|find out)( a| an| our| the)?\s+/i, '')].map(words);
+            for (const phrase of phrases) {
+              if (phrase.trim().length >= 6 && typed.includes(phrase) && (!best || phrase.length > best.length)) best = { length: phrase.length, service: s.service, range };
+            }
+          }
+          return best;
+        };
         const showError = (message, field) => {
           formError.textContent = message;
           formError.classList.remove('hidden');
@@ -1105,13 +1122,14 @@
           const letters = postcode.match(/^[A-Z]{1,2}/)?.[0] || '';
           const london = /^(EC|WC|E|N|NW|SE|SW|W)$/.test(letters);
           const southEast = /^(HP|AL|BN|BR|CM|CR|CT|DA|EN|GU|HA|IG|KT|LU|ME|MK|OX|PO|RG|RH|RM|SG|SL|SM|SO|SS|TN|TW|UB|WD)$/.test(letters);
-          const trade = guessTrade(job);
+          const known = commonJob(job);
+          const trade = known?.service || guessTrade(job);
           try {
             sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({
               job,
               postcode,
               trade: trade || 'Not specified',
-              range: ranges[trade] || null,
+              range: known?.range || ranges[trade] || null,
               area: london ? 'London' : southEast ? 'South East' : 'regional UK',
               createdAt: Date.now()
             }));
