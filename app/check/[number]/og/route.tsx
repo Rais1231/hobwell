@@ -30,11 +30,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
           <div style={{ display: 'flex', fontSize: 40, letterSpacing: -1 }}>
             hobwell<span style={{ color: '#929E73' }}>.</span>
           </div>
-          <div style={{ display: 'flex', fontSize: 22, color: '#5E6A5B', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
+          <div style={{ display: 'flex', fontSize: 22, color: '#4E5B4C', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {number && <div style={{ display: 'flex', fontSize: 26, color: '#5E6A5B', marginBottom: 16 }}>{`Company ${number}`}</div>}
+          {number && <div style={{ display: 'flex', fontSize: 26, color: '#4E5B4C', marginBottom: 16 }}>{`Company ${number}`}</div>}
           <div style={{ display: 'flex', fontSize: name.length > 34 ? 62 : 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1050 }}>{name}</div>
           {band && (
             <div style={{ display: 'flex', marginTop: 36 }}>
@@ -43,7 +43,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
           )}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#5E6A5B' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#4E5B4C' }}>
           <span>Read from Companies House. Free, no sign-up.</span>
           <span>hobwell.co.uk</span>
         </div>

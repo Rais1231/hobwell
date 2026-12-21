@@ -45,7 +45,7 @@ function calculator() {
         <div class="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
             <h2 id="calc-title" class="text-2xl font-normal tracking-tight">What your leads really cost</h2>
-            <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#5E6A5B]">Put in a typical month. We’ll show what you spend now, what went on leads that went nowhere, and what the same jobs would cost on Hobwell.</p>
+            <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">Put in a typical month. We’ll show what you spend now, what went on leads that went nowhere, and what the same jobs would cost on Hobwell.</p>
             <form id="calc" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
               <label class="text-sm text-[#263E34]">Leads you pay for a month<input name="leads" type="number" inputmode="numeric" min="0" max="1000" step="1" value="20" class="${field}"></label>
               <label class="text-sm text-[#263E34]">Average cost per lead (£)<input name="cost" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="15" class="${field}"></label>
@@ -57,9 +57,9 @@ function calculator() {
           <div aria-live="polite" class="flex flex-col justify-center">
             <div class="grid grid-cols-2 gap-4">
               <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
-                <p class="text-sm text-[#5E6A5B]">You spend now</p>
+                <p class="text-sm text-[#4E5B4C]">You spend now</p>
                 <p id="out-now" class="mt-2 text-4xl font-normal tabular-nums tracking-tight text-[#263E34] sm:text-5xl">£300</p>
-                <p id="out-per-job" class="mt-2 text-sm text-[#5E6A5B]">£100 for each job you win</p>
+                <p id="out-per-job" class="mt-2 text-sm text-[#4E5B4C]">£100 for each job you win</p>
               </div>
               <div class="rounded-2xl border border-[#244B3D] bg-[#244B3D] p-5 text-[#FFFFFF]">
                 <p class="text-sm text-[#DDE2D5]">Same jobs on Hobwell</p>
@@ -69,7 +69,7 @@ function calculator() {
             </div>
             <p id="out-wasted" class="mt-5 flex items-start gap-2 text-[15px] leading-relaxed text-[#263E34]">${icon('circle-alert', 16, 'mt-1 text-[#929E73]')}<span>17 leads went nowhere this month. You paid £255 for them.</span></p>
             <p id="out-saving" class="mt-2 text-[15px] leading-relaxed text-[#263E34]"></p>
-            <p class="mt-4 text-xs leading-relaxed text-[#5E6A5B]">An illustration, assuming you win the same number of jobs. On Hobwell you pay nothing for jobs you don’t win, and a fee is refunded in full if the customer doesn’t reply within 7 days.</p>
+            <p class="mt-4 text-xs leading-relaxed text-[#4E5B4C]">An illustration, assuming you win the same number of jobs. On Hobwell you pay nothing for jobs you don’t win, and a fee is refunded in full if the customer doesn’t reply within 7 days.</p>
           </div>
         </div>
         <script>
@@ -119,21 +119,21 @@ export async function leadFeesPage(origin: string) {
   const path = '/no-lead-fees'
   const tableRows = COMPARISON.map(([label, hobwell, perLead, membership]) => `
               <tr class="border-b border-[#DDE2D5] align-top">
-                <th scope="row" class="py-4 pr-4 text-left text-sm font-normal text-[#5E6A5B]">${escapeHtml(label)}</th>
+                <th scope="row" class="py-4 pr-4 text-left text-sm font-normal text-[#4E5B4C]">${escapeHtml(label)}</th>
                 <td class="bg-[#F0F3E9] px-4 py-4 text-[15px] text-[#263E34]"><span class="flex items-start gap-2">${icon('check', 16, 'mt-1 text-[#244B3D]')}${escapeHtml(hobwell)}</span></td>
-                <td class="px-4 py-4 text-[15px] text-[#5E6A5B]">${escapeHtml(perLead)}</td>
-                <td class="py-4 pl-4 text-[15px] text-[#5E6A5B]">${escapeHtml(membership)}</td>
+                <td class="px-4 py-4 text-[15px] text-[#4E5B4C]">${escapeHtml(perLead)}</td>
+                <td class="py-4 pl-4 text-[15px] text-[#4E5B4C]">${escapeHtml(membership)}</td>
               </tr>`).join('')
   const feeRows = BANDS.map(([, b], i) => `<li class="flex items-baseline justify-between gap-4 border-t border-[#DDE2D5] py-3"><span class="text-[15px] text-[#263E34]">${escapeHtml(bandRange(b, i))}</span><span class="text-lg tabular-nums text-[#263E34]">${pounds(b.pence)}</span></li>`).join('')
-  const faqHtml = FAQS.map(([q, a]) => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(q)}${icon('plus', 16, 'text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none')}</summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(a)}</p></details>`).join('')
+  const faqHtml = FAQS.map(([q, a]) => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(q)}${icon('plus', 16, 'text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none')}</summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(a)}</p></details>`).join('')
   const joinCta = `<a href="/business" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1B3B30] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Join Hobwell free${icon('arrow-right', 16)}</a>`
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'For trades & professionals', href: '/business' }, { name: 'No lead fees' }])}
       <section class="pb-12 pt-2">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>For tradespeople</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>For tradespeople</p>
         <h1 class="mt-4 max-w-2xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-5xl">Stop paying for leads that go nowhere.</h1>
-        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">On Hobwell you quote on clear briefs for free, and pay one fixed fee only when a customer chooses you. If they never reply, you get it back.</p>
+        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#4E5B4C]">On Hobwell you quote on clear briefs for free, and pay one fixed fee only when a customer chooses you. If they never reply, you get it back.</p>
         <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
           ${joinCta}
           <a href="#calc-title" class="border-b border-[#929E73] pb-0.5 text-sm text-[#244B3D]">Work out what you’d save</a>
@@ -146,13 +146,13 @@ export async function leadFeesPage(origin: string) {
 
       <section aria-labelledby="compare-title" class="py-12">
         <h2 id="compare-title" class="text-2xl font-normal tracking-tight">How Hobwell compares</h2>
-        <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">Most sites that send trades work charge in one of two ways: per lead, or with a monthly listing. Here’s how they usually work next to Hobwell.</p>
+        <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Most sites that send trades work charge in one of two ways: per lead, or with a monthly listing. Here’s how they usually work next to Hobwell.</p>
         <div class="mt-6 overflow-x-auto">
           <table class="w-full min-w-[44rem] border-collapse">
             <caption class="sr-only">Hobwell compared with typical pay-per-lead sites and membership directories</caption>
             <thead>
               <tr class="border-b-2 border-[#263E34] text-left">
-                <th scope="col" class="w-[22%] py-3 pr-4 text-sm font-normal text-[#5E6A5B]"><span class="sr-only">Question</span></th>
+                <th scope="col" class="w-[22%] py-3 pr-4 text-sm font-normal text-[#4E5B4C]"><span class="sr-only">Question</span></th>
                 <th scope="col" class="w-[30%] bg-[#244B3D] px-4 py-3 text-base font-normal text-[#FFFFFF]">Hobwell</th>
                 <th scope="col" class="w-[24%] px-4 py-3 text-base font-normal text-[#263E34]">Typical pay-per-lead site</th>
                 <th scope="col" class="w-[24%] py-3 pl-4 text-base font-normal text-[#263E34]">Typical membership directory</th>
@@ -161,13 +161,13 @@ export async function leadFeesPage(origin: string) {
             <tbody>${tableRows}</tbody>
           </table>
         </div>
-        <p class="mt-3 text-xs text-[#5E6A5B]">Other sites’ prices and terms vary and change, so check their current terms before you compare.</p>
+        <p class="mt-3 text-xs text-[#4E5B4C]">Other sites’ prices and terms vary and change, so check their current terms before you compare.</p>
       </section>
 
       <section aria-labelledby="fees-title" class="grid gap-10 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 id="fees-title" class="text-2xl font-normal tracking-tight">One fixed fee, set by the job’s size</h2>
-          <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#5E6A5B]">Charged once, when a customer chooses your quote. It’s never added to the customer’s price, and there’s nothing more to pay when the job is done.</p>
+          <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">Charged once, when a customer chooses your quote. It’s never added to the customer’s price, and there’s nothing more to pay when the job is done.</p>
           <ul class="mt-5 max-w-md border-b border-[#DDE2D5]">${feeRows}</ul>
         </div>
         <div>
@@ -177,7 +177,7 @@ export async function leadFeesPage(origin: string) {
               ['Join free and get checked', 'We check your ID and public liability insurance, plus registrations like Gas Safe or your electrical scheme where the work needs them.'],
               ['Quote on briefs that fit', 'Clear briefs from homeowners in the areas you cover. Each one goes to at most three checked professionals.'],
               ['Pay only when you’re chosen', 'The fee is taken when a customer picks your quote, and that’s when you get their contact details.'],
-            ].map(([t, d], i) => `<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-t border-[#DDE2D5] py-4"><span class="text-sm tabular-nums text-[#929E73]">${i + 1}</span><div><p class="text-[15px] text-[#263E34]">${t}</p><p class="mt-1 text-sm leading-relaxed text-[#5E6A5B]">${d}</p></div></li>`).join('')}
+            ].map(([t, d], i) => `<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-t border-[#DDE2D5] py-4"><span class="text-sm tabular-nums text-[#929E73]">${i + 1}</span><div><p class="text-[15px] text-[#263E34]">${t}</p><p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">${d}</p></div></li>`).join('')}
           </ol>
           <p class="mt-4 text-sm"><a href="/join" class="${link}">More on joining Hobwell</a></p>
         </div>
@@ -191,7 +191,7 @@ export async function leadFeesPage(origin: string) {
       <section class="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
         <div>
           <h2 class="text-lg font-normal tracking-tight">Only pay when you win the job</h2>
-          <p class="mt-1 text-sm text-[#5E6A5B]">No sign-up fee, no monthly fee, no per-lead fees.</p>
+          <p class="mt-1 text-sm text-[#4E5B4C]">No sign-up fee, no monthly fee, no per-lead fees.</p>
         </div>
         ${joinCta}
       </section>`

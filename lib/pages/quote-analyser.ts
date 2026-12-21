@@ -11,22 +11,22 @@ export function quoteAnalyserBody() {
         <form id="qa-form" class="flex flex-col gap-4" novalidate>
           <div class="flex flex-col gap-2 rounded-2xl border border-dashed border-[#C9D1BD] bg-[#FAF9F6] p-4">
             <label for="qa-file" class="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]">${icon('camera', 16)}Upload a photo or PDF of the quote<input id="qa-file" type="file" accept="image/*,application/pdf" class="sr-only"></label>
-            <p class="text-sm text-[#5E6A5B]">We read it on your device, so the quote isn’t uploaded anywhere. Clear photos of printed quotes work best.</p>
+            <p class="text-sm text-[#4E5B4C]">We read it on your device, so the quote isn’t uploaded anywhere. Clear photos of printed quotes work best.</p>
             <div id="qa-file-progress" hidden="" class="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8D4]"><div class="h-full w-0 rounded-full bg-[#244B3D] transition-[width]"></div></div>
           </div>
-          <label for="qa-text" class="text-sm text-[#5E6A5B]">Or paste the quote or contract text</label>
+          <label for="qa-text" class="text-sm text-[#4E5B4C]">Or paste the quote or contract text</label>
           <textarea id="qa-text" rows="10" maxlength="30000" placeholder="Paste the quote here. Copy it from the email or PDF, or type the main parts: the work, the price, payment terms and any small print." class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-[15px] leading-relaxed outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60"></textarea>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="${button}">${icon('scan-search', 16)}Check it</button>
-            <p class="flex items-center gap-1.5 text-sm text-[#5E6A5B]">${icon('lock', 14, 'text-[#244B3D]')}Checked in your browser. Nothing is uploaded or stored.</p>
+            <p class="flex items-center gap-1.5 text-sm text-[#4E5B4C]">${icon('lock', 14, 'text-[#244B3D]')}Checked in your browser. Nothing is uploaded or stored.</p>
           </div>
-          <p id="qa-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+          <p id="qa-status" role="status" class="text-sm text-[#4E5B4C]"></p>
         </form>
 
         <section id="qa-result" hidden="" aria-live="polite" aria-labelledby="qa-title" class="flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
           <div class="flex flex-col gap-1">
             <h2 id="qa-title" class="text-xl font-normal tracking-tight"></h2>
-            <p id="qa-kind" class="text-sm text-[#5E6A5B]"></p>
+            <p id="qa-kind" class="text-sm text-[#4E5B4C]"></p>
           </div>
           <ul id="qa-items" class="flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></ul>
           <div id="qa-extras" class="flex flex-col gap-3"></div>
@@ -37,15 +37,15 @@ export function quoteAnalyserBody() {
           <details id="qa-feedback" class="rounded-xl bg-[#F0F3E9] p-4 text-sm">
             <summary class="cursor-pointer text-[#244B3D]">Did we miss something, or get something wrong?</summary>
             <form id="qa-feedback-form" class="mt-3 flex flex-col gap-2">
-              <label for="qa-note" class="text-[#5E6A5B]">Tell us what to check for. Please don’t include names, addresses or prices.</label>
+              <label for="qa-note" class="text-[#4E5B4C]">Tell us what to check for. Please don’t include names, addresses or prices.</label>
               <textarea id="qa-note" rows="3" maxlength="500" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-[15px] outline-none focus:border-[#929E73]"></textarea>
-              <div class="flex flex-wrap items-center gap-3"><button type="submit" class="${quiet}">Send</button><p id="qa-feedback-status" role="status" class="text-[#5E6A5B]"></p></div>
-              <p class="text-xs text-[#5E6A5B]">We receive only your note and which checks appeared, never the quote.</p>
+              <div class="flex flex-wrap items-center gap-3"><button type="submit" class="${quiet}">Send</button><p id="qa-feedback-status" role="status" class="text-[#4E5B4C]"></p></div>
+              <p class="text-xs text-[#4E5B4C]">We receive only your note and which checks appeared, never the quote.</p>
             </form>
           </details>
         </section>
 
-        <aside class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
+        <aside class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
           <p><span class="text-[#263E34]">What this does, and doesn’t.</span> It reads the wording for the things a clear quote should cover: the price and VAT, what’s included, payment, dates, guarantees, insurance, certificates and your right to cancel. It can tell you something isn’t mentioned, not whether the work or price is good. Not legal advice.</p>
           <p>For the price itself, use the <a href="/quote-check" class="${link}">quote checker</a>. To check the business, <a href="/check" class="${link}">look up the company</a>.</p>
           <p>Run a local or community website? <a href="/tools/quote-widget" class="${link}">Add a free quote price checker to it</a>.</p>
@@ -83,7 +83,7 @@ export function quoteAnalyserBody() {
               const warn = shown.filter(r => r.tone === 'warn').length, ask = shown.filter(r => r.tone === 'ask').length;
               $('qa-title').textContent = warn ? warn + ' thing' + (warn === 1 ? '' : 's') + ' worth fixing before you sign' + (ask ? ', and ' + ask + ' to ask about' : '') : ask ? ask + ' thing' + (ask === 1 ? '' : 's') + ' to ask about before you sign' : 'This quote covers the main points';
               $('qa-kind').textContent = KIND_LABEL[kind];
-              $('qa-items').innerHTML = shown.map(r => { const [ic, cls, label] = TONE[r.tone]; return '<li class="flex items-start gap-3 py-3"><i data-lucide="' + ic + '" class="mt-0.5 h-4 w-4 shrink-0 ' + cls + '" aria-hidden="true"></i><span><span class="block text-[15px] text-[#263E34]"><span class="sr-only">' + label + ': </span>' + esc(r.title) + '</span><span class="mt-0.5 block text-sm leading-relaxed text-[#5E6A5B]">' + esc(r.advice) + '</span></span></li>'; }).join('');
+              $('qa-items').innerHTML = shown.map(r => { const [ic, cls, label] = TONE[r.tone]; return '<li class="flex items-start gap-3 py-3"><i data-lucide="' + ic + '" class="mt-0.5 h-4 w-4 shrink-0 ' + cls + '" aria-hidden="true"></i><span><span class="block text-[15px] text-[#263E34]"><span class="sr-only">' + label + ': </span>' + esc(r.title) + '</span><span class="mt-0.5 block text-sm leading-relaxed text-[#4E5B4C]">' + esc(r.advice) + '</span></span></li>'; }).join('');
 
               // The company, if its number is in the quote ("Company No. 01234567", "Reg. no. SC123456").
               const extras = [];

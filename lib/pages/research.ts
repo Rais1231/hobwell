@@ -37,7 +37,7 @@ function useThisData(slug: string, csv: string | null) {
   return `
         <aside aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="use-title" class="text-base font-normal tracking-tight">Use this data</h2>
-          <p class="max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">Free to quote and republish. Please credit <span class="text-[#263E34]">“Hobwell analysis of Companies House data”</span> with a link to this page. For a local breakdown or a comment, email <a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Press: research ${slug}`)}" class="${link}">hello@hobwell.co.uk</a>.</p>
+          <p class="max-w-3xl text-[15px] leading-relaxed text-[#4E5B4C]">Free to quote and republish. Please credit <span class="text-[#263E34]">“Hobwell analysis of Companies House data”</span> with a link to this page. For a local breakdown or a comment, email <a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Press: research ${slug}`)}" class="${link}">hello@hobwell.co.uk</a>.</p>
           ${csv ? `<a href="${csv}" class="${quiet}" download>${icon('download', 16)}Download the figures (CSV)</a>` : ''}
         </aside>`
 }
@@ -92,14 +92,14 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
     .join('')
 
   const head = (first: string) =>
-    `<thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">${first}</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">New</th><th scope="col" class="${th} text-right">Dissolved</th><th scope="col" class="${th} text-right">Insolvency</th><th scope="col" class="${th}">Dissolved per 100 trading</th></tr></thead>`
+    `<thead><tr class="border-b border-[#DDE2D5] text-sm text-[#4E5B4C]"><th scope="col" class="${th}">${first}</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">New</th><th scope="col" class="${th} text-right">Dissolved</th><th scope="col" class="${th} text-right">Insolvency</th><th scope="col" class="${th}">Dissolved per 100 trading</th></tr></thead>`
 
   const body = `
         ${header(`Hobwell research · Companies House data · ${year}`, `Building trade company closures in ${counties}, ${year}`, `How many building-trade limited companies opened, closed and went into insolvency this year in ${r.towns.length} towns, from the public Companies House register. Updated daily.`)}
 
         <section aria-label="Key figures" class="flex flex-col gap-6">
           <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#DDE2D5] lg:grid-cols-4">
-            ${figures.map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5E6A5B]">${escapeHtml(label)}</dt><dd class="text-3xl font-normal tabular-nums tracking-tight text-[#263E34]">${n(value)}</dd></div>`).join('')}
+            ${figures.map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#4E5B4C]">${escapeHtml(label)}</dt><dd class="text-3xl font-normal tabular-nums tracking-tight text-[#263E34]">${n(value)}</dd></div>`).join('')}
           </dl>
           <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#263E34]">${summary.map(s => `<p>${escapeHtml(s)}</p>`).join('')}</div>
         </section>
@@ -113,7 +113,7 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
               <tbody>${townRows}</tbody>
             </table>
           </div>
-          <p class="text-sm text-[#5E6A5B]">Highest closure rate first. “New” and “Dissolved” cover ${escapeHtml(period)}; “Still trading” and “Insolvency” are as of ${escapeHtml(day(r.to))}.</p>
+          <p class="text-sm text-[#4E5B4C]">Highest closure rate first. “New” and “Dissolved” cover ${escapeHtml(period)}; “Still trading” and “Insolvency” are as of ${escapeHtml(day(r.to))}.</p>
         </section>
 
         <section aria-labelledby="trades-title" class="flex flex-col gap-4">
@@ -127,7 +127,7 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
           </div>
         </section>
 
-        <section aria-labelledby="method-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
+        <section aria-labelledby="method-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
           <h2 id="method-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
           <p><span class="text-[#263E34]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Only limited companies are on the register: sole traders and partnerships aren’t counted.</p>
           <p><span class="text-[#263E34]">Which companies:</span> building-trade SIC codes (41201–41202 and 43110–43999), with a registered office in one of each town’s postcode districts. A registered office is often an accountant’s or a director’s home, so it may not be where the company works.</p>
@@ -224,7 +224,7 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
                 ['In insolvency now', n(t.insolventNow)],
               ] as const
             )
-              .map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5E6A5B]">${escapeHtml(label)}</dt><dd class="text-2xl font-normal tabular-nums tracking-tight text-[#263E34] sm:text-3xl">${escapeHtml(value)}</dd></div>`)
+              .map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#4E5B4C]">${escapeHtml(label)}</dt><dd class="text-2xl font-normal tabular-nums tracking-tight text-[#263E34] sm:text-3xl">${escapeHtml(value)}</dd></div>`)
               .join('')}
           </dl>
           <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#263E34]">
@@ -239,13 +239,13 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
           <div class="overflow-x-auto">
             <table class="w-full min-w-[40rem] text-[15px]">
               <caption class="sr-only">Building-trade companies formed ${escapeHtml(cohort)} by town, highest share closed within two years first</caption>
-              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">Town</th><th scope="col" class="${th} text-right">Set up</th><th scope="col" class="${th} text-right">Closed within 2 years</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">Insolvency now</th><th scope="col" class="${th}">Share closed within 2 years</th></tr></thead>
+              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#4E5B4C]"><th scope="col" class="${th}">Town</th><th scope="col" class="${th} text-right">Set up</th><th scope="col" class="${th} text-right">Closed within 2 years</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">Insolvency now</th><th scope="col" class="${th}">Share closed within 2 years</th></tr></thead>
               <tbody>${rows}</tbody>
             </table>
           </div>
         </section>
 
-        <section aria-labelledby="smethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
+        <section aria-labelledby="smethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
           <h2 id="smethod-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
           <p><span class="text-[#263E34]">Which companies:</span> building-trade limited companies (SIC 41201–41202 and 43110–43999) incorporated between ${escapeHtml(cohort)}, with a registered office in one of each town’s postcode districts. Only companies that have had a full two years are counted, so the newest ones can’t flatter the figure.</p>
           <p><span class="text-[#263E34]">“Closed within two years”</span> means the register shows the company dissolved within 730 days of being formed. Most dissolutions are voluntary, and some of these companies will never have traded at all, so this isn’t a count of businesses that went bust. Insolvency (liquidation, administration and similar) is counted separately.</p>
@@ -295,13 +295,13 @@ export async function pricesPage(r: PricesReport, origin: string, { preview }: {
     ? `<div class="overflow-x-auto">
             <table class="w-full min-w-[40rem] text-[15px]">
               <caption class="sr-only">Quotes from checked professionals on Hobwell by trade, last 12 months</caption>
-              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">Trade</th><th scope="col" class="${th} text-right">Typical quote</th><th scope="col" class="${th} text-right">Middle half</th><th scope="col" class="${th}">Range</th><th scope="col" class="${th} text-right">Quotes</th><th scope="col" class="${th} text-right">Businesses</th></tr></thead>
+              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#4E5B4C]"><th scope="col" class="${th}">Trade</th><th scope="col" class="${th} text-right">Typical quote</th><th scope="col" class="${th} text-right">Middle half</th><th scope="col" class="${th}">Range</th><th scope="col" class="${th} text-right">Quotes</th><th scope="col" class="${th} text-right">Businesses</th></tr></thead>
               <tbody>${rows
                 .map(row => {
                   const left = Math.round((row.low / max) * 100)
                   const width = Math.max(2, Math.round(((row.high - row.low) / max) * 100))
                   const mid = Math.round((row.median / max) * 100)
-                  return `<tr class="border-b border-[#DDE2D5]${row.ready ? '' : ' text-[#5E6A5B]'}">
+                  return `<tr class="border-b border-[#DDE2D5]${row.ready ? '' : ' text-[#4E5B4C]'}">
                 <th scope="row" class="${th}">${escapeHtml(row.service)}${row.ready ? '' : ' <span class="text-xs">(not enough data yet)</span>'}</th>
                 <td class="${td} text-right">£${n(row.median)}</td>
                 <td class="${td} text-right">£${n(row.low)}–£${n(row.high)}</td>
@@ -313,7 +313,7 @@ export async function pricesPage(r: PricesReport, origin: string, { preview }: {
                 .join('')}</tbody>
             </table>
           </div>`
-    : `<p class="rounded-xl border border-dashed border-[#DDE2D5] p-5 text-[15px] text-[#5E6A5B]">No quotes yet in the last 12 months.</p>`
+    : `<p class="rounded-xl border border-dashed border-[#DDE2D5] p-5 text-[15px] text-[#4E5B4C]">No quotes yet in the last 12 months.</p>`
 
   const body = `
         ${header('Hobwell research · Hobwell quote data', 'What home repairs really cost: quotes from checked professionals', 'What ID- and insurance-checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade. Updated daily.')}
@@ -321,9 +321,9 @@ export async function pricesPage(r: PricesReport, origin: string, { preview }: {
         <section aria-labelledby="prices-title" class="flex flex-col gap-4">
           <h2 id="prices-title" class="text-xl font-normal tracking-tight">Quotes by trade</h2>
           ${table}
-          <p class="text-sm text-[#5E6A5B]">“Typical quote” is the median. “Middle half” is the range the central 50% of quotes fell in. The bar shows that range, with a line at the median.</p>
+          <p class="text-sm text-[#4E5B4C]">“Typical quote” is the median. “Middle half” is the range the central 50% of quotes fell in. The bar shows that range, with a line at the median.</p>
         </section>
-        <section aria-labelledby="pmethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
+        <section aria-labelledby="pmethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
           <h2 id="pmethod-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
           <p>Every quote a checked professional sent a homeowner through Hobwell in the last 12 months, except quotes flagged for review. A trade is only shown once it has at least ${MIN_QUOTES} quotes from at least ${MIN_BUSINESSES} different businesses, so no single business sets the figure. Jobs differ in size, so these are a guide to what people are quoted, not a price for any one job.</p>
           <p>Got a quote already? <a href="/quote-check" class="${link}">Check if it’s fair</a>, or <a href="/brief" class="${link}">get up to three quotes from checked local professionals</a>.</p>
@@ -354,7 +354,7 @@ export async function notFoundPage(origin: string) {
 
 export async function researchIndexPage(origin: string, { pricesLive }: { pricesLive: boolean }) {
   const card = (href: string, title: string, text: string, tag: string) =>
-    `<li><a href="${href}" class="group flex h-full flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-xs uppercase tracking-widest text-[#5E6A5B]">${escapeHtml(tag)}</span><span class="text-lg font-normal tracking-tight group-hover:underline">${escapeHtml(title)}</span><span class="text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(text)}</span></a></li>`
+    `<li><a href="${href}" class="group flex h-full flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-xs uppercase tracking-widest text-[#4E5B4C]">${escapeHtml(tag)}</span><span class="text-lg font-normal tracking-tight group-hover:underline">${escapeHtml(title)}</span><span class="text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(text)}</span></a></li>`
   const body = `
         ${header('Hobwell research', 'Open data on UK home repairs and the businesses that do them', 'Reports built from public registers and Hobwell’s own data, updated daily. Free to quote and republish with a credit and a link.')}
         <ul class="grid gap-4 sm:grid-cols-2">

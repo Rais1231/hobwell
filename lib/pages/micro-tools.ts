@@ -14,9 +14,9 @@ export const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border b
 export function header(eyebrow: string, title: string, intro: string) {
   return `
         <div>
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${escapeHtml(eyebrow)}</p>
+          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${escapeHtml(eyebrow)}</p>
           <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(title)}</h1>
-          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">${intro}</p>
+          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${intro}</p>
         </div>`
 }
 
@@ -37,12 +37,12 @@ const others: Record<string, { href: string; title: string; text: string }> = {
 export function moreTools(current: string) {
   const items = Object.entries(others)
     .filter(([slug]) => slug !== current)
-    .map(([, t]) => `<li><a href="${t.href}" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(t.title)}</span><span class="text-sm leading-relaxed text-[#5E6A5B]">${escapeHtml(t.text)}</span></a></li>`)
+    .map(([, t]) => `<li><a href="${t.href}" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(t.title)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(t.text)}</span></a></li>`)
     .join('')
   return `
         <nav aria-labelledby="more-tools" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-8">
           <h2 id="more-tools" class="text-lg font-normal tracking-tight">More free tools</h2>
-          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">${items}<li><a href="/tools" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">All free tools</span><span class="text-sm leading-relaxed text-[#5E6A5B]">Quote checker, home emergency card, your rights when a job goes wrong, and more.</span></a></li></ul>
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">${items}<li><a href="/tools" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">All free tools</span><span class="text-sm leading-relaxed text-[#4E5B4C]">Quote checker, home emergency card, your rights when a job goes wrong, and more.</span></a></li></ul>
         </nav>`
 }
 
@@ -121,10 +121,10 @@ export function agreementDocHtml(d: AgreementDoc) {
           <article id="agreement-doc" aria-labelledby="doc-title" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-6 text-[15px] leading-relaxed text-[#263E34] sm:p-8">
             <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DDE2D5] pb-4">
               <h2 id="doc-title" class="text-xl font-normal tracking-tight">Home work agreement</h2>
-              <p class="text-sm text-[#5E6A5B]">Between ${e(d.customerName)} (customer) and ${e(d.businessName)} (business)</p>
+              <p class="text-sm text-[#4E5B4C]">Between ${e(d.customerName)} (customer) and ${e(d.businessName)} (business)</p>
             </div>
-            <ol class="flex flex-col gap-3">${clauses.map(([title, text], i) => `<li><h3 class="text-sm uppercase tracking-widest text-[#5E6A5B]">${i + 1}. ${title}</h3><p class="mt-1">${text}</p></li>`).join('')}</ol>
-            <p class="border-t border-[#DDE2D5] pt-4 text-xs text-[#5E6A5B]">A plain-English template from Hobwell, not legal advice. For large or unusual jobs, consider having it checked.</p>
+            <ol class="flex flex-col gap-3">${clauses.map(([title, text], i) => `<li><h3 class="text-sm uppercase tracking-widest text-[#4E5B4C]">${i + 1}. ${title}</h3><p class="mt-1">${text}</p></li>`).join('')}</ol>
+            <p class="border-t border-[#DDE2D5] pt-4 text-xs text-[#4E5B4C]">A plain-English template from Hobwell, not legal advice. For large or unusual jobs, consider having it checked.</p>
           </article>`
 }
 
@@ -132,7 +132,7 @@ const PRINT_STYLE = `<style>@media print { body * { visibility: hidden !importan
 
 export function builderContractBody() {
   const text = (id: string, label: string, opts: { type?: string; max?: number; placeholder?: string; help?: string; required?: boolean; value?: string } = {}) =>
-    `<div><label for="${id}" class="text-sm text-[#5E6A5B]">${label}</label><input id="${id}" type="${opts.type ?? 'text'}" ${opts.max ? `maxlength="${opts.max}"` : ''} ${opts.placeholder ? `placeholder="${opts.placeholder}"` : ''} ${opts.required ? 'required' : ''} ${opts.value ? `value="${opts.value}"` : ''} ${opts.type === 'number' ? 'inputmode="decimal" min="0" step="0.01"' : ''} class="${field}">${opts.help ? `<p class="mt-1.5 text-xs text-[#5E6A5B]">${opts.help}</p>` : ''}</div>`
+    `<div><label for="${id}" class="text-sm text-[#4E5B4C]">${label}</label><input id="${id}" type="${opts.type ?? 'text'}" ${opts.max ? `maxlength="${opts.max}"` : ''} ${opts.placeholder ? `placeholder="${opts.placeholder}"` : ''} ${opts.required ? 'required' : ''} ${opts.value ? `value="${opts.value}"` : ''} ${opts.type === 'number' ? 'inputmode="decimal" min="0" step="0.01"' : ''} class="${field}">${opts.help ? `<p class="mt-1.5 text-xs text-[#4E5B4C]">${opts.help}</p>` : ''}</div>`
   return `
         ${PRINT_STYLE}
         ${header('Free 60-second tool', 'Home work agreement', 'Write down what you’ve agreed for a home job, the work, the price, payment and dates, in plain English that both sides can read. Print it, save it as a PDF, or log it on Hobwell so you both have a record you’ve each confirmed.')}
@@ -142,21 +142,21 @@ export function builderContractBody() {
               ${text('ag-customer', 'Customer’s name', { max: 80, required: true, placeholder: 'Jo Smith' })}
               ${text('ag-business', 'Business name', { max: 100, required: true, placeholder: 'Smith Building Ltd' })}
             </div>
-            <div><label for="ag-scope" class="text-sm text-[#5E6A5B]">The work</label><textarea id="ag-scope" rows="5" maxlength="2000" required placeholder="Replace the bathroom suite (bath, basin, toilet), retile walls to ceiling height, new extractor fan. Customer supplies tiles." class="${field} leading-relaxed"></textarea><p class="mt-1.5 text-xs text-[#5E6A5B]">Be specific: what’s included, and anything that isn’t.</p></div>
+            <div><label for="ag-scope" class="text-sm text-[#4E5B4C]">The work</label><textarea id="ag-scope" rows="5" maxlength="2000" required placeholder="Replace the bathroom suite (bath, basin, toilet), retile walls to ceiling height, new extractor fan. Customer supplies tiles." class="${field} leading-relaxed"></textarea><p class="mt-1.5 text-xs text-[#4E5B4C]">Be specific: what’s included, and anything that isn’t.</p></div>
             ${text('ag-address', 'Address of the work (optional)', { max: 200, help: 'Printed on your copy only. Never stored if you log the agreement on Hobwell.' })}
             <div class="grid gap-4 sm:grid-cols-2">
               ${text('ag-price', 'Total price (£)', { type: 'number', required: true })}
               ${text('ag-deposit', 'Deposit (£, optional)', { type: 'number', help: 'Keep deposits small, ideally for materials only.' })}
             </div>
             <div class="flex flex-wrap gap-x-6 gap-y-2">
-              <label class="flex items-center gap-2 text-sm text-[#5E6A5B]"><input id="ag-vat" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Price includes any VAT</label>
-              <label class="flex items-center gap-2 text-sm text-[#5E6A5B]"><input id="ag-materials" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Price includes materials</label>
+              <label class="flex items-center gap-2 text-sm text-[#4E5B4C]"><input id="ag-vat" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Price includes any VAT</label>
+              <label class="flex items-center gap-2 text-sm text-[#4E5B4C]"><input id="ag-materials" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Price includes materials</label>
             </div>
-            <div><label for="ag-terms" class="text-sm text-[#5E6A5B]">Payment terms (optional)</label><textarea id="ag-terms" rows="2" maxlength="600" placeholder="Half when the old bathroom is removed, the rest when it’s finished." class="${field} leading-relaxed"></textarea></div>
+            <div><label for="ag-terms" class="text-sm text-[#4E5B4C]">Payment terms (optional)</label><textarea id="ag-terms" rows="2" maxlength="600" placeholder="Half when the old bathroom is removed, the rest when it’s finished." class="${field} leading-relaxed"></textarea></div>
             <div class="grid gap-4 sm:grid-cols-3">
               ${text('ag-start', 'Start date', { type: 'date' })}
               ${text('ag-finish', 'Finish by', { type: 'date' })}
-              <div><label for="ag-guarantee" class="text-sm text-[#5E6A5B]">Guarantee on workmanship</label><select id="ag-guarantee" class="${field}">${[[0, 'None beyond the law'], [3, '3 months'], [6, '6 months'], [12, '1 year'], [24, '2 years'], [60, '5 years'], [120, '10 years']].map(([v, l]) => `<option value="${v}"${v === 12 ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+              <div><label for="ag-guarantee" class="text-sm text-[#4E5B4C]">Guarantee on workmanship</label><select id="ag-guarantee" class="${field}">${[[0, 'None beyond the law'], [3, '3 months'], [6, '6 months'], [12, '1 year'], [24, '2 years'], [60, '5 years'], [120, '10 years']].map(([v, l]) => `<option value="${v}"${v === 12 ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
             </div>
             <p id="ag-problems" role="status" hidden class="flex items-start gap-2 rounded-xl bg-[#FAF0DF] p-3 text-sm leading-relaxed text-[#5C4A2E]"></p>
             <div class="flex flex-wrap gap-2 border-t border-[#DDE2D5] pt-4">
@@ -165,16 +165,16 @@ export function builderContractBody() {
             </div>
             <section aria-labelledby="ag-log-title" class="flex flex-col gap-3 rounded-xl bg-[#F0F3E9] p-4">
               <h2 id="ag-log-title" class="text-[15px] text-[#263E34]">Log it on Hobwell (optional)</h2>
-              <p class="text-sm leading-relaxed text-[#5E6A5B]">Get a private record link you both confirm from your own inboxes, so neither side can say later that something different was agreed. The record can’t be changed once anyone confirms it.</p>
+              <p class="text-sm leading-relaxed text-[#4E5B4C]">Get a private record link you both confirm from your own inboxes, so neither side can say later that something different was agreed. The record can’t be changed once anyone confirms it.</p>
               <fieldset class="flex flex-wrap gap-x-6 gap-y-2"><legend class="sr-only">I am</legend>
                 <label class="flex items-center gap-2 text-sm"><input type="radio" name="ag-role" value="customer" checked class="h-4 w-4 accent-[#244B3D]">I’m the customer</label>
                 <label class="flex items-center gap-2 text-sm"><input type="radio" name="ag-role" value="business" class="h-4 w-4 accent-[#244B3D]">I’m the business</label>
               </fieldset>
               <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
-                <div class="flex-1"><label for="ag-email" class="text-sm text-[#5E6A5B]">Your email</label><input id="ag-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div>
+                <div class="flex-1"><label for="ag-email" class="text-sm text-[#4E5B4C]">Your email</label><input id="ag-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div>
                 <button type="button" id="ag-log" class="${button}">${icon('file-check', 16)}Log and confirm</button>
               </div>
-              <p id="ag-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+              <p id="ag-status" role="status" class="text-sm text-[#4E5B4C]"></p>
             </section>
           </form>
           <div id="ag-preview" aria-live="polite">${agreementDocHtml({ customerName: 'the customer', businessName: 'the business', scope: 'Describe the work on the left.', pricePence: 0, depositPence: 0, paymentTerms: '', startOn: null, finishBy: null, guaranteeMonths: 12, materialsIncluded: true, includesVat: true })}</div>
@@ -221,7 +221,7 @@ const AGREEMENT_SCRIPT = `
       const d = data();
       const doc = document.getElementById('agreement-doc');
       doc.querySelector('p.text-sm').textContent = 'Between ' + (d.customerName || 'the customer') + ' (customer) and ' + (d.businessName || 'the business') + ' (business)';
-      doc.querySelector('ol').innerHTML = clauses(d).map(([t, x], i) => '<li><h3 class="text-sm uppercase tracking-widest text-[#5E6A5B]">' + (i + 1) + '. ' + t + '</h3><p class="mt-1">' + x + '</p></li>').join('');
+      doc.querySelector('ol').innerHTML = clauses(d).map(([t, x], i) => '<li><h3 class="text-sm uppercase tracking-widest text-[#4E5B4C]">' + (i + 1) + '. ' + t + '</h3><p class="mt-1">' + x + '</p></li>').join('');
       const issues = problems(d);
       const box = $('ag-problems');
       box.hidden = !issues.length;
@@ -272,9 +272,9 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
     const state = s.confirmedAt
       ? `<span class="inline-flex items-center gap-1.5 text-[#244B3D]">${icon('badge-check', 16)}Confirmed on ${when(s.confirmedAt)}</span>`
       : s.pending
-        ? `<span class="text-[#5E6A5B]">Confirmation email sent, not confirmed yet</span>`
-        : `<span class="text-[#5E6A5B]">Not confirmed yet</span>`
-    return `<li class="flex flex-col gap-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4"><span class="text-xs uppercase tracking-widest text-[#5E6A5B]">${label}</span><span class="text-[15px] text-[#263E34]">${escapeHtml(name)}</span><span class="text-sm">${state}</span></li>`
+        ? `<span class="text-[#4E5B4C]">Confirmation email sent, not confirmed yet</span>`
+        : `<span class="text-[#4E5B4C]">Not confirmed yet</span>`
+    return `<li class="flex flex-col gap-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4"><span class="text-xs uppercase tracking-widest text-[#4E5B4C]">${label}</span><span class="text-[15px] text-[#263E34]">${escapeHtml(name)}</span><span class="text-sm">${state}</span></li>`
   }
   const both = a.customer.confirmedAt && a.business.confirmedAt
   const open = (['customer', 'business'] as const).filter(r => !a[r].confirmedAt)
@@ -282,7 +282,7 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
     ? `<section class="flex flex-col gap-3 rounded-2xl bg-[#244B3D] p-5 text-[#EEF1DF] sm:p-6"><h2 class="text-lg font-normal tracking-tight text-[#FFFFFF]">Confirm as the ${confirmRole}, ${escapeHtml(confirmRole === 'customer' ? a.customerName : a.businessName)}</h2><p class="text-[15px] leading-relaxed">Please read the agreement below first. Once you confirm, this record shows that you agreed, and when.</p><div class="flex flex-wrap items-center gap-3"><button type="button" id="rec-confirm" data-token="${escapeHtml(token)}" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9] disabled:opacity-60">${icon('check', 16)}I confirm I agree</button><p id="rec-confirm-status" role="status" class="text-sm"></p></div></section>`
     : ''
   const askBox = !confirmBox && open.length
-    ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6"><h2 class="text-lg font-normal tracking-tight">Are you the ${open.length === 1 ? open[0] : 'customer or the business'}?</h2><p class="text-[15px] leading-relaxed text-[#263E34]">Read the agreement below, then confirm it from your own inbox.</p><form id="rec-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate>${open.length > 1 ? `<div><label for="rec-role" class="text-sm text-[#5E6A5B]">I’m the</label><select id="rec-role" class="${field}"><option value="customer">customer</option><option value="business">business</option></select></div>` : `<input type="hidden" id="rec-role" value="${open[0]}">`}<div class="flex-1"><label for="rec-email" class="text-sm text-[#5E6A5B]">Your email</label><input id="rec-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a link to confirm</button></form><p id="rec-ask-status" role="status" class="text-sm text-[#5E6A5B]"></p></section>`
+    ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6"><h2 class="text-lg font-normal tracking-tight">Are you the ${open.length === 1 ? open[0] : 'customer or the business'}?</h2><p class="text-[15px] leading-relaxed text-[#263E34]">Read the agreement below, then confirm it from your own inbox.</p><form id="rec-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate>${open.length > 1 ? `<div><label for="rec-role" class="text-sm text-[#4E5B4C]">I’m the</label><select id="rec-role" class="${field}"><option value="customer">customer</option><option value="business">business</option></select></div>` : `<input type="hidden" id="rec-role" value="${open[0]}">`}<div class="flex-1"><label for="rec-email" class="text-sm text-[#4E5B4C]">Your email</label><input id="rec-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a link to confirm</button></form><p id="rec-ask-status" role="status" class="text-sm text-[#4E5B4C]"></p></section>`
     : ''
   return `
         ${PRINT_STYLE}
@@ -325,13 +325,13 @@ export function companyWatchBody(prefill: string) {
         ${header('Free company alerts', 'Get an email if a company’s status changes', 'Paid a builder a deposit? Rely on a supplier or a client paying you? Enter any UK limited company and we’ll check the Companies House register every day, and email you if it goes into insolvency, is being struck off, is dissolved, falls behind with its accounts, changes its directors or moves its registered office.')}
         <div class="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <form id="watch-form" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6" novalidate>
-            <div><label for="watch-number" class="text-sm text-[#5E6A5B]">Company number</label><input id="watch-number" type="text" required maxlength="10" autocomplete="off" placeholder="12345678" value="${escapeHtml(prefill)}" aria-describedby="watch-number-help" class="${field} uppercase"><p id="watch-number-help" class="mt-1.5 text-xs text-[#5E6A5B]">It’s on their quote, invoice, website footer or emails. Don’t know it? <a href="/check" class="${link}">Search by name</a>.</p></div>
-            <div><label for="watch-email" class="text-sm text-[#5E6A5B]">Your email</label><input id="watch-email" type="email" required maxlength="254" autocomplete="email" class="${field}"></div>
+            <div><label for="watch-number" class="text-sm text-[#4E5B4C]">Company number</label><input id="watch-number" type="text" required maxlength="10" autocomplete="off" placeholder="12345678" value="${escapeHtml(prefill)}" aria-describedby="watch-number-help" class="${field} uppercase"><p id="watch-number-help" class="mt-1.5 text-xs text-[#4E5B4C]">It’s on their quote, invoice, website footer or emails. Don’t know it? <a href="/check" class="${link}">Search by name</a>.</p></div>
+            <div><label for="watch-email" class="text-sm text-[#4E5B4C]">Your email</label><input id="watch-email" type="email" required maxlength="254" autocomplete="email" class="${field}"></div>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button type="submit" class="${button}">${icon('bell-ring', 16)}Watch this company</button>
-              <p id="watch-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+              <p id="watch-status" role="status" class="text-sm text-[#4E5B4C]"></p>
             </div>
-            <p class="text-xs leading-relaxed text-[#5E6A5B]">We send one email to confirm, then only when something changes. Watch up to 10 companies. Every email has a one-click link to stop, which deletes the alert. <a href="/privacy#company-alerts" class="${link}">Privacy</a></p>
+            <p class="text-xs leading-relaxed text-[#4E5B4C]">We send one email to confirm, then only when something changes. Watch up to 10 companies. Every email has a one-click link to stop, which deletes the alert. <a href="/privacy#company-alerts" class="${link}">Privacy</a></p>
           </form>
           <section aria-labelledby="watch-what" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6">
             <h2 id="watch-what" class="text-lg font-normal tracking-tight">What we watch for</h2>
@@ -340,7 +340,7 @@ export function companyWatchBody(prefill: string) {
                 .map(item => `<li class="flex items-start gap-3">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span>${item}</span></li>`)
                 .join('')}
             </ul>
-            <p class="text-sm leading-relaxed text-[#5E6A5B]">Straight from the official Companies House register, checked daily. If they hold a deposit of yours, an early warning gives you time to ask for it back.</p>
+            <p class="text-sm leading-relaxed text-[#4E5B4C]">Straight from the official Companies House register, checked daily. If they hold a deposit of yours, an early warning gives you time to ask for it back.</p>
           </section>
         </div>
         <script>
@@ -375,9 +375,9 @@ const GOV_DRC = 'https://www.gov.uk/guidance/vat-domestic-reverse-charge-for-bui
 
 export function cisVatBody() {
   const money = (id: string, label: string, help: string, value = '') =>
-    `<div><label for="${id}" class="text-sm text-[#5E6A5B]">${label}</label><input id="${id}" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="${value}" aria-describedby="${id}-help" class="${field} tabular-nums"><p id="${id}-help" class="mt-1.5 text-xs text-[#5E6A5B]">${help}</p></div>`
+    `<div><label for="${id}" class="text-sm text-[#4E5B4C]">${label}</label><input id="${id}" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="${value}" aria-describedby="${id}-help" class="${field} tabular-nums"><p id="${id}-help" class="mt-1.5 text-xs text-[#4E5B4C]">${help}</p></div>`
   const row = (label: string, id: string, strong = false) =>
-    `<div class="flex items-baseline justify-between gap-4 py-2.5 ${strong ? 'text-[#263E34]' : ''}"><dt class="text-[15px] ${strong ? '' : 'text-[#5E6A5B]'}">${label}</dt><dd id="${id}" class="tabular-nums ${strong ? 'text-2xl tracking-tight' : 'text-[15px] text-[#263E34]'}">£0.00</dd></div>`
+    `<div class="flex items-baseline justify-between gap-4 py-2.5 ${strong ? 'text-[#263E34]' : ''}"><dt class="text-[15px] ${strong ? '' : 'text-[#4E5B4C]'}">${label}</dt><dd id="${id}" class="tabular-nums ${strong ? 'text-2xl tracking-tight' : 'text-[15px] text-[#263E34]'}">£0.00</dd></div>`
   return `
         ${header('Free tool for UK trades', 'CIS & reverse-charge VAT calculator', `For subcontractors in the Construction Industry Scheme: what to put on the invoice, how much the contractor deducts, and what actually lands in your account. Based on HMRC’s rules for <a href="${GOV_CIS}" class="${link}" target="_blank" rel="noopener noreferrer">CIS<span class="sr-only"> (opens in a new tab)</span></a> and the <a href="${GOV_DRC}" class="${link}" target="_blank" rel="noopener noreferrer">domestic reverse charge<span class="sr-only"> (opens in a new tab)</span></a>.`)}
         <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -387,16 +387,16 @@ export function cisVatBody() {
               ${money('cis-materials', 'Materials (£, before VAT)', 'What you bought for the job. CIS isn’t deducted from this.', '0')}
             </div>
             <fieldset class="flex flex-col gap-2">
-              <legend class="text-sm text-[#5E6A5B]">Your CIS status</legend>
+              <legend class="text-sm text-[#4E5B4C]">Your CIS status</legend>
               <label class="flex items-center gap-2 text-[15px]"><input type="radio" name="cis-rate" value="0.2" checked class="h-4 w-4 accent-[#244B3D]">Registered for CIS (20% deducted)</label>
               <label class="flex items-center gap-2 text-[15px]"><input type="radio" name="cis-rate" value="0.3" class="h-4 w-4 accent-[#244B3D]">Not registered (30% deducted)</label>
               <label class="flex items-center gap-2 text-[15px]"><input type="radio" name="cis-rate" value="0" class="h-4 w-4 accent-[#244B3D]">Gross payment status (nothing deducted)</label>
             </fieldset>
             <fieldset class="flex flex-col gap-2">
-              <legend class="text-sm text-[#5E6A5B]">VAT</legend>
+              <legend class="text-sm text-[#4E5B4C]">VAT</legend>
               <label class="flex items-start gap-2 text-[15px]"><input type="radio" name="cis-vat" value="none" class="mt-1 h-4 w-4 accent-[#244B3D]"><span>I’m not VAT registered</span></label>
-              <label class="flex items-start gap-2 text-[15px]"><input type="radio" name="cis-vat" value="drc" checked class="mt-1 h-4 w-4 accent-[#244B3D]"><span>Domestic reverse charge applies <span class="block text-sm text-[#5E6A5B]">You and the contractor are both VAT registered, the work is under CIS, and they aren’t the end user (they’re passing it on to their client).</span></span></label>
-              <label class="flex items-start gap-2 text-[15px]"><input type="radio" name="cis-vat" value="standard" class="mt-1 h-4 w-4 accent-[#244B3D]"><span>Charge VAT as normal (20%) <span class="block text-sm text-[#5E6A5B]">For example, the customer is the end user, or isn’t VAT registered.</span></span></label>
+              <label class="flex items-start gap-2 text-[15px]"><input type="radio" name="cis-vat" value="drc" checked class="mt-1 h-4 w-4 accent-[#244B3D]"><span>Domestic reverse charge applies <span class="block text-sm text-[#4E5B4C]">You and the contractor are both VAT registered, the work is under CIS, and they aren’t the end user (they’re passing it on to their client).</span></span></label>
+              <label class="flex items-start gap-2 text-[15px]"><input type="radio" name="cis-vat" value="standard" class="mt-1 h-4 w-4 accent-[#244B3D]"><span>Charge VAT as normal (20%) <span class="block text-sm text-[#4E5B4C]">For example, the customer is the end user, or isn’t VAT registered.</span></span></label>
             </fieldset>
           </form>
           <section aria-labelledby="cis-result-title" aria-live="polite" class="flex flex-col gap-4 rounded-2xl bg-[#244B3D] p-5 text-[#EEF1DF] sm:p-6">
@@ -416,7 +416,7 @@ export function cisVatBody() {
           <h2 id="cis-how" class="text-lg font-normal tracking-tight sm:col-span-2">How it works</h2>
           <p class="text-[15px] leading-relaxed text-[#263E34]"><span class="text-[#263E34]">CIS</span> is taken from the labour part of your invoice only, not materials or VAT. It isn’t lost: it’s an advance on your tax and National Insurance, and the contractor must give you a monthly statement of what they deducted. Keep those for your Self Assessment.</p>
           <p class="text-[15px] leading-relaxed text-[#263E34]"><span class="text-[#263E34]">The reverse charge</span> means you don’t add VAT to the invoice; the contractor pays it to HMRC instead. Your invoice must say so. You still report the sale on your VAT return. If you’re unsure whether it applies, ask the contractor to confirm in writing whether they’re the end user.</p>
-          <p class="text-sm text-[#5E6A5B] sm:col-span-2">A guide based on HMRC’s published rules, not tax advice. For your own situation, check with HMRC or an accountant.</p>
+          <p class="text-sm text-[#4E5B4C] sm:col-span-2">A guide based on HMRC’s published rules, not tax advice. For your own situation, check with HMRC or an accountant.</p>
         </section>
         <section aria-labelledby="cis-hobwell" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>

@@ -91,11 +91,11 @@ function priceTable(guide: Guide) {
           <h2 id="prices-title" class="text-lg font-normal tracking-tight">Typical UK prices at a glance</h2>
           <table class="mt-3 w-full text-left text-[15px]">
             <caption class="sr-only">${escapeHtml(guide.data.title)}: typical prices</caption>
-            <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="py-2.5 pr-4 font-normal">Job</th><th scope="col" class="py-2.5 text-right font-normal">Typical price</th></tr></thead>
-            <tbody>${rows.map(r => `<tr class="border-b border-[#DDE2D5] last:border-0"><td class="py-3 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3 text-right tabular-nums text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#5E6A5B]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
+            <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#4E5B4C]"><th scope="col" class="py-2.5 pr-4 font-normal">Job</th><th scope="col" class="py-2.5 text-right font-normal">Typical price</th></tr></thead>
+            <tbody>${rows.map(r => `<tr class="border-b border-[#DDE2D5] last:border-0"><td class="py-3 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3 text-right tabular-nums text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#4E5B4C]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
           </table>
-          ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#5E6A5B]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
-          <p class="mt-2 text-xs text-[#5E6A5B]">Prices checked ${escapeHtml(formatDate(guide.data.reviewed))}. Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
+          ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
+          <p class="mt-2 text-xs text-[#4E5B4C]">Prices checked ${escapeHtml(formatDate(guide.data.reviewed))}. Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
         </section>`
 }
 
@@ -105,7 +105,7 @@ function quoteBox(guide: Guide) {
   return `
         <section aria-labelledby="quotes-title" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6">
           <h2 id="quotes-title" class="text-lg font-normal tracking-tight text-balance">Get up to 3 free quotes from ${escapeHtml(who)}</h2>
-          <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-[#5E6A5B]">Every professional’s ID and insurance is checked before they see your brief. Free to post, no account needed to start, and nothing is booked until you choose.</p>
+          <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-[#4E5B4C]">Every professional’s ID and insurance is checked before they see your brief. Free to post, no account needed to start, and nothing is booked until you choose.</p>
           ${briefForm({ postcode: 'HP13', area: '' }, brief)}
         </section>`
 }
@@ -122,7 +122,7 @@ function regsCallout(guide: Guide) {
         <a href="${regsCheckerHref(job ?? undefined)}" class="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-4 transition hover:border-[#929E73]">
           <span class="flex items-start gap-3">
             <i data-lucide="clipboard-check" class="mt-0.5 shrink-0 text-[#244B3D]" style="width:18px;height:18px"></i>
-            <span><span class="block text-[15px] text-[#263E34]">Does this job need Building Regulations approval?</span><span class="block text-sm text-[#5E6A5B]">Check in under a minute, and see who must or should do the work.</span></span>
+            <span><span class="block text-[15px] text-[#263E34]">Does this job need Building Regulations approval?</span><span class="block text-sm text-[#4E5B4C]">Check in under a minute, and see who must or should do the work.</span></span>
           </span>
           <i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5 group-hover:text-[#244B3D]" style="width:16px;height:16px"></i>
         </a>`
@@ -131,7 +131,7 @@ function regsCallout(guide: Guide) {
 function faqSection(guide: Guide) {
   if (!guide.data.faqs.length) return ''
   const items = guide.data.faqs
-    .map(f => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(f.question)}<i data-lucide="plus" class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none" style="width:16px;height:16px"></i></summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(f.answer)}</p></details>`)
+    .map(f => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(f.question)}<i data-lucide="plus" class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none" style="width:16px;height:16px"></i></summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(f.answer)}</p></details>`)
     .join('')
   return `
         <section aria-labelledby="faq-title" class="mt-12">
@@ -150,8 +150,8 @@ function related(guide: Guide, all: Guide[]) {
   if (!others.length) return ''
   return `
       <nav aria-labelledby="related-title" class="mt-12 border-t border-[#DDE2D5] py-8">
-        <h2 id="related-title" class="text-sm text-[#5E6A5B]">More guides</h2>
-        <ul class="mt-4 grid gap-4 sm:grid-cols-2">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-xs uppercase tracking-widest text-[#5E6A5B]">${KIND_LABEL[g.data.kind]}</span><span class="mt-2 text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(g.data.title)}</span></a></li>`).join('')}</ul>
+        <h2 id="related-title" class="text-sm text-[#4E5B4C]">More guides</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-xs uppercase tracking-widest text-[#4E5B4C]">${KIND_LABEL[g.data.kind]}</span><span class="mt-2 text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(g.data.title)}</span></a></li>`).join('')}</ul>
       </nav>`
 }
 
@@ -170,9 +170,9 @@ export async function guidePage(slug: string, origin: string) {
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }, { name: d.title }])}
       <article class="grid pb-6 pt-2 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-x-14">
         <div class="min-w-0 max-w-2xl lg:col-start-1">
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
+          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
           <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(d.title)}</h1>
-          ${d.description ? `<p class="mt-4 text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">${escapeHtml(d.description)}</p>` : ''}
+          ${d.description ? `<p class="mt-4 text-pretty text-[17px] leading-relaxed text-[#4E5B4C]">${escapeHtml(d.description)}</p>` : ''}
           ${short ? `<p id="short-answer" class="mt-5 text-pretty text-[17px] leading-relaxed text-[#263E34]"><strong class="font-medium">Short answer:</strong> ${escapeHtml(short.answer)}</p>` : ''}
           ${priceTable(guide)}
         </div>
@@ -231,12 +231,12 @@ export async function guideListHtml() {
           <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 id="cost-guides-title" class="text-xl font-normal tracking-tight sm:text-2xl">UK cost guides</h2>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">What common jobs cost in 2026, what a fair quote includes, and quotes from checked local professionals.</p>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">What common jobs cost in 2026, what a fair quote includes, and quotes from checked local professionals.</p>
               <ul class="mt-4 border-b border-[#DDE2D5]">${list('cost-guide')}</ul>
             </div>
             <div>
               <h2 class="text-xl font-normal tracking-tight sm:text-2xl">Before you hire</h2>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Checklists for the days before you choose someone.</p>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">Checklists for the days before you choose someone.</p>
               <ul class="mt-4 border-b border-[#DDE2D5]">${list('checklist')}</ul>
             </div>
           </div>

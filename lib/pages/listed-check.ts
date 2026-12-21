@@ -10,10 +10,10 @@ export function listedCheckBody() {
   return `
         ${header('Free tool · England', 'Is my home listed or in a conservation area?', 'Enter your postcode to check the official registers for listed buildings, conservation areas and Article 4 areas, and see what each means for work on your home. Free, no account needed.')}
         <form id="heritage-form" class="grid gap-3 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] sm:items-end" novalidate>
-          <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Postcode<input id="heritage-postcode" name="postcode" required maxlength="9" autocomplete="postal-code" placeholder="SL7 1AU" class="${field} uppercase"></label>
-          <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">House number or name (optional)<input id="heritage-house" name="house" maxlength="60" autocomplete="address-line1" placeholder="13 or Rose Cottage" class="${field}"></label>
+          <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">Postcode<input id="heritage-postcode" name="postcode" required maxlength="9" autocomplete="postal-code" placeholder="SL7 1AU" class="${field} uppercase"></label>
+          <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">House number or name (optional)<input id="heritage-house" name="house" maxlength="60" autocomplete="address-line1" placeholder="13 or Rose Cottage" class="${field}"></label>
           <button type="submit" class="${button} justify-center">${icon('search', 16)}Check</button>
-          <p id="heritage-status" role="status" class="text-sm text-[#5E6A5B] sm:col-span-3"></p>
+          <p id="heritage-status" role="status" class="text-sm text-[#4E5B4C] sm:col-span-3"></p>
         </form>
 
         <section id="heritage-result" hidden="" aria-live="polite" aria-labelledby="heritage-title" class="flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
@@ -29,7 +29,7 @@ export function listedCheckBody() {
           </div>
         </section>
 
-        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
+        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
           <p><span class="text-[#263E34]">From the official registers, not legal advice.</span> Listed buildings come from Historic England’s National Heritage List; conservation and Article 4 areas from councils’ data on <a href="https://www.planning.data.gov.uk/" rel="noopener" class="${link}">planning.data.gov.uk</a>. Not every council has published its conservation areas yet, so if nothing shows, check your council’s website before you rely on it. A listing can also cover outbuildings and walls in the grounds. If in doubt, ask your council’s planning team before work starts.</p>
         </aside>
 
@@ -39,7 +39,7 @@ export function listedCheckBody() {
             const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
             const LINK = '${link}';
             const ext = (url, label) => url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="' + LINK + '">' + esc(label) + '<span class="sr-only"> (opens in a new tab)</span></a>' : '';
-            const row = (iconName, title, body, tone) => '<div class="flex items-start gap-3 py-4"><span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full ' + tone + '"><i data-lucide="' + iconName + '" style="width:16px;height:16px"></i></span><div class="flex flex-col gap-1"><p class="text-[15px] text-[#263E34]">' + title + '</p><p class="text-[15px] leading-relaxed text-[#5E6A5B]">' + body + '</p></div></div>';
+            const row = (iconName, title, body, tone) => '<div class="flex items-start gap-3 py-4"><span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full ' + tone + '"><i data-lucide="' + iconName + '" style="width:16px;height:16px"></i></span><div class="flex flex-col gap-1"><p class="text-[15px] text-[#263E34]">' + title + '</p><p class="text-[15px] leading-relaxed text-[#4E5B4C]">' + body + '</p></div></div>';
             const YES = 'bg-[#244B3D] text-[#FFFFFF]', NO = 'bg-[#F0F3E9] text-[#244B3D]', WARN = 'bg-[#FAF0DF] text-[#5C4A2E]';
             const NATIONS = {
               Wales: ['Cadw', 'https://cadw.gov.wales/advice-support/cof-cymru/search-cadw-records'],
@@ -81,7 +81,7 @@ export function listedCheckBody() {
                 $('heritage-rows').innerHTML = rows.join('');
 
                 const mine = d.listed.filter(b => matches(b.name, house));
-                const item = b => '<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 ' + (mine.includes(b) ? 'font-medium text-[#263E34]' : 'text-[#263E34]') + '"><span>' + esc(b.name) + (b.grade ? ' <span class="text-sm text-[#5E6A5B]">· Grade ' + esc(b.grade) + '</span>' : '') + '</span><span class="text-sm text-[#5E6A5B]">' + b.metres + 'm' + ext(b.url, 'Official entry') + '</span></li>';
+                const item = b => '<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 ' + (mine.includes(b) ? 'font-medium text-[#263E34]' : 'text-[#263E34]') + '"><span>' + esc(b.name) + (b.grade ? ' <span class="text-sm text-[#4E5B4C]">· Grade ' + esc(b.grade) + '</span>' : '') + '</span><span class="text-sm text-[#4E5B4C]">' + b.metres + 'm' + ext(b.url, 'Official entry') + '</span></li>';
                 let listedHtml = '';
                 if (mine.length) {
                   listedHtml += row('triangle-alert', 'Your home looks like it’s listed: ' + mine.map(b => esc(b.name) + (b.grade ? ' (Grade ' + esc(b.grade) + ')' : '')).join(', '), 'Check the official entry to be sure it’s your building. If it is, you need listed building consent from the council for most changes inside and out, including windows, doors, walls, roofs and removing original features. Doing listed work without consent is a criminal offence, and the owner can be made to undo it.', WARN);

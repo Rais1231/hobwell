@@ -285,19 +285,19 @@ export function buildingRegsBody() {
             <span class="flex flex-wrap gap-2"><span id="regs-badge" class="rounded-full px-3.5 py-1.5 text-sm"></span><span id="regs-planning-badge" hidden="" class="rounded-full bg-[#FAF0DF] px-3.5 py-1.5 text-sm text-[#5C4A2E]">Planning permission needed</span></span>
           </div>
           <dl class="flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]">
-            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#5E6A5B]">Building Regulations</dt><dd id="regs-regs" class="text-[15px] leading-relaxed text-[#263E34]"></dd></div>
-            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#5E6A5B]">Who should do it</dt><dd class="text-[15px] leading-relaxed text-[#263E34]"><span id="regs-legal" hidden="" class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1 text-xs text-[#5C4A2E]">${icon('scale', 14)}Legal requirement</span><span id="regs-who" class="block"></span></dd></div>
-            <div id="regs-planning-row" class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#5E6A5B]">Planning</dt><dd id="regs-planning" class="text-[15px] leading-relaxed text-[#263E34]"></dd></div>
+            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#4E5B4C]">Building Regulations</dt><dd id="regs-regs" class="text-[15px] leading-relaxed text-[#263E34]"></dd></div>
+            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#4E5B4C]">Who should do it</dt><dd class="text-[15px] leading-relaxed text-[#263E34]"><span id="regs-legal" hidden="" class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1 text-xs text-[#5C4A2E]">${icon('scale', 14)}Legal requirement</span><span id="regs-who" class="block"></span></dd></div>
+            <div id="regs-planning-row" class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#4E5B4C]">Planning</dt><dd id="regs-planning" class="text-[15px] leading-relaxed text-[#263E34]"></dd></div>
           </dl>
           <p id="regs-listed-note" hidden="" class="flex items-start gap-2.5 rounded-xl bg-[#FAF0DF] p-4 text-[15px] leading-relaxed text-[#5C4A2E]">${icon('landmark', 18, 'mt-0.5')}<span></span></p>
           <div class="flex flex-wrap items-center gap-3">
             <button id="regs-post" type="button" class="${button}">Post this job free${icon('arrow-right', 16)}</button>
             <button id="regs-reset" type="button" class="${quiet}">Check another job</button>
           </div>
-          <p class="text-sm leading-relaxed text-[#5E6A5B]">Your job goes to up to three nearby professionals whose ID and insurance we’ve checked, plus registrations like Gas Safe where the work needs them. Free to post, nothing booked until you choose.</p>
+          <p class="text-sm leading-relaxed text-[#4E5B4C]">Your job goes to up to three nearby professionals whose ID and insurance we’ve checked, plus registrations like Gas Safe where the work needs them. Free to post, nothing booked until you choose.</p>
         </section>
 
-        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
+        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
           <p><span class="text-[#263E34]">Guidance for England, not legal advice.</span> Wales is similar but differs for some electrical and energy work. Scotland needs a building warrant for most of this work, and Northern Ireland has its own rules. If you’re unsure, ask your council’s building control team before work starts: going ahead without approval can mean putting the work right later, and problems when you sell. The <a href="https://www.planningportal.co.uk/" rel="noopener" class="${link}">Planning Portal</a> has more detail on planning permission.</p>
         </aside>
 

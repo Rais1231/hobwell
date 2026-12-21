@@ -20,7 +20,7 @@ export async function GET(req: Request) {
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FAF9F6', padding: '48px 60px', color: '#263E34' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: 36, letterSpacing: -1 }}>hobwell.</div>
-          <div style={{ fontSize: 24, color: '#5E6A5B' }}>{c?.area ? `UK price & risk check · ${c.area}` : 'UK price & risk check'}</div>
+          <div style={{ fontSize: 24, color: '#4E5B4C' }}>{c?.area ? `UK price & risk check · ${c.area}` : 'UK price & risk check'}</div>
         </div>
         {c ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, background: tone.bg, color: tone.fg, borderRadius: 28, padding: '36px 44px' }}>
@@ -32,10 +32,10 @@ export async function GET(req: Request) {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ fontSize: 80, letterSpacing: -2, lineHeight: 1.05 }}>Is this quote fair?</div>
-            <div style={{ fontSize: 32, color: '#5E6A5B' }}>Compare any quote with typical UK prices. Free.</div>
+            <div style={{ fontSize: 32, color: '#4E5B4C' }}>Compare any quote with typical UK prices. Free.</div>
           </div>
         )}
-        <div style={{ fontSize: 24, color: '#5E6A5B' }}>Check your quote free at hobwell.co.uk/quote-check</div>
+        <div style={{ fontSize: 24, color: '#4E5B4C' }}>Check your quote free at hobwell.co.uk/quote-check</div>
       </div>
     ),
     SIZE,

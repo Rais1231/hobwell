@@ -40,10 +40,10 @@ const TOOLS = [
 ]
 
 export function joinBody(qr: string) {
-  const steps = STEPS.map(([t, d], i) => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm text-[#FFFFFF]">${i + 1}</span><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#5E6A5B]">${escapeHtml(d)}</span></li>`).join('')
+  const steps = STEPS.map(([t, d], i) => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm text-[#FFFFFF]">${i + 1}</span><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d)}</span></li>`).join('')
   const fees = FEES.map(([label, pence]) => `<tr class="border-t border-[#DDE2D5] first:border-t-0"><td class="px-4 py-2.5 text-[15px]">${label}</td><td class="px-4 py-2.5 text-right text-[15px] tabular-nums text-[#244B3D]">${pounds(pence)}</td></tr>`).join('')
   const nots = NOTS.map(n => `<li class="flex items-start gap-3 text-[15px] leading-relaxed">${icon('x', 16, 'mt-1 text-[#929E73]')}<span>${escapeHtml(n)}</span></li>`).join('')
-  const tools = TOOLS.map(([t, d, href]) => `<li><a href="${href}" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#5E6A5B]">${escapeHtml(d)}</span></a></li>`).join('')
+  const tools = TOOLS.map(([t, d, href]) => `<li><a href="${href}" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d)}</span></a></li>`).join('')
   return `
       <div class="flex flex-col gap-10 py-10">
         ${header('For tradespeople in and around High Wycombe', 'Win local work on your record, not your ad spend.', 'Homeowners send Hobwell a clear brief. Only businesses whose ID and insurance we’ve checked can quote. You pay nothing to join, nothing per lead, and nothing at all unless a customer picks you.')}
@@ -84,7 +84,7 @@ export function joinBody(qr: string) {
             <a href="${SIGN_UP}" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-3 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Join Hobwell${icon('arrow-right', 16)}</a>
           </div>
         </section>
-        <p class="text-sm text-[#5E6A5B]">Sharing this with someone? Send them <a href="/join" class="${link}">hobwell.co.uk/join</a>, or print the <a href="/join/flyer" class="${link}">A4 flyer</a>.</p>
+        <p class="text-sm text-[#4E5B4C]">Sharing this with someone? Send them <a href="/join" class="${link}">hobwell.co.uk/join</a>, or print the <a href="/join/flyer" class="${link}">A4 flyer</a>.</p>
       </div>`
 }
 
@@ -106,7 +106,7 @@ export function flyerHtml(qr: string, origin: string) {
 <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
 <style>
-  :root { --green: #244B3D; --green-deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #5E6A5B; --line: #DDE2D5; }
+  :root { --green: #244B3D; --green-deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #4E5B4C; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
   .sheet { background: var(--paper); max-width: 210mm; margin: 0 auto; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); display: flex; flex-direction: column; }

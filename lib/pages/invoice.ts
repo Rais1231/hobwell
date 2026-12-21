@@ -26,17 +26,17 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
   const template = await loadTemplate('town')
   const t = totals(inv)
   const row = (label: string, value: string, strong = false) =>
-    `<div class="flex items-baseline justify-between gap-4 py-2 ${strong ? 'text-[#263E34]' : 'text-[#5E6A5B]'}"><dt>${label}</dt><dd class="tabular-nums ${strong ? 'text-lg' : ''}">${value}</dd></div>`
+    `<div class="flex items-baseline justify-between gap-4 py-2 ${strong ? 'text-[#263E34]' : 'text-[#4E5B4C]'}"><dt>${label}</dt><dd class="tabular-nums ${strong ? 'text-lg' : ''}">${value}</dd></div>`
   const money = [
     t.vat ? row('Price before VAT', pounds(t.net)) + row('VAT at 20%', pounds(t.vat)) : '',
     row(t.vat ? 'Total including VAT' : 'Total', pounds(t.gross), !t.deposit),
     t.deposit ? row('Deposit already paid', `−${pounds(t.deposit)}`) + row(inv.status === 'paid' ? 'Balance paid' : 'Left to pay', pounds(t.due), true) : '',
   ].join('')
   const billedTo = inv.customerName || inv.customerAddress
-    ? `<div><h2 class="text-xs uppercase tracking-widest text-[#5E6A5B]">Billed to</h2><p class="mt-2 text-[15px] leading-relaxed text-[#263E34]">${inv.customerName ? `${escapeHtml(inv.customerName)}<br>` : ''}${lines(inv.customerAddress)}</p></div>`
+    ? `<div><h2 class="text-xs uppercase tracking-widest text-[#4E5B4C]">Billed to</h2><p class="mt-2 text-[15px] leading-relaxed text-[#263E34]">${inv.customerName ? `${escapeHtml(inv.customerName)}<br>` : ''}${lines(inv.customerAddress)}</p></div>`
     : ''
   const payment = inv.status === 'issued' && inv.paymentDetails
-    ? `<section aria-labelledby="pay-title" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><h2 id="pay-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('landmark', 18, 'text-[#244B3D]')}How to pay</h2><p class="mt-3 text-[15px] leading-relaxed text-[#263E34]">${lines(inv.paymentDetails)}</p><p class="mt-3 text-sm text-[#5E6A5B]">Use <strong class="font-medium text-[#263E34]">${escapeHtml(inv.number)}</strong> as the payment reference.</p></section>`
+    ? `<section aria-labelledby="pay-title" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><h2 id="pay-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('landmark', 18, 'text-[#244B3D]')}How to pay</h2><p class="mt-3 text-[15px] leading-relaxed text-[#263E34]">${lines(inv.paymentDetails)}</p><p class="mt-3 text-sm text-[#4E5B4C]">Use <strong class="font-medium text-[#263E34]">${escapeHtml(inv.number)}</strong> as the payment reference.</p></section>`
     : ''
 
   const body = `
@@ -50,13 +50,13 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
       <article id="invoice" aria-labelledby="invoice-title" class="mx-auto flex max-w-3xl flex-col gap-7 py-10">
         <div class="flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${inv.status === 'paid' ? 'Receipt' : 'Invoice'} ${escapeHtml(inv.number)}</p>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${inv.status === 'paid' ? 'Receipt' : 'Invoice'} ${escapeHtml(inv.number)}</p>
             <h1 id="invoice-title" class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(inv.businessName)}</h1>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">${lines(inv.businessAddress)}${inv.vatNumber ? `<br>VAT number ${escapeHtml(inv.vatNumber)}` : ''}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">${lines(inv.businessAddress)}${inv.vatNumber ? `<br>VAT number ${escapeHtml(inv.vatNumber)}` : ''}</p>
           </div>
           <dl class="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-sm">
-            <dt class="text-[#5E6A5B]">Issued</dt><dd class="text-[#263E34]">${escapeHtml(longDate(inv.issuedOn))}</dd>
-            <dt class="text-[#5E6A5B]">Due</dt><dd class="text-[#263E34]">${inv.dueOn <= inv.issuedOn ? 'On receipt' : escapeHtml(longDate(inv.dueOn))}</dd>
+            <dt class="text-[#4E5B4C]">Issued</dt><dd class="text-[#263E34]">${escapeHtml(longDate(inv.issuedOn))}</dd>
+            <dt class="text-[#4E5B4C]">Due</dt><dd class="text-[#263E34]">${inv.dueOn <= inv.issuedOn ? 'On receipt' : escapeHtml(longDate(inv.dueOn))}</dd>
           </dl>
         </div>
         ${banner(inv, t.due)}
@@ -65,14 +65,14 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
           <h2 id="job-title" class="text-lg font-normal tracking-tight">${escapeHtml(inv.title)}</h2>
           ${inv.details ? `<p class="whitespace-pre-line text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(inv.details)}</p>` : ''}
           <dl class="mt-3 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]">${money}</dl>
-          ${!t.vat ? `<p class="text-xs text-[#5E6A5B]">No VAT charged.</p>` : ''}
+          ${!t.vat ? `<p class="text-xs text-[#4E5B4C]">No VAT charged.</p>` : ''}
         </section>
         ${payment}
         <div data-no-print class="flex flex-wrap gap-3">
           <button type="button" onclick="window.print()" class="${quiet}">${icon('printer', 16)}Print or save as PDF</button>
           <a href="/q/${encodeURIComponent(inv.quoteId)}" class="${quiet}">${icon('file-text', 16)}See the original quote</a>
         </div>
-        <p class="text-xs leading-relaxed text-[#5E6A5B]">Made with Hobwell’s free invoicing for local trades. Hobwell doesn’t take payment for this job and isn’t a party to it: you pay ${escapeHtml(inv.businessName)} directly. <a href="/privacy#quote-links" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Privacy</a></p>
+        <p class="text-xs leading-relaxed text-[#4E5B4C]">Made with Hobwell’s free invoicing for local trades. Hobwell doesn’t take payment for this job and isn’t a party to it: you pay ${escapeHtml(inv.businessName)} directly. <a href="/privacy#quote-links" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Privacy</a></p>
       </article>`
 
   return renderPage(
