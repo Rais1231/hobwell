@@ -7,11 +7,11 @@ import { type QuoteCheck, type QuoteJob, resultQuery } from '@/lib/quote-check'
 
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
 const money = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
-const field = 'mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
-const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
+const field = 'mt-1.5 w-full rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#E9A23B] focus:ring-4 focus:ring-[#EADFC6]/60'
+const link = 'text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4'
 const TONE: Record<QuoteCheck['tone'], string> = {
-  fair: 'bg-[#244B3D] text-[#EEF1DF]',
-  good: 'bg-[#244B3D] text-[#EEF1DF]',
+  fair: 'bg-[#1E4A3E] text-[#FBF1DE]',
+  good: 'bg-[#1E4A3E] text-[#FBF1DE]',
   high: 'bg-[#7A2E22] text-[#FFFFFF]',
   low: 'bg-[#FAF0DF] text-[#5C4A2E]',
 }
@@ -19,17 +19,17 @@ const TONE: Record<QuoteCheck['tone'], string> = {
 function form(jobs: QuoteJob[], c: QuoteCheck | null) {
   const options = jobs.map(j => `<option value="${escapeHtml(j.slug)}"${c?.job.slug === j.slug ? ' selected' : ''}>${escapeHtml(j.name)}</option>`).join('')
   return `
-        <form action="/quote-check" method="get" class="grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-6">
-          <div><label for="qc-job" class="text-sm text-[#5E6A5B]">The job</label><select id="qc-job" name="job" class="${field}">${options}</select></div>
-          <div><label for="qc-price" class="text-sm text-[#5E6A5B]">They quoted (£)</label><input id="qc-price" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${c ? c.price : ''}" class="${field} tabular-nums"></div>
-          <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check it</button>
+        <form action="/quote-check" method="get" class="grid gap-4 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-6">
+          <div><label for="qc-job" class="text-sm text-[#3F5C53]">The job</label><select id="qc-job" name="job" class="${field}">${options}</select></div>
+          <div><label for="qc-price" class="text-sm text-[#3F5C53]">They quoted (£)</label><input id="qc-price" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${c ? c.price : ''}" class="${field} tabular-nums"></div>
+          <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#1E4A3E] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#16302A]">Check it</button>
           <div class="flex flex-wrap gap-x-6 gap-y-2 sm:col-span-3">
-            <label class="flex items-center gap-2 text-sm text-[#5E6A5B]"><input type="checkbox" name="london" value="1"${c?.london ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]">I’m in or near London</label>
-            <label class="flex items-center gap-2 text-sm text-[#5E6A5B]"><input type="checkbox" name="urgent" value="1"${c?.urgent ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]">Emergency, evening or weekend visit</label>
+            <label class="flex items-center gap-2 text-sm text-[#3F5C53]"><input type="checkbox" name="london" value="1"${c?.london ? ' checked' : ''} class="h-4 w-4 accent-[#1E4A3E]">I’m in or near London</label>
+            <label class="flex items-center gap-2 text-sm text-[#3F5C53]"><input type="checkbox" name="urgent" value="1"${c?.urgent ? ' checked' : ''} class="h-4 w-4 accent-[#1E4A3E]">Emergency, evening or weekend visit</label>
           </div>
-          <div class="grid gap-4 border-t border-[#DDE2D5] pt-4 sm:col-span-3 sm:grid-cols-2">
-            <div><label for="qc-area" class="text-sm text-[#5E6A5B]">Your postcode district (optional)</label><input id="qc-area" name="area" type="text" maxlength="5" placeholder="HP13" autocomplete="off" value="${escapeHtml(c?.area ?? '')}" aria-describedby="qc-area-help" class="${field} uppercase"><p id="qc-area-help" class="mt-1.5 text-xs text-[#5E6A5B]">The first part only, like HP13. Shown on your card.</p></div>
-            <div><label for="qc-company" class="text-sm text-[#5E6A5B]">Their company number (optional)</label><input id="qc-company" name="company" type="text" maxlength="10" placeholder="12345678" autocomplete="off" aria-describedby="qc-company-help" class="${field} uppercase"><p id="qc-company-help" class="mt-1.5 text-xs text-[#5E6A5B]">From the quote or invoice. We check its status on Companies House; your card shows the facts, never the name or number.</p></div>
+          <div class="grid gap-4 border-t border-[#EADFC6] pt-4 sm:col-span-3 sm:grid-cols-2">
+            <div><label for="qc-area" class="text-sm text-[#3F5C53]">Your postcode district (optional)</label><input id="qc-area" name="area" type="text" maxlength="5" placeholder="HP13" autocomplete="off" value="${escapeHtml(c?.area ?? '')}" aria-describedby="qc-area-help" class="${field} uppercase"><p id="qc-area-help" class="mt-1.5 text-xs text-[#3F5C53]">The first part only, like HP13. Shown on your card.</p></div>
+            <div><label for="qc-company" class="text-sm text-[#3F5C53]">Their company number (optional)</label><input id="qc-company" name="company" type="text" maxlength="10" placeholder="12345678" autocomplete="off" aria-describedby="qc-company-help" class="${field} uppercase"><p id="qc-company-help" class="mt-1.5 text-xs text-[#3F5C53]">From the quote or invoice. We check its status on Companies House; your card shows the facts, never the name or number.</p></div>
           </div>
         </form>`
 }
@@ -43,38 +43,38 @@ function result(c: QuoteCheck, origin: string) {
         <section aria-labelledby="qc-result" class="flex flex-col gap-6">
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
             <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
-            <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>
+            <h2 id="qc-result" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(c.headline)}</h2>
             <p class="mt-3 text-lg tabular-nums">Typical UK range ${money(c.low)}–${money(c.high)}${c.gap ? ` · ${escapeHtml(c.gap)}` : ''}</p>
             ${c.company ? `<p class="mt-3 flex items-start gap-2 text-[15px]">${icon(c.company.active ? 'building-2' : 'triangle-alert', 16, 'mt-1')}<span>Company: ${escapeHtml(c.company.label)}</span></p>` : ''}
             <p class="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">${escapeHtml(c.detail)}</p>
             ${c.job.source ? `<p class="mt-4 text-sm opacity-80">Range from <a href="${escapeHtml(c.job.source)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit including labour.</p>` : ''}
           </div>
-          <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+          <div class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">Share this check</h3>
-            <p class="text-sm text-[#5E6A5B]">Your card shows the job, price, range${c.area ? ', your district' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted, and nothing is saved.</p>
-            <img src="${escapeHtml(imageUrl)}" alt="Your shareable verdict card: ${escapeHtml(c.headline)}, typical UK range ${money(c.low)} to ${money(c.high)}." width="1200" height="630" loading="lazy" class="h-auto w-full max-w-xl rounded-xl border border-[#DDE2D5]">
+            <p class="text-sm text-[#3F5C53]">Your card shows the job, price, range${c.area ? ', your district' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted, and nothing is saved.</p>
+            <img src="${escapeHtml(imageUrl)}" alt="Your shareable verdict card: ${escapeHtml(c.headline)}, typical UK range ${money(c.low)} to ${money(c.high)}." width="1200" height="630" loading="lazy" class="h-auto w-full max-w-xl rounded-xl border border-[#EADFC6]">
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="qc-share-image" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">${icon('image', 16)}Share anonymous verdict</button>
-              <p id="qc-share-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+              <button type="button" id="qc-share-image" class="inline-flex items-center gap-2 rounded-full bg-[#1E4A3E] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#16302A] disabled:opacity-60">${icon('image', 16)}Share anonymous verdict</button>
+              <p id="qc-share-status" role="status" class="text-sm text-[#3F5C53]"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <input type="text" readonly value="${escapeHtml(url)}" aria-label="Link to this quote check" class="min-w-0 flex-1 basis-full rounded-xl sm:basis-0 border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm outline-none focus:border-[#929E73]">
-              <button type="button" id="qc-copy" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${icon('copy', 16)}Copy link</button>
-              <a href="https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">${icon('message-circle', 16)}WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
-              <button type="button" id="qc-share" hidden class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${icon('share-2', 16)}More</button>
+              <input type="text" readonly value="${escapeHtml(url)}" aria-label="Link to this quote check" class="min-w-0 flex-1 basis-full rounded-xl sm:basis-0 border border-[#EADFC6] bg-[#FFF9EE] px-3 py-2 text-sm outline-none focus:border-[#E9A23B]">
+              <button type="button" id="qc-copy" class="inline-flex items-center gap-2 rounded-full border border-[#EADFC6] px-4 py-2.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">${icon('copy', 16)}Copy link</button>
+              <a href="https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#1E4A3E] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#16302A]">${icon('message-circle', 16)}WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+              <button type="button" id="qc-share" hidden class="inline-flex items-center gap-2 rounded-full border border-[#EADFC6] px-4 py-2.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">${icon('share-2', 16)}More</button>
             </div>
             <script id="qc-data" type="application/json">${safeJson({ url, text: shareText, image: imageUrl })}</script>
           </div>
           <div class="grid gap-6 lg:grid-cols-2">
-            <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <div class="rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
               <h3 class="text-lg font-normal tracking-tight">Questions worth asking</h3>
-              <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${c.questions.map(q => `<li class="flex items-start gap-3">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span>${escapeHtml(q)}</span></li>`).join('')}</ul>
+              <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${c.questions.map(q => `<li class="flex items-start gap-3">${icon('check', 16, 'mt-1 text-[#1E4A3E]')}<span>${escapeHtml(q)}</span></li>`).join('')}</ul>
             </div>
-            <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6">
+            <div class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6">
               <h3 class="text-lg font-normal tracking-tight">Want something to compare it with?</h3>
-              <p class="text-[15px] leading-relaxed text-[#263E34]">Get up to three blind quotes from local professionals whose ID and insurance Hobwell has checked. Free.</p>
-              <a href="/brief" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get 3 blind quotes${icon('arrow-right', 16)}</a>
-              <p class="text-sm text-[#5E6A5B]">Quoted by a limited company? <a href="/check" class="${link}">Check it on Companies House</a>.</p>
+              <p class="text-[15px] leading-relaxed text-[#1E4A3E]">Get up to three blind quotes from local professionals whose ID and insurance Hobwell has checked. Free.</p>
+              <a href="/brief" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#1E4A3E] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#16302A]">Get 3 blind quotes${icon('arrow-right', 16)}</a>
+              <p class="text-sm text-[#3F5C53]">Quoted by a limited company? <a href="/check" class="${link}">Check it on Companies House</a>.</p>
             </div>
           </div>
         </section>
@@ -131,14 +131,14 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
   const body = `
       <div class="flex flex-col gap-8 py-10">
         <div>
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Free quote check</p>
-          <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Is this quote fair?</h1>
-          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
+          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Free quote check</p>
+          <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">Is this quote fair?</h1>
+          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
         </div>
         ${form(jobs, c)}
         ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}
         ${c ? result(c, origin) : ''}
-        <p class="text-sm text-[#5E6A5B]">Want to compare two quotes or copy a polite message to send? <a href="/tools#tool-quote" class="${link}">Use the full quote tool</a>.</p>
+        <p class="text-sm text-[#3F5C53]">Want to compare two quotes or copy a polite message to send? <a href="/tools#tool-quote" class="${link}">Use the full quote tool</a>.</p>
       </div>`
 
   const query = c ? `?${resultQuery(c)}` : ''

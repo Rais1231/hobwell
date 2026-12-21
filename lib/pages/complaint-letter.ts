@@ -7,16 +7,16 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 // reasonable time, s55 repeat performance, s56 price reduction) and the Consumer Contracts Regulations 2013
 // (14-day cancellation). Not legal advice; the page says so and links Citizens Advice.
 
-const field = 'w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-3 text-[15px] outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
+const field = 'w-full rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3.5 py-3 text-[15px] outline-none focus:border-[#E9A23B] focus:ring-4 focus:ring-[#EADFC6]/60'
 const choice = (value: string, label: string, checked = false) =>
-  `<label class="flex min-h-11 cursor-pointer items-center rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 text-sm text-[#263E34] transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#244B3D] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]"><input type="radio" name="cl-type" value="${value}" class="sr-only"${checked ? ' checked' : ''}>${label}</label>`
+  `<label class="flex min-h-11 cursor-pointer items-center rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-4 py-2.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] has-[:checked]:border-[#1E4A3E] has-[:checked]:bg-[#1E4A3E] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#EADFC6]"><input type="radio" name="cl-type" value="${value}" class="sr-only"${checked ? ' checked' : ''}>${label}</label>`
 
 export function complaintLetterBody() {
   return `
         ${header('Free tool · when a job goes wrong', 'Complaint letter to a builder or tradesperson', 'Answer a few questions and get a firm, clear letter that sets out your rights and what you want done, with a deadline. Free, and nothing you type is stored.')}
         <form id="cl-form" class="flex flex-col gap-6" novalidate>
           <fieldset class="flex flex-col gap-3">
-            <legend class="text-sm text-[#5E6A5B]">What’s the problem?</legend>
+            <legend class="text-sm text-[#3F5C53]">What’s the problem?</legend>
             <div class="grid gap-2 sm:grid-cols-2">
               ${choice('poor', 'The work is poor or faulty', true)}
               ${choice('unfinished', 'The work isn’t finished, or is very late')}
@@ -27,52 +27,52 @@ export function complaintLetterBody() {
             </div>
           </fieldset>
           <div class="grid gap-4 sm:grid-cols-2">
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]"><span id="cl-you-label">Your name</span><input id="cl-you" autocomplete="name" maxlength="100" class="${field}"></label>
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]"><span id="cl-them-label">The business you used</span><input id="cl-them" maxlength="120" class="${field}"></label>
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B] sm:col-span-2">The job, in a few words<input id="cl-job" maxlength="200" placeholder="e.g. fitting a new bathroom" class="${field}"></label>
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]"><span id="cl-date-label">When it was agreed</span><input id="cl-date" type="date" class="${field}"></label>
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]"><span id="cl-amount-label">How much you’ve paid (£)</span><input id="cl-amount" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
-            <label data-for="poor unfinished price" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B] sm:col-span-2">What’s wrong, briefly<textarea id="cl-what" rows="3" maxlength="1200" placeholder="e.g. the shower leaks into the kitchen ceiling, and the tiles are uneven" class="${field}"></textarea></label>
-            <label data-for="poor" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">What you want
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53]"><span id="cl-you-label">Your name</span><input id="cl-you" autocomplete="name" maxlength="100" class="${field}"></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53]"><span id="cl-them-label">The business you used</span><input id="cl-them" maxlength="120" class="${field}"></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53] sm:col-span-2">The job, in a few words<input id="cl-job" maxlength="200" placeholder="e.g. fitting a new bathroom" class="${field}"></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53]"><span id="cl-date-label">When it was agreed</span><input id="cl-date" type="date" class="${field}"></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53]"><span id="cl-amount-label">How much you’ve paid (£)</span><input id="cl-amount" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
+            <label data-for="poor unfinished price" class="flex flex-col gap-1.5 text-sm text-[#3F5C53] sm:col-span-2">What’s wrong, briefly<textarea id="cl-what" rows="3" maxlength="1200" placeholder="e.g. the shower leaks into the kitchen ceiling, and the tiles are uneven" class="${field}"></textarea></label>
+            <label data-for="poor" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">What you want
               <select id="cl-want" class="${field}"><option value="fix">Put it right at no extra cost</option><option value="reduce">A reduction in the price</option></select>
             </label>
-            <label data-for="price" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">The bill (£)<input id="cl-bill" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
-            <label data-for="price" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">What you expected to pay (£)<input id="cl-expected" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
-            <label data-for="invoice" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Invoice number<input id="cl-invoice" maxlength="40" class="${field}"></label>
-            <label data-for="invoice" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Invoice amount (£)<input id="cl-invoice-amount" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
-            <label data-for="invoice" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Payment was due on<input id="cl-due" type="date" class="${field}"></label>
-            <label data-for="deposit poor unfinished price" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">How you paid
+            <label data-for="price" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">The bill (£)<input id="cl-bill" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
+            <label data-for="price" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">What you expected to pay (£)<input id="cl-expected" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
+            <label data-for="invoice" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">Invoice number<input id="cl-invoice" maxlength="40" class="${field}"></label>
+            <label data-for="invoice" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">Invoice amount (£)<input id="cl-invoice-amount" type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label>
+            <label data-for="invoice" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">Payment was due on<input id="cl-due" type="date" class="${field}"></label>
+            <label data-for="deposit poor unfinished price" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">How you paid
               <select id="cl-method" class="${field}"><option value="transfer">Bank transfer or cash</option><option value="credit">Credit card</option><option value="debit">Debit card</option></select>
             </label>
-            <label data-for="poor unfinished price deposit invoice" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Deadline for a reply
+            <label data-for="poor unfinished price deposit invoice" class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">Deadline for a reply
               <select id="cl-days" class="${field}"><option value="14" selected>14 days</option><option value="7">7 days</option><option value="21">21 days</option><option value="28">28 days</option></select>
             </label>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="${button}">${icon('file-pen-line', 16)}Write my letter</button>
-            <p id="cl-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+            <p id="cl-status" role="status" class="text-sm text-[#3F5C53]"></p>
           </div>
         </form>
 
-        <section id="cl-result" hidden="" aria-live="polite" aria-labelledby="cl-result-title" class="flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
-          <h2 id="cl-result-title" class="text-xl font-normal tracking-tight">Your letter</h2>
+        <section id="cl-result" hidden="" aria-live="polite" aria-labelledby="cl-result-title" class="flex flex-col gap-5 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-7">
+          <h2 id="cl-result-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]">Your letter</h2>
           <label for="cl-letter" class="sr-only">Your letter, ready to copy</label>
-          <textarea id="cl-letter" rows="18" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-3 text-[15px] leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
-          <p class="text-sm text-[#5E6A5B]">Edit anything above, then copy it into an email or print and post it. Keep a copy, and send it to the address on their quote or invoice.</p>
+          <textarea id="cl-letter" rows="18" class="w-full rounded-xl border border-[#EADFC6] bg-[#FFF9EE] px-4 py-3 text-[15px] leading-relaxed text-[#1E4A3E] outline-none focus:border-[#E9A23B]"></textarea>
+          <p class="text-sm text-[#3F5C53]">Edit anything above, then copy it into an email or print and post it. Keep a copy, and send it to the address on their quote or invoice.</p>
           <div class="flex flex-wrap gap-3">
             <button type="button" id="cl-copy" class="${button}">${icon('copy', 16)}Copy letter</button>
             <button type="button" id="cl-download" class="${quiet}">${icon('download', 16)}Download</button>
           </div>
-          <div class="flex flex-col gap-2 border-t border-[#DDE2D5] pt-4">
+          <div class="flex flex-col gap-2 border-t border-[#EADFC6] pt-4">
             <h3 class="text-base font-normal tracking-tight">If they don’t reply in time</h3>
-            <ul id="cl-next" class="flex flex-col gap-2 text-[15px] leading-relaxed text-[#263E34]"></ul>
+            <ul id="cl-next" class="flex flex-col gap-2 text-[15px] leading-relaxed text-[#1E4A3E]"></ul>
           </div>
         </section>
 
-        <aside class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
-          <p><span class="text-[#263E34]">Your rights, briefly.</span> Under the Consumer Rights Act 2015, a business must do the work with reasonable care and skill, in a reasonable time if no date was agreed, and for a reasonable price if no price was agreed. If the work isn’t up to standard you can ask them to put it right, at their cost and within a reasonable time, and if they can’t or won’t, ask for a price reduction. If you agreed the job at home rather than at their premises, you usually have 14 days to cancel.</p>
+        <aside class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#3F5C53] sm:p-6">
+          <p><span class="text-[#1E4A3E]">Your rights, briefly.</span> Under the Consumer Rights Act 2015, a business must do the work with reasonable care and skill, in a reasonable time if no date was agreed, and for a reasonable price if no price was agreed. If the work isn’t up to standard you can ask them to put it right, at their cost and within a reasonable time, and if they can’t or won’t, ask for a price reduction. If you agreed the job at home rather than at their premises, you usually have 14 days to cancel.</p>
           <p>These rights are for customers who aren’t businesses, in England, Wales and Scotland (Northern Ireland is similar). Not legal advice. For help, call the <a href="https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/" rel="noopener" class="${link}">Citizens Advice consumer helpline</a> on 0808 223 1133.</p>
-          <p class="border-t border-[#DDE2D5] pt-3">Before the next job, <a href="/check" class="${link}">check the company</a> and paste the quote into the <a href="/tools/quote-analyser" class="${link}">quote and contract checker</a>.</p>
+          <p class="border-t border-[#EADFC6] pt-3">Before the next job, <a href="/check" class="${link}">check the company</a> and paste the quote into the <a href="/tools/quote-analyser" class="${link}">quote and contract checker</a>.</p>
         </aside>
 
         <script>
@@ -93,8 +93,8 @@ export function complaintLetterBody() {
             document.querySelectorAll('input[name="cl-type"]').forEach(r => r.addEventListener('change', sync));
             sync();
 
-            const item = text => '<li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span><span>' + text + '</span></li>';
-            const A = (href, text) => '<a href="' + href + '" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4"' + (href.startsWith('http') ? ' rel="noopener"' : '') + '>' + text + '</a>';
+            const item = text => '<li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E9A23B]"></span><span>' + text + '</span></li>';
+            const A = (href, text) => '<a href="' + href + '" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4"' + (href.startsWith('http') ? ' rel="noopener"' : '') + '>' + text + '</a>';
 
             $('cl-form').addEventListener('submit', event => {
               event.preventDefault();

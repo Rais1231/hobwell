@@ -13,9 +13,9 @@ const longDate = (iso: string | null) => {
 }
 const pounds = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
-const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
-const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60'
-const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] disabled:opacity-60'
+const link = 'text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4'
+const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#1E4A3E] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#16302A] disabled:opacity-60'
+const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#EADFC6] px-5 py-3 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE] disabled:opacity-60'
 
 export type QuoteMode = { kind: 'view' } | { kind: 'accept'; token: string } | { kind: 'outcome'; token: string }
 
@@ -24,36 +24,36 @@ function checks(quote: QuoteView) {
   const rows = b.credentials
     .map(c => {
       const detail = [c.scheme ? escapeHtml(c.scheme) : null, c.checkedOn ? `checked ${escapeHtml(longDate(c.checkedOn) ?? '')}` : null, c.expiresOn ? `valid until ${escapeHtml(longDate(c.expiresOn) ?? '')}` : null].filter(Boolean).join(' · ')
-      return `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(c.label)}</span>${detail ? `<span class="block text-sm text-[#5E6A5B]">${detail}</span>` : ''}</span></li>`
+      return `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#1E4A3E]')}<span><span class="block text-[15px] text-[#1E4A3E]">${escapeHtml(c.label)}</span>${detail ? `<span class="block text-sm text-[#3F5C53]">${detail}</span>` : ''}</span></li>`
     })
     .join('')
   const company = b.companyNumber
     ? b.companyBlocked
       ? `<p class="mt-4 flex items-start gap-2 rounded-xl bg-[#FAF0DF] p-3 text-[15px] leading-relaxed text-[#5C4A2E]">${icon('info', 16, 'mt-1')}<span>Companies House shows company ${escapeHtml(b.companyNumber)} isn’t currently trading. <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">See the company check</a> before you pay anything.</span></p>`
-      : `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#5E6A5B]">${icon('building-2', 16, 'text-[#929E73]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
+      : `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#3F5C53]">${icon('building-2', 16, 'text-[#2E6A56]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
     : ''
   const record = b.recordId ? `<p class="mt-3 text-[15px]"><a href="/r/${encodeURIComponent(b.recordId)}" class="${link}">See their public Hobwell record</a></p>` : ''
   return `
-        <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
-          <h2 id="checks-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 18, 'text-[#244B3D]')}Checked by Hobwell</h2>
-          <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5]">${rows || '<li class="py-2.5 text-[15px] text-[#5E6A5B]">No current checks.</li>'}</ul>
+        <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 id="checks-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] flex items-center gap-2 text-lg font-bold tracking-[-0.01em]">${icon('badge-check', 18, 'text-[#1E4A3E]')}Checked by Hobwell</h2>
+          <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6]">${rows || '<li class="py-2.5 text-[15px] text-[#3F5C53]">No current checks.</li>'}</ul>
           ${company}${record}
-          <p class="mt-4 text-xs leading-relaxed text-[#5E6A5B]">Hobwell checks these against the official registers and documents. We don’t take payment for this job: you pay the business directly.</p>
+          <p class="mt-4 text-xs leading-relaxed text-[#3F5C53]">Hobwell checks these against the official registers and documents. We don’t take payment for this job: you pay the business directly.</p>
         </aside>`
 }
 
 function actions(quote: QuoteView, mode: QuoteMode, origin: string) {
   const name = escapeHtml(quote.business.name)
   if (mode.kind === 'accept') {
-    if (quote.status !== 'pending_accept') return `<p class="text-[15px] text-[#5E6A5B]">This link has already been used or has expired.</p>`
+    if (quote.status !== 'pending_accept') return `<p class="text-[15px] text-[#3F5C53]">This link has already been used or has expired.</p>`
     return `
-          <p class="text-[15px] leading-relaxed text-[#263E34]">Confirm you accept this quote. We’ll tell ${name}, with the email you gave so they can get in touch.</p>
+          <p class="text-[15px] leading-relaxed text-[#1E4A3E]">Confirm you accept this quote. We’ll tell ${name}, with the email you gave so they can get in touch.</p>
           <button type="button" data-step="confirm" class="${button}">${icon('check', 16)}Confirm I accept</button>`
   }
   if (mode.kind === 'outcome') {
-    if (quote.status !== 'done') return `<p class="text-[15px] text-[#5E6A5B]">Thanks, this has already been answered.</p>`
+    if (quote.status !== 'done') return `<p class="text-[15px] text-[#3F5C53]">Thanks, this has already been answered.</p>`
     return `
-          <p class="text-[15px] leading-relaxed text-[#263E34]">${name} says the job is finished. Was it done as quoted? Your answer goes on their record without your name or email.</p>
+          <p class="text-[15px] leading-relaxed text-[#1E4A3E]">${name} says the job is finished. Was it done as quoted? Your answer goes on their record without your name or email.</p>
           <div class="flex flex-wrap gap-3">
             <button type="button" data-step="outcome" data-result="kept" class="${button}">${icon('check', 16)}Yes, done as quoted</button>
             <button type="button" data-step="outcome" data-result="problem" class="${quiet}">There was a problem</button>
@@ -67,15 +67,15 @@ function actions(quote: QuoteView, mode: QuoteMode, origin: string) {
     confirmed: 'Done as quoted, confirmed by the customer. Thank you.',
     problem: 'The customer reported a problem with this job.',
   }
-  if (state[quote.status]) return `<p class="text-[15px] leading-relaxed text-[#263E34]">${state[quote.status]}</p>${shareBlock(quote, origin)}`
+  if (state[quote.status]) return `<p class="text-[15px] leading-relaxed text-[#1E4A3E]">${state[quote.status]}</p>${shareBlock(quote, origin)}`
   return `
           <form id="accept-form" novalidate class="flex flex-col gap-3">
-            <label for="accept-email" class="text-sm text-[#5E6A5B]">Happy with it? Accept with your email</label>
+            <label for="accept-email" class="text-sm text-[#3F5C53]">Happy with it? Accept with your email</label>
             <div class="flex flex-col gap-3 sm:flex-row">
-              <input id="accept-email" type="email" required maxlength="254" autocomplete="email" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+              <input id="accept-email" type="email" required maxlength="254" autocomplete="email" class="min-w-0 flex-1 rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#E9A23B] focus:ring-4 focus:ring-[#EADFC6]/60">
               <button type="submit" class="${button}">Accept quote</button>
             </div>
-            <p class="text-xs leading-relaxed text-[#5E6A5B]">We’ll email you a link to confirm. Then we share your email with ${name} so they can arrange the job, and ask you afterwards how it went. Nothing else. <a href="/privacy#quote-links" class="${link}">Privacy</a></p>
+            <p class="text-xs leading-relaxed text-[#3F5C53]">We’ll email you a link to confirm. Then we share your email with ${name} so they can arrange the job, and ask you afterwards how it went. Nothing else. <a href="/privacy#quote-links" class="${link}">Privacy</a></p>
           </form>`
 }
 
@@ -94,11 +94,11 @@ function shareBlock(quote: QuoteView, origin: string) {
   const when = daysAway <= 7 ? `is already working in ${s.area} this week, on ${day}` : `is booked to be in ${s.area} on ${day}`
   const message = `${quote.business.name} ${when}.${s.discount ? ` They're offering neighbours ${s.discount}% off if you book for the same day.` : ''} Their checks and how to ask for a visit: ${url}`
   return `
-          <section aria-labelledby="share-title" class="mt-2 flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
-            <h2 id="share-title" class="text-lg font-normal tracking-tight">Your visit is on ${escapeHtml(day)}</h2>
-            <p class="text-[15px] leading-relaxed text-[#263E34]">If neighbours in ${escapeHtml(s.area)} need the same done, share this link.${s.discount ? ` ${escapeHtml(quote.business.name)} is offering them ${s.discount}% off for the same day.` : ''} It shows the business and the day, never your name, address or price.</p>
+          <section aria-labelledby="share-title" class="mt-2 flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5">
+            <h2 id="share-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Your visit is on ${escapeHtml(day)}</h2>
+            <p class="text-[15px] leading-relaxed text-[#1E4A3E]">If neighbours in ${escapeHtml(s.area)} need the same done, share this link.${s.discount ? ` ${escapeHtml(quote.business.name)} is offering them ${s.discount}% off for the same day.` : ''} It shows the business and the day, never your name, address or price.</p>
             <div class="flex flex-wrap items-center gap-2">
-              <input type="text" readonly value="${escapeHtml(url)}" aria-label="Your neighbour link" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]">
+              <input type="text" readonly value="${escapeHtml(url)}" aria-label="Your neighbour link" class="min-w-0 flex-1 rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3 py-2 text-sm text-[#1E4A3E] outline-none focus:border-[#E9A23B]">
               <button type="button" data-copy-share="${escapeHtml(url)}" class="${quiet} bg-[#FFFFFF]">${icon('copy', 16)}Copy</button>
               <a href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" class="${button}">${icon('message-circle', 16)}Share on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
@@ -108,23 +108,23 @@ function shareBlock(quote: QuoteView, origin: string) {
 export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: string) {
   const template = await loadTemplate('town')
   const b = quote.business
-  const details = quote.details ? `<p class="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(quote.details)}</p>` : ''
+  const details = quote.details ? `<p class="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-[#1E4A3E]">${escapeHtml(quote.details)}</p>` : ''
   const body = `
       <div class="grid gap-8 py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
         <article aria-labelledby="quote-title" class="flex flex-col gap-6">
           <div>
-            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>A quote from ${escapeHtml(b.name)}</p>
-            <h1 id="quote-title" class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(quote.title)}</h1>
-            <p class="mt-2 text-sm text-[#5E6A5B]">${escapeHtml(b.trade)} · sent ${escapeHtml(longDate(quote.createdAt) ?? '')}</p>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>A quote from ${escapeHtml(b.name)}</p>
+            <h1 id="quote-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(quote.title)}</h1>
+            <p class="mt-2 text-sm text-[#3F5C53]">${escapeHtml(b.trade)} · sent ${escapeHtml(longDate(quote.createdAt) ?? '')}</p>
           </div>
-          <div class="rounded-2xl bg-[#244B3D] p-5 text-[#EEF1DF] sm:p-6">
+          <div class="rounded-2xl bg-[#1E4A3E] p-5 text-[#FBF1DE] sm:p-6">
             <p class="text-sm">The price</p>
             <p class="mt-1 text-3xl font-normal tabular-nums tracking-tight text-[#FFFFFF]">${pounds(quote.pricePence)}</p>
             <p class="mt-2 text-sm">${quote.includesVat ? 'Including VAT, if they charge it' : 'Plus VAT'} · valid until ${escapeHtml(longDate(quote.validUntil) ?? '')}</p>
           </div>
           <a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>
           ${details}
-          <p id="clear-quote" hidden="" class="mt-4 flex items-start gap-2 rounded-xl bg-[#F0F3E9] px-3.5 py-2.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Covers Hobwell’s <a href="/tools/quote-analyser" class="underline decoration-[#929E73] underline-offset-4">clear quote checklist</a>: it says what’s included and how VAT and payment work. It checks the wording, not the work.</span></p>
+          <p id="clear-quote" hidden="" class="mt-4 flex items-start gap-2 rounded-xl bg-[#FBF1DE] px-3.5 py-2.5 text-sm text-[#1E4A3E]"><i data-lucide="badge-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Covers Hobwell’s <a href="/tools/quote-analyser" class="underline decoration-[#E9A23B] underline-offset-4">clear quote checklist</a>: it says what’s included and how VAT and payment work. It checks the wording, not the work.</span></p>
           <script src="/hobwell/quote-rules.js"></script>
           <script src="/hobwell/clear-quote.js"></script>
           <script id="clear-quote-text" type="application/json">${safeJson([quote.title, quote.details ?? '', quote.includesVat ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid until a set date.'].join('\n'))}</script>
@@ -134,8 +134,8 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
               if (window.hobwellClearQuote && (${JSON.stringify(Boolean(quote.details && quote.details.trim().length >= 15))}) && window.hobwellClearQuote(text).clear) document.getElementById('clear-quote').hidden = false;
             })();
           </script>
-          <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">${actions(quote, mode, origin)}
-            <p id="quote-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+          <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#EADFC6] pt-6">${actions(quote, mode, origin)}
+            <p id="quote-status" role="status" class="text-sm text-[#3F5C53]"></p>
           </div>
         </article>
         ${checks(quote)}

@@ -53,7 +53,7 @@
       }
       if (new URL(link.href, location.href).pathname === location.pathname) {
         link.setAttribute('aria-current', 'page');
-        link.classList.add('text-[#244B3D]', 'underline', 'decoration-[#929E73]', 'underline-offset-8');
+        link.classList.add('text-[#1E4A3E]', 'underline', 'decoration-[#E9A23B]', 'underline-offset-8');
       }
     });
     if (current) addSignOutToMenu();
@@ -298,10 +298,10 @@
     const banner = document.createElement('section');
     banner.id = 'cookie-banner';
     banner.setAttribute('aria-label', 'Cookie choice');
-    banner.style.cssText = 'position:fixed;z-index:70;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border:1px solid #DDE2D5;border-radius:16px;background:#FFFFFF;color:#263E34;box-shadow:0 12px 32px -12px rgba(38,62,52,0.35);font:inherit;font-size:14px;line-height:1.5;';
-    const button = 'flex:1 1 0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #244B3D;background:#244B3D;color:#FFFFFF;font:inherit;font-size:14px;cursor:pointer;';
+    banner.style.cssText = 'position:fixed;z-index:70;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border:1px solid #EADFC6;border-radius:16px;background:#FFFFFF;color:#1E4A3E;box-shadow:0 12px 32px -12px rgba(38,62,52,0.35);font:inherit;font-size:14px;line-height:1.5;';
+    const button = 'flex:1 1 0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #1E4A3E;background:#1E4A3E;color:#FFFFFF;font:inherit;font-size:14px;cursor:pointer;';
     banner.innerHTML = `
-      <p style="flex:1 1 260px;margin:0;">Can we use Meta’s advertising cookies? They show us which of our Facebook and Instagram ads bring people to Hobwell. Nothing is set unless you say yes. <a href="/privacy#cookies" style="color:#244B3D;text-decoration:underline;text-decoration-color:#929E73;text-underline-offset:4px;">Privacy</a></p>
+      <p style="flex:1 1 260px;margin:0;">Can we use Meta’s advertising cookies? They show us which of our Facebook and Instagram ads bring people to Hobwell. Nothing is set unless you say yes. <a href="/privacy#cookies" style="color:#1E4A3E;text-decoration:underline;text-decoration-color:#2E6A56;text-underline-offset:4px;">Privacy</a></p>
       <div style="display:flex;gap:8px;flex:1 1 200px;">
         <button type="button" data-cookie-choice="yes" style="${button}">Accept</button>
         <button type="button" data-cookie-choice="no" style="${button}">Reject</button>

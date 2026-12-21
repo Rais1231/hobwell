@@ -34,104 +34,104 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
   const name = escapeHtml(trade.businessName)
   const tradeName = escapeHtml(trade.trade)
   const shortId = escapeHtml(trade.id.slice(3, 9).toUpperCase())
-  const areas = trade.areas.map(area => `<li class="rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-1 text-sm tabular-nums text-[#263E34]">${escapeHtml(area)}</li>`).join('')
-  const services = trade.services.map(service => `<li class="rounded-full bg-[#F0F3E9] px-3 py-1 text-sm text-[#263E34]">${escapeHtml(service)}</li>`).join('')
+  const areas = trade.areas.map(area => `<li class="rounded-full border border-[#EADFC6] bg-[#FFFFFF] px-3 py-1 text-sm tabular-nums text-[#1E4A3E]">${escapeHtml(area)}</li>`).join('')
+  const services = trade.services.map(service => `<li class="rounded-full bg-[#FBF1DE] px-3 py-1 text-sm text-[#1E4A3E]">${escapeHtml(service)}</li>`).join('')
   const credentials = trade.credentials
     .map(c => {
       const checked = formatDate(c.checkedOn)
       const expires = formatDate(c.expiresOn)
       const detail = [c.scheme ? escapeHtml(c.scheme) : null, checked ? `Checked ${checked}` : null, expires ? `valid until ${expires}` : null].filter(Boolean).join(' · ')
-      return `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 py-3">${icon('check', 16, 'mt-0.5 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(c.label)}</span>${detail ? `<span class="mt-0.5 block text-sm text-[#5E6A5B]">${detail}</span>` : ''}</span></li>`
+      return `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 py-3">${icon('check', 16, 'mt-0.5 text-[#1E4A3E]')}<span><span class="block text-[15px] text-[#1E4A3E]">${escapeHtml(c.label)}</span>${detail ? `<span class="mt-0.5 block text-sm text-[#3F5C53]">${detail}</span>` : ''}</span></li>`
     })
     .join('')
   const slipRows = trade.credentials
     .slice(0, 4)
-    .map(c => `<li class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-2"><span>${escapeHtml(c.label)}</span><span class="tabular-nums text-[#5E6A5B]">${escapeHtml(formatDate(c.checkedOn) ?? 'Checked')}</span></li>`)
+    .map(c => `<li class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-2"><span>${escapeHtml(c.label)}</span><span class="tabular-nums text-[#3F5C53]">${escapeHtml(formatDate(c.checkedOn) ?? 'Checked')}</span></li>`)
     .join('')
   const status = trade.available
-    ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-[#F0F3E9] px-2.5 py-1 text-xs text-[#244B3D]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Taking new work</span>`
+    ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-[#FBF1DE] px-2.5 py-1 text-xs text-[#1E4A3E]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#E9A23B]"></span>Taking new work</span>`
     : `<span class="inline-flex items-center gap-1.5 rounded-full bg-[#F2ECDE] px-2.5 py-1 text-xs text-[#7A5A2B]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#9A7A45]"></span>Paused new work for now</span>`
   const company = trade.companyNumber
-    ? `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#5E6A5B]">${icon('building-2', 16, 'text-[#929E73]')}Limited company ${escapeHtml(trade.companyNumber)} · <a href="/check/${encodeURIComponent(trade.companyNumber)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See its Companies House check</a></p>`
+    ? `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#3F5C53]">${icon('building-2', 16, 'text-[#2E6A56]')}Limited company ${escapeHtml(trade.companyNumber)} · <a href="/check/${encodeURIComponent(trade.companyNumber)}" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">See its Companies House check</a></p>`
     : ''
 
   return `
-      <nav aria-label="Breadcrumb" class="py-5 text-sm text-[#5E6A5B]">
+      <nav aria-label="Breadcrumb" class="py-5 text-sm text-[#3F5C53]">
         <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="/" class="transition hover:text-[#244B3D]">Home</a></li>
+          <li><a href="/" class="transition hover:text-[#1E4A3E]">Home</a></li>
           <li aria-hidden="true">›</li>
           <li>Hobwell records</li>
           <li aria-hidden="true">›</li>
-          <li aria-current="page" class="text-[#263E34]">${name}</li>
+          <li aria-current="page" class="text-[#1E4A3E]">${name}</li>
         </ol>
       </nav>
 
       <div class="grid gap-10 pb-6 pt-2 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div class="min-w-0">
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Hobwell record</p>
-          <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${name}</h1>
+          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Hobwell record</p>
+          <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${name}</h1>
           <div class="mt-4 flex flex-wrap items-center gap-3">
-            <span class="text-[15px] text-[#5E6A5B]">${tradeName}</span>
+            <span class="text-[15px] text-[#3F5C53]">${tradeName}</span>
             ${status}
           </div>
-          <p class="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">
+          <p class="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">
             This is ${name}’s public record on Hobwell: the checks we’ve made against the official source, and how their Hobwell jobs went.
             It’s a record, not a rating or a recommendation.
           </p>
           ${company}
 
-          <section aria-labelledby="checked-title" class="mt-10 border-t border-[#DDE2D5] pt-6">
-            <h2 id="checked-title" class="text-lg font-normal tracking-tight">What Hobwell has checked</h2>
-            <ul class="mt-2 divide-y divide-[#DDE2D5]">${credentials}</ul>
+          <section aria-labelledby="checked-title" class="mt-10 border-t border-[#EADFC6] pt-6">
+            <h2 id="checked-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">What Hobwell has checked</h2>
+            <ul class="mt-2 divide-y divide-[#EADFC6]">${credentials}</ul>
           </section>
 
-          <section aria-labelledby="track-title" class="mt-8 border-t border-[#DDE2D5] pt-6">
-            <h2 id="track-title" class="text-lg font-normal tracking-tight">Track record</h2>
-            <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(trackSentence(trade))}</p>
-            <p class="mt-2 text-sm text-[#5E6A5B]">On Hobwell since ${escapeHtml(formatDate(trade.listedSince) ?? trade.listedSince)}.</p>
+          <section aria-labelledby="track-title" class="mt-8 border-t border-[#EADFC6] pt-6">
+            <h2 id="track-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Track record</h2>
+            <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-[#1E4A3E]">${escapeHtml(trackSentence(trade))}</p>
+            <p class="mt-2 text-sm text-[#3F5C53]">On Hobwell since ${escapeHtml(formatDate(trade.listedSince) ?? trade.listedSince)}.</p>
           </section>
           ${recordsHtml}
 
-          <section aria-labelledby="areas-title" class="mt-8 border-t border-[#DDE2D5] pt-6">
-            <h2 id="areas-title" class="text-lg font-normal tracking-tight">Where they work</h2>
+          <section aria-labelledby="areas-title" class="mt-8 border-t border-[#EADFC6] pt-6">
+            <h2 id="areas-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Where they work</h2>
             <ul class="mt-3 flex flex-wrap gap-2" aria-label="Postcode districts covered">${areas}</ul>
-            ${services ? `<h3 class="mt-6 text-sm text-[#5E6A5B]">Jobs they take</h3><ul class="mt-2 flex flex-wrap gap-2">${services}</ul>` : ''}
+            ${services ? `<h3 class="mt-6 text-sm text-[#3F5C53]">Jobs they take</h3><ul class="mt-2 flex flex-wrap gap-2">${services}</ul>` : ''}
           </section>
         </div>
 
         <aside class="flex flex-col gap-6">
           <article aria-label="Record summary" class="hb-docket relative -rotate-[1deg] px-5 pb-4 pt-7">
-            <div class="flex items-center justify-between gap-3 border-b-2 border-[#263E34] pb-2 text-xs uppercase tracking-[0.18em]">
+            <div class="flex items-center justify-between gap-3 border-b-2 border-[#1E4A3E] pb-2 text-xs uppercase tracking-[0.18em]">
               <span>Hobwell record</span>
               <span class="tabular-nums tracking-[0.12em]">No. ${shortId}</span>
             </div>
             <p class="pt-3 font-['Manrope'] text-base font-medium tracking-tight">${name}</p>
-            <p class="mt-0.5 text-xs text-[#5E6A5B]">${tradeName}</p>
+            <p class="mt-0.5 text-xs text-[#3F5C53]">${tradeName}</p>
             <ol class="hb-ruled mt-3 text-xs">${slipRows}</ol>
             <div aria-hidden="true" class="hb-stamp pointer-events-none absolute right-4 top-14 scale-[0.8] text-center">
               <span class="block text-xs font-semibold uppercase leading-none tracking-[0.2em]">Checked</span>
             </div>
           </article>
 
-          <div class="rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
+          <div class="rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5">
             <h2 class="text-base font-normal tracking-tight">Want a quote from ${name}?</h2>
-            <p class="mt-2 text-sm leading-relaxed text-[#5E6A5B]">Describe the job in your own words. It goes to ${name} first, with your contact details kept private until you choose a quote. If they can’t quote within two days, Hobwell asks up to two other checked professionals nearby.</p>
-            <a href="/brief?for=${encodeURIComponent(trade.id)}${trade.services[0] ? `&amp;service=${encodeURIComponent(trade.services[0])}` : ''}" class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Ask ${name} for a quote${icon('arrow-right', 16)}</a>
-            <a href="/brief" class="mt-3 inline-block text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Or get up to three quotes from anyone nearby</a>
+            <p class="mt-2 text-sm leading-relaxed text-[#3F5C53]">Describe the job in your own words. It goes to ${name} first, with your contact details kept private until you choose a quote. If they can’t quote within two days, Hobwell asks up to two other checked professionals nearby.</p>
+            <a href="/brief?for=${encodeURIComponent(trade.id)}${trade.services[0] ? `&amp;service=${encodeURIComponent(trade.services[0])}` : ''}" class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#1E4A3E] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#16302A]">Ask ${name} for a quote${icon('arrow-right', 16)}</a>
+            <a href="/brief" class="mt-3 inline-block text-sm text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">Or get up to three quotes from anyone nearby</a>
           </div>
 
-          <p class="flex items-start gap-2 text-sm leading-relaxed text-[#5E6A5B]">${icon('info', 16, 'mt-0.5 text-[#929E73]')}<span>Hobwell matches every brief by fixed rules, so no business can pay to appear first. <a href="/open" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How it works</a></span></p>
-          <p class="text-sm text-[#5E6A5B]">Work in a trade? <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Get your own Hobwell record</a></p>
+          <p class="flex items-start gap-2 text-sm leading-relaxed text-[#3F5C53]">${icon('info', 16, 'mt-0.5 text-[#2E6A56]')}<span>Hobwell matches every brief by fixed rules, so no business can pay to appear first. <a href="/open" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">How it works</a></span></p>
+          <p class="text-sm text-[#3F5C53]">Work in a trade? <a href="/business" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">Get your own Hobwell record</a></p>
         </aside>
       </div>`
 }
 
 const missingBody = `
       <section class="mx-auto max-w-xl py-24 text-center">
-        <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Hobwell record</p>
-        <h1 class="mt-4 text-2xl font-normal tracking-tight">This record isn’t available</h1>
-        <p class="mt-3 text-[15px] leading-relaxed text-[#5E6A5B]">The business may have chosen not to be listed, or its checks may need renewing. Records only show while a business has opted in and its ID and insurance are checked and current.</p>
-        <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">Go to Hobwell</a>
+        <p class="text-xs uppercase tracking-widest text-[#3F5C53]">Hobwell record</p>
+        <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-2xl font-bold tracking-[-0.01em]">This record isn’t available</h1>
+        <p class="mt-3 text-[15px] leading-relaxed text-[#3F5C53]">The business may have chosen not to be listed, or its checks may need renewing. Records only show while a business has opted in and its ID and insurance are checked and current.</p>
+        <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-full border border-[#EADFC6] px-5 py-2.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">Go to Hobwell</a>
       </section>`
 
 export async function recordPage(trade: OpenTrade | null, origin: string, id: string) {
@@ -172,5 +172,5 @@ export async function recordPage(trade: OpenTrade | null, origin: string, id: st
 
 /** A QR code that opens the record, for vans, invoices and business cards. */
 export function qrSvg(url: string) {
-  return QRCode.toString(url, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#1B3B30', light: '#FFFFFF' } })
+  return QRCode.toString(url, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#16302A', light: '#FFFFFF' } })
 }

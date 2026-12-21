@@ -7,7 +7,7 @@ import { BAND, type Band } from '@/lib/check/signals'
 
 const SIZE = { width: 1200, height: 630 }
 const TONE: Record<Band, { bg: string; fg: string }> = {
-  clear: { bg: '#244B3D', fg: '#FFFFFF' },
+  clear: { bg: '#1E4A3E', fg: '#FFFFFF' },
   ask: { bg: '#FAF0DF', fg: '#5C4A2E' },
   serious: { bg: '#7A2E22', fg: '#FFFFFF' },
 }
@@ -25,16 +25,16 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FAF9F6', padding: '64px 72px', color: '#263E34' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFF9EE', padding: '64px 72px', color: '#1E4A3E' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', fontSize: 40, letterSpacing: -1 }}>
-            hobwell<span style={{ color: '#929E73' }}>.</span>
+            hobwell<span style={{ color: '#2E6A56' }}>.</span>
           </div>
-          <div style={{ display: 'flex', fontSize: 22, color: '#5E6A5B', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
+          <div style={{ display: 'flex', fontSize: 22, color: '#3F5C53', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {number && <div style={{ display: 'flex', fontSize: 26, color: '#5E6A5B', marginBottom: 16 }}>{`Company ${number}`}</div>}
+          {number && <div style={{ display: 'flex', fontSize: 26, color: '#3F5C53', marginBottom: 16 }}>{`Company ${number}`}</div>}
           <div style={{ display: 'flex', fontSize: name.length > 34 ? 62 : 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1050 }}>{name}</div>
           {band && (
             <div style={{ display: 'flex', marginTop: 36 }}>
@@ -43,7 +43,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
           )}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#5E6A5B' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #EADFC6', paddingTop: 24, fontSize: 24, color: '#3F5C53' }}>
           <span>Read from Companies House. Free, no sign-up.</span>
           <span>hobwell.co.uk</span>
         </div>
