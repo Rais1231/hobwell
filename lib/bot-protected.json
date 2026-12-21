@@ -16,5 +16,6 @@
   { "path": "/api/company-alerts", "method": "POST" },
   { "path": "/api/agreements", "method": "POST" },
   { "path": "/api/agreements/confirm", "method": "POST" },
-  { "path": "/api/job-alerts", "method": "POST" }
+  { "path": "/api/job-alerts", "method": "POST" },
+  { "path": "/api/support/checkout", "method": "POST" }
 ]
