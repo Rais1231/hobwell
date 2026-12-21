@@ -23,14 +23,14 @@ header nav[aria-label="Main navigation"] > a.nav-trade::after { display: none; }
 @keyframes hb-panel-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
-/* Laptop screens show the whole site at 90%, like the browser zoomed out one step, so pages keep the airy feel of
+/* Laptop screens show the whole site at 80%, like the browser zoomed out two steps, so pages keep the airy feel of
    the design at large sizes. Phones, tablets and big desktop monitors (which already have room) stay at 100%.
    Breakpoints still use the real screen width, so layouts switch at the same places. */
 @media (min-width: 1024px) and (max-width: 1679px) {
-  html { zoom: 0.9; }
+  html { zoom: 0.8; }
   /* Screen-height units shrink with the zoom too, so full-height sections are scaled back up to fill the screen. */
-  .min-h-screen { min-height: calc(100vh / 0.9); }
-  .min-h-dvh { min-height: calc(100dvh / 0.9); }
+  .min-h-screen { min-height: calc(100vh / 0.8); }
+  .min-h-dvh { min-height: calc(100dvh / 0.8); }
 }
 
 /* The hidden attribute always wins. Tailwind's own [hidden] rule is low priority, so an element with hidden="" and a
