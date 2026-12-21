@@ -5,7 +5,7 @@ export type RenderedEmail = { subject: string; html: string; text: string }
 // The hob identity: hob green, cap green, marigold and warm cream (see the logo in public/hobwell/favicon.svg).
 const C = {
   ink: '#1E4A3E',
-  muted: '#5C6B65',
+  muted: '#3F5C53',
   deep: '#1E4A3E',
   cap: '#2E6A56',
   sage: '#E9A23B',

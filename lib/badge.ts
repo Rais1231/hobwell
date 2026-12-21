@@ -63,10 +63,10 @@ export function badgeSvg(f: BadgeFacts) {
   const { company, track } = f
   // Heading, name, then whichever facts exist, centred as a block so two to four lines all sit evenly.
   const rows = [
-    { size: 9.5, gap: 0, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="9.5" letter-spacing="1.2" fill="#5C6B65">${BADGE_HEADING}</text>` },
+    { size: 9.5, gap: 0, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="9.5" letter-spacing="1.2" fill="#3F5C53">${BADGE_HEADING}</text>` },
     { size: 16, gap: 6, svg: (y: number) => `<text x="76" y="${y}" font-family="'Manrope', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#1E4A3E">${xml(clip(f.name, 30))}</text>` },
     ...(company ? [{ size: 11.5, gap: 5, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11.5" fill="#1E4A3E">${xml(clip(company, 44))}</text>` }] : []),
-    ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11" fill="#5C6B65">${xml(clip(track, 46))}</text>` }] : []),
+    ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11" fill="#3F5C53">${xml(clip(track, 46))}</text>` }] : []),
   ]
   const blockHeight = rows.reduce((sum, r) => sum + r.size + r.gap, 0)
   let y = (height - blockHeight) / 2

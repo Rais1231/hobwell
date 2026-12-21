@@ -13,16 +13,16 @@ const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en
 function checks(v: NeighbourView) {
   const b = v.business
   const rows = b.credentials
-    .map(c => `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#1E4A3E]')}<span class="text-[15px] text-[#1E4A3E]">${escapeHtml(c.label)}${c.scheme ? ` <span class="text-sm text-[#5C6B65]">· ${escapeHtml(c.scheme)}</span>` : ''}</span></li>`)
+    .map(c => `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#1E4A3E]')}<span class="text-[15px] text-[#1E4A3E]">${escapeHtml(c.label)}${c.scheme ? ` <span class="text-sm text-[#3F5C53]">· ${escapeHtml(c.scheme)}</span>` : ''}</span></li>`)
     .join('')
   const company = b.companyNumber
-    ? `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#5C6B65]">${icon('building-2', 16, 'text-[#2E6A56]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
+    ? `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#3F5C53]">${icon('building-2', 16, 'text-[#2E6A56]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
     : ''
   const record = b.recordId ? `<p class="mt-3 text-[15px]"><a href="/r/${encodeURIComponent(b.recordId)}" class="${link}">See their public Hobwell record</a></p>` : ''
   return `
         <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="checks-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] flex items-center gap-2 text-lg font-bold tracking-[-0.01em]">${icon('badge-check', 18, 'text-[#1E4A3E]')}Checked by Hobwell</h2>
-          <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6]">${rows || '<li class="py-2.5 text-[15px] text-[#5C6B65]">No current checks.</li>'}</ul>
+          <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6]">${rows || '<li class="py-2.5 text-[15px] text-[#3F5C53]">No current checks.</li>'}</ul>
           ${company}${record}
         </aside>`
 }
@@ -34,16 +34,16 @@ function form(v: NeighbourView) {
   return `
           <form id="neighbour-form" novalidate class="grid gap-4 sm:grid-cols-2">
             <h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em] sm:col-span-2">Ask for a visit the same day</h2>
-            <div><label for="n-name" class="text-sm text-[#5C6B65]">Your name</label><input id="n-name" type="text" required maxlength="80" autocomplete="name" class="${field}"></div>
-            <div><label for="n-postcode" class="text-sm text-[#5C6B65]">Your postcode</label><input id="n-postcode" type="text" required maxlength="10" autocomplete="postal-code" aria-describedby="n-postcode-help" class="${field} uppercase"><p id="n-postcode-help" class="mt-1.5 text-xs text-[#5C6B65]">Must be in ${escapeHtml(v.area)}.</p></div>
-            <div><label for="n-email" class="text-sm text-[#5C6B65]">Email</label><input id="n-email" type="email" required maxlength="254" autocomplete="email" class="${field}"></div>
-            <div><label for="n-phone" class="text-sm text-[#5C6B65]">Phone (optional)</label><input id="n-phone" type="tel" maxlength="20" autocomplete="tel" class="${field}"></div>
-            <div class="sm:col-span-2"><label for="n-note" class="text-sm text-[#5C6B65]">What needs doing (optional)</label><textarea id="n-note" rows="3" maxlength="500" class="${field} leading-relaxed"></textarea></div>
+            <div><label for="n-name" class="text-sm text-[#3F5C53]">Your name</label><input id="n-name" type="text" required maxlength="80" autocomplete="name" class="${field}"></div>
+            <div><label for="n-postcode" class="text-sm text-[#3F5C53]">Your postcode</label><input id="n-postcode" type="text" required maxlength="10" autocomplete="postal-code" aria-describedby="n-postcode-help" class="${field} uppercase"><p id="n-postcode-help" class="mt-1.5 text-xs text-[#3F5C53]">Must be in ${escapeHtml(v.area)}.</p></div>
+            <div><label for="n-email" class="text-sm text-[#3F5C53]">Email</label><input id="n-email" type="email" required maxlength="254" autocomplete="email" class="${field}"></div>
+            <div><label for="n-phone" class="text-sm text-[#3F5C53]">Phone (optional)</label><input id="n-phone" type="tel" maxlength="20" autocomplete="tel" class="${field}"></div>
+            <div class="sm:col-span-2"><label for="n-note" class="text-sm text-[#3F5C53]">What needs doing (optional)</label><textarea id="n-note" rows="3" maxlength="500" class="${field} leading-relaxed"></textarea></div>
             <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
               <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#1E4A3E] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#16302A] disabled:opacity-60">Send my request</button>
-              <p id="n-status" role="status" class="text-sm text-[#5C6B65]"></p>
+              <p id="n-status" role="status" class="text-sm text-[#3F5C53]"></p>
             </div>
-            <p class="text-xs leading-relaxed text-[#5C6B65] sm:col-span-2">Your details go only to ${escapeHtml(v.business.name)}, so they can get in touch and give you a price. You agree the job and pay them directly. <a href="/privacy#neighbour-links" class="${link}">Privacy</a></p>
+            <p class="text-xs leading-relaxed text-[#3F5C53] sm:col-span-2">Your details go only to ${escapeHtml(v.business.name)}, so they can get in touch and give you a price. You agree the job and pay them directly. <a href="/privacy#neighbour-links" class="${link}">Privacy</a></p>
           </form>`
 }
 
@@ -58,9 +58,9 @@ export async function neighbourPage(v: NeighbourView, origin: string) {
       <div class="grid gap-8 py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
         <article aria-labelledby="n-title" class="flex flex-col gap-6">
           <div>
-            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5C6B65]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Shared by a neighbour</p>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Shared by a neighbour</p>
             <h1 id="n-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${name} is ${when}</h1>
-            <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#5C6B65]">A neighbour of yours booked them for “${escapeHtml(v.job)}”. If you need the same done, or something similar, you can ask them to call in on the same day.</p>
+            <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">A neighbour of yours booked them for “${escapeHtml(v.job)}”. If you need the same done, or something similar, you can ask them to call in on the same day.</p>
             ${offer}
           </div>
           <div id="n-actions" class="border-t border-[#EADFC6] pt-6">${form(v)}</div>

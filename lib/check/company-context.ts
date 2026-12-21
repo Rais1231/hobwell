@@ -120,7 +120,7 @@ export async function companyContextHtml(r: PublicReport) {
             <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6] border-y border-[#EADFC6]">
               ${rows.map(row => `<li class="flex items-baseline justify-between gap-4 py-2.5 text-[15px]"><span>${escapeHtml(row.job)}</span><span class="shrink-0 tabular-nums text-[#1E4A3E]">£${row.low.toLocaleString('en-GB')}–£${row.high.toLocaleString('en-GB')}</span></li>`).join('')}
             </ul>
-            <p class="mt-2 text-sm text-[#5C6B65]">Single visit, standard parts, from published UK trade price guides. Prices in your area can differ. Got a quote already? <a href="/tools#tool-quote" class="${link}">Check if it’s fair</a>.</p>`
+            <p class="mt-2 text-sm text-[#3F5C53]">Single visit, standard parts, from published UK trade price guides. Prices in your area can differ. Got a quote already? <a href="/tools#tool-quote" class="${link}">Check if it’s fair</a>.</p>`
     }
   }
   if (!guidance && kind !== 'trade') {
@@ -131,7 +131,7 @@ export async function companyContextHtml(r: PublicReport) {
   }
   if (!guidance) {
     guidance = `
-            <p class="mt-6 text-[15px] leading-relaxed text-[#5C6B65]">Prices for ${escapeHtml(primary?.what ?? 'this kind of work')} depend on the size of the job and the materials. The surest way to know a fair price is to compare a few written, itemised quotes.</p>`
+            <p class="mt-6 text-[15px] leading-relaxed text-[#3F5C53]">Prices for ${escapeHtml(primary?.what ?? 'this kind of work')} depend on the size of the job and the materials. The surest way to know a fair price is to compare a few written, itemised quotes.</p>`
   }
 
   const claim = r.hobwellRecord
@@ -159,9 +159,9 @@ export async function companyContextHtml(r: PublicReport) {
   const similarHtml = similar.length
     ? `
             <nav aria-label="Similar companies nearby" class="mt-6 border-t border-[#EADFC6] pt-4">
-              <p class="text-sm text-[#5C6B65]">Other active companies doing ${escapeHtml(primary?.what ?? 'this work')} in ${escapeHtml(r.outward ?? '')}</p>
-              <ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${similar.map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="${link}">${escapeHtml(niceName(c.name))}</a>${c.incorporated ? ` <span class="text-sm text-[#5C6B65]">· since ${escapeHtml(c.incorporated.slice(0, 4))}</span>` : ''}</li>`).join('')}</ul>
-              <p class="mt-2 text-xs text-[#5C6B65]">From the Companies House register. Not an endorsement.</p>
+              <p class="text-sm text-[#3F5C53]">Other active companies doing ${escapeHtml(primary?.what ?? 'this work')} in ${escapeHtml(r.outward ?? '')}</p>
+              <ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${similar.map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="${link}">${escapeHtml(niceName(c.name))}</a>${c.incorporated ? ` <span class="text-sm text-[#3F5C53]">· since ${escapeHtml(c.incorporated.slice(0, 4))}</span>` : ''}</li>`).join('')}</ul>
+              <p class="mt-2 text-xs text-[#3F5C53]">From the Companies House register. Not an endorsement.</p>
             </nav>`
     : ''
 
@@ -188,7 +188,7 @@ export async function companyContextHtml(r: PublicReport) {
   ].filter((x): x is { q: string; a: string } => Boolean(x))
   const answersHtml = `
             <div class="mt-6 flex flex-col gap-4 border-t border-[#EADFC6] pt-4">
-              ${answers.map(x => `<div><h3 class="text-base font-normal tracking-tight text-[#1E4A3E]">${x.q}</h3><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-[#5C6B65]">${x.a}</p></div>`).join('')}
+              ${answers.map(x => `<div><h3 class="text-base font-normal tracking-tight text-[#1E4A3E]">${x.q}</h3><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-[#3F5C53]">${x.a}</p></div>`).join('')}
             </div>`
 
   // Guides and one-tap common jobs for the work this company is registered for (lib/check/local-links.ts).
@@ -199,7 +199,7 @@ export async function companyContextHtml(r: PublicReport) {
   const planningHtml = matchedGuides.length || matchedJobs.length
     ? `
             <nav aria-label="Guides and common jobs" class="mt-6 border-t border-[#EADFC6] pt-4">
-              <p class="text-sm text-[#5C6B65]">Planning a job like this?</p>
+              <p class="text-sm text-[#3F5C53]">Planning a job like this?</p>
               ${matchedGuides.length ? `<ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${matchedGuides.map(g => `<li><a href="/guides/${encodeURIComponent(g.slug)}" class="${link}">${escapeHtml(g.data.title.replace(/\s*\(\d{4}\)\s*$/, ''))}</a></li>`).join('')}</ul>` : ''}
               ${matchedJobs.length ? `<ul class="mt-3 flex flex-wrap gap-2">${matchedJobs.map(s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="inline-flex rounded-full border border-[#EADFC6] px-3 py-1.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">Get quotes: ${escapeHtml(s.title.charAt(0).toLowerCase() + s.title.slice(1))}</a></li>`).join('')}</ul>` : ''}
             </nav>`
@@ -208,7 +208,7 @@ export async function companyContextHtml(r: PublicReport) {
   const localLinks = local.length
     ? `
             <nav aria-label="Compare locally" class="mt-6 border-t border-[#EADFC6] pt-4">
-              <p class="text-sm text-[#5C6B65]">Compare before you choose</p>
+              <p class="text-sm text-[#3F5C53]">Compare before you choose</p>
               <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">${local.map(l => `<li><a href="${l.href}" class="${link}">${escapeHtml(l.label)}</a></li>`).join('')}</ul>
             </nav>`
     : ''

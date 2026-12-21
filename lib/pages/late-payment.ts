@@ -14,18 +14,18 @@ export function latePaymentBody() {
         ${header('Free tool · UK businesses', 'Late payment interest calculator', 'Work out the statutory interest and fixed compensation you can claim when another business pays you late, using the Bank of England rate the law says applies. Free, no account needed.')}
         <form id="lp-form" class="flex flex-col gap-6" novalidate>
           <div class="grid gap-4 sm:grid-cols-2">
-            <label class="flex flex-col gap-1.5 text-sm text-[#5C6B65]">Amount owed (£)<input id="lp-amount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="1,200" class="${field}"></label>
-            <label class="flex flex-col gap-1.5 text-sm text-[#5C6B65]">Interest up to<input id="lp-until" type="date" required class="${field}"><span class="text-xs">Today, or the day they paid.</span></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">Amount owed (£)<input id="lp-amount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="1,200" class="${field}"></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#3F5C53]">Interest up to<input id="lp-until" type="date" required class="${field}"><span class="text-xs">Today, or the day they paid.</span></label>
           </div>
           <fieldset class="flex flex-col gap-3">
-            <legend class="text-sm text-[#5C6B65]">Did you agree a payment date?</legend>
+            <legend class="text-sm text-[#3F5C53]">Did you agree a payment date?</legend>
             <div class="flex flex-wrap gap-2">${choice('agreed', 'Yes, we agreed one', true)}${choice('none', 'No date was agreed')}</div>
           </fieldset>
-          <label id="lp-due-wrap" class="flex flex-col gap-1.5 text-sm text-[#5C6B65] sm:max-w-xs">The agreed payment date<input id="lp-due" type="date" class="${field}"></label>
-          <label id="lp-invoice-wrap" hidden="" class="flex flex-col gap-1.5 text-sm text-[#5C6B65] sm:max-w-xs">When they got the invoice, or you finished the work if that was later<input id="lp-invoice" type="date" class="${field}"><span class="text-xs">With no agreed date, payment is late 30 days after this.</span></label>
+          <label id="lp-due-wrap" class="flex flex-col gap-1.5 text-sm text-[#3F5C53] sm:max-w-xs">The agreed payment date<input id="lp-due" type="date" class="${field}"></label>
+          <label id="lp-invoice-wrap" hidden="" class="flex flex-col gap-1.5 text-sm text-[#3F5C53] sm:max-w-xs">When they got the invoice, or you finished the work if that was later<input id="lp-invoice" type="date" class="${field}"><span class="text-xs">With no agreed date, payment is late 30 days after this.</span></label>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="${button}">${icon('calculator', 16)}Work it out</button>
-            <p id="lp-status" role="status" class="text-sm text-[#5C6B65]"></p>
+            <p id="lp-status" role="status" class="text-sm text-[#3F5C53]"></p>
           </div>
         </form>
 
@@ -33,13 +33,13 @@ export function latePaymentBody() {
           <h2 id="lp-result-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]"></h2>
           <dl id="lp-rows" class="flex flex-col divide-y divide-[#EADFC6] border-y border-[#EADFC6]"></dl>
           <div class="flex flex-col gap-2">
-            <label for="lp-letter" class="text-sm text-[#5C6B65]">For your reminder email or new invoice</label>
+            <label for="lp-letter" class="text-sm text-[#3F5C53]">For your reminder email or new invoice</label>
             <textarea id="lp-letter" readonly rows="5" class="w-full resize-none rounded-xl border border-[#EADFC6] bg-[#FFF9EE] px-3.5 py-3 text-[15px] leading-relaxed text-[#1E4A3E] outline-none focus:border-[#E9A23B]"></textarea>
             <button type="button" id="lp-copy" class="${quiet}">${icon('copy', 16)}Copy</button>
           </div>
         </section>
 
-        <aside class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#5C6B65] sm:p-6">
+        <aside class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#3F5C53] sm:p-6">
           <p><span class="text-[#1E4A3E]">For payments between businesses, not legal advice.</span> Under the Late Payment of Commercial Debts (Interest) Act 1998 you can charge 8% a year plus the Bank of England reference rate: the base rate on 31 December or 30 June before the payment became late, fixed for that debt. You can also charge a one-off fixed sum per invoice for recovery costs: £40 up to £999.99, £70 up to £9,999.99, and £100 from £10,000. It doesn’t apply to sales to consumers, or if your contract sets its own interest rate.</p>
           <p>Send a new invoice if you add interest. More on <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery" rel="noopener" class="${link}">gov.uk</a>. The rate is read from the <a href="https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp" rel="noopener" class="${link}">Bank of England’s published Bank Rate history</a>.</p>
           <p class="border-t border-[#EADFC6] pt-3">Tradesperson? Hobwell gives you free quote links and invoices, with no lead fees. <a href="/join" class="${link}">See how it works</a>.</p>
@@ -60,7 +60,7 @@ export function latePaymentBody() {
               $('lp-invoice-wrap').hidden = mode() !== 'none';
             }));
             const compensation = amount => (amount < 1000 ? 40 : amount < 10000 ? 70 : 100);
-            const row = (label, value, strong) => '<div class="flex items-baseline justify-between gap-4 py-2.5 ' + (strong ? 'text-[#1E4A3E]' : 'text-[#5C6B65]') + '"><dt>' + label + '</dt><dd class="tabular-nums text-right ' + (strong ? 'text-lg' : '') + '">' + value + '</dd></div>';
+            const row = (label, value, strong) => '<div class="flex items-baseline justify-between gap-4 py-2.5 ' + (strong ? 'text-[#1E4A3E]' : 'text-[#3F5C53]') + '"><dt>' + label + '</dt><dd class="tabular-nums text-right ' + (strong ? 'text-lg' : '') + '">' + value + '</dd></div>';
 
             $('lp-form').addEventListener('submit', async event => {
               event.preventDefault();

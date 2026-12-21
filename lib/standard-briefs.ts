@@ -36,5 +36,5 @@ export async function commonJobsHtml(service: string, heading = 'Start from a co
   const links = jobs
     .map(s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="inline-flex rounded-full border border-[#EADFC6] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">${escapeHtml(s.title)} · ${pounds(s.range[0])}–${pounds(s.range[1])}</a></li>`)
     .join('')
-  return `<div class="mt-6 flex flex-col gap-3"><p class="text-sm text-[#5C6B65]">${escapeHtml(heading)}: the job post is written for you, and checked local professionals quote the real price.</p><ul class="flex flex-wrap gap-2">${links}</ul></div>`
+  return `<div class="mt-6 flex flex-col gap-3"><p class="text-sm text-[#3F5C53]">${escapeHtml(heading)}: the job post is written for you, and checked local professionals quote the real price.</p><ul class="flex flex-wrap gap-2">${links}</ul></div>`
 }

@@ -26,17 +26,17 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
   const template = await loadTemplate('town')
   const t = totals(inv)
   const row = (label: string, value: string, strong = false) =>
-    `<div class="flex items-baseline justify-between gap-4 py-2 ${strong ? 'text-[#1E4A3E]' : 'text-[#5C6B65]'}"><dt>${label}</dt><dd class="tabular-nums ${strong ? 'text-lg' : ''}">${value}</dd></div>`
+    `<div class="flex items-baseline justify-between gap-4 py-2 ${strong ? 'text-[#1E4A3E]' : 'text-[#3F5C53]'}"><dt>${label}</dt><dd class="tabular-nums ${strong ? 'text-lg' : ''}">${value}</dd></div>`
   const money = [
     t.vat ? row('Price before VAT', pounds(t.net)) + row('VAT at 20%', pounds(t.vat)) : '',
     row(t.vat ? 'Total including VAT' : 'Total', pounds(t.gross), !t.deposit),
     t.deposit ? row('Deposit already paid', `−${pounds(t.deposit)}`) + row(inv.status === 'paid' ? 'Balance paid' : 'Left to pay', pounds(t.due), true) : '',
   ].join('')
   const billedTo = inv.customerName || inv.customerAddress
-    ? `<div><h2 class="text-xs uppercase tracking-widest text-[#5C6B65]">Billed to</h2><p class="mt-2 text-[15px] leading-relaxed text-[#1E4A3E]">${inv.customerName ? `${escapeHtml(inv.customerName)}<br>` : ''}${lines(inv.customerAddress)}</p></div>`
+    ? `<div><h2 class="text-xs uppercase tracking-widest text-[#3F5C53]">Billed to</h2><p class="mt-2 text-[15px] leading-relaxed text-[#1E4A3E]">${inv.customerName ? `${escapeHtml(inv.customerName)}<br>` : ''}${lines(inv.customerAddress)}</p></div>`
     : ''
   const payment = inv.status === 'issued' && inv.paymentDetails
-    ? `<section aria-labelledby="pay-title" class="rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5"><h2 id="pay-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] flex items-center gap-2 text-lg font-bold tracking-[-0.01em]">${icon('landmark', 18, 'text-[#1E4A3E]')}How to pay</h2><p class="mt-3 text-[15px] leading-relaxed text-[#1E4A3E]">${lines(inv.paymentDetails)}</p><p class="mt-3 text-sm text-[#5C6B65]">Use <strong class="font-medium text-[#1E4A3E]">${escapeHtml(inv.number)}</strong> as the payment reference.</p></section>`
+    ? `<section aria-labelledby="pay-title" class="rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5"><h2 id="pay-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] flex items-center gap-2 text-lg font-bold tracking-[-0.01em]">${icon('landmark', 18, 'text-[#1E4A3E]')}How to pay</h2><p class="mt-3 text-[15px] leading-relaxed text-[#1E4A3E]">${lines(inv.paymentDetails)}</p><p class="mt-3 text-sm text-[#3F5C53]">Use <strong class="font-medium text-[#1E4A3E]">${escapeHtml(inv.number)}</strong> as the payment reference.</p></section>`
     : ''
 
   const body = `
@@ -50,13 +50,13 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
       <article id="invoice" aria-labelledby="invoice-title" class="mx-auto flex max-w-3xl flex-col gap-7 py-10">
         <div class="flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5C6B65]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${inv.status === 'paid' ? 'Receipt' : 'Invoice'} ${escapeHtml(inv.number)}</p>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${inv.status === 'paid' ? 'Receipt' : 'Invoice'} ${escapeHtml(inv.number)}</p>
             <h1 id="invoice-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(inv.businessName)}</h1>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#5C6B65]">${lines(inv.businessAddress)}${inv.vatNumber ? `<br>VAT number ${escapeHtml(inv.vatNumber)}` : ''}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#3F5C53]">${lines(inv.businessAddress)}${inv.vatNumber ? `<br>VAT number ${escapeHtml(inv.vatNumber)}` : ''}</p>
           </div>
           <dl class="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-sm">
-            <dt class="text-[#5C6B65]">Issued</dt><dd class="text-[#1E4A3E]">${escapeHtml(longDate(inv.issuedOn))}</dd>
-            <dt class="text-[#5C6B65]">Due</dt><dd class="text-[#1E4A3E]">${inv.dueOn <= inv.issuedOn ? 'On receipt' : escapeHtml(longDate(inv.dueOn))}</dd>
+            <dt class="text-[#3F5C53]">Issued</dt><dd class="text-[#1E4A3E]">${escapeHtml(longDate(inv.issuedOn))}</dd>
+            <dt class="text-[#3F5C53]">Due</dt><dd class="text-[#1E4A3E]">${inv.dueOn <= inv.issuedOn ? 'On receipt' : escapeHtml(longDate(inv.dueOn))}</dd>
           </dl>
         </div>
         ${banner(inv, t.due)}
@@ -65,14 +65,14 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
           <h2 id="job-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">${escapeHtml(inv.title)}</h2>
           ${inv.details ? `<p class="whitespace-pre-line text-[15px] leading-relaxed text-[#1E4A3E]">${escapeHtml(inv.details)}</p>` : ''}
           <dl class="mt-3 flex flex-col divide-y divide-[#EADFC6] border-y border-[#EADFC6]">${money}</dl>
-          ${!t.vat ? `<p class="text-xs text-[#5C6B65]">No VAT charged.</p>` : ''}
+          ${!t.vat ? `<p class="text-xs text-[#3F5C53]">No VAT charged.</p>` : ''}
         </section>
         ${payment}
         <div data-no-print class="flex flex-wrap gap-3">
           <button type="button" onclick="window.print()" class="${quiet}">${icon('printer', 16)}Print or save as PDF</button>
           <a href="/q/${encodeURIComponent(inv.quoteId)}" class="${quiet}">${icon('file-text', 16)}See the original quote</a>
         </div>
-        <p class="text-xs leading-relaxed text-[#5C6B65]">Made with Hobwell’s free invoicing for local trades. Hobwell doesn’t take payment for this job and isn’t a party to it: you pay ${escapeHtml(inv.businessName)} directly. <a href="/privacy#quote-links" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">Privacy</a></p>
+        <p class="text-xs leading-relaxed text-[#3F5C53]">Made with Hobwell’s free invoicing for local trades. Hobwell doesn’t take payment for this job and isn’t a party to it: you pay ${escapeHtml(inv.businessName)} directly. <a href="/privacy#quote-links" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">Privacy</a></p>
       </article>`
 
   return renderPage(

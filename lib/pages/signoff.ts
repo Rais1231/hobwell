@@ -17,13 +17,13 @@ const gbp = (p: number) => `£${(p / 100).toLocaleString('en-GB', { minimumFract
 function checks(v: SignoffView) {
   const b = v.business
   const rows = b.credentials
-    .map(c => `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#1E4A3E]')}<span class="text-[15px] text-[#1E4A3E]">${escapeHtml(c.label)}${c.scheme ? ` <span class="text-sm text-[#5C6B65]">· ${escapeHtml(c.scheme)}</span>` : ''}</span></li>`)
+    .map(c => `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#1E4A3E]')}<span class="text-[15px] text-[#1E4A3E]">${escapeHtml(c.label)}${c.scheme ? ` <span class="text-sm text-[#3F5C53]">· ${escapeHtml(c.scheme)}</span>` : ''}</span></li>`)
     .join('')
   return `
         <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="checks-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] flex items-center gap-2 text-lg font-bold tracking-[-0.01em]">${icon('badge-check', 18, 'text-[#1E4A3E]')}Checked by Hobwell</h2>
-          <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6]">${rows || '<li class="py-2.5 text-[15px] text-[#5C6B65]">No current checks yet.</li>'}</ul>
-          ${b.companyNumber && !b.companyBlocked ? `<p class="mt-4 flex items-start gap-2 text-[15px] text-[#5C6B65]">${icon('building-2', 16, 'mt-1 text-[#2E6A56]')}<span>Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Live Companies House check</a></span></p>` : ''}
+          <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6]">${rows || '<li class="py-2.5 text-[15px] text-[#3F5C53]">No current checks yet.</li>'}</ul>
+          ${b.companyNumber && !b.companyBlocked ? `<p class="mt-4 flex items-start gap-2 text-[15px] text-[#3F5C53]">${icon('building-2', 16, 'mt-1 text-[#2E6A56]')}<span>Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Live Companies House check</a></span></p>` : ''}
           ${b.recordId ? `<p class="mt-3 text-[15px]"><a href="/r/${encodeURIComponent(b.recordId)}" class="${link}">See their public Hobwell record</a></p>` : ''}
         </aside>`
 }
@@ -38,7 +38,7 @@ function terms(v: SignoffView) {
     ['Warranty', v.warrantyMonths ? `${v.warrantyMonths >= 12 && v.warrantyMonths % 12 === 0 ? `${v.warrantyMonths / 12} year${v.warrantyMonths === 12 ? '' : 's'}` : `${v.warrantyMonths} month${v.warrantyMonths === 1 ? '' : 's'}`} on the work${v.warrantyUntil ? `, until ${day(v.warrantyUntil)}` : ' from when it’s finished'}. The business will put right faults in its work during this time.` : 'None beyond your legal rights'],
     v.postcodeArea ? ['Area', v.postcodeArea] : null,
   ].filter((r): r is string[] => Boolean(r))
-  return `<dl class="grid gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:grid-cols-[8rem_1fr] sm:p-6">${rows.map(([k, val]) => `<dt class="text-sm text-[#5C6B65]">${k}</dt><dd class="text-[15px] leading-relaxed text-[#1E4A3E]">${escapeHtml(val)}</dd>`).join('')}</dl>`
+  return `<dl class="grid gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:grid-cols-[8rem_1fr] sm:p-6">${rows.map(([k, val]) => `<dt class="text-sm text-[#3F5C53]">${k}</dt><dd class="text-[15px] leading-relaxed text-[#1E4A3E]">${escapeHtml(val)}</dd>`).join('')}</dl>`
 }
 
 function trail(v: SignoffView) {
@@ -52,11 +52,11 @@ function trail(v: SignoffView) {
   } else if (v.completedOn) steps.push({ done: false, text: 'Waiting for the customer to sign off', icon: 'pen-line' })
   for (const e of v.events) steps.push(e.type === 'problem' ? { done: true, text: `Problem reported on ${day(e.at)}`, icon: 'triangle-alert' } : { done: true, text: `Put right on ${day(e.at)}`, icon: 'wrench' })
   if (v.problemAt && !v.putRightAt) steps.push({ done: false, text: 'Waiting to be put right', icon: 'wrench' })
-  return `<ol class="flex flex-col gap-3">${steps.map(s => `<li class="flex items-center gap-3 text-[15px] ${s.done ? 'text-[#1E4A3E]' : 'text-[#5C6B65]'}"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${s.done ? 'bg-[#1E4A3E] text-[#FFFFFF]' : 'border border-[#EADFC6] text-[#2E6A56]'}">${icon(s.icon, 15)}</span>${escapeHtml(s.text)}</li>`).join('')}</ol>`
+  return `<ol class="flex flex-col gap-3">${steps.map(s => `<li class="flex items-center gap-3 text-[15px] ${s.done ? 'text-[#1E4A3E]' : 'text-[#3F5C53]'}"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${s.done ? 'bg-[#1E4A3E] text-[#FFFFFF]' : 'border border-[#EADFC6] text-[#2E6A56]'}">${icon(s.icon, 15)}</span>${escapeHtml(s.text)}</li>`).join('')}</ol>`
 }
 
 const askForm = (heading: string, text: string, cta: string) =>
-  `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6"><h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">${heading}</h2><p class="text-[15px] leading-relaxed text-[#1E4A3E]">${text}</p><form id="sign-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate><div class="flex-1"><label for="sign-email" class="text-sm text-[#5C6B65]">Your email</label><input id="sign-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">${cta}</button></form><p id="sign-ask-status" role="status" class="text-sm text-[#5C6B65]"></p></section>`
+  `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6"><h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">${heading}</h2><p class="text-[15px] leading-relaxed text-[#1E4A3E]">${text}</p><form id="sign-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate><div class="flex-1"><label for="sign-email" class="text-sm text-[#3F5C53]">Your email</label><input id="sign-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">${cta}</button></form><p id="sign-ask-status" role="status" class="text-sm text-[#3F5C53]"></p></section>`
 
 const yesNo = (name: string, legend: string) =>
   `<fieldset class="flex flex-col gap-2"><legend class="text-[15px] text-[#FFFFFF]">${legend}</legend><div class="flex gap-2">${['yes', 'no'].map(v => `<label class="flex cursor-pointer items-center gap-2 rounded-full border border-[#FBF1DE]/40 px-4 py-2 text-sm has-[:checked]:bg-[#FFFFFF] has-[:checked]:text-[#1E4A3E]"><input type="radio" name="${name}" value="${v}" class="sr-only">${v === 'yes' ? 'Yes' : 'No'}</label>`).join('')}</div></fieldset>`
@@ -98,9 +98,9 @@ function nextStep(v: SignoffView) {
   const rule = NEXT_STEPS.find(r => r.match.test(text))
   if (!rule) return ''
   const links = rule.next
-    .map(n => `<li><a href="/brief?service=${encodeURIComponent(n.service)}" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">${escapeHtml(n.service)}</a> <span class="text-[#5C6B65]">for ${escapeHtml(n.why)}</span></li>`)
+    .map(n => `<li><a href="/brief?service=${encodeURIComponent(n.service)}" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">${escapeHtml(n.service)}</a> <span class="text-[#3F5C53]">for ${escapeHtml(n.why)}</span></li>`)
     .join('')
-  return `<section aria-labelledby="next-title" class="flex flex-col gap-2 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="next-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Anything else to finish off?</h2><p class="text-[15px] leading-relaxed text-[#5C6B65]">Get up to three quotes from checked local professionals, free and with no calls until you choose:</p><ul class="flex flex-col gap-1.5 text-[15px] leading-relaxed">${links}</ul></section>`
+  return `<section aria-labelledby="next-title" class="flex flex-col gap-2 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="next-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Anything else to finish off?</h2><p class="text-[15px] leading-relaxed text-[#3F5C53]">Get up to three quotes from checked local professionals, free and with no calls until you choose:</p><ul class="flex flex-col gap-1.5 text-[15px] leading-relaxed">${links}</ul></section>`
 }
 
 function actions(v: SignoffView, customer: boolean) {
@@ -116,16 +116,16 @@ function actions(v: SignoffView, customer: boolean) {
     case 'awaiting-signoff':
       if (customer) return signForm(v)
       return v.lockedAt
-        ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6"><h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Finished, waiting for sign-off</h2><p class="text-[15px] leading-relaxed text-[#1E4A3E]">The customer who locked this scope signs it off. Lost the email? Enter the same address to get a new link.</p><form id="sign-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate><div class="flex-1"><label for="sign-email" class="text-sm text-[#5C6B65]">Your email</label><input id="sign-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a new link</button></form><p id="sign-ask-status" role="status" class="text-sm text-[#5C6B65]"></p></section>`
+        ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6"><h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Finished, waiting for sign-off</h2><p class="text-[15px] leading-relaxed text-[#1E4A3E]">The customer who locked this scope signs it off. Lost the email? Enter the same address to get a new link.</p><form id="sign-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate><div class="flex-1"><label for="sign-email" class="text-sm text-[#3F5C53]">Your email</label><input id="sign-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a new link</button></form><p id="sign-ask-status" role="status" class="text-sm text-[#3F5C53]"></p></section>`
         : askForm('Are you the customer?', `Sign off the work from your own inbox. You get a dated record of the work${v.warrantyMonths ? ' and its warranty' : ''}, and ${name} gets it counted on their record if it was done as agreed.`, 'Email me a link to sign off')
     default: {
       if (!customer) return ''
       const problem =
         v.warrantyUntil && v.warrantyUntil >= today && v.stage !== 'problem'
-          ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6"><h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Something not right?</h2><p class="text-[15px] leading-relaxed text-[#1E4A3E]">Under the warranty, until ${day(v.warrantyUntil)}, you can report a problem here. ${name} is emailed your message and email address so they can arrange to put it right.</p><form id="problem-form" class="flex flex-col gap-3" novalidate><label for="problem-note" class="text-sm text-[#5C6B65]">What’s wrong</label><textarea id="problem-note" rows="3" maxlength="1000" class="${field} leading-relaxed"></textarea><button type="submit" class="${button}">${icon('triangle-alert', 16)}Report a problem</button></form><p id="problem-status" role="status" class="text-sm text-[#5C6B65]"></p></section>`
+          ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6"><h2 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Something not right?</h2><p class="text-[15px] leading-relaxed text-[#1E4A3E]">Under the warranty, until ${day(v.warrantyUntil)}, you can report a problem here. ${name} is emailed your message and email address so they can arrange to put it right.</p><form id="problem-form" class="flex flex-col gap-3" novalidate><label for="problem-note" class="text-sm text-[#3F5C53]">What’s wrong</label><textarea id="problem-note" rows="3" maxlength="1000" class="${field} leading-relaxed"></textarea><button type="submit" class="${button}">${icon('triangle-alert', 16)}Report a problem</button></form><p id="problem-status" role="status" class="text-sm text-[#3F5C53]"></p></section>`
           : ''
       // Withdrawing consent to publish is as easy as giving it: one button on the customer's own link.
-      const publishing = `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><p class="text-[15px] leading-relaxed text-[#1E4A3E]">${v.isPublic ? 'Your anonymised record is published on Hobwell.' : 'Your record isn’t published. You can publish an anonymised version: the job, area, month and your answers, never your name or address.'}</p><div class="flex shrink-0 flex-wrap items-center gap-3"><button type="button" id="publish-toggle" data-publish="${v.isPublic ? 'false' : 'true'}" class="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#1E4A3E] px-4 py-2.5 text-sm text-[#1E4A3E] transition hover:bg-[#FFFFFF] disabled:opacity-60">${icon(v.isPublic ? 'eye-off' : 'eye', 16)}${v.isPublic ? 'Stop publishing my record' : 'Publish my record'}</button><p id="publish-status" role="status" class="text-sm text-[#5C6B65]"></p></div></section>`
+      const publishing = `<section class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><p class="text-[15px] leading-relaxed text-[#1E4A3E]">${v.isPublic ? 'Your anonymised record is published on Hobwell.' : 'Your record isn’t published. You can publish an anonymised version: the job, area, month and your answers, never your name or address.'}</p><div class="flex shrink-0 flex-wrap items-center gap-3"><button type="button" id="publish-toggle" data-publish="${v.isPublic ? 'false' : 'true'}" class="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#1E4A3E] px-4 py-2.5 text-sm text-[#1E4A3E] transition hover:bg-[#FFFFFF] disabled:opacity-60">${icon(v.isPublic ? 'eye-off' : 'eye', 16)}${v.isPublic ? 'Stop publishing my record' : 'Publish my record'}</button><p id="publish-status" role="status" class="text-sm text-[#3F5C53]"></p></div></section>`
       return problem + publishing + nextStep(v)
     }
   }
@@ -136,7 +136,7 @@ type ReceiptLink = { id: number; name: string; type: string; url: string }
 function receiptsSection(receipts: ReceiptLink[], total: number) {
   if (!total) return ''
   if (!receipts.length) {
-    return `<p class="flex items-center gap-2 text-sm text-[#5C6B65]">${icon('receipt', 16, 'text-[#1E4A3E]')}${total} materials receipt${total === 1 ? '' : 's'} shared with the customer.</p>`
+    return `<p class="flex items-center gap-2 text-sm text-[#3F5C53]">${icon('receipt', 16, 'text-[#1E4A3E]')}${total} materials receipt${total === 1 ? '' : 's'} shared with the customer.</p>`
   }
   return `<section aria-labelledby="receipts-title" class="flex flex-col gap-2 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="receipts-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Materials receipts</h2><ul class="flex flex-col gap-1.5 text-[15px]">${receipts.map(r => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">${icon(r.type === 'application/pdf' ? 'file-text' : 'image', 16)}${escapeHtml(r.name)}</a></li>`).join('')}</ul></section>`
 }
@@ -148,7 +148,7 @@ export async function signoffPage(v: SignoffView, origin: string, token: string 
       <div class="grid gap-8 py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
         <article aria-labelledby="sign-title" class="flex flex-col gap-6">
           <div>
-            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5C6B65]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Scope lock and work record · ${escapeHtml(v.business.name)}</p>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Scope lock and work record · ${escapeHtml(v.business.name)}</p>
             <h1 id="sign-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(v.title)}</h1>
             ${v.notes ? `<p class="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-[#1E4A3E]">${escapeHtml(v.notes)}</p>` : ''}
           </div>
@@ -158,7 +158,7 @@ export async function signoffPage(v: SignoffView, origin: string, token: string 
           <section aria-labelledby="trail-title" class="flex flex-col gap-3 border-t border-[#EADFC6] pt-6">
             <h2 id="trail-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">The record</h2>
             ${trail(v)}
-            <p class="text-sm text-[#5C6B65]">Dates are recorded by Hobwell when each step happens and can’t be edited. The customer confirms from their own email address, which is never shown.</p>
+            <p class="text-sm text-[#3F5C53]">Dates are recorded by Hobwell when each step happens and can’t be edited. The customer confirms from their own email address, which is never shown.</p>
             ${
               v.signedAt
                 ? `<div class="flex flex-col gap-2 rounded-xl bg-[#FBF1DE] p-4 text-[15px] leading-relaxed text-[#1E4A3E]">

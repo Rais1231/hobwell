@@ -15,13 +15,13 @@ export async function GET() {
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFF9EE', padding: '44px 60px', color: '#1E4A3E' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: 34, letterSpacing: -1 }}>hobwell.</div>
-          <div style={{ fontSize: 22, color: '#5C6B65' }}>Research · Companies House data</div>
+          <div style={{ fontSize: 22, color: '#3F5C53' }}>Research · Companies House data</div>
         </div>
         <div style={{ display: 'flex', gap: 48, alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', width: 440, gap: 10 }}>
             <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1, color: '#1E4A3E' }}>{ratio ?? 'New firms'}</div>
             <div style={{ fontSize: 34, lineHeight: 1.2, letterSpacing: -0.5 }}>new building companies closed within two years</div>
-            {r ? <div style={{ fontSize: 22, color: '#5C6B65' }}>{`${r.totals.closedWithin2.toLocaleString('en-GB')} of ${r.totals.formed.toLocaleString('en-GB')} formed since 2023, ${r.towns.length} towns`}</div> : null}
+            {r ? <div style={{ fontSize: 22, color: '#3F5C53' }}>{`${r.totals.closedWithin2.toLocaleString('en-GB')} of ${r.totals.formed.toLocaleString('en-GB')} formed since 2023, ${r.towns.length} towns`}</div> : null}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 9 }}>
             {towns.map(t => {
@@ -38,7 +38,7 @@ export async function GET() {
             })}
           </div>
         </div>
-        <div style={{ fontSize: 22, color: '#5C6B65' }}>Check a company before you pay a deposit: hobwell.co.uk/check</div>
+        <div style={{ fontSize: 22, color: '#3F5C53' }}>Check a company before you pay a deposit: hobwell.co.uk/check</div>
       </div>
     ),
     SIZE,

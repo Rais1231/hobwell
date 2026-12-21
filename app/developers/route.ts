@@ -6,12 +6,12 @@ import { mcpTools } from '@/lib/mcp'
 // /developers: how to use Hobwell's open data from code or an AI assistant.
 const code = (text: string) => `<pre class="overflow-x-auto rounded-xl bg-[#16302A] p-4 text-[13px] leading-relaxed text-[#FBF1DE]"><code>${escapeHtml(text)}</code></pre>`
 const section = (id: string, title: string, body: string) => `<section aria-labelledby="${id}" class="flex flex-col gap-3 border-t border-[#EADFC6] pt-8"><h2 id="${id}" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]">${title}</h2>${body}</section>`
-const p = (html: string) => `<p class="max-w-3xl text-[15px] leading-relaxed text-[#5C6B65]">${html}</p>`
+const p = (html: string) => `<p class="max-w-3xl text-[15px] leading-relaxed text-[#3F5C53]">${html}</p>`
 
 export async function GET(req: Request) {
   const origin = siteOrigin(req)
   const template = await loadTemplate('town')
-  const tools = mcpTools.map(t => `<li class="flex flex-col gap-1 rounded-xl border border-[#EADFC6] bg-[#FFFFFF] p-4"><code class="text-sm text-[#1E4A3E]">${escapeHtml(t.name)}</code><span class="text-[15px] leading-relaxed text-[#5C6B65]">${escapeHtml(t.description)}</span></li>`).join('')
+  const tools = mcpTools.map(t => `<li class="flex flex-col gap-1 rounded-xl border border-[#EADFC6] bg-[#FFFFFF] p-4"><code class="text-sm text-[#1E4A3E]">${escapeHtml(t.name)}</code><span class="text-[15px] leading-relaxed text-[#3F5C53]">${escapeHtml(t.description)}</span></li>`).join('')
   const body = `
     <div class="flex flex-col gap-8 py-10">
       ${header('Developers and AI assistants', 'Hobwell’s open data and tools', 'Check UK companies and quotes, find checked tradespeople and verify work receipts, from code or from an AI assistant. Free, read-only and public data only.')}

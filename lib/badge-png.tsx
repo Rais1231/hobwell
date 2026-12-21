@@ -19,10 +19,10 @@ export function pngBadge(f: BadgeFacts) {
           <img src={MARK_DATA_URI} width={24 * scale} height={24 * scale} alt="" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 * scale }}>
-          <div style={{ fontSize: 9.5 * scale, letterSpacing: 1.2 * scale, color: '#5C6B65' }}>{BADGE_HEADING}</div>
+          <div style={{ fontSize: 9.5 * scale, letterSpacing: 1.2 * scale, color: '#3F5C53' }}>{BADGE_HEADING}</div>
           <div style={{ fontSize: 16 * scale, fontWeight: 600, color: '#1E4A3E' }}>{f.name.length > 30 ? `${f.name.slice(0, 29)}…` : f.name}</div>
           {f.company ? <div style={{ fontSize: 11.5 * scale, color: '#1E4A3E' }}>{f.company}</div> : null}
-          {f.track ? <div style={{ fontSize: 11 * scale, color: '#5C6B65' }}>{f.track}</div> : null}
+          {f.track ? <div style={{ fontSize: 11 * scale, color: '#3F5C53' }}>{f.track}</div> : null}
         </div>
       </div>
     ),

@@ -19,7 +19,7 @@ export async function GET(req: Request) {
           <h2 id="qw-preview-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">How it looks</h2>
           ${snippet}
         </section>
-        <aside class="rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#5C6B65] sm:p-6">
+        <aside class="rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#3F5C53] sm:p-6">
           <p>The prices are the same typical UK ranges as Hobwell’s <a href="/quote-check" class="${link}">quote checker</a>, and they’re updated for you. Want a different size or a version for your area? Email <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>.</p>
         </aside>
         <script>

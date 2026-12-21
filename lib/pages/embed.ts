@@ -15,7 +15,7 @@ export function embedQuoteCheck(origin: string, jobs: QuoteJob[], result: QuoteC
   const verdict = result
     ? `<div role="status" class="flex flex-col gap-1 rounded-xl bg-[#FBF1DE] px-4 py-3">
         <p class="text-base" style="color:${TONE[result.tone]}">${escapeHtml(result.headline)}</p>
-        <p class="text-sm leading-relaxed text-[#5C6B65]">${escapeHtml(result.detail)} Typical UK range: £${result.low.toLocaleString('en-GB')} to £${result.high.toLocaleString('en-GB')}.</p>
+        <p class="text-sm leading-relaxed text-[#3F5C53]">${escapeHtml(result.detail)} Typical UK range: £${result.low.toLocaleString('en-GB')} to £${result.high.toLocaleString('en-GB')}.</p>
         <a href="${escapeHtml(full)}" target="_blank" rel="noopener" class="mt-1 text-sm text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">See the full check and questions to ask</a>
       </div>`
     : chosen.price
@@ -36,16 +36,16 @@ export function embedQuoteCheck(origin: string, jobs: QuoteJob[], result: QuoteC
   <main class="flex flex-col gap-3 p-4">
     <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Is this quote fair?</h1>
     <form method="get" action="/embed/quote-check" target="_self" class="flex flex-col gap-2">
-      <label class="flex flex-col gap-1 text-sm text-[#5C6B65]">The job
+      <label class="flex flex-col gap-1 text-sm text-[#3F5C53]">The job
         <select name="job" class="w-full rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3 py-2.5 text-[15px] text-[#1E4A3E]">${options}</select>
       </label>
-      <label class="flex flex-col gap-1 text-sm text-[#5C6B65]">The price you were quoted (£)
+      <label class="flex flex-col gap-1 text-sm text-[#3F5C53]">The price you were quoted (£)
         <input name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${escapeHtml(chosen.price)}" class="w-full rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3 py-2.5 text-[15px] text-[#1E4A3E]">
       </label>
       <button type="submit" class="mt-1 rounded-full bg-[#1E4A3E] px-5 py-2.5 text-sm text-[#FFFFFF]">Check the price</button>
     </form>
     ${verdict}
-    <p class="text-xs text-[#5C6B65]">Typical UK prices from published price guides. Free from <a href="${escapeHtml(origin)}/?ref=widget" target="_blank" rel="noopener" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">Hobwell</a>, the UK’s free way to find checked local trades.</p>
+    <p class="text-xs text-[#3F5C53]">Typical UK prices from published price guides. Free from <a href="${escapeHtml(origin)}/?ref=widget" target="_blank" rel="noopener" class="text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">Hobwell</a>, the UK’s free way to find checked local trades.</p>
   </main>
 </body>
 </html>`

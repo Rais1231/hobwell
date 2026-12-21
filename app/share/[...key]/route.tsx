@@ -14,17 +14,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ key: st
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFF9EE', padding: '48px 60px', color: '#1E4A3E' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: 36, letterSpacing: -1 }}>hobwell.</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 24, color: '#5C6B65' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 24, color: '#3F5C53' }}>
             <div style={{ width: 40, height: 2, background: '#E9A23B' }} />
             {card.kicker}
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <div style={{ fontSize: titleSize, letterSpacing: -2, lineHeight: 1.05, maxWidth: 1040 }}>{card.title}</div>
-          {card.sub ? <div style={{ fontSize: 32, lineHeight: 1.35, color: '#5C6B65', maxWidth: 980 }}>{card.sub}</div> : null}
+          {card.sub ? <div style={{ fontSize: 32, lineHeight: 1.35, color: '#3F5C53', maxWidth: 980 }}>{card.sub}</div> : null}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '2px solid #EADFC6', paddingTop: 22 }}>
-          <div style={{ fontSize: 24, color: '#5C6B65' }}>{card.footer}</div>
+          <div style={{ fontSize: 24, color: '#3F5C53' }}>{card.footer}</div>
           <div style={{ display: 'flex', fontSize: 22, color: '#FFFFFF', background: '#1E4A3E', borderRadius: 999, padding: '10px 22px' }}>ID and insurance checked</div>
         </div>
       </div>
