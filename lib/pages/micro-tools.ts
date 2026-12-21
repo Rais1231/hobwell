@@ -46,7 +46,8 @@ export function moreTools(current: string) {
         </nav>`
 }
 
-export async function toolPage(meta: { slug: string; title: string; description: string; origin: string }, body: string) {
+/** `wide` is for tools laid out as a form beside a live result, which need more than a reading width. */
+export async function toolPage(meta: { slug: string; title: string; description: string; origin: string; wide?: boolean }, body: string) {
   const template = await loadTemplate('town')
   const url = `${meta.origin}/tools/${meta.slug}`
   const name = others[meta.slug]?.title ?? meta.title.replace(/ — Hobwell$/, '')
@@ -73,7 +74,9 @@ export async function toolPage(meta: { slug: string; title: string; description:
       publisher: { '@type': 'Organization', name: 'Hobwell', url: meta.origin },
     },
   ]
-  return renderPage(template, { title: meta.title, description: meta.description, url, image: shareImage(meta.origin, 'page', meta.slug), jsonLd }, `<div class="flex flex-col gap-8 py-10">${body}${moreTools(meta.slug)}</div>`)
+  // The tool itself keeps to a reading width, so fields, notes and results are sized to what's in them rather than
+  // stretched across a wide screen. "More free tools" below still uses the full width.
+  return renderPage(template, { title: meta.title, description: meta.description, url, image: shareImage(meta.origin, 'page', meta.slug), jsonLd }, `<div class="flex flex-col gap-8 py-10"><div class="flex w-full ${meta.wide ? 'max-w-5xl' : 'max-w-3xl'} flex-col gap-8">${body}</div>${moreTools(meta.slug)}</div>`)
 }
 
 // ---------- Home work agreement ----------
