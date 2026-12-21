@@ -19,7 +19,7 @@ const TONE: Record<QuoteCheck['tone'], string> = {
 function form(jobs: QuoteJob[], c: QuoteCheck | null) {
   const options = jobs.map(j => `<option value="${escapeHtml(j.slug)}"${c?.job.slug === j.slug ? ' selected' : ''}>${escapeHtml(j.name)}</option>`).join('')
   return `
-        <form action="/quote-check" method="get" class="grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-6">
+        <form action="/quote-check#result" method="get" class="grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-6">
           <div><label for="qc-job" class="text-sm text-[#4E5B4C]">The job</label><select id="qc-job" name="job" class="${field}">${options}</select></div>
           <div><label for="qc-price" class="text-sm text-[#4E5B4C]">They quoted (£)</label><input id="qc-price" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${c ? c.price : ''}" class="${field} tabular-nums"></div>
           <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check it</button>
@@ -40,7 +40,7 @@ function result(c: QuoteCheck, origin: string) {
   const shareText = `Quote check${c.area ? ` (${c.area})` : ''}: ${money(c.price)} for "${c.job.name}" vs a typical UK range of ${money(c.low)}–${money(c.high)}${c.gap ? ` (${c.gap})` : ''}.${c.company ? ` Company: ${c.company.label}.` : ''} Am I right to push back? Check yours free:`
   const conditions = [c.area, c.london ? 'London prices' : null, c.urgent ? 'emergency or out-of-hours visit' : null].filter(Boolean).join(' · ')
   return `
-        <section aria-labelledby="qc-result" class="flex flex-col gap-6">
+        <section id="result" aria-labelledby="qc-result" class="flex scroll-mt-6 flex-col gap-6">
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
             <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
             <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>

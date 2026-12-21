@@ -415,7 +415,7 @@
 
         const fail = (message, field) => {
           $('auth-error').textContent = message;
-          document.querySelectorAll('#auth-form input').forEach(input => input.removeAttribute('aria-invalid'));
+          document.querySelectorAll('#auth-form input, #auth-form select').forEach(input => input.removeAttribute('aria-invalid'));
           if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
         };
 
@@ -424,11 +424,12 @@
           const name = $('auth-name').value.trim();
           const email = $('auth-email').value.trim();
           const password = $('auth-password').value;
-          if (signUp && !name) return fail('Please add your name.', $('auth-name'));
           const business = $('auth-business').value.trim();
           const tradeType = $('auth-trade').value;
+          // In the same order as the form, top to bottom, so each tap points to the next empty field.
           if (signUp && isTrade() && business.length < 2) return fail('Please add your business name.', $('auth-business'));
           if (signUp && isTrade() && !tradeType) return fail('Please choose your trade.', $('auth-trade'));
+          if (signUp && !name) return fail('Please add your name.', $('auth-name'));
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.', $('auth-email'));
           if (password.length < 8) return fail(signUp ? 'Your password needs at least 8 characters.' : 'Please enter your password.', $('auth-password'));
           fail('');
