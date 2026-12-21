@@ -62,7 +62,7 @@ const tradeBrief = (trade: TownTrade): BriefFor => {
 
 // Service + areaServed markup, so search engines know which trades Hobwell arranges in which towns and postcode
 // districts. Hobwell is the provider of the matching service; the work itself is done by the businesses quoting.
-const hobwellOrg = (origin: string) => ({ '@type': 'Organization', name: 'Hobwell', url: origin, logo: `${origin}/icon.svg` })
+const hobwellOrg = (origin: string) => ({ '@type': 'Organization', name: 'Hobwell', url: origin, logo: `${origin}/hobwell/icons/logo-512.png` })
 
 const townArea = (town: Town) => [
   { '@type': 'City', name: town.name, containedInPlace: { '@type': 'AdministrativeArea', name: town.county } },

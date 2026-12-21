@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   title: 'Hobwell — Get the job done well.',
   description: 'Find the right people for the job. Hobwell shows how local tradespeople work, from clear quotes to putting things right.',
   icons: {
-    icon: [{ url: '/hobwell/favicon.svg', type: 'image/svg+xml' }],
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/hobwell/favicon.svg', type: 'image/svg+xml' },
+      { url: '/hobwell/icons/favicon-96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/hobwell/icons/favicon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
     apple: '/hobwell/apple-touch-icon.png',
   },
 }
