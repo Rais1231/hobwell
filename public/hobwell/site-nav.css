@@ -1,10 +1,14 @@
-/* Moving between pages feels like one app: the browser swaps pages with a quick cross-fade instead of a blank flash.
+/* The page colour lives on the root too, so the canvas behind a page (shown during a page change, an overscroll
+   bounce or a slow load) is the site's off-white, never bare white. */
+html { background-color: #FAF9F6; }
+
+/* Moving between pages feels like one app: the browser swaps pages without a blank flash. The old page stays solid
+   while the new one fades in on top of it, so there's never a see-through moment that lets the canvas show through.
    The header is identical on both pages, so it appears to stay still while the content changes. Browsers without
    cross-document view transitions simply navigate as before. */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: hb-page-out 120ms ease-out both; }
-::view-transition-new(root) { animation: hb-page-in 180ms ease-out both; }
-@keyframes hb-page-out { to { opacity: 0; } }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: hb-page-in 140ms ease-out both; }
 @keyframes hb-page-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
