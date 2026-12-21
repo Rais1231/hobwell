@@ -30,6 +30,11 @@ const PROSE_CSS = `
   .hb-prose li + li { margin-top: 0.45em; }
   .hb-prose li::marker { color: #929E73; }
   .hb-prose a { color: #244B3D; text-decoration: underline; text-decoration-color: #929E73; text-underline-offset: 4px; }
+  /* Beside the guide the quote box is narrow: it starts flush, and the button shows just its arrow (it keeps its aria-label). */
+  @media (min-width: 1024px) {
+    #guide-aside > div > section:first-child { margin-top: 0; }
+    #guide-aside #town-brief button span { display: none; }
+  }
 `
 
 // Same output as the CMS's <Content> component. The pages here are HTML strings, and react-dom/server isn't
@@ -163,16 +168,25 @@ export async function guidePage(slug: string, origin: string) {
   const body = `
       <style>${PROSE_CSS}</style>
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }, { name: d.title }])}
-      <article class="max-w-3xl pb-6 pt-2">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
-        <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(d.title)}</h1>
-        ${d.description ? `<p class="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">${escapeHtml(d.description)}</p>` : ''}
-        ${short ? `<p id="short-answer" class="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#263E34]"><strong class="font-medium">Short answer:</strong> ${escapeHtml(short.answer)}</p>` : ''}
-        ${priceTable(guide)}
-        ${quoteBox(guide)}
-        ${regsCallout(guide)}
-        <div class="mt-10">${articleHtml(guide.body)}</div>
-        ${faqSection(guide)}
+      <article class="grid pb-6 pt-2 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-x-14">
+        <div class="min-w-0 max-w-2xl lg:col-start-1">
+          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#5E6A5B]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
+          <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(d.title)}</h1>
+          ${d.description ? `<p class="mt-4 text-pretty text-[17px] leading-relaxed text-[#5E6A5B]">${escapeHtml(d.description)}</p>` : ''}
+          ${short ? `<p id="short-answer" class="mt-5 text-pretty text-[17px] leading-relaxed text-[#263E34]"><strong class="font-medium">Short answer:</strong> ${escapeHtml(short.answer)}</p>` : ''}
+          ${priceTable(guide)}
+        </div>
+        <!-- On wide screens the quote box sits beside the guide and stays in view while reading; on phones it follows the short answer. -->
+        <aside id="guide-aside" aria-label="Get quotes" class="min-w-0 max-w-2xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-10">
+          <div class="lg:sticky lg:top-6">
+            ${quoteBox(guide)}
+            ${regsCallout(guide)}
+          </div>
+        </aside>
+        <div class="min-w-0 max-w-2xl lg:col-start-1">
+          <div class="mt-10">${articleHtml(guide.body)}</div>
+          ${faqSection(guide)}
+        </div>
       </article>
       ${related(guide, all)}`
 

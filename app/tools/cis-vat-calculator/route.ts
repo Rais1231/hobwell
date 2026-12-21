@@ -9,6 +9,7 @@ export async function GET(req: Request) {
       title: 'CIS & reverse-charge VAT calculator for UK subcontractors — Hobwell',
       description: 'Work out your invoice, the CIS deduction (20%, 30% or gross) and the domestic reverse charge for VAT, and see what you’ll actually be paid. Free, no sign-up.',
       origin: siteOrigin(req),
+      wide: true,
     },
     cisVatBody(),
   )
