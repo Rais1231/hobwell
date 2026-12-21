@@ -174,8 +174,8 @@ export async function guidePage(slug: string, origin: string) {
         <div class="min-w-0 max-w-2xl lg:col-start-1">
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${KIND_LABEL[d.kind]} · Updated ${escapeHtml(formatDate(d.reviewed))}</p>
           <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(d.title)}</h1>
-          ${d.description ? `<p class="mt-4 text-pretty text-[17px] leading-relaxed text-[#3F5C53]">${escapeHtml(d.description)}</p>` : ''}
-          ${short ? `<p id="short-answer" class="mt-5 text-pretty text-[17px] leading-relaxed text-[#1E4A3E]"><strong class="font-medium">Short answer:</strong> ${escapeHtml(short.answer)}</p>` : ''}
+          ${d.description ? `<p class="mt-4 text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">${escapeHtml(d.description)}</p>` : ''}
+          ${short ? `<p id="short-answer" class="mt-6 text-pretty rounded-2xl bg-[#FBF1DE] px-5 py-4 text-[16px] leading-relaxed text-[#1E4A3E]"><strong class="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#2E6A56]"><span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#E9A23B]"></span>Short answer</strong> ${escapeHtml(short.answer)}</p>` : ''}
           ${priceTable(guide)}
         </div>
         <!-- On wide screens the quote box sits beside the guide and stays in view while reading; on phones it follows the short answer. -->
