@@ -251,6 +251,10 @@ export async function guideListHtml() {
   const costs = all.filter(g => g.data.kind === 'cost-guide')
   const checklists = all.filter(g => g.data.kind === 'checklist')
 
+  // The year and "prices checked" date come from the guides themselves, so they move on as guides are re-reviewed.
+  const latestReview = costs.map(g => g.data.reviewed).sort().at(-1) ?? ''
+  const year = latestReview.slice(0, 4)
+
   const known = new Set(COST_GROUPS.flatMap(g => g.services))
   const groups = [
     ...COST_GROUPS.map(group => ({ title: group.title, guides: costs.filter(g => group.services.includes(g.data.service ?? '')) })),
@@ -272,8 +276,9 @@ export async function guideListHtml() {
         <section id="cost-guides" aria-labelledby="cost-guides-title" class="scroll-mt-6 border-t border-[#DDE2D5] py-10">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div class="max-w-xl">
-              <h2 id="cost-guides-title" class="text-xl font-normal tracking-tight sm:text-2xl">UK cost guides</h2>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">What common jobs typically cost in 2026. Open one for what a fair quote includes, and quotes from checked local professionals.</p>
+              <h2 id="cost-guides-title" class="text-xl font-normal tracking-tight sm:text-2xl">UK cost guides${year ? ` ${year}` : ''}</h2>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">What common jobs typically cost${year ? ` in ${year}` : ''}. Open one for what a fair quote includes, and quotes from checked local professionals.</p>
+              ${latestReview ? `<p class="mt-2 inline-flex items-center gap-1.5 text-sm text-[#6F7C53]"><i data-lucide="calendar-check" class="shrink-0" style="width:15px;height:15px" aria-hidden="true"></i>Prices checked ${escapeHtml(formatDate(latestReview))}</p>` : ''}
             </div>
             <div class="w-full lg:max-w-sm">
               <label for="cost-search" class="sr-only">Search the cost guides</label>
