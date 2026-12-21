@@ -11,6 +11,7 @@ import {
 } from '@/lib/match-fees'
 import { matchBeingChosen, onFeeApproved, onFeeFailed } from '@/lib/matching'
 import { stripe, webhookSecret } from '@/lib/stripe'
+import { confirmPaid } from '@/lib/support-orders'
 
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 const id = (value: string | { id: string } | null | undefined) => (typeof value === 'string' ? value : value?.id ?? null)
@@ -46,6 +47,11 @@ export async function POST(req: Request) {
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object
+        // Business support packages (lib/support-orders.ts). Bank payments can settle later, as async_payment_succeeded.
+        if (session.metadata?.purpose === 'support-order') {
+          await confirmPaid(session)
+          break
+        }
         const userId = session.metadata?.userId
         if (!userId) break
         if (session.metadata?.purpose === 'match-fee-card' && session.mode === 'setup') await confirmCardSetup(userId, session.id)

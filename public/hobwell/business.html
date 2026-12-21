@@ -33,6 +33,7 @@
     <script src="/hobwell/vendor/lucide.min.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
+    <script src="/hobwell/vendor/botid.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -344,7 +345,7 @@
               <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#244B3D]"></i>Keeping records and documents tidy for your accountant</li>
             </ul>
             <p class="mt-4 text-[15px] leading-relaxed text-[#5E6A5B]">Cancel any time before your next billing date.</p>
-            <button type="button" data-package="admin" class="mt-5 inline-flex items-center justify-between gap-4 self-start rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Book and pay <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+            <button type="button" data-package="admin" class="mt-5 inline-flex items-center justify-between gap-4 self-start rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Ask about admin support <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
           </article>
 
           <article class="flex flex-col border-t border-[#263E34] pt-5">
@@ -360,6 +361,22 @@
               <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#244B3D]"></i>Two follow-up calls to keep things moving</li>
             </ul>
             <button type="button" data-package="growth" class="mt-5 inline-flex items-center justify-between gap-4 self-start rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Book and pay <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+          </article>
+
+          <article class="flex flex-col border-t border-[#263E34] pt-5">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="text-lg font-normal tracking-tight">Google Business Profile setup</h3>
+              <p class="shrink-0 text-lg tabular-nums">£149</p>
+            </div>
+            <p class="mt-1 text-sm text-[#5E6A5B]">One-off · paid upfront · usually done within 3 working days</p>
+            <p class="mt-4 text-[15px] leading-relaxed text-[#5E6A5B]">Be found on Google Maps and in local searches when customers look for your trade.</p>
+            <ul class="mt-4 flex flex-col gap-2 text-[15px] text-[#5E6A5B]">
+              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#244B3D]"></i>Your listing set up, or an existing one fixed: services, areas covered, hours and photos</li>
+              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#244B3D]"></i>A short review link to send customers after each job</li>
+              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#244B3D]"></i>A 30-minute walkthrough so you can keep it up to date yourself</li>
+            </ul>
+            <p class="mt-4 text-[15px] leading-relaxed text-[#5E6A5B]">The listing stays in your own Google account. Google’s verification and approval are up to Google, so we can’t promise rankings.</p>
+            <button type="button" data-package="google" class="mt-5 inline-flex items-center justify-between gap-4 self-start rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Book and pay <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
           </article>
         </div>
 
@@ -391,15 +408,17 @@
         <form id="book-form" novalidate="" aria-labelledby="book-form-title" class="flex flex-col gap-5">
           <div>
             <h2 id="book-form-title" class="text-xl font-normal tracking-tight">Book business support</h2>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Choose a package and tell us a little about your business. We’ll reply to arrange it, and you only pay once we’ve agreed the work.</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Choose a package and tell us a little about your business. You pay by card through Stripe, and we email you within one working day to arrange it.</p>
           </div>
+          <p id="book-return" hidden="" role="status" class="flex items-start gap-3 rounded-2xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]"><i data-lucide="circle-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span></span></p>
           <div>
             <label for="book-package" class="mb-2 block text-sm text-[#5E6A5B]">Package</label>
             <select id="book-package" name="package" required="" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
               <option value="call">Sounding board call · £75</option>
               <option value="start">Start your business pack · £249</option>
-              <option value="admin">Admin support · from £150 a month</option>
               <option value="growth">Growth plan · £395</option>
+              <option value="google">Google Business Profile setup · £149</option>
+              <option value="admin">Admin support · from £150 a month (ask first)</option>
             </select>
           </div>
           <div class="grid gap-5 sm:grid-cols-2">
@@ -424,11 +443,11 @@
             <span class="text-sm text-[#5E6A5B]">Price</span>
             <span id="book-total" class="text-lg tabular-nums">£75</span>
           </div>
-          <button type="submit" class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
-            <i data-lucide="mail" class="h-4 w-4"></i>
-            Send booking request
+          <button id="book-submit" type="submit" class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">
+            <i data-lucide="lock-keyhole" class="h-4 w-4" aria-hidden="true"></i>
+            <span id="book-submit-label">Continue to secure payment</span>
           </button>
-          <p data-form-status="" role="status" class="text-[15px] leading-relaxed text-[#5E6A5B]">Opens your email app with your request ready to send to hello@hobwell.co.uk. Nothing is charged.</p>
+          <p data-form-status="" role="status" class="text-[15px] leading-relaxed text-[#5E6A5B]">You’ll pay on Stripe’s secure page. Hobwell never sees your card details.</p>
         </form>
       </section>
 
@@ -541,8 +560,29 @@
         $('fee-calculator').addEventListener('submit', event => event.preventDefault());
         calculate();
 
-        const totals = { call: '£75', start: '£249', admin: '£150', growth: '£395' };
-        const updateTotal = () => $('book-total').textContent = totals[$('book-package').value];
+        // Display only: the server sets the price (lib/support-orders.ts). Admin support is quoted per business.
+        const totals = { call: '£75', start: '£249', growth: '£395', google: '£149', admin: 'from £150 a month' };
+        const byEmail = pkg => pkg === 'admin';
+        const updateTotal = () => {
+          const pkg = $('book-package').value;
+          $('book-total').textContent = totals[pkg];
+          $('book-submit-label').textContent = byEmail(pkg) ? 'Send request by email' : `Pay ${totals[pkg]} securely`;
+          $('book-form').querySelector('[data-form-status]').textContent = byEmail(pkg)
+            ? 'Opens your email app with your request ready to send. We’ll agree the hours with you before anything is charged.'
+            : 'You’ll pay on Stripe’s secure page. Hobwell never sees your card details.';
+        };
+        // Back from Stripe: a thank-you (the confirmation email is sent once Stripe confirms the payment), or a note
+        // that nothing was charged.
+        (() => {
+          const params = new URLSearchParams(location.search);
+          const ref = (params.get('paid') || '').toUpperCase();
+          const note = $('book-return');
+          if (/^HS-[0-9A-F]{12}$/.test(ref)) note.querySelector('span').textContent = `Thank you. Your booking reference is ${ref}. You’ll get a confirmation email shortly, and we’ll be in touch within one working day to arrange it.`;
+          else if (params.has('cancelled')) note.querySelector('span').textContent = 'Payment cancelled, and nothing was charged. You can try again below whenever you’re ready.';
+          else return;
+          note.hidden = false;
+          if (ref) window.va?.('event', { name: 'Support package paid' });
+        })();
         $('book-package').addEventListener('change', updateTotal);
         document.querySelectorAll('[data-package]').forEach(button => button.addEventListener('click', () => {
           $('book-package').value = button.dataset.package;
@@ -554,7 +594,8 @@
         const messages = {
           'book-form': 'Your email app should open with your request. If it doesn’t, email hello@hobwell.co.uk and we’ll reply to arrange it.',
         };
-        document.querySelectorAll('#book-form').forEach(form => form.addEventListener('submit', event => {
+        updateTotal();
+        document.querySelectorAll('#book-form').forEach(form => form.addEventListener('submit', async event => {
           event.preventDefault();
           const status = form.querySelector('[data-form-status]');
           form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
@@ -568,12 +609,38 @@
             invalid.focus();
             return;
           }
-          // No online booking yet: the request goes by email, so nothing is charged or stored here.
           const pkg = $('book-package');
-          const subject = `Business support: ${pkg.options[pkg.selectedIndex].text}`;
-          const body = `Name: ${$('book-name').value}\nEmail: ${$('book-email').value}\n\n${$('book-about').value}${form.elements['start-now'].checked ? '\n\nPlease start my service now.' : ''}`;
-          location.href = `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-          status.textContent = messages[form.id];
+          if (byEmail(pkg.value)) {
+            // Admin support is agreed per business first, so it's a request by email and nothing is charged here.
+            const subject = `Business support: ${pkg.options[pkg.selectedIndex].text}`;
+            const body = `Name: ${$('book-name').value}\nEmail: ${$('book-email').value}\n\n${$('book-about').value}${form.elements['start-now'].checked ? '\n\nPlease start my service now.' : ''}`;
+            location.href = `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            status.textContent = messages[form.id];
+            return;
+          }
+          const submit = $('book-submit');
+          submit.disabled = true;
+          status.textContent = 'Opening secure payment…';
+          try {
+            const res = await fetch('/api/support/checkout', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ package: pkg.value, name: $('book-name').value, email: $('book-email').value, about: $('book-about').value, startNow: form.elements['start-now'].checked }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.url) {
+              window.hobwellConversion?.('InitiateCheckout', { content_name: pkg.value });
+              location.href = data.url;
+              return;
+            }
+            status.textContent = res.status === 429 ? 'Too many tries in a short time. Please wait a few minutes and try again.'
+              : res.status === 403 ? (data.message || 'Please refresh the page and try again.')
+              : res.status === 400 ? 'Please check your name, email and what you’d like help with, then try again.'
+              : 'Payment couldn’t be opened just now, and nothing was charged. Please try again, or email hello@hobwell.co.uk.';
+          } catch {
+            status.textContent = 'You seem to be offline. Nothing was charged. Please try again.';
+          }
+          submit.disabled = false;
         }));
 
         const progress = $('reading-progress');

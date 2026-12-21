@@ -196,6 +196,27 @@ export const matchFee = pgTable('match_fee', {
   refundedAt: timestamp('refunded_at', { withTimezone: true }),
 })
 
+// A paid business support package (lib/support-orders.ts). ref is the business operation: one Checkout per order,
+// and it's marked paid once, whichever of Stripe's messages arrives first.
+export const supportOrder = pgTable('support_order', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  ref: text('ref').notNull().unique(),
+  package: text('package').notNull(),
+  amountPence: integer('amount_pence').notNull(),
+  currency: text('currency').notNull().default('gbp'),
+  name: text('name').notNull(),
+  email: text('email').notNull(),
+  about: text('about').notNull(),
+  startNow: boolean('start_now').notNull().default(false),
+  status: text('status').notNull().default('pending'),
+  checkoutSessionId: text('checkout_session_id').unique(),
+  paymentIntentId: text('payment_intent_id'),
+  livemode: boolean('livemode').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  paidAt: timestamp('paid_at', { withTimezone: true }),
+})
+
 // Credit a business earns towards its own match fees when a job it passed on goes ahead with someone else
 // (lib/fee-credits.ts). One row per paid fee that earned it, or per refunded fee whose credit is given back.
 export const feeCredit = pgTable('fee_credit', {
