@@ -424,6 +424,61 @@
         </script>
       </section>
 
+      <!-- Everything on Hobwell in one feed: guides, fair prices and free tools, from /api/feed (app/api/feed/route.ts). -->
+      <section id="everything" aria-labelledby="everything-title" class="mx-auto max-w-7xl scroll-mt-6 px-5 pt-14 sm:px-8 lg:px-12">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Everything on Hobwell</p>
+            <h2 id="everything-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-3 max-w-2xl text-balance text-2xl font-bold leading-tight tracking-[-0.01em] text-[#1E4A3E] sm:text-3xl">Prices, guides and tools, all in one place.</h2>
+          </div>
+          <p id="everything-count" class="text-sm text-[#3F5C53]" aria-live="polite"></p>
+        </div>
+        <div id="everything-filters" role="group" aria-label="Filter what you see" class="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"></div>
+        <ul id="everything-feed" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+          <li class="h-44 animate-pulse rounded-2xl bg-[#FBF1DE]"></li><li class="hidden h-44 animate-pulse rounded-2xl bg-[#FBF1DE] sm:block"></li><li class="hidden h-44 animate-pulse rounded-2xl bg-[#FBF1DE] lg:block"></li>
+        </ul>
+        <div class="mt-6 flex justify-center">
+          <button id="everything-more" type="button" hidden class="inline-flex items-center gap-2 rounded-full border border-[#1E4A3E]/20 bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold text-[#1E4A3E] transition hover:border-[#E9A23B]">Show more</button>
+        </div>
+        <script>
+          (() => {
+            const feed = document.getElementById('everything-feed');
+            const filters = document.getElementById('everything-filters');
+            const more = document.getElementById('everything-more');
+            const count = document.getElementById('everything-count');
+            const FILTERS = [['all', 'All'], ['price', 'Fair prices'], ['guide', 'Guides'], ['tool', 'Free tools'], ['heating', 'Heating'], ['plumbing', 'Plumbing'], ['electrics', 'Electrics'], ['outside', 'Roof & outside'], ['building', 'Building & windows']];
+            const DOT = { price: 'bg-[#E9A23B]', guide: 'bg-[#2E6A56]', tool: 'bg-[#1E4A3E]' };
+            const PAGE = 9;
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+            let items = [], active = 'all', shown = PAGE;
+
+            const card = it => `<li><a href="${esc(it.href)}" class="group flex h-full flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 transition hover:-translate-y-0.5 hover:border-[#E9A23B] hover:shadow-[0_14px_28px_-20px_rgba(22,48,42,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9A23B] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-2 w-2 rounded-full ${DOT[it.type]}"></span>${esc(it.label)}</span>
+                <span class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold leading-snug tracking-[-0.01em] text-[#1E4A3E] text-pretty">${esc(it.title)}</span>
+                <span class="line-clamp-2 text-sm leading-relaxed text-[#3F5C53]">${esc(it.text)}</span>
+                <span class="mt-auto flex items-end justify-between gap-3 pt-2">
+                  <span class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-extrabold tabular-nums text-[#1E4A3E]">${esc(it.figure)}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="shrink-0 text-[#2E6A56] transition group-hover:translate-x-1 motion-reduce:transition-none"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </span>
+              </a></li>`;
+
+            const visible = () => items.filter(it => active === 'all' || it.type === active || it.topic === active);
+            function render() {
+              const list = visible();
+              feed.innerHTML = list.slice(0, shown).map(card).join('') || '<li class="text-sm text-[#3F5C53]">Nothing here yet.</li>';
+              feed.setAttribute('aria-busy', 'false');
+              more.hidden = list.length <= shown;
+              count.textContent = `${list.length} ${list.length === 1 ? 'thing' : 'things'} to read, check and use`;
+              filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === active)));
+            }
+            filters.innerHTML = FILTERS.map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="false" class="shrink-0 rounded-full border border-[#EADFC6] bg-[#FFFFFF] px-3.5 py-1.5 text-[13px] text-[#1E4A3E] transition hover:border-[#E9A23B] aria-pressed:border-[#1E4A3E] aria-pressed:bg-[#1E4A3E] aria-pressed:text-[#FFFFFF]">${l}</button>`).join('');
+            filters.addEventListener('click', e => { const b = e.target.closest('button[data-filter]'); if (!b) return; active = b.dataset.filter; shown = PAGE; render(); });
+            more.addEventListener('click', () => { shown += PAGE; render(); });
+            fetch('/api/feed').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { items = d.items || []; render(); }).catch(() => { document.getElementById('everything').hidden = true; });
+          })();
+        </script>
+      </section>
+
       <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 py-12 sm:px-8 lg:px-12">
         <div class="flex flex-wrap items-end justify-between gap-5">
           <div>

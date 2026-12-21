@@ -102,6 +102,7 @@ const nextConfig = {
     '/tools/late-payment-interest': ['./public/hobwell/town.html'],
     '/tools/mtd-check': ['./public/hobwell/town.html'],
     '/api/open/v1/prices': ['./public/hobwell/quote-jobs.js'],
+    '/api/feed': ['./public/hobwell/quote-jobs.js', './.v0-cms/**/*.md'],
     '/tools/landlord-compliance': ['./public/hobwell/town.html'],
     '/tools/quote-analyser': ['./public/hobwell/town.html'],
     '/tools/complaint-letter': ['./public/hobwell/town.html'],
