@@ -11,6 +11,44 @@ export const visitorFeedback = pgTable('visitor_feedback', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// The doorstep scam radar (lib/doorstep.ts). Reports are anonymous: a postcode district, what was offered and how,
+// a scrubbed note, and "reporter", a one-way code from the visitor's connection (keyed with the site secret) so
+// one person can't make a warning alone. No IP, name, email or business is stored. Deleted after 90 days.
+export const doorstepReport = pgTable('doorstep_report', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  district: text('district').notNull(),
+  offer: text('offer').notNull(),
+  tactics: text('tactics').array().notNull().default([]),
+  note: text('note'),
+  reporter: text('reporter').notNull(),
+  hidden: boolean('hidden').notNull().default(false),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// Weekly "doorstep warnings for my area" emails, double opt-in like company alerts.
+export const doorstepAlert = pgTable(
+  'doorstep_alert',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    email: text('email').notNull(),
+    district: text('district').notNull(),
+    confirmToken: text('confirm_token').notNull().unique(),
+    unsubscribeToken: text('unsubscribe_token').notNull().unique(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    lastSentAt: timestamp('last_sent_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('doorstep_alert_email_district_key').on(t.email, t.district)],
+)
+
+// Staff notes per district: when Trading Standards were told about the reports there.
+export const doorstepDistrict = pgTable('doorstep_district', {
+  district: text('district').primaryKey(),
+  toldTradingStandardsAt: timestamp('told_trading_standards_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // Better Auth tables, shared with the existing hobwell.co.uk database. Column names match the live schema.
 export const user = pgTable('user', {
   id: text('id').primaryKey(),

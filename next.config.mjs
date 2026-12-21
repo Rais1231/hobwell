@@ -63,6 +63,7 @@ const pages = [
   { source: '/forgot-password', destination: '/hobwell/reset.html' },
   { source: '/reset-password', destination: '/hobwell/reset.html' },
   { source: '/check', destination: '/hobwell/check.html' },
+  { source: '/doorstep', destination: '/hobwell/doorstep.html' },
   { source: '/business', destination: '/hobwell/business.html' },
   { source: '/tools', destination: '/hobwell/tools.html' },
   { source: '/contact', destination: '/hobwell/contact.html' },

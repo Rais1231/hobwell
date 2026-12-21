@@ -3,6 +3,7 @@ import { recheckDemand } from '@/lib/check/demand'
 import { siteOrigin } from '@/lib/check/public-report'
 import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { sendDateReminders } from '@/lib/date-reminders'
+import { deleteOldReports, sendDoorstepAlerts } from '@/lib/doorstep'
 import { sendGrowthAdvice } from '@/lib/growth-advisor'
 import { sendSearchReport } from '@/lib/search-console'
 import { checkCompanies } from '@/lib/company-watch'
@@ -51,6 +52,15 @@ export async function GET(req: Request) {
     console.warn('[cron] growth advice failed:', error instanceof Error ? error.message : error)
     return null
   })
+  // Mondays: doorstep warnings to people who asked for their area; daily: reports older than 90 days go (lib/doorstep.ts).
+  const doorstepAlerts = await sendDoorstepAlerts(link).catch(error => {
+    console.warn('[cron] doorstep alerts failed:', error instanceof Error ? error.message : error)
+    return null
+  })
+  const doorstepDeleted = await deleteOldReports().catch(error => {
+    console.warn('[cron] doorstep cleanup failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
   // Customers' job photos and videos are kept for a few months only (lib/job-media.ts).
   const mediaDeleted = await deleteOldMedia().catch(error => {
     console.warn('[cron] media cleanup failed:', error instanceof Error ? error.message : error)
@@ -61,5 +71,5 @@ export async function GET(req: Request) {
     console.warn('[cron] demand recheck failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
 }
