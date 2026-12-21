@@ -56,6 +56,8 @@ const faces = [
   ['DM Sans', '@fontsource-variable/dm-sans', 'dm-sans', 'opsz', 'normal'],
   ['DM Sans', '@fontsource-variable/dm-sans', 'dm-sans', 'opsz', 'italic'],
   ['Manrope', '@fontsource-variable/manrope', 'manrope', 'wght', 'normal'],
+  // The hobwell wordmark. The opsz files carry weight too; the wordmark sets opsz 96, the display cut.
+  ['Bricolage Grotesque', '@fontsource-variable/bricolage-grotesque', 'bricolage-grotesque', 'opsz', 'normal'],
 ]
 let fontCss = ''
 for (const [family, pkg, base, axis, style] of faces) {
