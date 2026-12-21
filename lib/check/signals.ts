@@ -1,4 +1,4 @@
-import type { CompanyProfile, Officer } from './companies-house'
+import type { CompanyProfile, DirectorHistory, Officer } from './companies-house'
 import type { FilingRecord } from './filing-record'
 import { STATUS_LABEL } from './labels'
 import type { FoodRating, PaymentReport } from './sources'
@@ -27,6 +27,8 @@ export type CheckInput = {
   profile: CompanyProfile
   officers: Officer[]
   disqualifiedMatches: string[]
+  /** The current directors' other companies (lib/check/companies-house.ts directorHistory). Null when unread. */
+  history?: DirectorHistory | null
   payment: PaymentReport | null
   food: FoodRating[]
   today: Date
@@ -89,6 +91,21 @@ export function assess(input: CheckInput): { band: Band; signals: Signal[] } {
 
   if (disqualifiedMatches.length) {
     s.push({ id: 'disq', severity: 'ask', title: disqualifiedMatches.length === 1 ? 'A current director may match the disqualified directors list' : `${disqualifiedMatches.length} current directors may match the disqualified directors list`, why: 'Someone with the same full name and month and year of birth has been disqualified from running companies. It may well be a different person — compare the details on the official record before drawing any conclusion.', source: { label: 'Disqualified directors', href: 'https://find-and-update.company-information.service.gov.uk/search/disqualified-officers' } })
+  }
+
+  // Two or more of the directors' other companies failed owing money. One can happen to anyone; a pattern is a
+  // known sign of companies being closed and restarted to leave debts behind. "Ask", never "serious": it's a
+  // question for the business, not proof of anything.
+  const failed = input.history?.failed ?? []
+  if (failed.length >= 2) {
+    const named = failed.slice(0, 3).map(f => `${f.name} (${STATUS_LABEL[f.status] ?? f.status})`).join(', ')
+    s.push({
+      id: 'linked-failures',
+      severity: 'ask',
+      title: `The directors are linked to ${failed.length} other companies that went into insolvency`,
+      why: `On the official record: ${named}${failed.length > 3 ? ' and others' : ''}. A business can fail for honest reasons, but repeated failures are worth asking about. Don’t pay a large deposit upfront.`,
+      source: people,
+    })
   }
 
   if (payment) {

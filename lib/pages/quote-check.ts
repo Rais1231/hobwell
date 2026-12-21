@@ -1,5 +1,6 @@
 import 'server-only'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
+import { MIN_PEOPLE, type RealPrices } from '@/lib/price-index'
 import { type QuoteCheck, type QuoteJob, resultQuery } from '@/lib/quote-check'
 
 // /quote-check: "Is this quote fair?" as its own page, with a result anyone can share. Built on the server, so the
@@ -34,7 +35,7 @@ function form(jobs: QuoteJob[], c: QuoteCheck | null) {
         </form>`
 }
 
-function result(c: QuoteCheck, origin: string) {
+function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
   const url = `${origin}/quote-check?${resultQuery(c)}`
   const imageUrl = `${origin}/quote-check/og?${resultQuery(c)}`
   const shareText = `Quote check${c.area ? ` (${c.area})` : ''}: ${money(c.price)} for "${c.job.name}" vs a typical UK range of ${money(c.low)}–${money(c.high)}${c.gap ? ` (${c.gap})` : ''}.${c.company ? ` Company: ${c.company.label}.` : ''} Am I right to push back? Check yours free:`
@@ -45,13 +46,14 @@ function result(c: QuoteCheck, origin: string) {
             <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
             <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>
             <p class="mt-3 text-lg tabular-nums">Typical UK range ${money(c.low)}–${money(c.high)}${c.gap ? ` · ${escapeHtml(c.gap)}` : ''}</p>
+            ${real && !c.london && !c.urgent ? `<p class="mt-2 text-[15px] tabular-nums opacity-90">Real quotes added on Hobwell: most between ${money(real.middleLow)} and ${money(real.middleHigh)}, from ${real.people} homeowners this year.</p>` : ''}
             ${c.company ? `<p class="mt-3 flex items-start gap-2 text-[15px]">${icon(c.company.active ? 'building-2' : 'triangle-alert', 16, 'mt-1')}<span>Company: ${escapeHtml(c.company.label)}</span></p>` : ''}
             <p class="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">${escapeHtml(c.detail)}</p>
             ${c.job.source ? `<p class="mt-4 text-sm opacity-80">Range from <a href="${escapeHtml(c.job.source)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit including labour.</p>` : ''}
           </div>
           <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">Share this check</h3>
-            <p class="text-sm text-[#4E5B4C]">Your card shows the job, price, range${c.area ? ', your district' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted, and nothing is saved.</p>
+            <p class="text-sm text-[#4E5B4C]">Your card shows the job, price, range${c.area ? ', your district' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted, and nothing is saved unless you choose to add your price below.</p>
             <img src="${escapeHtml(imageUrl)}" alt="Your shareable verdict card: ${escapeHtml(c.headline)}, typical UK range ${money(c.low)} to ${money(c.high)}." width="1200" height="630" loading="lazy" class="h-auto w-full max-w-xl rounded-xl border border-[#DDE2D5]">
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="qc-share-image" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">${icon('image', 16)}Share anonymous verdict</button>
@@ -63,7 +65,15 @@ function result(c: QuoteCheck, origin: string) {
               <a href="https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">${icon('message-circle', 16)}WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
               <button type="button" id="qc-share" hidden class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${icon('share-2', 16)}More</button>
             </div>
-            <script id="qc-data" type="application/json">${safeJson({ url, text: shareText, image: imageUrl })}</script>
+            <script id="qc-data" type="application/json">${safeJson({ url, text: shareText, image: imageUrl, job: c.job.slug, price: c.price, area: c.area, london: c.london, urgent: c.urgent })}</script>
+          </div>
+          <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <h3 class="text-lg font-normal tracking-tight">Help other homeowners</h3>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Is this a real quote you were given? Add it to the Hobwell Price Index. We save only the job${c.area ? ', the price and your district' : ' and the price'}, never your name or the business. Once ${MIN_PEOPLE} people have added prices for a job, everyone sees what it really costs. <a href="/privacy#price-index" class="${link}">How we use it</a></p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="qc-index-add" class="inline-flex items-center gap-2 rounded-full border border-[#244B3D] px-4 py-2.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9] disabled:opacity-60">${icon('plus', 16)}Add my price anonymously</button>
+              <p id="qc-index-status" role="status" aria-live="polite" class="text-sm text-[#4E5B4C]"></p>
+            </div>
           </div>
           <div class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
@@ -81,6 +91,22 @@ function result(c: QuoteCheck, origin: string) {
         <script>
           (() => {
             const data = JSON.parse(document.getElementById('qc-data').textContent);
+            // Opt-in only: nothing is sent unless the visitor presses the button (lib/price-index.ts).
+            const indexAdd = document.getElementById('qc-index-add');
+            const indexStatus = document.getElementById('qc-index-status');
+            indexAdd.addEventListener('click', async () => {
+              indexAdd.disabled = true;
+              indexStatus.textContent = 'Adding…';
+              try {
+                const res = await fetch('/api/price-index', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ job: data.job, price: data.price, area: data.area, london: data.london, urgent: data.urgent }) });
+                const out = await res.json().catch(() => ({}));
+                if (res.ok) { indexStatus.textContent = 'Thank you. Your price is added, anonymously.'; indexAdd.hidden = true; return; }
+                indexStatus.textContent = out.error === 'unusual' ? 'That price is far from the usual range, so we haven’t added it. If it’s right, it’s worth a second quote.' : out.error === 'rate-limited' ? 'You’ve added a few today. Thank you.' : 'That didn’t work. Please try again.';
+              } catch {
+                indexStatus.textContent = 'That didn’t work. Please try again.';
+              }
+              indexAdd.disabled = false;
+            });
             // Vercel Web Analytics: a result page was viewed. Never the price or job details.
             window.va?.('event', { name: 'Quote check run', data: { where: 'quote-check' } });
             const copy = document.getElementById('qc-copy');
@@ -126,7 +152,7 @@ function result(c: QuoteCheck, origin: string) {
         </script>`
 }
 
-export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, origin: string, opts: { companyNotFound?: boolean } = {}) {
+export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, origin: string, opts: { companyNotFound?: boolean; realPrices?: RealPrices | null } = {}) {
   const template = await loadTemplate('town')
   const body = `
       <div class="flex flex-col gap-8 py-10">
@@ -137,7 +163,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
         </div>
         ${form(jobs, c)}
         ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}
-        ${c ? result(c, origin) : ''}
+        ${c ? result(c, origin, opts.realPrices ?? null) : ''}
         <p class="text-sm text-[#4E5B4C]">Want to compare two quotes or copy a polite message to send? <a href="/tools#tool-quote" class="${link}">Use the full quote tool</a>.</p>
       </div>`
 

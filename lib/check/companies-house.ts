@@ -35,6 +35,7 @@ export type Officer = {
   appointed_on?: string
   resigned_on?: string
   date_of_birth?: { month: number; year: number }
+  links?: { officer?: { appointments?: string } }
 }
 
 export type SearchHit = {
@@ -148,6 +149,40 @@ export async function possibleDisqualification(officer: Officer) {
     }
     return dob.year === officer.date_of_birth!.year && dob.month === officer.date_of_birth!.month
   })
+}
+
+type Appointment = { appointed_to?: { company_number?: string; company_name?: string; company_status?: string }; officer_role?: string }
+
+// The statuses that mean a company failed owing money. "Dissolved" on its own isn't counted: most companies are
+// closed voluntarily when the owner retires or moves on.
+const FAILED = new Set(['liquidation', 'administration', 'receivership', 'insolvency-proceedings', 'voluntary-arrangement'])
+
+export type DirectorHistory = { directorsChecked: number; otherCompanies: number; failed: { number: string; name: string; status: string }[] }
+
+/**
+ * The current directors' other companies, from each director's appointments on the register (cached a day like
+ * everything else). Null when nothing could be read, so a failed lookup is never mistaken for a clean history.
+ */
+export async function directorHistory(companyNumber: string, officers: Officer[]): Promise<DirectorHistory | null> {
+  const current = officers.filter(o => !o.resigned_on && /director/.test(o.officer_role)).slice(0, 6)
+  const paths = [...new Set(current.map(o => o.links?.officer?.appointments).filter((p): p is string => !!p && /^\/officers\/[A-Za-z0-9_-]+\/appointments$/.test(p)))]
+  if (!paths.length) return null
+  const results = await Promise.all(paths.map(p => ch<{ items?: Appointment[] }>(`${p}?items_per_page=50`)))
+  const read = results.filter(r => r.ok)
+  if (!read.length) return null
+  const others = new Map<string, { name: string; status: string }>()
+  for (const r of read) {
+    for (const a of r.data.items ?? []) {
+      const n = a.appointed_to?.company_number
+      if (!n || n === companyNumber || others.has(n)) continue
+      others.set(n, { name: a.appointed_to?.company_name ?? n, status: a.appointed_to?.company_status ?? '' })
+    }
+  }
+  return {
+    directorsChecked: read.length,
+    otherCompanies: others.size,
+    failed: [...others].filter(([, c]) => FAILED.has(c.status)).map(([number, c]) => ({ number, ...c })),
+  }
 }
 
 export { STATUS_LABEL } from './labels'
