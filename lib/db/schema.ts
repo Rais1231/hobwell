@@ -127,6 +127,24 @@ export const jobBrief = pgTable('job_brief', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// A family helper (lib/family-helpers.ts): someone a homeowner invited to follow their jobs, read-only. The
+// homeowner ("userId") invites by email; the link only becomes active when the person with that email accepts.
+// Either side can remove it. Only a hash of the invite token is stored.
+export const familyHelper = pgTable(
+  'family_helper',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    userId: text('userId').notNull(),
+    helperEmail: text('helper_email').notNull(),
+    helperUserId: text('helper_user_id'),
+    tokenHash: text('token_hash').notNull().unique(),
+    status: text('status').notNull().default('invited'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+  },
+  table => [uniqueIndex('family_helper_user_email_key').on(table.userId, table.helperEmail)],
+)
+
 // Photos and short videos a customer added to their brief, in the private Blob store (lib/job-media.ts). Only the
 // customer and the professionals matched to the brief can see them, and they're deleted after a few months.
 export const briefMedia = pgTable('brief_media', {
