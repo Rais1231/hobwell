@@ -12,7 +12,7 @@ import { stripe, stripeTestMode } from '@/lib/stripe'
 // request by email rather than a fixed checkout.
 
 export const SUPPORT_PACKAGES = {
-  call: { name: 'Sounding board call', pence: 7_500, summary: '60-minute video or phone call, with a written summary of next steps' },
+  call: { name: 'Sounding board on WhatsApp', pence: 7_500, summary: 'A 60-minute WhatsApp text conversation, with a written summary of next steps' },
   start: { name: 'Start your business pack', pence: 24_900, summary: 'Guidance through HMRC or Companies House registration, checklists, templates and a follow-up call' },
   growth: { name: 'Growth plan', pence: 39_500, summary: 'A review of pricing, quotes and how customers find you, a 90-day plan and two follow-up calls' },
   google: { name: 'Google Business Profile setup', pence: 14_900, summary: 'Your Google listing set up or fixed: details, services, photos, a review link and a 30-minute walkthrough' },
@@ -95,7 +95,7 @@ export async function confirmPaid(session: Stripe.Checkout.Session) {
   await sendEmail({
     to: order.email,
     subject: `Booked: ${item?.name ?? 'Business support'} (${ref})`,
-    text: `Hi ${order.name},\n\nThanks, your payment of ${price} for ${item?.name ?? 'business support'} has gone through. Your reference is ${ref}.\n\nWe'll email you within one working day to arrange a time${order.startNow ? ', and we can start straight away as you asked' : ''}.\n\nIf you're buying as an individual, you can cancel within 14 days of booking: reply to this email. If we've already started at your request, you pay only for work already done.\n\nHobwell\nhello@hobwell.co.uk`,
+    text: `Hi ${order.name},\n\nThanks, your payment of ${price} for ${item?.name ?? 'business support'} has gone through. Your reference is ${ref}.\n\n${order.package === 'call' ? `To set up your WhatsApp session, reply to this email with the WhatsApp number you'd like us to message and a few times that suit you. We'll confirm within one working day${order.startNow ? ', and we can start straight away as you asked' : ''}.` : `We'll email you within one working day to arrange a time${order.startNow ? ', and we can start straight away as you asked' : ''}.`}\n\nIf you're buying as an individual, you can cancel within 14 days of booking: reply to this email. If we've already started at your request, you pay only for work already done.\n\nHobwell\nhello@hobwell.co.uk`,
   })
   const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
   await Promise.all(
