@@ -6,7 +6,7 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 // /join: the pitch for tradespeople, to share by link, and /join/flyer: the same as a printable A4 sheet.
 // Fees come from MATCH_FEE_BANDS, so both stay right if prices change.
 
-const SIGN_UP = '/business'
+const SIGN_UP = '/sign-up?as=trade'
 
 const pounds = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { maximumFractionDigits: 0 })}`
 const FEES = [

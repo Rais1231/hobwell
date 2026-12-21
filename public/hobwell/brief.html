@@ -158,13 +158,13 @@
       </section>
 
       <section id="starters" aria-labelledby="starters-title" hidden="" class="mb-6 flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 sm:p-5">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <div id="starters-head" class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 id="starters-title" class="text-base font-normal tracking-tight">Start from a common job</h2>
           <p class="text-sm text-[#5E6A5B]">Typical UK prices. Checked professionals quote the real price.</p>
         </div>
         <div id="starters-list" class="flex flex-wrap gap-2"></div>
         <div class="flex flex-wrap items-center gap-2">
-          <label for="starters-more" class="text-sm text-[#5E6A5B]">More jobs</label>
+          <label id="starters-more-label" for="starters-more" class="text-sm text-[#5E6A5B]">More jobs</label>
           <select id="starters-more" class="min-w-0 max-w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]"></select>
         </div>
       </section>
@@ -1333,6 +1333,13 @@
           more.value = '';
         });
         $('edit-form').addEventListener('input', () => { userEdited = true; });
+        // Arrived with a job of their own (typed on the homepage, or a draft in progress): their job comes first, so
+        // the common jobs shrink to one list instead of a screenful of suggestions above it.
+        if (userEdited && !starterApplied) {
+          $('starters-head').hidden = true;
+          $('starters-list').hidden = true;
+          $('starters-more-label').textContent = 'Not quite right? Start from a common job instead';
+        }
         $('starters').hidden = false;
       }
 

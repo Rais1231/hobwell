@@ -112,6 +112,7 @@
           <p class="text-xs uppercase tracking-widest text-[#5E6A5B]">Your account</p>
           <h1 id="auth-title" class="mt-4 text-balance text-3xl font-normal leading-[1.05] tracking-tight sm:text-4xl">Welcome back.</h1>
           <p id="auth-intro" class="mt-5 text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Sign in to see the companies you’ve saved.</p>
+          <p id="auth-claim" hidden="" role="status" class="mt-5 flex items-start gap-3 rounded-2xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]"><i data-lucide="badge-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span></span></p>
 
           <form id="auth-form" class="mt-7 flex flex-col gap-5" novalidate="">
             <fieldset data-signup-only="" hidden="">
@@ -321,7 +322,21 @@
         const syncKind = () => {
           $('trade-fields').hidden = !signUp || !isTrade();
           if (signUp) $('auth-submit-label').textContent = isTrade() ? 'Create business account' : 'Create account';
+          if (signUp) $('auth-intro').textContent = isTrade()
+            ? 'Free to join, with no lead fees: you only pay a fixed fee when a customer chooses you. It takes a minute, then you add your ID and insurance for us to check.'
+            : 'Save the companies you check and come back to them any time. It takes a minute.';
         };
+        // Claiming a company from its check page (/check/<number>): only a well-formed company number is accepted.
+        // Kept for a week so it survives the email confirmation opening a new tab; the business profile (trade.html)
+        // fills it in, and the usual checks apply when it's saved.
+        (() => {
+          const number = (params.get('claim') || '').toUpperCase().replace(/\s+/g, '');
+          if (!signUp || !/^(\d{8}|[A-Z]{2}\d{6})$/.test(number)) return;
+          try { localStorage.setItem('hobwell-claim', JSON.stringify({ n: number, at: Date.now() })); } catch {}
+          $('auth-claim').querySelector('span').textContent = `You’re claiming company ${number}. Create your business account and we’ll add it to your profile. Once your ID and insurance are checked, its company check shows as verified.`;
+          $('auth-claim').hidden = false;
+          window.va?.('event', { name: 'Claim started' });
+        })();
         if (signUp && params.get('as') === 'trade') document.querySelector('input[name="kind"][value="trade"]').checked = true;
         document.querySelectorAll('input[name="kind"]').forEach(input => input.addEventListener('change', syncKind));
 

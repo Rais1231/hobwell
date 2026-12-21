@@ -267,7 +267,7 @@
                 <i data-lucide="share-2" class="h-4 w-4"></i>
                 <span id="share-check-label">Share this check</span>
               </button>
-              <a id="claim-link" href="/business#join" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+              <a id="claim-link" href="/sign-up?as=trade" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
                 <i data-lucide="badge-check" class="h-4 w-4"></i>
                 <span id="claim-label">Claim this profile</span>
               </a>
@@ -752,7 +752,7 @@
             $('claim-label').textContent = 'See its Hobwell record';
           } else {
             // Sign-up remembers which company is being claimed and fills in its number on the profile.
-            $('claim-link').href = `/business?claim=${encodeURIComponent(r.number)}#join`;
+            $('claim-link').href = `/sign-up?as=trade&claim=${encodeURIComponent(r.number)}`;
           }
           $('claim-link').hidden = !recordId && Boolean(r.ceased);
           $('correction-button').href = `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Correction request: company ${r.number}`)}&body=${encodeURIComponent(`Company: ${name} (${r.number})\nPage: ${location.origin}/check/${r.number}\n\nWhat looks wrong, and what it should say:\n\n`)}`;
