@@ -119,12 +119,14 @@
           const service = SERVICES.includes(p.get('service')) ? p.get('service') : '';
           const area = (p.get('area') || '').toUpperCase().slice(0, 4);
           const banner = document.getElementById('invite-banner');
-          banner.querySelector('span').textContent = `A customer${/^[A-Z]{1,2}\d[A-Z\d]?$/.test(area) ? ` near ${area}` : ''} asked you to quote${service ? ` for ${service.toLowerCase()} work` : ''} on Hobwell. Join free below. Once your ID and insurance are checked (and you cover their area), their job is offered to you, usually the next morning. No lead fees: you only pay a fixed fee if they choose you.`;
+          banner.querySelector('span').textContent = `A customer${/^[A-Z]{1,2}\d[A-Z\d]?$/.test(area) ? ` near ${area}` : ''} asked you to quote${service ? ` for ${service.toLowerCase()} work` : ''} on Hobwell. Join free: create your business account. Once your ID and insurance are checked (and you cover their area), their job is offered to you, usually the next morning. No lead fees: you only pay a fixed fee if they choose you.`;
           banner.hidden = false;
+          addEventListener('DOMContentLoaded', () => { document.getElementById('banner-join').hidden = false; });
           window.va?.('event', { name: 'Invite opened', data: { service } });
         })();
       </script>
       <p id="claim-banner" hidden="" role="status" class="mb-4 flex items-start gap-3 rounded-2xl bg-[#244B3D] p-4 text-[15px] leading-relaxed text-[#EEF1DF] sm:p-5"><i data-lucide="badge-check" class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true"></i><span></span></p>
+      <a id="banner-join" hidden="" href="/sign-up?as=trade" class="mb-6 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Create your free business account<i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
       <script>
         (() => {
           // Arrived from "Claim this profile" on a company check (/check/<number>). Only a well-formed company number
@@ -134,8 +136,11 @@
           if (!/^(\d{8}|[A-Z]{2}\d{6})$/.test(number)) return;
           try { localStorage.setItem('hobwell-claim', JSON.stringify({ n: number, at: Date.now() })); } catch {}
           const banner = document.getElementById('claim-banner');
-          banner.querySelector('span').textContent = `You’re claiming company ${number}. Join free below and we’ll add it to your profile. Once your ID and insurance are checked, its company check shows as verified, with your public record of checks and work.`;
+          banner.querySelector('span').textContent = `You’re claiming company ${number}. Create your free business account and we’ll add it to your profile. Once your ID and insurance are checked, its company check shows as verified, with your public record of checks and work.`;
           banner.hidden = false;
+          const join = document.getElementById('banner-join');
+          join.href = `/sign-up?as=trade&claim=${encodeURIComponent(number)}`;
+          join.hidden = false;
           window.va?.('event', { name: 'Claim started' });
         })();
       </script>
@@ -151,9 +156,9 @@
             admin and decisions that come with it.
           </p>
           <div class="mt-6 flex flex-wrap items-center gap-4">
-            <a href="#join" class="inline-flex items-center gap-4 rounded-full bg-[#244B3D] px-5 py-2.5 text-[#FFFFFF] transition hover:bg-[#1B3B30]">
-              Join as a professional
-              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            <a href="/sign-up?as=trade" class="inline-flex items-center gap-4 rounded-full bg-[#244B3D] px-5 py-2.5 text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+              Join free
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
             <a href="#grow" class="inline-flex items-center gap-4 rounded-full border border-[#DDE2D5] px-5 py-2.5 text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
               Get business support
@@ -210,6 +215,10 @@
             <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">The job total is yours. The customer pays you directly, however you agree: Hobwell never holds or touches job money.</p>
           </li>
         </ol>
+        <a href="/sign-up?as=trade" class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+          Create your free business account
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
         <p class="mt-8 text-pretty text-[15px] leading-relaxed text-[#5E6A5B]">Know another tradesperson? Send them <a href="/join" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">hobwell.co.uk/join</a> or print the <a href="/join/flyer" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">one-page flyer</a>.</p>
       </section>
 
@@ -362,62 +371,27 @@
       </section>
 
       <section id="forms" data-reveal="" aria-label="Join or book" class="mt-12 grid scroll-mt-8 gap-12 border-t border-[#DDE2D5] pt-10 lg:grid-cols-2 lg:gap-16">
-        <form id="join-form" novalidate="" aria-labelledby="join-form-title" class="flex flex-col gap-5">
+        <div id="join-card" class="flex flex-col gap-5 self-start rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
           <div>
             <h2 id="join-form-title" class="text-xl font-normal tracking-tight">Join as a professional</h2>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Free to join. We’ll be in touch to check your details before any jobs are sent.</p>
-            <a href="/sign-up?as=trade" class="mt-4 inline-flex min-h-10 items-center gap-3 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:border-[#929E73]">
-              <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
-              Or create your business account and see your dashboard now
-            </a>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Free to join, with no lead fees. Create your business account in about a minute, then add your ID and insurance. We check them before any jobs are sent.</p>
           </div>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="join-business" class="mb-2 block text-sm text-[#5E6A5B]">Business name</label>
-              <input id="join-business" name="business" required="" maxlength="100" autocomplete="organization" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-            </div>
-            <div>
-              <label for="join-name" class="mb-2 block text-sm text-[#5E6A5B]">Your name</label>
-              <input id="join-name" name="name" required="" maxlength="80" autocomplete="name" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-            </div>
-            <div>
-              <label for="join-email" class="mb-2 block text-sm text-[#5E6A5B]">Email</label>
-              <input id="join-email" name="email" type="email" required="" maxlength="160" autocomplete="email" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-            </div>
-            <div>
-              <label for="join-postcode" class="mb-2 block text-sm text-[#5E6A5B]">Postcode area you cover</label>
-              <input id="join-postcode" name="postcode" required="" maxlength="8" placeholder="e.g. HP12" autocomplete="off" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm uppercase outline-none placeholder:normal-case placeholder:text-[#5E6A5B] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-            </div>
-          </div>
-          <div>
-            <label for="join-service" class="mb-2 block text-sm text-[#5E6A5B]">Main service</label>
-            <select id="join-service" name="service" required="" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-              <option value="">Choose a service</option>
-              <option>Plumbing</option><option>Electrical</option><option>Handyman</option><option>Air conditioning / HVAC</option>
-              <option>Gardening &amp; fencing</option><option>Heating</option><option>Roofing &amp; driveways</option><option>Tree removal</option>
-              <option>Roof &amp; driveway cleaning</option><option>Move-in / move-out clearance</option><option>Mechanic</option>
-              <option>Accounting &amp; tax</option><option>Tutoring</option><option>Web development / AI / software</option>
-            </select>
-          </div>
-          <label class="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-[#5E6A5B]">
-            <input name="insured" type="checkbox" required="" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
-            I hold the insurance, and any qualifications or registrations, that my work requires.
-          </label>
-          <label class="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-[#5E6A5B]">
-            <input name="terms" type="checkbox" required="" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
-            <span>I agree to Hobwell’s match fee when a customer chooses me (<a href="#fees" class="text-[#244B3D] underline underline-offset-4">see the fee table</a>).</span>
-          </label>
-          <button type="submit" class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
-            <i data-lucide="send" class="h-4 w-4"></i>
-            Apply to join
-          </button>
-          <p data-form-status="" role="status" class="text-[15px] leading-relaxed text-[#5E6A5B]">Preview: applications aren’t sent yet.</p>
-        </form>
+          <ul class="flex flex-col gap-2 text-[15px] leading-relaxed text-[#263E34]">
+            <li class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#929E73]" aria-hidden="true"></i>Business name, your trade, your name and email</li>
+            <li class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#929E73]" aria-hidden="true"></i>Photo ID and your insurance certificate, when you’re ready</li>
+            <li class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#929E73]" aria-hidden="true"></i>You only pay a fixed fee when a customer chooses you (<a href="#fees" class="text-[#244B3D] underline underline-offset-4">see the fee table</a>)</li>
+          </ul>
+          <a href="/sign-up?as=trade" class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
+            Create your free business account
+            <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+          </a>
+          <p class="text-sm text-[#5E6A5B]">Already joined? <a href="/sign-in?next=%2Ftrade" class="text-[#244B3D] underline underline-offset-4">Sign in</a></p>
+        </div>
 
         <form id="book-form" novalidate="" aria-labelledby="book-form-title" class="flex flex-col gap-5">
           <div>
             <h2 id="book-form-title" class="text-xl font-normal tracking-tight">Book business support</h2>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Choose a package and tell us a little about your business. You pay before any work begins.</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#5E6A5B]">Choose a package and tell us a little about your business. We’ll reply to arrange it, and you only pay once we’ve agreed the work.</p>
           </div>
           <div>
             <label for="book-package" class="mb-2 block text-sm text-[#5E6A5B]">Package</label>
@@ -447,14 +421,14 @@
             Please start my service now. I understand that if I cancel within 14 days, I’ll pay for work already completed.
           </label>
           <div class="flex items-baseline justify-between gap-4 border-t border-[#DDE2D5] pt-4">
-            <span class="text-sm text-[#5E6A5B]">Due today</span>
+            <span class="text-sm text-[#5E6A5B]">Price</span>
             <span id="book-total" class="text-lg tabular-nums">£75</span>
           </div>
           <button type="submit" class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
-            <i data-lucide="lock-keyhole" class="h-4 w-4"></i>
-            Continue to payment
+            <i data-lucide="mail" class="h-4 w-4"></i>
+            Send booking request
           </button>
-          <p data-form-status="" role="status" class="text-[15px] leading-relaxed text-[#5E6A5B]">Preview: online payment isn’t connected yet, so no money is taken.</p>
+          <p data-form-status="" role="status" class="text-[15px] leading-relaxed text-[#5E6A5B]">Opens your email app with your request ready to send to hello@hobwell.co.uk. Nothing is charged.</p>
         </form>
       </section>
 
@@ -578,10 +552,9 @@
         }));
 
         const messages = {
-          'join-form': 'Thanks. This is a preview, so your application hasn’t been sent. Once live, the Hobwell team will be in touch to check your details.',
-          'book-form': 'Thanks. This is a preview, so online payment isn’t connected and nothing has been charged or sent.',
+          'book-form': 'Your email app should open with your request. If it doesn’t, email hello@hobwell.co.uk and we’ll reply to arrange it.',
         };
-        document.querySelectorAll('#join-form, #book-form').forEach(form => form.addEventListener('submit', event => {
+        document.querySelectorAll('#book-form').forEach(form => form.addEventListener('submit', event => {
           event.preventDefault();
           const status = form.querySelector('[data-form-status]');
           form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
@@ -595,6 +568,11 @@
             invalid.focus();
             return;
           }
+          // No online booking yet: the request goes by email, so nothing is charged or stored here.
+          const pkg = $('book-package');
+          const subject = `Business support: ${pkg.options[pkg.selectedIndex].text}`;
+          const body = `Name: ${$('book-name').value}\nEmail: ${$('book-email').value}\n\n${$('book-about').value}${form.elements['start-now'].checked ? '\n\nPlease start my service now.' : ''}`;
+          location.href = `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
           status.textContent = messages[form.id];
         }));
 
