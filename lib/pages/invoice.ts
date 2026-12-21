@@ -52,7 +52,7 @@ export async function invoicePage(inv: InvoiceView, origin: string) {
           <div>
             <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${inv.status === 'paid' ? 'Receipt' : 'Invoice'} ${escapeHtml(inv.number)}</p>
             <h1 id="invoice-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(inv.businessName)}</h1>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#3F5C53]">${lines(inv.businessAddress)}${inv.vatNumber ? `<br>VAT number ${escapeHtml(inv.vatNumber)}` : ''}</p>
+            <p class="mt-2 text-[17px] leading-relaxed text-[#1E4A3E]">${lines(inv.businessAddress)}${inv.vatNumber ? `<br>VAT number ${escapeHtml(inv.vatNumber)}` : ''}</p>
           </div>
           <dl class="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-sm">
             <dt class="text-[#3F5C53]">Issued</dt><dd class="text-[#1E4A3E]">${escapeHtml(longDate(inv.issuedOn))}</dd>

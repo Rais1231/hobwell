@@ -133,7 +133,7 @@ export async function leadFeesPage(origin: string) {
       <section class="pb-12 pt-2">
         <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>For tradespeople</p>
         <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">Stop paying for leads that go nowhere.</h1>
-        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#3F5C53]">On Hobwell you quote on clear briefs for free, and pay one fixed fee only when a customer chooses you. If they never reply, you get it back.</p>
+        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">On Hobwell you quote on clear briefs for free, and pay one fixed fee only when a customer chooses you. If they never reply, you get it back.</p>
         <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
           ${joinCta}
           <a href="#calc-title" class="border-b border-[#E9A23B] pb-0.5 text-sm text-[#1E4A3E]">Work out what you’d save</a>
