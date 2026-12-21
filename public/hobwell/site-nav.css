@@ -10,12 +10,25 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
+/* Header menu sections: the chevron turns when a panel is open, the panel eases in, and the section holding the
+   current page reads as selected. */
+.nav-trigger[aria-expanded="true"] { background: #F0F3E9; color: #263E34; }
+.nav-trigger[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
+.nav-chevron { transition: transform .18s ease; }
+.nav-trigger[data-current], header .nav-trade[aria-current="page"] { color: #263E34; font-weight: 600; box-shadow: inset 0 -2px 0 #929E73; border-radius: 999px 999px 4px 4px; }
+.nav-panel:not([hidden]) { animation: hb-panel-in .16s ease-out both; }
+.nav-panel a[aria-current="page"] { background: #F0F3E9; }
+.nav-panel a[aria-current="page"] span:first-child::after { content: ' ·  You’re here'; font-weight: 500; color: #6F7C53; }
+header nav[aria-label="Main navigation"] > a.nav-trade::after { display: none; }
+@keyframes hb-panel-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
+
 /* The hidden attribute always wins. Tailwind's own [hidden] rule is low priority, so an element with hidden="" and a
    display class like "flex" would otherwise still show (an empty "passed on by" note on /brief did). */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* Font stacks with size-matched stand-ins (defined in vendor/fonts.css), so text never jumps in size while the fonts load. */
-.font-\[\'Figtree\'\] { font-family: 'Figtree', 'Figtree Fallback', sans-serif; }
+.font-\[\'DM_Sans\'\] { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; }
 .font-\[\'Manrope\'\] { font-family: 'Manrope', 'Manrope Fallback', sans-serif; }
 
 /* Shared header menu: a second sage line grows under links on hover and stays under the current page. */

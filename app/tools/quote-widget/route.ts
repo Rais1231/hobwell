@@ -6,20 +6,20 @@ import { button, header, icon, link, toolPage } from '@/lib/pages/micro-tools'
 // the free "Is this quote fair?" widget at /embed/quote-check, with a live preview.
 export async function GET(req: Request) {
   const origin = siteOrigin(req)
-  const snippet = `<iframe src="${origin}/embed/quote-check" title="Is this quote fair? Free UK price check by Hobwell" width="100%" height="460" style="border:1px solid #EADFC6;border-radius:16px;max-width:420px" loading="lazy"></iframe>`
+  const snippet = `<iframe src="${origin}/embed/quote-check" title="Is this quote fair? Free UK price check by Hobwell" width="100%" height="460" style="border:1px solid #DDE2D5;border-radius:16px;max-width:420px" loading="lazy"></iframe>`
   const body = `
         ${header('Free for your website', 'Add a free “Is this quote fair?” checker to your site', 'For estate and letting agents, local news, community and residents’ sites. Visitors pick a job, enter the price they were quoted and see whether it’s fair against typical UK prices. Free, no sign-up, no tracking, nothing stored.')}
         <section class="flex flex-col gap-3" aria-labelledby="qw-code-title">
-          <h2 id="qw-code-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Copy this code into your page</h2>
+          <h2 id="qw-code-title" class="text-lg font-normal tracking-tight">Copy this code into your page</h2>
           <label for="qw-snippet" class="sr-only">Embed code</label>
-          <textarea id="qw-snippet" readonly rows="4" class="w-full rounded-xl border border-[#EADFC6] bg-[#FFF9EE] p-3 font-mono text-xs leading-relaxed text-[#1E4A3E]">${escapeHtml(snippet)}</textarea>
+          <textarea id="qw-snippet" readonly rows="4" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] p-3 font-mono text-xs leading-relaxed text-[#263E34]">${escapeHtml(snippet)}</textarea>
           <button type="button" id="qw-copy" class="${button} w-fit">${icon('copy', 16)}Copy code</button>
         </section>
         <section class="flex flex-col gap-3" aria-labelledby="qw-preview-title">
-          <h2 id="qw-preview-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">How it looks</h2>
+          <h2 id="qw-preview-title" class="text-lg font-normal tracking-tight">How it looks</h2>
           ${snippet}
         </section>
-        <aside class="rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#3F5C53] sm:p-6">
+        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
           <p>The prices are the same typical UK ranges as Hobwell’s <a href="/quote-check" class="${link}">quote checker</a>, and they’re updated for you. Want a different size or a version for your area? Email <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>.</p>
         </aside>
         <script>

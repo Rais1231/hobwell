@@ -1,9 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Figtree, Manrope } from 'next/font/google'
+import { DM_Sans, Manrope } from 'next/font/google'
 import './globals.css'
 
-const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' })
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FFF9EE',
+  themeColor: '#FAF9F6',
 }
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en-GB" className={`${figtree.variable} ${manrope.variable} bg-[#FFF9EE]`}>
+    <html lang="en-GB" className={`${dmSans.variable} ${manrope.variable} bg-[#FAF9F6]`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

@@ -3,7 +3,7 @@ import { unsubscribeByToken } from '@/lib/reminders'
 
 const page = (title: string, text: string) =>
   new Response(
-    `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} — Hobwell</title></head><body style="margin:0;background:#FFF9EE;color:#1E4A3E;font:16px/1.6 system-ui,sans-serif"><main style="max-width:32rem;margin:15vh auto;padding:0 1.5rem"><p style="color:#2E6A56;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Hobwell</p><h1 style="font-weight:400;font-size:28px;margin:.25em 0">${title}</h1><p style="color:#3F5C53">${text}</p><p><a href="/account#checkins" style="color:#1E4A3E">Manage your check-ins</a></p></main></body></html>`,
+    `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} — Hobwell</title></head><body style="margin:0;background:#FAF9F6;color:#263E34;font:16px/1.6 system-ui,sans-serif"><main style="max-width:32rem;margin:15vh auto;padding:0 1.5rem"><p style="color:#929E73;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Hobwell</p><h1 style="font-weight:400;font-size:28px;margin:.25em 0">${title}</h1><p style="color:#4E5B4C">${text}</p><p><a href="/account#checkins" style="color:#244B3D">Manage your check-ins</a></p></main></body></html>`,
     { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } },
   )
 
