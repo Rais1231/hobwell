@@ -59,7 +59,7 @@ const MARK =
 /** Plain SVG, so it works on any website. Fixed size, so embeds never jump about as the facts change. */
 export function badgeSvg(f: BadgeFacts) {
   const { width, height } = BADGE_SIZE
-  const sans = `font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif"`
+  const sans = `font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif"`
   const { company, track } = f
   // Heading, name, then whichever facts exist, centred as a block so two to four lines all sit evenly.
   const rows = [

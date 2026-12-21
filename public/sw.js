@@ -4,7 +4,7 @@
 // offline page. What it never keeps: pages themselves, anything from /api, private links (/q/, /n/), badges and
 // sign-in pages. So no one's jobs, customers or account details are ever stored by it, and pages are always fresh.
 
-const VERSION = 'hobwell-v5'
+const VERSION = 'hobwell-v6'
 const OFFLINE = '/hobwell/offline.html'
 const PRECACHE = [
   OFFLINE,
@@ -12,7 +12,8 @@ const PRECACHE = [
   '/hobwell/site-nav.js',
   '/hobwell/vendor/hobwell.css',
   '/hobwell/vendor/fonts.css',
-  '/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2',
+  '/hobwell/vendor/fonts/figtree-latin-wght-normal.woff2',
+  '/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2',
   '/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2',
   '/hobwell/vendor/lucide.min.js',
   '/hobwell/icons/icon-192.png',

@@ -32,7 +32,7 @@ export function embedQuoteCheck(origin: string, jobs: QuoteJob[], result: QuoteC
 <link rel="stylesheet" href="/hobwell/vendor/hobwell.css">
 <base target="_blank">
 </head>
-<body class="m-0 bg-[#FFFFFF] font-['DM_Sans'] text-[#1E4A3E] antialiased">
+<body class="m-0 bg-[#FFFFFF] font-['Figtree'] text-[#1E4A3E] antialiased">
   <main class="flex flex-col gap-3 p-4">
     <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">Is this quote fair?</h1>
     <form method="get" action="/embed/quote-check" target="_self" class="flex flex-col gap-2">

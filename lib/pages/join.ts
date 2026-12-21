@@ -102,13 +102,13 @@ export function flyerHtml(qr: string, origin: string) {
 <title>Hobwell for tradespeople: printable flyer</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${origin}/join">
-<link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/hobwell/vendor/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
 <style>
   :root { --green: #1E4A3E; --green-deep: #16302A; --sage: #E9A23B; --wash: #FBF1DE; --paper: #FFF9EE; --ink: #1E4A3E; --muted: #3F5C53; --line: #EADFC6; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
+  body { background: #E9ECE3; color: var(--ink); font-family: 'Figtree', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
   .sheet { background: var(--paper); max-width: 210mm; margin: 0 auto; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); display: flex; flex-direction: column; }
   h1, h2, h3, .brand, .step b { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
   .top { background: var(--green-deep); color: #FBF1DE; padding: 22px 30px 20px; display: flex; flex-direction: column; gap: 11px; }
@@ -138,7 +138,7 @@ export function flyerHtml(qr: string, origin: string) {
   .url { font-family: 'Manrope', sans-serif; font-weight: 600; color: var(--green); font-size: 15px; }
   .foot { padding: 0 30px 16px; font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; justify-content: space-between; gap: 8px; }
-  .bar a, .bar button { font: 500 13px 'DM Sans', sans-serif; border-radius: 999px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
+  .bar a, .bar button { font: 500 13px 'Figtree', sans-serif; border-radius: 999px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
   .bar a { color: var(--green); background: #fff; border: 1px solid var(--line); } .bar button { background: var(--green); color: #fff; border: 0; }
   @media (max-width: 640px) { .top, .body { padding-left: 18px; padding-right: 18px; } h1 { font-size: 25px; } .steps, .split, .free { grid-template-columns: 1fr; } .cta { margin: 8px 18px 22px; flex-direction: column; align-items: flex-start; } .foot { padding: 0 18px 20px; } }
   @page { size: A4; margin: 0; }

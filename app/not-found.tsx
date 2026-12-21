@@ -13,7 +13,7 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FFF9EE] px-5 py-16 font-[family-name:var(--font-dm-sans)] text-[#1E4A3E]">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FFF9EE] px-5 py-16 font-[family-name:var(--font-figtree)] text-[#1E4A3E]">
       <a href="/" aria-label="Hobwell home" className="mb-10 font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight">
         hobwell<span className="text-[#8D9B66]">.</span>
       </a>

@@ -14,7 +14,7 @@ const C = {
   line: '#EADFC6',
   white: '#FFFFFF',
 }
-const FONT = "'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+const FONT = "'Figtree', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 const HEADING_FONT = "'Bricolage Grotesque', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 const esc = (value: string) =>
