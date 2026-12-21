@@ -2,18 +2,20 @@
 
 export type RenderedEmail = { subject: string; html: string; text: string }
 
+// The hob identity: hob green, cap green, marigold and warm cream (see the logo in public/hobwell/favicon.svg).
 const C = {
-  ink: '#263E34',
-  muted: '#5E6A5B',
-  deep: '#244B3D',
-  sage: '#929E73',
-  paper: '#FAF9F6',
-  surface: '#F0F3E9',
-  line: '#DDE2D5',
+  ink: '#1E4A3E',
+  muted: '#5C6B65',
+  deep: '#1E4A3E',
+  cap: '#2E6A56',
+  sage: '#E9A23B',
+  paper: '#FFF9EE',
+  surface: '#FBF1DE',
+  line: '#EADFC6',
   white: '#FFFFFF',
 }
 const FONT = "'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-const HEADING_FONT = "'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+const HEADING_FONT = "'Bricolage Grotesque', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] as string)
@@ -96,8 +98,8 @@ function layout(opts: { subject: string; preheader: string; eyebrow: string; hea
         <a href="${esc(opts.siteUrl)}" style="text-decoration:none;"><img src="${esc(opts.logoSrc ?? `cid:${LOGO_CID}`)}" width="160" height="27" alt="hobwell." style="display:block;width:160px;height:27px;border:0;outline:none;text-decoration:none;font-family:${HEADING_FONT};font-size:28px;line-height:27px;color:${C.ink};"></a>
       </td></tr>
       <tr><td bgcolor="${C.paper}" style="background:${C.paper};border:1px solid ${C.line};border-radius:20px;padding:40px 36px 18px;">
-        <p style="margin:0 0 14px;font-family:${FONT};font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:${C.muted};">${esc(opts.eyebrow)}</p>
-        <h1 style="margin:0 0 22px;font-family:${HEADING_FONT};font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-0.6px;color:${C.ink};">${esc(opts.heading)}</h1>
+        <p style="margin:0 0 14px;font-family:${FONT};font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:${C.cap};font-weight:600;"><span style="color:${C.sage};">&#9679;</span>&nbsp; ${esc(opts.eyebrow)}</p>
+        <h1 style="margin:0 0 22px;font-family:${HEADING_FONT};font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-0.8px;color:${C.ink};">${esc(opts.heading)}</h1>
         <p style="margin:0 0 18px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.ink};">${esc(opts.greeting)}</p>
         ${parts.map(p => p.html).join('\n        ')}
         <p style="margin:6px 0 22px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.ink};">Hobwell</p>
