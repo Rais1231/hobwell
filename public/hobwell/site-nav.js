@@ -343,3 +343,23 @@
     else if (current !== 'no') showBanner();
   });
 })();
+
+// Pages open instantly: when someone hovers over (or presses) a link, the browser fetches that page in the background,
+// so it's ready by the time they click. Prefetch only, never prerender, so no analytics or cookie choices run early.
+// Private links (/q/, /n/, /r/ and friends), the API and the quote check are never fetched ahead. Company pages load
+// live Companies House data, so they're fetched only once a link is actually pressed.
+(() => {
+  if (!HTMLScriptElement.supports?.('speculationrules') || document.querySelector('script[type="speculationrules"]')) return;
+  const neverAhead = ['/api/*', '/q/*', '/n/*', '/r/*', '/i/*', '/p/*', '/a/*', '/lock/*', '/pass/*', '/sign/*', '/slot/*', '/receipt/*', '/share/*', '/quote-check*', '/embed/*', '/mcp*'];
+  const skipLinks = '[download], [target="_blank"], [rel~="nofollow"], [data-no-prefetch]';
+  const rules = {
+    prefetch: [
+      { where: { and: [{ href_matches: '/*' }, { not: { href_matches: [...neverAhead, '/check/*'] } }, { not: { selector_matches: skipLinks } }] }, eagerness: 'moderate' },
+      { where: { and: [{ href_matches: '/check/*' }, { not: { selector_matches: skipLinks } }] }, eagerness: 'conservative' },
+    ],
+  };
+  const script = document.createElement('script');
+  script.type = 'speculationrules';
+  script.textContent = JSON.stringify(rules);
+  document.head.append(script);
+})();
