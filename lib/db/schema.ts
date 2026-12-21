@@ -1,5 +1,23 @@
 import { boolean, date, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
+// The Hobwell Price Index (lib/price-index.ts): prices people chose to add after checking a quote. Only the job,
+// price, postcode district and the London/emergency ticks, plus "reporter", a one-way code from the visitor's
+// connection (keyed with the site secret) so each person counts once per job. Never a name or a business.
+export const pricePoint = pgTable(
+  'price_point',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    job: text('job').notNull(),
+    price: integer('price').notNull(),
+    district: text('district'),
+    london: boolean('london').notNull().default(false),
+    urgent: boolean('urgent').notNull().default(false),
+    reporter: text('reporter').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('price_point_reporter_job_key').on(t.reporter, t.job)],
+)
+
 // Better Auth tables, shared with the existing hobwell.co.uk database. Column names match the live schema.
 export const user = pgTable('user', {
   id: text('id').primaryKey(),

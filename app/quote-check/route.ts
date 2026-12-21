@@ -1,6 +1,7 @@
 import { siteOrigin } from '@/lib/check/public-report'
 import { htmlResponse } from '@/lib/page-template'
 import { quoteCheckPage } from '@/lib/pages/quote-check'
+import { realPricesFor } from '@/lib/price-index'
 import { checkFromParams, companyToken, quoteJobs } from '@/lib/quote-check'
 import { clientIp, limited } from '@/lib/rate-limit'
 
@@ -25,7 +26,8 @@ export async function GET(req: Request) {
   }
 
   const [jobs, check] = await Promise.all([quoteJobs(), checkFromParams(params)])
-  const html = await quoteCheckPage(jobs, check, siteOrigin(req), { companyNotFound: params.get('nocompany') === '1' })
+  const realPrices = check ? await realPricesFor(check.job.slug).catch(() => null) : null
+  const html = await quoteCheckPage(jobs, check, siteOrigin(req), { companyNotFound: params.get('nocompany') === '1', realPrices })
   const response = htmlResponse(html)
   if (check) response.headers.set('X-Robots-Tag', 'noindex, follow')
   return response

@@ -1,6 +1,6 @@
 import 'server-only'
 import { cache } from 'react'
-import { getAccountsFilings, getOfficers, getProfile, officialUrl, possibleDisqualification, type CompanyProfile, type Filing, type Officer } from './companies-house'
+import { directorHistory, getAccountsFilings, getOfficers, getProfile, officialUrl, possibleDisqualification, type CompanyProfile, type Filing, type Officer } from './companies-house'
 import { filingRecord, type FilingRecord } from './filing-record'
 import { assess, type Band, type Signal } from './signals'
 import { STATEMENTS, SUPPRESSED, type CompanyStatement } from './statements'
@@ -31,7 +31,10 @@ export const buildReport = cache(async (number: string): Promise<{ ok: true; rep
   ])
 
   const current = officers.filter(o => !o.resigned_on && /director/.test(o.officer_role)).slice(0, 6)
-  const matches = await Promise.all(current.map(async o => ((await possibleDisqualification(o)) ? o.name : null)))
+  const [matches, history] = await Promise.all([
+    Promise.all(current.map(async o => ((await possibleDisqualification(o)) ? o.name : null))),
+    directorHistory(number, officers).catch(() => null),
+  ])
   const payment = paymentReport(number)
   const url = officialUrl(number)
   const record = filingRecord(filings.filter(f => f.type?.startsWith('AA') && f.type !== 'AA01').map(f => ({ date: f.date, made_up_date: f.description_values?.made_up_date })), p.type, p.accounts?.next_due ?? null)
@@ -40,6 +43,7 @@ export const buildReport = cache(async (number: string): Promise<{ ok: true; rep
     profile: p,
     officers,
     disqualifiedMatches: hidden.has('disq') ? [] : matches.filter((m): m is string => !!m),
+    history,
     payment,
     food: hidden.has('food-low') || hidden.has('food-good') ? [] : food,
     today: new Date(),
