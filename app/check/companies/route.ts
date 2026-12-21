@@ -41,14 +41,14 @@ export async function GET(req: Request) {
       }
       const groups = GROUPS.map(g => g.label).concat('Other').filter(label => byGroup.has(label))
       return `
-        <section aria-labelledby="town-${town.slug}" class="flex flex-col gap-6 border-t border-[#DDE2D5] pt-8">
-          <h2 id="town-${town.slug}" class="text-2xl font-normal tracking-tight"><a href="/${town.slug}" class="hover:underline">${escapeHtml(town.name)}</a> <span class="text-base text-[#5E6A5B]">· ${companies.length.toLocaleString('en-GB')} companies</span></h2>
+        <section aria-labelledby="town-${town.slug}" class="flex flex-col gap-6 border-t border-[#EADFC6] pt-8">
+          <h2 id="town-${town.slug}" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-2xl font-bold tracking-[-0.01em]"><a href="/${town.slug}" class="hover:underline">${escapeHtml(town.name)}</a> <span class="text-base text-[#5C6B65]">· ${companies.length.toLocaleString('en-GB')} companies</span></h2>
           ${groups
             .map(label => {
               const list = [...byGroup.get(label)!].sort((a, b) => niceName(a.name).localeCompare(niceName(b.name)))
               return `<div id="${town.slug}-${slug(label)}" class="flex flex-col gap-2">
-            <h3 class="text-base font-normal tracking-tight text-[#263E34]">${escapeHtml(label)} <span class="text-sm text-[#5E6A5B]">(${list.length})</span></h3>
-            <ul class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2 lg:grid-cols-3">${list.map(c => `<li class="min-w-0"><a href="/check/${encodeURIComponent(c.number)}" class="${link} break-words">${escapeHtml(niceName(c.name))}</a> <span class="text-xs text-[#5E6A5B]">${escapeHtml(c.district)}${c.incorporated ? ` · ${escapeHtml(c.incorporated.slice(0, 4))}` : ''}</span></li>`).join('')}</ul>
+            <h3 class="text-base font-normal tracking-tight text-[#1E4A3E]">${escapeHtml(label)} <span class="text-sm text-[#5C6B65]">(${list.length})</span></h3>
+            <ul class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2 lg:grid-cols-3">${list.map(c => `<li class="min-w-0"><a href="/check/${encodeURIComponent(c.number)}" class="${link} break-words">${escapeHtml(niceName(c.name))}</a> <span class="text-xs text-[#5C6B65]">${escapeHtml(c.district)}${c.incorporated ? ` · ${escapeHtml(c.incorporated.slice(0, 4))}` : ''}</span></li>`).join('')}</ul>
           </div>`
             })
             .join('')}
@@ -58,16 +58,16 @@ export async function GET(req: Request) {
 
   const elsewhereHtml = elsewhere.length
     ? `
-        <section aria-labelledby="town-elsewhere" class="flex flex-col gap-4 border-t border-[#DDE2D5] pt-8">
-          <h2 id="town-elsewhere" class="text-2xl font-normal tracking-tight">Elsewhere in the UK <span class="text-base text-[#5E6A5B]">· ${elsewhere.length.toLocaleString('en-GB')} companies</span></h2>
-          <p class="max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">Companies outside the towns above that several people have checked on Hobwell recently.</p>
-          <ul class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2 lg:grid-cols-3">${elsewhere.map(c => `<li class="min-w-0"><a href="/check/${encodeURIComponent(c.companyNumber)}" class="${link} break-words">${escapeHtml(niceName(c.name))}</a> <span class="text-xs text-[#5E6A5B]">${escapeHtml([c.district, groupOf(c.sic) === 'Other' ? null : groupOf(c.sic)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
+        <section aria-labelledby="town-elsewhere" class="flex flex-col gap-4 border-t border-[#EADFC6] pt-8">
+          <h2 id="town-elsewhere" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-2xl font-bold tracking-[-0.01em]">Elsewhere in the UK <span class="text-base text-[#5C6B65]">· ${elsewhere.length.toLocaleString('en-GB')} companies</span></h2>
+          <p class="max-w-3xl text-[15px] leading-relaxed text-[#5C6B65]">Companies outside the towns above that several people have checked on Hobwell recently.</p>
+          <ul class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2 lg:grid-cols-3">${elsewhere.map(c => `<li class="min-w-0"><a href="/check/${encodeURIComponent(c.companyNumber)}" class="${link} break-words">${escapeHtml(niceName(c.name))}</a> <span class="text-xs text-[#5C6B65]">${escapeHtml([c.district, groupOf(c.sic) === 'Other' ? null : groupOf(c.sic)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
         </section>`
     : ''
 
   const jump = towns
     .filter(t => t.companies.length)
-    .map(({ town }) => `<a href="#town-${town.slug}" class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] hover:border-[#929E73]">${escapeHtml(town.name)}</a>`)
+    .map(({ town }) => `<a href="#town-${town.slug}" class="rounded-full border border-[#EADFC6] px-3 py-1.5 text-sm text-[#1E4A3E] hover:border-[#E9A23B]">${escapeHtml(town.name)}</a>`)
     .join('')
 
   const crumbs = [
@@ -80,7 +80,7 @@ export async function GET(req: Request) {
     <div class="flex flex-col gap-8 pb-12 pt-2">
       ${header('Check a business', 'Local companies A–Z', `${total.toLocaleString('en-GB')} active limited companies in the trades Hobwell covers, registered in the towns we serve and trading for at least two years. Open any one for its free check: status, filings, warning signs and any Hobwell record. Inclusion isn’t an endorsement.`)}
       ${jump ? `<nav aria-label="Towns" class="flex flex-wrap gap-2">${jump}</nav>` : ''}
-      ${sections || elsewhereHtml ? `${sections}${elsewhereHtml}` : '<p class="text-[15px] text-[#5E6A5B]">The list can’t be loaded just now. Please try again shortly, or <a href="/check" class="' + link + '">search for a company</a>.</p>'}
+      ${sections || elsewhereHtml ? `${sections}${elsewhereHtml}` : '<p class="text-[15px] text-[#5C6B65]">The list can’t be loaded just now. Please try again shortly, or <a href="/check" class="' + link + '">search for a company</a>.</p>'}
     </div>`
 
   const template = await loadTemplate('town')

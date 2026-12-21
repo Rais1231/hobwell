@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FAF9F6',
+  themeColor: '#FFF9EE',
 }
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en-GB" className={`${dmSans.variable} ${manrope.variable} bg-[#FAF9F6]`}>
+    <html lang="en-GB" className={`${dmSans.variable} ${manrope.variable} bg-[#FFF9EE]`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

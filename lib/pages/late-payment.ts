@@ -5,44 +5,44 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 // from another business, under the Late Payment of Commercial Debts (Interest) Act 1998 (gov.uk guidance).
 // The Bank of England reference rate comes from /api/base-rate (lib/base-rate.ts), so it's never out of date.
 
-const field = 'w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-3 text-[15px] outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
+const field = 'w-full rounded-xl border border-[#EADFC6] bg-[#FFFFFF] px-3.5 py-3 text-[15px] outline-none focus:border-[#E9A23B] focus:ring-4 focus:ring-[#EADFC6]/60'
 const choice = (value: string, label: string, checked = false) =>
-  `<label class="flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#263E34] transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#244B3D] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]"><input type="radio" name="lp-mode" value="${value}" class="sr-only"${checked ? ' checked' : ''}>${label}</label>`
+  `<label class="flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[#EADFC6] bg-[#FFFFFF] px-5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] has-[:checked]:border-[#1E4A3E] has-[:checked]:bg-[#1E4A3E] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#EADFC6]"><input type="radio" name="lp-mode" value="${value}" class="sr-only"${checked ? ' checked' : ''}>${label}</label>`
 
 export function latePaymentBody() {
   return `
         ${header('Free tool · UK businesses', 'Late payment interest calculator', 'Work out the statutory interest and fixed compensation you can claim when another business pays you late, using the Bank of England rate the law says applies. Free, no account needed.')}
         <form id="lp-form" class="flex flex-col gap-6" novalidate>
           <div class="grid gap-4 sm:grid-cols-2">
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Amount owed (£)<input id="lp-amount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="1,200" class="${field}"></label>
-            <label class="flex flex-col gap-1.5 text-sm text-[#5E6A5B]">Interest up to<input id="lp-until" type="date" required class="${field}"><span class="text-xs">Today, or the day they paid.</span></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#5C6B65]">Amount owed (£)<input id="lp-amount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="1,200" class="${field}"></label>
+            <label class="flex flex-col gap-1.5 text-sm text-[#5C6B65]">Interest up to<input id="lp-until" type="date" required class="${field}"><span class="text-xs">Today, or the day they paid.</span></label>
           </div>
           <fieldset class="flex flex-col gap-3">
-            <legend class="text-sm text-[#5E6A5B]">Did you agree a payment date?</legend>
+            <legend class="text-sm text-[#5C6B65]">Did you agree a payment date?</legend>
             <div class="flex flex-wrap gap-2">${choice('agreed', 'Yes, we agreed one', true)}${choice('none', 'No date was agreed')}</div>
           </fieldset>
-          <label id="lp-due-wrap" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B] sm:max-w-xs">The agreed payment date<input id="lp-due" type="date" class="${field}"></label>
-          <label id="lp-invoice-wrap" hidden="" class="flex flex-col gap-1.5 text-sm text-[#5E6A5B] sm:max-w-xs">When they got the invoice, or you finished the work if that was later<input id="lp-invoice" type="date" class="${field}"><span class="text-xs">With no agreed date, payment is late 30 days after this.</span></label>
+          <label id="lp-due-wrap" class="flex flex-col gap-1.5 text-sm text-[#5C6B65] sm:max-w-xs">The agreed payment date<input id="lp-due" type="date" class="${field}"></label>
+          <label id="lp-invoice-wrap" hidden="" class="flex flex-col gap-1.5 text-sm text-[#5C6B65] sm:max-w-xs">When they got the invoice, or you finished the work if that was later<input id="lp-invoice" type="date" class="${field}"><span class="text-xs">With no agreed date, payment is late 30 days after this.</span></label>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="${button}">${icon('calculator', 16)}Work it out</button>
-            <p id="lp-status" role="status" class="text-sm text-[#5E6A5B]"></p>
+            <p id="lp-status" role="status" class="text-sm text-[#5C6B65]"></p>
           </div>
         </form>
 
-        <section id="lp-result" hidden="" aria-live="polite" aria-labelledby="lp-result-title" class="flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
-          <h2 id="lp-result-title" class="text-xl font-normal tracking-tight"></h2>
-          <dl id="lp-rows" class="flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></dl>
+        <section id="lp-result" hidden="" aria-live="polite" aria-labelledby="lp-result-title" class="flex flex-col gap-5 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-7">
+          <h2 id="lp-result-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]"></h2>
+          <dl id="lp-rows" class="flex flex-col divide-y divide-[#EADFC6] border-y border-[#EADFC6]"></dl>
           <div class="flex flex-col gap-2">
-            <label for="lp-letter" class="text-sm text-[#5E6A5B]">For your reminder email or new invoice</label>
-            <textarea id="lp-letter" readonly rows="5" class="w-full resize-none rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3.5 py-3 text-[15px] leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
+            <label for="lp-letter" class="text-sm text-[#5C6B65]">For your reminder email or new invoice</label>
+            <textarea id="lp-letter" readonly rows="5" class="w-full resize-none rounded-xl border border-[#EADFC6] bg-[#FFF9EE] px-3.5 py-3 text-[15px] leading-relaxed text-[#1E4A3E] outline-none focus:border-[#E9A23B]"></textarea>
             <button type="button" id="lp-copy" class="${quiet}">${icon('copy', 16)}Copy</button>
           </div>
         </section>
 
-        <aside class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
-          <p><span class="text-[#263E34]">For payments between businesses, not legal advice.</span> Under the Late Payment of Commercial Debts (Interest) Act 1998 you can charge 8% a year plus the Bank of England reference rate: the base rate on 31 December or 30 June before the payment became late, fixed for that debt. You can also charge a one-off fixed sum per invoice for recovery costs: £40 up to £999.99, £70 up to £9,999.99, and £100 from £10,000. It doesn’t apply to sales to consumers, or if your contract sets its own interest rate.</p>
+        <aside class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#5C6B65] sm:p-6">
+          <p><span class="text-[#1E4A3E]">For payments between businesses, not legal advice.</span> Under the Late Payment of Commercial Debts (Interest) Act 1998 you can charge 8% a year plus the Bank of England reference rate: the base rate on 31 December or 30 June before the payment became late, fixed for that debt. You can also charge a one-off fixed sum per invoice for recovery costs: £40 up to £999.99, £70 up to £9,999.99, and £100 from £10,000. It doesn’t apply to sales to consumers, or if your contract sets its own interest rate.</p>
           <p>Send a new invoice if you add interest. More on <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery" rel="noopener" class="${link}">gov.uk</a>. The rate is read from the <a href="https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp" rel="noopener" class="${link}">Bank of England’s published Bank Rate history</a>.</p>
-          <p class="border-t border-[#DDE2D5] pt-3">Tradesperson? Hobwell gives you free quote links and invoices, with no lead fees. <a href="/join" class="${link}">See how it works</a>.</p>
+          <p class="border-t border-[#EADFC6] pt-3">Tradesperson? Hobwell gives you free quote links and invoices, with no lead fees. <a href="/join" class="${link}">See how it works</a>.</p>
         </aside>
 
         <script>
@@ -60,7 +60,7 @@ export function latePaymentBody() {
               $('lp-invoice-wrap').hidden = mode() !== 'none';
             }));
             const compensation = amount => (amount < 1000 ? 40 : amount < 10000 ? 70 : 100);
-            const row = (label, value, strong) => '<div class="flex items-baseline justify-between gap-4 py-2.5 ' + (strong ? 'text-[#263E34]' : 'text-[#5E6A5B]') + '"><dt>' + label + '</dt><dd class="tabular-nums text-right ' + (strong ? 'text-lg' : '') + '">' + value + '</dd></div>';
+            const row = (label, value, strong) => '<div class="flex items-baseline justify-between gap-4 py-2.5 ' + (strong ? 'text-[#1E4A3E]' : 'text-[#5C6B65]') + '"><dt>' + label + '</dt><dd class="tabular-nums text-right ' + (strong ? 'text-lg' : '') + '">' + value + '</dd></div>';
 
             $('lp-form').addEventListener('submit', async event => {
               event.preventDefault();

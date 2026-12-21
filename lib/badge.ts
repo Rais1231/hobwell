@@ -54,7 +54,7 @@ export const BADGE_SIZE = { width: 360, height: 104 }
 
 // The Hobwell mark, drawn in the badge's green tile.
 const MARK =
-  '<g transform="translate(26 40)" fill="none" stroke="#EEF1DF" stroke-linecap="round" stroke-width="1.6"><path d="M7.71 3.87 6.33 4.69C4.03 6.06 2.88 6.75 2.34 7.88 1.79 9 1.98 10.32 2.36 12.96l.28 1.94c.49 3.39.73 5.08 1.91 6.09C5.72 22 7.45 22 10.89 22h2.21c3.45 0 5.17 0 6.35-1.01 1.17-1.01 1.42-2.71 1.9-6.09l.28-1.94c.38-2.64.57-3.96.03-5.08-.54-1.13-1.69-1.81-3.99-3.18L16.29 3.87C14.2 2.62 13.16 2 12 2s-2.2.62-4.29 1.87Z"/><path d="M15 18H9"/></g>'
+  '<g transform="translate(26 40)" fill="none" stroke="#FBF1DE" stroke-linecap="round" stroke-width="1.6"><path d="M7.71 3.87 6.33 4.69C4.03 6.06 2.88 6.75 2.34 7.88 1.79 9 1.98 10.32 2.36 12.96l.28 1.94c.49 3.39.73 5.08 1.91 6.09C5.72 22 7.45 22 10.89 22h2.21c3.45 0 5.17 0 6.35-1.01 1.17-1.01 1.42-2.71 1.9-6.09l.28-1.94c.38-2.64.57-3.96.03-5.08-.54-1.13-1.69-1.81-3.99-3.18L16.29 3.87C14.2 2.62 13.16 2 12 2s-2.2.62-4.29 1.87Z"/><path d="M15 18H9"/></g>'
 
 /** Plain SVG, so it works on any website. Fixed size, so embeds never jump about as the facts change. */
 export function badgeSvg(f: BadgeFacts) {
@@ -63,10 +63,10 @@ export function badgeSvg(f: BadgeFacts) {
   const { company, track } = f
   // Heading, name, then whichever facts exist, centred as a block so two to four lines all sit evenly.
   const rows = [
-    { size: 9.5, gap: 0, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="9.5" letter-spacing="1.2" fill="#5E6A5B">${BADGE_HEADING}</text>` },
-    { size: 16, gap: 6, svg: (y: number) => `<text x="76" y="${y}" font-family="'Manrope', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#263E34">${xml(clip(f.name, 30))}</text>` },
-    ...(company ? [{ size: 11.5, gap: 5, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11.5" fill="#244B3D">${xml(clip(company, 44))}</text>` }] : []),
-    ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11" fill="#5E6A5B">${xml(clip(track, 46))}</text>` }] : []),
+    { size: 9.5, gap: 0, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="9.5" letter-spacing="1.2" fill="#5C6B65">${BADGE_HEADING}</text>` },
+    { size: 16, gap: 6, svg: (y: number) => `<text x="76" y="${y}" font-family="'Manrope', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#1E4A3E">${xml(clip(f.name, 30))}</text>` },
+    ...(company ? [{ size: 11.5, gap: 5, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11.5" fill="#1E4A3E">${xml(clip(company, 44))}</text>` }] : []),
+    ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="76" y="${y}" ${sans} font-size="11" fill="#5C6B65">${xml(clip(track, 46))}</text>` }] : []),
   ]
   const blockHeight = rows.reduce((sum, r) => sum + r.size + r.gap, 0)
   let y = (height - blockHeight) / 2
@@ -78,8 +78,8 @@ export function badgeSvg(f: BadgeFacts) {
     .join('\n  ')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${xml(f.label)}">
   <title>${xml(f.label)}</title>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="14" fill="#FFFEFB" stroke="#DDE2D5"/>
-  <rect x="14" y="28" width="48" height="48" rx="12" fill="#244B3D"/>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="14" fill="#FFFEFB" stroke="#EADFC6"/>
+  <rect x="14" y="28" width="48" height="48" rx="12" fill="#1E4A3E"/>
   ${MARK}
   ${lines}
 </svg>`

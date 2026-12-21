@@ -13,14 +13,14 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FAF9F6] px-5 py-16 font-[family-name:var(--font-dm-sans)] text-[#263E34]">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FFF9EE] px-5 py-16 font-[family-name:var(--font-dm-sans)] text-[#1E4A3E]">
       <a href="/" aria-label="Hobwell home" className="mb-10 font-[family-name:var(--font-manrope)] text-3xl font-medium tracking-tight">
         hobwell<span className="text-[#8D9B66]">.</span>
       </a>
 
       <article className="relative w-full max-w-md -rotate-1 bg-[#FFFEFB] px-6 pb-7 pt-9 shadow-[0_1px_0_#E7E3D6,0_28px_60px_-28px_rgba(35,62,50,0.45)] sm:px-8">
-        <div aria-hidden="true" className="absolute inset-x-3.5 top-3.5 border-t-[3px] border-dotted border-[#D6DAC9]" />
-        <div className="flex items-center justify-between border-b-2 border-[#263E34] pb-3 text-xs uppercase tracking-[0.18em]">
+        <div aria-hidden="true" className="absolute inset-x-3.5 top-3.5 border-t-[3px] border-dotted border-[#E3D3B0]" />
+        <div className="flex items-center justify-between border-b-2 border-[#1E4A3E] pb-3 text-xs uppercase tracking-[0.18em]">
           <span>Job record</span>
           <span className="tabular-nums tracking-[0.12em]">No. 404</span>
         </div>
@@ -41,10 +41,10 @@ export default function NotFound() {
         </div>
 
         <nav aria-label="Helpful pages" className="mt-6">
-          <ul className="divide-y divide-dashed divide-[#D6DAC9] border-y border-dashed border-[#D6DAC9]">
+          <ul className="divide-y divide-dashed divide-[#E3D3B0] border-y border-dashed border-[#E3D3B0]">
             {links.map(link => (
               <li key={link.href}>
-                <a href={link.href} className="flex items-center justify-between gap-3 py-3 text-base transition hover:text-[#244B3D] hover:underline hover:underline-offset-4">
+                <a href={link.href} className="flex items-center justify-between gap-3 py-3 text-base transition hover:text-[#1E4A3E] hover:underline hover:underline-offset-4">
                   {link.label}
                   <span aria-hidden="true">→</span>
                 </a>

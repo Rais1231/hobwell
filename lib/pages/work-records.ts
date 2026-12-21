@@ -7,8 +7,8 @@ import type { WorkRecord } from '@/lib/signoffs'
 
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
 const OUTCOME: Record<WorkRecord['outcome'], [string, string, string]> = {
-  kept: ['Promise kept', 'check', 'bg-[#F0F3E9] text-[#244B3D]'],
-  resolved: ['Put right', 'wrench', 'bg-[#F0F3E9] text-[#244B3D]'],
+  kept: ['Promise kept', 'check', 'bg-[#FBF1DE] text-[#1E4A3E]'],
+  resolved: ['Put right', 'wrench', 'bg-[#FBF1DE] text-[#1E4A3E]'],
   open: ['Problem open', 'clock', 'bg-[#FAF0DF] text-[#5C4A2E]'],
   'not-as-agreed': ['Not as agreed', 'triangle-alert', 'bg-[#FAF0DF] text-[#5C4A2E]'],
 }
@@ -21,15 +21,15 @@ export function workRecordsHtml(records: WorkRecord[]) {
     .map(r => {
       const [label, iconName, tone] = OUTCOME[r.outcome]
       const detail = [r.priceKept === true ? 'Price stayed as agreed' : r.priceKept === false ? 'Price changed from the agreed price' : null, [r.trade, r.area].filter(Boolean).join(', ')].filter(Boolean).join(' · ')
-      const reply = r.reply ? `<blockquote class="mt-2 border-l-2 border-[#DDE2D5] pl-3 text-sm leading-relaxed text-[#5E6A5B]"><span class="block text-xs uppercase tracking-widest">Reply from ${escapeHtml(r.businessName)} · ${escapeHtml(month(r.reply.month))}</span>${escapeHtml(r.reply.text)}</blockquote>` : ''
-      const receipt = `<a href="/receipt/${encodeURIComponent(r.receiptId)}" class="mt-1 inline-flex items-center gap-1 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${icon('badge-check', 14)}View signed receipt</a>`
-      return `<li class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"><span class="min-w-0"><span class="block text-[15px] text-[#263E34]">${escapeHtml(r.title)}</span><span class="block text-sm text-[#5E6A5B]">${escapeHtml(detail)} · ${escapeHtml(month(r.month))}</span>${receipt}${reply}</span><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${tone}">${icon(iconName, 12)}${label}</span></li>`
+      const reply = r.reply ? `<blockquote class="mt-2 border-l-2 border-[#EADFC6] pl-3 text-sm leading-relaxed text-[#5C6B65]"><span class="block text-xs uppercase tracking-widest">Reply from ${escapeHtml(r.businessName)} · ${escapeHtml(month(r.reply.month))}</span>${escapeHtml(r.reply.text)}</blockquote>` : ''
+      const receipt = `<a href="/receipt/${encodeURIComponent(r.receiptId)}" class="mt-1 inline-flex items-center gap-1 text-sm text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4">${icon('badge-check', 14)}View signed receipt</a>`
+      return `<li class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"><span class="min-w-0"><span class="block text-[15px] text-[#1E4A3E]">${escapeHtml(r.title)}</span><span class="block text-sm text-[#5C6B65]">${escapeHtml(detail)} · ${escapeHtml(month(r.month))}</span>${receipt}${reply}</span><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${tone}">${icon(iconName, 12)}${label}</span></li>`
     })
     .join('')
   return `
-          <section id="work-records" aria-labelledby="work-records-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
-            <h2 id="work-records-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('pen-line', 18, 'text-[#244B3D]')}Work records signed off by customers</h2>
-            <p class="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">${kept} of the ${records.length} most recent published ${records.length === 1 ? 'record was' : 'records were'} done as agreed or put right. Each one was signed off by the customer from their own inbox and published with their permission. Names and addresses are never shown. Each has a signed receipt anyone can check hasn’t been changed.</p>
-            <ul class="mt-2 flex flex-col divide-y divide-[#DDE2D5]">${items}</ul>
+          <section id="work-records" aria-labelledby="work-records-title" class="mt-6 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
+            <h2 id="work-records-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] flex items-center gap-2 text-lg font-bold tracking-[-0.01em]">${icon('pen-line', 18, 'text-[#1E4A3E]')}Work records signed off by customers</h2>
+            <p class="mt-2 max-w-3xl text-[15px] leading-relaxed text-[#5C6B65]">${kept} of the ${records.length} most recent published ${records.length === 1 ? 'record was' : 'records were'} done as agreed or put right. Each one was signed off by the customer from their own inbox and published with their permission. Names and addresses are never shown. Each has a signed receipt anyone can check hasn’t been changed.</p>
+            <ul class="mt-2 flex flex-col divide-y divide-[#EADFC6]">${items}</ul>
           </section>`
 }

@@ -68,9 +68,9 @@ const monthYear = (iso: string) => {
   return `${MONTHS[m - 1]} ${y}`
 }
 const yearsSince = (iso: string) => Math.floor((Date.now() - new Date(`${iso}T00:00:00Z`).getTime()) / (365.25 * 86_400_000))
-const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
-const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]'
-const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]'
+const link = 'text-[#1E4A3E] underline decoration-[#E9A23B] underline-offset-4'
+const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#1E4A3E] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#16302A]'
+const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#EADFC6] px-5 py-3 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]'
 
 const GUIDANCE: Record<'accounting' | 'web', { title: string; points: string[] }> = {
   accounting: {
@@ -117,21 +117,21 @@ export async function companyContextHtml(r: PublicReport) {
     if (rows.length) {
       guidance = `
             <h3 class="mt-6 text-base font-normal tracking-tight">Typical UK prices for ${escapeHtml(primary!.what)}</h3>
-            <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]">
-              ${rows.map(row => `<li class="flex items-baseline justify-between gap-4 py-2.5 text-[15px]"><span>${escapeHtml(row.job)}</span><span class="shrink-0 tabular-nums text-[#263E34]">£${row.low.toLocaleString('en-GB')}–£${row.high.toLocaleString('en-GB')}</span></li>`).join('')}
+            <ul class="mt-3 flex flex-col divide-y divide-[#EADFC6] border-y border-[#EADFC6]">
+              ${rows.map(row => `<li class="flex items-baseline justify-between gap-4 py-2.5 text-[15px]"><span>${escapeHtml(row.job)}</span><span class="shrink-0 tabular-nums text-[#1E4A3E]">£${row.low.toLocaleString('en-GB')}–£${row.high.toLocaleString('en-GB')}</span></li>`).join('')}
             </ul>
-            <p class="mt-2 text-sm text-[#5E6A5B]">Single visit, standard parts, from published UK trade price guides. Prices in your area can differ. Got a quote already? <a href="/tools#tool-quote" class="${link}">Check if it’s fair</a>.</p>`
+            <p class="mt-2 text-sm text-[#5C6B65]">Single visit, standard parts, from published UK trade price guides. Prices in your area can differ. Got a quote already? <a href="/tools#tool-quote" class="${link}">Check if it’s fair</a>.</p>`
     }
   }
   if (!guidance && kind !== 'trade') {
     const g = GUIDANCE[kind]
     guidance = `
             <h3 class="mt-6 text-base font-normal tracking-tight">${escapeHtml(g.title)}</h3>
-            <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${g.points.map(point => `<li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span><span>${escapeHtml(point)}</span></li>`).join('')}</ul>`
+            <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${g.points.map(point => `<li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E9A23B]"></span><span>${escapeHtml(point)}</span></li>`).join('')}</ul>`
   }
   if (!guidance) {
     guidance = `
-            <p class="mt-6 text-[15px] leading-relaxed text-[#5E6A5B]">Prices for ${escapeHtml(primary?.what ?? 'this kind of work')} depend on the size of the job and the materials. The surest way to know a fair price is to compare a few written, itemised quotes.</p>`
+            <p class="mt-6 text-[15px] leading-relaxed text-[#5C6B65]">Prices for ${escapeHtml(primary?.what ?? 'this kind of work')} depend on the size of the job and the materials. The surest way to know a fair price is to compare a few written, itemised quotes.</p>`
   }
 
   const claim = r.hobwellRecord
@@ -158,10 +158,10 @@ export async function companyContextHtml(r: PublicReport) {
     : []
   const similarHtml = similar.length
     ? `
-            <nav aria-label="Similar companies nearby" class="mt-6 border-t border-[#DDE2D5] pt-4">
-              <p class="text-sm text-[#5E6A5B]">Other active companies doing ${escapeHtml(primary?.what ?? 'this work')} in ${escapeHtml(r.outward ?? '')}</p>
-              <ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${similar.map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="${link}">${escapeHtml(niceName(c.name))}</a>${c.incorporated ? ` <span class="text-sm text-[#5E6A5B]">· since ${escapeHtml(c.incorporated.slice(0, 4))}</span>` : ''}</li>`).join('')}</ul>
-              <p class="mt-2 text-xs text-[#5E6A5B]">From the Companies House register. Not an endorsement.</p>
+            <nav aria-label="Similar companies nearby" class="mt-6 border-t border-[#EADFC6] pt-4">
+              <p class="text-sm text-[#5C6B65]">Other active companies doing ${escapeHtml(primary?.what ?? 'this work')} in ${escapeHtml(r.outward ?? '')}</p>
+              <ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${similar.map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="${link}">${escapeHtml(niceName(c.name))}</a>${c.incorporated ? ` <span class="text-sm text-[#5C6B65]">· since ${escapeHtml(c.incorporated.slice(0, 4))}</span>` : ''}</li>`).join('')}</ul>
+              <p class="mt-2 text-xs text-[#5C6B65]">From the Companies House register. Not an endorsement.</p>
             </nav>`
     : ''
 
@@ -187,8 +187,8 @@ export async function companyContextHtml(r: PublicReport) {
     },
   ].filter((x): x is { q: string; a: string } => Boolean(x))
   const answersHtml = `
-            <div class="mt-6 flex flex-col gap-4 border-t border-[#DDE2D5] pt-4">
-              ${answers.map(x => `<div><h3 class="text-base font-normal tracking-tight text-[#263E34]">${x.q}</h3><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">${x.a}</p></div>`).join('')}
+            <div class="mt-6 flex flex-col gap-4 border-t border-[#EADFC6] pt-4">
+              ${answers.map(x => `<div><h3 class="text-base font-normal tracking-tight text-[#1E4A3E]">${x.q}</h3><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-[#5C6B65]">${x.a}</p></div>`).join('')}
             </div>`
 
   // Guides and one-tap common jobs for the work this company is registered for (lib/check/local-links.ts).
@@ -198,25 +198,25 @@ export async function companyContextHtml(r: PublicReport) {
   const matchedJobs = starters.filter(s => services.includes(s.service)).slice(0, 4)
   const planningHtml = matchedGuides.length || matchedJobs.length
     ? `
-            <nav aria-label="Guides and common jobs" class="mt-6 border-t border-[#DDE2D5] pt-4">
-              <p class="text-sm text-[#5E6A5B]">Planning a job like this?</p>
+            <nav aria-label="Guides and common jobs" class="mt-6 border-t border-[#EADFC6] pt-4">
+              <p class="text-sm text-[#5C6B65]">Planning a job like this?</p>
               ${matchedGuides.length ? `<ul class="mt-2 flex flex-col gap-1.5 text-[15px]">${matchedGuides.map(g => `<li><a href="/guides/${encodeURIComponent(g.slug)}" class="${link}">${escapeHtml(g.data.title.replace(/\s*\(\d{4}\)\s*$/, ''))}</a></li>`).join('')}</ul>` : ''}
-              ${matchedJobs.length ? `<ul class="mt-3 flex flex-wrap gap-2">${matchedJobs.map(s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="inline-flex rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">Get quotes: ${escapeHtml(s.title.charAt(0).toLowerCase() + s.title.slice(1))}</a></li>`).join('')}</ul>` : ''}
+              ${matchedJobs.length ? `<ul class="mt-3 flex flex-wrap gap-2">${matchedJobs.map(s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="inline-flex rounded-full border border-[#EADFC6] px-3 py-1.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">Get quotes: ${escapeHtml(s.title.charAt(0).toLowerCase() + s.title.slice(1))}</a></li>`).join('')}</ul>` : ''}
             </nav>`
     : ''
 
   const localLinks = local.length
     ? `
-            <nav aria-label="Compare locally" class="mt-6 border-t border-[#DDE2D5] pt-4">
-              <p class="text-sm text-[#5E6A5B]">Compare before you choose</p>
+            <nav aria-label="Compare locally" class="mt-6 border-t border-[#EADFC6] pt-4">
+              <p class="text-sm text-[#5C6B65]">Compare before you choose</p>
               <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">${local.map(l => `<li><a href="${l.href}" class="${link}">${escapeHtml(l.label)}</a></li>`).join('')}</ul>
             </nav>`
     : ''
 
   return `
-          <section id="company-context" aria-labelledby="context-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
-            <h2 id="context-title" class="text-lg font-normal tracking-tight">About ${name}</h2>
-            <p class="mt-3 max-w-3xl text-pretty text-[15px] leading-relaxed text-[#263E34]">${sentences.join(' ')}</p>
+          <section id="company-context" aria-labelledby="context-title" class="mt-6 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
+            <h2 id="context-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em]">About ${name}</h2>
+            <p class="mt-3 max-w-3xl text-pretty text-[15px] leading-relaxed text-[#1E4A3E]">${sentences.join(' ')}</p>
             ${answersHtml}
             ${guidance}
             <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">

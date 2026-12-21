@@ -35,9 +35,9 @@ async function researchPage(meta: { slug: string; title: string; description: st
 
 function useThisData(slug: string, csv: string | null) {
   return `
-        <aside aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+        <aside aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="use-title" class="text-base font-normal tracking-tight">Use this data</h2>
-          <p class="max-w-3xl text-[15px] leading-relaxed text-[#5E6A5B]">Free to quote and republish. Please credit <span class="text-[#263E34]">“Hobwell analysis of Companies House data”</span> with a link to this page. For a local breakdown or a comment, email <a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Press: research ${slug}`)}" class="${link}">hello@hobwell.co.uk</a>.</p>
+          <p class="max-w-3xl text-[15px] leading-relaxed text-[#5C6B65]">Free to quote and republish. Please credit <span class="text-[#1E4A3E]">“Hobwell analysis of Companies House data”</span> with a link to this page. For a local breakdown or a comment, email <a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Press: research ${slug}`)}" class="${link}">hello@hobwell.co.uk</a>.</p>
           ${csv ? `<a href="${csv}" class="${quiet}" download>${icon('download', 16)}Download the figures (CSV)</a>` : ''}
         </aside>`
 }
@@ -75,37 +75,37 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
   const townRows = towns
     .map(t => {
       const rate = closureRate(t)
-      return `<tr class="border-b border-[#DDE2D5]">
+      return `<tr class="border-b border-[#EADFC6]">
               <th scope="row" class="${th}"><a href="/${t.slug}" class="${link}">${escapeHtml(t.name)}</a></th>
               <td class="${td} text-right">${n(t.active)}</td>
               <td class="${td} text-right">${n(t.incorporated)}</td>
               <td class="${td} text-right">${n(t.dissolved)}</td>
               <td class="${td} text-right">${n(t.insolvent)}</td>
-              <td class="py-3"><div class="flex items-center gap-3"><span class="w-10 shrink-0 text-right tabular-nums">${rate}</span><span aria-hidden="true" class="relative block h-2 min-w-24 flex-1 rounded-full bg-[#F0F3E9]"><span class="absolute inset-y-0 left-0 rounded-full bg-[#929E73]" style="width:${Math.max(2, Math.round((rate / maxRate) * 100))}%"></span></span></div></td>
+              <td class="py-3"><div class="flex items-center gap-3"><span class="w-10 shrink-0 text-right tabular-nums">${rate}</span><span aria-hidden="true" class="relative block h-2 min-w-24 flex-1 rounded-full bg-[#FBF1DE]"><span class="absolute inset-y-0 left-0 rounded-full bg-[#E9A23B]" style="width:${Math.max(2, Math.round((rate / maxRate) * 100))}%"></span></span></div></td>
             </tr>`
     })
     .join('')
 
   const groupRows = [...r.groups]
     .sort((a, b) => b.active - a.active)
-    .map(g => `<tr class="border-b border-[#DDE2D5]"><th scope="row" class="${th}">${escapeHtml(g.label)}</th><td class="${td} text-right">${n(g.active)}</td><td class="${td} text-right">${n(g.incorporated)}</td><td class="${td} text-right">${n(g.dissolved)}</td><td class="${td} text-right">${n(g.insolvent)}</td><td class="${td} text-right">${closureRate(g)}</td></tr>`)
+    .map(g => `<tr class="border-b border-[#EADFC6]"><th scope="row" class="${th}">${escapeHtml(g.label)}</th><td class="${td} text-right">${n(g.active)}</td><td class="${td} text-right">${n(g.incorporated)}</td><td class="${td} text-right">${n(g.dissolved)}</td><td class="${td} text-right">${n(g.insolvent)}</td><td class="${td} text-right">${closureRate(g)}</td></tr>`)
     .join('')
 
   const head = (first: string) =>
-    `<thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">${first}</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">New</th><th scope="col" class="${th} text-right">Dissolved</th><th scope="col" class="${th} text-right">Insolvency</th><th scope="col" class="${th}">Dissolved per 100 trading</th></tr></thead>`
+    `<thead><tr class="border-b border-[#EADFC6] text-sm text-[#5C6B65]"><th scope="col" class="${th}">${first}</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">New</th><th scope="col" class="${th} text-right">Dissolved</th><th scope="col" class="${th} text-right">Insolvency</th><th scope="col" class="${th}">Dissolved per 100 trading</th></tr></thead>`
 
   const body = `
         ${header(`Hobwell research · Companies House data · ${year}`, `Building trade company closures in ${counties}, ${year}`, `How many building-trade limited companies opened, closed and went into insolvency this year in ${r.towns.length} towns, from the public Companies House register. Updated daily.`)}
 
         <section aria-label="Key figures" class="flex flex-col gap-6">
-          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#DDE2D5] lg:grid-cols-4">
-            ${figures.map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5E6A5B]">${escapeHtml(label)}</dt><dd class="text-3xl font-normal tabular-nums tracking-tight text-[#263E34]">${n(value)}</dd></div>`).join('')}
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#EADFC6] bg-[#EADFC6] lg:grid-cols-4">
+            ${figures.map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5C6B65]">${escapeHtml(label)}</dt><dd class="text-3xl font-normal tabular-nums tracking-tight text-[#1E4A3E]">${n(value)}</dd></div>`).join('')}
           </dl>
-          <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#263E34]">${summary.map(s => `<p>${escapeHtml(s)}</p>`).join('')}</div>
+          <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#1E4A3E]">${summary.map(s => `<p>${escapeHtml(s)}</p>`).join('')}</div>
         </section>
 
         <section aria-labelledby="towns-title" class="flex flex-col gap-4">
-          <h2 id="towns-title" class="text-xl font-normal tracking-tight">By town</h2>
+          <h2 id="towns-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]">By town</h2>
           <div class="overflow-x-auto">
             <table class="w-full min-w-[40rem] text-[15px]">
               <caption class="sr-only">Building-trade companies by town, ${escapeHtml(period)}, highest closure rate first</caption>
@@ -113,11 +113,11 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
               <tbody>${townRows}</tbody>
             </table>
           </div>
-          <p class="text-sm text-[#5E6A5B]">Highest closure rate first. “New” and “Dissolved” cover ${escapeHtml(period)}; “Still trading” and “Insolvency” are as of ${escapeHtml(day(r.to))}.</p>
+          <p class="text-sm text-[#5C6B65]">Highest closure rate first. “New” and “Dissolved” cover ${escapeHtml(period)}; “Still trading” and “Insolvency” are as of ${escapeHtml(day(r.to))}.</p>
         </section>
 
         <section aria-labelledby="trades-title" class="flex flex-col gap-4">
-          <h2 id="trades-title" class="text-xl font-normal tracking-tight">By trade, all ${r.towns.length} towns</h2>
+          <h2 id="trades-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]">By trade, all ${r.towns.length} towns</h2>
           <div class="overflow-x-auto">
             <table class="w-full min-w-[40rem] text-[15px]">
               <caption class="sr-only">Building-trade companies by trade across all towns</caption>
@@ -127,11 +127,11 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
           </div>
         </section>
 
-        <section aria-labelledby="method-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
-          <h2 id="method-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
-          <p><span class="text-[#263E34]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Only limited companies are on the register: sole traders and partnerships aren’t counted.</p>
-          <p><span class="text-[#263E34]">Which companies:</span> building-trade SIC codes (41201–41202 and 43110–43999), with a registered office in one of each town’s postcode districts. A registered office is often an accountant’s or a director’s home, so it may not be where the company works.</p>
-          <p><span class="text-[#263E34]">Dissolved isn’t the same as failed.</span> Many owners close a company voluntarily, for example on retiring or going self-employed. Insolvency (liquidation, administration, receivership or a voluntary arrangement) is the clearer sign that a company couldn’t pay its debts.</p>
+        <section aria-labelledby="method-title" class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-[15px] leading-relaxed text-[#5C6B65] sm:p-6">
+          <h2 id="method-title" class="text-base font-normal tracking-tight text-[#1E4A3E]">How we counted</h2>
+          <p><span class="text-[#1E4A3E]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Only limited companies are on the register: sole traders and partnerships aren’t counted.</p>
+          <p><span class="text-[#1E4A3E]">Which companies:</span> building-trade SIC codes (41201–41202 and 43110–43999), with a registered office in one of each town’s postcode districts. A registered office is often an accountant’s or a director’s home, so it may not be where the company works.</p>
+          <p><span class="text-[#1E4A3E]">Dissolved isn’t the same as failed.</span> Many owners close a company voluntarily, for example on retiring or going self-employed. Insolvency (liquidation, administration, receivership or a voluntary arrangement) is the clearer sign that a company couldn’t pay its debts.</p>
           <p>Thinking of hiring one? <a href="/check" class="${link}">Check any company free</a>, or <a href="/tools/company-watch" class="${link}">get an email if its status changes</a>.</p>
         </section>
 
@@ -200,13 +200,13 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
   const rows = towns
     .map(x => {
       const rate = pct(x.closedWithin2, x.formed)
-      return `<tr class="border-b border-[#DDE2D5]">
+      return `<tr class="border-b border-[#EADFC6]">
               <th scope="row" class="${th}"><a href="/${x.slug}" class="${link}">${escapeHtml(x.name)}</a></th>
               <td class="${td} text-right">${n(x.formed)}</td>
               <td class="${td} text-right">${n(x.closedWithin2)}</td>
               <td class="${td} text-right">${n(x.stillActive)}</td>
               <td class="${td} text-right">${n(x.insolventNow)}</td>
-              <td class="py-3"><div class="flex items-center gap-3"><span class="w-12 shrink-0 text-right tabular-nums">${rate}%</span><span aria-hidden="true" class="relative block h-2 min-w-24 flex-1 rounded-full bg-[#F0F3E9]"><span class="absolute inset-y-0 left-0 rounded-full bg-[#929E73]" style="width:${Math.max(2, Math.round((rate / max) * 100))}%"></span></span></div></td>
+              <td class="py-3"><div class="flex items-center gap-3"><span class="w-12 shrink-0 text-right tabular-nums">${rate}%</span><span aria-hidden="true" class="relative block h-2 min-w-24 flex-1 rounded-full bg-[#FBF1DE]"><span class="absolute inset-y-0 left-0 rounded-full bg-[#E9A23B]" style="width:${Math.max(2, Math.round((rate / max) * 100))}%"></span></span></div></td>
             </tr>`
     })
     .join('')
@@ -215,7 +215,7 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
         ${header('Hobwell research · Companies House data', headline, `Of the ${n(t.formed)} building-trade limited companies set up in ${r.towns.length} towns between ${escapeHtml(cohort)}, ${n(t.closedWithin2)} (${share}%) were dissolved within two years of being formed. Updated daily from the public register.`)}
 
         <section aria-label="Key figures" class="flex flex-col gap-6">
-          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#DDE2D5] lg:grid-cols-4">
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#EADFC6] bg-[#EADFC6] lg:grid-cols-4">
             ${(
               [
                 ['Set up', n(t.formed)],
@@ -224,10 +224,10 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
                 ['In insolvency now', n(t.insolventNow)],
               ] as const
             )
-              .map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5E6A5B]">${escapeHtml(label)}</dt><dd class="text-2xl font-normal tabular-nums tracking-tight text-[#263E34] sm:text-3xl">${escapeHtml(value)}</dd></div>`)
+              .map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#5C6B65]">${escapeHtml(label)}</dt><dd class="text-2xl font-normal tabular-nums tracking-tight text-[#1E4A3E] sm:text-3xl">${escapeHtml(value)}</dd></div>`)
               .join('')}
           </dl>
-          <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#263E34]">
+          <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#1E4A3E]">
             <p>${escapeHtml(`${ratio.charAt(0).toUpperCase()}${ratio.slice(1)} of the building-trade companies formed in these towns since the start of 2023 had already been dissolved by their second birthday.`)}${topTowns.length ? ` ${escapeHtml(andList(topTowns))} had the highest share (${topRate}%).` : ''}</p>
             <p>For homeowners, the lesson is about deposits: a young company can be gone before the job, or its guarantee, is finished. Ask how long a business has been trading, pay deposits by card where you can, and check the company before you pay.</p>
           </div>
@@ -235,22 +235,22 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
         </section>
 
         <section aria-labelledby="stowns-title" class="flex flex-col gap-4">
-          <h2 id="stowns-title" class="text-xl font-normal tracking-tight">By town</h2>
+          <h2 id="stowns-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]">By town</h2>
           <div class="overflow-x-auto">
             <table class="w-full min-w-[40rem] text-[15px]">
               <caption class="sr-only">Building-trade companies formed ${escapeHtml(cohort)} by town, highest share closed within two years first</caption>
-              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">Town</th><th scope="col" class="${th} text-right">Set up</th><th scope="col" class="${th} text-right">Closed within 2 years</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">Insolvency now</th><th scope="col" class="${th}">Share closed within 2 years</th></tr></thead>
+              <thead><tr class="border-b border-[#EADFC6] text-sm text-[#5C6B65]"><th scope="col" class="${th}">Town</th><th scope="col" class="${th} text-right">Set up</th><th scope="col" class="${th} text-right">Closed within 2 years</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">Insolvency now</th><th scope="col" class="${th}">Share closed within 2 years</th></tr></thead>
               <tbody>${rows}</tbody>
             </table>
           </div>
         </section>
 
-        <section aria-labelledby="smethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
-          <h2 id="smethod-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
-          <p><span class="text-[#263E34]">Which companies:</span> building-trade limited companies (SIC 41201–41202 and 43110–43999) incorporated between ${escapeHtml(cohort)}, with a registered office in one of each town’s postcode districts. Only companies that have had a full two years are counted, so the newest ones can’t flatter the figure.</p>
-          <p><span class="text-[#263E34]">“Closed within two years”</span> means the register shows the company dissolved within 730 days of being formed. Most dissolutions are voluntary, and some of these companies will never have traded at all, so this isn’t a count of businesses that went bust. Insolvency (liquidation, administration and similar) is counted separately.</p>
-          <p><span class="text-[#263E34]">Small towns, small numbers:</span> where only a few dozen companies were set up, a handful more or fewer closures moves the share a lot, so compare the larger towns with more confidence.</p>
-          <p><span class="text-[#263E34]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Sole traders and partnerships aren’t on the register.</p>
+        <section aria-labelledby="smethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-[15px] leading-relaxed text-[#5C6B65] sm:p-6">
+          <h2 id="smethod-title" class="text-base font-normal tracking-tight text-[#1E4A3E]">How we counted</h2>
+          <p><span class="text-[#1E4A3E]">Which companies:</span> building-trade limited companies (SIC 41201–41202 and 43110–43999) incorporated between ${escapeHtml(cohort)}, with a registered office in one of each town’s postcode districts. Only companies that have had a full two years are counted, so the newest ones can’t flatter the figure.</p>
+          <p><span class="text-[#1E4A3E]">“Closed within two years”</span> means the register shows the company dissolved within 730 days of being formed. Most dissolutions are voluntary, and some of these companies will never have traded at all, so this isn’t a count of businesses that went bust. Insolvency (liquidation, administration and similar) is counted separately.</p>
+          <p><span class="text-[#1E4A3E]">Small towns, small numbers:</span> where only a few dozen companies were set up, a handful more or fewer closures moves the share a lot, so compare the larger towns with more confidence.</p>
+          <p><span class="text-[#1E4A3E]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Sole traders and partnerships aren’t on the register.</p>
         </section>
 
         ${useThisData('new-company-survival', null)}`
@@ -295,17 +295,17 @@ export async function pricesPage(r: PricesReport, origin: string, { preview }: {
     ? `<div class="overflow-x-auto">
             <table class="w-full min-w-[40rem] text-[15px]">
               <caption class="sr-only">Quotes from checked professionals on Hobwell by trade, last 12 months</caption>
-              <thead><tr class="border-b border-[#DDE2D5] text-sm text-[#5E6A5B]"><th scope="col" class="${th}">Trade</th><th scope="col" class="${th} text-right">Typical quote</th><th scope="col" class="${th} text-right">Middle half</th><th scope="col" class="${th}">Range</th><th scope="col" class="${th} text-right">Quotes</th><th scope="col" class="${th} text-right">Businesses</th></tr></thead>
+              <thead><tr class="border-b border-[#EADFC6] text-sm text-[#5C6B65]"><th scope="col" class="${th}">Trade</th><th scope="col" class="${th} text-right">Typical quote</th><th scope="col" class="${th} text-right">Middle half</th><th scope="col" class="${th}">Range</th><th scope="col" class="${th} text-right">Quotes</th><th scope="col" class="${th} text-right">Businesses</th></tr></thead>
               <tbody>${rows
                 .map(row => {
                   const left = Math.round((row.low / max) * 100)
                   const width = Math.max(2, Math.round(((row.high - row.low) / max) * 100))
                   const mid = Math.round((row.median / max) * 100)
-                  return `<tr class="border-b border-[#DDE2D5]${row.ready ? '' : ' text-[#5E6A5B]'}">
+                  return `<tr class="border-b border-[#EADFC6]${row.ready ? '' : ' text-[#5C6B65]'}">
                 <th scope="row" class="${th}">${escapeHtml(row.service)}${row.ready ? '' : ' <span class="text-xs">(not enough data yet)</span>'}</th>
                 <td class="${td} text-right">£${n(row.median)}</td>
                 <td class="${td} text-right">£${n(row.low)}–£${n(row.high)}</td>
-                <td class="w-48 py-3 pr-4"><span aria-hidden="true" class="relative block h-2 rounded-full bg-[#F0F3E9]"><span class="absolute inset-y-0 rounded-full bg-[#929E73]" style="left:${left}%;width:${width}%"></span><span class="absolute -top-1 h-4 w-0.5 bg-[#244B3D]" style="left:${mid}%"></span></span></td>
+                <td class="w-48 py-3 pr-4"><span aria-hidden="true" class="relative block h-2 rounded-full bg-[#FBF1DE]"><span class="absolute inset-y-0 rounded-full bg-[#E9A23B]" style="left:${left}%;width:${width}%"></span><span class="absolute -top-1 h-4 w-0.5 bg-[#1E4A3E]" style="left:${mid}%"></span></span></td>
                 <td class="${td} text-right">${n(row.quotes)}</td>
                 <td class="${td} text-right">${n(row.businesses)}</td>
               </tr>`
@@ -313,18 +313,18 @@ export async function pricesPage(r: PricesReport, origin: string, { preview }: {
                 .join('')}</tbody>
             </table>
           </div>`
-    : `<p class="rounded-xl border border-dashed border-[#DDE2D5] p-5 text-[15px] text-[#5E6A5B]">No quotes yet in the last 12 months.</p>`
+    : `<p class="rounded-xl border border-dashed border-[#EADFC6] p-5 text-[15px] text-[#5C6B65]">No quotes yet in the last 12 months.</p>`
 
   const body = `
         ${header('Hobwell research · Hobwell quote data', 'What home repairs really cost: quotes from checked professionals', 'What ID- and insurance-checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade. Updated daily.')}
         ${banner}
         <section aria-labelledby="prices-title" class="flex flex-col gap-4">
-          <h2 id="prices-title" class="text-xl font-normal tracking-tight">Quotes by trade</h2>
+          <h2 id="prices-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]">Quotes by trade</h2>
           ${table}
-          <p class="text-sm text-[#5E6A5B]">“Typical quote” is the median. “Middle half” is the range the central 50% of quotes fell in. The bar shows that range, with a line at the median.</p>
+          <p class="text-sm text-[#5C6B65]">“Typical quote” is the median. “Middle half” is the range the central 50% of quotes fell in. The bar shows that range, with a line at the median.</p>
         </section>
-        <section aria-labelledby="pmethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#5E6A5B] sm:p-6">
-          <h2 id="pmethod-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
+        <section aria-labelledby="pmethod-title" class="flex flex-col gap-3 rounded-2xl bg-[#FBF1DE] p-5 text-[15px] leading-relaxed text-[#5C6B65] sm:p-6">
+          <h2 id="pmethod-title" class="text-base font-normal tracking-tight text-[#1E4A3E]">How we counted</h2>
           <p>Every quote a checked professional sent a homeowner through Hobwell in the last 12 months, except quotes flagged for review. A trade is only shown once it has at least ${MIN_QUOTES} quotes from at least ${MIN_BUSINESSES} different businesses, so no single business sets the figure. Jobs differ in size, so these are a guide to what people are quoted, not a price for any one job.</p>
           <p>Got a quote already? <a href="/quote-check" class="${link}">Check if it’s fair</a>, or <a href="/brief" class="${link}">get up to three quotes from checked local professionals</a>.</p>
         </section>
@@ -354,7 +354,7 @@ export async function notFoundPage(origin: string) {
 
 export async function researchIndexPage(origin: string, { pricesLive }: { pricesLive: boolean }) {
   const card = (href: string, title: string, text: string, tag: string) =>
-    `<li><a href="${href}" class="group flex h-full flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-xs uppercase tracking-widest text-[#5E6A5B]">${escapeHtml(tag)}</span><span class="text-lg font-normal tracking-tight group-hover:underline">${escapeHtml(title)}</span><span class="text-[15px] leading-relaxed text-[#5E6A5B]">${escapeHtml(text)}</span></a></li>`
+    `<li><a href="${href}" class="group flex h-full flex-col gap-2 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 transition hover:border-[#E9A23B]"><span class="text-xs uppercase tracking-widest text-[#5C6B65]">${escapeHtml(tag)}</span><span class="text-lg font-normal tracking-tight group-hover:underline">${escapeHtml(title)}</span><span class="text-[15px] leading-relaxed text-[#5C6B65]">${escapeHtml(text)}</span></a></li>`
   const body = `
         ${header('Hobwell research', 'Open data on UK home repairs and the businesses that do them', 'Reports built from public registers and Hobwell’s own data, updated daily. Free to quote and republish with a credit and a link.')}
         <ul class="grid gap-4 sm:grid-cols-2">

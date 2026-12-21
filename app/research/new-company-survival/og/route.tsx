@@ -12,25 +12,25 @@ export async function GET() {
   const ratio = r ? oneIn(r.totals.closedWithin2, r.totals.formed) : null
   const image = new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FAF9F6', padding: '44px 60px', color: '#263E34' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFF9EE', padding: '44px 60px', color: '#1E4A3E' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: 34, letterSpacing: -1 }}>hobwell.</div>
-          <div style={{ fontSize: 22, color: '#5E6A5B' }}>Research · Companies House data</div>
+          <div style={{ fontSize: 22, color: '#5C6B65' }}>Research · Companies House data</div>
         </div>
         <div style={{ display: 'flex', gap: 48, alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', width: 440, gap: 10 }}>
-            <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1, color: '#244B3D' }}>{ratio ?? 'New firms'}</div>
+            <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1, color: '#1E4A3E' }}>{ratio ?? 'New firms'}</div>
             <div style={{ fontSize: 34, lineHeight: 1.2, letterSpacing: -0.5 }}>new building companies closed within two years</div>
-            {r ? <div style={{ fontSize: 22, color: '#5E6A5B' }}>{`${r.totals.closedWithin2.toLocaleString('en-GB')} of ${r.totals.formed.toLocaleString('en-GB')} formed since 2023, ${r.towns.length} towns`}</div> : null}
+            {r ? <div style={{ fontSize: 22, color: '#5C6B65' }}>{`${r.totals.closedWithin2.toLocaleString('en-GB')} of ${r.totals.formed.toLocaleString('en-GB')} formed since 2023, ${r.towns.length} towns`}</div> : null}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 9 }}>
             {towns.map(t => {
               const rate = pct(t.closedWithin2, t.formed)
               return (
                 <div key={t.slug} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <div style={{ width: 170, fontSize: 21, color: '#263E34', display: 'flex' }}>{t.name}</div>
-                  <div style={{ display: 'flex', flex: 1, height: 22, background: '#F0F3E9', borderRadius: 11 }}>
-                    <div style={{ width: `${Math.max(3, Math.round((rate / max) * 100))}%`, height: 22, background: '#929E73', borderRadius: 11 }} />
+                  <div style={{ width: 170, fontSize: 21, color: '#1E4A3E', display: 'flex' }}>{t.name}</div>
+                  <div style={{ display: 'flex', flex: 1, height: 22, background: '#FBF1DE', borderRadius: 11 }}>
+                    <div style={{ width: `${Math.max(3, Math.round((rate / max) * 100))}%`, height: 22, background: '#E9A23B', borderRadius: 11 }} />
                   </div>
                   <div style={{ width: 70, fontSize: 21, display: 'flex', justifyContent: 'flex-end' }}>{`${Math.round(rate)}%`}</div>
                 </div>
@@ -38,7 +38,7 @@ export async function GET() {
             })}
           </div>
         </div>
-        <div style={{ fontSize: 22, color: '#5E6A5B' }}>Check a company before you pay a deposit: hobwell.co.uk/check</div>
+        <div style={{ fontSize: 22, color: '#5C6B65' }}>Check a company before you pay a deposit: hobwell.co.uk/check</div>
       </div>
     ),
     SIZE,
