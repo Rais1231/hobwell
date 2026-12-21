@@ -120,20 +120,20 @@ export function briefForm(place: BriefPlace, trade: BriefFor | null) {
   const label = trade ? `What does your ${trade.singular} need to do?` : placeholder
   const config = { trade: trade?.briefTrade ?? '', range: trade?.range ?? null, example: trade?.example ?? '', area: place.area, districts: place.districts ?? [], postcodeAreas: place.postcodeAreas ?? [], hint: place.postcode }
   return `
-          <form id="town-brief" novalidate class="mt-7 w-full max-w-lg rounded-2xl border-2 border-[#1E4A3E] bg-[#FFFFFF] p-1.5 shadow-[5px_5px_0_0_#E9A23B] transition focus-within:-translate-y-0.5 focus-within:shadow-[7px_7px_0_0_#E9A23B] motion-reduce:transition-none motion-reduce:focus-within:translate-y-0">
+          <form id="town-brief" novalidate class="mt-6 w-full max-w-lg rounded-xl border border-[#EADFC6] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#E9A23B] focus-within:ring-4 focus-within:ring-[#EADFC6]/60">
             <div class="flex items-center gap-2 pl-3">
               <label for="town-job" class="sr-only">${escapeHtml(label)}</label>
               <input id="town-job" type="text" maxlength="500" placeholder="${escapeHtml(placeholder)}" aria-describedby="town-error" autocomplete="off" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#3F5C53]">
               <span class="h-7 w-px shrink-0 bg-[#F2E6CC]" aria-hidden="true"></span>
               <label for="town-postcode" class="sr-only">Postcode</label>
               <input id="town-postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="${escapeHtml(place.postcode)}" aria-describedby="town-error" class="w-16 shrink-0 bg-transparent py-2 text-sm uppercase outline-none placeholder:normal-case placeholder:text-[#3F5C53] sm:w-20">
-              <button type="submit" aria-label="Post a job for free" class="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#E9A23B] px-4 text-sm font-semibold text-[#16302A] transition hover:bg-[#F0B45A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4A3E] focus-visible:ring-offset-2">
+              <button type="submit" aria-label="Post a job for free" class="flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#16302A] px-3.5 text-sm text-[#FFFFFF] transition hover:bg-[#1E4A3E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9A23B] focus-visible:ring-offset-2">
                 <span class="hidden sm:inline">Post a job for free</span>${icon('arrow-right', 18)}
               </button>
             </div>
           </form>
           <p id="town-error" role="alert" class="mt-3 hidden max-w-md rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
-          ${trade ? `<p class="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-[#3F5C53]">Not sure what to write? <button type="button" id="town-example" class="inline-flex items-center gap-1.5 rounded-full border border-[#EADFC6] bg-[#FFFFFF] px-3 py-1.5 text-[13px] text-[#1E4A3E] transition hover:-translate-y-0.5 hover:border-[#E9A23B] hover:shadow-[0_6px_14px_-8px_rgba(22,48,42,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">${icon('sparkles', 15, 'text-[#2E6A56]')}Use an example</button></p>` : `<p class="mt-3 text-xs text-[#3F5C53]">Your brief opens on the next page. Nothing is posted or booked.</p>`}
+          ${trade ? `<p class="mt-3 text-xs text-[#3F5C53]">Not sure what to write? <button type="button" id="town-example" class="border-b border-[#E9A23B] hover:text-[#1E4A3E]">Use an example</button></p>` : `<p class="mt-3 text-xs text-[#3F5C53]">Your brief opens on the next page. Nothing is posted or booked.</p>`}
           <script>
             (() => {
               const config = ${safeJson(config)};
@@ -259,7 +259,7 @@ export async function nationalServicePage(s: NationalService, origin: string) {
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Across the UK · for small businesses and sole traders</p>
           <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(s.heading)}</h1>
-          <p class="mt-4 max-w-xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">${escapeHtml(s.intro)} Describe what you need and Hobwell sends it to up to three checked ${escapeHtml(plural)} who cover your postcode. Compare blind quotes on price, checks and track record. No per-lead fees, for you or them.</p>
+          <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">${escapeHtml(s.intro)} Describe what you need and Hobwell sends it to up to three checked ${escapeHtml(plural)} who cover your postcode. Compare blind quotes on price, checks and track record. No per-lead fees, for you or them.</p>
           ${briefForm({ postcode: 'SW1A', area: '' }, brief)}
         </div>
         <aside aria-labelledby="checks-title" class="rounded-xl border border-[#EADFC6] bg-[#FBF1DE] p-5">
@@ -356,7 +356,7 @@ export async function townHubPage(town: Town, origin: string) {
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${escapeHtml(town.name)}, ${escapeHtml(town.county)}</p>
           <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">Checked tradespeople in ${escapeHtml(town.name)}</h1>
-          <p class="mt-4 max-w-xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">Describe the job and add your postcode. Hobwell sends it to up to three local professionals whose ID and insurance we’ve checked, and you compare their quotes. Free to post, nothing booked until you choose.</p>
+          <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">Describe the job and add your postcode. Hobwell sends it to up to three local professionals whose ID and insurance we’ve checked, and you compare their quotes. Free to post, nothing booked until you choose.</p>
           ${briefForm(townPlace(town), null)}
         </div>
         <aside aria-labelledby="areas-title">
@@ -636,7 +636,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${escapeHtml(eyebrow)}</p>
           <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(trade.plural)} in ${escapeHtml(location.name)}</h1>
-          <p class="mt-4 max-w-xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">${escapeHtml(trade.intro)} Describe the job and Hobwell sends it to up to three checked ${escapeHtml(tradeName)} who cover your postcode, so you can compare quotes without handing out your number.</p>
+          <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">${escapeHtml(trade.intro)} Describe the job and Hobwell sends it to up to three checked ${escapeHtml(tradeName)} who cover your postcode, so you can compare quotes without handing out your number.</p>
           ${briefForm(locationPlace(location), tradeBrief(trade))}
         </div>
         <aside aria-labelledby="checks-title" class="rounded-xl border border-[#EADFC6] bg-[#FBF1DE] p-5">
@@ -730,7 +730,7 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
       <section class="border-b border-[#EADFC6] pb-10 pt-2">
         <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Across the UK</p>
         <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">Checked ${escapeHtml(trade.plural.toLowerCase())} near you</h1>
-        <p class="mt-4 max-w-xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">${escapeHtml(trade.intro)} Describe the job and add your postcode. Hobwell sends it to up to three checked ${escapeHtml(trade.plural.toLowerCase())} who cover it, wherever you are.</p>
+        <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">${escapeHtml(trade.intro)} Describe the job and add your postcode. Hobwell sends it to up to three checked ${escapeHtml(trade.plural.toLowerCase())} who cover it, wherever you are.</p>
         ${briefForm({ postcode: 'HP13', area: '' }, tradeBrief(trade))}
         ${commonJobs}
       </section>

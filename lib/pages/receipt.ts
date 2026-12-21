@@ -20,7 +20,7 @@ export async function receiptPage(v: ReceiptView) {
     return renderPage(
       template,
       { title: 'Work receipt — Hobwell', description: 'A signed receipt for home work done through Hobwell.', url, noindex: true },
-      `<div class="flex flex-col gap-4 py-12"><h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-3xl font-bold tracking-[-0.01em]">Work receipt</h1><p class="max-w-xl text-[17px] leading-relaxed text-[#1E4A3E]">This job was signed off, but its signed receipt can’t be shown just now. Please try again later.</p></div>`,
+      `<div class="flex flex-col gap-4 py-12"><h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-3xl font-bold tracking-[-0.01em]">Work receipt</h1><p class="max-w-xl text-[15px] leading-relaxed text-[#3F5C53]">This job was signed off, but its signed receipt can’t be shown just now. Please try again later.</p></div>`,
     )
   }
   const s = c.credentialSubject
@@ -38,7 +38,7 @@ export async function receiptPage(v: ReceiptView) {
       <div>
         <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Signed work receipt</p>
         <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(s.work)}</h1>
-        <p class="mt-3 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">By ${escapeHtml(b.name)}${s.area ? ` in ${escapeHtml(s.area)}` : ''}${s.finishedOn ? `, finished ${escapeHtml(day(s.finishedOn) ?? '')}` : ''}. Signed off by the customer and signed by Hobwell.</p>
+        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">By ${escapeHtml(b.name)}${s.area ? ` in ${escapeHtml(s.area)}` : ''}${s.finishedOn ? `, finished ${escapeHtml(day(s.finishedOn) ?? '')}` : ''}. Signed off by the customer and signed by Hobwell.</p>
       </div>
 
       <p role="status" class="flex items-start gap-2 rounded-xl ${v.verified ? 'bg-[#FBF1DE] text-[#1E4A3E]' : 'bg-[#FAF0DF] text-[#5C4A2E]'} p-4 text-[15px] leading-relaxed">${icon(v.verified ? 'badge-check' : 'alert-triangle', 18, 'mt-0.5')}<span>${v.verified ? `<strong class="font-medium">Genuine.</strong> This receipt’s signature checks out against Hobwell’s public key, so it hasn’t been changed since ${escapeHtml(day(c.validFrom) ?? '')}.` : 'This receipt’s signature could not be checked.'}</span></p>

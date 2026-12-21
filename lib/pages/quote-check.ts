@@ -133,7 +133,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Free quote check</p>
           <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">Is this quote fair?</h1>
-          <p class="mt-3 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
+          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
         </div>
         ${form(jobs, c)}
         ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}

@@ -16,7 +16,7 @@ export function header(eyebrow: string, title: string, intro: string) {
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>${escapeHtml(eyebrow)}</p>
           <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${escapeHtml(title)}</h1>
-          <p class="mt-3 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">${intro}</p>
+          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">${intro}</p>
         </div>`
 }
 

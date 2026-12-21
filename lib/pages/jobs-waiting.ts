@@ -91,7 +91,7 @@ export async function jobsWaitingPage(demand: Demand[], origin: string) {
       <section class="border-b border-[#EADFC6] pb-10 pt-2">
         <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>For tradespeople</p>
         <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${total ? `${total} ${total === 1 ? 'homeowner is' : 'homeowners are'} waiting for a checked professional` : 'Jobs waiting for a checked professional'}</h1>
-        <p class="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">Real jobs posted on Hobwell in the last two weeks that no checked professional nearby was free to take. Join free and get your ID and insurance checked, and jobs like these are sent to you straight away.</p>
+        <p class="mt-4 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">Real jobs posted on Hobwell in the last two weeks that no checked professional nearby was free to take. Join free and get your ID and insurance checked, and jobs like these are sent to you straight away.</p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a href="/business" class="inline-flex items-center gap-2 rounded-xl bg-[#1E4A3E] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#16302A]">Join Hobwell free${icon('arrow-right', 16)}</a>
           <a href="#alerts" class="inline-flex items-center gap-2 rounded-xl border border-[#EADFC6] px-4 py-2.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">${icon('bell', 16)}Just get job alerts</a>

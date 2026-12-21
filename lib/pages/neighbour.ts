@@ -60,7 +60,7 @@ export async function neighbourPage(v: NeighbourView, origin: string) {
           <div>
             <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#3F5C53]"><span aria-hidden="true" class="h-px w-8 bg-[#E9A23B]"></span>Shared by a neighbour</p>
             <h1 id="n-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">${name} is ${when}</h1>
-            <p class="mt-3 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">A neighbour of yours booked them for “${escapeHtml(v.job)}”. If you need the same done, or something similar, you can ask them to call in on the same day.</p>
+            <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">A neighbour of yours booked them for “${escapeHtml(v.job)}”. If you need the same done, or something similar, you can ask them to call in on the same day.</p>
             ${offer}
           </div>
           <div id="n-actions" class="border-t border-[#EADFC6] pt-6">${form(v)}</div>

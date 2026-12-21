@@ -74,7 +74,7 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
             <span class="text-[15px] text-[#3F5C53]">${tradeName}</span>
             ${status}
           </div>
-          <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#1E4A3E]">
+          <p class="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-[#3F5C53]">
             This is ${name}’s public record on Hobwell: the checks we’ve made against the official source, and how their Hobwell jobs went.
             It’s a record, not a rating or a recommendation.
           </p>
@@ -130,7 +130,7 @@ const missingBody = `
       <section class="mx-auto max-w-xl py-24 text-center">
         <p class="text-xs uppercase tracking-widest text-[#3F5C53]">Hobwell record</p>
         <h1 class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] mt-4 text-2xl font-bold tracking-[-0.01em]">This record isn’t available</h1>
-        <p class="mt-3 text-[17px] leading-relaxed text-[#1E4A3E]">The business may have chosen not to be listed, or its checks may need renewing. Records only show while a business has opted in and its ID and insurance are checked and current.</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-[#3F5C53]">The business may have chosen not to be listed, or its checks may need renewing. Records only show while a business has opted in and its ID and insurance are checked and current.</p>
         <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-full border border-[#EADFC6] px-5 py-2.5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] hover:bg-[#FBF1DE]">Go to Hobwell</a>
       </section>`
 
