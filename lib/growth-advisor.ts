@@ -8,6 +8,7 @@ import { briefMatch, jobBrief, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { staffGrowthAdviceEmail } from '@/lib/email-templates'
 import { opportunities, searchConsoleConfigured, searchRows } from '@/lib/search-console'
+import { feedbackSummary } from '@/lib/visitor-feedback'
 import sitemap from '@/app/sitemap'
 
 // The weekly growth advisor for the Hobwell team (run from the daily cron, on Mondays, after the search report).
@@ -39,7 +40,7 @@ export async function growthData(now = new Date()) {
   const twoWeeksAgo = new Date(now.getTime() - 14 * DAY)
   const monthAgo = new Date(now.getTime() - 28 * DAY)
 
-  const [thisWeek, lastWeek, waiting, [firstQuote], search, map] = await Promise.all([
+  const [thisWeek, lastWeek, waiting, [firstQuote], search, map, survey] = await Promise.all([
     funnelBetween(weekAgo, now),
     funnelBetween(twoWeeksAgo, weekAgo),
     db
@@ -61,6 +62,7 @@ export async function growthData(now = new Date()) {
           .catch(() => null)
       : Promise.resolve(null),
     sitemap().catch(() => []),
+    feedbackSummary(now).catch(() => []),
   ])
 
   const path = (url: string) => {
@@ -86,6 +88,8 @@ export async function growthData(now = new Date()) {
           appearingFor: slim(search.appearing),
         }
       : 'Search Console is not connected yet.',
+    // Anonymous answers to the one-question survey (lib/visitor-feedback.ts): why people didn't send a job.
+    visitorSurvey: survey,
     // The pages that exist, so advice improves real pages. Individual company and record pages are left out.
     pages: [...new Set(map.map(entry => path(entry.url)).filter(p => !/^\/(check|r)\/[^/]+$/.test(p)))].slice(0, 150),
   }
@@ -118,6 +122,7 @@ You get one week of totals. Recommend the three changes most likely to help more
 - Jobs waiting for a business in an area mean that trade needs recruiting there, not more homeowner marketing.
 - Searches near page one (positions 8 to 20) are usually won by making the matching page answer that search more fully.
 - Pages seen often but rarely clicked need a clearer title and description.
+- visitorSurvey is what visitors said stopped them sending a job. Treat it as the strongest evidence of why, quote it, and never treat "just looking" as a problem to fix.
 - Write in British English, briefly, for a non-technical owner.`
 
 export async function growthAdvice(now = new Date()) {
