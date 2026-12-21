@@ -1,5 +1,16 @@
 import { boolean, date, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
+// One-question visitor survey answers (lib/visitor-feedback.ts). Anonymous: no user, email or IP is stored, and
+// free text is scrubbed of contact details before it's saved.
+export const visitorFeedback = pgTable('visitor_feedback', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  question: text('question').notNull(),
+  answer: text('answer').notNull(),
+  note: text('note'),
+  page: text('page').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // Better Auth tables, shared with the existing hobwell.co.uk database. Column names match the live schema.
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
