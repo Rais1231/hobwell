@@ -2,7 +2,6 @@ import 'server-only'
 import { renderMarkdown } from 'v0-cms'
 import { formatDate as cmsDate } from 'v0-cms/react'
 import { publishedGuides } from '@/lib/cms'
-import { HOB_WAVE_SVG, HOB_WAVE_VIEWBOX } from '@/lib/hob-mark'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
@@ -104,9 +103,8 @@ function quoteBox(guide: Guide) {
   const brief = briefFor(guide)
   const who = brief ? `checked local ${guide.data.tradePlural}` : 'checked local tradespeople'
   return `
-        <section aria-labelledby="quotes-title" class="relative mt-8 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="${HOB_WAVE_VIEWBOX}" aria-hidden="true" focusable="false" class="pointer-events-none absolute -top-9 right-4 h-[4.5rem] w-[4.5rem]">${HOB_WAVE_SVG}</svg>
-          <h2 id="quotes-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] pr-16 text-lg font-bold tracking-[-0.01em] text-balance">Get up to 3 free quotes from ${escapeHtml(who)}</h2>
+        <section aria-labelledby="quotes-title" class="mt-8 rounded-2xl border border-[#EADFC6] bg-[#FBF1DE] p-5 sm:p-6">
+          <h2 id="quotes-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-lg font-bold tracking-[-0.01em] text-balance">Get up to 3 free quotes from ${escapeHtml(who)}</h2>
           <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-[#3F5C53]">Every professional’s ID and insurance is checked before they see your brief. Free to post, no account needed to start, and nothing is booked until you choose.</p>
           ${briefForm({ postcode: 'HP13', area: '' }, brief)}
         </section>`
