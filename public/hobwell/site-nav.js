@@ -81,20 +81,6 @@
     });
   }
 
-  // Start loading a page when someone hovers or presses on its link, so it opens almost instantly.
-  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
-    const rules = document.createElement('script');
-    rules.type = 'speculationrules';
-    const sameSitePages = [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }, { not: { selector_matches: '[download], [target="_blank"]' } }];
-    rules.textContent = JSON.stringify({
-      // Header and menu pages are fetched quietly as soon as the browser is idle.
-      prefetch: [{ where: { and: [...sameSitePages, { selector_matches: 'header a' }] }, eagerness: 'eager' }],
-      // Any link is fully prepared on hover or press, so it opens almost instantly.
-      prerender: [{ where: { and: sameSitePages }, eagerness: 'moderate' }],
-    });
-    document.head.append(rules);
-  }
-
   function arriveAtSection() {
     let pending = null;
     try {
@@ -344,17 +330,21 @@
   });
 })();
 
-// Pages open instantly: when someone hovers over (or presses) a link, the browser fetches that page in the background,
-// so it's ready by the time they click. Prefetch only, never prerender, so no analytics or cookie choices run early.
+// Pages open instantly: the browser fetches a page in the background before it's clicked, so it's ready on arrival.
+// Prefetch only, never prerender: a prerendered page runs its scripts, which would count analytics and Meta Pixel
+// page views for pages nobody opened. Header menu links are fetched once the page is idle; other links on hover.
 // Private links (/q/, /n/, /r/ and friends), the API and the quote check are never fetched ahead. Company pages load
-// live Companies House data, so they're fetched only once a link is actually pressed.
+// live Companies House data, so they're fetched only once a link is actually pressed. This is the site's only
+// speculation rules block.
 (() => {
-  if (!HTMLScriptElement.supports?.('speculationrules') || document.querySelector('script[type="speculationrules"]')) return;
+  if (!HTMLScriptElement.supports?.('speculationrules')) return;
   const neverAhead = ['/api/*', '/q/*', '/n/*', '/r/*', '/i/*', '/p/*', '/a/*', '/lock/*', '/pass/*', '/sign/*', '/slot/*', '/receipt/*', '/share/*', '/quote-check*', '/embed/*', '/mcp*'];
   const skipLinks = '[download], [target="_blank"], [rel~="nofollow"], [data-no-prefetch]';
+  const safePages = [{ href_matches: '/*' }, { not: { href_matches: [...neverAhead, '/check/*'] } }, { not: { selector_matches: skipLinks } }];
   const rules = {
     prefetch: [
-      { where: { and: [{ href_matches: '/*' }, { not: { href_matches: [...neverAhead, '/check/*'] } }, { not: { selector_matches: skipLinks } }] }, eagerness: 'moderate' },
+      { where: { and: [...safePages, { selector_matches: 'header a' }] }, eagerness: 'eager' },
+      { where: { and: safePages }, eagerness: 'moderate' },
       { where: { and: [{ href_matches: '/check/*' }, { not: { selector_matches: skipLinks } }] }, eagerness: 'conservative' },
     ],
   };
