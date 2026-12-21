@@ -47,15 +47,14 @@ require('esbuild').buildSync({
   logLevel: 'warning',
 })
 
-// Pages refer to the families as 'Figtree' (body), 'Manrope' and 'Bricolage Grotesque' (headlines and the wordmark),
-// so the self-hosted faces keep those names.
+// Pages refer to the families as 'DM Sans' and 'Manrope', so the self-hosted faces keep those names.
 const fontsDir = path.join(vendorDir, 'fonts')
 fs.mkdirSync(fontsDir, { recursive: true })
 const latin = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
 const latinExt = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
 const faces = [
-  ['Figtree', '@fontsource-variable/figtree', 'figtree', 'wght', 'normal'],
-  ['Figtree', '@fontsource-variable/figtree', 'figtree', 'wght', 'italic'],
+  ['DM Sans', '@fontsource-variable/dm-sans', 'dm-sans', 'opsz', 'normal'],
+  ['DM Sans', '@fontsource-variable/dm-sans', 'dm-sans', 'opsz', 'italic'],
   ['Manrope', '@fontsource-variable/manrope', 'manrope', 'wght', 'normal'],
   // The hobwell wordmark. The opsz files carry weight too; the wordmark sets opsz 96, the display cut.
   ['Bricolage Grotesque', '@fontsource-variable/bricolage-grotesque', 'bricolage-grotesque', 'opsz', 'normal'],
@@ -71,7 +70,7 @@ for (const [family, pkg, base, axis, style] of faces) {
 // Stand-ins shown for the instant before the web fonts are ready: Arial resized to each font's measured width,
 // height and spacing, so the swap doesn't change the size of anything on the page.
 const localArial = "local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Helvetica')"
-fontCss += `@font-face{font-family:'Figtree Fallback';src:${localArial};size-adjust:98%;ascent-override:96.94%;descent-override:25.51%;line-gap-override:0%}\n`
+fontCss += `@font-face{font-family:'DM Sans Fallback';src:${localArial};size-adjust:93.87%;ascent-override:105.46%;descent-override:33.02%;line-gap-override:0%}\n`
 fontCss += `@font-face{font-family:'Manrope Fallback';src:${localArial};size-adjust:103.22%;ascent-override:103.66%;descent-override:29.06%;line-gap-override:0%}\n`
 fs.writeFileSync(path.join(vendorDir, 'fonts.css'), fontCss)
 

@@ -255,11 +255,11 @@ export const BUILDING_REGS_JOBS = JOBS
 export const regsCheckerHref = (jobId?: string) => (jobId && JOBS.some(j => j.id === jobId) ? `/tools/building-regs#${jobId}` : '/tools/building-regs')
 
 const choice = (name: string, value: string, label: string) =>
-  `<label class="hb-choice flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[#EADFC6] bg-[#FFFFFF] px-5 text-sm text-[#1E4A3E] transition hover:border-[#E9A23B] has-[:checked]:border-[#1E4A3E] has-[:checked]:bg-[#1E4A3E] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#EADFC6]"><input type="radio" name="${name}" value="${value}" class="sr-only">${label}</label>`
+  `<label class="hb-choice flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#263E34] transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#244B3D] has-[:checked]:text-[#FFFFFF] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]"><input type="radio" name="${name}" value="${value}" class="sr-only">${label}</label>`
 
 export function buildingRegsBody() {
   const tiles = JOBS.map(
-    j => `<label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] px-4 py-3 text-[15px] text-[#1E4A3E] transition hover:border-[#E9A23B] has-[:checked]:border-[#1E4A3E] has-[:checked]:bg-[#FBF1DE] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#EADFC6]"><input type="radio" name="regs-job" value="${j.id}" class="sr-only">${icon(j.icon, 18, 'text-[#1E4A3E]')}<span>${escapeHtml(j.label)}</span></label>`,
+    j => `<label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-[15px] text-[#263E34] transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]"><input type="radio" name="regs-job" value="${j.id}" class="sr-only">${icon(j.icon, 18, 'text-[#244B3D]')}<span>${escapeHtml(j.label)}</span></label>`,
   ).join('')
 
   return `
@@ -279,26 +279,26 @@ export function buildingRegsBody() {
           </fieldset>
         </form>
 
-        <section id="regs-result" hidden="" aria-live="polite" aria-labelledby="regs-result-title" class="flex flex-col gap-5 rounded-2xl border border-[#EADFC6] bg-[#FFFFFF] p-5 sm:p-7">
+        <section id="regs-result" hidden="" aria-live="polite" aria-labelledby="regs-result-title" class="flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="regs-result-title" class="font-['Bricolage_Grotesque'] [font-variation-settings:'opsz'_96] text-xl font-bold tracking-[-0.01em]"></h2>
+            <h2 id="regs-result-title" class="text-xl font-normal tracking-tight"></h2>
             <span class="flex flex-wrap gap-2"><span id="regs-badge" class="rounded-full px-3.5 py-1.5 text-sm"></span><span id="regs-planning-badge" hidden="" class="rounded-full bg-[#FAF0DF] px-3.5 py-1.5 text-sm text-[#5C4A2E]">Planning permission needed</span></span>
           </div>
-          <dl class="flex flex-col divide-y divide-[#EADFC6] border-y border-[#EADFC6]">
-            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#3F5C53]">Building Regulations</dt><dd id="regs-regs" class="text-[15px] leading-relaxed text-[#1E4A3E]"></dd></div>
-            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#3F5C53]">Who should do it</dt><dd class="text-[15px] leading-relaxed text-[#1E4A3E]"><span id="regs-legal" hidden="" class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1 text-xs text-[#5C4A2E]">${icon('scale', 14)}Legal requirement</span><span id="regs-who" class="block"></span></dd></div>
-            <div id="regs-planning-row" class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#3F5C53]">Planning</dt><dd id="regs-planning" class="text-[15px] leading-relaxed text-[#1E4A3E]"></dd></div>
+          <dl class="flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]">
+            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#5E6A5B]">Building Regulations</dt><dd id="regs-regs" class="text-[15px] leading-relaxed text-[#263E34]"></dd></div>
+            <div class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#5E6A5B]">Who should do it</dt><dd class="text-[15px] leading-relaxed text-[#263E34]"><span id="regs-legal" hidden="" class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1 text-xs text-[#5C4A2E]">${icon('scale', 14)}Legal requirement</span><span id="regs-who" class="block"></span></dd></div>
+            <div id="regs-planning-row" class="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"><dt class="text-sm text-[#5E6A5B]">Planning</dt><dd id="regs-planning" class="text-[15px] leading-relaxed text-[#263E34]"></dd></div>
           </dl>
           <p id="regs-listed-note" hidden="" class="flex items-start gap-2.5 rounded-xl bg-[#FAF0DF] p-4 text-[15px] leading-relaxed text-[#5C4A2E]">${icon('landmark', 18, 'mt-0.5')}<span></span></p>
           <div class="flex flex-wrap items-center gap-3">
             <button id="regs-post" type="button" class="${button}">Post this job free${icon('arrow-right', 16)}</button>
             <button id="regs-reset" type="button" class="${quiet}">Check another job</button>
           </div>
-          <p class="text-sm leading-relaxed text-[#3F5C53]">Your job goes to up to three nearby professionals whose ID and insurance we’ve checked, plus registrations like Gas Safe where the work needs them. Free to post, nothing booked until you choose.</p>
+          <p class="text-sm leading-relaxed text-[#5E6A5B]">Your job goes to up to three nearby professionals whose ID and insurance we’ve checked, plus registrations like Gas Safe where the work needs them. Free to post, nothing booked until you choose.</p>
         </section>
 
-        <aside class="rounded-2xl bg-[#FBF1DE] p-5 text-sm leading-relaxed text-[#3F5C53] sm:p-6">
-          <p><span class="text-[#1E4A3E]">Guidance for England, not legal advice.</span> Wales is similar but differs for some electrical and energy work. Scotland needs a building warrant for most of this work, and Northern Ireland has its own rules. If you’re unsure, ask your council’s building control team before work starts: going ahead without approval can mean putting the work right later, and problems when you sell. The <a href="https://www.planningportal.co.uk/" rel="noopener" class="${link}">Planning Portal</a> has more detail on planning permission.</p>
+        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#5E6A5B] sm:p-6">
+          <p><span class="text-[#263E34]">Guidance for England, not legal advice.</span> Wales is similar but differs for some electrical and energy work. Scotland needs a building warrant for most of this work, and Northern Ireland has its own rules. If you’re unsure, ask your council’s building control team before work starts: going ahead without approval can mean putting the work right later, and problems when you sell. The <a href="https://www.planningportal.co.uk/" rel="noopener" class="${link}">Planning Portal</a> has more detail on planning permission.</p>
         </aside>
 
         <script>
@@ -306,7 +306,7 @@ export function buildingRegsBody() {
             const JOBS = ${safeJson(JOBS)};
             const $ = id => document.getElementById(id);
             const form = $('regs-form');
-            const badge = { yes: ['Building Regs approval needed', 'bg-[#1E4A3E] text-[#FFFFFF]'], no: ['Building Regs: usually not needed', 'bg-[#FBF1DE] text-[#1E4A3E]'], depends: ['Building Regs: it depends', 'bg-[#FAF0DF] text-[#5C4A2E]'] };
+            const badge = { yes: ['Building Regs approval needed', 'bg-[#244B3D] text-[#FFFFFF]'], no: ['Building Regs: usually not needed', 'bg-[#F0F3E9] text-[#244B3D]'], depends: ['Building Regs: it depends', 'bg-[#FAF0DF] text-[#5C4A2E]'] };
             const LISTED = 'Listed buildings need listed building consent for most changes, inside and out, and conservation areas take away some permitted development rights. Check with your council before any work starts.';
             const LISTED_UNSURE = 'You can check whether your home is listed on the National Heritage List for England, and your council’s website shows its conservation areas. Either can mean extra permission is needed.';
             const value = name => (form.querySelector('input[name="' + name + '"]:checked') || {}).value;
