@@ -1,3 +1,15 @@
+/* Moving between pages feels like one app: the browser swaps pages with a quick cross-fade instead of a blank flash.
+   The header is identical on both pages, so it appears to stay still while the content changes. Browsers without
+   cross-document view transitions simply navigate as before. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: hb-page-out 120ms ease-out both; }
+::view-transition-new(root) { animation: hb-page-in 180ms ease-out both; }
+@keyframes hb-page-out { to { opacity: 0; } }
+@keyframes hb-page-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
 /* The hidden attribute always wins. Tailwind's own [hidden] rule is low priority, so an element with hidden="" and a
    display class like "flex" would otherwise still show (an empty "passed on by" note on /brief did). */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
