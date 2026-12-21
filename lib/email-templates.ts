@@ -184,6 +184,9 @@ export function helperAcceptedEmail(owner: { name: string }, helperEmail: string
       { type: 'link-line', text: 'Changed your mind? Remove them from your account.', label: 'Go to your account', href: link('/account#helpers') },
     ],
     reason: 'You’re getting this because you invited a family helper on Hobwell. If that wasn’t you, remove them from your account and change your password.',
+    siteUrl: link('/'),
+  })
+}
 
 /** The weekly growth advisor for staff (lib/growth-advisor.ts): three changes worth making, each with its evidence. */
 export function staffGrowthAdviceEmail(
