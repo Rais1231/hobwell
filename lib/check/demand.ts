@@ -59,6 +59,17 @@ export async function recordLookup(number: string, req: Request) {
   }
 }
 
+/** How many different people checked a company in the last WINDOW_DAYS days, before this visit. Fails soft to 0. */
+export async function lookupCount(number: string) {
+  try {
+    const since = new Date(Date.now() - WINDOW_DAYS * 86_400_000)
+    const [row] = await db.select({ n: sql<number>`count(*)::int` }).from(companyLookup).where(and(eq(companyLookup.companyNumber, number), gte(companyLookup.createdAt, since)))
+    return row?.n ?? 0
+  } catch {
+    return 0
+  }
+}
+
 /** Whether a company is in the indexed set because people looked it up. Fails soft to false. */
 export async function inDemand(number: string) {
   try {

@@ -136,7 +136,7 @@ export async function companyContextHtml(r: PublicReport) {
 
   const claim = r.hobwellRecord
     ? `<a href="/r/${encodeURIComponent(r.hobwellRecord)}" class="${quiet}">See its Hobwell record</a>`
-    : `<a href="/business#join" class="${quiet}">Is this your company? Claim this profile</a>`
+    : `<a href="/business?claim=${encodeURIComponent(r.number)}#join" class="${quiet}">Is this your company? Claim this profile</a>`
   const correction = `<a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Correction request: company ${r.number}`)}" class="${link} text-sm">Request a correction</a>`
 
   // Where to compare this kind of work locally (lib/check/local-links.ts), from the register's SIC codes and district.

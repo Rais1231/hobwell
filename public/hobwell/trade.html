@@ -259,6 +259,7 @@
                 <label for="profile-company" class="mb-2 block text-sm text-[#5E6A5B]">Company number <span class="text-[#5E6A5B]">(if you’re a limited company)</span></label>
                 <input id="profile-company" type="text" inputmode="text" maxlength="10" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] px-4 py-2.5 text-sm uppercase outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
                 <p class="mt-1.5 text-sm text-[#5E6A5B]">Customers see your company check beside your quote.</p>
+                <p id="profile-company-claim" hidden="" class="mt-1.5 text-sm text-[#244B3D]">Filled in from the company you claimed. Save your profile to add it.</p>
               </div>
             </div>
             <div>
@@ -996,7 +997,15 @@
           if (!profile) return;
           const p = profile.profile;
           $('profile-phone').value = p.phone ? ukPhone(p.phone) : '';
-          $('profile-company').value = p.companyNumber || '';
+          // A company claimed from its check page in the last week (business.html) fills an empty company number.
+          let claimed = null;
+          try {
+            const saved = JSON.parse(localStorage.getItem('hobwell-claim') || 'null');
+            if (saved && /^(\d{8}|[A-Z]{2}\d{6})$/.test(saved.n) && Date.now() - saved.at < 7 * 86_400_000) claimed = saved.n;
+            if (p.companyNumber || !claimed) localStorage.removeItem('hobwell-claim');
+          } catch {}
+          $('profile-company').value = p.companyNumber || claimed || '';
+          $('profile-company-claim').hidden = Boolean(p.companyNumber) || !claimed;
           $('profile-areas').value = p.areas.join(', ');
           $('profile-services').innerHTML = profile.services.map((s, i) => `<label class="flex min-h-10 cursor-pointer items-center gap-3 rounded-xl border border-[#DDE2D5] px-3 transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9]"><input type="checkbox" name="services" value="${esc(s)}"${p.services.includes(s) ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]"><span class="text-sm">${esc(s)}</span></label>`).join('');
 
