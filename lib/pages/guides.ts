@@ -217,28 +217,118 @@ export async function guidePage(slug: string, origin: string) {
   )
 }
 
+// Cost guides are grouped by the kind of job, so a reader scans a few short lists instead of one long one. Groups
+// follow each guide's Hobwell service; a guide whose service isn't listed falls into "Other jobs".
+const COST_GROUPS: { title: string; services: string[] }[] = [
+  { title: 'Heating & cooling', services: ['Heating', 'Air conditioning / HVAC'] },
+  { title: 'Electrics', services: ['Electrical'] },
+  { title: 'Roof, garden & outside', services: ['Roof & driveway cleaning', 'Roofing & driveways', 'Tree removal', 'Gardening'] },
+  { title: 'Building & renovation', services: ['Building & extensions'] },
+  { title: 'Money & paperwork', services: ['Accounting & tax'] },
+]
+
+/** The job a cost guide is about, from its "How much does … cost" title: "Boiler service", "Full house rewire". */
+function jobName(guide: Guide) {
+  const m = /^How much (?:does|do|is) (?:(?:a|an|the) )?(.+?) cost\b/i.exec(guide.data.title)
+  const name = m ? m[1] : guide.data.title.replace(/\s*\(\d{4}\)\s*$/, '')
+  return /^[a-z]/.test(name) ? name.charAt(0).toUpperCase() + name.slice(1) : name
+}
+
+/** The overall typical price for a cost guide's job, from the rows that are whole-job totals (not per-unit extras). */
+function typicalPrice(guide: Guide) {
+  const totals = guide.data.priceTable.filter(r => !r.unit)
+  if (!totals.length) return ''
+  const low = Math.min(...totals.map(r => r.low))
+  const high = Math.max(...totals.map(r => r.high))
+  return low === high ? pounds(low) : `${pounds(low)}–${pounds(high)}`
+}
+
 /** The cost guides and checklists, for the /guides page. */
 export async function guideListHtml() {
   const all = await publishedGuides()
   if (!all.length) return ''
-  const list = (kind: Guide['data']['kind']) =>
-    all
-      .filter(g => g.data.kind === kind)
-      .map(g => `<li class="border-t border-[#DDE2D5]"><a href="/guides/${g.slug}" class="group flex items-baseline justify-between gap-4 py-3.5"><span class="text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(g.data.title)}</span><i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5" style="width:16px;height:16px"></i></a></li>`)
-      .join('')
+  const byName = (a: Guide, b: Guide) => jobName(a).localeCompare(jobName(b), 'en-GB')
+  const costs = all.filter(g => g.data.kind === 'cost-guide')
+  const checklists = all.filter(g => g.data.kind === 'checklist')
+
+  const known = new Set(COST_GROUPS.flatMap(g => g.services))
+  const groups = [
+    ...COST_GROUPS.map(group => ({ title: group.title, guides: costs.filter(g => group.services.includes(g.data.service ?? '')) })),
+    { title: 'Other jobs', guides: costs.filter(g => !known.has(g.data.service ?? '')) },
+  ].filter(group => group.guides.length)
+
+  const costRow = (g: Guide) => {
+    const name = jobName(g)
+    const price = typicalPrice(g)
+    // What the search matches: the job, its trade and its tags, so "plumber", "roof" or "landlord" all find it.
+    const terms = [name, g.data.tradePlural ?? '', g.data.service ?? '', ...g.data.tags].join(' ').toLowerCase()
+    return `<li data-guide-terms="${escapeHtml(terms)}" class="border-t border-[#DDE2D5]"><a href="/guides/${g.slug}" class="group flex items-baseline justify-between gap-4 py-3"><span class="text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(name)}</span><span class="flex shrink-0 items-baseline gap-2">${price ? `<span class="text-sm tabular-nums text-[#4E5B4C]">${escapeHtml(price)}</span>` : ''}<i data-lucide="arrow-right" class="text-[#929E73] transition group-hover:translate-x-0.5" style="width:15px;height:15px" aria-hidden="true"></i></span></a></li>`
+  }
+
+  const checklistRow = (g: Guide) =>
+    `<li class="border-t border-[#DDE2D5]"><a href="/guides/${g.slug}" class="group flex items-baseline justify-between gap-4 py-3"><span class="text-[15px] leading-snug text-[#263E34] group-hover:text-[#244B3D]">${escapeHtml(g.data.title.replace(/\s*\(\d{4}\)\s*$/, ''))}</span><i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5" style="width:15px;height:15px" aria-hidden="true"></i></a></li>`
+
   return `
         <section id="cost-guides" aria-labelledby="cost-guides-title" class="scroll-mt-6 border-t border-[#DDE2D5] py-10">
-          <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div class="max-w-xl">
               <h2 id="cost-guides-title" class="text-xl font-normal tracking-tight sm:text-2xl">UK cost guides</h2>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">What common jobs cost in 2026, what a fair quote includes, and quotes from checked local professionals.</p>
-              <ul class="mt-4 border-b border-[#DDE2D5]">${list('cost-guide')}</ul>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">What common jobs typically cost in 2026. Open one for what a fair quote includes, and quotes from checked local professionals.</p>
             </div>
-            <div>
-              <h2 class="text-xl font-normal tracking-tight sm:text-2xl">Before you hire</h2>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">Checklists for the days before you choose someone.</p>
-              <ul class="mt-4 border-b border-[#DDE2D5]">${list('checklist')}</ul>
+            <div class="w-full lg:max-w-sm">
+              <label for="cost-search" class="sr-only">Search the cost guides</label>
+              <div class="flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+                <i data-lucide="search" class="shrink-0 text-[#929E73]" style="width:16px;height:16px" aria-hidden="true"></i>
+                <input id="cost-search" type="search" autocomplete="off" placeholder="Search, e.g. boiler, roof, landlord" class="w-full bg-transparent text-[15px] text-[#263E34] placeholder:text-[#4E5B4C]/70 focus:outline-none">
+              </div>
             </div>
           </div>
+          <div id="guide-groups" class="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            ${groups
+              .map(
+                group => `<div data-guide-group>
+              <h3 class="text-xs font-medium uppercase tracking-widest text-[#6F7C53]">${escapeHtml(group.title)}</h3>
+              <ul class="mt-3 border-b border-[#DDE2D5]">${[...group.guides].sort(byName).map(costRow).join('')}</ul>
+            </div>`,
+              )
+              .join('\n            ')}
+          </div>
+          <p id="cost-search-empty" hidden class="mt-8 text-[15px] leading-relaxed text-[#4E5B4C]">No cost guide for that yet. <a href="/brief" class="${link}">Describe the job</a> and checked local professionals will quote the real price.</p>
+          <p id="cost-search-status" class="sr-only" role="status" aria-live="polite"></p>
+          ${
+            checklists.length
+              ? `<div class="mt-12 border-t border-[#DDE2D5] pt-10">
+            <h2 class="text-xl font-normal tracking-tight sm:text-2xl">Before you hire</h2>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">Checklists for the days before you choose someone.</p>
+            <ul class="mt-4 grid border-b border-[#DDE2D5] lg:grid-cols-2 lg:gap-x-12">${checklists.map(checklistRow).join('')}</ul>
+          </div>`
+              : ''
+          }
+          <script>
+            (() => {
+              const input = document.getElementById('cost-search');
+              if (!input) return;
+              const groups = [...document.querySelectorAll('[data-guide-group]')];
+              const empty = document.getElementById('cost-search-empty');
+              const status = document.getElementById('cost-search-status');
+              const filter = () => {
+                const words = input.value.toLowerCase().split(/\\s+/).filter(Boolean);
+                let shown = 0;
+                for (const group of groups) {
+                  let inGroup = 0;
+                  for (const row of group.querySelectorAll('[data-guide-terms]')) {
+                    const match = words.every(w => row.dataset.guideTerms.includes(w));
+                    row.hidden = !match;
+                    if (match) inGroup++;
+                  }
+                  group.hidden = inGroup === 0;
+                  shown += inGroup;
+                }
+                empty.hidden = shown > 0;
+                status.textContent = words.length ? shown + (shown === 1 ? ' cost guide matches' : ' cost guides match') : '';
+              };
+              input.addEventListener('input', filter);
+            })();
+          </script>
         </section>`
 }
