@@ -179,6 +179,45 @@ export function staffGrowthAdviceEmail(
   })
 }
 
+/** Double opt-in for weekly doorstep warnings for one postcode district (lib/doorstep.ts). */
+export function doorstepAlertConfirmEmail(district: string, confirmUrl: string, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: `Confirm doorstep warnings for ${district}`,
+    preheader: `One tap to get an email when people in ${district} report pushy doorstep callers.`,
+    eyebrow: 'Doorstep warnings',
+    heading: 'One tap to turn them on.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Someone, hopefully you, asked Hobwell to email this address when people in ${district} report pushy or suspicious doorstep callers. We send at most one email a week, and only when there’s something to say.` },
+      { type: 'button', label: 'Turn on warnings', href: confirmUrl },
+      { type: 'fallback-link', href: confirmUrl },
+      { type: 'note', text: 'If you didn’t ask for this, ignore this email and nothing will be sent. The link works for 7 days.' },
+    ],
+    reason: 'You’re getting this because this address was entered on hobwell.co.uk/doorstep.',
+    siteUrl: link('/'),
+  })
+}
+
+/** The weekly doorstep warning for one district. */
+export function doorstepWarningEmail(district: string, warnings: string[], link: (path: string) => string, unsubscribePath: string): RenderedEmail {
+  return layout({
+    subject: `Doorstep warning for ${district}`,
+    preheader: warnings[0] ?? `Doorstep reports in ${district}.`,
+    eyebrow: 'Doorstep warnings',
+    heading: `Reports near you in ${district}.`,
+    greeting: 'Hi there,',
+    blocks: [
+      ...warnings.map(text => ({ type: 'note' as const, text })),
+      { type: 'p', text: 'If someone calls: don’t agree to anything on the day, never pay cash upfront, and check any business before you pay it. If you sign at your door you usually have 14 days to cancel. Call 999 if you feel unsafe.' },
+      { type: 'button', label: 'Check a business', href: link('/check') },
+      { type: 'link-line', text: 'Had a caller yourself?', label: 'Report it in seconds', href: link('/doorstep') },
+      { type: 'link-line', text: 'Don’t want these any more?', label: 'Stop these emails', href: link(unsubscribePath) },
+    ],
+    reason: `You’re getting this because you asked for doorstep warnings for ${district}. Reports are anonymous and never name a business.`,
+    siteUrl: link('/'),
+  })
+}
+
 /** Sent when someone asks for a fresh confirmation link. */
 export function confirmEmail(user: { name: string }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({

@@ -2,6 +2,7 @@ import 'server-only'
 import { and, count, desc, eq, gte, isNotNull } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { visitorFeedback } from '@/lib/db/schema'
+import { scrubNote } from '@/lib/scrub'
 
 // The one-question visitor survey: a single, skippable question at the moment someone might give up. Answers are
 // anonymous (no account, email or IP is stored) and only the team sees them, in the weekly growth advisor.
@@ -23,22 +24,6 @@ export const QUESTIONS = {
 } as const
 
 type QuestionKey = keyof typeof QUESTIONS
-const NOTE_MAX = 300
-
-/** Free text, without anything that could identify or contact someone. */
-export function scrubNote(value: unknown) {
-  if (typeof value !== 'string') return null
-  const note = value
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]')
-    .replace(/(?:\+?\d[\s()-]?){9,}/g, '[number]')
-    // A full postcode narrows it to a street, so only the district is kept.
-    .replace(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2}\b/gi, '$1')
-    .replace(/https?:\/\/\S+/gi, '[link]')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, NOTE_MAX)
-  return note || null
-}
 
 export function parseFeedback(body: Record<string, unknown>) {
   const question = typeof body.question === 'string' && body.question in QUESTIONS ? (body.question as QuestionKey) : null

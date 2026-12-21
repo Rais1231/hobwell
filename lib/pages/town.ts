@@ -3,6 +3,7 @@ import { localCompanies } from '@/lib/check/local-companies'
 import { sicForTrade } from '@/lib/check/local-links'
 import { niceName } from '@/lib/check/public-report'
 import { CREDENTIALS } from '@/lib/credentials'
+import { warningsFor, type Warning } from '@/lib/doorstep'
 import { activityOrEmpty, allListed, listedIn, type LocalActivity } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, REGION_PRICE_NOTE, coverageLine, covers, isIndexable, locationBySlug, type Location } from '@/lib/locations'
 import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services'
@@ -332,8 +333,28 @@ export async function nationalServicePage(s: NationalService, origin: string) {
   )
 }
 
+/** Doorstep scam radar (lib/doorstep.ts): live warnings for the town's districts, or a quiet link to report one. */
+function doorstepBox(town: Town, warnings: Warning[]) {
+  const first = town.districts[0]?.code ?? ''
+  const link = `/doorstep${first ? `?area=${encodeURIComponent(first)}` : ''}`
+  if (!warnings.length) {
+    return `
+      <p class="mb-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-[15px] text-[#263E34]">${icon('door-open', 18, 'text-[#929E73]')}<span>Pushy doorstep caller in ${escapeHtml(town.name)}?</span><a href="${link}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Report it anonymously</a></p>`
+  }
+  return `
+      <section aria-labelledby="doorstep-title" class="mb-10 rounded-2xl bg-[#FAF0DF] p-5 text-[#5C4A2E] sm:p-6">
+        <h2 id="doorstep-title" class="flex items-center gap-3 text-lg font-normal tracking-tight">${icon('alert-triangle', 20)}Doorstep warnings near ${escapeHtml(town.name)}</h2>
+        <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${warnings.slice(0, 3).map(w => `<li>${escapeHtml(w.text)}</li>`).join('')}</ul>
+        <p class="mt-3 text-[15px] leading-relaxed">Don’t agree to anything on the day, and never pay cash upfront. <a href="/check" class="underline underline-offset-4">Check a business</a> or <a href="${link}" class="underline underline-offset-4">report a caller</a>.</p>
+      </section>`
+}
+
 export async function townHubPage(town: Town, origin: string) {
-  const [template, listed] = await Promise.all([loadTemplate('town'), listedOrNone(openTradesIn(districtCodes(town)))])
+  const [template, listed, doorstep] = await Promise.all([
+    loadTemplate('town'),
+    listedOrNone(openTradesIn(districtCodes(town))),
+    warningsFor(districtCodes(town)).catch(() => []),
+  ])
   const path = `/${town.slug}`
   const cards = TOWN_TRADES.map(trade => {
     const prices = pricesFor(trade.group)
@@ -369,6 +390,7 @@ export async function townHubPage(town: Town, origin: string) {
         <h2 id="trades-title" class="text-xl font-normal tracking-tight">Find a professional by trade</h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</ul>
       </section>
+      ${doorstepBox(town, doorstep)}
       ${stepsSection()}
       ${tradeJoinBox(town.name, null)}
       ${nearbyAreas(town)}`

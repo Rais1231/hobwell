@@ -157,6 +157,13 @@
         <ul id="flagged-list" class="mt-4 flex flex-col gap-3"></ul>
         <h2 class="mt-10 text-lg font-normal tracking-tight">Briefs nobody could take yet</h2>
         <ul id="unmatched-list" class="mt-4 flex flex-col gap-3"></ul>
+        <section id="doorstep-admin" aria-labelledby="doorstep-admin-title" class="mt-10">
+          <h2 id="doorstep-admin-title" class="text-lg font-normal tracking-tight">Doorstep reports</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Anonymous reports from /doorstep. Hide any that don’t look genuine: they drop out of every warning straight away. Warnings need two different people in the same area within 14 days.</p>
+          <p id="doorstep-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
+          <div id="doorstep-warnings" class="mt-4"></div>
+          <ul id="doorstep-list" class="mt-4 flex flex-col gap-3"></ul>
+        </section>
       </div>
     </main>
 
@@ -348,6 +355,45 @@
           $('admin-view').hidden = false;
           render();
         })();
+      })();
+    </script>
+    <script>
+      // Doorstep reports (lib/doorstep.ts, app/api/admin/doorstep). Loads once the staff view is showing.
+      (() => {
+        const $ = id => document.getElementById(id);
+        const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        const render = data => {
+          const told = data.told || {};
+          $('doorstep-warnings').innerHTML = (data.warnings || []).length
+            ? `<ul class="flex flex-col gap-2">${data.warnings.map(w => `<li class="flex flex-col gap-2 rounded-xl bg-[#FAF0DF] p-4 text-sm text-[#5C4A2E] sm:flex-row sm:items-center sm:justify-between"><span>${esc(w.text)} <span class="opacity-80">(${w.people} people)</span></span>${told[w.district] ? `<span class="shrink-0 text-xs">Trading Standards told ${esc(day(told[w.district]))}</span>` : `<button type="button" data-told="${esc(w.district)}" class="shrink-0 rounded-full border border-[#866941] px-3 py-1.5 text-xs">Mark Trading Standards told</button>`}</li>`).join('')}</ul>`
+            : '<p class="text-sm text-[#4E5B4C]">No live warnings.</p>';
+          $('doorstep-list').innerHTML = (data.reports || []).length
+            ? data.reports.map(r => `<li class="flex flex-col gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm ${r.hidden ? 'opacity-60' : ''}"><div class="flex flex-wrap items-baseline justify-between gap-2"><span class="text-[#263E34]">${esc(r.district)} · ${esc(r.offer)}</span><span class="text-xs text-[#4E5B4C]">${esc(day(r.createdAt))}${r.hidden ? ' · hidden' : ''}</span></div>${r.tactics.length ? `<p class="text-[#4E5B4C]">${r.tactics.map(esc).join(' · ')}</p>` : ''}${r.note ? `<p class="rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">${esc(r.note)}</p>` : ''}<button type="button" data-hide="${r.id}" data-hidden="${r.hidden ? '1' : ''}" class="self-start text-xs text-[#244B3D] underline underline-offset-4">${r.hidden ? 'Show again' : 'Hide this report'}</button></li>`).join('')
+            : '<li class="text-sm text-[#4E5B4C]">No reports yet.</li>';
+        };
+        const call = async (body) => {
+          const res = await fetch('/api/admin/doorstep', body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin', cache: 'no-store' });
+          if (!res.ok) throw new Error(String(res.status));
+          render(await res.json());
+        };
+        $('doorstep-admin').addEventListener('click', async event => {
+          const hide = event.target.closest('[data-hide]');
+          const told = event.target.closest('[data-told]');
+          if (!hide && !told) return;
+          (hide || told).disabled = true;
+          try {
+            await call(hide ? { action: 'hide', id: Number(hide.dataset.hide), hidden: !hide.dataset.hidden } : { action: 'told', district: told.dataset.told });
+            $('doorstep-status').textContent = hide ? (hide.dataset.hidden ? 'Report shown again.' : 'Report hidden.') : `Noted for ${told.dataset.told}.`;
+          } catch {
+            $('doorstep-status').textContent = 'That didn’t work. Please try again.';
+            (hide || told).disabled = false;
+          }
+        });
+        const start = () => call().catch(() => { $('doorstep-admin').hidden = true; });
+        const view = $('admin-view');
+        if (!view.hidden) start();
+        else new MutationObserver((_, observer) => { if (!view.hidden) { observer.disconnect(); start(); } }).observe(view, { attributes: true, attributeFilter: ['hidden'] });
       })();
     </script>
   </body></html>
