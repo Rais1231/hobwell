@@ -60,13 +60,46 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 2 46 61" width="25" height="33" aria-hidden="true" focusable="false" class="mr-1 shrink-0"><ellipse cx="26.4" cy="58.6" rx="4.2" ry="2.4" fill="#16302A"/><ellipse cx="38.6" cy="58.6" rx="4.2" ry="2.4" fill="#16302A"/><path d="M13 49.5V37.6c0-10 6.5-17.8 15.5-20 5-1.2 9.1-4.3 12.1-8.7.8-1.2 2.6-1 3 .4 1.3 4.5 0 9.3-3.4 12.5 6.8 3.4 10.8 9.2 10.8 15.8v11.9c0 4.4-3.6 8-8 8H21c-4.4 0-8-3.6-8-8z" fill="#1E4A3E"/><path d="M17.2 28.6c2.6-5.8 6.8-9.6 11.3-11 5-1.2 9.1-4.3 12.1-8.7.8-1.2 2.6-1 3 .4 1.3 4.5 0 9.3-3.4 12.5 3.4 1.7 6 3.9 7.6 6.8-9.6-2.8-20.6-2.8-30.6 0z" fill="#2E6A56"/><path d="M17 29.2c9.4-3.2 21.4-3.2 30.8 0" fill="none" stroke="#E9A23B" stroke-width="2.8" stroke-linecap="round"/><circle cx="45.8" cy="8" r="3.7" fill="#E9A23B"/><rect x="21.2" y="30.6" width="22.6" height="17.4" rx="8.7" fill="#FBF1DE"/><ellipse cx="27.4" cy="37.4" rx="1.8" ry="2.15" fill="#16302A"/><circle cx="28" cy="36.7" r=".55" fill="#FFF9EE"/><path d="M35.3 37.9 C36.3 36.5 38.3 36.5 39.3 37.9" fill="none" stroke="#16302A" stroke-width="2" stroke-linecap="round"/><ellipse cx="32.6" cy="40.6" rx="2.3" ry="1.8" fill="#EFB48A"/><path d="M28.4 43.4c2.4 1.9 6 1.9 8.4 0" fill="none" stroke="#16302A" stroke-width="1.9" stroke-linecap="round"/><circle cx="24.6" cy="42.4" r="1.7" fill="#F2A97F" fill-opacity=".75"/><circle cx="40.6" cy="42.4" r="1.7" fill="#F2A97F" fill-opacity=".75"/></svg>
           hobwell<span class="text-[#E9A23B]">.</span>
         </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-4 text-[13px] text-[#4E5B4C] lg:flex xl:gap-5">
-          <a href="/#explore" class="transition hover:text-[#244B3D]">Explore</a>
-          <a href="/guides" class="transition hover:text-[#244B3D]">Guides</a>
-          <a href="/experiences" class="transition hover:text-[#244B3D]">Experiences</a>
-          <a href="/tools" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Tools</span><span class="hidden xl:inline">Free tools</span></a>
-          <a href="/check" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Check</span><span class="hidden xl:inline">Check a business</span></a>
-          <a href="/business" class="transition hover:text-[#244B3D]"><span class="xl:hidden">Trades &amp; pros</span><span class="hidden xl:inline">For trades &amp; professionals</span></a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 text-[13px] text-[#4E5B4C] lg:flex">
+          <div class="relative" data-nav-group>
+            <button type="button" aria-expanded="false" aria-controls="nav-home" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Your home<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
+            <div id="nav-home" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
+              <a href="/account" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Your account</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Saved companies, job briefs and checks</span></a>
+              <a href="/tools#tool-home-card" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Home emergency card</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Where to turn things off, and who to call</span></a>
+              <a href="/tools#tool-year" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Your home year</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Every service and renewal, with reminders</span></a>
+              <a href="/tools#tool-costs" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Home costs log</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Repairs, who did them, and the receipts</span></a>
+              <a href="/tools#tool-health" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Home Health Score</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Ten quick questions and the fixes that matter</span></a>
+            </div>
+          </div>
+          <div class="relative" data-nav-group>
+            <button type="button" aria-expanded="false" aria-controls="nav-help" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Find help<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
+            <div id="nav-help" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
+              <a href="/brief" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Post a job</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Free, and nothing is booked until you choose</span></a>
+              <a href="/experiences" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Real experiences</span><span class="text-xs leading-relaxed text-[#4E5B4C]">How local work actually went</span></a>
+              <a href="/check/companies" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Local companies A–Z</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Every local company, checked against the record</span></a>
+              <a href="/help" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Help & questions</span><span class="text-xs leading-relaxed text-[#4E5B4C]">How things work, in plain English</span></a>
+            </div>
+          </div>
+          <div class="relative" data-nav-group>
+            <button type="button" aria-expanded="false" aria-controls="nav-checks" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Prices & checks<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
+            <div id="nav-checks" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
+              <a href="/tools#tool-quote" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Is this quote fair?</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Check a price against typical UK costs</span></a>
+              <a href="/check" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Check a business</span><span class="text-xs leading-relaxed text-[#4E5B4C]">What Companies House says, in seconds</span></a>
+              <a href="/tools/quote-analyser" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Quote and contract checker</span><span class="text-xs leading-relaxed text-[#4E5B4C]">What’s missing before you sign</span></a>
+              <a href="/tools/building-regs" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Building Regulations checker</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Whether a job needs approval</span></a>
+            </div>
+          </div>
+          <div class="relative" data-nav-group>
+            <button type="button" aria-expanded="false" aria-controls="nav-know" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Good to know<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
+            <div id="nav-know" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
+              <a href="/guides" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Guides</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Costs and checklists for jobs at home</span></a>
+              <a href="/tools" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">All free tools</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Everything we’ve built to help, in one place</span></a>
+              <a href="/#how-it-works" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">How Hobwell works</span><span class="text-xs leading-relaxed text-[#4E5B4C]">From a clear brief to a job done well</span></a>
+              <a href="/about" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">About Hobwell</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Who we are, and why records beat ratings</span></a>
+            </div>
+          </div>
+          <span aria-hidden="true" class="mx-1 h-4 w-px bg-[#DDE2D5] xl:mx-2"></span>
+          <a href="/business" class="nav-trade inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">For tradespeople<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false" class="hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17 17 7M9 7h8v8"/></svg></a>
         </nav>
         <a href="/brief" class="shrink-0 whitespace-nowrap group hidden items-center gap-5 rounded-full border border-[#DDE2D5] px-4 py-2 transition duration-300 hover:border-[#929E73] hover:bg-[#F0F3E9] sm:inline-flex text-xs">
           Start a brief
@@ -80,16 +113,29 @@
         </div>
       </div>
       <nav id="mobile-menu" aria-label="Site menu" class="hidden flex flex-col gap-4 border-t border-[#DDE2D5] px-5 py-5 lg:absolute lg:right-[max(3rem,calc((100%_-_80rem)/2_+_3rem))] lg:top-full lg:z-40 lg:mt-2 lg:w-72 lg:rounded-2xl lg:border lg:border-[#DDE2D5] lg:bg-[#FAF9F6] lg:p-6 lg:shadow-[0_24px_48px_-28px_#263E3466]">
-        <a href="/#explore" class="block lg:hidden">Explore the work</a>
-        <a href="/guides" class="block lg:hidden">The guides</a>
-        <a href="/experiences" class="block lg:hidden">Experiences</a>
-        <a href="/tools" class="block lg:hidden">Free tools</a>
+        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Your home</p>
+        <a href="/account" class="block lg:hidden">Your account</a>
+        <a href="/tools#tool-home-card" class="block lg:hidden">Home emergency card</a>
+        <a href="/tools#tool-year" class="block lg:hidden">Your home year</a>
+        <a href="/tools#tool-costs" class="block lg:hidden">Home costs log</a>
+        <a href="/tools#tool-health" class="block lg:hidden">Home Health Score</a>
+        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Find help</p>
+        <a href="/brief" class="block lg:hidden">Post a job</a>
+        <a href="/experiences" class="block lg:hidden">Real experiences</a>
+        <a href="/check/companies" class="block lg:hidden">Local companies A–Z</a>
+        <a href="/help" class="block lg:hidden">Help & questions</a>
+        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Prices & checks</p>
+        <a href="/tools#tool-quote" class="block lg:hidden">Is this quote fair?</a>
         <a href="/check" class="block lg:hidden">Check a business</a>
-        <a href="/business" class="block lg:hidden">For trades &amp; professionals</a>
+        <a href="/tools/quote-analyser" class="block lg:hidden">Quote and contract checker</a>
+        <a href="/tools/building-regs" class="block lg:hidden">Building Regulations checker</a>
+        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Good to know</p>
+        <a href="/guides" class="block lg:hidden">Guides</a>
+        <a href="/tools" class="block lg:hidden">All free tools</a>
+        <a href="/#how-it-works" class="block lg:hidden">How Hobwell works</a>
+        <a href="/about" class="block lg:hidden">About Hobwell</a>
+        <a href="/business" class="block font-semibold lg:hidden">For tradespeople</a>
         <hr class="border-[#DDE2D5] lg:hidden">
-        <a href="/about" class="block">About Hobwell</a>
-        <a href="/#how-it-works" class="block">How it works</a>
-        <a href="/help" class="block">Help</a>
         <a href="/contact" class="block">Contact</a>
         <a href="/privacy" class="block">Privacy</a>
         <a href="/sign-in" data-account-link="" class="block">Sign in</a>

@@ -330,9 +330,83 @@
   });
 })();
 
+// The header menu: four homeowner sections, each opening a small panel. Click, tap or keyboard opens a panel; on a
+// mouse it also opens on hover (touch taps report a different pointer type, so they never hover-open). One panel at a time; Escape, a click elsewhere or tabbing away closes it. The section
+// holding the current page is marked, so you always know where you are.
+(() => {
+  const groups = [...document.querySelectorAll('[data-nav-group]')];
+  if (!groups.length) return;
+  const here = location.pathname.replace(/\/$/, '') || '/';
+  let hoverTimer = 0;
+
+  const parts = group => ({ button: group.querySelector('button'), panel: group.querySelector('.nav-panel') });
+  const close = group => { const { button, panel } = parts(group); button.setAttribute('aria-expanded', 'false'); panel.hidden = true; };
+  const open = group => {
+    groups.forEach(g => g !== group && close(g));
+    const { button, panel } = parts(group);
+    button.setAttribute('aria-expanded', 'true');
+    panel.hidden = false;
+  };
+  const isOpen = group => parts(group).button.getAttribute('aria-expanded') === 'true';
+
+  groups.forEach(group => {
+    const { button, panel } = parts(group);
+    button.addEventListener('click', () => (isOpen(group) ? close(group) : open(group)));
+    group.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => open(group), groups.some(isOpen) ? 0 : 90);
+    });
+    group.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => close(group), 160);
+    });
+    group.addEventListener('focusout', event => { if (!group.contains(event.relatedTarget)) close(group); });
+    panel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const links = [...panel.querySelectorAll('a')];
+      const i = links.indexOf(document.activeElement);
+      event.preventDefault();
+      links[(i + (event.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      open(group);
+      panel.querySelector('a')?.focus();
+    });
+
+    const current = [...panel.querySelectorAll('a')].find(a => {
+      const url = new URL(a.href, location.href);
+      return !url.hash && (url.pathname.replace(/\/$/, '') || '/') === here;
+    });
+    if (current) { current.setAttribute('aria-current', 'page'); button.dataset.current = ''; }
+  });
+
+  document.querySelectorAll('#mobile-menu a:not([data-account-link])').forEach(a => {
+    const url = new URL(a.href, location.href);
+    if (url.hash || (url.pathname.replace(/\/$/, '') || '/') !== here) return;
+    a.setAttribute('aria-current', 'page');
+    a.classList.add('text-[#263E34]', 'underline', 'decoration-[#929E73]', 'underline-offset-8');
+  });
+
+  const trade = document.querySelector('header .nav-trade');
+  if (trade && /^\/(business|join|no-lead-fees|trade)(\/|$)/.test(location.pathname)) trade.setAttribute('aria-current', 'page');
+
+  document.addEventListener('click', event => { if (!event.target.closest('[data-nav-group]')) groups.forEach(close); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openGroup = groups.find(isOpen);
+    if (!openGroup) return;
+    close(openGroup);
+    parts(openGroup).button.focus();
+  });
+})();
+
 // Pages open instantly: the browser fetches a page in the background before it's clicked, so it's ready on arrival.
 // Prefetch only, never prerender: a prerendered page runs its scripts, which would count analytics and Meta Pixel
-// page views for pages nobody opened. Header menu links are fetched once the page is idle; other links on hover.
+// page views for pages nobody opened. Links are fetched on hover (including those in the header menu panels).
 // Private links (/q/, /n/, /r/ and friends), the API and the quote check are never fetched ahead. Company pages load
 // live Companies House data, so they're fetched only once a link is actually pressed. This is the site's only
 // speculation rules block.
@@ -343,7 +417,6 @@
   const safePages = [{ href_matches: '/*' }, { not: { href_matches: [...neverAhead, '/check/*'] } }, { not: { selector_matches: skipLinks } }];
   const rules = {
     prefetch: [
-      { where: { and: [...safePages, { selector_matches: 'header a' }] }, eagerness: 'eager' },
       { where: { and: safePages }, eagerness: 'moderate' },
       { where: { and: [{ href_matches: '/check/*' }, { not: { selector_matches: skipLinks } }] }, eagerness: 'conservative' },
     ],
