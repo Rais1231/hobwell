@@ -35,6 +35,7 @@
     <script src="/hobwell/vendor/lucide.min.js"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js"></script>
     <script src="/hobwell/vendor/hobwell-icons.js"></script>
+    <script src="/hobwell/vendor/botid.js"></script>
     <script src="/hobwell/site-nav.js" defer></script>
     <script src="/hobwell/quote-jobs.js"></script>
     <script src="/hobwell/standard-briefs.js"></script>
@@ -366,6 +367,33 @@
               <div>
                 <label for="contact-address" class="mb-1.5 block text-sm text-[#263E34]">Full address <span class="text-[#4E5B4C]">(optional)</span></label>
                 <input id="contact-address" type="text" autocomplete="street-address" maxlength="200" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              </div>
+            </div>
+
+            <div id="account-fields" hidden class="mt-5 flex flex-col gap-4 border-t border-[#DDE2D5] pt-4">
+              <div>
+                <p class="text-[15px] text-[#263E34]">Create your free account to send it</p>
+                <p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">So you can see quotes and choose one. Your job is sent as soon as it’s made. <a href="/sign-in?next=%2Fbrief" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">I already have an account</a></p>
+              </div>
+              <div>
+                <label for="account-name" class="mb-1.5 block text-sm text-[#263E34]">Your name</label>
+                <input id="account-name" type="text" autocomplete="name" maxlength="100" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              </div>
+              <div>
+                <label for="account-email" class="mb-1.5 block text-sm text-[#263E34]">Email</label>
+                <input id="account-email" type="email" autocomplete="email" inputmode="email" maxlength="254" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+              </div>
+              <div>
+                <label for="account-password" class="mb-1.5 block text-sm text-[#263E34]">Create a password</label>
+                <div class="flex items-center gap-2">
+                  <input id="account-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="account-password-help" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                  <button type="button" id="account-password-toggle" aria-pressed="false" aria-controls="account-password" class="shrink-0 rounded-xl border border-[#DDE2D5] px-3 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73]">Show</button>
+                </div>
+                <p id="account-password-help" class="mt-1.5 text-sm text-[#4E5B4C]">At least 8 characters.</p>
+              </div>
+              <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label for="account-website">Leave this empty</label>
+                <input id="account-website" type="text" tabindex="-1" autocomplete="off">
               </div>
             </div>
 
@@ -908,12 +936,55 @@
         target.focus({ preventScroll: true });
         target.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'center' });
       }
-      const signedIn = (window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null));
+      let signedIn = (window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null));
+      const pageOpenedAt = performance.now();
       signedIn.then(current => {
         if (current) return;
-        $('submit-label').textContent = 'Sign in to send it';
-        $('submit-status').textContent = 'A free account lets you see quotes and choose one. Your brief stays saved while you sign in.';
+        // New visitors make their free account right here and the job goes in the same step, rather than
+        // being sent off to a separate sign-in page first.
+        $('account-fields').hidden = false;
+        $('submit-label').textContent = 'Create account and send';
+        $('submit-status').textContent = 'Free. You’ll see quotes before anything is booked.';
       });
+      $('account-password-toggle').addEventListener('click', event => {
+        const field = $('account-password');
+        const show = field.type === 'password';
+        field.type = show ? 'text' : 'password';
+        event.currentTarget.textContent = show ? 'Hide' : 'Show';
+        event.currentTarget.setAttribute('aria-pressed', String(show));
+      });
+      const ACCOUNT_ERRORS = { PASSWORD_COMPROMISED: 'That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.' };
+      /** Makes the account from the fields on this page. True once signed in; otherwise it says what to fix. */
+      async function createAccountHere() {
+        const name = $('account-name').value.trim();
+        const email = $('account-email').value.trim();
+        const password = $('account-password').value;
+        const fail = (message, field) => { $('submit-status').textContent = message; field?.focus(); return false; };
+        if (!name) return fail('Please add your name.', $('account-name'));
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.', $('account-email'));
+        if (password.length < 8) return fail('Your password needs at least 8 characters.', $('account-password'));
+        $('submit-label').textContent = 'Creating your account…';
+        const res = await fetch('/api/auth/sign-up/email', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, callbackURL: '/account?verified=1', website: $('account-website').value, formTime: Math.round(performance.now() - pageOpenedAt) }),
+        }).catch(() => null);
+        if (!res) return fail('Something went wrong. Check your connection and try again.');
+        if (!res.ok) {
+          const problem = await res.json().catch(() => null);
+          if (problem && ACCOUNT_ERRORS[problem.code]) return fail(ACCOUNT_ERRORS[problem.code], $('account-password'));
+          if (res.status === 403) return fail('We couldn’t confirm you’re a person. Please refresh the page and try again.');
+          if (res.status === 429) return fail('Too many attempts. Please wait a minute and try again.');
+          return fail('We couldn’t create an account with that email. If you already have one, use “I already have an account” above. Your job stays saved.', $('account-email'));
+        }
+        const conversionId = 'reg-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+        window.hobwellConversion?.('CompleteRegistration', { content_name: 'Homeowner account' }, { defer: true, id: conversionId });
+        fetch('/api/conversions/registration', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conversionId }) }).catch(() => {});
+        signedIn = Promise.resolve({ user: { name, email } });
+        $('account-fields').hidden = true;
+        return true;
+      }
       const SUBMIT_ERRORS = {
         'bad-phone': ['Please add a UK phone number.', 'contact-phone'],
         'bad-location': ['Please add your postcode to the location, using Edit details, so we can find people nearby.', null],
@@ -967,10 +1038,6 @@
       }
 
       $('submit-button').addEventListener('click', async () => {
-        if (!(await signedIn)) {
-          location.href = '/sign-in?next=' + encodeURIComponent('/brief');
-          return;
-        }
         const checks = [...document.querySelectorAll('[data-review]')];
         const unchecked = checks.find(checkbox => !checkbox.checked);
         if (unchecked) {
@@ -985,13 +1052,22 @@
           return;
         }
         $('submit-button').disabled = true;
+        if (!(await signedIn)) {
+          const made = await createAccountHere();
+          if (!made) {
+            $('submit-button').disabled = false;
+            $('submit-label').textContent = 'Create account and send';
+            return;
+          }
+        }
         $('submit-label').textContent = 'Sending…';
+        const leadId = 'lead-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
         try {
           const res = await fetch('/api/briefs', {
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id }),
+            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id, conversionId: leadId }),
           });
           const data = await res.json().catch(() => ({}));
           const askedFor = requestedTrade?.name || 'The business you asked for';
@@ -1004,6 +1080,9 @@
           }
           // The visitor survey below never asks someone who has just sent their job.
           window.hobwellBriefSent = true;
+          // "A job was sent", for Meta ads (with consent only): held until a page where the Pixel may run, and the
+          // server sends its own copy with the same ID, so it's counted once.
+          window.hobwellConversion?.('Lead', { content_name: brief.service || 'Job' }, { defer: true, id: leadId });
           document.getElementById('visitor-question')?.remove();
           const mediaNote = await uploadMedia(data.ref);
           $('submitted-ref').textContent = data.ref;

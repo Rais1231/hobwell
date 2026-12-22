@@ -1,8 +1,8 @@
 import 'server-only'
 
-// Meta Conversions API: the server-side copy of the browser Pixel's CompleteRegistration, so a sign-up still counts
-// when an ad blocker or browser tracking protection stops the Pixel's own request. Meta merges the two copies by
-// event_id, so each sign-up counts once.
+// Meta Conversions API: the server-side copy of the browser Pixel's CompleteRegistration (a new account) and Lead
+// (a job sent), so they still count when an ad blocker or browser tracking protection stops the Pixel's own
+// request, and on /brief, where the Pixel never runs. Meta merges the two copies by event_id, so each counts once.
 //
 // Consent: it only sends when the visitor accepted advertising cookies, which site-nav.js mirrors into the
 // first-party `hobwell_ads=1` cookie. It sends the IP address, browser user agent and Meta's own _fbp/_fbc cookies
@@ -13,7 +13,7 @@ import 'server-only'
 
 const API_VERSION = 'v27.0'
 const EVENT_ID = /^[A-Za-z0-9-]{8,80}$/
-const SOURCE_PATHS = new Set(['/sign-up', '/trade', '/join'])
+const SOURCE_PATHS = new Set(['/sign-up', '/trade', '/join', '/brief'])
 
 const cookie = (header: string, name: string) => {
   for (const part of header.split(';')) {
@@ -34,7 +34,16 @@ function sourceUrl(req: Request, origin: string) {
   return `${origin}/sign-up`
 }
 
-export async function sendRegistration(req: Request, origin: string, eventId: string) {
+export const sendRegistration = (req: Request, origin: string, eventId: string, contentName = 'Trade account') =>
+  sendEvent(req, origin, { name: 'CompleteRegistration', eventId, contentName })
+
+/** A job sent from /brief. Only the service name goes with it, never what the job is or where. */
+export const sendLead = (req: Request, origin: string, eventId: string, service: string) =>
+  sendEvent(req, origin, { name: 'Lead', eventId, contentName: service.slice(0, 60) })
+
+type MetaEvent = { name: 'CompleteRegistration' | 'Lead'; eventId: string; contentName: string }
+
+async function sendEvent(req: Request, origin: string, event: MetaEvent) {
   const pixel = (process.env.META_PIXEL_ID ?? '').trim()
   const token = (process.env.META_CAPI_ACCESS_TOKEN ?? '').trim()
   if (!/^\d{8,20}$/.test(pixel) || !token) return
@@ -54,21 +63,21 @@ export async function sendRegistration(req: Request, origin: string, eventId: st
   const body = new URLSearchParams({
     data: JSON.stringify([
       {
-        event_name: 'CompleteRegistration',
+        event_name: event.name,
         event_time: Math.floor(Date.now() / 1000),
-        event_id: eventId,
+        event_id: event.eventId,
         action_source: 'website',
         event_source_url: sourceUrl(req, origin),
         user_data: userData,
-        custom_data: { content_name: 'Trade account' },
+        custom_data: { content_name: event.contentName },
       },
     ]),
     access_token: token,
   })
   try {
     const res = await fetch(`https://graph.facebook.com/${API_VERSION}/${pixel}/events`, { method: 'POST', body, signal: AbortSignal.timeout(8000) })
-    if (!res.ok) console.warn('[meta-capi] CompleteRegistration not accepted:', res.status, (await res.text()).slice(0, 300))
+    if (!res.ok) console.warn(`[meta-capi] ${event.name} not accepted:`, res.status, (await res.text()).slice(0, 300))
   } catch (error) {
-    console.warn('[meta-capi] CompleteRegistration not sent:', error instanceof Error ? error.message : error)
+    console.warn(`[meta-capi] ${event.name} not sent:`, error instanceof Error ? error.message : error)
   }
 }

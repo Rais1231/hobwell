@@ -2,6 +2,7 @@ import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
 import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isOutcome, parseBrief, recordOutcome } from '@/lib/matching'
 import { after } from 'next/server'
+import { sendLead, validEventId } from '@/lib/meta-capi'
 import { recordReferral, referrerFor } from '@/lib/pass-on'
 import { alertNewWaitingJob } from '@/lib/recruitment'
 import { limited } from '@/lib/rate-limit'
@@ -37,6 +38,11 @@ export async function POST(req: Request) {
     if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
     // Nobody free for it: tell opted-in tradespeople for that service and district now, after the response is sent.
     if (!created.matched) after(() => alertNewWaitingJob(created.ref, link))
+    // Meta's server copy of "a job was sent" (lib/meta-capi.ts): only with advertising consent, and only the service.
+    if (validEventId(body.conversionId)) {
+      const eventId = body.conversionId
+      after(() => sendLead(req, origin, eventId, input.value.service))
+    }
     return json(created)
   }
 

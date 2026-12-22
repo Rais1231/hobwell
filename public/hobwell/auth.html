@@ -464,6 +464,12 @@
                   return;
                 }
               }
+              if (signUp && !isTrade()) {
+                // A homeowner account: the same one-ID pair as trade sign-ups, browser Pixel plus server copy.
+                const conversionId = 'reg-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+                window.hobwellConversion?.('CompleteRegistration', { content_name: 'Homeowner account' }, { defer: true, id: conversionId });
+                await fetch('/api/conversions/registration', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conversionId }) }).catch(() => {});
+              }
               location.href = await destination();
               return;
             }
