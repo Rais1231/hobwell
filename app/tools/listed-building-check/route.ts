@@ -7,8 +7,8 @@ export async function GET(req: Request) {
   const html = await toolPage(
     {
       slug: 'listed-building-check',
-      title: 'Planning restrictions on my home? Listed, conservation, green belt, flood: free postcode check — Hobwell',
-      description: 'Check any postcode in England against eight official registers at once: listed buildings, conservation and Article 4 areas, green belt, National Landscapes, flood zones, tree preservation orders and scheduled monuments, and what each means for your work. Free, no account.',
+      title: 'Planning restrictions checker: listed, green belt, flood — Hobwell',
+      description: 'Check a postcode in England against 8 official registers: listed buildings, conservation areas, green belt, flood zones, protected trees and more. Free.',
       origin: siteOrigin(req),
     },
     listedCheckBody(),

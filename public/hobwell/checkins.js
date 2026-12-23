@@ -19,6 +19,7 @@
     </div>
     <p id="ci-status" role="status" aria-live="polite" class="mt-3 text-sm text-[#244B3D] empty:hidden"></p>
     <ul id="ci-list" class="mt-4 flex flex-col"></ul>
+    <button id="ci-ics" type="button" hidden class="mt-4 inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="calendar-plus" class="h-4 w-4"></i>Add these to my calendar</button>
     <p id="ci-empty" hidden class="mt-4 rounded-2xl border border-dashed border-[#DDE2D5] p-5 text-[15px] leading-relaxed text-[#4E5B4C]">${kind === 'trade'
       ? 'Nothing yet. We add a reminder 30 days before a checked credential expires, and you can add your own below.'
       : 'Nothing yet. Plan your year in two minutes with <a href="/tools#tool-year" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Your home year</a>, or add your own below.'}</p>
@@ -45,6 +46,7 @@
     $('ci-emails').setAttribute('aria-checked', String(state.emails));
     $('ci-status').textContent = message;
     $('ci-empty').hidden = state.reminders.length > 0;
+    $('ci-ics').hidden = state.reminders.length === 0;
     $('ci-list').innerHTML = state.reminders.map(r => {
       const due = r.dueOn <= now;
       return `<li class="flex flex-col gap-3 border-b border-[#DDE2D5] py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -86,6 +88,35 @@
       message = 'That didn’t work. Please try again.';
       render();
     }
+  });
+
+  // The whole list as a calendar file. Repeats become calendar repeats, and each check-in keeps the same UID, so
+  // importing again updates the entries instead of adding copies.
+  $('ci-ics').addEventListener('click', () => {
+    const pad = n => String(n).padStart(2, '0');
+    const now = new Date();
+    const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+    const icsText = text => String(text).replace(/\\/g, '\\\\').replace(/[,;]/g, m => `\\${m}`).replace(/\r?\n/g, '\\n');
+    // Lines over 75 bytes must be folded (RFC 5545). Folding every 60 characters keeps lines under the limit even
+    // with curly quotes and other multi-byte characters in titles and notes.
+    const fold = line => line.length <= 60 ? line : line.match(/.{1,60}/gu).join('\r\n ');
+    const repeat = months => !months ? null : months % 12 === 0 ? `RRULE:FREQ=YEARLY;INTERVAL=${months / 12}` : `RRULE:FREQ=MONTHLY;INTERVAL=${months}`;
+    const events = state.reminders.map(r => {
+      const start = r.dueOn.replaceAll('-', '');
+      const next = new Date(`${r.dueOn}T12:00:00`);
+      next.setDate(next.getDate() + 1);
+      const end = `${next.getFullYear()}${pad(next.getMonth() + 1)}${pad(next.getDate())}`;
+      return ['BEGIN:VEVENT', `UID:checkin-${r.id}@hobwell.co.uk`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${end}`, `SUMMARY:${icsText(r.title)}`, r.notes ? `DESCRIPTION:${icsText(r.notes)}` : null, repeat(r.repeatMonths), 'END:VEVENT'].filter(Boolean).map(fold).join('\r\n');
+    });
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Hobwell//${kind === 'trade' ? 'Business' : 'Home'} check-ins//EN`, 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: kind === 'trade' ? 'hobwell-business-check-ins.ics' : 'hobwell-home-check-ins.ics' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    message = 'Calendar file downloaded. Open it to add these to your calendar.';
+    render();
   });
 
   $('ci-emails').addEventListener('click', async () => {

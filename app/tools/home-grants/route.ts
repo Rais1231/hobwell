@@ -7,8 +7,8 @@ export async function GET(req: Request) {
   const html = await toolPage(
     {
       slug: 'home-grants',
-      title: 'Home improvement grants checker: heat pump, insulation, disability grants — Hobwell',
-      description: 'Six quick questions to see which UK home grants you may get: £7,500 (or £9,000) Boiler Upgrade Scheme for heat pumps, free Warm Homes upgrades, Disabled Facilities Grants up to £30,000 and 0% VAT on energy-saving work. Free, private, no account.',
+      title: 'Home grants checker: heat pump and insulation — Hobwell',
+      description: 'Which home grants can you get? Six questions: £7,500 heat pump grant, free Warm Homes upgrades, Disabled Facilities Grants and 0% VAT. Free.',
       origin: siteOrigin(req),
     },
     grantsCheckBody(),

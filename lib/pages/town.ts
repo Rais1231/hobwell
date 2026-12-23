@@ -2,6 +2,7 @@ import 'server-only'
 import { localCompanies } from '@/lib/check/local-companies'
 import { sicForTrade } from '@/lib/check/local-links'
 import { niceName } from '@/lib/check/public-report'
+import { costTrendSentence } from '@/lib/cost-trend'
 import { CREDENTIALS } from '@/lib/credentials'
 import { warningsFor, type Warning } from '@/lib/doorstep'
 import { activityOrEmpty, allListed, listedIn, type LocalActivity } from '@/lib/local-data'
@@ -675,6 +676,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
           <h2 id="prices-title" class="text-xl font-normal tracking-tight">What ${escapeHtml(tradeName)} charge</h2>
           ${quotes ? `<p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#263E34]">On Hobwell in ${escapeHtml(location.name)}, a typical ${escapeHtml(trade.singular)} quote is <strong class="font-medium">£${quotes.median}</strong>, and the middle half ran from £${quotes.low} to £${quotes.high} (${quotes.count} quotes, last 12 months).</p>` : ''}
           <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">The table shows typical UK prices for a single visit with standard parts. ${escapeHtml(REGION_PRICE_NOTE[location.region])} Evening, weekend and emergency visits usually cost more.</p>
+          ${/* The ONS figure measures building repair and maintenance, which garden work isn't. */ trade.slug === 'gardeners' ? '' : `<p class="mt-3 max-w-md text-sm leading-relaxed text-[#4E5B4C]">${costTrendSentence(link)}</p>`}
           <p class="mt-3 text-sm"><a href="/tools#tool-quote" class="${link}">Check a quote you’ve been given</a></p>
         </div>
         <table class="w-full text-left text-[15px]">
