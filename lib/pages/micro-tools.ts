@@ -27,7 +27,7 @@ const others: Record<string, { href: string; title: string; text: string }> = {
   'mtd-check': { href: '/tools/mtd-check', title: 'Making Tax Digital checker', text: 'When MTD for Income Tax starts for you, and your quarterly deadlines.' },
   'building-regs': { href: '/tools/building-regs', title: 'Building Regulations checker', text: 'Whether a home job needs approval, a Gas Safe engineer or a registered electrician.' },
   'late-payment-interest': { href: '/tools/late-payment-interest', title: 'Late payment interest calculator', text: 'The statutory interest and fixed compensation you can claim when a business pays you late.' },
-  'listed-building-check': { href: '/tools/listed-building-check', title: 'Listed building & conservation area checker', text: 'Check your postcode against the official registers, and what it means for work on your home.' },
+  'listed-building-check': { href: '/tools/listed-building-check', title: 'Planning restrictions checker', text: 'Listed, conservation area, green belt, flood zone, protected trees: eight official registers for your postcode, and what each means for work on your home.' },
   'builder-contract': { href: '/tools/builder-contract', title: 'Home work agreement', text: 'Agree the job, price and dates in plain English, with a record both sides confirm.' },
   'cis-vat-calculator': { href: '/tools/cis-vat-calculator', title: 'CIS & reverse-charge VAT calculator', text: 'What to invoice, what’s deducted and what you’re paid, for UK subcontractors.' },
   'company-watch': { href: '/tools/company-watch', title: 'Company status alerts', text: 'An email if a company you’ve paid or work with goes into insolvency or is being struck off.' },

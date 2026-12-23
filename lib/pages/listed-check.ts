@@ -8,7 +8,7 @@ const field = 'w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-
 
 export function listedCheckBody() {
   return `
-        ${header('Free tool · England', 'Is my home listed or in a conservation area?', 'Enter your postcode to check the official registers for listed buildings, conservation areas and Article 4 areas, and see what each means for work on your home. Free, no account needed.')}
+        ${header('Free tool · England', 'What planning restrictions apply to my home?', 'Enter your postcode to check eight official registers in one go: listed buildings, conservation and Article 4 areas, green belt, National Landscapes, flood zones, protected trees and scheduled monuments. See what each means for work on your home. Free, no account needed.')}
         <form id="heritage-form" class="grid gap-3 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] sm:items-end" novalidate>
           <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">Postcode<input id="heritage-postcode" name="postcode" required maxlength="9" autocomplete="postal-code" placeholder="SL7 1AU" class="${field} uppercase"></label>
           <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">House number or name (optional)<input id="heritage-house" name="house" maxlength="60" autocomplete="address-line1" placeholder="13 or Rose Cottage" class="${field}"></label>
@@ -30,7 +30,7 @@ export function listedCheckBody() {
         </section>
 
         <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
-          <p><span class="text-[#263E34]">From the official registers, not legal advice.</span> Listed buildings come from Historic England’s National Heritage List; conservation and Article 4 areas from councils’ data on <a href="https://www.planning.data.gov.uk/" rel="noopener" class="${link}">planning.data.gov.uk</a>. Not every council has published its conservation areas yet, so if nothing shows, check your council’s website before you rely on it. A listing can also cover outbuildings and walls in the grounds. If in doubt, ask your council’s planning team before work starts.</p>
+          <p><span class="text-[#263E34]">From the official registers, not legal advice.</span> Listed buildings and scheduled monuments come from Historic England; flood zones from the Environment Agency’s Flood Map for Planning; National Landscapes and National Parks from Natural England; conservation areas, Article 4 areas, green belt and tree preservation orders from councils. All via <a href="https://www.planning.data.gov.uk/" rel="noopener" class="${link}">planning.data.gov.uk</a>. Areas are checked at the centre of your postcode, so a boundary can run through a street. Not every council has published all its data yet, so if nothing shows, check your council’s website before you rely on it. Flood zones cover rivers and the sea, not surface water. A listing can also cover outbuildings and walls in the grounds. If in doubt, ask your council’s planning team before work starts.</p>
         </aside>
 
         <script>
@@ -78,6 +78,41 @@ export function listedCheckBody() {
                     ? 'Turning a family home into a shared house (an HMO) needs planning permission here. Ordinary home improvements aren’t affected by this direction.' + ext(a.url, 'Council details')
                     : 'Your council has removed some permitted development rights in this area. What it covers varies: it can be home improvements such as windows, doors or porches, or something else entirely, such as a change of use. Check what this one covers before you start.' + ext(a.url, 'What it covers'), WARN));
                 }
+
+                // Layers that found nothing go on one line at the end, so the page only explains what applies.
+                // A layer that couldn't be checked (null) is said so, never shown as "nothing found".
+                const clear = [], unknown = [];
+                if (d.greenBelt === null) unknown.push('green belt');
+                else if (d.greenBelt.length) rows.push(row('trees', 'In the green belt', 'Smaller extensions you can build without planning permission are still allowed here. Anything that needs permission is judged strictly: it mustn’t add a lot to the size of the original house, and new outbuildings or garden rooms can be refused.', YES));
+                else clear.push('green belt');
+
+                const LANDSCAPE = { 'national-landscape': 'In a National Landscape (Area of Outstanding Natural Beauty): ', 'national-park': 'In a National Park: ', 'world-heritage': 'In a World Heritage Site: ' };
+                if (d.landscapes === null) unknown.push('National Landscapes and National Parks');
+                else if (d.landscapes.length) for (const l of d.landscapes) rows.push(row('mountain', LANDSCAPE[l.kind] + esc(l.name), 'Some work that doesn’t normally need planning permission does here: side extensions, rear extensions of more than one storey, roof extensions such as dormers, and cladding the outside of the house.' + ext(l.url, 'Official details'), YES));
+                else clear.push('National Landscapes and National Parks');
+
+                const FLOOD_LINK = ext('https://check-long-term-flood-risk.service.gov.uk/postcode', 'Check your exact address');
+                if (d.floodZone === null) unknown.push('flood zones');
+                else if (d.floodZone === 3) rows.push(row('waves', 'High flood risk area (flood zone 3) on the official flood map', 'Land around here has at least a 1 in 100 chance of flooding from a river each year (or 1 in 200 from the sea), not counting flood defences. A planning application for an extension will usually need a short flood risk assessment. When you have work done, ask about flood-resilient options such as higher sockets, water-resistant plaster and non-return valves.' + FLOOD_LINK, WARN));
+                else if (d.floodZone === 2) rows.push(row('waves', 'Medium flood risk area (flood zone 2) on the official flood map', 'Land around here has between a 1 in 1,000 and a 1 in 100 chance of flooding from a river each year (1 in 200 from the sea), not counting flood defences. A planning application for an extension will usually need a short flood risk assessment.' + FLOOD_LINK, WARN));
+                else clear.push('river and sea flood zones');
+
+                const TREE_RULE = 'You need the council’s written consent before cutting down, pruning or uprooting a protected tree, including to make room for an extension, driveway or fence. Work without consent can lead to a large fine.';
+                if (d.treeAreas === null && d.treesNearby === null) unknown.push('protected trees');
+                else if ((d.treeAreas || []).length) {
+                  // Councils often leave orders unnamed, so only name the ones that have a real name, once each.
+                  const names = [...new Set(d.treeAreas.map(t => t.name).filter(n => !/^tree preservation (order|zone)$/i.test(n)))];
+                  rows.push(row('tree-deciduous', 'Trees here are covered by a tree preservation order' + (names.length ? ': ' + names.map(esc).join(', ') : ''), TREE_RULE + ' Ask the council which trees the order covers.' + ext(d.treeAreas[0].url, 'Council details'), YES));
+                }
+                else if (d.treesNearby > 0) rows.push(row('tree-deciduous', d.treesNearby + ' protected tree' + (d.treesNearby === 1 ? '' : 's') + ' recorded within about 40m', 'One may be in or next to your garden. ' + TREE_RULE, YES));
+                else clear.push('tree preservation orders');
+
+                if (d.monuments === null) unknown.push('scheduled monuments');
+                else if (d.monuments.length) rows.push(row('castle', 'Scheduled monument nearby: ' + d.monuments.map(m => esc(m.name) + ' (' + m.metres + 'm)').join(', '), 'Any work to a scheduled monument, including digging on its land, needs consent from Historic England. Work on your home itself is usually unaffected, but ask before any ground works close to it.' + ext(d.monuments[0].url, 'Official entry'), YES));
+                else clear.push('scheduled monuments');
+
+                if (clear.length) rows.push('<p class="py-4 text-[15px] leading-relaxed text-[#4E5B4C]">Also checked, nothing found: ' + clear.join(', ') + '.</p>');
+                if (unknown.length) rows.push('<p class="py-4 text-[15px] leading-relaxed text-[#5C4A2E]">Couldn’t check just now: ' + unknown.join(', ') + '. Please try again in a minute.</p>');
                 $('heritage-rows').innerHTML = rows.join('');
 
                 const mine = d.listed.filter(b => matches(b.name, house));
@@ -96,7 +131,7 @@ export function listedCheckBody() {
               $('heritage-result').hidden = false;
               if (window.lucide) lucide.createIcons();
               $('heritage-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
-              if (window.va) window.va('event', { name: 'heritage_checked', conservation: d.conservationAreas.length > 0, listed: mineCount(d, house) > 0 });
+              if (window.va) window.va('event', { name: 'heritage_checked', conservation: d.conservationAreas.length > 0, listed: mineCount(d, house) > 0, flood: d.floodZone || 0, greenBelt: Boolean(d.greenBelt && d.greenBelt.length) });
             }
             const mineCount = (d, house) => (d.england ? d.listed.filter(b => matches(b.name, house)).length : 0);
 
@@ -123,6 +158,10 @@ export function listedCheckBody() {
               const notes = [];
               if (d?.conservationAreas?.length) notes.push('The property is in the ' + d.conservationAreas[0].name + ' conservation area.');
               if (d && mineCount(d, $('heritage-house').value)) notes.push('The building appears to be listed, so the work may need listed building consent.');
+              if (d?.greenBelt?.length) notes.push('The property is in the green belt.');
+              if (d?.landscapes?.length) notes.push('The property is in ' + d.landscapes[0].name + ', where some permitted development rights are reduced.');
+              if (d?.floodZone === 3 || d?.floodZone === 2) notes.push('The official flood map shows flood zone ' + d.floodZone + ' here.');
+              if (d?.treeAreas?.length || d?.treesNearby) notes.push('There are protected trees (tree preservation order) at or near the property.');
               try {
                 sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({ job: ['Work on my home.', ...notes].join(' '), postcode: d?.postcode || '', trade: 'Not specified', range: null, area: '', createdAt: Date.now() }));
                 sessionStorage.removeItem('hobwell-brief-draft-v1');
