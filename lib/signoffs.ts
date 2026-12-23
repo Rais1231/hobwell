@@ -1,7 +1,7 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
 import { del } from '@vercel/blob'
-import { and, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobSignoff, signoffFile, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
@@ -409,7 +409,13 @@ export async function reportProblem(body: Record<string, unknown> | null, link: 
   const until = warrantyUntil(s.completedOn, s.warrantyMonths)
   if (!until || until < isoDay(new Date())) return fail('out-of-warranty')
   if (s.problemAt && !s.putRightAt) return fail('already-open')
-  await db.update(jobSignoff).set({ problemAt: new Date(), problemNote: note, putRightAt: null, events: appendEvent('problem') }).where(eq(jobSignoff.id, s.id))
+  // The "no problem already open" check is repeated in the update, so two reports at once can't both be recorded.
+  const [reported] = await db
+    .update(jobSignoff)
+    .set({ problemAt: new Date(), problemNote: note, putRightAt: null, events: appendEvent('problem') })
+    .where(and(eq(jobSignoff.id, s.id), or(isNull(jobSignoff.problemAt), isNotNull(jobSignoff.putRightAt))))
+    .returning({ id: jobSignoff.id })
+  if (!reported) return fail('already-open')
   refreshReceipt(s.id)
   const owner = await ownerOf(s.tradeUserId)
   if (owner) await sendEmail({ to: owner.email, ...signoffProblemEmail(owner, { title: s.title, note, customerEmail: s.customerEmail ?? '' }, link) })

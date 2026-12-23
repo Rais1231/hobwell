@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, asc, eq, inArray } from 'drizzle-orm'
+import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { briefMatch, jobBrief, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
@@ -73,6 +73,11 @@ export async function reviewCredential(staffUserId: string, body: Record<string,
   const note = typeof body.note === 'string' ? body.note.trim().slice(0, 300) : ''
   if (body.decision === 'reject' && note.length < 3) return { ok: false, error: 'note-required', status: 400 }
 
+  // The version the reviewer looked at (the queue's submittedAt). A credential the business edits keeps its id, so
+  // without this a number changed after the queue loaded would be verified unseen.
+  const reviewedAt = typeof body.reviewedAt === 'string' ? new Date(body.reviewedAt) : null
+  if (!reviewedAt || Number.isNaN(reviewedAt.getTime())) return { ok: false, error: 'bad-request', status: 400 }
+
   const [current] = await db.select({ type: tradeCredential.type }).from(tradeCredential).where(eq(tradeCredential.id, id)).limit(1)
   if (!current) return { ok: false, error: 'not-pending', status: 409 }
   // Checks with a review checklist (accountancy bodies) can only be verified once every item is confirmed. The
@@ -93,9 +98,12 @@ export async function reviewCredential(staffUserId: string, body: Record<string,
   const [updated] = await db
     .update(tradeCredential)
     .set({ status: body.decision === 'verify' ? 'verified' : 'rejected', note: note || null, checkedAt: new Date(), checkedBy: staffUserId, updatedAt: new Date(), ...(expiresOn ? { expiresOn } : {}) })
-    .where(and(eq(tradeCredential.id, id), eq(tradeCredential.status, 'pending')))
+    .where(and(eq(tradeCredential.id, id), eq(tradeCredential.status, 'pending'), sql`date_trunc('milliseconds', ${tradeCredential.updatedAt}) = ${reviewedAt}`))
     .returning()
-  if (!updated) return { ok: false, error: 'not-pending', status: 409 }
+  if (!updated) {
+    const [now] = await db.select({ status: tradeCredential.status }).from(tradeCredential).where(eq(tradeCredential.id, id)).limit(1)
+    return { ok: false, error: now?.status === 'pending' ? 'changed' : 'not-pending', status: 409 }
+  }
   if (updated.status === 'verified') await retryUnmatched(link)
   return { ok: true }
 }

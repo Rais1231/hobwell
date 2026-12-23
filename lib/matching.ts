@@ -168,12 +168,18 @@ const LIVE_MATCH = ['sent', 'quoted', 'awaiting_fee', 'chosen']
 export async function addTradeToBrief(briefId: number, tradeUserId: string, link: (path: string) => string) {
   const [brief] = await db.select().from(jobBrief).where(eq(jobBrief.id, briefId)).limit(1)
   if (!brief || !['open', 'unmatched'].includes(brief.status)) return fail('brief-closed')
-  const matches = await db.select({ tradeUserId: briefMatch.tradeUserId, status: briefMatch.status }).from(briefMatch).where(eq(briefMatch.briefId, briefId))
-  if (matches.some(m => m.tradeUserId === tradeUserId)) return { ok: true as const, value: 'already' as const }
-  if (matches.filter(m => LIVE_MATCH.includes(m.status)).length >= MAX_MATCHES) return fail('brief-full')
   if (!(await isQualifiedFor(tradeUserId, brief))) return fail('not-qualified')
-  const [added] = await db.insert(briefMatch).values({ briefId, tradeUserId }).onConflictDoNothing().returning({ id: briefMatch.id })
-  if (!added) return { ok: true as const, value: 'already' as const }
+  // Additions to one brief happen one at a time, so several at once can't pass the three-professional limit.
+  const outcome = await db.transaction(async tx => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`brief-matches:${briefId}`}))`)
+    const matches = await tx.select({ tradeUserId: briefMatch.tradeUserId, status: briefMatch.status }).from(briefMatch).where(eq(briefMatch.briefId, briefId))
+    if (matches.some(m => m.tradeUserId === tradeUserId)) return 'already' as const
+    if (matches.filter(m => LIVE_MATCH.includes(m.status)).length >= MAX_MATCHES) return 'brief-full' as const
+    const [added] = await tx.insert(briefMatch).values({ briefId, tradeUserId }).onConflictDoNothing().returning({ id: briefMatch.id })
+    return added ? ('added' as const) : ('already' as const)
+  })
+  if (outcome === 'brief-full') return fail('brief-full')
+  if (outcome === 'already') return { ok: true as const, value: 'already' as const }
   if (brief.status === 'unmatched') await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, briefId), eq(jobBrief.status, 'unmatched')))
   const [trade] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, tradeUserId)).limit(1)
   const title = redactContacts(brief.title).text
@@ -701,7 +707,13 @@ export async function chooseQuote(customerId: string, matchId: number, link: (pa
     await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'choosing')))
     return fail('try-again')
   }
-  // Declined card, no card, or any other failure: this trade can't take it, so the customer can choose someone else.
+  // Anything other than the trade's own card failing (payments not set up, a fee already being refunded…) is on
+  // Hobwell's side or temporary: the customer can try again, and the trade stays on the brief.
+  if (status !== 'failed' && status !== 'no-card') {
+    await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(and(eq(jobBrief.id, row.brief.id), eq(jobBrief.status, 'choosing')))
+    return fail('try-again')
+  }
+  // Declined card or no card: this trade can't take it, so the customer can choose someone else.
   await db.update(briefMatch).set({ status: 'unavailable', updatedAt: new Date() }).where(eq(briefMatch.id, matchId))
   await db.update(jobBrief).set({ status: 'open', updatedAt: new Date() }).where(eq(jobBrief.id, row.brief.id))
   return fail('trade-unavailable')

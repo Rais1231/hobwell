@@ -149,7 +149,7 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
             const res = await fetch('/api/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: data.id, ...payload }) });
             if (res.status === 429) throw new Error('Too many tries just now. Please wait a few minutes.');
             const body = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(body.error === 'bot-detected' ? 'We couldn’t confirm you’re a person. Please refresh the page and try again.' : body.error === 'own-email' ? 'That’s the business’s own email. Please use yours.' : body.error === 'not-open' ? 'This quote can’t be accepted any more.' : body.error === 'bad-link' ? 'This link has expired or was already used.' : 'That didn’t work. Please try again.');
+            if (!res.ok) throw new Error(body.error === 'bot-detected' ? 'We couldn’t confirm you’re a person. Please refresh the page and try again.' : body.error === 'own-email' ? 'That’s the business’s own email. Please use yours.' : body.error === 'not-open' ? 'This quote can’t be accepted any more.' : body.error === 'pending-other' ? 'Someone has already started accepting this quote with a different email. If that wasn’t you, ask the business to send you a new quote link.' : body.error === 'bad-link' ? 'This link has expired or was already used.' : 'That didn’t work. Please try again.');
             return body;
           };
           const form = document.getElementById('accept-form');

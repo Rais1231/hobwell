@@ -43,14 +43,25 @@ export async function mediaCount(briefId: number) {
  */
 export async function recordUpload(brief: { id: number; ref: string }, pathname: string) {
   if (refOfPath(pathname) !== brief.ref) return { ok: false as const, reason: 'bad-path' }
-  if ((await mediaCount(brief.id)) >= MAX_FILES) return { ok: false as const, reason: 'too-many' }
   const blob = await head(pathname).catch(() => null)
   if (!blob) return { ok: false as const, reason: 'not-found' }
   if (!ALLOWED_TYPES.includes(blob.contentType) || blob.size > MAX_BYTES) {
     await del(pathname).catch(() => {})
     return { ok: false as const, reason: 'bad-file' }
   }
-  await db.insert(briefMedia).values({ briefId: brief.id, pathname, contentType: blob.contentType, size: blob.size }).onConflictDoNothing()
+  // Uploads for one brief are recorded one at a time, so several finishing together can't pass MAX_FILES.
+  const recorded = await db.transaction(async tx => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`brief-media:${brief.id}`}))`)
+    const [{ n }] = await tx.select({ n: sql<number>`count(*)::int` }).from(briefMedia).where(eq(briefMedia.briefId, brief.id))
+    if (n >= MAX_FILES) return false
+    await tx.insert(briefMedia).values({ briefId: brief.id, pathname, contentType: blob.contentType, size: blob.size }).onConflictDoNothing()
+    return true
+  })
+  if (!recorded) {
+    // Refused files are deleted now: with no row, the retention clean-up would never find them.
+    await del(pathname).catch(() => {})
+    return { ok: false as const, reason: 'too-many' }
+  }
   return { ok: true as const }
 }
 

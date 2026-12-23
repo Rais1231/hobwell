@@ -36,15 +36,19 @@ export async function awardPassOnCredit(fee: Fee) {
       .limit(1)
     const referrer = row?.referredBy
     if (!referrer || referrer === fee.userId) return
-    const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1))
-    const [earned] = await db
-      .select({ n: sql<number>`count(*)::int` })
-      .from(feeCredit)
-      .where(and(eq(feeCredit.userId, referrer), like(feeCredit.sourceRef, 'fee:%'), gte(feeCredit.createdAt, monthStart)))
-    if ((earned?.n ?? 0) >= MONTHLY_CAP) return
     const amount = Math.floor(fee.amountPence * SHARE)
     if (amount <= 0) return
-    await db.insert(feeCredit).values({ userId: referrer, sourceRef: `fee:${fee.id}`, amountPence: amount, remainingPence: amount, livemode: fee.livemode }).onConflictDoNothing()
+    const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1))
+    // One referrer's credits are awarded one at a time, so fees settling together can't pass MONTHLY_CAP.
+    await db.transaction(async tx => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`fee-credit:${referrer}`}))`)
+      const [earned] = await tx
+        .select({ n: sql<number>`count(*)::int` })
+        .from(feeCredit)
+        .where(and(eq(feeCredit.userId, referrer), like(feeCredit.sourceRef, 'fee:%'), gte(feeCredit.createdAt, monthStart)))
+      if ((earned?.n ?? 0) >= MONTHLY_CAP) return
+      await tx.insert(feeCredit).values({ userId: referrer, sourceRef: `fee:${fee.id}`, amountPence: amount, remainingPence: amount, livemode: fee.livemode }).onConflictDoNothing()
+    })
   } catch (error) {
     console.warn('[credits] could not award pass-on credit:', error instanceof Error ? error.message : error)
   }

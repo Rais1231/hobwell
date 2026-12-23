@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm'
+import { and, desc, eq, gte, inArray, isNull, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { briefMatch, jobBrief, slotOffer, tradeAccount, tradeSlot, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
@@ -159,8 +159,13 @@ export async function askToQuote(token: string, link: (path: string) => string) 
   if (!row) return fail('not-found')
   if (row.offer.askedAt) return { ok: true as const }
   if (row.slot.status !== 'open' || row.slot.onDate < isoDay(new Date())) return fail('slot-gone')
+  // Claim the offer first, so the same link clicked twice is only processed once; release it if the trade can't be added.
+  const [claimed] = await db.update(slotOffer).set({ askedAt: new Date() }).where(and(eq(slotOffer.id, row.offer.id), isNull(slotOffer.askedAt))).returning({ id: slotOffer.id })
+  if (!claimed) return { ok: true as const }
   const added = await addTradeToBrief(row.offer.briefId, row.slot.tradeUserId, link)
-  if (!added.ok) return added
-  await db.update(slotOffer).set({ askedAt: new Date() }).where(eq(slotOffer.id, row.offer.id))
+  if (!added.ok) {
+    await db.update(slotOffer).set({ askedAt: null }).where(eq(slotOffer.id, row.offer.id))
+    return added
+  }
   return { ok: true as const }
 }

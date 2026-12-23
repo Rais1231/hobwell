@@ -237,7 +237,7 @@
             </div>
             <p class="mt-2 text-sm text-[#4E5B4C]">${c.expiresOn ? 'Valid until ' + esc(c.expiresOn) + ' · ' : ''}Sent ${esc(new Date(c.submittedAt).toLocaleString('en-GB'))}</p>
             ${c.register ? `<a href="${esc(c.register)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex min-h-9 items-center text-sm text-[#244B3D] underline underline-offset-4">Open the official register</a>` : ''}
-            <form data-id="${c.id}" class="mt-3 flex flex-col gap-2 sm:flex-row">
+            <form data-id="${c.id}" data-reviewed="${esc(c.submittedAt)}" class="mt-3 flex flex-col gap-2 sm:flex-row">
               <label class="sr-only" for="note-${c.id}">Note</label>
               <input id="note-${c.id}" name="note" maxlength="300" placeholder="Note (needed to reject, shown to them)" class="min-h-10 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 text-sm">
               <button name="decision" value="verify" class="min-h-10 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF]">Verified on register</button>
@@ -263,7 +263,7 @@
               ${!other && c.register ? `<a href="${esc(c.register)}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center text-sm text-[#244B3D] underline underline-offset-4">Open the ${esc(c.scheme)} directory<span class="sr-only"> (opens in a new tab)</span></a>` : '<span class="text-sm text-[#7A5A2B]">No public directory: email them for evidence before verifying.</span>'}
             </div>
             <p class="mt-2 text-sm text-[#4E5B4C]">${c.expiresOn ? 'They say it renews on ' + esc(c.expiresOn) + ' · ' : ''}Sent ${esc(new Date(c.submittedAt).toLocaleString('en-GB'))}</p>
-            <form data-id="${c.id}" data-accountancy="1" class="mt-4 flex flex-col gap-4">
+            <form data-id="${c.id}" data-reviewed="${esc(c.submittedAt)}" data-accountancy="1" class="mt-4 flex flex-col gap-4">
               <fieldset class="flex flex-col gap-2">
                 <legend class="mb-1 text-sm text-[#263E34]">Confirmed in the directory</legend>
                 ${(c.checklist || []).map(item => `<label class="flex items-start gap-3 text-sm leading-relaxed text-[#263E34]"><input type="checkbox" name="checklist" value="${esc(item.key)}" class="mt-1 h-4 w-4 accent-[#244B3D]">${esc(item.label)}</label>`).join('')}
@@ -335,7 +335,7 @@
           event.preventDefault();
           const form = event.target;
           const decision = event.submitter && event.submitter.value;
-          const payload = { id: Number(form.dataset.id), decision, note: form.note.value };
+          const payload = { id: Number(form.dataset.id), decision, note: form.note.value, reviewedAt: form.dataset.reviewed };
           if (form.dataset.accountancy) {
             payload.checklist = [...form.querySelectorAll('input[name=checklist]:checked')].map(box => box.value);
             payload.expiresOn = form.expiresOn.value;
@@ -343,7 +343,7 @@
           const res = await fetch('/api/admin/credentials', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
           const body = await res.json().catch(() => ({}));
           if (res.ok) { data = body; render(); $('admin-status').textContent = decision === 'verify' ? 'Verified.' : 'Rejected.'; }
-          else $('admin-status').textContent = ({ 'note-required': 'Add a short note to say why it was rejected.', 'checklist-incomplete': 'Tick every point once you’ve confirmed it in the directory.', 'bad-expiry': 'The renewal date must be in the future and within six years.', 'not-pending': 'Someone else has already checked this one.' })[body.error] || 'That didn’t save.';
+          else $('admin-status').textContent = ({ 'note-required': 'Add a short note to say why it was rejected.', 'checklist-incomplete': 'Tick every point once you’ve confirmed it in the directory.', 'bad-expiry': 'The renewal date must be in the future and within six years.', 'not-pending': 'Someone else has already checked this one.', 'changed': 'The business changed this credential after you opened it, so nothing was saved. Reload the page and check the new details.' })[body.error] || 'That didn’t save.';
         });
         (async () => {
           const res = await fetch('/api/admin/credentials', { credentials: 'same-origin', cache: 'no-store' });

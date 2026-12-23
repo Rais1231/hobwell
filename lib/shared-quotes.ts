@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, asc, desc, eq, gte, inArray } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray, isNull, not, or } from 'drizzle-orm'
 import { CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { neighbourRequest, sharedQuote, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
@@ -188,12 +188,21 @@ export async function requestAccept(body: Record<string, unknown> | null, link: 
   // Aliases of the business's own inbox (name+1@…) and other addresses on its own domain count as its own email.
   if (owner && sameOwner(owner.email, email)) return fail('own-email')
 
+  // While someone's acceptance link is still live, only that same email can ask again (for a fresh link). A
+  // forwarded quote link mustn't let another address take over the customer's pending acceptance.
+  const linkLive = gte(sharedQuote.updatedAt, new Date(Date.now() - LINK_DAYS * DAY))
   const acceptToken = newToken()
   const [updated] = await db
     .update(sharedQuote)
     .set({ status: 'pending_accept', customerEmail: email, acceptToken, updatedAt: new Date() })
-    .where(and(eq(sharedQuote.id, id), inArray(sharedQuote.status, ['sent', 'pending_accept'])))
+    .where(
+      and(
+        eq(sharedQuote.id, id),
+        or(eq(sharedQuote.status, 'sent'), and(eq(sharedQuote.status, 'pending_accept'), or(eq(sharedQuote.customerEmail, email), isNull(sharedQuote.customerEmail), not(linkLive)))),
+      ),
+    )
     .returning()
+  if (!updated && quote.status === 'pending_accept') return fail('pending-other')
   if (!updated) return fail('not-open')
   const business = await businessName(quote.tradeUserId)
   await sendEmail({ to: email, ...quoteAcceptConfirmEmail({ businessName: business, title: quote.title, pricePence: quote.pricePence }, link(`/q/${id}?accept=${acceptToken}`), link) })
