@@ -54,6 +54,7 @@ const pages = [
   { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
   { source: '/about', destination: '/hobwell/about.html' },
+  { source: '/rules', destination: '/hobwell/rules.html' },
   { source: '/sign-in', destination: '/hobwell/auth.html' },
   { source: '/sign-up', destination: '/hobwell/auth.html' },
   { source: '/account', destination: '/hobwell/account.html' },
