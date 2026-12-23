@@ -560,6 +560,14 @@ export const companyLookup = pgTable(
 
 // Companies outside the covered towns that enough different people checked, and that pass the same register
 // tests as the curated set. Indexed, in the sitemap and in /check/companies while they keep qualifying.
+// QR scans from letters to new trade companies (lib/letter-scans.ts). Code and counts only, never a visitor.
+export const letterScan = pgTable('letter_scan', {
+  code: text('code').primaryKey(),
+  scans: integer('scans').notNull().default(1),
+  firstScanAt: timestamp('first_scan_at', { withTimezone: true }).notNull().defaultNow(),
+  lastScanAt: timestamp('last_scan_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const companyDemand = pgTable('company_demand', {
   companyNumber: text('company_number').primaryKey(),
   name: text('name').notNull(),

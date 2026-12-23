@@ -10,6 +10,7 @@ import { staffGrowthAdviceEmail } from '@/lib/email-templates'
 import { opportunities, searchConsoleConfigured, searchRows } from '@/lib/search-console'
 import { feedbackSummary } from '@/lib/visitor-feedback'
 import { doorstepSummary } from '@/lib/doorstep'
+import { letterScanSummary } from '@/lib/letter-scans'
 import sitemap from '@/app/sitemap'
 
 // The weekly growth advisor for the Hobwell team (run from the daily cron, on Mondays, after the search report).
@@ -41,7 +42,7 @@ export async function growthData(now = new Date()) {
   const twoWeeksAgo = new Date(now.getTime() - 14 * DAY)
   const monthAgo = new Date(now.getTime() - 28 * DAY)
 
-  const [thisWeek, lastWeek, waiting, [firstQuote], search, map, survey, doorstep] = await Promise.all([
+  const [thisWeek, lastWeek, waiting, [firstQuote], search, map, survey, doorstep, letters] = await Promise.all([
     funnelBetween(weekAgo, now),
     funnelBetween(twoWeeksAgo, weekAgo),
     db
@@ -65,6 +66,9 @@ export async function growthData(now = new Date()) {
     sitemap().catch(() => []),
     feedbackSummary(now).catch(() => []),
     doorstepSummary(now).catch(() => null),
+    letterScanSummary(now)
+      .then(s => ({ lettersScanned: s.lettersScanned, newThisWeek: s.newThisWeek }))
+      .catch(() => null),
   ])
 
   const path = (url: string) => {
@@ -94,6 +98,8 @@ export async function growthData(now = new Date()) {
     visitorSurvey: survey,
     // The doorstep scam radar (lib/doorstep.ts): anonymous reports this week and live warnings. Totals only.
     doorstepRadar: doorstep,
+    // Letters to new trade companies (lib/letter-scans.ts): how many letters' QR codes were scanned, in total and new this week.
+    tradeLetters: letters,
     // The pages that exist, so advice improves real pages. Individual company and record pages are left out.
     pages: [...new Set(map.map(entry => path(entry.url)).filter(p => !/^\/(check|r)\/[^/]+$/.test(p)))].slice(0, 150),
   }
@@ -127,6 +133,7 @@ You get one week of totals. Recommend the three changes most likely to help more
 - Searches near page one (positions 8 to 20) are usually won by making the matching page answer that search more fully.
 - Pages seen often but rarely clicked need a clearer title and description.
 - doorstepRadar shows anonymous doorstep reports. Live warnings are a reason to tell local Trading Standards, Age UK or community groups, never to name or blame a business.
+- tradeLetters counts letters to new trade companies whose QR code was scanned. Scans without new trade accounts mean those businesses were interested but didn't finish: suggest the owner follows them up personally.
 - visitorSurvey is what visitors said stopped them sending a job. Treat it as the strongest evidence of why, quote it, and never treat "just looking" as a problem to fix.
 - Write in British English, briefly, for a non-technical owner.`
 
