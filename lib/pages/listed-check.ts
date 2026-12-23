@@ -25,6 +25,7 @@ export function listedCheckBody() {
             <div class="flex flex-wrap gap-3">
               <button id="heritage-post" type="button" class="${button}">Post this job free${icon('arrow-right', 16)}</button>
               <a href="/tools/building-regs" class="${quiet} bg-[#FFFFFF]">${icon('clipboard-check', 16)}Check Building Regulations too</a>
+              <a href="/tools/home-grants" class="${quiet} bg-[#FFFFFF]">${icon('percent', 16)}See which grants you can get</a>
             </div>
           </div>
         </section>
