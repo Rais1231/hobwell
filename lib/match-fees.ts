@@ -4,6 +4,7 @@ import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { matchFee, tradeBilling, user } from '@/lib/db/schema'
 import { applyCredit, awardPassOnCredit, reverseCreditsFor } from '@/lib/fee-credits'
+import { applyFoundingOffer } from '@/lib/founding'
 import { stripe, stripeTestMode } from '@/lib/stripe'
 
 // The single source of truth for match fee prices. The business and brief pages show the same bands.
@@ -168,10 +169,10 @@ export async function chargeMatchFee(input: { matchRef: string; userId: string; 
     .returning()
   if (!fee) return { ok: true, value: existing }
 
-  // Pass-on credit comes off first, while this request holds the fee. Only ever on a fee's first charge attempt, so
-  // a retry (or a crashed charge picked up later) reuses exactly the same amount and Stripe idempotency key and can
-  // never become a second payment. Fully covered: nothing to charge the card.
-  const priced = existing.status === 'pending' ? await applyCredit(fee) : fee
+  // The founding trades offer, then pass-on credit, come off first, while this request holds the fee. Only ever on a
+  // fee's first charge attempt, so a retry (or a crashed charge picked up later) reuses exactly the same amount and
+  // Stripe idempotency key and can never become a second payment. Fully covered: nothing to charge the card.
+  const priced = existing.status === 'pending' ? await applyCredit(await applyFoundingOffer(fee, billing.paymentMethodId)) : fee
   if (priced.amountPence <= 0) {
     const [paid] = await db
       .update(matchFee)
@@ -273,6 +274,11 @@ export async function refundMatchFee(userId: string, feeId: number): Promise<Res
     .returning()
   if (!fee) return fail('not-refundable')
   if (!fee.paymentIntentId) {
+    // A founding free job: marking it refunded hands the free job back (lib/founding.ts), with nothing to send.
+    if (fee.founding) {
+      const [updated] = await db.update(matchFee).set({ status: 'refunded', refundedAt: new Date(), updatedAt: new Date() }).where(eq(matchFee.id, fee.id)).returning()
+      return { ok: true, value: updated }
+    }
     // Paid entirely with pass-on credit: the refund gives the credit back, with nothing to send to the card.
     if (fee.creditPence <= 0) {
       await db.update(matchFee).set({ status: 'succeeded', updatedAt: new Date() }).where(eq(matchFee.id, fee.id))

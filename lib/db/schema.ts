@@ -275,6 +275,8 @@ export const matchFee = pgTable('match_fee', {
   livemode: boolean('livemode').notNull(),
   /** Pass-on credit used towards this fee (lib/fee-credits.ts). amountPence is what's charged after it. */
   creditPence: integer('credit_pence').notNull().default(0),
+  /** Waived under the founding trades offer (lib/founding.ts): amountPence is 0 and nothing is charged. */
+  founding: boolean('founding').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   chargedAt: timestamp('charged_at', { withTimezone: true }),
@@ -313,6 +315,26 @@ export const feeCredit = pgTable('fee_credit', {
   livemode: boolean('livemode').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   voidedAt: timestamp('voided_at', { withTimezone: true }),
+})
+
+// A business that took one of the founding trades places (lib/founding.ts). One row per business per Stripe mode.
+export const foundingTrade = pgTable(
+  'founding_trade',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    userId: text('user_id').notNull(),
+    livemode: boolean('livemode').notNull(),
+    claimedAt: timestamp('claimed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [uniqueIndex('founding_trade_user_mode_key').on(t.userId, t.livemode)],
+)
+
+// What makes a founding place one per real business: the card's Stripe fingerprint, phone, company number and
+// insurance policy, each claimable once. A second account sharing any of them can't take another place.
+export const foundingKey = pgTable('founding_key', {
+  key: text('key').primaryKey(),
+  userId: text('user_id').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
 // A check-in someone wants nudging about: a home task, or for trades a renewal. Repeats roll the due date forward.

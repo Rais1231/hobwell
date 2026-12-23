@@ -5,6 +5,7 @@ import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
 import { db } from '@/lib/db'
 import { tradeAccount } from '@/lib/db/schema'
+import { foundingStatus } from '@/lib/founding'
 import {
   MATCH_FEE_BANDS,
   type Band,
@@ -32,6 +33,8 @@ const feeView = (fee: Fee) => ({
   label: MATCH_FEE_BANDS[fee.band as Band]?.label ?? 'Match',
   amountPence: fee.amountPence,
   creditPence: fee.creditPence,
+  founding: fee.founding,
+  waivedPence: fee.founding ? (MATCH_FEE_BANDS[fee.band as Band]?.pence ?? 0) : 0,
   status: fee.status,
   message: fee.failureMessage,
   test: !fee.livemode,
@@ -47,10 +50,11 @@ async function tradeUser(req: Request) {
 }
 
 async function state(userId: string) {
-  const [billing, fees] = await Promise.all([getBilling(userId), listFees(userId)])
+  const [billing, fees, founding] = await Promise.all([getBilling(userId), listFees(userId), foundingStatus(userId, !stripeTestMode())])
   return {
     configured: Boolean(stripe()),
     testMode: stripeTestMode(),
+    founding,
     card: billing?.paymentMethodId ? { brand: billing.cardBrand, last4: billing.cardLast4, exp: billing.cardExp } : null,
     fees: fees.map(feeView),
     bands: Object.entries(MATCH_FEE_BANDS).map(([id, band]) => ({ id, label: band.label, amountPence: band.pence })),

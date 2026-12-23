@@ -1,5 +1,6 @@
 import 'server-only'
-import { MATCH_FEE_BANDS, type Band } from '@/lib/match-fees'
+import { foundingStatus } from '@/lib/founding'
+import { MATCH_FEE_BANDS, liveMode, type Band } from '@/lib/match-fees'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
 import { shareImage } from '@/lib/share-cards'
@@ -115,7 +116,7 @@ function calculator() {
 }
 
 export async function leadFeesPage(origin: string) {
-  const template = await loadTemplate('town')
+  const [template, founding] = await Promise.all([loadTemplate('town'), foundingStatus(null, liveMode())])
   const path = '/no-lead-fees'
   const tableRows = COMPARISON.map(([label, hobwell, perLead, membership]) => `
               <tr class="border-b border-[#DDE2D5] align-top">
@@ -141,6 +142,7 @@ export async function leadFeesPage(origin: string) {
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#263E34]">
           ${['No sign-up fee', 'No monthly fee', 'No per-lead fees', 'At most 3 quotes per job'].map(t => `<li class="flex items-center gap-2">${icon('check', 16, 'text-[#244B3D]')}${t}</li>`).join('')}
         </ul>
+        ${founding && founding.placesLeft > 0 ? `<p class="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#263E34]">${icon('award', 20, 'mt-0.5 text-[#244B3D]')}<span><span class="font-medium">Founding offer:</span> the first ${founding.places} trades pay no match fee on their first ${founding.freeJobs} jobs. <span class="whitespace-nowrap">${founding.placesLeft} of ${founding.places} places left.</span> One per business, confirmed automatically when a customer first chooses you.</span></p>` : ''}
       </section>
       ${calculator()}
 
