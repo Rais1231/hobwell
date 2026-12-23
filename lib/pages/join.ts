@@ -1,4 +1,5 @@
 import 'server-only'
+import type { FoundingStatus } from '@/lib/founding'
 import { MATCH_FEE_BANDS } from '@/lib/match-fees'
 import { escapeHtml } from '@/lib/page-template'
 import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
@@ -39,7 +40,14 @@ const TOOLS = [
   ['Work agreement', 'Plain-English terms both sides confirm, ready to print.', '/tools/builder-contract'],
 ]
 
-export function joinBody(qr: string) {
+/** The founding offer line, only while places are left (lib/founding.ts). */
+const foundingLine = (f: FoundingStatus | null, withCount: boolean) =>
+  f && f.placesLeft > 0
+    ? `Founding offer: the first ${f.places} trades pay no match fee on their first ${f.freeJobs} jobs.${withCount ? ` ${f.placesLeft} of ${f.places} places left.` : ''} One per business.`
+    : ''
+
+export function joinBody(qr: string, founding: FoundingStatus | null = null) {
+  const offer = foundingLine(founding, true)
   const steps = STEPS.map(([t, d], i) => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm text-[#FFFFFF]">${i + 1}</span><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d)}</span></li>`).join('')
   const fees = FEES.map(([label, pence]) => `<tr class="border-t border-[#DDE2D5] first:border-t-0"><td class="px-4 py-2.5 text-[15px]">${label}</td><td class="px-4 py-2.5 text-right text-[15px] tabular-nums text-[#244B3D]">${pounds(pence)}</td></tr>`).join('')
   const nots = NOTS.map(n => `<li class="flex items-start gap-3 text-[15px] leading-relaxed">${icon('x', 16, 'mt-1 text-[#929E73]')}<span>${escapeHtml(n)}</span></li>`).join('')
@@ -51,6 +59,7 @@ export function joinBody(qr: string) {
           <a href="${SIGN_UP}" class="${button}">Join free${icon('arrow-right', 16)}</a>
           <a href="/join/flyer" class="${quiet}">${icon('printer', 16)}Printable flyer</a>
         </div>
+        ${offer ? `<p class="flex max-w-2xl items-start gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#263E34]">${icon('award', 20, 'mt-0.5 text-[#244B3D]')}<span>${escapeHtml(offer)} Your place is confirmed automatically when a customer first chooses you.</span></p>` : ''}
 
         <section aria-labelledby="join-how" class="flex flex-col gap-4">
           <h2 id="join-how" class="text-lg font-normal tracking-tight">How it works</h2>
@@ -89,7 +98,8 @@ export function joinBody(qr: string) {
 }
 
 /** The printable A4 flyer: standalone, so it prints the same in every browser. */
-export function flyerHtml(qr: string, origin: string) {
+export function flyerHtml(qr: string, origin: string, founding: FoundingStatus | null = null) {
+  const offer = foundingLine(founding, false)
   const fees = FEES.map(([label, pence]) => `<tr><td>${label}</td><td>${pounds(pence)}</td></tr>`).join('')
   const steps = STEPS.map(([t, d], i) => `<div class="step"><b>${i + 1}. ${escapeHtml(t)}</b><p>${escapeHtml(d)}</p></div>`).join('')
   const nots = NOTS.map(n => `<li>${escapeHtml(n)}</li>`).join('')
@@ -111,12 +121,15 @@ export function flyerHtml(qr: string, origin: string) {
   body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
   .sheet { background: var(--paper); max-width: 210mm; margin: 0 auto; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); display: flex; flex-direction: column; }
   h1, h2, h3, .brand, .step b { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
-  .top { background: var(--green-deep); color: #EEF1DF; padding: 22px 30px 20px; display: flex; flex-direction: column; gap: 11px; }
+  .top { background: var(--green-deep); color: #EEF1DF; padding: 18px 30px 16px; display: flex; flex-direction: column; gap: 11px; }
   .brand { font-size: 20px; color: #fff; } .brand span { color: var(--sage); }
   .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #C9D1B4; }
   h1 { font-size: 30px; line-height: 1.12; color: #fff; text-wrap: balance; }
   .lede { font-size: 15px; max-width: 46ch; color: #E2E7D6; }
-  .body { padding: 18px 30px 6px; display: flex; flex-direction: column; gap: 16px; }
+  .body { padding: 14px 30px 6px; display: flex; flex-direction: column; gap: 14px; }
+  .offer { margin: 12px 30px 0; padding: 9px 16px; border-radius: 12px; background: var(--wash); border: 1px solid var(--sage); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .offer b { font-family: 'Manrope', sans-serif; font-weight: 600; color: var(--green); }
+  @media (max-width: 640px) { .offer { margin: 14px 18px 0; } }
   h2 { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
   .step { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
@@ -132,7 +145,7 @@ export function flyerHtml(qr: string, origin: string) {
   .nots li::before { content: ''; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); transform: translateY(-1px); }
   .free { margin-top: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; }
   .free div { font-size: 13px; color: var(--muted); } .free div b { display: block; color: var(--ink); font-weight: 500; font-size: 13.5px; }
-  .cta { margin: 6px 30px 18px; padding: 16px 18px; border-radius: 14px; background: var(--wash); display: flex; gap: 18px; align-items: center; }
+  .cta { margin: 6px 30px 14px; padding: 16px 18px; border-radius: 14px; background: var(--wash); display: flex; gap: 18px; align-items: center; }
   .qr { flex: 0 0 auto; width: 92px; height: 92px; background: #fff; border-radius: 8px; padding: 6px; } .qr svg { width: 100%; height: 100%; display: block; }
   .cta h3 { font-size: 18px; color: var(--green-deep); } .cta p { font-size: 13.5px; }
   .url { font-family: 'Manrope', sans-serif; font-weight: 600; color: var(--green); font-size: 15px; }
@@ -154,6 +167,7 @@ export function flyerHtml(qr: string, origin: string) {
       <h1>Win local work on your record, not your ad spend.</h1>
       <p class="lede">Homeowners send Hobwell a clear brief. Only businesses whose ID and insurance we’ve checked can quote. You pay nothing to join, nothing per lead, and nothing at all unless a customer picks you.</p>
     </header>
+    ${offer ? `<p class="offer"><b>Founding offer</b>${escapeHtml(offer.replace(/^Founding offer: the /, 'The '))}</p>` : ''}
     <div class="body">
       <section><h2>How it works</h2><div class="steps">${steps}</div></section>
       <div class="split">

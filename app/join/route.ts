@@ -1,4 +1,6 @@
 import { siteOrigin } from '@/lib/check/public-report'
+import { foundingStatus } from '@/lib/founding'
+import { liveMode } from '@/lib/match-fees'
 import { htmlResponse, loadTemplate, renderPage } from '@/lib/page-template'
 import { joinBody } from '@/lib/pages/join'
 import { qrSvg } from '@/lib/pages/record'
@@ -6,8 +8,7 @@ import { qrSvg } from '@/lib/pages/record'
 // The pitch for tradespeople, to share as a link: hobwell.co.uk/join.
 export async function GET(req: Request) {
   const origin = siteOrigin(req)
-  const qr = await qrSvg(`${origin}/business?ref=join`)
-  const template = await loadTemplate('town')
+  const [qr, template, founding] = await Promise.all([qrSvg(`${origin}/business?ref=join`), loadTemplate('town'), foundingStatus(null, liveMode())])
   const html = renderPage(
     template,
     {
@@ -15,7 +16,7 @@ export async function GET(req: Request) {
       description: 'For tradespeople in and around High Wycombe. Get your ID and insurance checked, quote on clear briefs, and pay one fixed match fee only when a customer picks you. No sign-up or monthly fees.',
       url: `${origin}/join`,
     },
-    joinBody(qr),
+    joinBody(qr, founding),
   )
   return htmlResponse(html)
 }
