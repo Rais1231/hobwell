@@ -26,7 +26,7 @@ export const QUESTIONS = {
 type QuestionKey = keyof typeof QUESTIONS
 
 export function parseFeedback(body: Record<string, unknown>) {
-  const question = typeof body.question === 'string' && body.question in QUESTIONS ? (body.question as QuestionKey) : null
+  const question = typeof body.question === 'string' && Object.hasOwn(QUESTIONS, body.question) ? (body.question as QuestionKey) : null
   if (!question) return null
   const answers = QUESTIONS[question].answers as Record<string, string>
   const answer = typeof body.answer === 'string' && Object.hasOwn(answers, body.answer) ? body.answer : null

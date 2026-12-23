@@ -1,6 +1,6 @@
 import 'server-only'
 import { createHash, randomBytes } from 'node:crypto'
-import { and, eq, or } from 'drizzle-orm'
+import { and, eq, or, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { familyHelper, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
@@ -53,17 +53,20 @@ export async function inviteHelper(owner: { id: string; name: string; email: str
   if (!looksLikeEmail(email)) return { ok: false, reason: 'bad-email' }
   if (email === normaliseEmail(owner.email)) return { ok: false, reason: 'self' }
 
-  const existing = await db.select({ id: familyHelper.id, email: familyHelper.helperEmail, status: familyHelper.status }).from(familyHelper).where(eq(familyHelper.userId, owner.id))
-  const same = existing.find(h => h.email === email)
-  if (same?.status === 'active') return { ok: false, reason: 'already-helper' }
-  if (!same && existing.length >= MAX_HELPERS) return { ok: false, reason: 'too-many' }
-
   const token = randomBytes(32).toString('base64url')
-  if (same) {
-    await db.update(familyHelper).set({ tokenHash: hash(token), createdAt: new Date() }).where(eq(familyHelper.id, same.id))
-  } else {
-    await db.insert(familyHelper).values({ userId: owner.id, helperEmail: email, tokenHash: hash(token) })
-  }
+  // One homeowner's invites run one at a time (a lock held until the transaction ends), so two sent at the same
+  // moment can't both pass the MAX_HELPERS check.
+  const refused = await db.transaction(async tx => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`family-helper:${owner.id}`}))`)
+    const existing = await tx.select({ id: familyHelper.id, email: familyHelper.helperEmail, status: familyHelper.status }).from(familyHelper).where(eq(familyHelper.userId, owner.id))
+    const same = existing.find(h => h.email === email)
+    if (same?.status === 'active') return 'already-helper' as const
+    if (!same && existing.length >= MAX_HELPERS) return 'too-many' as const
+    if (same) await tx.update(familyHelper).set({ tokenHash: hash(token), createdAt: new Date() }).where(eq(familyHelper.id, same.id))
+    else await tx.insert(familyHelper).values({ userId: owner.id, helperEmail: email, tokenHash: hash(token) })
+    return null
+  })
+  if (refused) return { ok: false, reason: refused }
   await sendEmail({ to: email, ...helperInviteEmail({ name: owner.name, email: owner.email }, link(`/account?helper=${token}#helpers`), link) })
   return { ok: true, value: null }
 }
