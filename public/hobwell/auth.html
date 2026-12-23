@@ -172,7 +172,7 @@
                 <label class="flex cursor-pointer flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 transition hover:border-[#929E73] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#929E73]">
                   <input type="radio" name="kind" value="trade" class="sr-only">
                   <span class="flex items-center gap-2 text-sm text-[#263E34]"><i data-lucide="hammer" class="h-4 w-4 text-[#244B3D]"></i>A trade business</span>
-                  <span class="text-sm leading-snug text-[#4E5B4C]">Win back jobs you’d have lost</span>
+                  <span class="text-sm leading-snug text-[#4E5B4C]">Quote on local jobs, no lead fees</span>
                 </label>
               </div>
             </fieldset>
@@ -194,6 +194,8 @@
                   <option>Plastering</option>
                   <option>Painting &amp; decorating</option>
                   <option>Tiling &amp; flooring</option>
+                  <option>Windows &amp; glazing</option>
+                  <option>Scaffolding</option>
                   <option>Gardening &amp; landscaping</option>
                   <option>Handyman</option>
                   <option>Locksmith</option>
@@ -384,6 +386,7 @@
         if (signUp && params.get('as') === 'trade') document.querySelector('input[name="kind"][value="trade"]').checked = true;
         document.querySelectorAll('input[name="kind"]').forEach(input => input.addEventListener('change', syncKind));
 
+        if (!signUp && /^\/trade(?:[/?#]|$)/.test(next)) $('auth-intro').textContent = 'Sign in to see your jobs and send quotes.';
         document.querySelectorAll('[data-signup-only]').forEach(el => { el.hidden = !signUp; });
         document.querySelectorAll('[data-signin-only]').forEach(el => { el.hidden = signUp; });
         if (signUp) {
