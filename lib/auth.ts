@@ -119,8 +119,10 @@ export const auth = betterAuth({
         ]
       : []),
   ],
+  // Long enough that a tradesperson who only opens Hobwell when a job email arrives is still signed in.
+  // Each visit renews it; a password reset signs out every device.
   session: {
-    expiresIn: 60 * 60 * 24 * 7, // 7 days
+    expiresIn: 60 * 60 * 24 * 60, // 60 days
     updateAge: 60 * 60 * 24, // 1 day
   },
   ...(process.env.NODE_ENV === 'development'

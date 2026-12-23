@@ -9,6 +9,8 @@ export const TRADES = [
   'Plastering',
   'Painting & decorating',
   'Tiling & flooring',
+  'Windows & glazing',
+  'Scaffolding',
   'Gardening & landscaping',
   'Handyman',
   'Locksmith',

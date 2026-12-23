@@ -161,7 +161,7 @@
             <label for="setup-trade" class="mb-2 block text-sm text-[#4E5B4C]">Your trade</label>
             <select id="setup-trade" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
               <option value="">Choose your trade</option>
-              <option>Plumbing</option><option>Heating &amp; boilers</option><option>Electrical</option><option>Carpentry &amp; joinery</option><option>Building</option><option>Roofing</option><option>Plastering</option><option>Painting &amp; decorating</option><option>Tiling &amp; flooring</option><option>Gardening &amp; landscaping</option><option>Handyman</option><option>Locksmith</option><option>Cleaning</option><option>Other</option>
+              <option>Plumbing</option><option>Heating &amp; boilers</option><option>Electrical</option><option>Carpentry &amp; joinery</option><option>Building</option><option>Roofing</option><option>Plastering</option><option>Painting &amp; decorating</option><option>Tiling &amp; flooring</option><option>Windows &amp; glazing</option><option>Scaffolding</option><option>Gardening &amp; landscaping</option><option>Handyman</option><option>Locksmith</option><option>Cleaning</option><option>Other</option>
             </select>
           </div>
           <p id="setup-error" role="alert" class="min-h-5 text-sm text-[#7A2E22]"></p>
@@ -2012,7 +2012,7 @@
 
         (async () => {
           const session = await (window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null));
-          if (!session) { location.replace('/sign-in?next=%2Ftrade'); return; }
+          if (!session) { location.replace('/sign-in?next=' + encodeURIComponent('/trade' + (/^#[\w-]+$/.test(location.hash) ? location.hash : ''))); return; }
           window.__hobwellUser = session.user;
           try {
             const res = await fetch('/api/trade/account', { credentials: 'same-origin', cache: 'no-store' });
