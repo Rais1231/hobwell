@@ -5,6 +5,7 @@ import { localCompanies } from '@/lib/check/local-companies'
 import { publishedGuides } from '@/lib/cms'
 import { listedIn } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
+import { localGuideFor } from '@/lib/local-guides'
 import { openTrades, type OpenTrade } from '@/lib/open-standard'
 import { NATIONAL_SERVICES } from '@/lib/national-services'
 import { pricesReady } from '@/lib/research/prices'
@@ -62,7 +63,7 @@ function localPages(records: OpenTrade[]) {
     ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8 })),
   ]
   const tradePages = TOWN_TRADES.flatMap(trade =>
-    LOCATIONS.filter(location => isIndexable(location, listedIn(records, location, trade.service).length)).map(location => ({
+    LOCATIONS.filter(location => localGuideFor(trade.slug, location.slug) || isIndexable(location, listedIn(records, location, trade.service).length)).map(location => ({
       path: `/${trade.slug}/${location.slug}`,
       priority: location.kind === 'county' ? 0.8 : 0.7,
     })),
