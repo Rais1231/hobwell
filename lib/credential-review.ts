@@ -3,6 +3,8 @@ import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { briefMatch, jobBrief, tradeAccount, tradeCredential, user } from '@/lib/db/schema'
+import { sendEmail } from '@/lib/email'
+import { tradeCheckedEmail } from '@/lib/email-templates'
 import { credentialState, retryUnmatched } from '@/lib/matching'
 
 // The Hobwell team's credential review (/admin). The route checks the caller is staff; this does the work.
@@ -104,6 +106,29 @@ export async function reviewCredential(staffUserId: string, body: Record<string,
     const [now] = await db.select({ status: tradeCredential.status }).from(tradeCredential).where(eq(tradeCredential.id, id)).limit(1)
     return { ok: false, error: now?.status === 'pending' ? 'changed' : 'not-pending', status: 409 }
   }
-  if (updated.status === 'verified') await retryUnmatched(link)
+  if (updated.status === 'verified') {
+    await retryUnmatched(link)
+    await tellTradeIfFullyChecked(updated.userId, updated.type, link)
+  }
   return { ok: true }
+}
+
+/** When this verification completes the ID and insurance checks, tells the business and points them to their badge. */
+async function tellTradeIfFullyChecked(userId: string, verifiedType: string, link: (path: string) => string) {
+  if (!(BASE_CREDENTIALS as readonly string[]).includes(verifiedType)) return
+  try {
+    const base = await db.select().from(tradeCredential).where(and(eq(tradeCredential.userId, userId), inArray(tradeCredential.type, BASE_CREDENTIALS)))
+    if (!BASE_CREDENTIALS.every(type => base.some(row => row.type === type && credentialState(row) === 'verified'))) return
+    const [who] = await db
+      .select({ name: user.name, email: user.email, businessName: tradeAccount.businessName })
+      .from(user)
+      .innerJoin(tradeAccount, eq(tradeAccount.userId, user.id))
+      .where(eq(user.id, userId))
+      .limit(1)
+    if (!who?.email) return
+    await sendEmail({ to: who.email, ...tradeCheckedEmail({ name: who.name }, { name: who.businessName }, link) })
+  } catch (error) {
+    // The decision is already saved; a missed email must not undo it or show the reviewer an error.
+    console.error('[credential-review] checked email failed', error instanceof Error ? error.message : error)
+  }
 }
