@@ -120,9 +120,10 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
   .sheet { background: var(--paper); max-width: 210mm; margin: 0 auto; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); display: flex; flex-direction: column; }
-  h1, h2, h3, .brand, .step b { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  h1, h2, h3, .step b { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  .brand { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-variation-settings: 'opsz' 14; font-weight: 650; letter-spacing: -0.035em; }
   .top { background: var(--green-deep); color: #EEF1DF; padding: 18px 30px 16px; display: flex; flex-direction: column; gap: 11px; }
-  .brand { font-size: 20px; color: #fff; } .brand span { color: var(--sage); }
+  .brand { font-size: 20px; color: #fff; } .brand span { color: #E9A23B; }
   .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #C9D1B4; }
   h1 { font-size: 30px; line-height: 1.12; color: #fff; text-wrap: balance; }
   .lede { font-size: 15px; max-width: 46ch; color: #E2E7D6; }
