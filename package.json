@@ -8,7 +8,7 @@
     "dev": "next dev",
     "build": "npm run hobwell:assets && next build",
     "start": "next start",
-    "hobwell:assets": "node scripts/build-hobwell-assets.mjs && tailwindcss -c tailwind.hobwell.config.cjs -o public/hobwell/vendor/hobwell.css --minify"
+    "hobwell:assets": "node scripts/build-hobwell-assets.mjs && tailwindcss -c tailwind.hobwell.config.cjs -o public/hobwell/vendor/hobwell.css --minify && node scripts/stamp-hobwell-assets.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

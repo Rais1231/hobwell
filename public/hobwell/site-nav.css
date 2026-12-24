@@ -87,16 +87,14 @@ header nav[aria-label="Main navigation"] > a:focus-visible::after { transform: s
 @keyframes hobwell-menu-out { to { opacity: 0; transform: translateY(-6px) scale(0.98); } }
 @keyframes hobwell-menu-item-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* Page-to-page transitions: the header stays put while the page underneath swaps quickly and lifts into place. */
-@view-transition { navigation: auto; }
+/* The banner and header are carried across page changes as they are, so they never fade or flicker. Only the page
+   below them changes (the root rules at the top of this file). Don't fade the old page out here: while both pages
+   are part see-through, the blank canvas shows between them as a white flash. */
 body > header { view-transition-name: site-header; }
 body > [data-site-banner] { view-transition-name: site-banner; }
-::view-transition-old(root) { animation: 110ms ease-out both hobwell-page-out; }
-::view-transition-new(root) { animation: 260ms cubic-bezier(.22,1,.36,1) 40ms both hobwell-page-in; }
-::view-transition-group(site-header),
-::view-transition-group(site-banner) { animation-duration: 160ms; }
-@keyframes hobwell-page-out { to { opacity: 0; transform: translateY(-4px); } }
-@keyframes hobwell-page-in { from { opacity: 0; transform: translateY(10px); } }
+::view-transition-old(site-header), ::view-transition-old(site-banner) { animation: none; opacity: 0; }
+::view-transition-new(site-header), ::view-transition-new(site-banner) { animation: none; }
+::view-transition-group(site-header), ::view-transition-group(site-banner) { animation-duration: 0s; }
 
 /* A slim line along the top the moment a link is clicked. */
 #nav-progress { position: fixed; top: 0; left: 0; z-index: 60; height: 2px; width: 100%; background: #929E73; transform-origin: left; animation: hobwell-nav-progress 900ms cubic-bezier(.22,1,.36,1) both; pointer-events: none; }
@@ -115,13 +113,6 @@ body > [data-site-banner] { view-transition-name: site-banner; }
 [class~="bg-[#244B3D]"]:is([class~="rounded-2xl"], [class~="rounded-3xl"]) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
-}
-
-/* Sections below the first screen rise gently into place the first time they're seen, then stay put.
-   site-nav.js marks them; without the script, or with reduced motion, the page simply shows as it is. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  main section.hb-reveal { transition: opacity 600ms cubic-bezier(.22,1,.36,1), translate 600ms cubic-bezier(.22,1,.36,1); }
-  main section.hb-reveal.hb-waiting { opacity: 0; translate: 0 24px; }
 }
 
 /* Photos drift slightly inside their frames as the page scrolls. */

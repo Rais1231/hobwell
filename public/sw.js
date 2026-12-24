@@ -4,7 +4,7 @@
 // offline page. What it never keeps: pages themselves, anything from /api, private links (/q/, /n/), badges and
 // sign-in pages. So no one's jobs, customers or account details are ever stored by it, and pages are always fresh.
 
-const VERSION = 'hobwell-v12'
+const VERSION = 'hobwell-v13'
 const OFFLINE = '/hobwell/offline.html'
 const PRECACHE = [
   OFFLINE,
@@ -28,6 +28,9 @@ self.addEventListener('activate', event => {
     caches
       .keys()
       .then(keys => Promise.all(keys.filter(key => key !== VERSION).map(key => caches.delete(key))))
+      // Navigation preload starts fetching a page while this worker is still waking up, so page changes don't
+      // wait for it first.
+      .then(() => self.registration.navigationPreload?.enable())
       .then(() => self.clients.claim()),
   )
 })
@@ -48,7 +51,11 @@ self.addEventListener('fetch', event => {
 
   // Pages: always from the network. Only when there's no connection at all, show the offline page.
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match(OFFLINE)))
+    event.respondWith(
+      Promise.resolve(event.preloadResponse)
+        .then(preloaded => preloaded || fetch(request))
+        .catch(() => caches.match(OFFLINE)),
+    )
     return
   }
 
