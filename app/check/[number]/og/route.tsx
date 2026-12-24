@@ -9,6 +9,7 @@ const SIZE = { width: 1200, height: 630 }
 const TONE: Record<Band, { bg: string; fg: string }> = {
   clear: { bg: '#244B3D', fg: '#FFFFFF' },
   ask: { bg: '#FAF0DF', fg: '#5C4A2E' },
+  new: { bg: '#F0F3E9', fg: '#263E34' },
   serious: { bg: '#7A2E22', fg: '#FFFFFF' },
 }
 
