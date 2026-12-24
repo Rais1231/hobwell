@@ -399,3 +399,19 @@
   script.textContent = JSON.stringify(rules);
   document.head.append(script);
 })();
+
+// Which ad or tagged link started this visit, so a trade sign-up can be credited to it (lib/signup-source.ts).
+// Only the ad tags from the address are kept, in this tab only: they're gone when it closes. The first ones win, so
+// browsing on from the landing page doesn't lose them.
+(() => {
+  const KEY = 'hobwell:source';
+  const params = new URLSearchParams(location.search);
+  const pick = name => (params.get(name) || '').trim().slice(0, 60);
+  const tags = { source: pick('utm_source'), medium: pick('utm_medium'), campaign: pick('utm_campaign'), content: pick('utm_content') };
+  if (!tags.source && params.has('fbclid')) tags.source = 'facebook';
+  if (!tags.source && params.has('gclid')) tags.source = 'google';
+  try {
+    if (tags.source && !sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, JSON.stringify({ ...tags, landing: location.pathname.slice(0, 80) }));
+  } catch {}
+  window.hobwellSource = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; } };
+})();

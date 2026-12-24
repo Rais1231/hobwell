@@ -770,7 +770,7 @@ export function staffQuoteFeedbackEmail(feedback: { fired: string[]; note: strin
 }
 
 /** To the Hobwell team, the moment a new business account is created, so its checks can start while it's keen. */
-export function staffSignupEmail(signup: { businessName: string; trade: string; email: string }, link: (path: string) => string): RenderedEmail {
+export function staffSignupEmail(signup: { businessName: string; trade: string; email: string; cameFrom?: string }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `New business: ${signup.businessName} (${signup.trade})`,
     preheader: `${signup.businessName} just signed up on Hobwell.`,
@@ -779,6 +779,7 @@ export function staffSignupEmail(signup: { businessName: string; trade: string; 
     greeting: 'Hello,',
     blocks: [
       { type: 'p', text: `${signup.businessName} · ${signup.trade} · account ${signup.email}` },
+      ...(signup.cameFrom ? [{ type: 'p' as const, text: `Came from: ${signup.cameFrom}` }] : []),
       { type: 'p', text: 'They add their company number, areas, ID and insurance next. Checking them quickly, while they’re keen, is the best way to keep them.' },
       { type: 'link-line', text: 'Review checks waiting:', label: 'hobwell.co.uk/admin', href: link('/admin') },
     ],
