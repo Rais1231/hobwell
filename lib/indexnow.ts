@@ -33,3 +33,21 @@ export async function pingIndexNow(paths: (string | null | undefined)[]) {
     return false
   }
 }
+
+/**
+ * Mondays: sends every page in the sitemap, so pages added or changed by the week's deploys reach Bing (and ChatGPT
+ * search, Copilot and DuckDuckGo, which use it) without waiting to be found. Production only, like pingIndexNow.
+ */
+export async function resubmitSitemap(now = new Date()) {
+  if (now.getUTCDay() !== 1 || process.env.VERCEL_ENV !== 'production') return null
+  const { default: sitemap } = await import('@/app/sitemap')
+  const paths = (await sitemap()).map(entry => {
+    try {
+      const url = new URL(entry.url)
+      return url.hostname === HOST ? url.pathname : null
+    } catch {
+      return null
+    }
+  })
+  return (await pingIndexNow(paths)) ? paths.filter(Boolean).length : 0
+}

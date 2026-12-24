@@ -5,6 +5,8 @@ import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { sendDateReminders } from '@/lib/date-reminders'
 import { deleteOldReports, sendDoorstepAlerts } from '@/lib/doorstep'
 import { sendGrowthAdvice } from '@/lib/growth-advisor'
+import { resubmitSitemap } from '@/lib/indexnow'
+import { sendNewTradesReport } from '@/lib/new-trades'
 import { sendSearchReport } from '@/lib/search-console'
 import { checkCompanies } from '@/lib/company-watch'
 import { deleteOldMedia } from '@/lib/job-media'
@@ -52,6 +54,16 @@ export async function GET(req: Request) {
     console.warn('[cron] growth advice failed:', error instanceof Error ? error.message : error)
     return null
   })
+  // Mondays: trade companies registered near Hobwell's towns in the past week, for the team to invite (lib/new-trades.ts).
+  const newTrades = await sendNewTradesReport(link).catch(error => {
+    console.warn('[cron] new trades report failed:', error instanceof Error ? error.message : error)
+    return null
+  })
+  // Mondays: every sitemap page to IndexNow, so the week's new pages reach Bing quickly (lib/indexnow.ts).
+  const sitemapSubmitted = await resubmitSitemap().catch(error => {
+    console.warn('[cron] sitemap resubmit failed:', error instanceof Error ? error.message : error)
+    return null
+  })
   // Mondays: doorstep warnings to people who asked for their area; daily: reports older than 90 days go (lib/doorstep.ts).
   const doorstepAlerts = await sendDoorstepAlerts(link).catch(error => {
     console.warn('[cron] doorstep alerts failed:', error instanceof Error ? error.message : error)
@@ -71,5 +83,5 @@ export async function GET(req: Request) {
     console.warn('[cron] demand recheck failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
 }
