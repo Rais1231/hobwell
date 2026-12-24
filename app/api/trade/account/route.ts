@@ -12,6 +12,7 @@ import { tradeAccount } from '@/lib/db/schema'
 import { siteOrigin } from '@/lib/check/public-report'
 import { openTradeById, publicIdFor } from '@/lib/open-standard'
 import { limited } from '@/lib/rate-limit'
+import { parseSignupSource } from '@/lib/signup-source'
 import { TRADES } from '@/lib/trades'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
@@ -61,7 +62,9 @@ export async function POST(req: Request) {
   if (businessName.length < 2 || businessName.length > 100) return json({ error: 'bad-business-name' }, 400)
   if (!(TRADES as readonly string[]).includes(trade)) return json({ error: 'bad-trade' }, 400)
 
-  const created = await db.insert(tradeAccount).values({ userId, businessName, trade }).onConflictDoNothing().returning({ userId: tradeAccount.userId })
+  // The ad that brought this visit, if any. Saved only with a new account, so it can't be changed afterwards.
+  const signupSource = parseSignupSource(body?.source)
+  const created = await db.insert(tradeAccount).values({ userId, businessName, trade, signupSource }).onConflictDoNothing().returning({ userId: tradeAccount.userId })
   const [row] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
   // Only a genuinely new trade account counts as a registration, so repeating this call can't inflate it.
   const eventId = body?.conversionId

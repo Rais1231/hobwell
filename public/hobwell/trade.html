@@ -35,7 +35,7 @@
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=58c2a121"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=d6afb6da"></script>
-    <script src="/hobwell/site-nav.js?v=f328a270" defer></script>
+    <script src="/hobwell/site-nav.js?v=37409c4a" defer></script>
     <script src="/hobwell/quote-rules.js?v=6e8b87ba" defer></script>
     <script src="/hobwell/clear-quote.js?v=2bd8790a" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
@@ -2000,7 +2000,7 @@
           button.disabled = true;
           try {
             const conversionId = 'reg-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
-            const res = await fetch('/api/trade/account', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ businessName, tradeType, conversionId }) });
+            const res = await fetch('/api/trade/account', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ businessName, tradeType, conversionId, source: window.hobwellSource?.() ?? null }) });
             if (!res.ok) throw new Error('setup failed');
             window.hobwellConversion?.('CompleteRegistration', { content_name: 'Trade account' }, { id: conversionId });
             show(await res.json(), window.__hobwellUser || {});

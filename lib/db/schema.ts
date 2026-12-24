@@ -138,6 +138,8 @@ export const tradeAccount = pgTable('trade_account', {
   openDirectory: boolean('open_directory').notNull().default(false),
   /** The readable /p/<slug> address, fixed the first time it's given out so printed links keep working. */
   profileSlug: text('profile_slug').unique(),
+  /** The ad or tagged link that brought the visit this business signed up in (lib/signup-source.ts). Set once, at sign-up. */
+  signupSource: jsonb('signup_source').$type<{ source: string; medium?: string; campaign?: string; content?: string; landing?: string }>(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })

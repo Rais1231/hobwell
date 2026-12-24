@@ -6,6 +6,7 @@ import { db } from '@/lib/db'
 import { jobAlert, jobBrief, tradeAccount, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { jobAlertConfirmEmail, jobAlertEmail, staffDemandEmail, staffSignupEmail } from '@/lib/email-templates'
+import { describeSource } from '@/lib/signup-source'
 
 // Real demand recruits supply, without cold outreach: staff see where jobs are waiting, the public page shows the
 // same counts, and tradespeople who asked for alerts hear about new ones. Only a service and a postcode district
@@ -167,13 +168,13 @@ export async function notifyStaffSignup(userId: string, link: (path: string) => 
     const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
     if (!staff.length) return
     const [row] = await db
-      .select({ businessName: tradeAccount.businessName, trade: tradeAccount.trade, email: user.email })
+      .select({ businessName: tradeAccount.businessName, trade: tradeAccount.trade, email: user.email, signupSource: tradeAccount.signupSource })
       .from(tradeAccount)
       .innerJoin(user, eq(user.id, tradeAccount.userId))
       .where(eq(tradeAccount.userId, userId))
       .limit(1)
     if (!row) return
-    const email = staffSignupEmail(row, link)
+    const email = staffSignupEmail({ ...row, cameFrom: describeSource(row.signupSource) }, link)
     await Promise.all(staff.map(to => sendEmail({ to, ...email })))
   } catch (error) {
     console.warn('[recruitment] sign-up alert not sent:', error instanceof Error ? error.message : error)
