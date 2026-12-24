@@ -7,6 +7,7 @@ import { CREDENTIALS } from '@/lib/credentials'
 import { warningsFor, type Warning } from '@/lib/doorstep'
 import { activityOrEmpty, allListed, listedIn, type LocalActivity } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, REGION_PRICE_NOTE, coverageLine, covers, isIndexable, locationBySlug, type Location } from '@/lib/locations'
+import { localGuideFor, type LocalGuide } from '@/lib/local-guides'
 import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services'
 import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
@@ -603,7 +604,29 @@ async function localCompaniesSection(location: Location, trade: TownTrade) {
       </section>`
 }
 
+function localGuideSection(guide: LocalGuide | null) {
+  if (!guide) return ''
+  const sections = guide.sections
+    .map(
+      s => `
+          <section class="border-t border-[#DDE2D5] pt-6">
+            <h3 class="text-lg font-normal tracking-tight">${escapeHtml(s.heading)}</h3>
+            ${s.paragraphs.map(p => `<p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(p)}</p>`).join('')}
+            ${s.points?.length ? `<ul class="mt-3 flex flex-col gap-2">${s.points.map(p => `<li class="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#263E34]">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span>${escapeHtml(p)}</span></li>`).join('')}</ul>` : ''}
+            ${s.links?.length ? `<p class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">${s.links.map(l => `<a href="${escapeHtml(l.href)}" class="${link}">${escapeHtml(l.label)}</a>`).join('')}</p>` : ''}
+          </section>`,
+    )
+    .join('')
+  return `
+      <section aria-labelledby="guide-title" class="border-t border-[#DDE2D5] py-10">
+        <h2 id="guide-title" class="text-xl font-normal tracking-tight">${escapeHtml(guide.heading)}</h2>
+        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(guide.intro)}</p>
+        <div class="mt-6 flex max-w-3xl flex-col gap-6">${sections}</div>
+      </section>`
+}
+
 export async function tradeLocationPage(location: Location, trade: TownTrade, origin: string) {
+  const guide = localGuideFor(trade.slug, location.slug)
   const [template, all, activity, demand, companiesSection, commonJobs] = await Promise.all([
     loadTemplate('town'),
     allListed(),
@@ -638,6 +661,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         ? `On Hobwell, the middle half of ${trade.singular} quotes in ${location.name} over the last 12 months ran from £${quotes.low} to £${quotes.high}, with a typical quote of £${quotes.median}, across ${quotes.count} quotes. Common single-visit jobs nationally run from £${Math.min(...prices.map(p => p.low))} to £${Math.max(...prices.map(p => p.high))}.`
         : `For common single-visit jobs, typical UK prices run from £${Math.min(...prices.map(p => p.low))} to £${Math.max(...prices.map(p => p.high))} with standard parts. ${REGION_PRICE_NOTE[location.region]} Evening, weekend and emergency visits usually cost more.`,
     ],
+    ...(guide?.faqs ?? []),
     ...localFaqs(location, trade),
     ...(EMERGENCY[trade.slug]
       ? [[`What should I do in a ${trade.singular} emergency in ${location.name}?`, `${EMERGENCY[trade.slug].first[0]} ${EMERGENCY[trade.slug].when} Out-of-hours call-outs usually cost more, so ask for the call-out fee, hourly rate and any minimum charge before anyone comes.`]]
@@ -686,6 +710,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         </table>
         ${commonJobs}
       </section>
+      ${localGuideSection(guide)}
 
       <section aria-labelledby="listed-title" class="border-t border-[#DDE2D5] py-10">
         <h2 id="listed-title" class="text-xl font-normal tracking-tight">${escapeHtml(trade.plural)} with a public Hobwell record</h2>
@@ -713,9 +738,10 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
     template,
     {
       title: `${trade.plural} in ${location.name}: checked local quotes — Hobwell`,
-      description: `Find checked ${tradeName} in ${location.name}. ${trade.intro} Typical prices, what we check, and up to three local quotes with no booking fees.`,
+      description: guide?.description ?? `Find checked ${tradeName} in ${location.name}. ${trade.intro} Typical prices, what we check, and up to three local quotes with no booking fees.`,
       url: `${origin}${path}`,
-      noindex: !isIndexable(location, listed.length),
+      // A hand-written local guide is enough content of its own to index before any business is listed.
+      noindex: !guide && !isIndexable(location, listed.length),
       image: shareImage(origin, 'trade', trade.slug, location.slug),
       jsonLd: [
         breadcrumbLd(origin, crumbs.map(c => ({ name: c.name, path: c.path }))),
