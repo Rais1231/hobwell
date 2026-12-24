@@ -650,6 +650,24 @@ export function staffDemandEmail(demand: { service: string; outward: string; cou
   })
 }
 
+export function staffNewTradesEmail(companies: { number: string; name: string; trade: string; town: string; district: string; registered: string }[], link: (path: string) => string): RenderedEmail {
+  const towns = [...new Set(companies.map(c => c.town))]
+  return layout({
+    subject: `${plural(companies.length, 'new trade company', 'new trade companies')} near you this week`,
+    preheader: towns.slice(0, 4).join(', '),
+    eyebrow: 'For the Hobwell team',
+    heading: 'Just started, and looking for customers.',
+    greeting: 'Morning,',
+    blocks: [
+      { type: 'p', text: 'These trade companies were registered on Companies House in the past week, in the areas Hobwell covers. A brand-new business has no customers or reviews yet, so it’s the likeliest to say yes. Each already has a Hobwell page: send it to them and invite them to claim it, so customers can see their ID and insurance are checked.' },
+      { type: 'list', items: companies.slice(0, 60).map(c => ({ title: `${c.name} · ${c.town} (${c.district})`, text: `${c.trade}. Registered ${reminderDay(c.registered)}.`, href: link(`/check/${c.number}`), cta: 'Their Hobwell page' })) },
+      ...(companies.length > 60 ? [{ type: 'p' as const, text: `And ${companies.length - 60} more. The full list is on Companies House’s advanced search.` }] : []),
+    ],
+    reason: 'You’re getting this because your address is in HOBWELL_STAFF_EMAILS.',
+    siteUrl: link('/'),
+  })
+}
+
 const reminderDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 // Where each reminder sends people to book. EPC assessors aren't a Hobwell service, so that goes to the official register.
 const REMINDER_ACTION: Record<string, { label: string; path?: string; href?: string }> = {
