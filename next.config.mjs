@@ -186,6 +186,13 @@ const nextConfig = {
       // The installable app: phones must always re-check these, or an old service worker could linger.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'text/javascript; charset=utf-8' }] },
       { source: '/manifest.webmanifest', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'application/manifest+json' }] },
+      // Without these, every page change made the browser re-ask for each style, script, font and photo before it
+      // could draw the page. Photos are kept a day and refreshed in the background.
+      { source: '/hobwell/:dir(img|icons)/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      { source: '/hobwell/vendor/fonts/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      // Styles and scripts are linked with a fingerprint of their contents (scripts/stamp-hobwell-assets.mjs), so a
+      // changed file always has a new address and the old one can be kept for good. Keep this rule last so it wins.
+      { source: '/hobwell/:path*', has: [{ type: 'query', key: 'v' }], headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ]
   },
 }
