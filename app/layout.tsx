@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   description: 'Find the right people for the job. Hobwell shows how local tradespeople work, from clear quotes to putting things right.',
   icons: {
     icon: [
-      { url: '/favicon.ico?v=2', sizes: '48x48' },
-      { url: '/hobwell/favicon.svg?v=2', type: 'image/svg+xml' },
-      { url: '/hobwell/icons/favicon-96.png?v=2', type: 'image/png', sizes: '96x96' },
-      { url: '/hobwell/icons/favicon-192.png?v=2', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.ico?v=3', sizes: '48x48' },
+      { url: '/hobwell/favicon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/hobwell/icons/favicon-96.png?v=3', type: 'image/png', sizes: '96x96' },
+      { url: '/hobwell/icons/favicon-192.png?v=3', type: 'image/png', sizes: '192x192' },
     ],
-    apple: '/hobwell/apple-touch-icon.png?v=2',
+    apple: '/hobwell/apple-touch-icon.png?v=3',
   },
 }
 
