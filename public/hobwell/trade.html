@@ -1331,6 +1331,8 @@
           showInstall();
           setUpNotify();
           renderAll();
+          // Email links point at a section (#jobs, #record); it only exists to scroll to once the dashboard is shown.
+          if (/^#[\w-]+$/.test(location.hash)) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
           renderRecord(account);
           loadBilling();
           loadProfile().then(loadJobs);
@@ -2012,7 +2014,7 @@
 
         (async () => {
           const session = await (window.hobwellSession || fetch('/api/auth/get-session', { credentials: 'same-origin', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => (d && d.user ? d : null)).catch(() => null));
-          if (!session) { location.replace('/sign-in?next=%2Ftrade'); return; }
+          if (!session) { location.replace('/sign-in?next=' + encodeURIComponent('/trade' + (/^#[\w-]+$/.test(location.hash) ? location.hash : ''))); return; }
           window.__hobwellUser = session.user;
           try {
             const res = await fetch('/api/trade/account', { credentials: 'same-origin', cache: 'no-store' });

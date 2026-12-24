@@ -375,6 +375,25 @@ export function chosenTradeEmail(
   })
 }
 
+/** To the tradesperson, once their ID and insurance are both verified: they now receive jobs, and here's their badge. */
+export function tradeCheckedEmail(person: { name: string }, business: { name: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'You’re checked on Hobwell',
+    preheader: 'Your ID and insurance are verified. Here’s your badge for your website and van.',
+    eyebrow: 'Checks complete',
+    heading: 'You’re checked.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `We’ve verified your ID and insurance, so ${business.name} can now receive local jobs that match your trade and postcodes. We’ll email you as soon as one comes in.` },
+      { type: 'p', text: 'Now show customers you’re checked. Turn on your public record in your dashboard and you’ll get a “Checked on Hobwell” badge to paste into your website, plus a QR code for your van, invoices and cards. It links to your record, which shows your checks but never your phone, email or address.' },
+      { type: 'button', label: 'Get your badge', href: link('/trade#record') },
+      { type: 'note', text: 'It takes two minutes. If whoever looks after your website isn’t sure what to do, forward them this email: they just paste the code from your dashboard where they want the badge to appear.' },
+    ],
+    reason: 'You’re getting this because your checks on Hobwell were completed.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the tradesperson: their bank wants them to approve a match fee before the customer's details can be shared. */
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
