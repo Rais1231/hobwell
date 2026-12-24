@@ -2,7 +2,7 @@
 
 export type RenderedEmail = { subject: string; html: string; text: string }
 
-// The hob identity: hob green, cap green, marigold and warm cream (see the logo in public/hobwell/favicon.svg).
+// The Hobwell palette: Hobwell green, deep green, marigold and warm cream (the logo is the "hobwell." wordmark).
 const C = {
   ink: '#1E4A3E',
   muted: '#5C6B65',

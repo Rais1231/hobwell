@@ -1,6 +1,6 @@
 import 'server-only'
 import { getProfile } from '@/lib/check/companies-house'
-import { HOB_OK_SVG, HOB_OK_VIEWBOX } from '@/lib/hob-mark'
+import { CHECK_MARK_SVG, CHECK_MARK_VIEWBOX } from '@/lib/hob-mark'
 import type { OpenTrade } from '@/lib/open-standard'
 import { workRecords } from '@/lib/signoffs'
 
@@ -53,10 +53,10 @@ const clip = (value: string, max: number) => (value.length > max ? `${value.slic
 
 export const BADGE_SIZE = { width: 360, height: 104 }
 
-// Text starts to the right of the hob's disc.
+// Text starts to the right of the check mark's disc.
 const TEXT_X = 100
 
-/** Long business names step down a size so they fit beside the hob instead of being cut short. */
+/** Long business names step down a size so they fit beside the check mark instead of being cut short. */
 export const nameSize = (name: string) => (name.length > 26 ? 14 : name.length > 21 ? 15.5 : 17)
 
 /** Plain SVG, so it works on any website. Fixed size, so embeds never jump about as the facts change. */
@@ -83,7 +83,7 @@ export function badgeSvg(f: BadgeFacts) {
   <title>${xml(f.label)}</title>
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="#FFF9EE" stroke="#EADFC6"/>
   <circle cx="50" cy="52" r="38" fill="#FBF1DE"/>
-  <svg x="16" y="15" width="68" height="70" viewBox="${HOB_OK_VIEWBOX}" aria-hidden="true">${HOB_OK_SVG}</svg>
+  <svg x="22" y="24" width="56" height="56" viewBox="${CHECK_MARK_VIEWBOX}" aria-hidden="true">${CHECK_MARK_SVG}</svg>
   ${lines}
 </svg>`
 }
