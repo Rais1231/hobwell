@@ -23,6 +23,13 @@ const STEPS = [
   ['Pay only if picked', 'One fixed match fee when a customer chooses your quote. Lose the job, pay nothing.'],
 ]
 
+// What a sole trader needs to get checked: the same as a company, minus the company number.
+const SOLE_CHECKS = [
+  'Photo ID',
+  'Public liability insurance certificate',
+  'Gas Safe, NICEIC/NAPIT, OFTEC or HETAS, if your work needs it',
+]
+
 const NOTS = [
   'No sign-up fee or monthly subscription',
   'No paying for leads that go nowhere',
@@ -64,6 +71,14 @@ export function joinBody(qr: string, founding: FoundingStatus | null = null) {
         <section aria-labelledby="join-how" class="flex flex-col gap-4">
           <h2 id="join-how" class="text-lg font-normal tracking-tight">How it works</h2>
           <ol class="grid gap-3 sm:grid-cols-3">${steps}</ol>
+        </section>
+
+        <section aria-labelledby="join-sole" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:flex-row sm:items-start sm:gap-8 sm:p-8">
+          <div class="flex max-w-xl flex-col gap-3">
+            <h2 id="join-sole" class="text-lg font-normal tracking-tight">Sole trader? You’re just as welcome.</h2>
+            <p class="text-[15px] leading-relaxed text-[#4E5B4C]">You don’t need a limited company or a company number. We check the same things for everyone, and once you’re checked, your Hobwell record shows customers exactly what we verified and when. Being a sole trader is never a mark against you.</p>
+          </div>
+          <ul class="flex flex-col gap-2.5 sm:min-w-64">${SOLE_CHECKS.map(c => `<li class="flex items-start gap-3 text-[15px] leading-relaxed">${icon('circle-check', 16, 'mt-1 shrink-0 text-[#244B3D]')}<span>${escapeHtml(c)}</span></li>`).join('')}</ul>
         </section>
 
         <div class="grid gap-6 lg:grid-cols-2">
@@ -179,7 +194,7 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
     </div>
     <section class="cta">
       <div class="qr" aria-hidden="true">${qr}</div>
-      <div><h3>Join free today</h3><p>Have your photo ID and insurance certificate to hand.</p><p class="url">hobwell.co.uk/join</p></div>
+      <div><h3>Join free today</h3><p>Have your photo ID and insurance certificate to hand. Sole traders welcome: no company number needed.</p><p class="url">hobwell.co.uk/join</p></div>
     </section>
     <footer class="foot"><span>Questions? hello@hobwell.co.uk</span><span>Hobwell · Checked local tradespeople · hobwell.co.uk</span></footer>
   </main>

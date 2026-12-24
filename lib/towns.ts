@@ -12,7 +12,9 @@ export type Town = {
   nearby: readonly string[]
   /**
    * Whether this town's local companies join the curated set of /check pages search engines index (and the
-   * sitemap). Only High Wycombe: new town pages must not grow that set, which is capped deliberately.
+   * sitemap). High Wycombe, then Marlow, Beaconsfield and Amersham (December 2026, about 1,200 more pages).
+   * Grow it one step at a time: add the next town (Aylesbury, about 1,250) only once Search Console shows the
+   * last step's pages being indexed and found. A new town page must not join automatically.
    */
   curatedCompanies?: boolean
 }
@@ -39,6 +41,7 @@ export const TOWNS: readonly Town[] = [
     county: 'Buckinghamshire',
     districts: [{ code: 'SL7', places: 'Marlow, Marlow Bottom, Bisham, Little Marlow' }],
     nearby: ['high-wycombe', 'maidenhead', 'beaconsfield', 'slough', 'reading', 'amersham', 'aylesbury', 'oxford'],
+    curatedCompanies: true,
   },
   {
     slug: 'beaconsfield',
@@ -46,6 +49,7 @@ export const TOWNS: readonly Town[] = [
     county: 'Buckinghamshire',
     districts: [{ code: 'HP9', places: 'Beaconsfield, Seer Green, Jordans, Penn' }],
     nearby: ['high-wycombe', 'amersham', 'slough', 'marlow', 'maidenhead', 'aylesbury', 'reading', 'oxford'],
+    curatedCompanies: true,
   },
   {
     slug: 'amersham',
@@ -56,6 +60,7 @@ export const TOWNS: readonly Town[] = [
       { code: 'HP7', places: 'Old Amersham, Little Chalfont, Coleshill' },
     ],
     nearby: ['beaconsfield', 'high-wycombe', 'aylesbury', 'marlow', 'slough', 'maidenhead', 'reading', 'oxford'],
+    curatedCompanies: true,
   },
   {
     slug: 'maidenhead',

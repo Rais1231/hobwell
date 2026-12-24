@@ -4,7 +4,7 @@ import { STATUS_LABEL } from './labels'
 import type { FoodRating, PaymentReport } from './sources'
 
 export type Severity = 'serious' | 'ask' | 'good'
-export type Band = 'serious' | 'ask' | 'clear'
+export type Band = 'serious' | 'ask' | 'new' | 'clear'
 
 export type Signal = { id: string; severity: Severity; title: string; why: string; source: { label: string; href: string } }
 
@@ -16,6 +16,12 @@ export const BAND: Record<Band, { label: string; summary: string }> = {
   ask: {
     label: 'Ask questions first',
     summary: 'Nothing here proves a problem, but there are things a well-run business should be able to explain in a sentence.',
+  },
+  // A company under a year old with nothing else to ask about. "Ask questions first" read as a judgement of a
+  // business whose only "problem" is being new, so it gets its own neutral reading.
+  new: {
+    label: 'New business: too early to tell',
+    summary: 'Set up less than a year ago, so there’s no filing history yet, and nothing on the record suggests a problem. As with any new business, ask to see previous work and don’t pay the full price upfront.',
   },
   clear: {
     label: 'In good standing',
@@ -138,7 +144,8 @@ export function assess(input: CheckInput): { band: Band; signals: Signal[] } {
   const active = !p.company_status || p.company_status === 'active'
   const kept = active ? s : s.filter(x => x.severity !== 'good')
 
-  const band: Band = kept.some(x => x.severity === 'serious') ? 'serious' : kept.some(x => x.severity === 'ask') ? 'ask' : 'clear'
+  const asks = kept.filter(x => x.severity === 'ask')
+  const band: Band = kept.some(x => x.severity === 'serious') ? 'serious' : asks.length && asks.every(x => x.id === 'new') ? 'new' : asks.length ? 'ask' : 'clear'
   const order: Record<Severity, number> = { serious: 0, ask: 1, good: 2 }
   return { band, signals: kept.sort((a, b) => order[a.severity] - order[b.severity]) }
 }
