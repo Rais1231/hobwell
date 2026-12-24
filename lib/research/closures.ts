@@ -50,12 +50,25 @@ export async function inBatches<T>(jobs: (() => Promise<T>)[], size = 4) {
   return out
 }
 
-/** The report for 1 January this year to today. Cached for a day; throws if Companies House can't be read. */
+/** The months at the start of a year that still report the whole of the year before. */
+const FULL_YEAR_UNTIL_MONTH = 3
+
+/**
+ * The period the report covers: 1 January this year to today, except from January to March, when it covers the whole
+ * of last year. Otherwise the figures would reset to almost nothing on 1 January, just when "the year in figures" is
+ * most quoted.
+ */
+export function reportPeriod(now = new Date()) {
+  const year = now.getUTCFullYear()
+  if (now.getUTCMonth() < FULL_YEAR_UNTIL_MONTH) return { from: `${year - 1}-01-01`, to: `${year - 1}-12-31` }
+  return { from: `${year}-01-01`, to: now.toISOString().slice(0, 10) }
+}
+
+/** The report for the current period (see reportPeriod). Cached for a day; throws if Companies House can't be read. */
 export async function closuresReport(): Promise<ClosuresReport> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.report
   const now = new Date()
-  const from = `${now.getUTCFullYear()}-01-01`
-  const to = now.toISOString().slice(0, 10)
+  const { from, to } = reportPeriod(now)
 
   const perTown = await inBatches(
     TOWNS.map(town => async () => {

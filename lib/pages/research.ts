@@ -95,7 +95,7 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
     `<thead><tr class="border-b border-[#DDE2D5] text-sm text-[#4E5B4C]"><th scope="col" class="${th}">${first}</th><th scope="col" class="${th} text-right">Still trading</th><th scope="col" class="${th} text-right">New</th><th scope="col" class="${th} text-right">Dissolved</th><th scope="col" class="${th} text-right">Insolvency</th><th scope="col" class="${th}">Dissolved per 100 trading</th></tr></thead>`
 
   const body = `
-        ${header(`Hobwell research · Companies House data · ${year}`, `Building trade company closures in ${counties}, ${year}`, `How many building-trade limited companies opened, closed and went into insolvency this year in ${r.towns.length} towns, from the public Companies House register. Updated daily.`)}
+        ${header(`Hobwell research · Companies House data · ${year}`, `Building trade company closures in ${counties}, ${year}`, `How many building-trade limited companies opened, closed and went into insolvency in ${year} in ${r.towns.length} towns, from the public Companies House register. Updated daily.`)}
 
         <section aria-label="Key figures" class="flex flex-col gap-6">
           <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#DDE2D5] lg:grid-cols-4">
@@ -113,7 +113,7 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
               <tbody>${townRows}</tbody>
             </table>
           </div>
-          <p class="text-sm text-[#4E5B4C]">Highest closure rate first. “New” and “Dissolved” cover ${escapeHtml(period)}; “Still trading” and “Insolvency” are as of ${escapeHtml(day(r.to))}.</p>
+          <p class="text-sm text-[#4E5B4C]">Highest closure rate first. “New” and “Dissolved” cover ${escapeHtml(period)}; “Still trading” and “Insolvency” are as of ${escapeHtml(day(r.generatedAt))}.</p>
         </section>
 
         <section aria-labelledby="trades-title" class="flex flex-col gap-4">
