@@ -15,7 +15,7 @@ export const SUPPORT_PACKAGES = {
   call: { name: 'Sounding board on WhatsApp', pence: 7_500, summary: 'A 60-minute WhatsApp text conversation, with a written summary of next steps' },
   start: { name: 'Start your business pack', pence: 24_900, summary: 'Guidance through HMRC or Companies House registration, checklists, templates and a 30-minute WhatsApp follow-up' },
   growth: { name: 'Growth plan', pence: 39_500, summary: 'A review of pricing, quotes and how customers find you, a 90-day plan and two WhatsApp follow-ups' },
-  google: { name: 'Google Business Profile setup', pence: 14_900, summary: 'Your Google listing set up or fixed: details, services, photos, a review link and a 30-minute WhatsApp walkthrough' },
+  google: { name: 'Google Business Profile setup', pence: 14_900, summary: 'Your Google listing set up or fixed: details, services, photos, a review link and a 30-minute WhatsApp walkthrough. Set up within 3 working days of receiving your details and Google access, or your £149 back' },
 } as const
 
 export type SupportPackage = keyof typeof SUPPORT_PACKAGES
