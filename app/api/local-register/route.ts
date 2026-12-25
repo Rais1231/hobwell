@@ -5,14 +5,18 @@ import { niceName } from '@/lib/check/public-report'
 import { TOWN_TRADES, townBySlug } from '@/lib/towns'
 
 // Real local companies for the homepage, from the public register: how many trade companies are registered around
-// High Wycombe for each trade homeowners hire, and six of them. The six are a shuffle that changes once a day (the
+// a town (?town=high-wycombe, marlow or beaconsfield) for each trade homeowners hire, and six of them. The six are a shuffle that changes once a day (the
 // same for everyone that day), one per trade before any trade repeats, so nobody is singled out or ranked.
 // Same set as the indexed company pages and the town trade pages: active, trading 2+ years (lib/check/local-companies).
 
 const SAMPLE = 6
+// The towns the homepage section offers, first is the default. Each is one cached Companies House search.
+const TOWNS = ['high-wycombe', 'marlow', 'beaconsfield'] as const
 
-export async function GET() {
-  const town = townBySlug('high-wycombe')
+export async function GET(req: Request) {
+  const asked = new URL(req.url).searchParams.get('town') ?? TOWNS[0]
+  const slug = TOWNS.find(t => t === asked)
+  const town = slug ? townBySlug(slug) : null
   if (!town) return Response.json({ error: 'unknown-town' }, { status: 404 })
   const companies = await localCompanies(town).catch(() => [])
 
