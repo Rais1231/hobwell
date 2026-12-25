@@ -304,6 +304,14 @@ export const supportOrder = pgTable('support_order', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   paidAt: timestamp('paid_at', { withTimezone: true }),
+  // The Google setup promise (lib/google-promise.ts): the clock starts when staff mark the customer's details
+  // received, and an order not done by dueBy is refunded automatically.
+  detailsReceivedAt: timestamp('details_received_at', { withTimezone: true }),
+  dueBy: timestamp('due_by', { withTimezone: true }),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+  refundId: text('refund_id'),
+  refundedAt: timestamp('refunded_at', { withTimezone: true }),
+  chasedAt: timestamp('chased_at', { withTimezone: true }),
 })
 
 // Credit a business earns towards its own match fees when a job it passed on goes ahead with someone else
