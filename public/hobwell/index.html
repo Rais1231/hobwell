@@ -30,7 +30,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b21dd23a">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=7cd61414">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=397853c7">
     <style>
       .hb-docket {
@@ -600,7 +600,12 @@
           <div>
             <p class="mb-4 text-xs uppercase tracking-widest text-[#4E5B4C]">Real local records</p>
             <h2 id="local-register-title" class="font-['Manrope'] text-xl font-normal leading-tight tracking-tight text-balance sm:text-2xl">Trade companies around <span data-register-town>High Wycombe</span>, from the public register.</h2>
-            <p class="mt-4 text-pretty text-[15px] leading-relaxed text-[#4E5B4C]"><span data-register-total></span> limited companies in the trades homeowners hire are registered here and have traded for two years or more. Six are shown, picked at random each day. Each page shows the company’s Companies House status, filing record and any warning signs.</p>
+            <div role="group" aria-label="Choose a town" class="mt-5 flex flex-wrap gap-2">
+              <button type="button" data-register-choice="high-wycombe" aria-pressed="true" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4E5B4C] transition hover:border-[#929E73] aria-pressed:border-[#244B3D] aria-pressed:bg-[#244B3D] aria-pressed:text-[#FFFFFF]">High Wycombe</button>
+              <button type="button" data-register-choice="marlow" aria-pressed="false" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4E5B4C] transition hover:border-[#929E73] aria-pressed:border-[#244B3D] aria-pressed:bg-[#244B3D] aria-pressed:text-[#FFFFFF]">Marlow</button>
+              <button type="button" data-register-choice="beaconsfield" aria-pressed="false" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4E5B4C] transition hover:border-[#929E73] aria-pressed:border-[#244B3D] aria-pressed:bg-[#244B3D] aria-pressed:text-[#FFFFFF]">Beaconsfield</button>
+            </div>
+            <p aria-live="polite" class="mt-4 text-pretty text-[15px] leading-relaxed text-[#4E5B4C]"><span data-register-total></span> limited companies in the trades homeowners hire are registered here and have traded for two years or more. Six are shown, picked at random each day. Each page shows the company’s Companies House status, filing record and any warning signs.</p>
             <ul data-register-trades class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"></ul>
           </div>
           <div>
@@ -635,8 +640,9 @@
                 The work records are examples: Oak &amp; Form and the other example
                 businesses, their experiences and evidence are fictional, so you can
                 try search, filters, record previews and the experience form without
-                publishing anything. The companies under “Trade companies around
-                High Wycombe” are real, read from Companies House.
+                publishing anything. The trade companies in the “from the public
+                register” section, for High Wycombe, Marlow and Beaconsfield, are real,
+                read from Companies House.
               </p>
             </details>
             <details class="group py-5">
@@ -1183,15 +1189,24 @@
     </script>
     <script>
       // Real local companies from the public register (app/api/local-register). The section stays hidden if it can't load.
-      (async () => {
+      (() => {
         const section = document.getElementById('local-register');
         if (!section) return;
-        try {
-          const res = await fetch('/api/local-register');
-          if (!res.ok) return;
-          const data = await res.json();
-          if (!data.total || !Array.isArray(data.sample) || !data.sample.length) return;
-          const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
+        const loaded = new Map();
+        const load = town => {
+          if (!loaded.has(town)) loaded.set(town, fetch(`/api/local-register?town=${encodeURIComponent(town)}`)
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => (data && data.total && Array.isArray(data.sample) && data.sample.length ? data : null))
+            .catch(() => null)
+            .then(data => { if (!data) loaded.delete(town); return data; }));
+          return loaded.get(town);
+        };
+        const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
+        const choices = [...section.querySelectorAll('[data-register-choice]')];
+        let wanted = 'high-wycombe';
+        let shown = null;
+        const press = town => choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.registerChoice === town)));
+        const render = data => {
           section.querySelector('[data-register-town]').textContent = data.town;
           section.querySelector('[data-register-total]').textContent = Number(data.total).toLocaleString('en-GB');
           section.querySelector('[data-register-trades]').replaceChildren(...data.trades.map(t => {
@@ -1213,8 +1228,23 @@
             li.append(link);
             return li;
           }));
-          section.hidden = false;
-        } catch {}
+        };
+        const show = async town => {
+          wanted = town;
+          press(town);
+          section.setAttribute('aria-busy', 'true');
+          const data = await load(town);
+          if (wanted !== town) return;
+          section.removeAttribute('aria-busy');
+          // If a town can't load, keep showing the one on screen rather than its companies under the wrong name.
+          if (!data) { press(shown); return null; }
+          render(data);
+          shown = town;
+          return data;
+        };
+        choices.forEach(button => button.addEventListener('click', () => show(button.dataset.registerChoice)));
+        // The section only appears once the first town has loaded; the others load when chosen.
+        show('high-wycombe').then(data => { if (data) section.hidden = false; });
       })();
     </script>
   </body></html>
