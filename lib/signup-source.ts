@@ -23,7 +23,7 @@ export function parseSignupSource(input: unknown): SignupSource | null {
   return { source, medium: tag(raw.medium), campaign: tag(raw.campaign), content: tag(raw.content), landing }
 }
 
-const PLACES: Record<string, string> = { facebook: 'Facebook', fb: 'Facebook', instagram: 'Instagram', ig: 'Instagram', google: 'Google', bing: 'Bing', email: 'Email', whatsapp: 'WhatsApp', flyer: 'Flyer', letter: 'Letter' }
+const PLACES: Record<string, string> = { facebook: 'Facebook', fb: 'Facebook', instagram: 'Instagram', ig: 'Instagram', google: 'Google', bing: 'Bing', email: 'Email', whatsapp: 'WhatsApp', flyer: 'Flyer', letter: 'Letter', homeowner: 'A homeowner’s message' }
 const PAID = /(^|_)(paid|cpc|ppc|ads?)($|_)|paid_social/
 
 /** A short label for people, like "Facebook ad · trade_recruit · ad_b". */
