@@ -680,7 +680,18 @@ const REMINDER_ACTION: Record<string, { label: string; path?: string; href?: str
 type SearchItem = { query: string; page: string; clicks: number; impressions: number; ctr: number; position: number }
 
 /** To the Hobwell team on Mondays: where search is closest to paying off (lib/search-console.ts). */
-export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
+type SearchProgressItem = { customerClicks: number; top20: number; top50: number; companyPagesSeen: number; companyImpressions: number; companyClicks: number }
+
+export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
+  const p = report.progress
+  const progressBlocks = p
+    ? [
+        { type: 'p' as const, text: 'Is Google starting to trust the site? A new site sits far down the results until other sites link to it, so watch these grow week to week.' },
+        { type: 'note' as const, text: `${p.customerClicks.toLocaleString('en-GB')} clicks from searches other than “hobwell”. ${p.top20} searches in the top 20, ${p.top50} in the top 50.` },
+        { type: 'p' as const, text: `Company pages: ${p.companyPagesSeen} appeared in Google, ${p.companyImpressions.toLocaleString('en-GB')} impressions, ${p.companyClicks} click${p.companyClicks === 1 ? '' : 's'}.` },
+        ...(report.companyAdvice ? [{ type: 'note' as const, text: report.companyAdvice }] : []),
+      ]
+    : []
   const path = (page: string) => page.replace(/^https?:\/\/[^/]+/, '') || '/'
   const line = (r: SearchItem) => `“${r.query}” on ${path(r.page)}: position ${r.position.toFixed(1)}, ${r.impressions.toLocaleString('en-GB')} impressions, ${r.clicks} click${r.clicks === 1 ? '' : 's'}`
   return layout({
@@ -691,6 +702,7 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
     greeting: 'Hello,',
     blocks: [
       { type: 'p', text: 'From Google Search Console, the last 28 days.' },
+      ...progressBlocks,
       { type: 'p', text: report.nearPageOne.length ? 'Close to page one (positions 8 to 20). Improve these pages: answer the search in the first lines, add an FAQ, and link to them from related pages.' : 'No searches close to page one yet with enough impressions.' },
       ...report.nearPageOne.map(r => ({ type: 'note' as const, text: line(r) })),
       { type: 'p', text: report.lowClicks.length ? 'Seen but rarely clicked (top positions, under 2% click rate). Rewrite the title and description so they match the search.' : 'No high-ranking pages with a poor click rate.' },

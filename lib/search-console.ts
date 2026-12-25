@@ -109,7 +109,35 @@ export function opportunities(rows: SearchRow[]) {
     }
   }
   const appearing = [...byQuery.values()].sort((a, b) => b.impressions - a.impressions || a.position - b.position).slice(0, 15)
-  return { nearPageOne, lowClicks, appearing }
+  return { nearPageOne, lowClicks, appearing, progress: progress(rows, searches, [...byQuery.values()]) }
+}
+
+const COMPANY_PAGE = /\/check\/[0-9A-Z]{8}(?:$|[?#])/
+
+/**
+ * Whether Google is starting to trust the site, and whether the indexed company pages (/check/<number>) earn
+ * their place. Those pages are most of the sitemap, so they're grown one town at a time (lib/towns.ts), and only
+ * when Google actually shows them.
+ */
+function progress(rows: SearchRow[], searches: SearchRow[], queries: SearchRow[]) {
+  const company = rows.filter(r => COMPANY_PAGE.test(r.page))
+  return {
+    customerClicks: searches.reduce((n, r) => n + r.clicks, 0),
+    top20: queries.filter(r => r.position <= 20).length,
+    top50: queries.filter(r => r.position <= 50).length,
+    companyPagesSeen: new Set(company.map(r => r.page)).size,
+    companyImpressions: company.reduce((n, r) => n + r.impressions, 0),
+    companyClicks: company.reduce((n, r) => n + r.clicks, 0),
+  }
+}
+
+export type SearchProgress = ReturnType<typeof progress>
+
+/** The rule for the indexed company pages, decided from the last 28 days. */
+export function companyPagesAdvice(p: SearchProgress, now = new Date()) {
+  if (p.companyPagesSeen >= 25) return 'Google is showing company pages. Add the next town to the indexed set: Aylesbury (curatedCompanies in lib/towns.ts).'
+  if (now >= new Date('2027-02-01T00:00:00Z') && p.companyPagesSeen < 10) return 'Company pages still barely appear. Trim the indexed set back to High Wycombe (remove curatedCompanies from Marlow, Beaconsfield and Amersham in lib/towns.ts).'
+  return 'Keep the indexed company pages as they are and don’t add towns yet. Add Aylesbury once 25 or more appear in a month; trim back to High Wycombe if fewer than 10 do by the end of January 2027.'
 }
 
 /** Mondays only (UTC). Returns how many staff were emailed, or null when it didn't run. */
@@ -119,7 +147,7 @@ export async function sendSearchReport(link: (path: string) => string, now = new
   if (!rows) return null
   const report = opportunities(rows)
   const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
-  const email = staffSearchReportEmail({ ...report, totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
+  const email = staffSearchReportEmail({ ...report, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
   const sent = await Promise.all(staff.map(to => sendEmail({ to, ...email })))
   return sent.filter(Boolean).length
 }
