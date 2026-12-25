@@ -4,6 +4,7 @@ import { siteOrigin } from '@/lib/check/public-report'
 import { checkCompanyAlerts } from '@/lib/company-alerts'
 import { sendDateReminders } from '@/lib/date-reminders'
 import { deleteOldReports, sendDoorstepAlerts } from '@/lib/doorstep'
+import { runGooglePromise } from '@/lib/google-promise'
 import { sendGrowthAdvice } from '@/lib/growth-advisor'
 import { resubmitSitemap } from '@/lib/indexnow'
 import { sendNewTradesReport } from '@/lib/new-trades'
@@ -83,5 +84,10 @@ export async function GET(req: Request) {
     console.warn('[cron] demand recheck failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded }, { headers: { 'Cache-Control': 'no-store' } })
+  // Google setup orders past their 3-working-day deadline are refunded automatically (lib/google-promise.ts).
+  const googlePromise = await runGooglePromise(link).catch(error => {
+    console.warn('[cron] google promise failed:', error instanceof Error ? error.message : error)
+    return null
+  })
+  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise }, { headers: { 'Cache-Control': 'no-store' } })
 }

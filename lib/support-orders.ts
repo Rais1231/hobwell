@@ -15,7 +15,7 @@ export const SUPPORT_PACKAGES = {
   call: { name: 'Sounding board on WhatsApp', pence: 7_500, summary: 'A 60-minute WhatsApp text conversation, with a written summary of next steps' },
   start: { name: 'Start your business pack', pence: 24_900, summary: 'Guidance through HMRC or Companies House registration, checklists, templates and a 30-minute WhatsApp follow-up' },
   growth: { name: 'Growth plan', pence: 39_500, summary: 'A review of pricing, quotes and how customers find you, a 90-day plan and two WhatsApp follow-ups' },
-  google: { name: 'Google Business Profile setup', pence: 14_900, summary: 'Your Google listing set up or fixed: details, services, photos, a review link and a 30-minute WhatsApp walkthrough. Set up within 3 working days of receiving your details and Google access, or your £149 back' },
+  google: { name: 'Google Business Profile setup', pence: 14_900, summary: 'Your Google listing set up or fixed: details, services, photos, a review link and a 30-minute WhatsApp walkthrough. Set up within 3 working days of receiving your details and Google access, or your £149 refunded automatically' },
 } as const
 
 export type SupportPackage = keyof typeof SUPPORT_PACKAGES
@@ -95,7 +95,7 @@ export async function confirmPaid(session: Stripe.Checkout.Session) {
   await sendEmail({
     to: order.email,
     subject: `Booked: ${item?.name ?? 'Business support'} (${ref})`,
-    text: `Hi ${order.name},\n\nThanks, your payment of ${price} for ${item?.name ?? 'business support'} has gone through. Your reference is ${ref}.\n\nWe work with you on WhatsApp, by text, so everything is written down. Please reply to this email with the WhatsApp number you'd like us to message and a few times that suit you. We'll confirm within one working day${order.startNow ? ', and we can start straight away as you asked' : ''}.\n\nIf you're buying as an individual, you can cancel within 14 days of booking: reply to this email. If we've already started at your request, you pay only for work already done.\n\nHobwell\nhello@hobwell.co.uk`,
+    text: `Hi ${order.name},\n\nThanks, your payment of ${price} for ${item?.name ?? 'business support'} has gone through. Your reference is ${ref}.\n\nWe work with you on WhatsApp, by text, so everything is written down. Please reply to this email with the WhatsApp number you'd like us to message and a few times that suit you. We'll confirm within one working day${order.startNow ? ', and we can start straight away as you asked' : ''}.\n\n${order.package === 'google' ? `For your Google listing we'll also need your business details (name, address or areas covered, phone, opening hours, services and a few photos) and access to your Google account. Your 3 working days start as soon as we have them, and we'll email you the exact date. If it isn't set up by then, your ${price} is refunded automatically.\n\n` : ''}If you're buying as an individual, you can cancel within 14 days of booking: reply to this email. If we've already started at your request, you pay only for work already done.\n\nHobwell\nhello@hobwell.co.uk`,
   })
   const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
   await Promise.all(
