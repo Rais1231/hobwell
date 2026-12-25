@@ -17,7 +17,20 @@ const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
 const button = 'inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60'
 const quiet = 'inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE2D5] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] disabled:opacity-60'
 
-export type QuoteMode = { kind: 'view' } | { kind: 'accept'; token: string } | { kind: 'outcome'; token: string }
+// 'sample' is the try-it preview on /join/try: nothing saved, nothing checked, no way to accept or download.
+export type QuoteMode = { kind: 'view' } | { kind: 'accept'; token: string } | { kind: 'outcome'; token: string } | { kind: 'sample' }
+
+function sampleChecks() {
+  const rows = ['Photo ID', 'Public liability insurance', 'Gas Safe, NICEIC/NAPIT or your scheme, where the job needs it']
+    .map(label => `<li class="flex items-start gap-3 py-2.5">${icon('circle-dashed', 16, 'mt-1 text-[#929E73]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(label)}</span><span class="block text-sm text-[#4E5B4C]">Shown here once Hobwell has checked it</span></span></li>`)
+    .join('')
+  return `
+        <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-dashed border-[#929E73] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 id="checks-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 18, 'text-[#929E73]')}What Hobwell checks</h2>
+          <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5]">${rows}</ul>
+          <p class="mt-4 text-xs leading-relaxed text-[#4E5B4C]">Nothing in this sample has been checked. Once you join and Hobwell checks your documents, each check shows here, with the date, on every quote you send.</p>
+        </aside>`
+}
 
 function checks(quote: QuoteView) {
   const b = quote.business
@@ -44,6 +57,11 @@ function checks(quote: QuoteView) {
 
 function actions(quote: QuoteView, mode: QuoteMode, origin: string) {
   const name = escapeHtml(quote.business.name)
+  if (mode.kind === 'sample') {
+    return `
+          <p class="text-[15px] leading-relaxed text-[#263E34]">On a real quote, your customer accepts here with their email. They confirm from their inbox, then you get their email to arrange the job. Afterwards they say whether it was done as quoted, and a yes goes on your public record.</p>
+          <p class="text-sm leading-relaxed text-[#4E5B4C]">Hobwell never adds a “get other quotes” prompt to your quote, and takes no fee for jobs you bring yourself.</p>`
+  }
   if (mode.kind === 'accept') {
     if (quote.status !== 'pending_accept') return `<p class="text-[15px] text-[#4E5B4C]">This link has already been used or has expired.</p>`
     return `
@@ -108,6 +126,17 @@ function shareBlock(quote: QuoteView, origin: string) {
 export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: string) {
   const template = await loadTemplate('town')
   const b = quote.business
+  return renderPage(
+    template,
+    { title: `${quote.title}: quote from ${b.name} — Hobwell`, description: `A quote from ${b.name}, with the checks Hobwell has made.`, url: `${origin}/q/${quote.id}`, noindex: true },
+    quoteBody(quote, mode, origin),
+  )
+}
+
+/** The quote as the customer sees it, without the page around it, so /join/try can show a sample in its own page. */
+export function quoteBody(quote: QuoteView, mode: QuoteMode, origin: string) {
+  const b = quote.business
+  const sample = mode.kind === 'sample'
   const details = quote.details ? `<p class="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(quote.details)}</p>` : ''
   const body = `
       <div class="grid gap-8 py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
@@ -122,7 +151,7 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
             <p class="mt-1 text-3xl font-normal tabular-nums tracking-tight text-[#FFFFFF]">${pounds(quote.pricePence)}</p>
             <p class="mt-2 text-sm">${quote.includesVat ? 'Including VAT, if they charge it' : 'Plus VAT'} · valid until ${escapeHtml(longDate(quote.validUntil) ?? '')}</p>
           </div>
-          <a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>
+          ${sample ? '' : `<a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>`}
           ${details}
           <p id="clear-quote" hidden="" class="mt-4 flex items-start gap-2 rounded-xl bg-[#F0F3E9] px-3.5 py-2.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Covers Hobwell’s <a href="/tools/quote-analyser" class="underline decoration-[#929E73] underline-offset-4">clear quote checklist</a>: it says what’s included and how VAT and payment work. It checks the wording, not the work.</span></p>
           <script src="/hobwell/quote-rules.js"></script>
@@ -138,9 +167,9 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
             <p id="quote-status" role="status" class="text-sm text-[#4E5B4C]"></p>
           </div>
         </article>
-        ${checks(quote)}
+        ${sample ? sampleChecks() : checks(quote)}
       </div>
-      <script id="quote-data" type="application/json">${safeJson({ id: quote.id, token: mode.kind === 'view' ? null : mode.token })}</script>
+      <script id="quote-data" type="application/json">${safeJson({ id: quote.id, token: mode.kind === 'accept' || mode.kind === 'outcome' ? mode.token : null })}</script>
       <script>
         (() => {
           const data = JSON.parse(document.getElementById('quote-data').textContent);
@@ -184,9 +213,5 @@ export async function quotePage(quote: QuoteView, mode: QuoteMode, origin: strin
         })();
       </script>`
 
-  return renderPage(
-    template,
-    { title: `${quote.title}: quote from ${b.name} — Hobwell`, description: `A quote from ${b.name}, with the checks Hobwell has made.`, url: `${origin}/q/${quote.id}`, noindex: true },
-    body,
-  )
+  return body
 }
