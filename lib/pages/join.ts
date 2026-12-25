@@ -64,6 +64,7 @@ export function joinBody(qr: string, founding: FoundingStatus | null = null) {
         ${header('For tradespeople in and around High Wycombe', 'Win local work on your record, not your ad spend.', 'Homeowners send Hobwell a clear brief. Only businesses whose ID and insurance we’ve checked can quote. You pay nothing to join, nothing per lead, and nothing at all unless a customer picks you.')}
         <div class="flex flex-wrap gap-3">
           <a href="${SIGN_UP}" class="${button}">Join free${icon('arrow-right', 16)}</a>
+          <a href="/join/try" class="${quiet}">${icon('eye', 16)}Try it first, no account</a>
           <a href="/join/flyer" class="${quiet}">${icon('printer', 16)}Printable flyer</a>
         </div>
         ${offer ? `<p class="flex max-w-2xl items-start gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#263E34]">${icon('award', 20, 'mt-0.5 text-[#244B3D]')}<span>${escapeHtml(offer)} Your place is confirmed automatically when a customer first chooses you.</span></p>` : ''}
