@@ -66,7 +66,7 @@ export async function outreachList() {
         ORDER[a.status] - ORDER[b.status] ||
         a.name.localeCompare(b.name),
     )
-  const counts = Object.fromEntries(OUTREACH_STATUSES.map(s => [s, items.filter(i => !i.joinedAt && i.status === s).length]))
+  const counts = Object.fromEntries(OUTREACH_STATUSES.map(s => [s, items.filter(i => !i.joinedAt && i.status === s).length])) as Record<Status, number>
   return { items, today, counts: { ...counts, joined: items.filter(i => i.joinedAt).length, callBacksDue: items.filter(i => i.callBackDue).length } }
 }
 

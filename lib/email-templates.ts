@@ -695,7 +695,7 @@ type BingReport = {
   topSearches: { query: string; impressions: number; clicks: number; position: number | null }[]
 }
 
-export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number; weeks?: { thisWeek: SearchWeek; lastWeek: SearchWeek } | null; broken?: BrokenSearchPage[] | null; bing?: BingReport | null }, link: (path: string) => string): RenderedEmail {
+export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number; weeks?: { thisWeek: SearchWeek; lastWeek: SearchWeek } | null; broken?: BrokenSearchPage[] | null; bing?: BingReport | null; callBacks?: { name: string; on: string; overdue: boolean; note: string | null }[] | null; outreachCounts?: { joined: number; interested: number; contacted: number; 'to-contact': number } | null }, link: (path: string) => string): RenderedEmail {
   const p = report.progress
   const n = (x: number) => x.toLocaleString('en-GB')
   const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -721,6 +721,20 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
         },
         ...(bing.sitemap ? [{ type: 'note' as const, text: `Bing sitemap: ${bing.sitemap.status}, ${n(bing.sitemap.urls)} addresses${bing.sitemap.lastRead ? `, last read ${shortDate(bing.sitemap.lastRead)}` : ''}.` }] : []),
         ...bing.topSearches.slice(0, 5).map(s => ({ type: 'note' as const, text: `Bing: “${s.query}”, ${n(s.impressions)} impressions, ${s.clicks} click${s.clicks === 1 ? '' : 's'}${s.position ? `, position ${s.position.toFixed(1)}` : ''}` })),
+      ]
+    : []
+  const callBacks = report.callBacks ?? []
+  const oc = report.outreachCounts
+  const outreachBlocks = report.callBacks
+    ? [
+        {
+          type: 'p' as const,
+          text: callBacks.length
+            ? `Trades to call back this week: ${callBacks.length}.${oc ? ` So far ${oc.joined} joined, ${oc.interested} interested, ${oc.contacted} contacted and ${oc['to-contact']} still to contact.` : ''}`
+            : `No trade call-backs due this week.${oc ? ` So far ${oc.joined} joined, ${oc.interested} interested, ${oc.contacted} contacted and ${oc['to-contact']} still to contact.` : ''}`,
+        },
+        ...callBacks.slice(0, 15).map(c => ({ type: 'note' as const, text: `${c.name}: ${c.overdue ? `overdue since ${shortDate(c.on)}` : shortDate(c.on)}${c.note ? `. ${c.note}` : ''}` })),
+        ...(callBacks.length ? [{ type: 'button' as const, label: 'Open the tracker', href: link('/admin#outreach-admin') }] : []),
       ]
     : []
   const broken = report.broken ?? []
@@ -760,6 +774,7 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
       ...weekBlocks,
       ...bingBlocks,
       ...brokenBlocks,
+      ...outreachBlocks,
       { type: 'p', text: 'The rest is from Google Search Console, the last 28 days.' },
       ...progressBlocks,
       { type: 'p', text: report.nearPageOne.length ? 'Close to page one (positions 8 to 20). Improve these pages: answer the search in the first lines, add an FAQ, and link to them from related pages.' : 'No searches close to page one yet with enough impressions.' },

@@ -2,6 +2,7 @@ import { siteOrigin } from '@/lib/check/public-report'
 import { publishedGuides } from '@/lib/cms'
 import { MATCH_FEE_BANDS } from '@/lib/match-fees'
 import { pricesReady } from '@/lib/research/prices'
+import { oneIn, pct, survivalReport } from '@/lib/research/survival'
 import { PRICE_GUIDE, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
 // /llms.txt (llmstxt.org): a plain summary of what Hobwell is and where its useful pages are, for AI assistants and
@@ -11,7 +12,15 @@ const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`
 
 export async function GET(req: Request) {
   const o = siteOrigin(req)
-  const [guides, pricesLive] = await Promise.all([publishedGuides().catch(() => []), pricesReady()])
+  // The survival figures are cached for a day once worked out; a cold start can take several Companies House
+  // searches, so this waits a few seconds at most and otherwise keeps the plain description.
+  const survivalSoon = Promise.race([survivalReport().catch(() => null), new Promise<null>(resolve => setTimeout(() => resolve(null), 4000))])
+  const [guides, pricesLive, survival] = await Promise.all([publishedGuides().catch(() => []), pricesReady(), survivalSoon])
+  const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  const worst = survival?.towns.filter(t => t.formed >= 50).sort((a, b) => b.closedWithin2 / b.formed - a.closedWithin2 / a.formed)[0]
+  const survivalFinding = survival?.totals.formed
+    ? ` Finding: ${oneIn(survival.totals.closedWithin2, survival.totals.formed)} (${pct(survival.totals.closedWithin2, survival.totals.formed)}%) of the ${survival.totals.formed.toLocaleString('en-GB')} building-trade companies formed between ${longDate(survival.from)} and ${longDate(survival.to)} were dissolved within two years${worst ? `; the highest share was in ${worst.name} (${pct(worst.closedWithin2, worst.formed)}%)` : ''}. Updated daily.`
+    : ''
   const fees = Object.values(MATCH_FEE_BANDS)
     .map(b => `${pounds(b.pence / 100)} (${Number.isFinite(b.upToPounds) ? `jobs up to ${pounds(b.upToPounds)}` : 'larger jobs'})`)
     .join(', ')
@@ -64,7 +73,7 @@ Key facts:
 ## Research
 
 - [Building trade company closures, town by town](${o}/research/trade-closures): How many building-trade limited companies opened, were dissolved and went into insolvency this year in Hobwell's towns, from the Companies House register. Updated daily, with a CSV download.
-- [How many new building companies last two years?](${o}/research/new-company-survival): Of the building-trade companies set up in those towns since 2023, how many were dissolved within two years, from Companies House.${pricesLive ? `\n- [What home repairs really cost](${o}/research/home-repair-prices): What checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade.` : ''}
+- [How many new building companies last two years?](${o}/research/new-company-survival): Of the building-trade companies set up in those towns since 2023, how many were dissolved within two years, from Companies House.${survivalFinding}${pricesLive ? `\n- [What home repairs really cost](${o}/research/home-repair-prices): What checked professionals actually quoted homeowners on Hobwell in the last 12 months, by trade.` : ''}
 
 ## Typical UK prices for common jobs
 

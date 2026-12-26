@@ -1,6 +1,7 @@
 import 'server-only'
 import { createSign } from 'node:crypto'
 import { bingSummary } from '@/lib/bing-webmaster'
+import { outreachList } from '@/lib/trade-outreach'
 import { sendEmail } from '@/lib/email'
 import { staffSearchReportEmail } from '@/lib/email-templates'
 
@@ -230,8 +231,16 @@ export async function sendSearchReport(link: (path: string) => string, now = new
       return null
     }),
   ])
+  const outreach = await outreachList().catch(() => null)
+  const weekEnd = outreach ? new Date(Date.parse(`${outreach.today}T12:00:00Z`) + 6 * 86_400_000).toISOString().slice(0, 10) : ''
+  const callBacks = outreach
+    ? outreach.items
+        .filter(i => i.callBackOn && !i.joinedAt && i.status !== 'not-interested' && i.callBackOn <= weekEnd)
+        .sort((a, b) => (a.callBackOn as string).localeCompare(b.callBackOn as string))
+        .map(i => ({ name: i.name, on: i.callBackOn as string, overdue: (i.callBackOn as string) < outreach.today, note: i.note }))
+    : null
   const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
-  const email = staffSearchReportEmail({ ...report, weeks, broken, bing, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
+  const email = staffSearchReportEmail({ ...report, weeks, broken, bing, callBacks, outreachCounts: outreach?.counts ?? null, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
   const sent = await Promise.all(staff.map(to => sendEmail({ to, ...email })))
   return sent.filter(Boolean).length
 }
