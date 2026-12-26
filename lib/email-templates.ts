@@ -1181,6 +1181,32 @@ export function matchedLaterEmail(person: { name: string }, job: { title: string
 }
 
 /** To the customer, a few days after choosing: did the job go ahead? */
+/** The morning before the customer's start day, to the trade: where, who, and the price that was agreed. */
+export function dayBeforeTradeEmail(
+  person: { name: string },
+  job: { title: string; customerName: string; phone: string; address: string; pence: number | null; startOn: string },
+  link: (path: string) => string,
+): RenderedEmail {
+  const price = job.pence ? `£${(job.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: job.pence % 100 ? 2 : 0 })}` : null
+  const day = new Date(`${job.startOn}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })
+  return layout({
+    subject: `Tomorrow: ${job.title}`,
+    preheader: `${firstName(job.customerName)} is expecting you ${day}.`,
+    eyebrow: 'Job tomorrow',
+    heading: `${firstName(job.customerName)} is expecting you tomorrow.`,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `${job.customerName} set ${day} as the start day for “${job.title}”.` },
+      { type: 'note', text: `Where: ${job.address}\nPhone: ${job.phone}${price ? `\nAgreed price: ${price}` : ''}` },
+      { type: 'p', text: 'If anything changes the price, agree the new price with them in writing before the extra work. The customer marks each step of the job, and it all counts on your record.' },
+      { type: 'button', label: 'Open the job', href: link('/trade#jobs') },
+      { type: 'p', text: 'Can’t make it? Let the customer know today, and they can change the start day on Hobwell.' },
+    ],
+    reason: 'You’re getting this because a customer set a start day for your job on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 /** The morning work is due to start: the agreed terms again, and one tap to mark it started. */
 export function startDayEmail(
   person: { name: string },
