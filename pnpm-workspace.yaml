@@ -4,6 +4,13 @@ minimumReleaseAgeExclude:
   - '@next/*'
   - next
 
+# Security fixes for packages only installed through other packages, which pin the vulnerable versions.
+# Each stays within the range its parent declares, so there are no peer conflicts.
+overrides:
+  zod@>=4.0.0 <4.6.6: ^4.6.7
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  semver@>=6.0.0 <6.3.2: ^6.3.2
+
 allowBuilds:
   esbuild: true
   tesseract.js: false
