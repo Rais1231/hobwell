@@ -195,6 +195,16 @@
           <p id="outreach-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
           <ul id="outreach-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
+        <section id="postcards-admin" aria-labelledby="postcards-admin-title" class="mt-10">
+          <h2 id="postcards-admin-title" class="text-lg font-normal tracking-tight">Postcards to new trades</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Trade companies registered in your towns in the last four weeks. Tick the ones to send, download the PDF and print it one-sided on card, four to a sheet. Each card has the company’s registered office, a QR code to its Hobwell page and a way to opt out. Companies that opted out or already joined aren’t shown. Printed cards go onto <strong class="font-medium text-[#263E34]">Trades you’re approaching</strong> as contacted, and claims show under where sign-ups came from as <strong class="font-medium text-[#263E34]">postcard</strong>.</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button type="button" id="postcards-load" class="inline-flex min-h-10 items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#263E34] transition hover:border-[#929E73]">Find new companies</button>
+            <button type="button" id="postcards-print" disabled class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-50">Download postcards</button>
+          </div>
+          <p id="postcards-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
+          <ul id="postcards-list" class="mt-4 flex flex-col gap-2"></ul>
+        </section>
       </div>
     </main>
 
@@ -550,6 +560,92 @@
         const view = $('admin-view');
         if (!view.hidden) start();
         else new MutationObserver((_, observer) => { if (!view.hidden) { observer.disconnect(); start(); } }).observe(view, { attributes: true, attributeFilter: ['hidden'] });
+      })();
+    </script>
+    <script>
+      // Postcards to newly registered trade companies (lib/postcards.ts, app/api/admin/postcards). Loaded on request,
+      // because it searches Companies House town by town.
+      (() => {
+        const $ = id => document.getElementById(id);
+        const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const when = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+        const MAX = 40;
+        const REASONS = { 'opted-out': 'asked for no post', joined: 'already joined', 'not-found': 'not on Companies House', 'not-active': 'no longer active', 'no-address': 'no usable address', unavailable: 'Companies House didn’t answer', invalid: 'not a company number' };
+        const status = text => { $('postcards-status').textContent = text; };
+        const picked = () => [...document.querySelectorAll('#postcards-list input[type=checkbox]:checked')].map(box => box.value);
+        const sync = () => {
+          const n = picked().length;
+          $('postcards-print').disabled = n === 0 || n > MAX;
+          $('postcards-print').textContent = n ? `Download ${n} postcard${n === 1 ? '' : 's'}` : 'Download postcards';
+          if (n > MAX) status(`Up to ${MAX} at a time. Untick a few.`);
+        };
+        const render = items => {
+          let ticked = 0;
+          $('postcards-list').innerHTML = items.length
+            ? items.map(i => {
+                const tick = !i.printedAt && !i.joined && ticked < MAX && ++ticked;
+                const facts = [i.trade, i.town, `registered ${when(i.registered)}`, i.number].map(esc).join(' · ');
+                const state = i.joined ? '<span class="rounded-full bg-[#F0F3E9] px-2.5 py-0.5 text-[#244B3D]">Joined</span>'
+                  : i.printedAt ? `<span class="rounded-full bg-[#F0F3E9] px-2.5 py-0.5 text-[#4E5B4C]">Printed ${esc(when(i.printedAt))}${i.scans ? ` · scanned ${i.scans}×` : ' · not scanned yet'}</span>` : '';
+                return `<li class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm">
+                  <label class="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+                    <input type="checkbox" value="${esc(i.number)}"${tick ? ' checked' : ''}${i.joined ? ' disabled' : ''} class="mt-1 h-4 w-4 accent-[#244B3D]">
+                    <span class="flex min-w-0 flex-col"><span class="text-[#263E34]">${esc(i.name)}</span><span class="text-[#4E5B4C]">${facts}</span></span>
+                  </label>
+                  <span class="flex items-center gap-2"><a href="/check/${esc(i.number)}" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Their page</a>${state}</span>
+                </li>`;
+              }).join('')
+            : '<li class="text-sm text-[#4E5B4C]">No new trade companies in your towns in the last four weeks.</li>';
+          sync();
+        };
+        $('postcards-list').addEventListener('change', sync);
+        $('postcards-load').addEventListener('click', async () => {
+          const btn = $('postcards-load');
+          btn.disabled = true;
+          status('Searching Companies House, town by town. This takes a few seconds.');
+          try {
+            const res = await fetch('/api/admin/postcards', { credentials: 'same-origin', cache: 'no-store' });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || String(res.status));
+            render(data.items);
+            const fresh = data.items.filter(i => !i.printedAt && !i.joined).length;
+            status(`${data.items.length} compan${data.items.length === 1 ? 'y' : 'ies'}, ${fresh} not sent a card yet.`);
+          } catch (error) {
+            status(error.message === 'unavailable' ? 'Companies House isn’t set up, so new companies can’t be found.' : 'Couldn’t load the list. Try again.');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+        $('postcards-print').addEventListener('click', async () => {
+          const numbers = picked();
+          if (!numbers.length || numbers.length > MAX) return;
+          const btn = $('postcards-print');
+          btn.disabled = true;
+          status('Checking each company’s address and making the PDF…');
+          try {
+            const res = await fetch('/api/admin/postcards', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ numbers }) });
+            const skippedFrom = list => list.length ? ` Skipped ${list.length}: ${list.map(s => `${s.number ? s.number + ' ' : ''}(${REASONS[s.reason] || s.reason})`).join(', ')}.` : '';
+            if (!res.ok) {
+              const data = await res.json().catch(() => ({}));
+              status(`Nothing to print.${skippedFrom(data.skipped || [])}`);
+              return;
+            }
+            const skipped = JSON.parse(decodeURIComponent(res.headers.get('X-Skipped') || '%5B%5D'));
+            const printed = Number(res.headers.get('X-Printed') || 0);
+            const url = URL.createObjectURL(await res.blob());
+            const a = Object.assign(document.createElement('a'), { href: url, download: `hobwell-postcards-${new Date().toISOString().slice(0, 10)}.pdf` });
+            document.body.append(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60_000);
+            status(`Downloaded ${printed} postcard${printed === 1 ? '' : 's'}. Print one-sided on card at 100% (not “fit to page”), cut along the faint lines, stamp and post.${skippedFrom(skipped)}`);
+            $('postcards-load').click();
+          } catch {
+            status('Couldn’t make the PDF. Try again.');
+          } finally {
+            sync();
+          }
+        });
       })();
     </script>
     <script>

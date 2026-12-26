@@ -623,6 +623,16 @@ export const tradeOutreach = pgTable('trade_outreach', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// Postcards to newly registered trade companies (lib/postcards.ts): when one was printed, how often its QR was scanned,
+// and companies that asked for no post from Hobwell, who are never sent another.
+export const companyPost = pgTable('company_post', {
+  companyNumber: text('company_number').primaryKey(),
+  printedAt: timestamp('printed_at', { withTimezone: true }),
+  scans: integer('scans').notNull().default(0),
+  firstScanAt: timestamp('first_scan_at', { withTimezone: true }),
+  optedOutAt: timestamp('opted_out_at', { withTimezone: true }),
+})
+
 export const companyDemand = pgTable('company_demand', {
   companyNumber: text('company_number').primaryKey(),
   name: text('name').notNull(),
