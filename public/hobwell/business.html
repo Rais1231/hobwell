@@ -182,12 +182,15 @@
           if (!/^(\d{8}|[A-Z]{2}\d{6})$/.test(number)) return;
           try { localStorage.setItem('hobwell-claim', JSON.stringify({ n: number, at: Date.now() })); } catch {}
           const banner = document.getElementById('claim-banner');
-          banner.querySelector('span').textContent = `You’re claiming company ${number}. Create your free business account and we’ll add it to your profile. Once your ID and insurance are checked, its company check shows as verified, with your public record of checks and work.`;
+          const asked = new URLSearchParams(location.search).get('asked') === '1';
+          banner.querySelector('span').textContent = asked
+            ? `A customer looked up company ${number} on Hobwell and asked you to get checked before they pay a deposit. It’s free: create your business account, add your ID and insurance, and once they’re checked, your company page shows it to every customer who looks you up.`
+            : `You’re claiming company ${number}. Create your free business account and we’ll add it to your profile. Once your ID and insurance are checked, its company check shows as verified, with your public record of checks and work.`;
           banner.hidden = false;
           const join = document.getElementById('banner-join');
           join.href = `/sign-up?as=trade&claim=${encodeURIComponent(number)}`;
           join.hidden = false;
-          window.va?.('event', { name: 'Claim started' });
+          window.va?.('event', { name: 'Claim started', data: { asked } });
         })();
       </script>
       <section data-reveal="" aria-labelledby="page-title" class="grid items-center gap-10 border-b border-[#DDE2D5] pb-10 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16">

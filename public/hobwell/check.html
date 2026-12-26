@@ -317,6 +317,10 @@
             <div id="data-labels" class="mt-3 flex flex-wrap items-center gap-2"></div>
             <p id="checked-count" hidden="" class="mt-3 flex items-center gap-2 text-sm text-[#4E5B4C]"><i data-lucide="users" class="h-4 w-4 text-[#929E73]" aria-hidden="true"></i><span></span></p>
             <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-3">
+              <a id="ask-jump" href="#ask-section" hidden="" class="inline-flex items-center gap-2 rounded-full border border-[#244B3D] px-4 py-2.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                Ask them to get checked
+              </a>
               <button type="button" id="share-check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
                 <i data-lucide="share-2" class="h-4 w-4"></i>
                 <span id="share-check-label">Share this check</span>
@@ -406,6 +410,28 @@
                 <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Five things from the public record, in plain English. They describe the company, not the quality of its work.</p>
                 <ul id="deposit-list" class="mt-4 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></ul>
                 <p id="deposit-advice" class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#263E34]"></p>
+              </section>
+
+              <section id="ask-section" aria-labelledby="ask-title" hidden="" class="rounded-2xl border border-[#929E73] bg-[#F0F3E9] p-5 sm:p-6">
+                <h2 id="ask-title" class="text-lg font-normal tracking-tight"></h2>
+                <dl class="mt-4 grid gap-2 text-[15px] sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+                  <dt class="flex items-center gap-2 text-[#263E34]"><i data-lucide="check" class="h-4 w-4 shrink-0 text-[#244B3D]" aria-hidden="true"></i>Company record</dt>
+                  <dd class="text-[#4E5B4C]">Shown on this page, from the official Companies House register.</dd>
+                  <dt class="flex items-center gap-2 text-[#263E34]"><i data-lucide="circle-help" class="h-4 w-4 shrink-0 text-[#5C4A2E]" aria-hidden="true"></i>ID, insurance, registrations</dt>
+                  <dd class="text-[#4E5B4C]">Not checked by Hobwell yet. That includes public liability insurance, VAT and trade registrations like Gas Safe or NICEIC.</dd>
+                </dl>
+                <p id="ask-text" class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#263E34]"></p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <a id="ask-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Send on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
+                  <a id="ask-sms" href="#" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#FAF9F6]"><i data-lucide="smartphone" class="h-4 w-4" aria-hidden="true"></i>Text message</a>
+                  <a id="ask-email" href="#" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#FAF9F6]"><i data-lucide="mail" class="h-4 w-4" aria-hidden="true"></i>Email</a>
+                  <button id="ask-copy" type="button" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-sm text-[#263E34] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4" aria-hidden="true"></i><span>Copy the message</span></button>
+                </div>
+                <details class="mt-4 text-sm text-[#4E5B4C]">
+                  <summary class="cursor-pointer text-[#244B3D]">See the message</summary>
+                  <p id="ask-preview" class="mt-2 max-w-2xl whitespace-pre-line rounded-xl bg-[#FFFFFF] p-3 leading-relaxed text-[#263E34]"></p>
+                </details>
+                <p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">It’s sent from your own phone or email. Hobwell doesn’t contact the company, and it’s free for them.</p>
               </section>
 
               <section id="questions-section" aria-labelledby="questions-title" hidden="">
@@ -900,7 +926,7 @@
             // on the work itself.
             const has = id => r.signals.some(s => s.id === id);
             const years = r.sheet.incorporated ? (Date.now() - Date.parse(r.sheet.incorporated)) / (365.25 * 86400000) : null;
-            const age = years === null ? null : years < 1 ? `${Math.max(1, Math.round(years * 12))} months` : `${Math.floor(years)} year${Math.floor(years) === 1 ? '' : 's'}`;
+            const age = years === null ? null : years < 1 ? (m => `${m} month${m === 1 ? '' : 's'}`)(Math.max(1, Math.round(years * 12))) : `${Math.floor(years)} year${Math.floor(years) === 1 ? '' : 's'}`;
             const rows = [
               !r.trading
                 ? ['stop', 'Not trading normally', `The register shows it ${r.ceased || 'isn’t active'}. Don’t pay a deposit.`]
@@ -928,6 +954,22 @@
             $('deposit-section').hidden = false;
           }
 
+          // Not on Hobwell yet and still trading: the customer, not Hobwell, asks the company to get checked.
+          if (!r.hobwellRecord && r.trading) {
+            const who = niceName(r.name);
+            const link = `https://hobwell.co.uk/business?claim=${encodeURIComponent(r.number)}&asked=1&utm_source=homeowner&utm_medium=message&utm_campaign=ask_to_verify`;
+            const message = `Hi, before I pay the deposit, could you add your ID and insurance to your free Hobwell page, so I can see they’ve been checked? It only takes a few minutes: ${link}`;
+            $('ask-title').textContent = `Ask ${who} to get checked before you pay`;
+            $('ask-text').textContent = `Send them one message. Once they add their ID and insurance and Hobwell checks them, this page shows it.`;
+            $('ask-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            $('ask-sms').href = `sms:?&body=${encodeURIComponent(message)}`;
+            $('ask-email').href = `mailto:?subject=${encodeURIComponent('Before I pay the deposit')}&body=${encodeURIComponent(message)}`;
+            $('ask-preview').textContent = message;
+            $('ask-copy').dataset.message = message;
+            $('ask-section').hidden = false;
+            $('ask-jump').hidden = false;
+          }
+
           if (r.questions.length) {
             $('questions-list').innerHTML = r.questions.map(q => `
               <li class="flex items-start gap-3">
@@ -936,7 +978,7 @@
               </li>`).join('');
             // A company not yet on Hobwell gets an invite from its own customer, tagged so a sign-up from it is credited.
             const invite = !r.hobwellRecord && !r.ceased
-              ? `I’ve looked your company up on Hobwell before we go ahead. Could you add your ID and insurance to your free page there, so I can see they’ve been checked? https://hobwell.co.uk/check/${encodeURIComponent(r.number)}?utm_source=homeowner&utm_medium=message&utm_campaign=company_check`
+              ? `I’ve looked your company up on Hobwell before we go ahead. Could you add your ID and insurance to your free page there, so I can see they’ve been checked? https://hobwell.co.uk/business?claim=${encodeURIComponent(r.number)}&asked=1&utm_source=homeowner&utm_medium=message&utm_campaign=company_check`
               : '';
             $('questions-invite').dataset.line = invite;
             $('questions-invite-row').hidden = !invite;
@@ -1120,6 +1162,12 @@
         }
 
         // Adds or removes only the invite line, keeping anything the homeowner has typed.
+        $('ask-copy').addEventListener('click', async event => {
+          const btn = event.currentTarget;
+          try { await navigator.clipboard.writeText(btn.dataset.message || ''); btn.querySelector('span').textContent = 'Copied'; } catch { btn.querySelector('span').textContent = 'Couldn’t copy: open “See the message”'; }
+          window.va?.('event', { name: 'Ask to verify', data: { via: 'copy' } });
+        });
+        for (const via of ['whatsapp', 'sms', 'email']) $(`ask-${via}`).addEventListener('click', () => window.va?.('event', { name: 'Ask to verify', data: { via } }));
         $('questions-invite').addEventListener('change', event => {
           const line = event.target.dataset.line;
           const box = $('questions-message');
