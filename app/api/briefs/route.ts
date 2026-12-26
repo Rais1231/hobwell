@@ -1,6 +1,6 @@
 import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
-import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isOutcome, parseBrief, recordOutcome } from '@/lib/matching'
+import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isMilestone, isOutcome, parseBrief, recordMilestone, recordOutcome } from '@/lib/matching'
 import { after } from 'next/server'
 import { sendLead, validEventId } from '@/lib/meta-capi'
 import { recordReferral, referrerFor } from '@/lib/pass-on'
@@ -72,6 +72,12 @@ export async function POST(req: Request) {
       if (!isOutcome(body.outcome)) return json({ error: 'bad-outcome' }, 400)
       const result = await recordOutcome(userId, matchId, body.outcome)
       return result.ok ? json({ briefs: await briefsWithFlags(userId) }) : json({ error: result.reason }, 404)
+    }
+    case 'milestone': {
+      if (!isMilestone(body.step)) return json({ error: 'bad-step' }, 400)
+      const result = await recordMilestone(userId, matchId, body.step, body)
+      if (!result.ok) return json({ error: result.reason, briefs: await briefsWithFlags(userId) }, result.reason === 'not-found' ? 409 : 400)
+      return json({ briefs: await briefsWithFlags(userId) })
     }
     case 'flag': {
       if (await limited(`quote-flag:${userId}`, 20, 86_400)) return json({ error: 'rate-limited' }, 429)
