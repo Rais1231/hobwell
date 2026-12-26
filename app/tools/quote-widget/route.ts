@@ -6,7 +6,9 @@ import { button, header, icon, link, toolPage } from '@/lib/pages/micro-tools'
 // the free "Is this quote fair?" widget at /embed/quote-check, with a live preview.
 export async function GET(req: Request) {
   const origin = siteOrigin(req)
-  const snippet = `<iframe src="${origin}/embed/quote-check" title="Is this quote fair? Free UK price check by Hobwell" width="100%" height="460" style="border:1px solid #DDE2D5;border-radius:16px;max-width:420px" loading="lazy"></iframe>`
+  // The plain link under the iframe is the credit search engines see; links inside an iframe count for little.
+ const snippet = `<iframe src="${origin}/embed/quote-check" title="Is this quote fair? Free UK price check by Hobwell" width="100%" height="460" style="border:1px solid #DDE2D5;border-radius:16px;max-width:420px" loading="lazy"></iframe>
+<p style="font-size:13px;margin:6px 0 0"><a href="${origin}/quote-check">Free quote checker</a> by Hobwell</p>`
   const body = `
         ${header('Free for your website', 'Add a free “Is this quote fair?” checker to your site', 'For estate and letting agents, local news, community and residents’ sites. Visitors pick a job, enter the price they were quoted and see whether it’s fair against typical UK prices. Free, no sign-up, no tracking, nothing stored.')}
         <section class="flex flex-col gap-3" aria-labelledby="qw-code-title">
