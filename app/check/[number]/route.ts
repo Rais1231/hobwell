@@ -113,7 +113,21 @@ function render(html: string, origin: string, r: PublicReport) {
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
   }
-  out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n  </head>`)
+  // The company as the register describes it. No ratings or opening hours: Hobwell doesn't hold them, and
+  // search engines penalise markup that claims what the page doesn't show.
+  const town = r.sheet.office?.split(',')[0]?.trim()
+  const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name,
+    legalName: r.name,
+    identifier: { '@type': 'PropertyValue', propertyID: 'Companies House company number', value: r.number },
+    ...(r.sheet.incorporated ? { foundingDate: r.sheet.incorporated } : {}),
+    ...(town || r.outward ? { address: { '@type': 'PostalAddress', ...(town ? { addressLocality: town } : {}), ...(r.outward ? { postalCode: r.outward } : {}), addressCountry: 'GB' } } : {}),
+    ...(r.officialUrl ? { sameAs: [r.officialUrl] } : {}),
+    url,
+  }
+  out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n    <script type="application/ld+json">${safeJson(organization)}</script>\n  </head>`)
 
   // Show the report straight away instead of the search view and the loading message.
   out = out
