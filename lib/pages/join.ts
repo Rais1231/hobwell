@@ -106,6 +106,16 @@ export function joinBody(qr: string, founding: FoundingStatus | null = null) {
           </section>
         </div>
 
+        <section aria-labelledby="join-pass" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 id="join-pass" class="text-lg font-normal tracking-tight">Too busy for a job? Pass it on.</h2>
+          <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Fully booked, or asked for work outside your trade? Instead of “sorry, can’t help”, give the customer your Pass it on link. They describe the job, and checked local professionals quote for it.</p>
+          <ul class="grid gap-3 text-sm leading-relaxed text-[#263E34] sm:grid-cols-3">
+            <li class="rounded-xl bg-[#F0F3E9] p-4">If the job goes ahead with another Hobwell trade, you get half of the fee they pay as credit off your own next fees. Up to four credits a month.</li>
+            <li class="rounded-xl bg-[#F0F3E9] p-4">The customer chooses who to hire, and their details stay private. You only see how many jobs you’ve passed on.</li>
+            <li class="rounded-xl bg-[#F0F3E9] p-4">Your link appears in your trade account once Hobwell has checked your ID. It costs nothing to use.</li>
+          </ul>
+        </section>
+
         <section aria-labelledby="join-tools" class="flex flex-col gap-4">
           <h2 id="join-tools" class="text-lg font-normal tracking-tight">Free tools, for your own customers too</h2>
           <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${tools}</ul>
