@@ -682,8 +682,36 @@ type SearchItem = { query: string; page: string; clicks: number; impressions: nu
 /** To the Hobwell team on Mondays: where search is closest to paying off (lib/search-console.ts). */
 type SearchProgressItem = { customerClicks: number; top20: number; top50: number; companyPagesSeen: number; companyImpressions: number; companyClicks: number }
 
-export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number }, link: (path: string) => string): RenderedEmail {
+type SearchWeek = { from: string; to: string; clicks: number; impressions: number; position: number | null }
+type BrokenSearchPage = { page: string; impressions: number; status: number; to: string | null }
+
+export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number; weeks?: { thisWeek: SearchWeek; lastWeek: SearchWeek } | null; broken?: BrokenSearchPage[] | null }, link: (path: string) => string): RenderedEmail {
   const p = report.progress
+  const n = (x: number) => x.toLocaleString('en-GB')
+  const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  const range = (w: SearchWeek) => `${shortDate(w.from)} to ${shortDate(w.to)}`
+  const change = (now: number, before: number, what: string) => (now === before ? `${what} the same` : `${what} ${now > before ? 'up' : 'down'} ${n(Math.abs(now - before))}${before ? ` (${now > before ? '+' : '−'}${Math.round((Math.abs(now - before) / before) * 100)}%)` : ''}`)
+  const w = report.weeks
+  const weekBlocks = w
+    ? [
+        { type: 'p' as const, text: `This week (${range(w.thisWeek)}): ${n(w.thisWeek.clicks)} click${w.thisWeek.clicks === 1 ? '' : 's'} from ${n(w.thisWeek.impressions)} impressions${w.thisWeek.position ? `, average position ${w.thisWeek.position.toFixed(0)}` : ''}.` },
+        { type: 'note' as const, text: `Against the week before (${range(w.lastWeek)}, ${n(w.lastWeek.clicks)} clicks, ${n(w.lastWeek.impressions)} impressions): ${change(w.thisWeek.clicks, w.lastWeek.clicks, 'clicks')}, ${change(w.thisWeek.impressions, w.lastWeek.impressions, 'impressions')}.` },
+        { type: 'p' as const, text: 'Lower average position numbers are better: 1 is the top of Google, 11 is page two. Google’s figures run 2 to 3 days behind.' },
+      ]
+    : []
+  const broken = report.broken ?? []
+  const pathOf = (page: string) => page.replace(/^https?:\/\/[^/]+/, '') || '/'
+  const brokenBlocks = broken.length
+    ? [
+        { type: 'p' as const, text: `Fix these first: ${broken.length} page${broken.length === 1 ? '' : 's'} Google shows ${broken.length === 1 ? 'doesn’t' : 'don’t'} load properly, so people who click don’t reach an answer.` },
+        ...broken.slice(0, 10).map(b => ({
+          type: 'note' as const,
+          text: `${pathOf(b.page)}: ${b.status === 0 ? 'no response' : b.status >= 400 ? `error ${b.status}` : `temporary redirect${b.to ? ` to ${pathOf(b.to)}` : ''}`}, ${n(b.impressions)} impressions in 28 days`,
+        })),
+      ]
+    : report.broken
+      ? [{ type: 'p' as const, text: 'Every page Google showed in the last 28 days loads properly.' }]
+      : []
   const progressBlocks = p
     ? [
         { type: 'p' as const, text: 'Is Google starting to trust the site? A new site sits far down the results until other sites link to it, so watch these grow week to week.' },
@@ -695,13 +723,19 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
   const path = (page: string) => page.replace(/^https?:\/\/[^/]+/, '') || '/'
   const line = (r: SearchItem) => `“${r.query}” on ${path(r.page)}: position ${r.position.toFixed(1)}, ${r.impressions.toLocaleString('en-GB')} impressions, ${r.clicks} click${r.clicks === 1 ? '' : 's'}`
   return layout({
-    subject: `Search this week: ${report.totalClicks.toLocaleString('en-GB')} clicks from ${report.totalImpressions.toLocaleString('en-GB')} impressions`,
-    preheader: `${report.nearPageOne.length} searches close to page one, ${report.lowClicks.length} pages that need a better title.`,
+    subject: w
+      ? `Google this week: ${n(w.thisWeek.clicks)} clicks, ${n(w.thisWeek.impressions)} impressions${broken.length ? `, ${broken.length} page${broken.length === 1 ? '' : 's'} to fix` : ''}`
+      : `Search this week: ${n(report.totalClicks)} clicks from ${n(report.totalImpressions)} impressions`,
+    preheader: w
+      ? `${change(w.thisWeek.clicks, w.lastWeek.clicks, 'Clicks')}, ${change(w.thisWeek.impressions, w.lastWeek.impressions, 'impressions')} on the week before.`
+      : `${report.nearPageOne.length} searches close to page one, ${report.lowClicks.length} pages that need a better title.`,
     eyebrow: 'For the Hobwell team',
-    heading: 'Where search is closest to paying off.',
+    heading: 'Your week on Google.',
     greeting: 'Hello,',
     blocks: [
-      { type: 'p', text: 'From Google Search Console, the last 28 days.' },
+      ...weekBlocks,
+      ...brokenBlocks,
+      { type: 'p', text: 'The rest is from Google Search Console, the last 28 days.' },
       ...progressBlocks,
       { type: 'p', text: report.nearPageOne.length ? 'Close to page one (positions 8 to 20). Improve these pages: answer the search in the first lines, add an FAQ, and link to them from related pages.' : 'No searches close to page one yet with enough impressions.' },
       ...report.nearPageOne.map(r => ({ type: 'note' as const, text: line(r) })),

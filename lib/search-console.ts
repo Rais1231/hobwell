@@ -88,6 +88,74 @@ export async function searchRows(): Promise<SearchRow[] | null> {
   return (data.rows ?? []).map(r => ({ query: r.keys[0], page: r.keys[1], clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position }))
 }
 
+export type WeekTotals = { from: string; to: string; clicks: number; impressions: number; position: number | null }
+
+/**
+ * The latest 7 days Google has data for against the 7 before. Search Console runs 2 to 3 days behind, so the
+ * weeks end on its newest day rather than today.
+ */
+export async function weekOnWeek(): Promise<{ thisWeek: WeekTotals; lastWeek: WeekTotals } | null> {
+  if (!searchConsoleConfigured()) return null
+  const day = (offset: number) => new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10)
+  const accessToken = await token()
+  const site = await siteFor(accessToken)
+  const res = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ startDate: day(21), endDate: day(0), dimensions: ['date'], rowLimit: 100, dataState: 'all' }),
+    signal: AbortSignal.timeout(20_000),
+  })
+  if (!res.ok) throw await googleError(res, 'search analytics by date')
+  const rows = ((await res.json()) as { rows?: { keys: [string]; clicks: number; impressions: number; position: number }[] }).rows ?? []
+  if (!rows.length) return null
+  const latest = rows.map(r => r.keys[0]).sort().at(-1) as string
+  const back = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10)
+  const week = (from: string, to: string): WeekTotals => {
+    const days = rows.filter(r => r.keys[0] >= from && r.keys[0] <= to)
+    const impressions = days.reduce((n, r) => n + r.impressions, 0)
+    return { from, to, clicks: days.reduce((n, r) => n + r.clicks, 0), impressions, position: impressions ? days.reduce((n, r) => n + r.position * r.impressions, 0) / impressions : null }
+  }
+  return { thisWeek: week(back(latest, 6), latest), lastWeek: week(back(latest, 13), back(latest, 7)) }
+}
+
+export type BrokenPage = { page: string; impressions: number; status: number; to: string | null }
+
+/**
+ * Pages Google showed in the last 28 days that don't load for the people who click them: errors, and temporary
+ * redirects (often an old address bounced to an index page). Permanent redirects are fine, as Google follows them.
+ * Only this site's own addresses are fetched.
+ */
+export async function brokenPages(rows: SearchRow[], host = 'hobwell.co.uk'): Promise<BrokenPage[]> {
+  const byPage = new Map<string, number>()
+  for (const r of rows) byPage.set(r.page, (byPage.get(r.page) ?? 0) + r.impressions)
+  const pages = [...byPage]
+    .filter(([page]) => {
+      try {
+        const h = new URL(page).hostname
+        return h === host || h === `www.${host}`
+      } catch {
+        return false
+      }
+    })
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 80)
+  const broken: BrokenPage[] = []
+  for (let i = 0; i < pages.length; i += 8) {
+    await Promise.all(
+      pages.slice(i, i + 8).map(async ([page, impressions]) => {
+        try {
+          const res = await fetch(page, { method: 'HEAD', redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(8000) })
+          if (res.status < 300 || res.status === 301 || res.status === 308) return
+          broken.push({ page, impressions, status: res.status, to: res.headers.get('location') })
+        } catch {
+          broken.push({ page, impressions, status: 0, to: null })
+        }
+      }),
+    )
+  }
+  return broken.sort((a, b) => b.impressions - a.impressions)
+}
+
 // Searches by people, not SEO tools (site:, intitle: and similar), and not for Hobwell itself (already first).
 const isCustomerSearch = (query: string) => !/\b(?:site|intitle|inurl|intext|related|cache):/i.test(query) && !/\bhobwell\b/i.test(query)
 
@@ -146,8 +214,19 @@ export async function sendSearchReport(link: (path: string) => string, now = new
   const rows = await searchRows()
   if (!rows) return null
   const report = opportunities(rows)
+  // Extras: the email still goes without them if either fails.
+  const [weeks, broken] = await Promise.all([
+    weekOnWeek().catch(error => {
+      console.warn('[search] week-on-week failed:', error instanceof Error ? error.message : error)
+      return null
+    }),
+    brokenPages(rows).catch(error => {
+      console.warn('[search] page check failed:', error instanceof Error ? error.message : error)
+      return null
+    }),
+  ])
   const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
-  const email = staffSearchReportEmail({ ...report, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
+  const email = staffSearchReportEmail({ ...report, weeks, broken, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
   const sent = await Promise.all(staff.map(to => sendEmail({ to, ...email })))
   return sent.filter(Boolean).length
 }
