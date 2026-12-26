@@ -49,6 +49,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/research', priority: 0.6, changeFrequency: 'weekly' },
   { path: '/developers', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/research/trade-closures', priority: 0.7, changeFrequency: 'daily' },
+  { path: '/research/high-wycombe-trades', priority: 0.7, changeFrequency: 'daily' },
   { path: '/research/new-company-survival', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/experiences', priority: 0.5, changeFrequency: 'monthly' },
 ]

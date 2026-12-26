@@ -4,6 +4,7 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
 import { closureRate, type ClosuresReport } from '@/lib/research/closures'
 import { MIN_BUSINESSES, MIN_QUOTES, MIN_TRADES, type PricesReport } from '@/lib/research/prices'
+import type { LocalTradesReport } from '@/lib/research/local-trades'
 import { oneIn, pct, type SurvivalReport } from '@/lib/research/survival'
 import { shareImage } from '@/lib/share-cards'
 
@@ -350,6 +351,118 @@ export async function notFoundPage(origin: string) {
   )
 }
 
+// ---------- /research/high-wycombe-trades ----------
+
+export async function localTradesPage(r: LocalTradesReport, origin: string) {
+  const towns = r.towns.map(t => t.name)
+  const area = towns.join(', ').replace(/, ([^,]*)$/, ' and $1')
+  const share = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
+  const net = r.totals.newYear - r.totals.dissolvedYear
+  const biggest = [...r.groups].sort((a, b) => b.active - a.active)[0]
+  const summary = [
+    `${n(r.totals.active)} building-trade limited companies are registered in ${area} and still active. ${share(r.totals.established, r.totals.active)}% of them have been trading for ten years or more.`,
+    `In the last 12 months ${n(r.totals.newYear)} were set up and ${n(r.totals.dissolvedYear)} were dissolved: a net ${net >= 0 ? 'gain' : 'loss'} of ${n(Math.abs(net))}. ${n(r.totals.insolvent)} are in liquidation, administration or another insolvency process right now.`,
+    biggest ? `The biggest trade is ${biggest.label.toLowerCase()}, with ${n(biggest.active)} active companies.` : '',
+  ].filter(Boolean)
+
+  const figures = [
+    ['Active now', r.totals.active],
+    ['Trading 10+ years', r.totals.established],
+    ['New, last 12 months', r.totals.newYear],
+    ['Dissolved, last 12 months', r.totals.dissolvedYear],
+  ] as const
+
+  const head = (first: string) =>
+    `<thead><tr class="border-b border-[#DDE2D5] text-sm text-[#4E5B4C]"><th scope="col" class="${th}">${first}</th><th scope="col" class="${th} text-right">Active</th><th scope="col" class="${th} text-right">Trading 10+ years</th><th scope="col" class="${th} text-right">New</th><th scope="col" class="${th} text-right">Dissolved</th><th scope="col" class="${th} text-right">Insolvency now</th></tr></thead>`
+  const row = (label: string, f: { active: number; established: number; newYear: number; dissolvedYear: number; insolvent: number }) =>
+    `<td class="${td} text-right">${n(f.active)}</td><td class="${td} text-right">${n(f.established)} <span class="text-[#4E5B4C]">(${share(f.established, f.active)}%)</span></td><td class="${td} text-right">${n(f.newYear)}</td><td class="${td} text-right">${n(f.dissolvedYear)}</td><td class="${td} text-right">${n(f.insolvent)}</td>`
+  const groupRows = [...r.groups].sort((a, b) => b.active - a.active).map(g => `<tr class="border-b border-[#DDE2D5]"><th scope="row" class="${th}">${escapeHtml(g.label)}</th>${row(g.label, g)}</tr>`).join('')
+  const townRows = r.towns.map(t => `<tr class="border-b border-[#DDE2D5]"><th scope="row" class="${th}"><a href="/${t.slug}" class="${link}">${escapeHtml(t.name)}</a></th>${row(t.name, t)}</tr>`).join('')
+  const year = (iso: string) => iso.slice(0, 4)
+
+  const week = r.week.registered.length
+    ? `<ul class="flex flex-col divide-y divide-[#DDE2D5] rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF]">${r.week.registered
+        .slice(0, 20)
+        .map(c => `<li class="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-[15px]"><a href="/check/${escapeHtml(c.number)}" class="${link}">${escapeHtml(c.name)}</a><span class="text-sm text-[#4E5B4C]">${escapeHtml(c.trade)} · ${escapeHtml(c.town)} · registered ${escapeHtml(day(c.registered))}</span></li>`)
+        .join('')}</ul>${r.week.registered.length > 20 ? `<p class="text-sm text-[#4E5B4C]">And ${n(r.week.registered.length - 20)} more.</p>` : ''}`
+    : '<p class="text-[15px] text-[#4E5B4C]">No new building-trade companies were registered here in the last 7 days.</p>'
+
+  const longest = r.longest.length
+    ? `<ol class="flex flex-col divide-y divide-[#DDE2D5] rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF]">${r.longest
+        .map(c => `<li class="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-[15px]"><a href="/check/${escapeHtml(c.number)}" class="${link}">${escapeHtml(c.name)}</a><span class="text-sm text-[#4E5B4C]">${escapeHtml(c.trade)} · ${escapeHtml(c.town)} · trading since ${escapeHtml(year(c.since))}</span></li>`)
+        .join('')}</ol>`
+    : '<p class="text-[15px] text-[#4E5B4C]">Couldn’t confirm the filings for this list today. It’s rebuilt daily.</p>'
+
+  const body = `
+        ${header('Hobwell research · Companies House data · updated daily', `Building trades in ${area}: the register in numbers`, `Every building-trade limited company registered in High Wycombe and the south Bucks towns around it: how many there are, how long they’ve traded, and who opened and closed this week. From the public Companies House register.`)}
+
+        <section aria-label="Key figures" class="flex flex-col gap-6">
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#DDE2D5] lg:grid-cols-4">
+            ${figures.map(([label, value]) => `<div class="flex flex-col gap-1 bg-[#FFFFFF] p-5"><dt class="text-sm text-[#4E5B4C]">${escapeHtml(label)}</dt><dd class="text-3xl font-normal tabular-nums tracking-tight text-[#263E34]">${n(value)}</dd></div>`).join('')}
+          </dl>
+          <div class="flex max-w-3xl flex-col gap-3 text-pretty text-[15px] leading-relaxed text-[#263E34]">${summary.map(s => `<p>${escapeHtml(s)}</p>`).join('')}</div>
+        </section>
+
+        <section aria-labelledby="week-title" class="flex flex-col gap-4">
+          <h2 id="week-title" class="text-xl font-normal tracking-tight">This week on the register</h2>
+          <p class="max-w-3xl text-[15px] leading-relaxed text-[#4E5B4C]">From ${escapeHtml(day(r.weekFrom))}: ${n(r.week.registered.length)} new building-trade compan${r.week.registered.length === 1 ? 'y' : 'ies'} registered, and ${n(r.week.dissolved)} dissolved. A new company has no track record yet, which isn’t a bad sign on its own, but check who’s behind it.</p>
+          ${week}
+        </section>
+
+        <section aria-labelledby="trades-title" class="flex flex-col gap-4">
+          <h2 id="trades-title" class="text-xl font-normal tracking-tight">By trade</h2>
+          <div class="overflow-x-auto"><table class="w-full min-w-[40rem] text-[15px]"><caption class="sr-only">Building-trade companies by trade, ${escapeHtml(area)}</caption>${head('Trade')}<tbody>${groupRows}</tbody></table></div>
+          <p class="text-sm text-[#4E5B4C]">“New” and “Dissolved” cover ${escapeHtml(day(r.yearFrom))} to ${escapeHtml(day(r.generatedAt))}. The other columns are as of today.</p>
+        </section>
+
+        <section aria-labelledby="towns-title" class="flex flex-col gap-4">
+          <h2 id="towns-title" class="text-xl font-normal tracking-tight">By town</h2>
+          <div class="overflow-x-auto"><table class="w-full min-w-[40rem] text-[15px]"><caption class="sr-only">Building-trade companies by town</caption>${head('Town')}<tbody>${townRows}</tbody></table></div>
+        </section>
+
+        <section aria-labelledby="longest-title" class="flex flex-col gap-4">
+          <h2 id="longest-title" class="text-xl font-normal tracking-tight">The longest-trading, with filings up to date</h2>
+          <p class="max-w-3xl text-[15px] leading-relaxed text-[#4E5B4C]">The ${n(r.longest.length)} oldest building-trade companies here that are still active, with no overdue accounts or confirmation statement and no insolvency history, each checked against its Companies House record today. <span class="text-[#263E34]">This isn’t a recommendation:</span> a long record says nothing about the quality of anyone’s work, and Hobwell hasn’t checked their ID or insurance unless they have a Hobwell record.</p>
+          ${longest}
+        </section>
+
+        <section aria-labelledby="method-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
+          <h2 id="method-title" class="text-base font-normal tracking-tight text-[#263E34]">How we counted</h2>
+          <p><span class="text-[#263E34]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Only limited companies are on it: sole traders and partnerships aren’t counted.</p>
+          <p><span class="text-[#263E34]">Which companies:</span> building-trade SIC codes (41201–41202 and 43110–43999), with a registered office in one of each town’s postcode districts. A registered office is often an accountant’s or a director’s home, so it may not be where the company works.</p>
+          <p><span class="text-[#263E34]">Dissolved isn’t the same as failed.</span> Many owners close a company voluntarily. Insolvency is the clearer sign that a company couldn’t pay its debts.</p>
+          <p>Thinking of hiring one? <a href="/check" class="${link}">Check any company free</a>, or <a href="/tools/company-watch" class="${link}">get an email if its status changes</a>. The same figures for ten towns: <a href="/research/trade-closures" class="${link}">building trade closures</a>.</p>
+        </section>
+
+        ${useThisData('high-wycombe-trades', null)}`
+
+  return researchPage(
+    {
+      slug: 'high-wycombe-trades',
+      crumb: 'High Wycombe trades',
+      title: `Building trades in High Wycombe and south Bucks: the register in numbers — Hobwell research`,
+      description: `${n(r.totals.active)} active building-trade companies in ${area}, ${n(r.totals.dissolvedYear)} dissolved in the last 12 months, and this week’s new registrations. From Companies House, updated daily.`,
+      origin,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Dataset',
+          name: `Building-trade companies in ${area}`,
+          description: 'Building-trade limited companies by trade and town, with new, dissolved and insolvent counts, from the Companies House register.',
+          url: `${origin}/research/high-wycombe-trades`,
+          temporalCoverage: `${r.yearFrom}/${r.generatedAt.slice(0, 10)}`,
+          dateModified: r.generatedAt.slice(0, 10),
+          isAccessibleForFree: true,
+          license: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+          creator: { '@type': 'Organization', name: 'Hobwell', url: origin },
+          isBasedOn: 'https://find-and-update.company-information.service.gov.uk/',
+        },
+      ],
+    },
+    body,
+  )
+}
+
 // ---------- /research ----------
 
 export async function researchIndexPage(origin: string, { pricesLive }: { pricesLive: boolean }) {
@@ -358,6 +471,7 @@ export async function researchIndexPage(origin: string, { pricesLive }: { prices
   const body = `
         ${header('Hobwell research', 'Open data on UK home repairs and the businesses that do them', 'Reports built from public registers and Hobwell’s own data, updated daily. Free to quote and republish with a credit and a link.')}
         <ul class="grid gap-4 sm:grid-cols-2">
+          ${card('/research/high-wycombe-trades', 'High Wycombe and south Bucks building trades', 'Every building-trade company on the register in High Wycombe, Marlow, Beaconsfield and Amersham: by trade, this week’s new and closed, and the longest-trading.', 'Companies House data')}
           ${card('/research/trade-closures', 'Building trade company closures, town by town', 'How many building-trade companies opened, closed and went into insolvency this year, from Companies House.', 'Companies House data')}
           ${card('/research/new-company-survival', 'How many new building companies last two years?', 'Of the building-trade companies set up since 2023, how many were dissolved within two years, town by town.', 'Companies House data')}
           ${pricesLive ? card('/research/home-repair-prices', 'What home repairs really cost', 'What checked professionals actually quoted homeowners on Hobwell, by trade.', 'Hobwell quote data') : ''}
