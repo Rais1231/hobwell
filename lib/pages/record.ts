@@ -4,6 +4,7 @@ import type { OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, type PageMeta } from '@/lib/page-template'
 import { workRecordsHtml } from '@/lib/pages/work-records'
 import { workRecords } from '@/lib/signoffs'
+import { standardFor } from '@/lib/standard'
 
 // A tradesperson's public Hobwell record at /r/<id>, plus the badge and QR code that link to it.
 // It shows only what the open feed already publishes for businesses that opted in: never a phone, email or address.
@@ -83,6 +84,15 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
           <section aria-labelledby="checked-title" class="mt-10 border-t border-[#DDE2D5] pt-6">
             <h2 id="checked-title" class="text-lg font-normal tracking-tight">What Hobwell has checked</h2>
             <ul class="mt-2 divide-y divide-[#DDE2D5]">${credentials}</ul>
+          </section>
+
+          <section aria-labelledby="standard-title" class="mt-8 rounded-2xl bg-[#F0F3E9] p-5">
+            <h2 id="standard-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 20, 'text-[#244B3D]')}Meets the Hobwell standard</h2>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#4E5B4C]">The same rules every business on Hobwell keeps. If one stops being met, this record and its jobs stop until it’s put right.</p>
+            <ul class="mt-3 flex flex-col gap-2.5">${standardFor(Boolean(trade.companyNumber))
+              .map(s => `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3">${icon('check', 16, 'mt-0.5 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(s.title)}</span><span class="block text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(s.rule)}</span></span></li>`)
+              .join('')}</ul>
+            <a href="/rules#standard" class="mt-3 inline-block text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How each rule is enforced</a>
           </section>
 
           <section aria-labelledby="track-title" class="mt-8 border-t border-[#DDE2D5] pt-6">

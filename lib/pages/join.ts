@@ -3,6 +3,7 @@ import type { FoundingStatus } from '@/lib/founding'
 import { MATCH_FEE_BANDS } from '@/lib/match-fees'
 import { escapeHtml } from '@/lib/page-template'
 import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
+import { STANDARD } from '@/lib/standard'
 
 // /join: the pitch for tradespeople, to share by link, and /join/flyer: the same as a printable A4 sheet.
 // Fees come from MATCH_FEE_BANDS, so both stay right if prices change.
@@ -72,6 +73,15 @@ export function joinBody(qr: string, founding: FoundingStatus | null = null) {
         <section aria-labelledby="join-how" class="flex flex-col gap-4">
           <h2 id="join-how" class="text-lg font-normal tracking-tight">How it works</h2>
           <ol class="grid gap-3 sm:grid-cols-3">${steps}</ol>
+        </section>
+
+        <section aria-labelledby="join-standard" class="flex flex-col gap-4">
+          <div class="flex max-w-2xl flex-col gap-2">
+            <h2 id="join-standard" class="text-lg font-normal tracking-tight">The Hobwell standard</h2>
+            <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Every business on Hobwell meets the same rules, and your public record shows customers you do. They’re enforced by the site itself, so nobody gets in, or stays in, without them. The company record rule is only for limited companies.</p>
+          </div>
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${STANDARD.map(s => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">${icon(s.icon, 20, 'text-[#244B3D]')}<span class="text-[15px] text-[#263E34]">${escapeHtml(s.title)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(s.rule)} ${escapeHtml(s.how)}</span></li>`).join('')}</ul>
+          <a href="/rules#standard" class="${link} w-fit text-sm">How each rule is enforced</a>
         </section>
 
         <section aria-labelledby="join-sole" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-6 sm:flex-row sm:items-start sm:gap-8 sm:p-8">
