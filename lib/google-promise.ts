@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, desc, eq, gte, inArray, isNull, lt } from 'drizzle-orm'
+import { and, desc, eq, gte, inArray, isNull, lt, or } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { supportOrder } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
@@ -155,10 +155,20 @@ async function refund(order: Order): Promise<'refunded' | 'skipped' | 'failed'> 
 /** Cron: refunds every order past its deadline that isn't done, and reminds staff about orders still waiting to start. */
 export async function runGooglePromise(link: (path: string) => string) {
   const now = new Date()
+  // Not done by the deadline, or marked done only after it: both are owed a refund. Including the second keeps
+  // retrying a refund that failed (or waited for the other Stripe mode) when "Set up done" was pressed late.
   const late = await db
     .select()
     .from(supportOrder)
-    .where(and(eq(supportOrder.package, PACKAGE), eq(supportOrder.status, 'paid'), isNull(supportOrder.completedAt), lt(supportOrder.dueBy, now)))
+    .where(
+      and(
+        eq(supportOrder.package, PACKAGE),
+        eq(supportOrder.status, 'paid'),
+        isNull(supportOrder.refundId),
+        lt(supportOrder.dueBy, now),
+        or(isNull(supportOrder.completedAt), gte(supportOrder.completedAt, supportOrder.dueBy)),
+      ),
+    )
     .limit(50)
   let refunded = 0
   for (const order of late) if ((await refund(order)) === 'refunded') refunded++
