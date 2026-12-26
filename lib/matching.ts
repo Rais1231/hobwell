@@ -7,7 +7,7 @@ import { BASE_CREDENTIALS, CREDENTIALS, SERVICES, type CredentialType, outwardCo
 import { db } from '@/lib/db'
 import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail } from '@/lib/email-templates'
+import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail, startDayEmail } from '@/lib/email-templates'
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
 import { mediaFor } from '@/lib/job-media'
 import { sendPushTo } from '@/lib/push'
@@ -367,6 +367,17 @@ export async function tradeJobs(tradeUserId: string, { all = false }: { all?: bo
       chosenAt: match.chosenAt?.toISOString() ?? null,
       inTouch: Boolean(match.customerInTouchAt),
       outcome: match.outcome,
+      // The customer's steps for this job, read-only here: only the customer can mark them.
+      milestones: chosen
+        ? {
+            inTouchAt: match.customerInTouchAt?.toISOString() ?? null,
+            startOn: match.startOn,
+            startedAt: match.workStartedAt?.toISOString() ?? null,
+            finishedAt: match.finishedAt?.toISOString() ?? null,
+            priceAsAgreed: match.priceAsAgreed,
+            workAsAgreed: match.workAsAgreed,
+          }
+        : null,
       canReportNoReply:
         chosen && !match.customerInTouchAt && !match.noReplyReportedAt && fee?.status === 'succeeded' && Date.now() - chosenAt >= NO_REPLY_AFTER_DAYS * DAY && Date.now() - chosenAt <= NO_REPLY_UNTIL_DAYS * DAY,
       noReplyFrom: chosen ? new Date(chosenAt + NO_REPLY_AFTER_DAYS * DAY).toISOString() : null,
@@ -837,7 +848,8 @@ export async function recordMilestone(customerId: string, matchId: number, step:
   if (step === 'date_agreed') {
     const day = startDay(input.startOn)
     if (!day) return fail('bad-date')
-    set = { ...inTouch, startOn: day }
+    // A changed day gets its own reminder on the new morning.
+    set = { ...inTouch, startOn: day, startReminderSentAt: sql`case when ${briefMatch.startOn} = ${day} then ${briefMatch.startReminderSentAt} else null end` }
     guard = sql`${briefMatch.workStartedAt} is null and ${briefMatch.outcome} is null`
   } else if (step === 'started') {
     set = { ...inTouch, workStartedAt: sql`coalesce(${briefMatch.workStartedAt}, now())` }
@@ -861,6 +873,34 @@ export async function recordMilestone(customerId: string, matchId: number, step:
     .where(and(eq(briefMatch.id, matchId), eq(briefMatch.status, 'chosen'), owned, guard))
     .returning({ id: briefMatch.id })
   return updated ? { ok: true as const, value: true } : fail('not-found')
+}
+
+/**
+ * Daily: on the morning work is due to start, the customer gets the agreed terms again and a one-tap link to mark
+ * it started. Once per start day: a row is claimed before sending, and changing the day clears the claim.
+ */
+export async function sendStartDayReminders(link: (path: string) => string) {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' })
+  const due = await db
+    .select({ match: briefMatch, brief: jobBrief, customer: { name: user.name, email: user.email }, businessName: tradeAccount.businessName })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .innerJoin(user, eq(user.id, jobBrief.userId))
+    .innerJoin(tradeAccount, eq(tradeAccount.userId, briefMatch.tradeUserId))
+    .where(and(eq(briefMatch.status, 'chosen'), eq(briefMatch.startOn, today), isNull(briefMatch.workStartedAt), isNull(briefMatch.outcome), isNull(briefMatch.startReminderSentAt)))
+    .limit(200)
+  let sent = 0
+  for (const row of due) {
+    const [claimed] = await db
+      .update(briefMatch)
+      .set({ startReminderSentAt: new Date() })
+      .where(and(eq(briefMatch.id, row.match.id), eq(briefMatch.startOn, today), isNull(briefMatch.startReminderSentAt)))
+      .returning({ id: briefMatch.id })
+    if (!claimed) continue
+    const email = startDayEmail({ name: row.customer.name }, { title: row.brief.title, businessName: row.businessName, pence: row.match.quotePence, when: row.match.quoteAvailability }, link)
+    if (await sendEmail({ to: row.customer.email, ...email })) sent++
+  }
+  return { due: due.length, sent }
 }
 
 /** Daily: asks customers chosen a few days ago whether the job went ahead. */
