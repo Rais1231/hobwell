@@ -378,14 +378,18 @@ export function chosenTradeEmail(
 /** To the tradesperson, once their ID and insurance are both verified: they now receive jobs, and here's their badge. */
 export function tradeCheckedEmail(person: { name: string }, business: { name: string }, link: (path: string) => string): RenderedEmail {
   return layout({
-    subject: 'You’re checked on Hobwell',
-    preheader: 'Your ID and insurance are verified. Here’s your badge for your website and van.',
+    subject: 'You’re checked on Hobwell: your badge is ready',
+    preheader: 'Your ID and insurance are verified. Add your badge to your quotes and website so customers see it.',
     eyebrow: 'Checks complete',
     heading: 'You’re checked.',
     greeting: `Hi ${firstName(person.name)},`,
     blocks: [
       { type: 'p', text: `We’ve verified your ID and insurance, so ${business.name} can now receive local jobs that match your trade and postcodes. We’ll email you as soon as one comes in.` },
-      { type: 'p', text: 'Now show customers you’re checked. Turn on your public record in your dashboard and you’ll get a “Checked on Hobwell” badge to paste into your website, plus a QR code for your van, invoices and cards. It links to your record, which shows your checks but never your phone, email or address.' },
+      { type: 'p', text: 'Customers comparing quotes pick the one they trust. A “Checked on Hobwell” badge shows them you’ve been checked before they’ve even called. Turn on your public record in your dashboard to get it, then use it where customers see it:' },
+      { type: 'note', text: 'On your website: paste one line of code from your dashboard. Tapping the badge opens your public record, so customers can check for themselves.' },
+      { type: 'note', text: 'In your email signature, if you’re a limited company, so every quote and invoice you send shows it.' },
+      { type: 'note', text: 'On your van, invoices and cards, with the QR code from your dashboard.' },
+      { type: 'p', text: 'Your record shows your checks, but never your phone, email or address.' },
       { type: 'button', label: 'Get your badge', href: link('/trade#record') },
       { type: 'note', text: 'It takes two minutes. If whoever looks after your website isn’t sure what to do, forward them this email: they just paste the code from your dashboard where they want the badge to appear.' },
     ],
