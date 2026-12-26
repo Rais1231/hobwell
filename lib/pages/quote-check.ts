@@ -179,6 +179,29 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
       url: `${origin}/quote-check`,
       image: `${origin}/quote-check/og${query}`,
       noindex: Boolean(c),
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Free tools', item: `${origin}/tools` },
+            { '@type': 'ListItem', position: 3, name: 'Is this quote fair?', item: `${origin}/quote-check` },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: 'Is this quote fair? Free UK quote check',
+          description: 'Check a price you’ve been quoted against typical UK prices for common home jobs, and get the questions worth asking.',
+          url: `${origin}/quote-check`,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Any',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+          publisher: { '@type': 'Organization', name: 'Hobwell', url: origin },
+        },
+      ],
     },
     body,
   )
