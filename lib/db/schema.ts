@@ -250,6 +250,7 @@ export const briefMatch = pgTable(
     finishedAt: timestamp('finished_at', { withTimezone: true }),
     priceAsAgreed: boolean('price_as_agreed'),
     workAsAgreed: boolean('work_as_agreed'),
+    startReminderSentAt: timestamp('start_reminder_sent_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

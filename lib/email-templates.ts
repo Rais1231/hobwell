@@ -1181,6 +1181,32 @@ export function matchedLaterEmail(person: { name: string }, job: { title: string
 }
 
 /** To the customer, a few days after choosing: did the job go ahead? */
+/** The morning work is due to start: the agreed terms again, and one tap to mark it started. */
+export function startDayEmail(
+  person: { name: string },
+  job: { title: string; businessName: string; pence: number | null; when: string | null },
+  link: (path: string) => string,
+): RenderedEmail {
+  const price = job.pence ? `£${(job.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: job.pence % 100 ? 2 : 0 })}` : null
+  return layout({
+    subject: `Today: ${job.businessName} is due to start`,
+    preheader: 'What you agreed, in one place, before work begins.',
+    eyebrow: 'Start day',
+    heading: `${job.businessName} is due today`,
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Today is the start day you agreed for “${job.title}”. Before work begins, here’s what you agreed:` },
+      ...(price ? [{ type: 'note' as const, text: `Price: ${price}, as quoted. The quote on your jobs page is your written record of what’s included.` }] : []),
+      { type: 'note', text: 'Paying: a small deposit, or paying for materials up front, is normal. Don’t pay most of the price before the work is done.' },
+      { type: 'note', text: 'Changes: if the price needs to change, agree the new price in writing before the extra work starts.' },
+      { type: 'button', label: 'Mark work started', href: link('/jobs') },
+      { type: 'p', text: 'If the day has moved, change it on your jobs page and we’ll remind you on the new day instead.' },
+    ],
+    reason: 'You’re getting this because you set a start day for a job on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
 export function followUpEmail(person: { name: string }, job: { title: string; businessName: string }, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `How’s it going with ${job.businessName}?`,

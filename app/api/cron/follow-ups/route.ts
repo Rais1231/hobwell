@@ -12,7 +12,7 @@ import { sendSearchReport } from '@/lib/search-console'
 import { checkCompanies } from '@/lib/company-watch'
 import { deleteOldMedia } from '@/lib/job-media'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
-import { expandDirectRequests, retryUnmatched, sendFollowUps } from '@/lib/matching'
+import { expandDirectRequests, retryUnmatched, sendFollowUps, sendStartDayReminders } from '@/lib/matching'
 import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
 
 // Called daily by Vercel Cron, which sends "Authorization: Bearer <CRON_SECRET>". Refuses everything without the secret.
@@ -28,6 +28,10 @@ export async function GET(req: Request) {
   // Companies House first, so a company closed overnight isn't re-matched by retryUnmatched below.
   const companies = await checkCompanies(link)
   const result = await sendFollowUps(link)
+  const startDays = await sendStartDayReminders(link).catch(error => {
+    console.warn('[cron] start day reminders failed:', error instanceof Error ? error.message : error)
+    return null
+  })
   const rematched = await retryUnmatched(link)
   // Briefs sent to one business by name, whose two days of first refusal are over without a quote.
   const directExpanded = await expandDirectRequests(link).catch(error => {
@@ -89,5 +93,5 @@ export async function GET(req: Request) {
     console.warn('[cron] google promise failed:', error instanceof Error ? error.message : error)
     return null
   })
-  return Response.json({ ...result, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, startDays, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise }, { headers: { 'Cache-Control': 'no-store' } })
 }
