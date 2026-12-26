@@ -182,6 +182,74 @@
           <p id="flags-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
           <ul id="flags-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
+        <section id="partners-admin" aria-labelledby="partners-admin-title" class="mt-10">
+          <h2 id="partners-admin-title" class="text-lg font-normal tracking-tight">Agent partners</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Estate and letting agents with a free check page in their name to send clients to. Add one, send them the link, and tell them each month what their clients did with it. The public pitch is <a href="/partners" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">/partners</a>.</p>
+          <form id="partners-add" class="mt-4 flex flex-wrap items-end gap-2">
+            <label class="flex flex-col gap-1 text-sm text-[#4E5B4C]">Agency name<input name="name" required maxlength="80" autocomplete="off" placeholder="e.g. Chiltern Lettings" class="min-h-10 w-56 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-sm text-[#263E34]"></label>
+            <label class="flex flex-col gap-1 text-sm text-[#4E5B4C]">Website<input name="website" maxlength="200" autocomplete="off" placeholder="optional" class="min-h-10 w-56 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-sm text-[#263E34]"></label>
+            <label class="flex flex-col gap-1 text-sm text-[#4E5B4C]">Town<input name="town" maxlength="40" autocomplete="off" placeholder="optional" class="min-h-10 w-40 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-sm text-[#263E34]"></label>
+            <button type="submit" class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Add</button>
+          </form>
+          <p id="partners-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
+          <ul id="partners-list" class="mt-4 flex flex-col gap-3"></ul>
+          <script>
+            (() => {
+              const $ = id => document.getElementById(id);
+              const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+              const when = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+              const status = text => { $('partners-status').textContent = text; };
+              const render = items => {
+                $('partners-list').innerHTML = items.length
+                  ? items.map(p => {
+                      const url = `${location.origin}/partners/${p.slug}`;
+                      const used = [`${p.visits} visit${p.visits === 1 ? '' : 's'}`, `${p.checks} company check${p.checks === 1 ? '' : 's'}`, `${p.quotes} quote check${p.quotes === 1 ? '' : 's'}`, `${p.briefs} job${p.briefs === 1 ? '' : 's'} started`].join(' · ');
+                      return `<li class="flex flex-col gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm" data-slug="${esc(p.slug)}">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2"><span class="text-[#263E34]">${esc(p.name)}${p.town ? ` · ${esc(p.town)}` : ''}</span><span class="text-[#4E5B4C]">added ${esc(when(p.createdAt))}${p.lastUsedAt ? ` · last used ${esc(when(p.lastUsedAt))}` : ''}</span></div>
+                        <p class="text-[#4E5B4C]">${used}</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <a href="${esc(url)}" target="_blank" rel="noopener" class="break-all text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(url.replace(/^https?:\/\//, ''))}</a>
+                          <button type="button" data-action="copy" data-url="${esc(url)}" class="inline-flex min-h-9 items-center rounded-full border border-[#DDE2D5] px-3 text-[#263E34] hover:border-[#929E73]">Copy link</button>
+                          <button type="button" data-action="remove" class="inline-flex min-h-9 items-center rounded-full border border-[#DDE2D5] px-3 text-[#263E34] hover:border-[#929E73]">Remove</button>
+                        </div>
+                      </li>`;
+                    }).join('')
+                  : '<li class="text-sm text-[#4E5B4C]">No partners yet.</li>';
+              };
+              const call = async body => {
+                const res = await fetch('/api/admin/partners', body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin', cache: 'no-store' });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw Object.assign(new Error(String(res.status)), { code: data.error });
+                render(data.items);
+                return data;
+              };
+              call().catch(() => {});
+              $('partners-add').addEventListener('submit', async event => {
+                event.preventDefault();
+                const form = event.currentTarget;
+                try {
+                  const data = await call({ action: 'add', name: form.name.value, website: form.website.value, town: form.town.value });
+                  status(`Added. Their page: ${location.origin}/partners/${data.added}`);
+                  form.reset();
+                } catch (error) {
+                  status(error.code === 'exists' ? 'There’s already a partner with that name.' : error.code === 'invalid' ? 'Check the name and website.' : 'That didn’t work. Try again.');
+                }
+              });
+              $('partners-list').addEventListener('click', async event => {
+                const btn = event.target.closest('[data-action]');
+                if (!btn) return;
+                if (btn.dataset.action === 'copy') {
+                  await navigator.clipboard?.writeText(btn.dataset.url).catch(() => {});
+                  btn.textContent = 'Copied';
+                  return;
+                }
+                const slug = btn.closest('[data-slug]').dataset.slug;
+                if (!confirm('Remove this partner? Their page will stop working.')) return;
+                try { await call({ action: 'remove', slug }); status('Removed.'); } catch { status('That didn’t work. Try again.'); }
+              });
+            })();
+          </script>
+        </section>
         <section id="outreach-admin" aria-labelledby="outreach-admin-title" class="mt-10">
           <h2 id="outreach-admin-title" class="text-lg font-normal tracking-tight">Trades you’re approaching</h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Companies you’re contacting one at a time to join. Set where each one is and add a note after every call. A company shows as <strong class="font-medium text-[#263E34]">Joined</strong> by itself once a trade account signs up with its company number.</p>

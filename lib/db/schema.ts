@@ -754,3 +754,18 @@ export const invoice = pgTable(
   },
   t => [uniqueIndex('invoice_trade_number_key').on(t.tradeUserId, t.number)],
 )
+
+// Estate and letting agents (and other local partners) with their own free check page, /partners/<slug>
+// (lib/partners.ts). The counters are what their clients did from it, so staff can tell an agent what it's worth.
+export const partner = pgTable('partner', {
+  slug: text('slug').primaryKey(),
+  name: text('name').notNull(),
+  website: text('website'),
+  town: text('town'),
+  visits: integer('visits').notNull().default(0),
+  checks: integer('checks').notNull().default(0),
+  quotes: integer('quotes').notNull().default(0),
+  briefs: integer('briefs').notNull().default(0),
+  lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})

@@ -37,6 +37,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/tools/quote-analyser', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tools/complaint-letter', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tools/quote-widget', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/partners', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/tools/company-watch', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
