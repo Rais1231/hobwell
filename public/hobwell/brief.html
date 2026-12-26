@@ -749,6 +749,21 @@
     <script>
       const $ = id => document.getElementById(id);
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      // /brief?job=…&postcode=… (from AI assistants via the request_quotes tool, lib/mcp.ts): the same hand-off as the
+      // homepage form, so the homeowner lands on a brief already written and still checks and sends it themselves.
+      try {
+        const params = new URLSearchParams(location.search);
+        const job = (params.get('job') || '').trim().slice(0, 500);
+        const postcode = (params.get('postcode') || '').trim().toUpperCase().slice(0, 8);
+        if (job.length >= 3) {
+          sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({ job, postcode: /^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/.test(postcode) ? postcode : '', trade: 'Not specified', range: null, area: 'regional UK', createdAt: Date.now() }));
+          sessionStorage.removeItem('hobwell-brief-draft-v1');
+          sessionStorage.removeItem('hobwell-review-brief-v1');
+          params.delete('job');
+          params.delete('postcode');
+          history.replaceState(null, '', location.pathname + (params.toString() ? `?${params}` : '') + location.hash);
+        }
+      } catch {}
       const key = 'hobwell-review-brief-v1';
       const fields = ['title', 'location', 'job', 'scope', 'access', 'agreement'];
       const services = ['Plumbing', 'Electrical', 'Handyman', 'Air conditioning / HVAC', 'Gardening & fencing', 'Heating', 'Roofing & driveways', 'Building & extensions', 'Tree removal', 'Roof & driveway cleaning', 'Move-in / move-out clearance', 'Mechanic', 'Accounting & tax', 'Tutoring / 11+ / GCSE / A-level', 'Web development / AI / software'];
