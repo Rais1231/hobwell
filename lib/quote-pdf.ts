@@ -32,7 +32,7 @@ const STATUS: Record<string, string> = {
 }
 
 /** The standard PDF fonts only cover Windows-1252, so swap anything else for something close, or drop it. */
-function printable(font: PDFFont, text: string) {
+export function printable(font: PDFFont, text: string) {
   const supported = new Set(font.getCharacterSet())
   return text
     .replace(/[\u2018\u2019\u201B]/g, '’')
@@ -48,7 +48,7 @@ function printable(font: PDFFont, text: string) {
 }
 
 /** Word-wraps text to a width, keeping the writer's own line breaks. */
-function wrap(font: PDFFont, size: number, text: string, width: number) {
+export function wrap(font: PDFFont, size: number, text: string, width: number) {
   const lines: string[] = []
   for (const paragraph of printable(font, text).split('\n')) {
     let line = ''
