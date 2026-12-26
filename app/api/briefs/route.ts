@@ -4,16 +4,24 @@ import { cancelAwaiting, chooseQuote, createBrief, customerBriefs, isOutcome, pa
 import { after } from 'next/server'
 import { sendLead, validEventId } from '@/lib/meta-capi'
 import { recordReferral, referrerFor } from '@/lib/pass-on'
+import { flagQuote, myFlags } from '@/lib/quote-flags'
 import { alertNewWaitingJob } from '@/lib/recruitment'
 import { limited } from '@/lib/rate-limit'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: noStore })
 
+/** The customer's briefs, with their own quiet flags marked on the quotes they flagged. */
+async function briefsWithFlags(userId: string) {
+  const briefs = await customerBriefs(userId)
+  const flags = await myFlags(userId, briefs.flatMap(b => b.quotes.map(q => q.id)))
+  return briefs.map(b => ({ ...b, quotes: b.quotes.map(q => ({ ...q, flagged: flags.has(q.id) })) }))
+}
+
 export async function GET(req: Request) {
   const userId = await getUserId(req)
   if (!userId) return json({ error: 'signed-out' }, 401)
-  return json({ briefs: await customerBriefs(userId) })
+  return json({ briefs: await briefsWithFlags(userId) })
 }
 
 export async function POST(req: Request) {
@@ -53,17 +61,23 @@ export async function POST(req: Request) {
   switch (body.action) {
     case 'choose': {
       const result = await chooseQuote(userId, matchId, link)
-      if (!result.ok) return json({ error: result.reason, briefs: await customerBriefs(userId) }, result.reason === 'not-found' ? 404 : 409)
-      return json({ state: result.value.state, briefs: await customerBriefs(userId) })
+      if (!result.ok) return json({ error: result.reason, briefs: await briefsWithFlags(userId) }, result.reason === 'not-found' ? 404 : 409)
+      return json({ state: result.value.state, briefs: await briefsWithFlags(userId) })
     }
     case 'cancel-waiting': {
       const result = await cancelAwaiting(userId, matchId)
-      return result.ok ? json({ briefs: await customerBriefs(userId) }) : json({ error: result.reason }, 404)
+      return result.ok ? json({ briefs: await briefsWithFlags(userId) }) : json({ error: result.reason }, 404)
     }
     case 'outcome': {
       if (!isOutcome(body.outcome)) return json({ error: 'bad-outcome' }, 400)
       const result = await recordOutcome(userId, matchId, body.outcome)
-      return result.ok ? json({ briefs: await customerBriefs(userId) }) : json({ error: result.reason }, 404)
+      return result.ok ? json({ briefs: await briefsWithFlags(userId) }) : json({ error: result.reason }, 404)
+    }
+    case 'flag': {
+      if (await limited(`quote-flag:${userId}`, 20, 86_400)) return json({ error: 'rate-limited' }, 429)
+      const result = await flagQuote(userId, matchId, body.reason, body.note)
+      if (!result.ok) return json({ error: result.reason }, result.reason === 'not-found' ? 404 : 400)
+      return json({ briefs: await briefsWithFlags(userId) })
     }
     default:
       return json({ error: 'unknown-action' }, 400)

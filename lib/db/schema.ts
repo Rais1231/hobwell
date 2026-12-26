@@ -249,6 +249,25 @@ export const briefMatch = pgTable(
   table => [uniqueIndex('brief_match_brief_id_tradeUserId_key').on(table.briefId, table.tradeUserId)],
 )
 
+// A customer's quiet flag on a quote (lib/quote-flags.ts). The business never sees who flagged; checks holds the
+// objective re-checks run when it was flagged. One per customer per quote.
+export const quoteFlag = pgTable(
+  'quote_flag',
+  {
+    id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+    matchId: integer('match_id').notNull(),
+    customerId: text('customer_id').notNull(),
+    tradeUserId: text('trade_user_id').notNull(),
+    reason: text('reason').notNull(),
+    note: text('note'),
+    checks: jsonb('checks'),
+    resolution: text('resolution'),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  table => [uniqueIndex('quote_flag_match_customer_key').on(table.matchId, table.customerId)],
+)
+
 // A tradesperson's Stripe customer and the card match fees are charged to.
 export const tradeBilling = pgTable('trade_billing', {
   userId: text('userId').primaryKey(),
