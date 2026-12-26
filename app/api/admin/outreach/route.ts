@@ -32,6 +32,6 @@ export async function POST(req: Request) {
     return json({ error: result }, result === 'unavailable' ? 503 : 400)
   }
   const ok =
-    body.action === 'update' ? await updateOutreach(body.id, body.status, body.note) : body.action === 'remove' ? await removeOutreach(body.id) : false
+    body.action === 'update' ? await updateOutreach(body.id, body.status, body.note, body.callBackOn) : body.action === 'remove' ? await removeOutreach(body.id) : false
   return ok ? json(await outreachList()) : json({ error: 'not-allowed' }, 400)
 }

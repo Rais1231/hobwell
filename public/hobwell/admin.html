@@ -503,21 +503,23 @@
         const render = data => {
           const c = data.counts;
           $('outreach-counts').textContent = data.items.length
-            ? `${c.joined} joined · ${c.interested} interested · ${c.contacted} contacted · ${c['to-contact']} to contact · ${c['not-interested']} not interested`
+            ? `${c.callBacksDue ? `${c.callBacksDue} call-back${c.callBacksDue === 1 ? '' : 's'} due · ` : ''}${c.joined} joined · ${c.interested} interested · ${c.contacted} contacted · ${c['to-contact']} to contact · ${c['not-interested']} not interested`
             : '';
           $('outreach-list').innerHTML = data.items.length
             ? data.items.map(i => {
                 const options = Object.entries(LABEL).map(([value, label]) => `<option value="${value}"${value === i.status ? ' selected' : ''}>${label}</option>`).join('');
-                const meta = [i.trade, i.area, i.since ? `since ${i.since}` : '', i.lastContactAt ? `last contact ${when(i.lastContactAt)}` : ''].filter(Boolean).map(esc).join(' · ');
+                const meta = [i.trade, i.area, i.since ? `since ${i.since}` : '', i.lastContactAt ? `last contact ${when(i.lastContactAt)}` : '', i.callBackOn && !i.callBackDue && !i.joinedAt ? `call back ${when(`${i.callBackOn}T12:00:00Z`)}` : ''].filter(Boolean).map(esc).join(' · ');
+                const due = i.callBackDue ? `<span class="rounded-full bg-[#F0F3E9] px-2.5 py-0.5 text-[#866941]">${i.callBackOn === data.today ? 'Call back today' : `Call back overdue, since ${esc(when(`${i.callBackOn}T12:00:00Z`))}`}</span>` : '';
                 return `<li class="flex flex-col gap-3 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm" data-id="${i.id}">
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <a href="/check/${esc(i.companyNumber)}" target="_blank" rel="noopener" class="text-[#263E34] underline decoration-[#929E73] underline-offset-4">${esc(i.name)}</a>
-                    ${i.joinedAt ? `<span class="rounded-full bg-[#F0F3E9] px-2.5 py-0.5 text-[#244B3D]">Joined ${when(i.joinedAt)}</span>` : ''}
+                    ${i.joinedAt ? `<span class="rounded-full bg-[#F0F3E9] px-2.5 py-0.5 text-[#244B3D]">Joined ${when(i.joinedAt)}</span>` : due}
                   </div>
                   <p class="text-[#4E5B4C]">${meta} · ${esc(i.companyNumber)}</p>
                   ${i.joinedAt ? '' : `<div class="flex flex-wrap items-end gap-2">
                     <label class="flex flex-col gap-1 text-[#4E5B4C]">Status<select data-field="status" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]">${options}</select></label>
-                    <label class="flex w-full flex-col gap-1 text-[#4E5B4C] sm:w-96">Note<input data-field="note" maxlength="500" value="${esc(i.note)}" placeholder="Who you spoke to, what they said, when to call back" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label>
+                    <label class="flex w-full flex-col gap-1 text-[#4E5B4C] sm:w-96">Note<input data-field="note" maxlength="500" value="${esc(i.note)}" placeholder="Who you spoke to and what they said" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label>
+                    <label class="flex flex-col gap-1 text-[#4E5B4C]">Call back on<input data-field="callBackOn" type="date" value="${esc(i.callBackOn)}" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label>
                     <button type="button" data-action="update" class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-[#FFFFFF] transition hover:bg-[#1B3B30]">Save</button>
                     <button type="button" data-action="remove" class="inline-flex min-h-10 items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-[#263E34] transition hover:border-[#929E73]">Remove</button>
                   </div>`}
@@ -558,7 +560,7 @@
           btn.disabled = true;
           try {
             if (btn.dataset.action === 'remove') await call({ action: 'remove', id });
-            else await call({ action: 'update', id, status: item.querySelector('[data-field="status"]').value, note: item.querySelector('[data-field="note"]').value });
+            else await call({ action: 'update', id, status: item.querySelector('[data-field="status"]').value, note: item.querySelector('[data-field="note"]').value, callBackOn: item.querySelector('[data-field="callBackOn"]').value });
             status(btn.dataset.action === 'remove' ? 'Removed.' : 'Saved.');
           } catch {
             status('That didn’t save. The list has been refreshed.');

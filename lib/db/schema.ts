@@ -589,6 +589,8 @@ export const tradeOutreach = pgTable('trade_outreach', {
   status: text('status').notNull().default('to-contact'),
   note: text('note'),
   lastContactAt: timestamp('last_contact_at', { withTimezone: true }),
+  /** The day to get back in touch, as YYYY-MM-DD (UK date). */
+  callBackOn: text('call_back_on'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })

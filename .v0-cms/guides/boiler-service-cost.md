@@ -6,10 +6,10 @@ status: published
 tags: [heating, boiler, costs, winter, landlords]
 kind: cost-guide
 reviewed: '2026-12-26'
-shortAnswer: A gas boiler service usually costs £80 to £120 in the UK in 2026, with most people paying around £95. London and the South East are often higher, and any repairs or parts are extra. A service takes 30 to 60 minutes and should be done once a year by a Gas Safe registered engineer.
+shortAnswer: A gas boiler service usually costs £75 to £120 in the UK in 2026, with most people paying around £95. London and the South East are often higher, and any repairs or parts are extra. A service takes 30 to 60 minutes and should be done once a year by a Gas Safe registered engineer.
 priceTable:
   - item: Annual service, standard gas boiler
-    low: 80
+    low: 75
     high: 120
 priceNote: Typical price around £95. London and the South East are usually higher. Repairs and parts are extra. Ranges are from published 2026 UK price surveys.
 service: Heating
@@ -42,7 +42,7 @@ An annual service keeps your boiler safe, efficient and, in most cases, under wa
 
 ## How much a boiler service costs
 
-Most people pay **£80 to £120** for an annual service on a standard gas boiler, with a typical price around **£95**. Expect more in London and the South East, and for oil boilers. The price should be fixed before the visit. Parts and repairs are extra and should be agreed with you before any work starts.
+Most people pay **£75 to £120** for an annual service on a standard gas boiler, with a typical price around **£95**. Expect more in London and the South East, and for oil boilers. The price should be fixed before the visit. Parts and repairs are extra and should be agreed with you before any work starts.
 
 ## Service or gas safety check?
 

@@ -11,6 +11,17 @@ export const OUTREACH_STATUSES = ['to-contact', 'contacted', 'interested', 'not-
 type Status = (typeof OUTREACH_STATUSES)[number]
 const ORDER: Record<Status, number> = { interested: 0, contacted: 1, 'to-contact': 2, 'not-interested': 3 }
 const MAX_NOTE = 500
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+const ukToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' })
+
+/** A real calendar date within two years either side of today, or null for none. undefined means invalid. */
+function cleanDate(value: unknown): string | null | undefined {
+  if (value === undefined || value === null || value === '') return null
+  if (typeof value !== 'string' || !ISO_DATE.test(value)) return undefined
+  const ms = Date.parse(`${value}T12:00:00Z`)
+  if (Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== value) return undefined
+  return Math.abs(ms - Date.now()) <= 2 * 366 * 86_400_000 ? value : undefined
+}
 
 const TRADES: [RegExp, string][] = [
   [/^4322/, 'Plumbing and heating'],
@@ -30,6 +41,7 @@ export async function outreachList() {
     ? await db.select({ number: tradeAccount.companyNumber, at: tradeAccount.createdAt }).from(tradeAccount).where(inArray(tradeAccount.companyNumber, numbers))
     : []
   const joinedAt = new Map(joined.map(j => [j.number, j.at]))
+  const today = ukToday()
   const items = rows
     .map(r => ({
       id: r.id,
@@ -41,11 +53,21 @@ export async function outreachList() {
       status: (OUTREACH_STATUSES as readonly string[]).includes(r.status) ? (r.status as Status) : 'to-contact',
       note: r.note,
       lastContactAt: r.lastContactAt,
+      callBackOn: r.callBackOn,
       joinedAt: joinedAt.get(r.companyNumber) ?? null,
     }))
-    .sort((a, b) => Number(Boolean(b.joinedAt)) - Number(Boolean(a.joinedAt)) || ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name))
+    .map(i => ({ ...i, callBackDue: Boolean(i.callBackOn && !i.joinedAt && i.status !== 'not-interested' && i.callBackOn <= today) }))
+    // Call-backs that are due come first (oldest first), then joined, then by stage and name.
+    .sort(
+      (a, b) =>
+        Number(b.callBackDue) - Number(a.callBackDue) ||
+        (a.callBackDue && b.callBackDue ? (a.callBackOn as string).localeCompare(b.callBackOn as string) : 0) ||
+        Number(Boolean(b.joinedAt)) - Number(Boolean(a.joinedAt)) ||
+        ORDER[a.status] - ORDER[b.status] ||
+        a.name.localeCompare(b.name),
+    )
   const counts = Object.fromEntries(OUTREACH_STATUSES.map(s => [s, items.filter(i => !i.joinedAt && i.status === s).length]))
-  return { items, counts: { ...counts, joined: items.filter(i => i.joinedAt).length } }
+  return { items, today, counts: { ...counts, joined: items.filter(i => i.joinedAt).length, callBacksDue: items.filter(i => i.callBackDue).length } }
 }
 
 /** Adds a company by number, with its name, trade and area read from Companies House. */
@@ -66,10 +88,12 @@ export async function addOutreach(raw: unknown): Promise<'ok' | 'exists' | 'inva
   return row ? 'ok' : 'exists'
 }
 
-export async function updateOutreach(id: unknown, status: unknown, note: unknown) {
+export async function updateOutreach(id: unknown, status: unknown, note: unknown, callBackOn?: unknown) {
   if (typeof id !== 'number' || !Number.isInteger(id) || id < 1) return false
   if (typeof status !== 'string' || !(OUTREACH_STATUSES as readonly string[]).includes(status)) return false
   if (note !== undefined && note !== null && typeof note !== 'string') return false
+  const callBack = cleanDate(callBackOn)
+  if (callBack === undefined) return false
   const cleanNote = typeof note === 'string' ? note.trim().slice(0, MAX_NOTE) || null : null
   const [current] = await db.select({ status: tradeOutreach.status }).from(tradeOutreach).where(eq(tradeOutreach.id, id)).limit(1)
   if (!current) return false
@@ -78,7 +102,7 @@ export async function updateOutreach(id: unknown, status: unknown, note: unknown
   const contactMoved = status !== 'to-contact' && status !== current.status
   await db
     .update(tradeOutreach)
-    .set({ status, note: cleanNote, updatedAt: now, ...(contactMoved ? { lastContactAt: now } : {}) })
+    .set({ status, note: cleanNote, callBackOn: status === 'not-interested' ? null : callBack, updatedAt: now, ...(contactMoved ? { lastContactAt: now } : {}) })
     .where(eq(tradeOutreach.id, id))
   return true
 }
