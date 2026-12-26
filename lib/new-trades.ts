@@ -50,7 +50,10 @@ export async function sendNewTradesReport(link: (path: string) => string, now = 
   if (!staff.length) return null
   const companies = await newTradeCompanies(7, now)
   if (!companies.length) return 0
-  const email = staffNewTradesEmail(companies, link)
+  // Imported here, not at the top: lib/postcards imports this file, so a top-level import would be circular.
+  const { unsentPostcards } = await import('@/lib/postcards')
+  const unsent = await unsentPostcards(companies.map(c => c.number)).then(list => list.length).catch(() => null)
+  const email = staffNewTradesEmail(companies, link, unsent)
   const sent = await Promise.all(staff.map(to => sendEmail({ to, ...email })))
   return sent.filter(Boolean).length
 }
