@@ -5,7 +5,8 @@ date: '2026-12-20'
 status: published
 tags: [accounting, tax, self-assessment, costs, deadlines]
 kind: cost-guide
-reviewed: '2026-12-20'
+reviewed: '2026-12-26'
+shortAnswer: An accountant usually charges £150 to £250 for a simple Self Assessment tax return in the UK in 2026, £200 to £350 for a sole trader with tidy records, and £350 to £500 with property, capital gains or foreign income. The 2025 to 2026 return and any tax owed are due by 31 January 2027.
 priceTable:
   - item: Simple return, one main source of income
     low: 150
@@ -29,6 +30,10 @@ faqs:
     answer: For a straightforward return you can file free on GOV.UK yourself. An accountant is usually worth it if you're self-employed with expenses to claim, have property or capital gains, or simply want it checked and done on time.
   - question: Does Making Tax Digital affect me?
     answer: From 6 April 2026, sole traders and landlords with qualifying income over £50,000 must keep digital records and send HMRC quarterly updates. Ask your accountant whether you're in, and what their fee covers.
+  - question: Can I claim the accountant's fee as an expense?
+    answer: If you're self-employed, accountancy fees for your business accounts are usually an allowable business expense. Landlords can usually claim fees for their property income. Ask your accountant how the fee splits if part of it covers other income.
+  - question: What do I need to give my accountant?
+    answer: Your Unique Taxpayer Reference (UTR) and National Insurance number, records of income and expenses for the tax year, any P60 or P45 from a job, rental income and costs, and details of pension contributions and Gift Aid donations.
 ---
 
 If you're self-employed, a landlord, or have income that isn't taxed at source, you'll usually need to send HMRC a Self Assessment tax return each year. Many people pay an accountant to prepare and file it.

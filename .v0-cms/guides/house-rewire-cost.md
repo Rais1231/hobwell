@@ -1,11 +1,12 @@
 ---
 title: How much does a full house rewire cost in the UK? (2026)
-description: Typical 2026 prices to rewire a flat or house in the UK, what a quote should include, and how to tell a fair price from an inflated one.
+description: What it costs to rewire a flat or house in the UK in 2026, signs your home needs rewiring, how long it takes, what happens at each stage, and what a quote should include.
 date: '2026-12-20'
 status: published
 tags: [electrical, rewire, costs]
 kind: cost-guide
-reviewed: '2026-12-20'
+reviewed: '2026-12-26'
+shortAnswer: A full rewire usually costs £4,500 to £8,000 for a 3-bed house in the UK in 2026, £3,000 to £5,500 for a 1-bed flat and £6,000 to £13,000 for a 4-bed house. Making good the walls afterwards adds £800 to £2,500. Most 3-bed houses take one to two weeks.
 priceTable:
   - item: 1-bed flat
     low: 3000
@@ -34,9 +35,43 @@ faqs:
     answer: An Electrical Installation Condition Report (EICR) tells you. A qualified electrician tests every circuit and lists anything unsafe or out of date. Many older homes only need a new consumer unit and some repairs, not a full rewire.
   - question: Does a rewire need building regulations approval?
     answer: Yes. A full rewire is notifiable work. A registered electrician notifies building control through their scheme, and you should get an Electrical Installation Certificate and a building regulations compliance certificate afterwards.
+  - question: Can I live in the house during a rewire?
+    answer: Yes, many people do, but it's dusty and disruptive, and the power will be off for parts of most days. It usually takes longer and can cost more than working in an empty house. Clearing one room at a time helps.
+  - question: How old does wiring have to be before it needs replacing?
+    answer: There's no fixed age. Modern PVC cable can last 30 years or more, but wiring from before the 1970s, especially rubber or fabric covered cable, almost always needs replacing. An EICR tells you the actual condition.
+  - question: Can I have a partial rewire?
+    answer: Sometimes. If an EICR shows only some circuits are faulty, an electrician may be able to replace just those, which costs less. But if the cable throughout is old, a partial rewire often ends up costing more over time.
 ---
 
 A full rewire replaces every cable, socket, switch and the consumer unit (fuse box) in your home. It's one of the bigger jobs most homeowners face, and the price varies more than people expect.
+
+## How much a rewire costs
+
+- **1-bed flat:** about £3,000 to £5,500
+- **2-bed house or flat:** about £3,500 to £7,000
+- **3-bed house:** about £4,500 to £8,000
+- **4-bed house:** about £6,000 to £13,000
+- **Making good** (plastering and decorating afterwards): another £800 to £2,500
+
+London and the South East usually cost 20 to 30% more.
+
+## Signs your home needs rewiring
+
+- **Rubber, fabric or lead covered cable**, often seen near the fuse box or in the loft
+- **Round-pin sockets**, or sockets fitted low in the skirting board
+- **An old fuse box** with rewireable fuses and no RCD protection
+- **Light switches with no earth**, or metal fittings that give small shocks
+- **Burning smells, scorch marks, or lights that flicker** for no clear reason
+- **Not enough sockets** and lots of extension leads
+
+If you're not sure, an [EICR](/guides/eicr-cost) costs a few hundred pounds and tells you whether you need a full rewire, a new fuse box or just some repairs.
+
+## What happens during a rewire
+
+1. **First fix.** The electrician lifts floorboards, cuts channels (chases) in walls, and runs all the new cable and back boxes. This is the messy part, and the power is often off.
+2. **Plastering.** The walls are made good over the new cable. This may be your job or a plasterer's, so check the quote.
+3. **Second fix.** Sockets, switches, light fittings and the new consumer unit go in.
+4. **Testing and certificates.** Every circuit is tested. You get an Electrical Installation Certificate and, later, a building regulations compliance certificate.
 
 ## What affects the price
 
