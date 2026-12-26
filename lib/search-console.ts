@@ -1,5 +1,6 @@
 import 'server-only'
 import { createSign } from 'node:crypto'
+import { bingSummary } from '@/lib/bing-webmaster'
 import { sendEmail } from '@/lib/email'
 import { staffSearchReportEmail } from '@/lib/email-templates'
 
@@ -215,7 +216,7 @@ export async function sendSearchReport(link: (path: string) => string, now = new
   if (!rows) return null
   const report = opportunities(rows)
   // Extras: the email still goes without them if either fails.
-  const [weeks, broken] = await Promise.all([
+  const [weeks, broken, bing] = await Promise.all([
     weekOnWeek().catch(error => {
       console.warn('[search] week-on-week failed:', error instanceof Error ? error.message : error)
       return null
@@ -224,9 +225,13 @@ export async function sendSearchReport(link: (path: string) => string, now = new
       console.warn('[search] page check failed:', error instanceof Error ? error.message : error)
       return null
     }),
+    bingSummary().catch(error => {
+      console.warn('[search] Bing failed:', error instanceof Error ? error.message : error)
+      return null
+    }),
   ])
   const staff = (process.env.HOBWELL_STAFF_EMAILS ?? '').split(',').map(e => e.trim()).filter(Boolean)
-  const email = staffSearchReportEmail({ ...report, weeks, broken, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
+  const email = staffSearchReportEmail({ ...report, weeks, broken, bing, companyAdvice: companyPagesAdvice(report.progress, now), totalClicks: rows.reduce((n, r) => n + r.clicks, 0), totalImpressions: rows.reduce((n, r) => n + r.impressions, 0) }, link)
   const sent = await Promise.all(staff.map(to => sendEmail({ to, ...email })))
   return sent.filter(Boolean).length
 }
