@@ -7,7 +7,7 @@ import { BASE_CREDENTIALS, CREDENTIALS, SERVICES, type CredentialType, outwardCo
 import { db } from '@/lib/db'
 import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail, startDayEmail } from '@/lib/email-templates'
+import { chosenCustomerEmail, chosenTradeEmail, dayBeforeTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail, startDayEmail } from '@/lib/email-templates'
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
 import { mediaFor } from '@/lib/job-media'
 import { sendPushTo } from '@/lib/push'
@@ -849,7 +849,12 @@ export async function recordMilestone(customerId: string, matchId: number, step:
     const day = startDay(input.startOn)
     if (!day) return fail('bad-date')
     // A changed day gets its own reminder on the new morning.
-    set = { ...inTouch, startOn: day, startReminderSentAt: sql`case when ${briefMatch.startOn} = ${day} then ${briefMatch.startReminderSentAt} else null end` }
+    set = {
+      ...inTouch,
+      startOn: day,
+      startReminderSentAt: sql`case when ${briefMatch.startOn} = ${day} then ${briefMatch.startReminderSentAt} else null end`,
+      tradeReminderSentAt: sql`case when ${briefMatch.startOn} = ${day} then ${briefMatch.tradeReminderSentAt} else null end`,
+    }
     guard = sql`${briefMatch.workStartedAt} is null and ${briefMatch.outcome} is null`
   } else if (step === 'started') {
     set = { ...inTouch, workStartedAt: sql`coalesce(${briefMatch.workStartedAt}, now())` }
@@ -899,6 +904,41 @@ export async function sendStartDayReminders(link: (path: string) => string) {
     if (!claimed) continue
     const email = startDayEmail({ name: row.customer.name }, { title: row.brief.title, businessName: row.businessName, pence: row.match.quotePence, when: row.match.quoteAvailability }, link)
     if (await sendEmail({ to: row.customer.email, ...email })) sent++
+  }
+  return { due: due.length, sent }
+}
+
+/**
+ * Daily: the morning before the customer's start day, the trade gets the job, the address and the agreed price by
+ * email, and a push with only the job type and district. Once per start day, claimed like the customer's reminder.
+ */
+export async function sendDayBeforeTradeReminders(link: (path: string) => string) {
+  const tomorrow = new Date(Date.now() + DAY).toLocaleDateString('en-CA', { timeZone: 'Europe/London' })
+  const due = await db
+    .select({ match: briefMatch, brief: jobBrief, customer: { name: user.name, email: user.email } })
+    .from(briefMatch)
+    .innerJoin(jobBrief, eq(jobBrief.id, briefMatch.briefId))
+    .innerJoin(user, eq(user.id, jobBrief.userId))
+    .where(and(eq(briefMatch.status, 'chosen'), eq(briefMatch.startOn, tomorrow), isNull(briefMatch.workStartedAt), isNull(briefMatch.outcome), isNull(briefMatch.tradeReminderSentAt)))
+    .limit(200)
+  let sent = 0
+  for (const row of due) {
+    const [claimed] = await db
+      .update(briefMatch)
+      .set({ tradeReminderSentAt: new Date() })
+      .where(and(eq(briefMatch.id, row.match.id), eq(briefMatch.startOn, tomorrow), isNull(briefMatch.tradeReminderSentAt)))
+      .returning({ id: briefMatch.id })
+    if (!claimed) continue
+    const [trade] = await db.select({ name: user.name, email: user.email }).from(user).where(eq(user.id, row.match.tradeUserId)).limit(1)
+    if (!trade) continue
+    const title = redactContacts(row.brief.title).text
+    const email = dayBeforeTradeEmail(
+      { name: trade.name },
+      { title, customerName: row.customer.name, phone: row.brief.phone, address: row.brief.address || row.brief.location, pence: row.match.quotePence, startOn: tomorrow },
+      link,
+    )
+    if (await sendEmail({ to: trade.email, ...email })) sent++
+    await sendPushTo([row.match.tradeUserId], { title: 'Job tomorrow', body: `${title} · ${row.brief.outward}`, url: '/trade?source=push#jobs', tag: `start-${row.match.id}` })
   }
   return { due: due.length, sent }
 }
