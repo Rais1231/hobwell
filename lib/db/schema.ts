@@ -578,6 +578,21 @@ export const letterScan = pgTable('letter_scan', {
   lastScanAt: timestamp('last_scan_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+// Staff tracking of trade companies approached to join (lib/trade-outreach.ts). Register facts and staff notes only.
+export const tradeOutreach = pgTable('trade_outreach', {
+  id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
+  companyNumber: text('company_number').notNull().unique(),
+  name: text('name').notNull(),
+  trade: text('trade'),
+  area: text('area'),
+  since: text('since'),
+  status: text('status').notNull().default('to-contact'),
+  note: text('note'),
+  lastContactAt: timestamp('last_contact_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const companyDemand = pgTable('company_demand', {
   companyNumber: text('company_number').primaryKey(),
   name: text('name').notNull(),
