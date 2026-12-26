@@ -18,6 +18,7 @@ const previousSiteRedirects = [
   ...['carpenters'].map(trade => ({ source: `/${trade}/:area*`, destination: '/', permanent: true })),
   { source: '/services/:slug*', destination: '/', permanent: true },
   { source: '/post', destination: '/brief', permanent: true },
+  { source: '/guides/top-up-boiler-pressure', destination: '/guides/boiler-pressure', permanent: true },
   // A short, memorable address for a scope lock / work record to paste into a Facebook or WhatsApp chat. Temporary,
   // so it can point somewhere better later.
   { source: '/deal/new', destination: '/lock/new', permanent: false },
