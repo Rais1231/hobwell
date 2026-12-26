@@ -11,6 +11,7 @@ import { chosenCustomerEmail, chosenTradeEmail, feeApprovalEmail, followUpEmail,
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
 import { mediaFor } from '@/lib/job-media'
 import { sendPushTo } from '@/lib/push'
+import { uncheckedClaims } from '@/lib/quote-claims'
 import { redactContacts } from '@/lib/redact'
 
 type Result<T> = { ok: true; value: T } | { ok: false; reason: string }
@@ -620,6 +621,11 @@ export async function customerBriefs(userId: string, { all = false }: { all?: bo
                 checkedOn: c.checkedAt?.toISOString().slice(0, 10) ?? null,
               })),
             contact: chosen ? { phone: trade.phone, email } : null,
+            // Registrations the quote claims in its own words that Hobwell hasn't verified, from the original text.
+            unchecked: uncheckedClaims(
+              `${match.quoteMessage ?? ''}\n${match.quoteAvailability ?? ''}`,
+              verifiedTypes(credentials.filter(c => c.userId === match.tradeUserId)),
+            ),
             inTouch: Boolean(match.customerInTouchAt),
             outcome: match.outcome,
           }
