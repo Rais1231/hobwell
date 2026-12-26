@@ -1,4 +1,4 @@
-import { handleRpc } from '@/lib/mcp'
+import { handleRpc, mcpTools } from '@/lib/mcp'
 import { clientIp, limited } from '@/lib/rate-limit'
 
 // Hobwell's public MCP endpoint (Streamable HTTP, stateless, JSON responses). See lib/mcp.ts.
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 export function GET(req: Request) {
   if ((req.headers.get('accept') ?? '').includes('text/event-stream')) return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } })
   return Response.json(
-    { name: 'Hobwell MCP server', transport: 'streamable-http', url: 'https://hobwell.co.uk/mcp', tools: ['check_company', 'check_quote_price', 'find_checked_trades', 'verify_work_receipt'], docs: 'https://hobwell.co.uk/developers' },
+    { name: 'Hobwell MCP server', transport: 'streamable-http', url: 'https://hobwell.co.uk/mcp', tools: mcpTools.map(t => t.name), openapi: 'https://hobwell.co.uk/openapi.json', docs: 'https://hobwell.co.uk/developers' },
     { headers },
   )
 }

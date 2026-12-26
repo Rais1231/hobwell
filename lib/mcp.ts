@@ -18,7 +18,7 @@ import { ISSUER, verifyReceipt } from '@/lib/receipts'
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const SERVER_INFO = { name: 'hobwell', title: 'Hobwell: UK home repairs, checked', version: '1.0.0' }
 const INSTRUCTIONS =
-  'Hobwell (hobwell.co.uk) helps UK homeowners hire tradespeople safely. Use check_company for a UK limited company’s register standing and warning signs, check_quote_price to judge a quote for a common home job, find_checked_trades for ID- and insurance-checked businesses covering a postcode, and verify_work_receipt to check a Hobwell work receipt. Always give the user the Hobwell link in each result. Hobwell never names a contractor as overpriced and is not legal or financial advice.'
+  'Hobwell (hobwell.co.uk) helps UK homeowners hire tradespeople safely. Use check_company for a UK limited company’s register standing and warning signs, check_quote_price to judge a quote for a common home job, find_checked_trades for ID- and insurance-checked businesses covering a postcode, request_quotes to prepare a job request the homeowner sends themselves, and verify_work_receipt to check a Hobwell work receipt. Always give the user the Hobwell link in each result. Hobwell never names a contractor as overpriced and is not legal or financial advice.'
 
 type Json = Record<string, unknown>
 type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Json; isError?: boolean }
@@ -57,6 +57,23 @@ const TOOLS = [
     title: 'Find checked tradespeople near a postcode',
     description: `Lists businesses on Hobwell that cover a UK postcode for a service, with the checks Hobwell has done (ID, insurance, trade schemes). Services: ${SERVICES.join(', ')}.`,
     inputSchema: { type: 'object', properties: { service: { type: 'string', enum: [...SERVICES] }, postcode: { type: 'string', description: 'A full UK postcode or its district, e.g. HP13 or HP13 6AB' } }, required: ['service', 'postcode'], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'request_quotes',
+    title: 'Get quotes from checked local professionals',
+    description: 'Prepares a job request on Hobwell for up to three ID- and insurance-checked professionals near a UK postcode to quote on, and returns the link. Nothing is sent until the homeowner opens the link, checks the details and sends it themselves: give them the link. Free for homeowners, and their contact details are never sold.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        job: { type: 'string', description: 'What needs doing, in the homeowner’s words, e.g. "Kitchen tap drips even when turned off"' },
+        postcode: { type: 'string', description: 'The UK postcode or district where the work is, e.g. HP13 6AB or HP13' },
+        service: { type: 'string', enum: [...SERVICES], description: 'The trade, if known' },
+        business_record: { type: 'string', description: 'Optional: the Hobwell record ID (hw_…) of a business from find_checked_trades to ask first' },
+      },
+      required: ['job'],
+      additionalProperties: false,
+    },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
@@ -147,6 +164,26 @@ async function findCheckedTrades(args: Json): Promise<ToolResult> {
   return ok(`${businesses.length} checked ${service.toLowerCase()} business${businesses.length === 1 ? '' : 'es'} cover ${district} on Hobwell. To get up to three quotes: ${brief}`, { district, service, businesses, postAJob: brief })
 }
 
+function requestQuotes(args: Json): ToolResult {
+  const job = str(args.job, 500)
+  if (job.length < 3) return err('Describe the job in a few words, e.g. "Kitchen tap drips even when turned off".')
+  const postcode = str(args.postcode, 8).toUpperCase()
+  const service = str(args.service, 60)
+  const record = str(args.business_record, 24)
+  const params = new URLSearchParams({ job })
+  if (/^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/.test(postcode)) params.set('postcode', postcode)
+  if ((SERVICES as readonly string[]).includes(service)) params.set('service', service)
+  if (/^hw_[A-Za-z0-9_-]{16}$/.test(record)) params.set('for', record)
+  params.set('utm_source', 'ai-assistant')
+  params.set('utm_medium', 'mcp')
+  const link = `${ISSUER}/brief?${params}`
+  return ok(`Job request ready. The homeowner opens this link, checks the details and sends it; nothing is sent before that: ${link}`, {
+    link,
+    nextStep: 'Give the homeowner the link. They review the brief and send it themselves, then up to three checked professionals quote. Free for homeowners.',
+    sent: false,
+  })
+}
+
 function verifyWorkReceipt(args: Json): ToolResult {
   const result = verifyReceipt(args.jws)
   if (!result.valid) return err(`Not a genuine Hobwell receipt (${result.reason}).`)
@@ -162,11 +199,18 @@ async function callTool(name: string, args: Json, ip: string) {
       return checkQuotePrice(args)
     case 'find_checked_trades':
       return findCheckedTrades(args)
+    case 'request_quotes':
+      return requestQuotes(args)
     case 'verify_work_receipt':
       return verifyWorkReceipt(args)
     default:
       return null
   }
+}
+
+/** The same tools over plain HTTP, for platforms that call an OpenAPI action instead of MCP (app/api/agent). */
+export async function runTool(name: string, args: Json, ip: string) {
+  return callTool(name, args, ip)
 }
 
 type RpcRequest = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Json }
