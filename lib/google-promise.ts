@@ -170,12 +170,15 @@ export async function runGooglePromise(link: (path: string) => string) {
     .limit(50)
   let chased = 0
   for (const order of waiting) {
-    if (!order.paidAt || (await workingDaysBetween(order.paidAt, now)) < CHASE_AFTER) continue
+    // Same rule as refunds: a test order is only followed up by a deployment running Stripe in test mode.
+    if (order.livemode === stripeTestMode() || !order.paidAt) continue
+    const waited = await workingDaysBetween(order.paidAt, now)
+    if (waited < CHASE_AFTER) continue
     const [claimed] = await db.update(supportOrder).set({ chasedAt: now, updatedAt: now }).where(and(eq(supportOrder.id, order.id), isNull(supportOrder.chasedAt))).returning()
     if (!claimed) continue
     await emailStaff(
       `${tag(order)}Waiting to start: Google setup ${order.ref}`,
-      `${order.name} <${order.email}> paid for Google Business Profile setup ${CHASE_AFTER} working days ago, and it isn't marked "Details received" yet.\n\nIf you have their business details and Google access, mark it now so their ${WORKING_DAYS} working days start: ${link('/admin#google-admin')}\n\nIf you're still waiting on them, chase them. Their 3 days don't start until you mark it.`,
+      `${order.name} <${order.email}> paid for Google Business Profile setup on ${longDate(londonDate(order.paidAt))} (${waited} working days ago), and it isn't marked "Details received" yet.\n\nIf you have their business details and Google access, mark it now so their ${WORKING_DAYS} working days start: ${link('/admin#google-admin')}\n\nIf you're still waiting on them, chase them. Their 3 days don't start until you mark it.`,
     )
     chased++
   }
