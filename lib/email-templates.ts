@@ -665,7 +665,17 @@ export function staffDemandEmail(demand: { service: string; outward: string; cou
   })
 }
 
-export function staffNewTradesEmail(companies: { number: string; name: string; trade: string; town: string; district: string; registered: string }[], link: (path: string) => string): RenderedEmail {
+export function staffNewTradesEmail(
+  companies: { number: string; name: string; trade: string; town: string; district: string; registered: string }[],
+  link: (path: string) => string,
+  unsentPostcards: number | null = null,
+): RenderedEmail {
+  const postcards = unsentPostcards
+    ? [
+        { type: 'note' as const, text: `${plural(unsentPostcards, 'company hasn’t', 'companies haven’t')} been sent a postcard yet. Download the cards in admin, print them one-sided on card at 100%, and post them this week while the companies are brand new.` },
+        { type: 'button' as const, label: 'Print this week’s postcards', href: link('/admin#postcards-admin') },
+      ]
+    : []
   const towns = [...new Set(companies.map(c => c.town))]
   return layout({
     subject: `${plural(companies.length, 'new trade company', 'new trade companies')} near you this week`,
@@ -674,6 +684,7 @@ export function staffNewTradesEmail(companies: { number: string; name: string; t
     heading: 'Just started, and looking for customers.',
     greeting: 'Morning,',
     blocks: [
+      ...postcards,
       { type: 'p', text: 'These trade companies were registered on Companies House in the past week, in the areas Hobwell covers. A brand-new business has no customers or reviews yet, so it’s the likeliest to say yes. Each already has a Hobwell page: send it to them and invite them to claim it, so customers can see their ID and insurance are checked.' },
       { type: 'list', items: companies.slice(0, 60).map(c => ({ title: `${c.name} · ${c.town} (${c.district})`, text: `${c.trade}. Registered ${reminderDay(c.registered)}.`, href: link(`/check/${c.number}`), cta: 'Their Hobwell page' })) },
       ...(companies.length > 60 ? [{ type: 'p' as const, text: `And ${companies.length - 60} more. The full list is on Companies House’s advanced search.` }] : []),

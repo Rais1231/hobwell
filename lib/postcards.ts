@@ -54,6 +54,32 @@ export async function postcardCandidates(now = new Date()): Promise<PostcardComp
     }))
 }
 
+/** How the postcards are doing, from the database alone (no Companies House search), for the top of the admin section. */
+export async function postcardStats() {
+  const [row] = await db
+    .select({
+      printed: sql<number>`count(*) filter (where ${companyPost.printedAt} is not null)::int`,
+      printedLast30: sql<number>`count(*) filter (where ${companyPost.printedAt} > now() - interval '30 days')::int`,
+      scanned: sql<number>`count(*) filter (where ${companyPost.printedAt} is not null and ${companyPost.scans} > 0)::int`,
+      claimed: sql<number>`count(*) filter (where ${companyPost.printedAt} is not null and exists (select 1 from ${tradeAccount} where ${tradeAccount.companyNumber} = ${companyPost.companyNumber}))::int`,
+      optedOut: sql<number>`count(*) filter (where ${companyPost.optedOutAt} is not null)::int`,
+      lastPrintedAt: sql<string | null>`max(${companyPost.printedAt})`,
+    })
+    .from(companyPost)
+  return { ...row, lastPrintedAt: row.lastPrintedAt ? new Date(row.lastPrintedAt).toISOString() : null }
+}
+
+/** Of these companies, the ones that could still be sent a card: not printed, not opted out, not joined. */
+export async function unsentPostcards(numbers: string[]) {
+  if (!numbers.length) return []
+  const [posts, joined] = await Promise.all([
+    db.select({ number: companyPost.companyNumber }).from(companyPost).where(inArray(companyPost.companyNumber, numbers)),
+    db.select({ number: tradeAccount.companyNumber }).from(tradeAccount).where(inArray(tradeAccount.companyNumber, numbers)),
+  ])
+  const done = new Set([...posts.map(p => p.number), ...joined.map(j => j.number)])
+  return numbers.filter(n => !done.has(n))
+}
+
 /** A QR scan from a postcard. Only companies we actually printed a card for are counted. */
 export async function recordScan(number: string) {
   await db

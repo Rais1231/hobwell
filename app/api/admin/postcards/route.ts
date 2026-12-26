@@ -2,24 +2,25 @@ import { getUserId } from '@/lib/auth'
 import { chReady } from '@/lib/check/companies-house'
 import { siteOrigin } from '@/lib/check/public-report'
 import { isStaff } from '@/lib/matching'
-import { postcardCandidates, postcardsPdf } from '@/lib/postcards'
+import { postcardCandidates, postcardsPdf, postcardStats } from '@/lib/postcards'
 
 // Staff only: new trade companies to send a postcard to, and the printable PDF of their cards (lib/postcards.ts).
 const noStore = { 'Cache-Control': 'private, no-store' }
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: noStore })
 
-async function staff(req: Request) {
+async function staff(req: Request, needsCompaniesHouse = true) {
   const userId = await getUserId(req)
   if (!userId) return json({ error: 'signed-out' }, 401)
   if (!(await isStaff(userId))) return json({ error: 'forbidden' }, 403)
-  if (!chReady()) return json({ error: 'unavailable' }, 503)
+  if (needsCompaniesHouse && !chReady()) return json({ error: 'unavailable' }, 503)
   return null
 }
 
 export async function GET(req: Request) {
-  const denied = await staff(req)
+  const summary = new URL(req.url).searchParams.get('summary') === '1'
+  const denied = await staff(req, !summary)
   if (denied) return denied
-  return json({ items: await postcardCandidates() })
+  return summary ? json({ stats: await postcardStats() }) : json({ items: await postcardCandidates() })
 }
 
 export const maxDuration = 60
