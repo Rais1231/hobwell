@@ -260,6 +260,58 @@
           return `<div class="mt-4 border-t border-[#DDE2D5] pt-3"><button type="button" data-flag-open="${q.id}" class="inline-flex min-h-9 items-center gap-1.5 text-sm text-[#4E5B4C] transition hover:text-[#244B3D]" aria-label="Flag the quote from ${esc(who)}, privately"><i data-lucide="shield-alert" class="h-4 w-4"></i>Flag this quote, privately</button></div>`;
         }
 
+        const day = iso => new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+        const todayIso = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+
+        // The terms the customer chose, written out for them: no homework, and the same wording as the guides.
+        function agreedTerms(q) {
+          return `<section class="mt-4 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-5" aria-label="What you agreed with ${esc(q.businessName)}">
+            <h3 class="flex items-center gap-2 text-[15px] text-[#263E34]"><i data-lucide="file-check" class="h-4 w-4 text-[#244B3D]"></i>What you agreed</h3>
+            <dl class="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="text-[#4E5B4C]">Price</dt><dd class="text-[#263E34]"><span class="tabular-nums">${money(q.pence)}</span>${q.quotedAt ? `, as quoted on ${esc(day(q.quotedAt))}` : ''}. The quote above is your written record of what’s included.</dd>
+              ${q.availability ? `<dt class="text-[#4E5B4C]">When</dt><dd class="text-[#263E34]">${esc(q.availability)}</dd>` : ''}
+              <dt class="text-[#4E5B4C]">Paying</dt><dd class="text-[#263E34]">A small deposit, or paying for materials up front, is normal. Don’t pay most of the price before the work is done.</dd>
+              <dt class="text-[#4E5B4C]">Changes</dt><dd class="text-[#263E34]">If the price needs to change, agree the new price in writing before the extra work starts.</dd>
+            </dl>
+          </section>`;
+        }
+
+        // Milestones for this one job. Each step is one tap with its date shown once done, so how it went is judged
+        // step by step on facts ("did the price stay as agreed?"), not as a vague rating afterwards.
+        function jobSteps(q) {
+          const m = q.milestones || {};
+          if (q.outcome === 'didnt_go_ahead') return `<p class="mt-4 text-sm text-[#4E5B4C]">Thanks: you said it didn’t go ahead.</p>`;
+          if (q.outcome === 'no_reply') return `<p class="mt-4 text-sm text-[#4E5B4C]">They told us you hadn’t replied. Reply to our email if that’s not right.</p>`;
+          const legacyDone = q.outcome === 'went_ahead' && !m.finishedAt;
+          const btn = 'inline-flex min-h-10 items-center justify-center rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60';
+          const done = (label, detail) => ({ state: 'done', label, detail });
+          const steps = [];
+          steps.push(m.inTouchAt ? done('In touch', day(m.inTouchAt)) : { state: 'current', label: 'In touch', body: `<button type="button" data-outcome="in_touch" data-match="${q.id}" class="${btn}">We’ve spoken</button>` });
+          const dateBody = `<div class="flex flex-wrap items-end gap-2"><label class="flex flex-col gap-1 text-sm text-[#4E5B4C]">Start day<input type="date" data-start-on="${q.id}" min="${todayIso()}" value="${esc(m.startOn || '')}" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label><button type="button" data-milestone="date_agreed" data-match="${q.id}" class="${btn}">Save the start day</button></div>`;
+          steps.push(m.startOn && (m.startedAt || legacyDone) ? done('Start day agreed', day(m.startOn)) : m.startOn ? { state: 'done', label: 'Start day agreed', detail: day(m.startOn), body: `<details class="text-sm"><summary class="cursor-pointer text-[#244B3D]">Change the day</summary><div class="mt-2">${dateBody}</div></details>` } : legacyDone ? done('Start day agreed', '') : { state: m.inTouchAt ? 'current' : 'todo', label: 'Start day agreed', body: m.inTouchAt ? dateBody : '' });
+          steps.push(m.startedAt ? done('Work started', day(m.startedAt)) : legacyDone ? done('Work started', '') : { state: m.startOn ? 'current' : 'todo', label: 'Work started', body: m.startOn ? `<button type="button" data-milestone="started" data-match="${q.id}" class="${btn}">Work has started</button>` : '' });
+          const yesNo = (name, legend) => `<fieldset class="flex flex-col gap-1.5"><legend class="text-sm text-[#263E34]">${legend}</legend><div class="flex gap-2">${['yes', 'no'].map(v => `<label class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#263E34] has-[:checked]:border-[#244B3D] has-[:checked]:bg-[#F0F3E9]"><input type="radio" name="${name}-${q.id}" value="${v}" class="accent-[#244B3D]">${v === 'yes' ? 'Yes' : 'No'}</label>`).join('')}</div></fieldset>`;
+          if (m.finishedAt) {
+            const asAgreed = m.priceAsAgreed && m.workAsAgreed;
+            steps.push(done('Finished', `${day(m.finishedAt)} · price ${m.priceAsAgreed ? 'as agreed' : 'changed'} · work ${m.workAsAgreed ? 'as agreed' : 'not as agreed'}`));
+            if (!asAgreed) steps[steps.length - 1].body = `<p class="rounded-xl bg-[#FAF0DF] p-3 text-sm leading-relaxed text-[#5C4A2E]">Sorry it didn’t go as agreed. Give ${esc(q.businessName)} a chance to put it right first. If they don’t, <a href="/tools/complaint-letter" class="underline underline-offset-4">write a firm letter</a> using the quote above as your record.</p>`;
+          } else if (legacyDone) {
+            steps.push(done('Finished', 'You said the job went ahead'));
+          } else {
+            steps.push({ state: m.startedAt ? 'current' : 'todo', label: 'Finished', body: m.startedAt ? `<div class="flex flex-col gap-3">${yesNo('price', 'Did the price stay as agreed?')}${yesNo('work', 'Was the work done as agreed?')}<button type="button" data-milestone="finished" data-match="${q.id}" class="${btn} w-fit">Mark it finished</button></div>` : '' });
+          }
+          const tone = { done: 'bg-[#244B3D]', current: 'bg-[#929E73]', todo: 'bg-[#DDE2D5]' };
+          const notStarted = !m.startedAt && !legacyDone && !m.finishedAt;
+          return `<section class="mt-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5" aria-label="This job, step by step">
+            <h3 class="text-[15px] text-[#263E34]">This job, step by step</h3>
+            <ol class="mt-3 flex flex-col gap-4">${steps.map(s => `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3"${s.state === 'current' ? ' aria-current="step"' : ''}>
+              <span aria-hidden="true" class="mt-1.5 h-2.5 w-2.5 rounded-full ${tone[s.state]}"></span>
+              <div class="flex min-w-0 flex-col gap-2"><p class="text-sm ${s.state === 'todo' ? 'text-[#4E5B4C]' : 'text-[#263E34]'}"><span class="sr-only">${s.state === 'done' ? 'Done: ' : s.state === 'current' ? 'Next: ' : 'Later: '}</span>${esc(s.label)}${s.detail ? `<span class="text-[#4E5B4C]"> · ${esc(s.detail)}</span>` : ''}</p>${s.body || ''}</div>
+            </li>`).join('')}</ol>
+            ${notStarted ? `<button type="button" data-outcome="didnt_go_ahead" data-match="${q.id}" class="mt-4 min-h-9 text-sm text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4">It’s not going ahead</button>` : ''}
+          </section>`;
+        }
+
         function quoteCard(brief, q) {
           const creds = q.credentials.length
             ? `<ul class="mt-4 flex flex-wrap gap-2">${q.credentials.map(c => `<li class="inline-flex items-center gap-1.5 rounded-full bg-[#F0F3E9] px-3 py-1.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="h-4 w-4"></i>${esc(c.label)}${c.scheme ? ' · ' + esc(c.scheme) : ''}${c.reference ? ' <span class="tabular-nums">' + esc(c.reference) + '</span>' : ''}${c.checkedOn ? '<span class="text-[#4E5B4C]"> · checked ' + esc(new Date(c.checkedOn).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span>' : ''}</li>`).join('')}</ul>`
@@ -281,22 +333,13 @@
           } else if (q.status === 'unavailable') {
             action = `<p class="mt-4 text-sm text-[#4E5B4C]">${esc(who)} can’t take this job right now. You can choose another quote.</p>`;
           } else if (q.status === 'chosen' && q.contact) {
-            const outcome = q.outcome === 'went_ahead' ? 'Thanks: you said the job went ahead.' : q.outcome === 'didnt_go_ahead' ? 'Thanks: you said it didn’t go ahead.' : q.outcome === 'no_reply' ? 'They told us you hadn’t replied. Reply to our email if that’s not right.' : '';
             action = `<div class="mt-5 rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
               <p class="text-sm text-[#EEF1DF]">You chose ${esc(q.businessName)}. Their details</p>
               <div class="mt-3 flex flex-wrap gap-2">
                 ${q.contact.phone ? `<a href="tel:${esc(q.contact.phone)}" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D]"><i data-lucide="phone" class="h-4 w-4"></i>${esc(ukPhone(q.contact.phone))}</a>` : ''}
                 <a href="mailto:${esc(q.contact.email)}" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#FFFFFF]/40 px-5 text-sm text-[#FFFFFF]"><i data-lucide="mail" class="h-4 w-4"></i>${esc(q.contact.email)}</a>
               </div>
-              ${outcome ? `<p class="mt-4 text-sm text-[#EEF1DF]">${outcome}</p>` : `<div class="mt-5 border-t border-[#FFFFFF]/20 pt-4">
-                <p class="text-sm text-[#EEF1DF]">${q.inTouch ? 'How did it go?' : 'Let us know once you’ve spoken. It keeps Hobwell fair.'}</p>
-                <div class="mt-3 grid gap-2 sm:grid-cols-3">
-                  ${q.inTouch ? '' : `<button type="button" data-outcome="in_touch" data-match="${q.id}" class="min-h-10 rounded-full bg-[#FFFFFF] px-4 text-sm text-[#244B3D]">We’re in touch</button>`}
-                  <button type="button" data-outcome="went_ahead" data-match="${q.id}" class="min-h-10 rounded-full border border-[#FFFFFF]/40 px-4 text-sm text-[#FFFFFF]">The job went ahead</button>
-                  <button type="button" data-outcome="didnt_go_ahead" data-match="${q.id}" class="min-h-10 rounded-full border border-[#FFFFFF]/40 px-4 text-sm text-[#FFFFFF]">It didn’t go ahead</button>
-                </div>
-              </div>`}
-            </div>`;
+            </div>${agreedTerms(q)}${jobSteps(q)}`;
           } else if (q.status === 'lost') {
             action = '';
           }
@@ -404,6 +447,31 @@
             render();
             // Stay on the quote rather than jumping to the top, so the confirmation is seen where the flag was.
             document.querySelector(`[data-flag-open="${id}"]`)?.closest('li')?.scrollIntoView({ block: 'nearest' });
+            return;
+          }
+          if (t.dataset.milestone) {
+            const id = Number(t.dataset.match);
+            const body = { action: 'milestone', step: t.dataset.milestone, matchId: id };
+            if (t.dataset.milestone === 'date_agreed') {
+              body.startOn = document.querySelector(`[data-start-on="${id}"]`)?.value || '';
+              if (!body.startOn) { status('Choose the start day first.'); return; }
+            }
+            if (t.dataset.milestone === 'finished') {
+              const pick = name => document.querySelector(`input[name="${name}-${id}"]:checked`)?.value;
+              const price = pick('price'), work = pick('work');
+              if (!price || !work) { status('Answer both questions first: they’re what makes your record of the job useful.'); return; }
+              body.priceAsAgreed = price === 'yes';
+              body.workAsAgreed = work === 'yes';
+            }
+            t.disabled = true;
+            try {
+              await request(body);
+              status({ date_agreed: 'Start day saved.', started: 'Noted: work has started.', finished: body.priceAsAgreed && body.workAsAgreed ? 'Thanks. Marked finished, as agreed.' : 'Thanks. Marked finished, and noted what didn’t go as agreed.' }[body.step]);
+            } catch (error) {
+              status(error.data && error.data.error === 'bad-date' ? 'Choose a day within the next year.' : 'That didn’t save. Please try again.');
+            }
+            render();
+            document.querySelector(`[data-match="${id}"]`)?.closest('li[class*="rounded-2xl"]')?.scrollIntoView({ block: 'nearest' });
             return;
           }
           t.disabled = true;

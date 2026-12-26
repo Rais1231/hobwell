@@ -243,6 +243,13 @@ export const briefMatch = pgTable(
     outcome: text('outcome'),
     outcomeAt: timestamp('outcome_at', { withTimezone: true }),
     noReplyReportedAt: timestamp('no_reply_reported_at', { withTimezone: true }),
+    // Milestones the customer taps on their jobs page after choosing (lib/matching.ts recordMilestone).
+    /** The agreed start day, YYYY-MM-DD. */
+    startOn: text('start_on'),
+    workStartedAt: timestamp('work_started_at', { withTimezone: true }),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    priceAsAgreed: boolean('price_as_agreed'),
+    workAsAgreed: boolean('work_as_agreed'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

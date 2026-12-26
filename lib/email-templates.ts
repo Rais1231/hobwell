@@ -332,20 +332,30 @@ export function newJobEmail(person: { name: string }, job: { title: string; area
 /** To the customer: who they chose and how to reach them. */
 export function chosenCustomerEmail(
   person: { name: string },
-  job: { title: string; businessName: string; phone: string; email: string },
+  job: { title: string; businessName: string; phone: string; email: string; pence?: number | null; when?: string | null; checks?: string[] },
   link: (path: string) => string,
 ): RenderedEmail {
+  const price = job.pence ? `£${(job.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: job.pence % 100 ? 2 : 0 })}` : null
+  const agreed = [
+    price ? `Price: ${price}, as quoted. The quote on your jobs page is your written record of what’s included.` : null,
+    job.when ? `When: ${job.when}` : null,
+    job.checks?.length ? `Checked by Hobwell: ${job.checks.join(', ')}` : null,
+    'Paying: a small deposit, or paying for materials up front, is normal. Don’t pay most of the price before the work is done.',
+    'Changes: if the price needs to change, agree the new price in writing before the extra work starts.',
+  ].filter(Boolean) as string[]
   return layout({
     subject: `You chose ${job.businessName}: here are their details`,
-    preheader: 'Their phone number and email are inside.',
+    preheader: 'Their phone number and email, and what you agreed.',
     eyebrow: 'You’ve chosen',
     heading: job.businessName,
     greeting: `Hi ${firstName(person.name)},`,
     blocks: [
       { type: 'p', text: `You chose ${job.businessName} for “${job.title}”. They have your details too and should be in touch soon.` },
       { type: 'note', text: `Phone: ${job.phone || 'shared on your jobs page'}\nEmail: ${job.email}` },
+      { type: 'p', text: 'What you agreed:' },
+      ...agreed.map(text => ({ type: 'note' as const, text })),
       { type: 'button', label: 'See your job', href: link('/jobs') },
-      { type: 'p', text: 'Once you’ve spoken, tap “We’re in touch” on your jobs page. It helps us keep things fair for everyone.' },
+      { type: 'p', text: 'Your jobs page has this job step by step: in touch, start day, work started, finished. One tap at each step keeps a dated record, and helps us keep things fair.' },
     ],
     reason: 'You’re getting this because you chose a quote on Hobwell.',
     siteUrl: link('/'),

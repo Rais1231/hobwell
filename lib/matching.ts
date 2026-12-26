@@ -628,6 +628,16 @@ export async function customerBriefs(userId: string, { all = false }: { all?: bo
             ),
             inTouch: Boolean(match.customerInTouchAt),
             outcome: match.outcome,
+            milestones: chosen
+              ? {
+                  inTouchAt: match.customerInTouchAt?.toISOString() ?? null,
+                  startOn: match.startOn,
+                  startedAt: match.workStartedAt?.toISOString() ?? null,
+                  finishedAt: match.finishedAt?.toISOString() ?? null,
+                  priceAsAgreed: match.priceAsAgreed,
+                  workAsAgreed: match.workAsAgreed,
+                }
+              : null,
           }
         }),
     }
@@ -644,13 +654,22 @@ async function finalizeMatch(matchId: number, link: (path: string) => string) {
   await db.update(briefMatch).set({ status: 'lost', updatedAt: new Date() }).where(and(eq(briefMatch.briefId, match.briefId), ne(briefMatch.id, match.id), inArray(briefMatch.status, ['sent', 'quoted'])))
   const [brief] = await db.update(jobBrief).set({ status: 'matched', updatedAt: new Date() }).where(eq(jobBrief.id, match.briefId)).returning()
 
-  const [[customer], [tradePerson], [trade]] = await Promise.all([
+  const [[customer], [tradePerson], [trade], creds] = await Promise.all([
     db.select().from(user).where(eq(user.id, brief.userId)).limit(1),
     db.select().from(user).where(eq(user.id, match.tradeUserId)).limit(1),
     db.select().from(tradeAccount).where(eq(tradeAccount.userId, match.tradeUserId)).limit(1),
+    db.select().from(tradeCredential).where(eq(tradeCredential.userId, match.tradeUserId)),
   ])
+  const checks = creds.filter(c => credentialState(c) === 'verified').map(c => CREDENTIALS[c.type as CredentialType]?.short ?? c.type)
   await Promise.all([
-    sendEmail({ to: customer.email, ...chosenCustomerEmail({ name: customer.name }, { title: brief.title, businessName: trade.businessName, phone: trade.phone ?? '', email: tradePerson.email }, link) }),
+    sendEmail({
+      to: customer.email,
+      ...chosenCustomerEmail(
+        { name: customer.name },
+        { title: brief.title, businessName: trade.businessName, phone: trade.phone ?? '', email: tradePerson.email, pence: match.quotePence, when: match.quoteAvailability, checks },
+        link,
+      ),
+    }),
     sendEmail({
       to: tradePerson.email,
       ...chosenTradeEmail({ name: tradePerson.name }, { title: brief.title, customerName: customer.name, phone: brief.phone, email: customer.email, address: brief.address ?? brief.location }, link),
@@ -790,6 +809,57 @@ export async function recordOutcome(customerId: string, matchId: number, outcome
       ? { customerInTouchAt: sql`coalesce(${briefMatch.customerInTouchAt}, now())`, updatedAt: new Date() }
       : { outcome, outcomeAt: new Date(), customerInTouchAt: sql`coalesce(${briefMatch.customerInTouchAt}, now())`, updatedAt: new Date() }
   const [updated] = await db.update(briefMatch).set(set).where(and(eq(briefMatch.id, matchId), eq(briefMatch.status, 'chosen'), owned)).returning()
+  return updated ? { ok: true as const, value: true } : fail('not-found')
+}
+
+const MILESTONES = ['date_agreed', 'started', 'finished'] as const
+export const isMilestone = (value: unknown): value is (typeof MILESTONES)[number] => typeof value === 'string' && (MILESTONES as readonly string[]).includes(value)
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
+
+/** A real calendar day from a month ago to a year ahead, for the agreed start date. */
+function startDay(value: unknown) {
+  if (typeof value !== 'string' || !ISO_DAY.test(value)) return null
+  const ms = Date.parse(`${value}T12:00:00Z`)
+  if (Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== value) return null
+  return ms >= Date.now() - 31 * DAY && ms <= Date.now() + 366 * DAY ? value : null
+}
+
+/**
+ * One step of a chosen job, tapped by the customer: the start date agreed, work started, or finished with two yes/no
+ * answers (price as agreed, work as agreed). Steps can be skipped but not undone. Each step implies the ones before:
+ * finishing also records "went ahead", so the trade's track record counts it the same way as before.
+ */
+export async function recordMilestone(customerId: string, matchId: number, step: (typeof MILESTONES)[number], input: Record<string, unknown>) {
+  const owned = sql`exists (select 1 from ${jobBrief} where ${jobBrief.id} = ${briefMatch.briefId} and ${jobBrief.userId} = ${customerId})`
+  const inTouch = { customerInTouchAt: sql`coalesce(${briefMatch.customerInTouchAt}, now())` }
+  let set: Record<string, unknown>
+  let guard = sql`true`
+  if (step === 'date_agreed') {
+    const day = startDay(input.startOn)
+    if (!day) return fail('bad-date')
+    set = { ...inTouch, startOn: day }
+    guard = sql`${briefMatch.workStartedAt} is null and ${briefMatch.outcome} is null`
+  } else if (step === 'started') {
+    set = { ...inTouch, workStartedAt: sql`coalesce(${briefMatch.workStartedAt}, now())` }
+    guard = sql`${briefMatch.outcome} is null`
+  } else {
+    if (typeof input.priceAsAgreed !== 'boolean' || typeof input.workAsAgreed !== 'boolean') return fail('bad-answer')
+    set = {
+      ...inTouch,
+      workStartedAt: sql`coalesce(${briefMatch.workStartedAt}, now())`,
+      finishedAt: new Date(),
+      priceAsAgreed: input.priceAsAgreed,
+      workAsAgreed: input.workAsAgreed,
+      outcome: 'went_ahead',
+      outcomeAt: new Date(),
+    }
+    guard = sql`${briefMatch.finishedAt} is null and (${briefMatch.outcome} is null or ${briefMatch.outcome} = 'went_ahead')`
+  }
+  const [updated] = await db
+    .update(briefMatch)
+    .set({ ...set, updatedAt: new Date() })
+    .where(and(eq(briefMatch.id, matchId), eq(briefMatch.status, 'chosen'), owned, guard))
+    .returning({ id: briefMatch.id })
   return updated ? { ok: true as const, value: true } : fail('not-found')
 }
 
