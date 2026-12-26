@@ -1,5 +1,7 @@
 // Branded HTML emails with a plain-text twin. Table layout and inline styles, because many mail apps ignore <style> and flexbox.
 
+import type { QuoteAnalysis } from '@/lib/quote-inbox'
+
 export type RenderedEmail = { subject: string; html: string; text: string }
 
 // The Hobwell palette: Hobwell green, deep green, marigold and warm cream (the logo is the "hobwell." wordmark).
@@ -1257,6 +1259,51 @@ export function followUpEmail(person: { name: string }, job: { title: string; bu
       { type: 'p', text: 'If anything went wrong, reply to this email and we’ll help put it right.' },
     ],
     reason: 'You’re getting this because you chose a quote on Hobwell.',
+    siteUrl: link('/'),
+  })
+}
+
+/** The reply to a quote forwarded to Hobwell's quote inbox (lib/quote-inbox.ts, app/api/inbound/quote). */
+export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (path: string) => string): RenderedEmail {
+  const tag = 'utm_source=quote-inbox&utm_medium=email'
+  const blocks: Block[] = []
+  if (!a.readable) {
+    blocks.push({ type: 'p', text: 'We couldn’t read any text in what you sent. If the quote is a photo or a scanned PDF, type the company name and price into the free checks instead.' })
+    blocks.push({ type: 'button', label: 'Check a company or a price', href: link(`/#check`) })
+  }
+  if (a.company) {
+    const c = a.company
+    blocks.push({ type: 'p', text: `${c.name} (company ${c.number}): ${c.label}. ${c.summary}` })
+    if (c.warnings.length) blocks.push({ type: 'note', text: `Worth asking about: ${c.warnings.join('; ')}.` })
+    blocks.push({ type: 'button', label: 'See the full company check', href: link(`/check/${c.number}?${tag}`) })
+    if (!c.onHobwell && c.trading) {
+      blocks.push({ type: 'p', text: 'Hobwell hasn’t checked their ID or insurance yet. Before you pay a deposit, you can ask them to get checked: it’s one message from your phone, and it’s free for them.' })
+      blocks.push({ type: 'button', label: 'Ask them to get checked', href: link(`/check/${c.number}?${tag}#ask-section`) })
+    }
+    if (c.onHobwell) blocks.push({ type: 'p', text: 'Good news: this business is checked on Hobwell. Its company check links to its ID, insurance and trade checks.' })
+  } else if (a.companyNotFound) {
+    blocks.push({ type: 'p', text: 'We couldn’t find a limited company in the quote. Ask them for their company number, or look the name up yourself. If they’re a sole trader they won’t be on the register, so ask for proof of insurance and a fixed address instead.' })
+    blocks.push({ type: 'button', label: 'Check a company', href: link(`/check?${tag}`) })
+  }
+  if (a.check) {
+    const c = a.check
+    blocks.push({ type: 'p', text: `${c.headline}. The typical UK range for “${c.job.name}” is £${c.low}–£${c.high}. ${c.detail}` })
+    blocks.push({ type: 'button', label: 'See the price check', href: link(`/quote-check?job=${encodeURIComponent(c.job.slug)}&price=${c.price}&${tag}`) })
+  } else if (a.price) {
+    blocks.push({ type: 'p', text: `We found a total of £${a.price.toLocaleString('en-GB')}, but couldn’t match the job to one of our UK price ranges. Pick the job yourself to see how it compares.` })
+    blocks.push({ type: 'button', label: 'Check the price', href: link(`/quote-check?price=${a.price}&${tag}`) })
+  }
+  if (a.claims.length) blocks.push({ type: 'note', text: `The quote mentions ${a.claims.join(' and ')}. Look the business up on that official register before the work starts: being registered is a legal requirement for some work, like gas.` })
+  blocks.push({ type: 'p', text: `Paying a deposit? Keep it to what’s needed for materials, and pay by credit card where you can: for £100 to £30,000, Section 75 means the card company shares responsibility. Getting other quotes? Forward each one to ${inbox}, or get up to three from checked professionals.` })
+  blocks.push({ type: 'button', label: 'Get quotes from checked professionals', href: link(`/brief?${tag}`) })
+  return layout({
+    subject: a.company ? `Your quote check: ${a.company.name}` : 'Your quote check',
+    preheader: a.company ? `${a.company.label}${a.check ? ` · ${a.check.headline}` : ''}` : a.check ? a.check.headline : 'What we found in the quote you forwarded',
+    eyebrow: 'Quote check',
+    heading: a.company ? `Here’s what we found about ${a.company.name}.` : 'Here’s what we found in your quote.',
+    greeting: 'Hello,',
+    blocks,
+    reason: `You’re getting this because you forwarded a quote to ${inbox}. We don’t keep the quote. Facts about companies come from Companies House; this isn’t a recommendation of any business.`,
     siteUrl: link('/'),
   })
 }

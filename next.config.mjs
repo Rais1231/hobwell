@@ -76,6 +76,9 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Reading forwarded PDF quotes on the server (lib/quote-inbox.ts): pdf.js loads its worker file next to itself,
+  // which only works when it isn't bundled.
+  serverExternalPackages: ['pdfjs-dist'],
   images: {
     unoptimized: true,
   },
