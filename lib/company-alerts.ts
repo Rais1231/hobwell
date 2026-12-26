@@ -9,6 +9,7 @@ import { companyAlert } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { companyAlertChangeEmail, companyAlertConfirmEmail } from '@/lib/email-templates'
 import { pingIndexNow } from '@/lib/indexnow'
+import { recordIdForCompany } from '@/lib/open-standard'
 
 // Company status alerts (/tools/company-watch). Anyone can watch a UK company: a builder holding their deposit,
 // a supplier, a client. A daily check of the Companies House register emails them if it changes for the worse or
@@ -70,13 +71,14 @@ export async function requestCompanyAlert(input: { email: string; number: string
 
   const name = niceName(profile.data.company_name)
   const now = snapshot(profile.data)
+  const checkedOnHobwell = await recordIdForCompany(input.number).then(Boolean).catch(() => null)
   const confirmToken = newToken()
   if (existing) {
     await db.update(companyAlert).set({ confirmToken, updatedAt: new Date() }).where(eq(companyAlert.id, existing.id))
   } else {
     await db
       .insert(companyAlert)
-      .values({ email: input.email, number: input.number, name, lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, confirmToken, unsubscribeToken: newToken() })
+      .values({ email: input.email, number: input.number, name, lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, lastHobwellChecked: checkedOnHobwell, confirmToken, unsubscribeToken: newToken() })
       .onConflictDoNothing()
   }
   await sendEmail({ to: input.email, ...companyAlertConfirmEmail({ name, number: input.number, reason: now.reason }, link(`/api/company-alerts/confirm?t=${confirmToken}`), link) })
@@ -126,9 +128,12 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
     const directors = await getOfficersOrNull(number)
       .then(list => (list ? list.filter(o => !o.resigned_on && /director/.test(o.officer_role)).map(o => personName(o.name)).sort() : null))
       .catch(() => null)
+    // Null when it couldn't be read: then it's left as it was, never reported as changed.
+    const checkedOnHobwell = await recordIdForCompany(number).then(Boolean).catch(() => null)
     const watchers = await db.select().from(companyAlert).where(and(eq(companyAlert.number, number), isNotNull(companyAlert.confirmedAt)))
     for (const w of watchers) {
       const changes: string[] = []
+      if (w.lastHobwellChecked === false && checkedOnHobwell === true) changes.push('It’s now checked on Hobwell: its ID and insurance have been confirmed. Its company check shows the details.')
       if (w.lastStatus !== now.status) changes.push(now.reason ? `It now ${now.reason}.` : 'It’s now shown as active and trading normally again.')
       if (!w.lastInsolvency && now.insolvency) changes.push('An insolvency history has been added to its record.')
       if (!w.lastAccountsOverdue && now.accountsOverdue) changes.push('Its accounts are now overdue at Companies House.')
@@ -146,7 +151,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
     }
     await db
       .update(companyAlert)
-      .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, ...(office ? { lastOffice: office.key } : {}), ...(directors ? { lastDirectors: directors } : {}), lastCheckedAt: new Date() })
+      .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, ...(office ? { lastOffice: office.key } : {}), ...(directors ? { lastDirectors: directors } : {}), ...(checkedOnHobwell === null ? {} : { lastHobwellChecked: checkedOnHobwell }), lastCheckedAt: new Date() })
       .where(inArray(companyAlert.id, watchers.map(w => w.id).concat(-1)))
   }
   // Their /check pages now show the new status: one IndexNow ping for the lot.

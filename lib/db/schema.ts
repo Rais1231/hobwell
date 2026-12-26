@@ -460,6 +460,9 @@ export const companyAlert = pgTable(
     // never sends a "change" for what was always there.
     lastOffice: text('last_office'),
     lastDirectors: text('last_directors').array(),
+    // Whether the company had a checked Hobwell record when last seen. Null until first seen, like the two above,
+    // so only a real change from "not checked" to "checked" sends an email.
+    lastHobwellChecked: boolean('last_hobwell_checked'),
     confirmToken: text('confirm_token').notNull().unique(),
     unsubscribeToken: text('unsubscribe_token').notNull().unique(),
     confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
@@ -768,4 +771,14 @@ export const partner = pgTable('partner', {
   briefs: integer('briefs').notNull().default(0),
   lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// Homeowners who asked a company not on Hobwell to get checked, from its company check (lib/company-asks.ts).
+// Counts only: never who asked or how.
+export const companyAsk = pgTable('company_ask', {
+  companyNumber: text('company_number').primaryKey(),
+  name: text('name').notNull(),
+  asks: integer('asks').notNull().default(0),
+  firstAskedAt: timestamp('first_asked_at', { withTimezone: true }).notNull().defaultNow(),
+  lastAskedAt: timestamp('last_asked_at', { withTimezone: true }).notNull().defaultNow(),
 })
