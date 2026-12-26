@@ -684,8 +684,14 @@ type SearchProgressItem = { customerClicks: number; top20: number; top50: number
 
 type SearchWeek = { from: string; to: string; clicks: number; impressions: number; position: number | null }
 type BrokenSearchPage = { page: string; impressions: number; status: number; to: string | null }
+type BingReport = {
+  thisWeek: { from: string; to: string; clicks: number; impressions: number } | null
+  lastWeek: { from: string; to: string; clicks: number; impressions: number } | null
+  sitemap: { status: string; urls: number; lastRead: string | null } | null
+  topSearches: { query: string; impressions: number; clicks: number; position: number | null }[]
+}
 
-export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number; weeks?: { thisWeek: SearchWeek; lastWeek: SearchWeek } | null; broken?: BrokenSearchPage[] | null }, link: (path: string) => string): RenderedEmail {
+export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowClicks: SearchItem[]; appearing: SearchItem[]; progress?: SearchProgressItem; companyAdvice?: string; totalClicks: number; totalImpressions: number; weeks?: { thisWeek: SearchWeek; lastWeek: SearchWeek } | null; broken?: BrokenSearchPage[] | null; bing?: BingReport | null }, link: (path: string) => string): RenderedEmail {
   const p = report.progress
   const n = (x: number) => x.toLocaleString('en-GB')
   const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -697,6 +703,20 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
         { type: 'p' as const, text: `This week (${range(w.thisWeek)}): ${n(w.thisWeek.clicks)} click${w.thisWeek.clicks === 1 ? '' : 's'} from ${n(w.thisWeek.impressions)} impressions${w.thisWeek.position ? `, average position ${w.thisWeek.position.toFixed(0)}` : ''}.` },
         { type: 'note' as const, text: `Against the week before (${range(w.lastWeek)}, ${n(w.lastWeek.clicks)} clicks, ${n(w.lastWeek.impressions)} impressions): ${change(w.thisWeek.clicks, w.lastWeek.clicks, 'clicks')}, ${change(w.thisWeek.impressions, w.lastWeek.impressions, 'impressions')}.` },
         { type: 'p' as const, text: 'Lower average position numbers are better: 1 is the top of Google, 11 is page two. Google’s figures run 2 to 3 days behind.' },
+      ]
+    : []
+  const bing = report.bing
+  const bingBlocks = bing
+    ? [
+        {
+          type: 'p' as const,
+          text:
+            bing.thisWeek && (bing.thisWeek.impressions || bing.lastWeek?.impressions)
+              ? `Bing this week (${range({ ...bing.thisWeek, position: null })}): ${n(bing.thisWeek.clicks)} click${bing.thisWeek.clicks === 1 ? '' : 's'} from ${n(bing.thisWeek.impressions)} impressions${bing.lastWeek ? `. ${change(bing.thisWeek.clicks, bing.lastWeek.clicks, 'Clicks')}, ${change(bing.thisWeek.impressions, bing.lastWeek.impressions, 'impressions')} on the week before` : ''}.`
+              : 'Bing: no impressions recorded yet. Bing only counts from the day the site was added (26 December 2026), so the first figures take a few days.',
+        },
+        ...(bing.sitemap ? [{ type: 'note' as const, text: `Bing sitemap: ${bing.sitemap.status}, ${n(bing.sitemap.urls)} addresses${bing.sitemap.lastRead ? `, last read ${shortDate(bing.sitemap.lastRead)}` : ''}.` }] : []),
+        ...bing.topSearches.slice(0, 5).map(s => ({ type: 'note' as const, text: `Bing: “${s.query}”, ${n(s.impressions)} impressions, ${s.clicks} click${s.clicks === 1 ? '' : 's'}${s.position ? `, position ${s.position.toFixed(1)}` : ''}` })),
       ]
     : []
   const broken = report.broken ?? []
@@ -734,6 +754,7 @@ export function staffSearchReportEmail(report: { nearPageOne: SearchItem[]; lowC
     greeting: 'Hello,',
     blocks: [
       ...weekBlocks,
+      ...bingBlocks,
       ...brokenBlocks,
       { type: 'p', text: 'The rest is from Google Search Console, the last 28 days.' },
       ...progressBlocks,

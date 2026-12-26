@@ -1,11 +1,12 @@
 ---
 title: How much does a new fuse box cost in the UK? (2026)
-description: Typical 2026 prices to replace a consumer unit (fuse box) in the UK, when you need one, and what the quote should cover.
+description: What it costs to replace a fuse box (consumer unit or fuse board) in the UK in 2026, signs you need a new one, how long it takes, the rules it must meet, and what the quote should cover.
 date: '2026-12-20'
 status: published
 tags: [electrical, consumer unit, costs]
 kind: cost-guide
-reviewed: '2026-12-20'
+reviewed: '2026-12-26'
+shortAnswer: Replacing a fuse box (consumer unit) usually costs £500 to £1,200 in the UK in 2026, including testing and a certificate. A basic swap in a small home can be £350 to £500, and a high-spec board with surge protection or extra repairs £1,400 to £2,000. Most take one day, with the power off for most of it.
 priceTable:
   - item: Basic replacement, small home with few circuits
     low: 350
@@ -25,9 +26,37 @@ faqs:
     answer: Not always. Old fuse boxes without RCD protection, boards that keep tripping, or any sign of heat damage are good reasons. An EICR will tell you for certain.
   - question: Why did the price go up after the electrician started?
     answer: Replacing the board means testing every circuit, and that can reveal faults that must be fixed before the new board can be signed off. A good quote says how faults found on the day will be priced.
+  - question: How long does it take to replace a fuse box?
+    answer: Usually one working day, with the power off for most of it. Larger homes, or faults found during testing, can push it into a second day.
+  - question: Can I replace a fuse box myself?
+    answer: No. It's notifiable work under Part P of the Building Regulations in England and Wales, so it must be done by a registered electrician or signed off by building control. It's also dangerous, because the main incoming cable stays live.
+  - question: Does a new consumer unit have to be metal?
+    answer: Yes. Since 2016, the wiring regulations (BS 7671) have required consumer units in homes to have a non-combustible enclosure, which in practice means metal. Older plastic boards don't have to be replaced just for that reason.
 ---
 
 The consumer unit, or fuse box, controls and protects every circuit in your home. Modern ones trip within a fraction of a second if something goes wrong, which older fuse boxes can't do.
+
+## How much a new fuse box costs
+
+Most homes pay **£500 to £1,200** for a new consumer unit, fitted, tested and certified. A basic swap in a small flat with few circuits can be **£350 to £500**. A high-spec board with surge protection and RCBOs on every circuit, or a job where testing finds faults to fix, can be **£1,400 to £2,000**.
+
+London and the South East are often **20 to 40% higher**.
+
+## Signs you need a new one
+
+- **Old rewireable fuses**: the kind with fuse wire you replace by hand
+- **No RCD protection**: no button marked "test" or "T", so nothing cuts the power quickly if someone touches a live wire
+- **Wooden backboard, cast iron or a mix of old boxes**
+- **Scorch marks, a burning smell or crackling** near the board. Call an electrician straight away.
+- **It keeps tripping**, though that can also be one faulty appliance or circuit
+- An **EICR** has coded it C2 or recommended replacement. See [what an EICR costs](/guides/eicr-cost).
+
+## The rules a new board must meet
+
+- **Notifiable work (Part P).** It must be done by an electrician registered with a competent person scheme, who notifies building control for you, or be inspected by building control.
+- **Metal enclosure.** New domestic consumer units must be non-combustible (BS 7671), which in practice means metal.
+- **RCD protection** for the circuits, as set out in the current wiring regulations.
+- **Certificate.** You should get an Electrical Installation Certificate and, later, a building regulations compliance certificate.
 
 ## What affects the price
 
