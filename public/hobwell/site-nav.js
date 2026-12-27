@@ -312,11 +312,26 @@
   const here = location.pathname.replace(/\/$/, '') || '/';
   let hoverTimer = 0;
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const timers = new WeakMap();
   const parts = group => ({ button: group.querySelector('button'), panel: group.querySelector('.nav-panel') });
-  const close = group => { const { button, panel } = parts(group); button.setAttribute('aria-expanded', 'false'); panel.hidden = true; };
+  // A closing panel fades out briefly before it's hidden. Moving to the next menu swaps it straight away instead.
+  const hide = (panel, instant) => {
+    clearTimeout(timers.get(panel));
+    if (panel.hidden) return;
+    if (instant || reducedMotion.matches) { panel.classList.remove('nav-closing'); panel.hidden = true; return; }
+    panel.classList.add('nav-closing');
+    timers.set(panel, setTimeout(() => { panel.hidden = true; panel.classList.remove('nav-closing'); }, 140));
+  };
+  const close = (group, instant) => { const { button, panel } = parts(group); button.setAttribute('aria-expanded', 'false'); hide(panel, instant); };
   const open = group => {
-    groups.forEach(g => g !== group && close(g));
+    // Already reading one menu and moving to the next: the new one appears in place, without the full entrance.
+    const switching = groups.some(g => g !== group && isOpen(g));
+    groups.forEach(g => g !== group && close(g, true));
     const { button, panel } = parts(group);
+    clearTimeout(timers.get(panel));
+    panel.classList.remove('nav-closing');
+    panel.classList.toggle('nav-switch', switching);
     button.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
   };
@@ -325,15 +340,16 @@
   groups.forEach(group => {
     const { button, panel } = parts(group);
     button.addEventListener('click', () => (isOpen(group) ? close(group) : open(group)));
+    // A short pause before the first menu opens, so skimming the mouse across the header doesn't flash menus open.
     group.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse') return;
       clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => open(group), groups.some(isOpen) ? 0 : 90);
+      hoverTimer = setTimeout(() => open(group), groups.some(isOpen) ? 0 : 150);
     });
     group.addEventListener('pointerleave', event => {
       if (event.pointerType !== 'mouse') return;
       clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => close(group), 160);
+      hoverTimer = setTimeout(() => close(group), 220);
     });
     group.addEventListener('focusout', event => { if (!group.contains(event.relatedTarget)) close(group); });
     panel.addEventListener('keydown', event => {
@@ -377,10 +393,8 @@
   });
 })();
 
-// The header menu panels, laid out as two parts: the section's links, each with a small icon, and a green card with
-// the most useful next step for that section. The links themselves (and their order, text and addresses) come from
-// the page as written, so nothing changes for keyboards or screen readers; this only adds the icons and the card.
-// It runs after the "you are here" marking above, so a feature card is never mistaken for the current page.
+// The header menu panels: a light list where each link gets a small outline icon. The links themselves (their order,
+// text and addresses) come from the page as written, so nothing changes for keyboards or screen readers.
 (() => {
   const panels = [...document.querySelectorAll('header [data-nav-group] .nav-panel')];
   if (!panels.length) return;
@@ -414,13 +428,6 @@
     [/tool-quote/, 'fair'], [/^\/cost/, 'prices'], [/^\/check(\/|$|\?)/, 'check'], [/quote-analyser/, 'contract'], [/building-regs/, 'regs'],
     [/^\/guides/, 'guides'], [/^\/tools\/?$/, 'tools'], [/how-it-works/, 'how'], [/^\/about/, 'about'],
   ];
-  const FEATURES = {
-    'nav-home': { label: 'Free to post', title: 'Something need doing?', text: 'Describe it in your own words. Up to three checked local businesses send you a quote.', cta: 'Post a job', href: '/brief' },
-    'nav-help': { label: 'Before you agree', title: 'Someone at the door offering work?', text: 'Check the business in seconds, and report a pushy caller.', cta: 'Check a caller', href: '/doorstep' },
-    'nav-checks': { label: 'Free, in seconds', title: 'Already got a quote?', text: 'See how the price compares with typical UK costs for the job.', cta: 'Check my quote', href: '/#quote-check' },
-    'nav-know': { label: 'For tradespeople', title: 'Win work with no lead fees', text: 'Free to join. One fixed fee, only when a customer chooses you.', cta: 'See how it works', href: '/business' },
-  };
-  const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   panels.forEach(panel => {
     const links = [...panel.children].filter(el => el.tagName === 'A');
@@ -443,16 +450,6 @@
     });
     panel.append(list);
 
-    const feature = FEATURES[panel.id];
-    if (feature) {
-      const card = document.createElement('a');
-      card.href = feature.href;
-      card.dataset.navFeature = '';
-      // These two classes also pick up the site's fine paper grain for deep green panels (site-nav.css).
-      card.className = 'nav-feature bg-[#244B3D] rounded-2xl';
-      card.innerHTML = `<span class="nav-feature-label">${escape(feature.label)}</span><span class="nav-feature-title">${escape(feature.title)}</span><span class="nav-feature-text">${escape(feature.text)}</span><span class="nav-feature-cta">${escape(feature.cta)}${svg(ICONS.link)}</span>`;
-      panel.append(card);
-    }
     panel.classList.add('nav-rich');
   });
 

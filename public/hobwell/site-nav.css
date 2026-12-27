@@ -32,55 +32,54 @@ html { background-color: #FAF9F6; }
 }
 .nav-trigger[aria-expanded="true"]::after { opacity: 0; }
 
-/* The panel: a white card that clearly sits above the off-white page, with a soft, deep shadow. site-nav.js lays it
-   out in two parts (links with icons, and a green card with the next step) and adds the classes used below; before
-   that runs, or if it can't, the plain list still works. */
+/* The panel: a light list that floats just under the menu name, with a soft shadow and a quiet border so it reads
+   as part of the header rather than a block landing on the page. site-nav.js adds a small outline icon to each link;
+   before that runs, or if it can't, the plain list still works. */
 header [data-nav-group] .nav-panel {
-  width: 21rem;
-  margin-top: 12px;
-  padding: 8px;
-  border-color: #E4E8DC;
-  border-radius: 20px;
+  width: 23.5rem;
+  margin-top: 10px;
+  padding: 6px;
+  border-color: #E7EAE1;
+  border-radius: 16px;
   background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(38, 62, 52, 0.05), 0 28px 56px -20px rgba(38, 62, 52, 0.28);
+  box-shadow: 0 1px 2px rgba(38, 62, 52, 0.04), 0 14px 32px -14px rgba(38, 62, 52, 0.2);
   transform: translate(calc(-50% + var(--nav-shift, 0px)), 0);
+  transform-origin: top center;
 }
 /* An invisible bridge over the gap, so moving the mouse from the menu name down to the panel never closes it. */
-header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
-header [data-nav-group] .nav-panel.nav-rich { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 8px; width: 38rem; }
-header .nav-links { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+header .nav-links { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 
-/* One link: an icon tile, then the name and a short line under it. */
-header .nav-panel a.nav-item { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; border-radius: 14px; transition: background-color 160ms ease; }
-header .nav-panel a.nav-item:hover, header .nav-panel a.nav-item:focus-visible { background: #F5F7F1; }
-header .nav-icon { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 11px; background: #F0F3E9; color: #244B3D; transition: background-color 160ms ease, color 160ms ease; }
-header .nav-panel a.nav-item:hover .nav-icon, header .nav-panel a.nav-item:focus-visible .nav-icon { background: #244B3D; color: #FFFFFF; }
-header .nav-text { display: flex; min-width: 0; flex-direction: column; gap: 2px; padding-top: 1px; }
-header .nav-text > span:first-child { font-size: 14px; font-weight: 600; line-height: 1.35; color: #263E34; }
-header .nav-text > span:last-child { font-size: 12.5px; line-height: 1.45; color: #5C6858; }
-/* The page you're on: a tinted row with the same sage dot as the menu name, rather than extra words. */
-header .nav-panel a.nav-item[aria-current="page"] { background: #F0F3E9; padding-right: 30px; }
-header .nav-panel a.nav-item[aria-current="page"] .nav-icon { background: #FFFFFF; }
-header .nav-panel a.nav-item[aria-current="page"]::after { content: ''; position: absolute; top: 18px; right: 14px; width: 6px; height: 6px; border-radius: 50%; background: #929E73; }
+/* One link: a small outline icon, then the name with a short line under it. */
+header .nav-panel a.nav-item { position: relative; display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 9px 12px; border-radius: 10px; transition: background-color 150ms ease; }
+header .nav-panel a.nav-item:hover, header .nav-panel a.nav-item:focus-visible { background: #F4F6F0; }
+header .nav-icon { display: flex; margin-top: 1px; color: #8A9670; transition: color 150ms ease; }
+header .nav-panel a.nav-item:hover .nav-icon, header .nav-panel a.nav-item:focus-visible .nav-icon { color: #244B3D; }
+header .nav-text { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+header .nav-text > span:first-child { font-size: 14px; font-weight: 500; line-height: 1.35; color: #263E34; }
+header .nav-text > span:last-child { font-size: 12.5px; line-height: 1.45; color: #6A7566; }
+/* The page you're on: a tinted row with the same sage dot as the menu name. */
+header .nav-panel a.nav-item[aria-current="page"] { background: #F0F3E9; padding-right: 28px; }
+header .nav-panel a.nav-item[aria-current="page"] .nav-icon { color: #244B3D; }
+header .nav-panel a.nav-item[aria-current="page"]::after { content: ''; position: absolute; top: 16px; right: 12px; width: 5px; height: 5px; border-radius: 50%; background: #929E73; }
+header .nav-panel a.nav-item:focus-visible { outline: 2px solid #929E73; outline-offset: 1px; }
 
-/* The green card: the most useful next step for the section. */
-header .nav-panel a.nav-feature { display: flex; flex-direction: column; padding: 20px; border-radius: 15px; color: #FFFFFF; background-color: #244B3D; transition: background-color 180ms ease; }
-header .nav-panel a.nav-feature:hover, header .nav-panel a.nav-feature:focus-visible { background-color: #1D4034; }
-header .nav-feature-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #C6D0B4; }
-header .nav-feature-title { margin-top: 10px; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
-header .nav-feature-text { margin-top: 8px; font-size: 13px; line-height: 1.5; color: #DCE3D4; text-wrap: pretty; }
-header .nav-feature-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; font-size: 13.5px; font-weight: 600; }
-header .nav-feature-cta svg { transition: transform 200ms cubic-bezier(.22,1,.36,1); }
-header .nav-panel a.nav-feature:hover .nav-feature-cta svg { transform: translateX(3px); }
-header .nav-panel a.nav-item:focus-visible, header .nav-panel a.nav-feature:focus-visible { outline: 2px solid #929E73; outline-offset: 2px; }
-
-.nav-panel:not([hidden]) { animation: hb-panel-in .2s cubic-bezier(.22,1,.36,1) both; }
+/* Movement: the first menu settles in gently, a menu fades out on close, and moving between menu names swaps the
+   panel in place with a quick cross-fade instead of replaying the whole entrance. */
+.nav-panel:not([hidden]) { animation: hb-panel-in 220ms cubic-bezier(.2, .8, .2, 1) both; }
+header [data-nav-group] .nav-panel.nav-switch:not([hidden]) { animation: hb-panel-swap 140ms ease-out both; }
+header [data-nav-group] .nav-panel.nav-closing { animation: hb-panel-out 140ms ease-in both; pointer-events: none; }
 header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"])::after { display: none; }
 @keyframes hb-panel-in {
-  from { opacity: 0; transform: translate(calc(-50% + var(--nav-shift, 0px)), -6px); }
-  to { opacity: 1; transform: translate(calc(-50% + var(--nav-shift, 0px)), 0); }
+  from { opacity: 0; transform: translate(calc(-50% + var(--nav-shift, 0px)), 4px) scale(0.985); }
+  to { opacity: 1; transform: translate(calc(-50% + var(--nav-shift, 0px)), 0) scale(1); }
 }
-@media (prefers-reduced-motion: reduce) { header .nav-feature-cta svg, header .nav-icon, header .nav-panel a.nav-item { transition: none; } }
+@keyframes hb-panel-swap { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes hb-panel-out {
+  from { opacity: 1; transform: translate(calc(-50% + var(--nav-shift, 0px)), 0); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--nav-shift, 0px)), 2px); }
+}
+@media (prefers-reduced-motion: reduce) { header .nav-icon, header .nav-panel a.nav-item { transition: none; } header [data-nav-group] .nav-panel.nav-closing, header [data-nav-group] .nav-panel.nav-switch:not([hidden]) { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
 /* Laptop screens show the whole site at 85%, like the browser zoomed out a step or two, so pages keep the airy feel of
