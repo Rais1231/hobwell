@@ -1,5 +1,7 @@
 import 'server-only'
-import { desc, eq, inArray } from 'drizzle-orm'
+import { and, desc, eq, inArray } from 'drizzle-orm'
+import { getFreshProfile, normaliseNumber } from '@/lib/check/companies-house'
+import { standingFrom } from '@/lib/check/standing'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
 import { checkCompany } from '@/lib/company-watch'
 import { db } from '@/lib/db'
@@ -17,8 +19,9 @@ import { ISSUER, signCredential, verifyReceipt } from '@/lib/receipts'
 // (/.well-known/hobwell-keys.json), timestamped and valid for 24 hours, so it can be stored as evidence of what
 // was true at the moment money was released, and checked later without trusting Hobwell's pages.
 //
-// Only businesses that opted in to the open directory can be looked up, and only public facts are signed: never
-// policy or ID numbers, contact details or anything about customers.
+// Full verifications are only for businesses that opted in to the open directory. Any other UK company can still
+// be checked by its number, from the register alone, with its unchecked insurance and registrations stated plainly.
+// Only public facts are signed: never policy or ID numbers, contact details or anything about customers.
 
 const FRESH_MS = 60 * 60_000
 const VALID_MS = 24 * 60 * 60_000
@@ -141,6 +144,95 @@ export async function issueVerification(id: string, link: (path: string) => stri
 }
 export type IssuedVerification = NonNullable<Awaited<ReturnType<typeof issueVerification>>>
 
+export type CompanyVerificationCredential = {
+  '@context': string[]
+  type: string[]
+  id: string
+  issuer: { id: string; name: string }
+  validFrom: string
+  validUntil: string
+  credentialSubject: {
+    id: string
+    type: 'Company'
+    name: string | null
+    number: string
+    /** not-found: the number isn't on the register at all. */
+    status: 'active' | 'not-active' | 'not-found'
+    registerStatus: string
+    reason: string | null
+    incorporatedOn: string | null
+    accountsOverdue: boolean
+    confirmationStatementOverdue: boolean
+    insolvencyHistory: boolean
+    /** Active, with accounts and confirmation statement up to date. Says nothing about insurance or registrations. */
+    goodStanding: boolean
+    /** Always false here: a business Hobwell has checked gets the full trade verification instead. */
+    checkedByHobwell: false
+    readAt: string
+    source: string
+  }
+}
+
+/**
+ * A signed verification for any UK company, straight from the register (at most an hour old). If a listed Hobwell
+ * business has claimed the company, its full trade verification is returned instead, with ID, insurance and
+ * registrations. Null when the number is malformed or Companies House can't be reached.
+ */
+export async function issueCompanyVerification(raw: string, link: (path: string) => string) {
+  const number = normaliseNumber(raw)
+  if (!number) return null
+  const listed = await db.select({ userId: tradeAccount.userId }).from(tradeAccount).where(and(eq(tradeAccount.openDirectory, true), eq(tradeAccount.companyNumber, number))).limit(1)
+  if (listed[0]) {
+    const trade = await issueVerification(publicIdFor(listed[0].userId), link)
+    if (trade) return { kind: 'trade' as const, ...trade }
+  }
+  const result = await getFreshProfile(number)
+  if (!result.ok && result.reason !== 'not-found') return null
+  const profile = result.ok ? result.data : null
+  const standing = standingFrom(profile)
+  const status = !profile ? 'not-found' : standing.blocked ? 'not-active' : 'active'
+  const accountsOverdue = Boolean(profile?.accounts?.overdue)
+  const confirmationStatementOverdue = Boolean(profile?.confirmation_statement?.overdue)
+  const now = new Date()
+  const credential: CompanyVerificationCredential = {
+    '@context': ['https://www.w3.org/ns/credentials/v2'],
+    type: ['VerifiableCredential', 'HobwellCompanyVerification'],
+    id: `${verifyUrl(number)}#${now.getTime()}`,
+    issuer: { id: ISSUER, name: 'Hobwell' },
+    validFrom: now.toISOString(),
+    validUntil: new Date(now.getTime() + VALID_MS).toISOString(),
+    credentialSubject: {
+      id: CH_URL(number),
+      type: 'Company',
+      name: profile?.company_name ?? null,
+      number,
+      status,
+      registerStatus: standing.status,
+      reason: standing.reason,
+      incorporatedOn: profile?.date_of_creation ?? null,
+      accountsOverdue,
+      confirmationStatementOverdue,
+      insolvencyHistory: Boolean(profile?.has_insolvency_history),
+      goodStanding: status === 'active' && !accountsOverdue && !confirmationStatementOverdue,
+      checkedByHobwell: false,
+      readAt: now.toISOString(),
+      source: CH_URL(number),
+    },
+  }
+  const jws = signCredential(credential)
+  return jws ? { kind: 'company' as const, id: number, jws, credential } : null
+}
+export type IssuedCompanyVerification = Extract<NonNullable<Awaited<ReturnType<typeof issueCompanyVerification>>>, { kind: 'company' }>
+
+/** Either kind of ID: a Hobwell record ID (hw_…) or a Companies House number. */
+export async function issueAny(id: string, link: (path: string) => string) {
+  if (isPublicId(id)) {
+    const trade = await issueVerification(id, link)
+    return trade ? { kind: 'trade' as const, ...trade } : null
+  }
+  return issueCompanyVerification(id, link)
+}
+
 /**
  * Checks a verification someone holds. A genuine but expired one still says what was true when it was issued,
  * so it's reported as genuine with expired: true rather than rejected.
@@ -148,7 +240,7 @@ export type IssuedVerification = NonNullable<Awaited<ReturnType<typeof issueVeri
 export function checkVerification(jws: unknown) {
   const result = verifyReceipt(jws)
   if (!result.valid) return result
-  const credential = result.credential as unknown as VerificationCredential
-  if (!credential.type?.includes('HobwellTradeVerification')) return { valid: false as const, reason: 'not-a-verification' }
+  const credential = result.credential as unknown as VerificationCredential | CompanyVerificationCredential
+  if (!credential.type?.includes('HobwellTradeVerification') && !credential.type?.includes('HobwellCompanyVerification')) return { valid: false as const, reason: 'not-a-verification' }
   return { valid: true as const, expired: Date.parse(credential.validUntil) < Date.now(), credential }
 }
