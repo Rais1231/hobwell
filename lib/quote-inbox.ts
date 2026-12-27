@@ -12,6 +12,24 @@ import { checkFromParams, quoteJobs, type QuoteCheck } from '@/lib/quote-check'
 
 export const QUOTE_INBOX = () => (process.env.HOBWELL_QUOTE_INBOX?.trim().toLowerCase() || 'quote@check.hobwell.co.uk')
 
+// Whether mail to the inbox can arrive: the webhook secret is set and the inbox's domain has an MX record. Checked
+// at most hourly, so the address appears on the site by itself once DNS is set up, and never while it would bounce.
+let ready: { at: number; value: Promise<boolean> } | null = null
+export function quoteInboxReady() {
+  if (!process.env.RESEND_WEBHOOK_SECRET) return Promise.resolve(false)
+  if (!ready || Date.now() - ready.at > 3_600_000) {
+    const domain = QUOTE_INBOX().split('@')[1] ?? ''
+    ready = {
+      at: Date.now(),
+      value: import('node:dns/promises')
+        .then(dns => dns.resolveMx(domain))
+        .then(records => records.length > 0)
+        .catch(() => false),
+    }
+  }
+  return ready.value
+}
+
 const MAX_TEXT = 40_000
 
 export function plainText(html: string) {
