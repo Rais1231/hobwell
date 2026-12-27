@@ -563,4 +563,19 @@
     col.append(nav);
     main.append(col);
   }
+  // The same next page as a folded corner at the top right, just under the header, like the corner of a brochure
+  // page you'd lift to turn it. It scrolls away with the page, so it never covers what you're reading.
+  const header = document.querySelector('body > header');
+  if (header && !document.querySelector('.hb-corner')) {
+    const holder = document.createElement('div');
+    holder.className = 'hb-corner-holder';
+    const corner = document.createElement('a');
+    corner.href = href;
+    corner.className = 'hb-corner';
+    corner.setAttribute('aria-label', `Next page: ${title}`);
+    corner.innerHTML = '<span class="hb-corner-tip" aria-hidden="true"><span class="hb-corner-kicker">Next</span><span class="hb-corner-title"></span></span><span class="hb-corner-fold" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+    corner.querySelector('.hb-corner-title').textContent = title;
+    holder.append(corner);
+    header.after(holder);
+  }
 })();

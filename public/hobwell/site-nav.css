@@ -358,3 +358,25 @@ main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"
 .hb-next-link:hover .hb-next-arrow, .hb-next-link:focus-visible .hb-next-arrow { transform: translateX(6px); background: #1B3B30; }
 @media (max-width: 639px) { .hb-next-arrow { width: 3rem; height: 3rem; } .hb-next-link { gap: 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .hb-next-arrow, .hb-next-title { transition: none; } }
+
+/* The page corner (site-nav.js): the top right of the page folded down, with the next page peeking out underneath in
+   deep green, like a brochure page you'd lift to turn. Hover or focus lifts it and names the next page. Hidden on
+   phones, where the menu button lives in that corner and the "Next page" band does the job. */
+.hb-corner-holder { position: relative; z-index: 20; height: 0; }
+.hb-corner { position: absolute; top: 0; right: 0; display: flex; align-items: flex-start; gap: 0.75rem; text-decoration: none; outline: none; }
+.hb-corner-fold { position: relative; display: block; width: 76px; height: 76px; color: #FFFFFF; background: linear-gradient(225deg, #244B3D 0 50%, transparent 50%); transition: width 260ms cubic-bezier(0.2, 0.7, 0.2, 1), height 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* The folded-down flap: the back of the paper, lit from the top left, casting a soft shadow onto the page. */
+.hb-corner-fold::after { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, #FFFFFF 0%, #EEF1E8 40%, #DCE2D3 49.5%, transparent 50%); filter: drop-shadow(-4px 5px 6px rgba(35, 62, 50, 0.22)); }
+.hb-corner-fold > svg { position: absolute; top: 13%; right: 13%; transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hb-corner-tip { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 1.1rem; padding: 0.55rem 0.95rem; border: 1px solid #EEF0E9; border-radius: 9999px; background: #FFFFFF; box-shadow: 0 16px 34px -22px rgba(35, 62, 50, 0.45); white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hb-corner-kicker { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #4E5B4C; }
+.hb-corner-title { font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14px; font-weight: 500; color: #263E34; }
+.hb-corner:hover .hb-corner-fold, .hb-corner:focus-visible .hb-corner-fold { width: 96px; height: 96px; }
+.hb-corner:hover .hb-corner-fold > svg, .hb-corner:focus-visible .hb-corner-fold > svg { transform: translateX(2px); }
+.hb-corner:hover .hb-corner-tip, .hb-corner:focus-visible .hb-corner-tip { opacity: 1; transform: none; }
+.hb-corner:focus-visible .hb-corner-tip { box-shadow: 0 0 0 2px #FAF9F6, 0 0 0 4px #929E73; }
+@media (max-width: 639px) { .hb-corner-holder { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hb-corner-fold, .hb-corner-fold > svg, .hb-corner-tip { transition: none; } }
+/* On pages shown at the homepage's scale the corner keeps its real size, like the header (--hz is that page's
+   counter-zoom, set above for laptop and desktop screens). */
+html:is([data-page="home"], [data-scale="home"]) .hb-corner-holder { zoom: var(--hz); }
