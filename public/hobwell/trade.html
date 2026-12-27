@@ -579,6 +579,10 @@
                     <a id="record-badge-png" href="/" download="hobwell-badge.png" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="download" class="h-4 w-4"></i>Badge (PNG)</a>
                     <a id="record-qr-png" href="/" download="hobwell-record-qr.png" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="download" class="h-4 w-4"></i>QR code (PNG)</a>
                   </div>
+                  <label for="record-quote-line" class="mt-4 block text-sm text-[#4E5B4C]">A line for the bottom of every quote and invoice</label>
+                  <textarea id="record-quote-line" readonly="" rows="2" class="mt-1.5 w-full resize-none rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
+                  <button type="button" data-copy="record-quote-line" class="mt-2 inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="copy" class="h-4 w-4"></i>Copy line</button>
+                  <p class="mt-2 text-xs leading-relaxed text-[#4E5B4C]">Customers who click it see a live, signed check of your ID, insurance and company status, so a quote from you is easy to trust, even for customers who found you themselves.</p>
                 </div>
                 <div id="record-email">
                   <label for="record-email-embed" class="mt-4 block text-sm text-[#4E5B4C]">For your email signature (an image version email apps can show)</label>
@@ -862,6 +866,7 @@
           $('record-embed').value = `<a href="${verifyLink}"><img src="${badge}" alt="${alt}" width="360" height="104"></a>`;
           // Every listed business gets the image badge: by company number for limited companies, by record otherwise.
           const pngBadge = record.badge?.png || `${record.url}/badge?format=png`;
+          $('record-quote-line').value = `ID and insurance checked by Hobwell. Check us live before you pay: ${verifyLink}`;
           $('record-email-embed').value = `<a href="${verifyLink}"><img src="${pngBadge}" alt="${alt}" width="360" height="104" style="border:0"></a>`;
           $('record-badge-png').href = `${record.url}/badge?format=png&download=1`;
           $('record-qr-png').href = `${record.url}/qr?format=png&download=1`;
