@@ -36,7 +36,7 @@
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=e247be39"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
-    <script src="/hobwell/site-nav.js?v=37409c4a" defer></script>
+    <script src="/hobwell/site-nav.js?v=f1ee29c7" defer></script>
     <script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
     <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
@@ -1088,7 +1088,7 @@
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id, conversionId: leadId, whatsapp: !$('whatsapp-optin-row').hidden && $('whatsapp-optin').checked }),
+            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id, conversionId: leadId, whatsapp: !$('whatsapp-optin-row').hidden && $('whatsapp-optin').checked, source: window.hobwellSource?.() ?? null }),
           });
           const data = await res.json().catch(() => ({}));
           const askedFor = requestedTrade?.name || 'The business you asked for';

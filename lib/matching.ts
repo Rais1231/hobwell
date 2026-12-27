@@ -5,7 +5,7 @@ import { BAND } from '@/lib/check/signals'
 import { and, arrayContains, desc, eq, gte, inArray, isNotNull, isNull, lte, ne, sql } from 'drizzle-orm'
 import { BASE_CREDENTIALS, CREDENTIALS, SERVICES, type CredentialType, outwardCode, requirementsFor } from '@/lib/credentials'
 import { db } from '@/lib/db'
-import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user } from '@/lib/db/schema'
+import { briefMatch, jobBrief, matchFee, tradeAccount, tradeBilling, tradeCredential, user, type AdSource } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
 import { chosenCustomerEmail, chosenTradeEmail, dayBeforeTradeEmail, feeApprovalEmail, followUpEmail, matchedLaterEmail, newJobEmail, quoteReceivedEmail, startDayEmail } from '@/lib/email-templates'
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
@@ -199,7 +199,7 @@ const DIRECT_FIRST_REFUSAL_MS = 2 * DAY
  * (its public record's "Ask for a quote"), and that business qualifies by the same rules, it gets the brief alone
  * for two days; expandDirectRequests then sends it to others if it hasn't quoted.
  */
-export async function createBrief(userId: string, input: BriefInput, link: (path: string) => string, opts: { requestedTradeId?: string | null } = {}) {
+export async function createBrief(userId: string, input: BriefInput, link: (path: string) => string, opts: { requestedTradeId?: string | null; source?: AdSource | null } = {}) {
   const outward = outwardCode(input.location)!
   const requirements = requirementsFor(input.service, [input.title, input.job, input.scope].join(' '))
   const requested = opts.requestedTradeId && opts.requestedTradeId !== userId && (await isQualifiedFor(opts.requestedTradeId, { service: input.service, outward, requirements })) ? opts.requestedTradeId : null
@@ -224,6 +224,7 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
         rangeHigh: input.range?.[1] ?? null,
         requirements,
         remedial: input.remedial,
+        source: opts.source ?? null,
         requestedTradeId: requested,
         exclusiveUntil: requested ? new Date(Date.now() + DIRECT_FIRST_REFUSAL_MS) : null,
       })
