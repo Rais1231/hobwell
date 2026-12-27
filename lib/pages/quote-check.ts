@@ -8,6 +8,8 @@ import { QUOTE_INBOX, quoteInboxReady } from '@/lib/quote-inbox'
 // form works without JavaScript and every result has a link and a share card. Never names the contractor.
 
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
+// "Boiler service" → "boiler service" in a sentence, but "EV charger…" keeps its capitals.
+const lowerFirst = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1))
 const money = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
 const field = 'mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
 const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
@@ -180,9 +182,9 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
   return renderPage(
     template,
     {
-      title: c ? `Quote check: ${money(c.price)} for ${c.job.name.toLowerCase()} — Hobwell` : 'Is this quote fair? Free UK quote check — Hobwell',
+      title: c ? `Quote check: ${money(c.price)} for ${lowerFirst(c.job.name)} — Hobwell` : 'Is this quote fair? Free UK quote check — Hobwell',
       description: c
-        ? `${money(c.price)} vs a typical UK range of ${money(c.low)}–${money(c.high)} for ${c.job.name.toLowerCase()}. ${c.verdict.replace(': ask why', '')}. Check your own quote free.`
+        ? `${money(c.price)} vs a typical UK range of ${money(c.low)}–${money(c.high)} for ${lowerFirst(c.job.name)}. ${c.verdict.replace(': ask why', '')}. Check your own quote free.`
         : 'Check a price you’ve been quoted against typical UK prices for common home jobs, and get the questions worth asking. Free, nothing saved.',
       // Every result is a combination of job and price, so only the plain page is indexed and canonical.
       url: `${origin}/quote-check`,
