@@ -123,6 +123,15 @@ export async function optIn(userId: string, phone: string, source: 'brief' | 'tr
   return true
 }
 
+/** A tradesperson changed their profile phone: WhatsApp follows it, or switches off if it's no longer a UK mobile. */
+export async function followPhoneChange(userId: string, phone: string) {
+  const current = await whatsappStatus(userId)
+  if (!current?.on) return
+  const number = waNumber(phone)
+  if (!number) return optOut(userId)
+  if (number !== current.phone) await db.update(whatsappOptin).set({ phone: number, updatedAt: new Date() }).where(eq(whatsappOptin.userId, userId))
+}
+
 export async function optOut(userId: string) {
   await db.update(whatsappOptin).set({ on: false, updatedAt: new Date() }).where(eq(whatsappOptin.userId, userId))
 }

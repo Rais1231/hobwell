@@ -7,6 +7,7 @@ import { siteOrigin } from '@/lib/check/public-report'
 import { checkCompany } from '@/lib/company-watch'
 import { credentialState, readiness, retryUnmatched } from '@/lib/matching'
 import { limited } from '@/lib/rate-limit'
+import { followPhoneChange } from '@/lib/whatsapp'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: noStore })
@@ -109,6 +110,7 @@ export async function PATCH(req: Request) {
 
   const [row] = await db.update(tradeAccount).set({ ...changes, updatedAt: new Date() }).where(eq(tradeAccount.userId, userId)).returning()
   if (!row) return json({ error: 'not-a-trade-account' }, 403)
+  if (changes.phone) await followPhoneChange(userId, changes.phone).catch(() => {})
   const origin = siteOrigin(req)
   const link = (path: string) => `${origin}${path}`
   // A new company number is read from Companies House now, rather than waiting for the daily check.
