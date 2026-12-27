@@ -576,15 +576,23 @@ const EMERGENCY: Record<string, { first: string[]; when: string }> = {
   },
 }
 
+const TRADE_PHOTO_ALT: Record<string, string> = {
+  plumbers: 'A Belfast sink with a brass mixer tap, the oak cabinet below open to show tidy copper pipework',
+  'heating-engineers': 'A white combi boiler on a sage green wall above neatly clipped copper pipes',
+  electricians: 'A brass light switch and new double socket on a sage green hallway wall, under a warm pendant light',
+  handymen: 'New oak floating shelves with books and ceramics, beside a rehung panel door and a canvas tool roll',
+  gardeners: 'A new timber fence, freshly edged lawn and a gravel border with lavender in morning light',
+}
+
 function emergencySection(trade: TownTrade) {
   const e = EMERGENCY[trade.slug]
   if (!e) return ''
   return `
-        <div class="${ui.card} p-6 sm:p-8">
-          ${cardHead('Do this first', 'Before anyone arrives')}
-          <ol class="mt-2 flex flex-col">${e.first.map((step, i) => `<li class="flex items-start gap-4 border-t border-[#EEF0E9] py-4 text-[15px] leading-relaxed text-[#263E34] first:border-t-0"><span aria-hidden="true" class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#FAF0DF] font-mono text-[11px] text-[#5C4A2E]">${i + 1}</span><span>${escapeHtml(step)}</span></li>`).join('')}</ol>
-          <p class="mt-2 rounded-2xl bg-[#FAF0DF] px-5 py-4 text-[15px] leading-relaxed text-[#5C4A2E]">${escapeHtml(e.when)}</p>
-          <div class="mt-6 border-t border-[#EEF0E9] pt-6">
+        <div class="rounded-[28px] bg-[#FAF0DF] p-6 text-[#3F3220] shadow-[0_30px_60px_-40px_rgba(92,74,46,0.45)] sm:p-8">
+          <div class="flex items-center justify-between gap-3 border-b border-[#EAD9B8] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C4A2E]"><span>Do this first</span><span>Before anyone arrives</span></div>
+          <ol class="mt-2 flex flex-col">${e.first.map((step, i) => `<li class="flex items-start gap-4 border-t border-[#EAD9B8] py-4 text-[15px] leading-relaxed text-[#3F3220] first:border-t-0"><span aria-hidden="true" class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#FFFFFF] font-mono text-[11px] text-[#5C4A2E]">${i + 1}</span><span>${escapeHtml(step)}</span></li>`).join('')}</ol>
+          <p class="mt-2 rounded-2xl bg-[#FFFFFF]/70 px-5 py-4 text-[15px] leading-relaxed text-[#3F3220]">${escapeHtml(e.when)}</p>
+          <div class="mt-6 rounded-2xl bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="${ui.h3}">Evenings, weekends and call-outs</h3>
             <p class="mt-2 ${ui.body}">Out-of-hours visits usually cost noticeably more than daytime ones, with a call-out charge and a higher hourly rate. Before anyone comes, ask for the call-out fee, the hourly rate and any minimum charge, and check their ID and insurance.</p>
             <p class="mt-3 ${ui.body}">If it can wait until a working day, post your job: checked ${escapeHtml(trade.plural.toLowerCase())} who cover your postcode quote first, so you can compare before anything is booked.</p>
@@ -660,9 +668,11 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
   const prices = pricesFor(trade.group)
   const priceRows = prices.map(p => `<tr class="border-b border-[#DDE2D5]"><td class="py-3 pr-4"><a href="/cost/${jobSlug(p.job)}" class="text-[#263E34] underline decoration-[#DDE2D5] underline-offset-4 transition hover:decoration-[#929E73]">${escapeHtml(p.job)}</a></td><td class="whitespace-nowrap py-3 text-right tabular-nums">£${p.low}–£${p.high}</td></tr>`).join('')
   const checkItems = [CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])]
-    .map(label => `<li class="flex items-start gap-3 border-t border-[#EEF0E9] py-3 first:border-t-0">${icon('check', 16, 'mt-0.5 text-[#244B3D]')}<span class="text-[15px] text-[#263E34]">${escapeHtml(label)}</span></li>`)
+    .map(label => `<li class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0"><span class="text-[15px] leading-snug text-[#263E34]">${escapeHtml(label)}</span>${icon('check', 18, 'text-[#6F7C53]')}</li>`)
     .join('')
   const quotes = activity.quotes
+  const codes = location.districts.map(d => d.code)
+  const districtSpan = codes.length > 1 ? `${codes[0]}–${codes[codes.length - 1]}` : codes[0] ?? location.postcodeAreas.join(' · ')
   const eyebrow = location.kind === 'town' ? `${location.name}, ${location.within}` : `${location.name} · ${coverageLine(location)}`
 
   const listing = listed.length
@@ -685,6 +695,9 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
     [`How does Hobwell check ${tradeName}?`, `Every professional’s ID and public liability insurance are checked before they receive a brief.${trade.extraCheck ? ` We also check ${trade.extraCheck.charAt(0).toLowerCase()}${trade.extraCheck.slice(1)}` : ''} Checks that expire are removed from matching until they’re renewed.`],
     ['Does it cost anything to post a job?', 'No. Posting a brief is free and nothing is booked until you choose a quote. The professional you choose pays Hobwell one fixed fee, which is never added to your price.'],
   ]
+  // A local guide and the place's checked facts can ask the same question: keep the first of each.
+  const seenQuestions = new Set<string>()
+  const uniqueFaqs = faqs.filter(([q]) => !seenQuestions.has(q.toLowerCase()) && Boolean(seenQuestions.add(q.toLowerCase())))
   const crumbs = [
     { name: 'Home', href: '/', path: '/' },
     { name: trade.plural, href: tradePath, path: tradePath },
@@ -693,13 +706,14 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
   ]
 
   // The page is a fixed sequence of the same-shaped sections (lib/pages/ui.ts block), each saying what it's for.
+  const topPrice = Math.max(...prices.map(p => p.high)) * 1.08
   const pricesBody = `
         <div class="${ui.card} p-6 sm:p-8">
           ${cardHead('Typical UK prices', 'Single visit, standard parts')}
           <table class="mt-2 w-full text-left text-[15px]">
             <caption class="sr-only">Typical UK prices for ${escapeHtml(tradeName)}</caption>
             <thead class="sr-only"><tr><th scope="col">Job</th><th scope="col">Typical UK price</th></tr></thead>
-            <tbody>${prices.map(p => `<tr class="border-t border-[#EEF0E9] first:border-t-0"><td class="py-3.5 pr-4"><a href="/cost/${jobSlug(p.job)}" class="text-[#263E34] decoration-[#929E73] underline-offset-4 hover:underline">${escapeHtml(p.job)}</a></td><td class="whitespace-nowrap py-3.5 text-right font-['Manrope'] font-medium text-[#263E34]">£${p.low}–£${p.high}</td></tr>`).join('')}</tbody>
+            <tbody>${prices.map(p => `<tr class="border-t border-[#EEF0E9] first:border-t-0"><td class="py-3.5 pr-4"><a href="/cost/${jobSlug(p.job)}" class="text-[#263E34] decoration-[#929E73] underline-offset-4 hover:underline">${escapeHtml(p.job)}</a></td><td class="hidden w-40 py-3.5 pr-6 sm:table-cell" aria-hidden="true"><span class="relative block h-1.5 rounded-full bg-[#EEF0E9]"><span class="absolute inset-y-0 rounded-full bg-[#929E73]" style="left:${((p.low / topPrice) * 100).toFixed(1)}%;width:${(((p.high - p.low) / topPrice) * 100).toFixed(1)}%"></span></span></td><td class="whitespace-nowrap py-3.5 text-right font-['Manrope'] font-medium text-[#263E34]">£${p.low}–£${p.high}</td></tr>`).join('')}</tbody>
           </table>
           ${commonJobs ? `<div class="mt-4 border-t border-[#EEF0E9] pt-2">${commonJobs}</div>` : ''}
         </div>`
@@ -726,9 +740,12 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
     ['Choose, or don’t', 'Compare price, checks and track record side by side. Pay them directly: Hobwell never holds your money.'],
   ]
   const stepsBody = `
-        <div class="${ui.card} p-6 sm:p-8">
-          <ol class="grid gap-8 sm:grid-cols-3">${steps.map(([title, text], i) => `<li><span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] text-[#244B3D]">${i + 1}</span><h3 class="mt-4 text-[15px] font-medium text-[#263E34]">${title}</h3><p class="mt-1.5 ${ui.body}">${text}</p></li>`).join('')}</ol>
-          <p class="mt-8 border-t border-[#EEF0E9] pt-5 text-sm text-[#4E5B4C]">Free to post. The professional you choose pays Hobwell one fixed fee. <a href="/open" class="${ui.link}">See exactly how matching works</a></p>
+        <div class="rounded-[28px] bg-[#244B3D] p-6 text-[#EEF1DF] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)] sm:p-9">
+          <ol class="grid gap-8 sm:grid-cols-3">${steps.map(([title, text], i) => `<li><span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFFFFF]/10 font-mono text-[11px] text-[#EEF1DF]">${i + 1}</span><h3 class="mt-4 font-['Manrope'] text-lg font-medium tracking-[-0.01em] text-[#FFFFFF]">${title}</h3><p class="mt-1.5 text-[15px] leading-relaxed text-[#D5DECF]">${text}</p></li>`).join('')}</ol>
+          <div class="mt-8 flex flex-col gap-4 border-t border-[#FFFFFF]/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm text-[#D5DECF]">Free to post. The professional you choose pays Hobwell one fixed fee.</p>
+            <a href="/open" class="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#FFFFFF] px-5 text-[15px] text-[#244B3D] transition hover:bg-[#F0F3E9]">See how matching works${icon('arrow-up-right', 16)}</a>
+          </div>
         </div>`
 
   const nearbyPlaces = [...new Set([...(location.parent ? [location.parent] : []), ...location.nearby])].map(slug => locationBySlug(slug)).filter((l): l is Location => Boolean(l))
@@ -754,26 +771,44 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
     { id: 'local', nav: 'Who’s local', html: block({ id: 'local', label: 'Who’s local', title: `${trade.plural} in ${location.name}`, purpose: 'Businesses with a public Hobwell record, and registered companies you can check before you hire.', body: whoBody }) },
     { id: 'areas', nav: 'Areas', html: block({ id: 'areas', label: 'Areas', title: location.kind === 'county' ? `${trade.plural} by town` : 'Areas this page covers', purpose: `The postcodes and places in ${location.name} this page is for.`, body: coverageSection(location, trade) }) },
     { id: 'how-it-works', nav: 'How it works', html: block({ id: 'how-it-works', label: 'How it works', title: 'Three steps, nothing booked', purpose: 'What happens after you describe your job.', body: stepsBody }) },
-    { id: 'questions', nav: 'Questions', html: block({ id: 'questions', label: 'Questions', title: `Questions about ${tradeName} in ${location.name}`, purpose: 'Quick answers to what people ask most.', body: `<div class="${ui.card} px-6 py-2 sm:px-8">${faqHtml(faqs)}</div>` }) },
+    { id: 'questions', nav: 'Questions', html: block({ id: 'questions', label: 'Questions', title: `Questions about ${tradeName} in ${location.name}`, purpose: 'Quick answers to what people ask most.', body: `<div class="${ui.card} px-6 py-2 sm:px-8">${faqHtml(uniqueFaqs)}</div>` }) },
     { id: 'near-you', nav: 'Near you', html: block({ id: 'near-you', label: 'Near you', title: 'Looking for something else?', purpose: `Other trades in ${location.name}, and ${tradeName} in nearby places.`, body: nearBody }) },
   ]
 
   const body = `
       ${breadcrumbs(crumbs)}
-      <section class="grid gap-10 pb-12 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-20 lg:pb-14 lg:pt-8">
+      <section class="grid gap-12 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
           <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(eyebrow)}</p>
           <h1 class="mt-6 max-w-2xl ${ui.h1}">${escapeHtml(trade.plural)} in ${escapeHtml(location.name)}</h1>
           <p class="mt-6 max-w-xl ${ui.lead}">${escapeHtml(trade.intro)} Describe the job and Hobwell sends it to up to three checked ${escapeHtml(tradeName)} who cover your postcode.</p>
           ${briefForm(locationPlace(location), tradeBrief(trade))}
         </div>
-        <aside aria-labelledby="checks-title" class="${ui.card} p-6 sm:p-8">
-          ${cardHead('What we check first', 'Before any brief')}
-          <h2 id="checks-title" class="sr-only">What we check first</h2>
-          <ul class="mt-2">${checkItems}</ul>
-          <p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">Checked against the official source before any brief is sent.</p>
-          <p class="mt-4 border-t border-[#EEF0E9] pt-4 text-sm leading-relaxed"><a href="${regsCheckerHref(REGS_JOB_FOR_TRADE[trade.slug])}" class="${ui.link} block">Does your job need Building Regulations approval?</a></p>
-        </aside>
+        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
+          <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
+            <div class="relative">
+              <img src="/hobwell/img/trade-${trade.slug}.webp" alt="${escapeHtml(TRADE_PHOTO_ALT[trade.slug] ?? '')}" width="1200" height="900" class="aspect-[16/10] w-full object-cover" fetchpriority="high" decoding="async">
+              <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Checked before they quote.</span>
+              <span class="absolute bottom-4 right-4 rounded-full bg-[#FAF9F6]/90 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">${escapeHtml(location.name)}</span>
+            </div>
+            <figcaption class="flex items-center justify-between gap-4 px-6 pb-14 pt-3 text-sm text-[#E7ECE2]">
+              <span>${escapeHtml(trade.plural)}, close to home.</span>
+              ${districtSpan ? `<span class="tabular-nums">${escapeHtml(districtSpan)}</span>` : ''}
+            </figcaption>
+          </figure>
+          <article aria-labelledby="checks-title" class="relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:px-7 sm:py-6">
+            ${cardHead('What we check first', 'Before any brief')}
+            <div class="mt-4 flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <h2 id="checks-title" class="font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Every ${escapeHtml(trade.singular)}</h2>
+                <p class="mt-1 text-sm text-[#4E5B4C]">Checked against the official source</p>
+              </div>
+              <div class="shrink-0 rounded-xl bg-[#F0F3E9] px-4 py-2.5 text-center"><span class="block text-[15px] text-[#244B3D]">Free</span><span class="mt-0.5 block text-xs text-[#4E5B4C]">to post</span></div>
+            </div>
+            <ul class="mt-3">${checkItems}</ul>
+            <a href="${regsCheckerHref(REGS_JOB_FOR_TRADE[trade.slug])}" class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-4 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Does it need Building Regulations approval?${icon('arrow-up-right', 16)}</a>
+          </article>
+        </div>
       </section>
       ${onThisPage(sections.map(x => [x.id, x.nav]))}
       ${sections.map(x => x.html).join('')}
@@ -791,7 +826,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       jsonLd: [
         breadcrumbLd(origin, crumbs.map(c => ({ name: c.name, path: c.path }))),
         locationServiceLd(origin, location, trade, path),
-        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: uniqueFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],
     },
     body,
