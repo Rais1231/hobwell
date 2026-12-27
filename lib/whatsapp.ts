@@ -42,10 +42,11 @@ export async function whatsappReady() {
 
 /** The templates Hobwell sends. Their wording is approved by Meta, so a change here needs a new template name. */
 export const TEMPLATES = {
-  // v2 adds "Not for me": one tap passes on the job from inside WhatsApp (lib/whatsapp-actions.ts).
+  // "Not for me" passes on the job from inside WhatsApp (lib/whatsapp-actions.ts). v3: Meta classed v2's "New job near
+  // you" as marketing, so this one reads as the account alert it is, about a request already matched to them.
   new_job: {
-    name: 'hobwell_new_job_v2',
-    body: 'New job near you on Hobwell: {{1}} in {{2}}. Open your jobs to see the details and send a quote, or tap Not for me to pass it on.',
+    name: 'hobwell_new_job_v3',
+    body: 'Job alert from your Hobwell account: a customer’s request for {{1}} in {{2}} has been matched to you. The details are in your jobs if you’d like to quote, or tap Not for me to pass it on.',
     example: ['Leaking kitchen tap', 'HP13'],
     button: { text: 'See the job', path: '/trade?source=whatsapp#jobs' },
     quickReply: 'Not for me',
