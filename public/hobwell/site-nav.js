@@ -377,6 +377,109 @@
   });
 })();
 
+// The header menu panels, laid out as two parts: the section's links, each with a small icon, and a green card with
+// the most useful next step for that section. The links themselves (and their order, text and addresses) come from
+// the page as written, so nothing changes for keyboards or screen readers; this only adds the icons and the card.
+// It runs after the "you are here" marking above, so a feature card is never mistaken for the current page.
+(() => {
+  const panels = [...document.querySelectorAll('header [data-nav-group] .nav-panel')];
+  if (!panels.length) return;
+
+  const svg = paths => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+  const ICONS = {
+    account: '<circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+    emergency: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+    year: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    costs: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
+    health: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+    brief: '<path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.38 15.63a1 1 0 1 0-3-3l-5.02 5.01a2 2 0 0 0-.5.85l-.84 2.87a.5.5 0 0 0 .62.62l2.87-.84a2 2 0 0 0 .85-.5z"/>',
+    experiences: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/>',
+    companies: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+    help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    fair: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    prices: '<path d="M18 7c0-5.33-8-5.33-8 0"/><path d="M10 7v14"/><path d="M6 21h12"/><path d="M6 13h10"/>',
+    check: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/>',
+    contract: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+    regs: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/>',
+    guides: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    tools: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    how: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    about: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    link: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  };
+  // Matched on the link's address, so a renamed link keeps its icon and an unknown one gets a plain arrow.
+  const ICON_FOR = [
+    [/^\/account/, 'account'], [/tool-home-card/, 'emergency'], [/tool-year/, 'year'], [/tool-costs/, 'costs'], [/tool-health/, 'health'],
+    [/^\/brief/, 'brief'], [/^\/experiences/, 'experiences'], [/^\/check\/companies/, 'companies'], [/^\/help/, 'help'],
+    [/tool-quote/, 'fair'], [/^\/cost/, 'prices'], [/^\/check(\/|$|\?)/, 'check'], [/quote-analyser/, 'contract'], [/building-regs/, 'regs'],
+    [/^\/guides/, 'guides'], [/^\/tools\/?$/, 'tools'], [/how-it-works/, 'how'], [/^\/about/, 'about'],
+  ];
+  const FEATURES = {
+    'nav-home': { label: 'Free to post', title: 'Something need doing?', text: 'Describe it in your own words. Up to three checked local businesses send you a quote.', cta: 'Post a job', href: '/brief' },
+    'nav-help': { label: 'Before you agree', title: 'Someone at the door offering work?', text: 'Check the business in seconds, and report a pushy caller.', cta: 'Check a caller', href: '/doorstep' },
+    'nav-checks': { label: 'Free, in seconds', title: 'Already got a quote?', text: 'See how the price compares with typical UK costs for the job.', cta: 'Check my quote', href: '/#quote-check' },
+    'nav-know': { label: 'For tradespeople', title: 'Win work with no lead fees', text: 'Free to join. One fixed fee, only when a customer chooses you.', cta: 'See how it works', href: '/business' },
+  };
+  const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  panels.forEach(panel => {
+    const links = [...panel.children].filter(el => el.tagName === 'A');
+    if (!links.length || panel.classList.contains('nav-rich')) return;
+    const list = document.createElement('div');
+    list.className = 'nav-links';
+    links.forEach(a => {
+      const path = (() => { try { const u = new URL(a.href, location.href); return u.pathname + u.hash; } catch { return ''; } })();
+      const key = (ICON_FOR.find(([pattern]) => pattern.test(path)) || [, 'link'])[1];
+      const text = document.createElement('span');
+      text.className = 'nav-text';
+      while (a.firstChild) text.append(a.firstChild);
+      const icon = document.createElement('span');
+      icon.className = 'nav-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = svg(ICONS[key]);
+      a.classList.add('nav-item');
+      a.append(icon, text);
+      list.append(a);
+    });
+    panel.append(list);
+
+    const feature = FEATURES[panel.id];
+    if (feature) {
+      const card = document.createElement('a');
+      card.href = feature.href;
+      card.dataset.navFeature = '';
+      // These two classes also pick up the site's fine paper grain for deep green panels (site-nav.css).
+      card.className = 'nav-feature bg-[#244B3D] rounded-2xl';
+      card.innerHTML = `<span class="nav-feature-label">${escape(feature.label)}</span><span class="nav-feature-title">${escape(feature.title)}</span><span class="nav-feature-text">${escape(feature.text)}</span><span class="nav-feature-cta">${escape(feature.cta)}${svg(ICONS.link)}</span>`;
+      panel.append(card);
+    }
+    panel.classList.add('nav-rich');
+  });
+
+  // Keep an open panel inside the header's width: one under a menu name near the edge of a smaller screen slides
+  // across rather than running off the side. The header row is the reference, so the page zoom doesn't matter.
+  const fit = panel => {
+    panel.style.setProperty('--nav-shift', '0px');
+    const row = panel.closest('header')?.querySelector('nav')?.parentElement;
+    if (!row) return;
+    const outer = row.getBoundingClientRect();
+    const rect = panel.getBoundingClientRect();
+    if (!rect.width) return;
+    const scale = panel.offsetWidth / rect.width;
+    // The row's content edge (inside its padding), which is where the logo and the last header button sit.
+    const style = getComputedStyle(row);
+    const left = outer.left + parseFloat(style.paddingLeft) / scale;
+    const right = outer.right - parseFloat(style.paddingRight) / scale;
+    let shift = 0;
+    if (rect.left < left) shift = left - rect.left;
+    else if (rect.right > right) shift = right - rect.right;
+    if (shift) panel.style.setProperty('--nav-shift', `${Math.round(shift * scale)}px`);
+  };
+  panels.forEach(panel => {
+    new MutationObserver(() => { if (!panel.hidden) fit(panel); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();
+
 // Pages open instantly: the browser fetches a page in the background before it's clicked, so it's ready on arrival.
 // Prefetch only, never prerender: a prerendered page runs its scripts, which would count analytics and Meta Pixel
 // page views for pages nobody opened. Links are fetched on hover (including those in the header menu panels).
