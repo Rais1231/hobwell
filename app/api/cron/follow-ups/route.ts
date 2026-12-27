@@ -8,6 +8,7 @@ import { runGooglePromise } from '@/lib/google-promise'
 import { sendGrowthAdvice } from '@/lib/growth-advisor'
 import { resubmitSitemap } from '@/lib/indexnow'
 import { sendNewTradesReport } from '@/lib/new-trades'
+import { sendPlanningDigests } from '@/lib/planning'
 import { sendSearchReport } from '@/lib/search-console'
 import { checkCompanies } from '@/lib/company-watch'
 import { deleteOldMedia } from '@/lib/job-media'
@@ -64,6 +65,10 @@ export async function GET(req: Request) {
     return null
   })
   // Mondays: trade companies registered near Hobwell's towns in the past week, for the team to invite (lib/new-trades.ts).
+  const planningDigests = await sendPlanningDigests(link).catch(error => {
+    console.warn('[cron] planning digests failed:', error instanceof Error ? error.message : error)
+    return null
+  })
   const newTrades = await sendNewTradesReport(link).catch(error => {
     console.warn('[cron] new trades report failed:', error instanceof Error ? error.message : error)
     return null
@@ -97,5 +102,5 @@ export async function GET(req: Request) {
     console.warn('[cron] google promise failed:', error instanceof Error ? error.message : error)
     return null
   })
-  return Response.json({ ...result, startDays, dayBefore, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise }, { headers: { 'Cache-Control': 'no-store' } })
+  return Response.json({ ...result, startDays, dayBefore, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, planningDigests, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise }, { headers: { 'Cache-Control': 'no-store' } })
 }

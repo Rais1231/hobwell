@@ -12,6 +12,7 @@ import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services
 import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
+import { planningSummary, type PlanningSummary } from '@/lib/planning'
 import { curatedTowns } from '@/lib/check/coverage'
 import { commonJobsHtml } from '@/lib/standard-briefs'
 import { unmatchedDemand, type Demand } from '@/lib/recruitment'
@@ -351,11 +352,38 @@ function doorstepBox(town: Town, warnings: Warning[]) {
       </section>`
 }
 
+/**
+ * Home projects granted planning permission here in the last 90 days (lib/planning.ts), and how to hire for one.
+ * Counts by kind and district only, never addresses. Hidden until there's enough to say something.
+ */
+function planningBox(town: Town, s: PlanningSummary | null) {
+  if (!s || s.total < 3) return ''
+  const kinds = s.byKind.slice(0, 6).map(k => `<li class="flex items-baseline justify-between gap-4 border-t border-[#DDE2D5] py-2 text-[15px]"><span class="text-[#263E34]">${escapeHtml(k.kind)}</span><span class="tabular-nums text-[#4E5B4C]">${k.count}</span></li>`).join('')
+  const busiest = s.byDistrict.slice(0, 3).map(d => `${escapeHtml(d.district)} (${d.count})`).join(', ')
+  return `
+      <section aria-labelledby="planning-title" class="border-t border-[#DDE2D5] py-10">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+          <div class="flex flex-col gap-4">
+            <h2 id="planning-title" class="text-xl font-normal tracking-tight">Planning approved in ${escapeHtml(town.name)}</h2>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">${s.total} home projects in ${escapeHtml(town.name)}’s postcode districts got planning permission in the last 90 days, most in ${busiest}. From the council’s planning register.</p>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34] text-pretty">Got yours approved? Before you hire: get at least three written, itemised quotes for the approved plans, <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">check each company</a>, agree stage payments rather than a large deposit, and make sure building regulations sign-off is included.</p>
+            <a href="/brief?service=${encodeURIComponent('Building & extensions')}&amp;utm_source=town-planning" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get quotes for your project</a>
+          </div>
+          <div>
+            <h3 class="text-sm text-[#4E5B4C]">What was approved</h3>
+            <ul class="mt-2 border-b border-[#DDE2D5]">${kinds}</ul>
+            <p class="mt-3 text-xs leading-relaxed text-[#4E5B4C]">Counted from council planning registers via UK PlanIt. We never show addresses.</p>
+          </div>
+        </div>
+      </section>`
+}
+
 export async function townHubPage(town: Town, origin: string) {
-  const [template, listed, doorstep] = await Promise.all([
+  const [template, listed, doorstep, planning] = await Promise.all([
     loadTemplate('town'),
     listedOrNone(openTradesIn(districtCodes(town))),
     warningsFor(districtCodes(town)).catch(() => []),
+    planningSummary(districtCodes(town), new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10)).catch(() => null),
   ])
   const path = `/${town.slug}`
   const cards = TOWN_TRADES.map(trade => {
@@ -393,6 +421,7 @@ export async function townHubPage(town: Town, origin: string) {
         <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</ul>
       </section>
       ${doorstepBox(town, doorstep)}
+      ${planningBox(town, planning)}
       ${stepsSection()}
       ${tradeJoinBox(town.name, null)}
       ${nearbyAreas(town)}`

@@ -1,5 +1,6 @@
 // Branded HTML emails with a plain-text twin. Table layout and inline styles, because many mail apps ignore <style> and flexbox.
 
+import type { PlanningSummary } from '@/lib/planning'
 import type { QuoteAnalysis } from '@/lib/quote-inbox'
 
 export type RenderedEmail = { subject: string; html: string; text: string }
@@ -1304,6 +1305,30 @@ export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (pat
     greeting: 'Hello,',
     blocks,
     reason: `You’re getting this because you forwarded a quote to ${inbox}. We don’t keep the quote. Facts about companies come from Companies House; this isn’t a recommendation of any business.`,
+    siteUrl: link('/'),
+  })
+}
+
+/** Mondays, to a trade: home projects granted planning permission in its areas last week (lib/planning.ts). */
+export function planningDigestEmail(input: { businessName: string; summary: PlanningSummary }, link: (path: string) => string, unsubscribeUrl: string): RenderedEmail {
+  const s = input.summary
+  const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  return layout({
+    subject: `${plural(s.total, 'home project', 'home projects')} approved in your areas this week`,
+    preheader: s.byKind.slice(0, 3).map(k => `${k.count} ${k.kind.toLowerCase()}`).join(', '),
+    eyebrow: 'Planning approvals near you',
+    heading: 'Work that’s on its way, near you.',
+    greeting: `Morning ${input.businessName},`,
+    blocks: [
+      { type: 'p', text: `${plural(s.total, 'home project', 'home projects')} got planning permission last week in the postcode districts you cover. Those homeowners will soon be looking for a builder, and often an electrician, plumber and plasterer too.` },
+      ...s.byKind.slice(0, 8).map(k => ({ type: 'p' as const, text: `• ${k.kind}: ${k.count}` })),
+      { type: 'p', text: `By district: ${s.byDistrict.map(d => `${d.district} (${d.count})`).join(', ')}.` },
+      { type: 'p', text: `Most recent: ${s.recent.slice(0, 10).map(r => `${r.kind.toLowerCase()} in ${r.district} (${day(r.decided)})`).join('; ')}.` },
+      { type: 'note', text: 'We never share addresses. These are private homes, and a planning notice isn’t an invitation to call. The way to reach these homeowners is to be the business they find when they look for quotes: a complete, checked Hobwell profile.' },
+      { type: 'button', label: 'Check your Hobwell profile', href: link('/trade?utm_source=planning-digest&utm_medium=email') },
+      { type: 'link-line', text: 'Don’t want these on Mondays?', label: 'Stop planning emails', href: unsubscribeUrl },
+    ],
+    reason: 'You’re getting this because your Hobwell business account covers these postcode districts. Planning data from council registers, via UK PlanIt.',
     siteUrl: link('/'),
   })
 }

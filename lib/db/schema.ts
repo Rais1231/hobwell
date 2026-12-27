@@ -136,6 +136,8 @@ export const tradeAccount = pgTable('trade_account', {
   companyCheckedAt: timestamp('company_checked_at', { withTimezone: true }),
   // Opt-in: list this business in the public open-standard feed (/api/open/v1/trades).
   openDirectory: boolean('open_directory').notNull().default(false),
+  // The Monday email of home projects approved in its areas (lib/planning.ts). Off with one click from any of them.
+  planningEmails: boolean('planning_emails').notNull().default(true),
   /** The readable /p/<slug> address, fixed the first time it's given out so printed links keep working. */
   profileSlug: text('profile_slug').unique(),
   /** The ad or tagged link that brought the visit this business signed up in (lib/signup-source.ts). Set once, at sign-up. */
@@ -781,4 +783,16 @@ export const companyAsk = pgTable('company_ask', {
   asks: integer('asks').notNull().default(0),
   firstAskedAt: timestamp('first_asked_at', { withTimezone: true }).notNull().defaultNow(),
   lastAskedAt: timestamp('last_asked_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// Home projects (extensions, lofts, garage conversions…) granted planning permission in Hobwell's areas, from the
+// council registers via UK PlanIt (lib/planning.ts). Only the kind of project, the postcode district and the date:
+// never the address, the description or anyone's name.
+export const planningApproval = pgTable('planning_approval', {
+  id: text('id').primaryKey(),
+  authority: text('authority').notNull(),
+  district: text('district').notNull(),
+  kinds: text('kinds').array().notNull().default([]),
+  decided: date('decided').notNull(),
+  fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull().defaultNow(),
 })
