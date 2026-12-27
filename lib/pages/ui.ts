@@ -30,6 +30,34 @@ export const ui = {
 export const label = (text: string, extra = '') =>
   `<p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C] ${extra}"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(text)}</p>`
 
+/**
+ * One section of a page, always the same shape, so a reader learns it once: on the left, a label saying what kind
+ * of information this is, a heading, and one sentence on what it's for (it stays in view while the right side
+ * scrolls); on the right, the content itself. `title` and `purpose` are plain text; `extra` and `body` are HTML.
+ */
+export function block(o: { id: string; label: string; title: string; purpose: string; body: string; extra?: string }) {
+  return `
+      <section id="${o.id}" aria-labelledby="${o.id}-title" class="scroll-mt-8 grid gap-6 border-t border-[#E7EAE1] py-12 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:py-16">
+        <div class="lg:sticky lg:top-8 lg:self-start">
+          ${label(o.label)}
+          <h2 id="${o.id}-title" class="mt-4 ${ui.h2}">${escapeHtml(o.title)}</h2>
+          <p class="mt-3 ${ui.body}">${escapeHtml(o.purpose)}</p>
+          ${o.extra ?? ''}
+        </div>
+        <div class="min-w-0">${o.body}</div>
+      </section>`
+}
+
+/** "On this page": every section at a glance, right under the intro, so a reader knows what's coming. */
+export function onThisPage(items: [id: string, name: string][]) {
+  if (items.length < 2) return ''
+  return `
+      <nav aria-label="On this page" class="flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-[#E7EAE1] py-6">
+        <span class="mr-2 ${ui.mono}">On this page</span>
+        ${items.map(([id, name]) => `<a href="#${id}" class="inline-flex items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-2 text-sm text-[#263E34] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">${escapeHtml(name)}</a>`).join('')}
+      </nav>`
+}
+
 /** A card's header strip: two monospace labels either side of a light rule, like the record card's "AN EXAMPLE JOB RECORD · JUNE 2026". */
 export const cardHead = (left: string, right = '') =>
   `<div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 ${ui.mono}"><span>${escapeHtml(left)}</span>${right ? `<span class="tabular-nums">${escapeHtml(right)}</span>` : ''}</div>`
