@@ -93,6 +93,14 @@ header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"]
 }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
+/* The homepage shows at 80% on every laptop and desktop screen, like the browser zoomed out, so the whole hero
+   fits in view. Phones and tablets stay at 100%. This sits before the 85% rule below but wins, being more specific. */
+@media (min-width: 1024px) {
+  html[data-page="home"] { zoom: 0.8; }
+  html[data-page="home"] .min-h-screen { min-height: calc(100vh / 0.8); }
+  html[data-page="home"] .min-h-dvh { min-height: calc(100dvh / 0.8); }
+}
+
 /* Laptop screens show the whole site at 85%, like the browser zoomed out a step or two, so pages keep the airy feel of
    the design at large sizes. Phones, tablets and big desktop monitors (which already have room) stay at 100%.
    Breakpoints still use the real screen width, so layouts switch at the same places. */
