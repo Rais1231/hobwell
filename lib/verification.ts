@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, desc, eq, inArray } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNull } from 'drizzle-orm'
 import { getFreshProfile, normaliseNumber } from '@/lib/check/companies-house'
 import { standingFrom } from '@/lib/check/standing'
 import { BASE_CREDENTIALS, CREDENTIALS, type CredentialType } from '@/lib/credentials'
@@ -47,8 +47,11 @@ export type VerificationCredential = {
     allCurrent: boolean
     company: {
       number: string | null
-      /** not-a-company: a sole trader or partnership, with no Companies House record to check. */
-      status: 'active' | 'not-active' | 'not-a-company' | 'unknown'
+      /**
+       * not-a-company: a sole trader or partnership, with no Companies House record to check. unconfirmed: the
+       * business gave this number but Hobwell hasn't yet confirmed the person is a director or PSC of it.
+       */
+      status: 'active' | 'not-active' | 'not-a-company' | 'unknown' | 'unconfirmed'
       registerStatus: string | null
       checkedAt: string | null
       source: string | null
@@ -59,8 +62,18 @@ export type VerificationCredential = {
 
 async function listedAccount(id: string) {
   if (!isPublicId(id)) return null
-  const listed = await db.select().from(tradeAccount).where(eq(tradeAccount.openDirectory, true)).limit(5000)
-  return listed.find(t => publicIdFor(t.userId) === id) ?? null
+  const find = async () => (await db.select().from(tradeAccount).where(and(eq(tradeAccount.publicId, id), eq(tradeAccount.openDirectory, true))).limit(1))[0] ?? null
+  const found = await find()
+  if (found) return found
+  // Accounts created before public_id existed get it filled on first miss; after that it's a single indexed read.
+  return (await fillPublicIds()) ? find() : null
+}
+
+/** Stores publicIdFor(userId) for accounts that don't have it yet. Returns how many were filled. */
+export async function fillPublicIds() {
+  const missing = await db.select({ userId: tradeAccount.userId }).from(tradeAccount).where(isNull(tradeAccount.publicId)).limit(1000)
+  for (const { userId } of missing) await db.update(tradeAccount).set({ publicId: publicIdFor(userId) }).where(and(eq(tradeAccount.userId, userId), isNull(tradeAccount.publicId)))
+  return missing.length
 }
 
 function registerFor(type: CredentialType, scheme: string | null) {
@@ -114,7 +127,8 @@ export async function issueVerification(id: string, link: (path: string) => stri
   const company: VerificationCredential['credentialSubject']['company'] = account.companyNumber
     ? {
         number: account.companyNumber,
-        status: !account.companyCheckedAt ? 'unknown' : account.companyBlocked ? 'not-active' : 'active',
+        // A number Hobwell hasn't confirmed this person runs is never shown as theirs in good standing.
+        status: account.companyConfirmedNumber !== account.companyNumber ? 'unconfirmed' : !account.companyCheckedAt ? 'unknown' : account.companyBlocked ? 'not-active' : 'active',
         registerStatus: account.companyStatus,
         checkedAt: account.companyCheckedAt?.toISOString() ?? null,
         source: CH_URL(account.companyNumber),
@@ -181,7 +195,12 @@ export type CompanyVerificationCredential = {
 export async function issueCompanyVerification(raw: string, link: (path: string) => string) {
   const number = normaliseNumber(raw)
   if (!number) return null
-  const listed = await db.select({ userId: tradeAccount.userId }).from(tradeAccount).where(and(eq(tradeAccount.openDirectory, true), eq(tradeAccount.companyNumber, number))).limit(1)
+  // Only a claim Hobwell has confirmed (the person is a director or PSC) takes over checks of the company's number.
+  const listed = await db
+    .select({ userId: tradeAccount.userId })
+    .from(tradeAccount)
+    .where(and(eq(tradeAccount.openDirectory, true), eq(tradeAccount.companyNumber, number), eq(tradeAccount.companyConfirmedNumber, number)))
+    .limit(1)
   if (listed[0]) {
     const trade = await issueVerification(publicIdFor(listed[0].userId), link)
     if (trade) return { kind: 'trade' as const, ...trade }

@@ -11,6 +11,25 @@ import { credentialState, retryUnmatched } from '@/lib/matching'
 // Accountancy body checks have their own queue: the body's own directory, a checklist the reviewer must complete
 // before verifying, and one-tap reasons for rejecting.
 
+// The extra review point for an ID check when the business gave a company number.
+const DIRECTOR_KEY = 'company-director'
+const directorItem = (number: string) => ({
+  key: DIRECTOR_KEY,
+  label: `Their name matches a current director or person with significant control of company ${number} on Companies House (find-and-update.company-information.service.gov.uk/company/${number}/officers)`,
+})
+
+/**
+ * After a business gives a new company number: its ID check goes back to the queue so the team can confirm the
+ * person runs that company. Until then it isn't matched or listed. The updatedAt bump also invalidates any review
+ * of the old number already open in the queue.
+ */
+export async function requireDirectorCheck(userId: string) {
+  await db
+    .update(tradeCredential)
+    .set({ status: 'pending', note: 'Company number changed: confirm they’re a director or PSC of the new company.', updatedAt: new Date() })
+    .where(and(eq(tradeCredential.userId, userId), eq(tradeCredential.type, 'identity'), inArray(tradeCredential.status, ['verified', 'pending'])))
+}
+
 /** Everything waiting for the team: credentials to check, quotes that had contact details removed, unmatched briefs. */
 export async function reviewQueue() {
   const pending = await db
@@ -51,7 +70,7 @@ export async function reviewQueue() {
         label: spec?.label ?? c.type,
         // The directory for the body they chose, when bodies keep separate ones.
         register: (c.scheme && spec?.schemeRegisters?.[c.scheme]) || spec?.register || null,
-        checklist: spec?.reviewChecklist ?? [],
+        checklist: [...(spec?.reviewChecklist ?? []), ...(c.type === 'identity' && who.companyNumber ? [directorItem(who.companyNumber)] : [])],
         rejectReasons: spec?.rejectReasons ?? [],
         scheme: c.scheme,
         reference: c.reference,
@@ -97,6 +116,18 @@ export async function reviewCredential(staffUserId: string, body: Record<string,
     }
   }
 
+  // An ID check for a business with a company number also confirms the person runs that company. The number is read
+  // now; changing it bumps the ID check's updatedAt, so a number swapped after the queue loaded fails the guard below.
+  let confirmNumber: string | null = null
+  if (body.decision === 'verify' && current.type === 'identity') {
+    const [account] = await db.select({ companyNumber: tradeAccount.companyNumber }).from(tradeAccount).innerJoin(tradeCredential, eq(tradeCredential.userId, tradeAccount.userId)).where(eq(tradeCredential.id, id)).limit(1)
+    if (account?.companyNumber) {
+      const ticked = Array.isArray(body.checklist) && body.checklist.includes(DIRECTOR_KEY)
+      if (!ticked) return { ok: false, error: 'checklist-incomplete', status: 400 }
+      confirmNumber = account.companyNumber
+    }
+  }
+
   const [updated] = await db
     .update(tradeCredential)
     .set({ status: body.decision === 'verify' ? 'verified' : 'rejected', note: note || null, checkedAt: new Date(), checkedBy: staffUserId, updatedAt: new Date(), ...(expiresOn ? { expiresOn } : {}) })
@@ -105,6 +136,9 @@ export async function reviewCredential(staffUserId: string, body: Record<string,
   if (!updated) {
     const [now] = await db.select({ status: tradeCredential.status }).from(tradeCredential).where(eq(tradeCredential.id, id)).limit(1)
     return { ok: false, error: now?.status === 'pending' ? 'changed' : 'not-pending', status: 409 }
+  }
+  if (confirmNumber && updated.status === 'verified') {
+    await db.update(tradeAccount).set({ companyConfirmedNumber: confirmNumber }).where(and(eq(tradeAccount.userId, updated.userId), eq(tradeAccount.companyNumber, confirmNumber)))
   }
   if (updated.status === 'verified') {
     await retryUnmatched(link)
