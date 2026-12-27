@@ -552,7 +552,7 @@
               <div>
                 <p class="text-sm text-[#4E5B4C]">Badge for your website</p>
                 <img id="record-badge" alt="" width="360" height="104" class="mt-2 h-auto max-w-full">
-                <p class="mt-2 text-xs leading-relaxed text-[#4E5B4C]">It updates itself: your Companies House status and years trading, your checks, and jobs that went ahead or were confirmed done as quoted.</p>
+                <p class="mt-2 text-xs leading-relaxed text-[#4E5B4C]">It updates itself: your Companies House status and years trading, your checks, and jobs that went ahead or were confirmed done as quoted. When a customer or letting agent clicks it, they get a live check, signed by Hobwell, that they can keep before paying you.</p>
                 <label for="record-embed" class="mt-4 block text-sm text-[#4E5B4C]">Paste this code into your website to show the badge</label>
                 <textarea id="record-embed" readonly="" rows="3" class="mt-1.5 w-full resize-none rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 font-mono text-xs leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
                 <button type="button" data-copy="record-embed" class="mt-2 inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="code" class="h-4 w-4"></i>Copy badge code</button>
@@ -833,10 +833,12 @@
           $('record-open').href = record.url;
           $('record-badge').src = badge;
           $('record-badge').alt = `${account.businessName}: checked on Hobwell`;
-          $('record-embed').value = `<a href="${record.url}"><img src="${badge}" alt="${alt}" width="360" height="104"></a>`;
+          // Clicking a badge runs a live, signed check (/verify/<id>), which links on to the full record.
+          const verifyLink = record.id ? `${new URL(record.url).origin}/verify/${record.id}` : record.url;
+          $('record-embed').value = `<a href="${verifyLink}"><img src="${badge}" alt="${alt}" width="360" height="104"></a>`;
           // Every listed business gets the image badge: by company number for limited companies, by record otherwise.
           const pngBadge = record.badge?.png || `${record.url}/badge?format=png`;
-          $('record-email-embed').value = `<a href="${record.url}"><img src="${pngBadge}" alt="${alt}" width="360" height="104" style="border:0"></a>`;
+          $('record-email-embed').value = `<a href="${verifyLink}"><img src="${pngBadge}" alt="${alt}" width="360" height="104" style="border:0"></a>`;
           $('record-badge-png').href = `${record.url}/badge?format=png&download=1`;
           $('record-qr-png').href = `${record.url}/qr?format=png&download=1`;
           $('record-qr').src = `${record.url}/qr`;
