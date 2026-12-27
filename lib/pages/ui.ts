@@ -60,4 +60,5 @@ export function onThisPage(items: [id: string, name: string][]) {
 
 /** A card's header strip: two monospace labels either side of a light rule, like the record card's "AN EXAMPLE JOB RECORD · JUNE 2026". */
 export const cardHead = (left: string, right = '') =>
-  `<div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 ${ui.mono}"><span>${escapeHtml(left)}</span>${right ? `<span class="tabular-nums">${escapeHtml(right)}</span>` : ''}</div>`
+  // The right-hand label is supporting detail: on narrow screens it's hidden so the main label stays on one line.
+  `<div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 ${ui.mono}"><span>${escapeHtml(left)}</span>${right ? `<span class="hidden text-right tabular-nums sm:inline">${escapeHtml(right)}</span>` : ''}</div>`
