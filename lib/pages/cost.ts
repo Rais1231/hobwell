@@ -2,7 +2,7 @@ import 'server-only'
 import { COST_DETAILS } from '@/lib/cost-details'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
-import { cardHead, label, ui } from '@/lib/pages/ui'
+import { cardHead, homeScale, label, spread, ui } from '@/lib/pages/ui'
 import { realPricesFor } from '@/lib/price-index'
 import { checkFromParams, quoteJobs, type QuoteJob } from '@/lib/quote-check'
 import { standardBriefs } from '@/lib/standard-briefs'
@@ -32,6 +32,16 @@ const TRADES: Record<string, { label: string; service: string; local: string | n
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
 const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+// Each job's opening photo: its trade's photo where there is one (shared with the trade pages), else the quote photo.
+const PHOTOS: Record<string, [src: string, alt: string]> = {
+  plumbing: ['/hobwell/img/trade-plumbers.webp', 'A Belfast sink with a brass mixer tap, the oak cabinet below open to show tidy copper pipework'],
+  heating: ['/hobwell/img/trade-heating-engineers.webp', 'A white combi boiler on a sage green wall above neatly clipped copper pipes'],
+  electrical: ['/hobwell/img/trade-electricians.webp', 'A brass light switch and new double socket on a sage green hallway wall, under a warm pendant light'],
+  handyman: ['/hobwell/img/trade-handymen.webp', 'New oak floating shelves with books and ceramics, beside a rehung panel door and a canvas tool roll'],
+  outside: ['/hobwell/img/trade-gardeners.webp', 'A new timber fence, freshly edged lawn and a gravel border with lavender in morning light'],
+}
+const QUOTE_PHOTO: [string, string] = ['/hobwell/img/cost.webp', 'A printed quote with pencil ticks on an oak kitchen table, beside a tape measure and a mug of tea']
 
 export async function costJob(slug: string) {
   return (await quoteJobs()).find(j => j.slug === slug) ?? null
@@ -124,10 +134,10 @@ export async function costPage(origin: string, job: QuoteJob) {
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Job costs', href: '/cost' }, { name }])}
-      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
+      <section class="grid gap-12 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
         <div class="min-w-0">
           ${label(`Typical UK cost · ${capitalise(trade.label)} job`)}
-          <h1 class="mt-6 ${ui.h1Page}">${escapeHtml(name)}: how much it costs</h1>
+          <h1 class="mt-6 max-w-2xl ${ui.h1}">${escapeHtml(name)}: how much it costs</h1>
           <p class="mt-8 font-['Manrope'] text-5xl font-medium tracking-[-0.03em] text-[#244B3D] sm:text-6xl">${range}</p>
           <p class="mt-4 max-w-xl ${ui.body}">The typical UK price including VAT, for a normal daytime visit outside London. ${source ? `Range from <a href="${escapeHtml(job.source!)}" rel="noopener" class="${ui.link}">${escapeHtml(source)}</a>’s published cost guide.` : 'From published UK trade price guides.'}</p>
           ${
@@ -140,7 +150,7 @@ export async function costPage(origin: string, job: QuoteJob) {
             ${trade.local ? `<a href="${trade.local}" class="${ui.quiet}">Find one near you</a>` : ''}
           </div>
         </div>
-        <div class="min-w-0">${slider(job)}</div>
+        ${spread({ src: (PHOTOS[job.trade] ?? QUOTE_PHOTO)[0], alt: (PHOTOS[job.trade] ?? QUOTE_PHOTO)[1], tag: 'Know the fair price.', badge: `${capitalise(trade.label)} job`, caption: 'Typical UK price, including VAT.', captionRight: range, card: slider(job) })}
       </section>
 
       <div class="grid gap-6 pb-16">
@@ -213,7 +223,7 @@ export async function costPage(origin: string, job: QuoteJob) {
       }
       </div>`
 
-  return renderPage(
+  return homeScale(renderPage(
     template,
     {
       title: `${name} cost UK: typically ${range} — Hobwell`,
@@ -225,7 +235,7 @@ export async function costPage(origin: string, job: QuoteJob) {
       ],
     },
     body,
-  )
+  ))
 }
 
 /** The index's example card: one real job's typical range drawn as a bar, with an example quote marked on it. */
@@ -257,10 +267,10 @@ export async function costIndexPage(origin: string) {
   const example = all.find(j => /boiler service/i.test(j.name)) ?? all[0]
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Job costs' }])}
-      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
+      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
         <div class="min-w-0">
           ${label('Typical UK costs')}
-          <h1 class="mt-6 max-w-2xl ${ui.h1}">What common home jobs cost.</h1>
+          <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">What common home jobs cost.</h1>
           <p class="mt-6 max-w-xl ${ui.lead}">Typical UK prices including VAT, from published trade price guides. Pick a job to see what’s included and what to ask, or check a quote you’ve been given.</p>
           <div class="mt-9 max-w-lg">
             <label for="cost-search" class="mb-3 block text-[13px] text-[#4E5B4C]">Find a job</label>
@@ -271,7 +281,7 @@ export async function costIndexPage(origin: string) {
             <p id="cost-count" aria-live="polite" class="mt-3 text-[13px] text-[#4E5B4C]">${all.length} jobs across ${groups.length} trades</p>
           </div>
         </div>
-        <div class="min-w-0">${exampleCard(example)}</div>
+        ${spread({ src: QUOTE_PHOTO[0], alt: QUOTE_PHOTO[1], tag: 'Fair prices, in the open.', badge: 'Typical UK costs', caption: 'From published UK trade price guides.', captionRight: `${all.length} jobs`, card: exampleCard(example) })}
       </section>
       <div id="cost-groups" class="mb-16 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
         ${groups
@@ -304,7 +314,7 @@ export async function costIndexPage(origin: string) {
           });
         })();
       </script>`
-  return renderPage(
+  return homeScale(renderPage(
     template,
     {
       title: 'How much do home repairs cost? Typical UK prices for common jobs — Hobwell',
@@ -313,5 +323,5 @@ export async function costIndexPage(origin: string) {
       jsonLd: [breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: 'Job costs', path: '/cost' }])],
     },
     body,
-  )
+  ))
 }

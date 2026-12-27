@@ -513,3 +513,54 @@
   } catch {}
   window.hobwellSource = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; } };
 })();
+
+// "Next page": every page ends by turning to the natural next one, like the foot of a brochure page, so the site
+// reads as one continuous publication. One map covers static and server-built pages; utility pages (sign-in,
+// account, admin, the brief form) aren't listed and get no band. Placed at the end of <main> so it lines up with
+// the page's own column.
+(() => {
+  const TRADES = 'plumbers|heating-engineers|electricians|handymen|gardeners';
+  const TOWNS = 'high-wycombe|marlow|beaconsfield|amersham|aylesbury|maidenhead|slough|reading|oxford';
+  const next = [
+    [/^\/$/, '/cost', 'What common jobs cost', 'Typical UK prices, so you know a fair quote when you see one.'],
+    [/^\/cost\/?$/, '/quote-check', 'Already got a quote? Check it’s fair', 'Compare it with the typical range, and see what to ask before you agree.'],
+    [/^\/cost\/.+/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
+    [/^\/quote-check/, '/check', 'Check the company too', 'A fair price is half of it. See who you’d be paying.'],
+    [/^\/check(\/.*)?$/, '/guides', 'Guides for the jobs around your home', 'Plain-English costs and checklists for the days before you hire.'],
+    [/^\/guides\/?$/, '/tools', 'Free tools for every step', 'Quote checks, Building Regulations, grants and more, in one place.'],
+    [/^\/guides\/.+/, '/cost', 'What common jobs cost', 'Typical UK prices for the jobs people ask about most.'],
+    [/^\/tools\/?$/, '/experiences', 'Real records, not star ratings', 'How work actually went: quotes kept, problems put right.'],
+    [/^\/experiences/, '/about', 'Why records beat ratings', 'Who we are, and the idea Hobwell is built on.'],
+    [/^\/about/, '/open', 'How Hobwell works, in the open', 'Exactly how jobs are matched, checked and paid for.'],
+    [/^\/(open|rules)/, '/business', 'For tradespeople', 'Clear local job briefs, a fixed fee only when you’re chosen.'],
+    [/^\/business/, '/jobs-waiting', 'Jobs waiting near you', 'Homeowners looking for a professional right now.'],
+    [/^\/(help|contact|doorstep)/, '/guides', 'Guides for the jobs around your home', 'Plain-English costs and checklists for the days before you hire.'],
+    [new RegExp(`^/(${TRADES})/.+`), '/check', 'Before you hire, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
+    [new RegExp(`^/(${TRADES})/?$`), '/cost', 'What common jobs cost', 'Typical UK prices, so you know a fair quote when you see one.'],
+    [new RegExp(`^/(${TOWNS})/?$`), '/cost', 'What common jobs cost', 'Typical UK prices, so you know a fair quote when you see one.'],
+  ];
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const hit = next.find(([re]) => re.test(path));
+  const main = document.querySelector('main');
+  if (!hit || !main || main.querySelector('.hb-next')) return;
+  const [, href, title, line] = hit;
+  if (href === path) return;
+  const nav = document.createElement('nav');
+  nav.setAttribute('aria-label', 'Next page');
+  nav.className = 'hb-next';
+  const link = document.createElement('a');
+  link.href = href;
+  link.className = 'hb-next-link';
+  link.innerHTML = '<span class="hb-next-text"><span class="hb-next-label"><span aria-hidden="true"></span>Next page</span><span class="hb-next-title"></span><span class="hb-next-line"></span></span><span class="hb-next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+  link.querySelector('.hb-next-title').textContent = title;
+  link.querySelector('.hb-next-line').textContent = line;
+  nav.append(link);
+  // The homepage's <main> holds full-width sections, each with its own column; other pages' <main> is the column.
+  if (main.classList.contains('max-w-7xl')) main.append(nav);
+  else {
+    const col = document.createElement('div');
+    col.className = 'mx-auto max-w-7xl px-5 sm:px-8 lg:px-12';
+    col.append(nav);
+    main.append(col);
+  }
+})();
