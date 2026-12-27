@@ -22,7 +22,7 @@ const previousSiteRedirects = [
   // A short, memorable address for a scope lock / work record to paste into a Facebook or WhatsApp chat. Temporary,
   // so it can point somewhere better later.
   { source: '/deal/new', destination: '/lock/new', permanent: false },
-  { source: '/cost/:slug*', destination: '/tools#tool-quote', permanent: true },
+  // The old site's /cost/<job> pages are real pages again (app/cost); unknown jobs go to the /cost index from the route.
   { source: '/tools/fair-quote', destination: '/tools#tool-quote', permanent: true },
   { source: '/tools/home-card', destination: '/tools#tool-home-card', permanent: true },
   { source: '/tools/home-health', destination: '/tools#tool-health', permanent: true },
