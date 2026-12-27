@@ -30,7 +30,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=ac762442">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=f37dcb92">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=48d28936">
     <style>
       .hb-docket {
@@ -62,9 +62,9 @@
         [data-docket] { animation: hb-rise 0.9s 0.15s cubic-bezier(.22,1,.36,1) both; }
         [data-stamp] { animation: hb-stamp 0.45s 0.95s cubic-bezier(.3,1.6,.5,1) both; }
       }
-      @keyframes hb-drop { from { opacity: 0; transform: translateY(-18px) rotate(6deg); } to { opacity: 1; transform: rotate(2.5deg); } }
-      @keyframes hb-rise { from { opacity: 0; transform: translateY(28px) rotate(0deg); } to { opacity: 1; transform: rotate(-1.25deg); } }
-      @keyframes hb-stamp { from { opacity: 0; transform: scale(1.6) rotate(-14deg); } 70% { opacity: 0.9; } to { opacity: 0.82; transform: scale(1) rotate(-9deg); } }
+      @keyframes hb-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+      @keyframes hb-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+      @keyframes hb-stamp { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
       [role="tabpanel"][hidden] { display: none !important; }
       .hb-path { color: #4E5B4C; }
       .hb-path:hover { color: #263E34; }
@@ -208,8 +208,8 @@
           } catch {}
         })();
       </script>
-      <section class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-9 sm:px-8 sm:pt-12 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-12 lg:pb-20 lg:pt-8">
-        <div class="flex min-w-0 flex-col items-start lg:pt-5">
+      <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-12 lg:pb-24 lg:pt-16">
+        <div class="flex min-w-0 flex-col items-start">
           <!-- Two journeys, chosen up front. /#for-trades opens the tradesperson side. -->
           <div role="tablist" aria-label="Choose what brings you here" class="mb-7 grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-1 sm:grid-cols-[1.25fr_1fr_1fr]">
             <button type="button" role="tab" id="tab-home" aria-controls="path-home" aria-selected="true" data-path="home" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4">
@@ -227,70 +227,57 @@
           </div>
 
           <div id="path-home" role="tabpanel" aria-labelledby="tab-home" class="flex w-full flex-col items-start">
-          <h1 class="max-w-xl font-['Manrope'] text-3xl font-normal leading-[1.04] tracking-tight sm:text-4xl lg:text-4xl">
-            Get the job
-            <br>
-            done
-            <span class="relative inline-block whitespace-nowrap text-[#4E5B4C]">
-              well.
-              <span aria-hidden="true" class="absolute -bottom-3 left-0 h-4 w-full -rotate-2 rounded-[50%] border-t-4 border-[#DDE2D5]"></span>
-            </span>
-          </h1>
-          <p class="mt-6 max-w-md text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">
-            The dripping tap. The shelves you’ve been meaning to put up.
-            Describe what needs doing and add your postcode. We’ll help shape a
-            clear job brief with a guide to typical UK costs—ready to share with
-            a local tradesperson.
-          </p>
-
-          <form id="job-form" novalidate class="mt-6 w-full max-w-lg scroll-mt-24 rounded-xl border border-[#DDE2D5] bg-white p-1.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
-            <div class="flex items-center gap-2 pl-3">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021"/></svg>
-              <label for="quick-job" class="sr-only">What needs doing?</label>
-              <input id="quick-job" type="text" maxlength="500" placeholder="What needs doing?" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#4E5B4C]" autocomplete="off">
-              <span class="h-7 w-px shrink-0 bg-[#E2E8D4]" aria-hidden="true"></span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="hidden shrink-0 text-[#4E5B4C] sm:inline-block" style="vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg>
-              <label for="postcode" class="sr-only">Postcode</label>
-              <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-20 shrink-0 bg-transparent py-2 text-sm uppercase outline-none placeholder:normal-case placeholder:text-[#4E5B4C] sm:w-24">
-              <button type="submit" class="flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#1B3B30] px-3.5 text-sm text-white transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2" aria-label="Post a job for free">
-                <span class="hidden sm:inline">Post a job for free</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
-              </button>
-            </div>
-          </form>
-          <p id="form-error" role="alert" class="mt-3 hidden max-w-md rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
-          <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#4E5B4C]">
-            <span>Start somewhere:</span>
-            <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="border-b border-[#929E73] hover:text-[#244B3D]">
-              Dripping tap
-            </button>
-            <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="border-b border-[#929E73] hover:text-[#244B3D]">
-              Flickering light
-            </button>
-            <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="border-b border-[#929E73] hover:text-[#244B3D]">
-              Shelves
-            </button>
-          </div>
-          <p class="mt-3 text-xs leading-relaxed text-[#4E5B4C]">
-            No account needed to start. Your brief opens on the next page, and nothing is posted or booked.
-          </p>
-          <p class="mt-3 text-sm leading-relaxed text-[#263E34]">
-            Someone at the door offering work?
-            <a href="/check" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check a business in seconds <span aria-hidden="true">→</span></a>
-          </p>
-
-          <div class="mt-7 flex items-center gap-3 border-t border-[#263E34]/10 pt-5">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F3E9]">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.07227 8.3509C4.43827 4.598 8.00557 2.1001 11.9994 2.1001C15.9932 2.1001 19.5605 4.598 20.9265 8.3509"/><path d="M5.75026 17.1001C5.60026 15.1001 5.75026 13.1001 5.75026 11.6001C5.75026 8.1483 8.54846 5.3501 12.0003 5.3501C15.4521 5.3501 18.2503 8.1483 18.2503 11.6001C18.2503 13.1001 18.3003 14.1001 18.1003 15.1001"/><path d="M9.40035 20.6001C8.90035 17.6001 9.00035 14.1001 9.00035 11.6001C9.00035 9.9432 10.3435 8.6001 12.0004 8.6001C13.6573 8.6001 15.0004 9.9432 15.0004 11.6001C15.0004 14.1001 15.2004 16.6001 15.9004 19.1001"/><path d="M12 11.6001C12 15.1001 12.1 18.6001 12.9 21.9001"/><path d="M21.4008 14.1001C21.3008 15.6001 21.1008 16.7001 20.8008 17.9001"/><path d="M18.5996 18.4001C18.7996 19.1001 18.9996 19.7001 19.2996 20.3001"/><path d="M2.59961 14.1001C2.59961 15.1001 2.69961 16.1001 2.89961 17.1001"/></g></svg>
-            </div>
-            <p class="max-w-xs text-[15px] leading-relaxed text-[#4E5B4C]">
-              Not a paid listing. Not a popularity contest.
+            <p class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#F0F3E9] px-3.5 py-1.5 text-[13px] text-[#244B3D]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>A little help making home feel right.</p>
+            <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-normal leading-[1.02] tracking-tight text-[#263E34] sm:text-6xl lg:text-[4.25rem]">
+              Get the job
               <br>
-              <span class="text-[#263E34]">
-                A record built from real experiences.
-              </span>
+              done <span class="relative inline-block whitespace-nowrap text-[#6F7C53]">well<span aria-hidden="true" class="absolute -bottom-1.5 left-0 h-3 w-full -rotate-1 rounded-[50%] border-t-[5px] border-[#C9D2B8]"></span></span>.
+            </h1>
+            <p class="mt-7 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">
+              Small fixes. Big plans. A home that feels right. Start with what you know. We’ll help you turn it into a clear brief for a local tradesperson.
             </p>
-          </div>
+
+            <div class="mt-9 flex w-full max-w-lg items-center justify-between gap-4 text-[13px] text-[#4E5B4C]">
+              <span>Your next step starts here</span>
+              <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path stroke-linejoin="round" d="M12 7.5V12l2.5 2.5"/></g></svg>Takes a minute</span>
+            </div>
+            <form id="job-form" novalidate class="mt-3 w-full max-w-lg scroll-mt-24 overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+              <div class="flex items-center gap-3 px-5 py-4">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14.36 4.08l.93-.93a3.93 3.93 0 0 1 5.56 5.56l-.93.93M14.36 4.08s.12 1.97 1.85 3.71c1.74 1.74 3.71 1.85 3.71 1.85M14.36 4.08 5.84 12.6c-.58.58-.87.87-1.11 1.18-.29.38-.54.78-.75 1.21-.17.37-.3.75-.56 1.53l-1.1 3.28-.26.8a.85.85 0 0 0 1.07 1.07l.8-.26 3.28-1.1c.78-.26 1.16-.39 1.53-.56.43-.2.83-.46 1.21-.75.31-.24.6-.53 1.18-1.11l8.52-8.52"/></svg>
+                <label for="quick-job" class="sr-only">What needs doing?</label>
+                <input id="quick-job" type="text" maxlength="500" placeholder="e.g. A kitchen tap that won’t stop dripping" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566]" autocomplete="off">
+              </div>
+              <div class="h-px bg-[#EEF0E9]" aria-hidden="true"></div>
+              <div class="flex items-center gap-3 py-2 pl-5 pr-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.46 21.67a3.47 3.47 0 0 1-2.92 0C6.55 19.81 4 14.6 4 10.14 4 5.65 7.58 2 12 2s8 3.65 8 8.14c0 4.46-2.55 9.67-6.54 11.53Z"/><circle cx="12" cy="10" r="3"/></g></svg>
+                <label for="postcode" class="sr-only">Postcode</label>
+                <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-[15px] uppercase text-[#263E34] outline-none placeholder:normal-case placeholder:text-[#6A7566]">
+                <button type="submit" class="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Create brief<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
+              </div>
+            </form>
+            <p id="form-error" role="alert" class="mt-3 hidden max-w-lg rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-[#4E5B4C]">
+              <span>Start somewhere:</span>
+              <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Dripping tap</button>
+              <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Flickering light</button>
+              <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Shelves</button>
+            </div>
+            <p class="mt-4 text-[13px] leading-relaxed text-[#4E5B4C]">Free to create, with no account needed. Preview before sharing. Nothing is posted or booked.</p>
+            <p class="mt-2 text-[13px] leading-relaxed text-[#4E5B4C]">
+              Someone at the door offering work?
+              <a href="/check" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check a business in seconds <span aria-hidden="true">→</span></a>
+            </p>
+
+            <div class="mt-8 flex w-full max-w-lg items-center gap-4 border-t border-[#DDE2D5] pt-6">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F3E9] text-[#6F7C53]">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.07227 8.3509C4.43827 4.598 8.00557 2.1001 11.9994 2.1001C15.9932 2.1001 19.5605 4.598 20.9265 8.3509"/><path d="M5.75026 17.1001C5.60026 15.1001 5.75026 13.1001 5.75026 11.6001C5.75026 8.1483 8.54846 5.3501 12.0003 5.3501C15.4521 5.3501 18.2503 8.1483 18.2503 11.6001C18.2503 13.1001 18.3003 14.1001 18.1003 15.1001"/><path d="M9.40035 20.6001C8.90035 17.6001 9.00035 14.1001 9.00035 11.6001C9.00035 9.9432 10.3435 8.6001 12.0004 8.6001C13.6573 8.6001 15.0004 9.9432 15.0004 11.6001C15.0004 14.1001 15.2004 16.6001 15.9004 19.1001"/><path d="M12 11.6001C12 15.1001 12.1 18.6001 12.9 21.9001"/><path d="M21.4008 14.1001C21.3008 15.6001 21.1008 16.7001 20.8008 17.9001"/><path d="M18.5996 18.4001C18.7996 19.1001 18.9996 19.7001 19.2996 20.3001"/><path d="M2.59961 14.1001C2.59961 15.1001 2.69961 16.1001 2.89961 17.1001"/></g></svg>
+              </div>
+              <p class="text-sm leading-relaxed text-[#4E5B4C]">
+                Not a paid listing. Not a popularity contest.
+                <br>
+                <span class="text-[#263E34]">A record built from real experiences.</span>
+              </p>
+            </div>
           </div>
 
           <div id="path-check" role="tabpanel" aria-labelledby="tab-check" hidden class="w-full">
@@ -365,65 +352,64 @@
           </div>
         </div>
 
-        <div class="relative isolate min-w-0 pt-2 lg:pl-0">
-          <figure data-docket-photo="" class="relative z-10 ml-auto w-[82%] rotate-[2.5deg] bg-white p-2.5 pb-8 shadow-[0_22px_44px_-20px_rgba(35,62,50,0.5)] sm:w-[72%] lg:w-[46%]">
-            <span aria-hidden="true" class="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[#E6DFC6]/85 shadow-sm"></span>
-            <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[4/3] w-full object-cover" fetchpriority="high" decoding="async">
-            <figcaption class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs text-[#4E5B4C]">
-              <span>Downley, High Wycombe</span>
-              <span>After · 14 Jun</span>
+        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0">
+          <figure data-docket-photo="" class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
+            <div class="relative">
+              <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[4/3] w-full object-cover" fetchpriority="high" decoding="async">
+              <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Beyond the before &amp; after.</span>
+              <span class="absolute bottom-4 right-4 rounded-full bg-[#FAF9F6]/90 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">The finished space</span>
+            </div>
+            <figcaption class="flex items-center justify-between px-6 pb-20 pt-4 text-sm text-[#E7ECE2]">
+              <span>A home, put right.</span>
+              <span class="tabular-nums">14 Jun</span>
             </figcaption>
           </figure>
 
-          <article data-docket="" aria-labelledby="docket-title" class="hb-docket relative z-20 -mt-20 mr-3 -rotate-[1.25deg] px-5 pb-5 pt-7 sm:mr-14 sm:px-7 lg:-mt-10 lg:ml-0 lg:mr-0 lg:w-[19.5rem] lg:px-4 lg:pb-2.5 lg:pt-5">
-            <div class="flex items-center justify-between gap-3 border-b-2 border-[#263E34] pb-3 text-xs uppercase tracking-[0.18em] lg:pb-2">
-              <span>Job record</span>
-              <span class="tabular-nums tracking-[0.12em]">No. 0614</span>
+          <article data-docket="" aria-labelledby="docket-title" class="relative z-10 -mt-16 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:p-8">
+            <div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]">
+              <span>An example job record</span>
+              <span class="tabular-nums">June 2026</span>
             </div>
-            <div class="min-h-12 pr-36 pt-4 sm:pr-44 lg:min-h-0 lg:pr-28 lg:pt-2.5">
-              <h2 id="docket-title" class="font-['Manrope'] text-lg font-medium tracking-tight lg:text-base">Oak &amp; Form</h2>
-              <p class="mt-0.5 text-xs text-[#4E5B4C]">Home renovation · example business</p>
+            <div class="mt-5 flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <h2 id="docket-title" class="font-['Manrope'] text-[28px] font-normal leading-tight tracking-tight text-[#263E34]">Oak &amp; Form</h2>
+                <p class="mt-1 text-sm text-[#4E5B4C]">Home renovation · example business</p>
+              </div>
+              <div data-stamp="" class="shrink-0 rounded-xl bg-[#F0F3E9] px-4 py-2.5 text-center">
+                <span class="block text-[15px] text-[#244B3D]">Put right</span>
+                <span class="mt-0.5 block text-xs text-[#4E5B4C]">14 June</span>
+              </div>
             </div>
-
-            <ol class="hb-ruled mt-4 text-sm lg:mt-2 lg:text-xs">
-              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5 lg:grid-cols-[2.75rem_minmax(0,1fr)_1rem] lg:gap-2 lg:py-1">
-                <span class="tabular-nums text-[#4E5B4C]">04 Jun</span>
-                <span>The quote stayed the quote.</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+            <ol class="mt-4">
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+                <span class="text-xs tabular-nums text-[#4E5B4C]">04 Jun</span>
+                <span class="text-[15px] leading-snug text-[#263E34]">The quote stayed the quote.</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
               </li>
-              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5 lg:grid-cols-[2.75rem_minmax(0,1fr)_1rem] lg:gap-2 lg:py-1">
-                <span class="tabular-nums text-[#4E5B4C]">08 Jun</span>
-                <span>A delay, explained early.</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+                <span class="text-xs tabular-nums text-[#4E5B4C]">08 Jun</span>
+                <span class="text-[15px] leading-snug text-[#263E34]">A delay, explained early.</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
               </li>
-              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5 lg:grid-cols-[2.75rem_minmax(0,1fr)_1rem] lg:gap-2 lg:py-1">
-                <span class="tabular-nums text-[#4E5B4C]">11 Jun</span>
-                <span>A door started catching. Reported.</span>
-                <span class="mt-1 h-3 w-3 rounded-full border-2 border-[#9A7A45]" role="img" aria-label="Reported"></span>
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+                <span class="text-xs tabular-nums text-[#4E5B4C]">11 Jun</span>
+                <span class="text-[15px] leading-snug text-[#263E34]">A door started catching. Reported.</span>
+                <span class="h-3 w-3 justify-self-center rounded-full border-2 border-[#C99A58]" role="img" aria-label="Reported, awaiting a fix"></span>
               </li>
-              <li class="grid grid-cols-[3.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 py-2.5 lg:grid-cols-[2.75rem_minmax(0,1fr)_1rem] lg:gap-2 lg:py-1">
-                <span class="tabular-nums text-[#4E5B4C]">14 Jun</span>
-                <span>Came back and adjusted it. No extra charge.</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+                <span class="text-xs tabular-nums text-[#4E5B4C]">14 Jun</span>
+                <span class="text-[15px] leading-snug text-[#263E34]">Came back and adjusted it. No extra charge.</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
               </li>
             </ol>
-
-            <div data-stamp="" aria-hidden="true" class="hb-stamp pointer-events-none absolute right-4 top-[4.75rem] sm:right-6 lg:right-3 lg:top-[2.9rem] lg:origin-top-right lg:scale-[0.8]">
-              <span class="block text-sm font-semibold uppercase leading-none tracking-[0.22em] sm:text-sm">Put right</span>
-              <span class="mt-1 block text-center text-xs uppercase tracking-[0.3em]">14 · 06 · 26</span>
-            </div>
-            <p class="sr-only">Status: put right on 14 June.</p>
-
-            <button data-record="Oak &amp; Form" class="mt-5 flex w-full items-center justify-between gap-3 rounded-lg border border-[#263E34]/15 bg-[#F0F3E9] px-4 py-3 lg:mt-2 lg:px-3 lg:py-1.5 lg:text-xs text-left text-sm transition hover:border-[#263E34]/30 hover:bg-[#F0F3E9]">
+            <button type="button" data-record="Oak &amp; Form" class="mt-6 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-4 text-left text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
               See the story behind the work
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6m0 9V6H9"/></svg>
             </button>
           </article>
 
-          <p class="mr-3 mt-5 flex items-center justify-end gap-2 text-sm text-[#4E5B4C] sm:mr-14 lg:mr-0 lg:justify-start">
-            Not perfect.
-            <span class="text-[#263E34]">Accountable. That’s the difference.</span>
-          </p>
+          <p class="mt-7 text-center text-sm text-[#4E5B4C] sm:pl-10">Not perfect. <span class="text-[#263E34]">Accountable. That’s the difference.</span></p>
+          <p class="mt-3 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A7566] sm:pl-10"><span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span>The whole story stays visible<span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span></p>
         </div>
       </section>
 
