@@ -15,6 +15,7 @@ import { deleteOldMedia } from '@/lib/job-media'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
 import { expandDirectRequests, retryUnmatched, sendDayBeforeTradeReminders, sendFollowUps, sendStartDayReminders } from '@/lib/matching'
 import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
+import { sendSetupNudges } from '@/lib/setup-nudges'
 
 // Called daily by Vercel Cron, which sends "Authorization: Bearer <CRON_SECRET>". Refuses everything without the secret.
 export async function GET(req: Request) {
@@ -102,5 +103,10 @@ export async function GET(req: Request) {
     console.warn('[cron] google promise failed:', error instanceof Error ? error.message : error)
     return null
   })
-  return Response.json({ ...result, startDays, dayBefore, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, planningDigests, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise }, { headers: { 'Cache-Control': 'no-store' } })
+  // Businesses that signed up and stopped partway: what's left, at most twice (lib/setup-nudges.ts).
+  const setupNudges = await sendSetupNudges(link).catch(error => {
+    console.warn('[cron] setup nudges failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
+  return Response.json({ ...result, startDays, dayBefore, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, planningDigests, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise, setupNudges }, { headers: { 'Cache-Control': 'no-store' } })
 }
