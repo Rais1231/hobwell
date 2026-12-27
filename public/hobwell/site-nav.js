@@ -340,7 +340,18 @@
     panel.classList.toggle('nav-switch', switching);
     button.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
+    alignRow(panel);
     syncHeader();
+  };
+  // The row of links starts exactly under the first menu name's text, whatever the screen width or page zoom.
+  const firstName = groups[0]?.querySelector('button');
+  const alignRow = panel => {
+    if (!firstName) return;
+    const strip = panel.getBoundingClientRect();
+    if (!strip.width) return;
+    const scale = panel.offsetWidth / strip.width;
+    const start = firstName.getBoundingClientRect().left + parseFloat(getComputedStyle(firstName).paddingLeft) / scale;
+    panel.style.setProperty('--nav-links-start', `${Math.max(0, Math.round((start - strip.left) * scale))}px`);
   };
   const isOpen = group => parts(group).button.getAttribute('aria-expanded') === 'true';
 
