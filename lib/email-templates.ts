@@ -1269,7 +1269,12 @@ export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (pat
   const tag = 'utm_source=quote-inbox&utm_medium=email'
   const blocks: Block[] = []
   if (!a.readable) {
-    blocks.push({ type: 'p', text: 'We couldn’t read any text in what you sent. If the quote is a photo or a scanned PDF, type the company name and price into the free checks instead.' })
+    blocks.push({
+      type: 'p',
+      text: a.empty
+        ? 'We couldn’t read any text in what you sent. If the quote is a photo or a scanned PDF, type the company name and price into the free checks instead.'
+        : 'There wasn’t enough in your email for us to check. We look for the company’s name or number, what the job is and the total price. Forward the tradesperson’s own email or attach their PDF quote, or type the details into the free checks.',
+    })
     blocks.push({ type: 'button', label: 'Check a company or a price', href: link(`/#check`) })
   }
   if (a.company) {
