@@ -100,7 +100,7 @@ export async function verifyPage(v: IssuedVerification) {
       : row(
           `Companies House · <a href="${escapeHtml(c.source ?? '#')}" class="${link}" rel="noopener">${escapeHtml(c.number ?? '')}</a>`,
           escapeHtml([c.registerStatus ? `Register shows: ${c.registerStatus}` : null, c.checkedAt ? `read ${moment(c.checkedAt)}` : 'not read yet'].filter(Boolean).join(' · ')),
-          chip(c.status === 'active', c.status === 'active' ? 'Active' : c.status === 'not-active' ? 'Not active' : 'Not checked yet'),
+          chip(c.status === 'active', c.status === 'active' ? 'Active' : c.status === 'not-active' ? 'Not active' : c.status === 'unconfirmed' ? 'Not confirmed' : 'Not checked yet'),
         )
 
   const checkRows = s.checks
@@ -115,6 +115,7 @@ export async function verifyPage(v: IssuedVerification) {
   const attention = [
     c.status === 'not-active' ? 'the company isn’t active on the Companies House register' : null,
     c.status === 'unknown' ? 'the company hasn’t been read from the register yet' : null,
+    c.status === 'unconfirmed' ? `Hobwell hasn’t yet confirmed this business runs company ${c.number}` : null,
     ...s.checks.filter(check => check.status !== 'current').map(check => `${check.label} is ${check.status === 'expired' ? 'out of date' : 'not current'}`),
   ].filter(Boolean)
 

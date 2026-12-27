@@ -1109,7 +1109,7 @@
           const button = event.submitter || event.currentTarget.querySelector('button[type=submit]');
           const areas = $('profile-areas').value.split(/[,\s]+/).map(a => a.trim().toUpperCase()).filter(Boolean);
           const services = [...document.querySelectorAll('#profile-services input:checked')].map(i => i.value);
-          const errors = { 'bad-phone': 'Please enter a UK phone number.', 'bad-areas': 'Use postcode districts like HP11, separated by commas.', 'bad-company-number': 'That doesn’t look like a company number. It’s 8 characters, like 01234567 or SC123456.' };
+          const errors = { 'bad-phone': 'Please enter a UK phone number.', 'bad-areas': 'Use postcode districts like HP11, separated by commas.', 'bad-company-number': 'That doesn’t look like a company number. It’s 8 characters, like 01234567 or SC123456.', 'company-claimed': 'Another business on Hobwell already gave that company number. If it’s yours, email hello@hobwell.co.uk and we’ll sort it out.', 'company-blocked': 'Your company is paused because the register shows it isn’t active. You can switch to your correct company number, but not remove it.' };
           $('profile-error').textContent = '';
           button.disabled = true;
           try {

@@ -482,7 +482,7 @@
           const res = await fetch('/api/admin/credentials', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
           const body = await res.json().catch(() => ({}));
           if (res.ok) { data = body; render(); $('admin-status').textContent = decision === 'verify' ? 'Verified.' : 'Rejected.'; }
-          else $('admin-status').textContent = ({ 'note-required': 'Add a short note to say why it was rejected.', 'checklist-incomplete': 'Tick every point once you’ve confirmed it in the directory.', 'bad-expiry': 'The renewal date must be in the future and within six years.', 'not-pending': 'Someone else has already checked this one.', 'changed': 'The business changed this credential after you opened it, so nothing was saved. Reload the page and check the new details.' })[body.error] || 'That didn’t save.';
+          else $('admin-status').textContent = ({ 'note-required': 'Add a short note to say why it was rejected.', 'checklist-incomplete': 'Tick every point once you’ve confirmed it (the directory, or the company’s directors on Companies House).', 'bad-expiry': 'The renewal date must be in the future and within six years.', 'not-pending': 'Someone else has already checked this one.', 'changed': 'The business changed this credential after you opened it, so nothing was saved. Reload the page and check the new details.' })[body.error] || 'That didn’t save.';
         });
         (async () => {
           const res = await fetch('/api/admin/credentials', { credentials: 'same-origin', cache: 'no-store' });

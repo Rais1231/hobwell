@@ -1,5 +1,6 @@
-import { and, eq } from 'drizzle-orm'
+import { and, eq, ne } from 'drizzle-orm'
 import { getUserId } from '@/lib/auth'
+import { requireDirectorCheck } from '@/lib/credential-review'
 import { CREDENTIALS, SERVICES, isCredentialType, recommendedFor, requirementsFor } from '@/lib/credentials'
 import { db } from '@/lib/db'
 import { tradeAccount, tradeCredential } from '@/lib/db/schema'
@@ -72,6 +73,7 @@ export async function PATCH(req: Request) {
 
   const changes: Partial<typeof tradeAccount.$inferInsert> = {}
   let companyChanged = false
+  let companyNumberChanged = false
   if ('phone' in body) {
     const phone = typeof body.phone === 'string' ? body.phone.replace(/[\s()-]/g, '') : ''
     if (!PHONE.test(phone)) return json({ error: 'bad-phone' }, 400)
@@ -98,7 +100,14 @@ export async function PATCH(req: Request) {
     // to carry on as if it were a sole trader.
     if (!number && current?.companyBlocked) return json({ error: 'company-blocked' }, 409)
     if (number !== (current?.companyNumber ?? '')) {
+      // One company, one account: a number another business already gave can't be claimed again.
+      if (number) {
+        const [taken] = await db.select({ userId: tradeAccount.userId }).from(tradeAccount).where(and(eq(tradeAccount.companyNumber, number), ne(tradeAccount.userId, userId))).limit(1)
+        if (taken) return json({ error: 'company-claimed' }, 409)
+      }
       changes.companyNumber = number || null
+      changes.companyConfirmedNumber = null
+      companyNumberChanged = Boolean(number)
       changes.companyStatus = null
       // A paused company stays paused until the register confirms the new number is active.
       changes.companyBlocked = Boolean(number) && Boolean(current?.companyBlocked)
@@ -108,8 +117,17 @@ export async function PATCH(req: Request) {
   }
   if (!Object.keys(changes).length) return json({ error: 'nothing-to-change' }, 400)
 
-  const [row] = await db.update(tradeAccount).set({ ...changes, updatedAt: new Date() }).where(eq(tradeAccount.userId, userId)).returning()
+  let row: typeof tradeAccount.$inferSelect | undefined
+  try {
+    ;[row] = await db.update(tradeAccount).set({ ...changes, updatedAt: new Date() }).where(eq(tradeAccount.userId, userId)).returning()
+  } catch (error) {
+    // Two accounts racing for the same number: the unique index lets only one through.
+    if ((error as { code?: string; cause?: { code?: string } })?.code === '23505' || (error as { cause?: { code?: string } })?.cause?.code === '23505') return json({ error: 'company-claimed' }, 409)
+    throw error
+  }
   if (!row) return json({ error: 'not-a-trade-account' }, 403)
+  // A new company number has to be confirmed against the register's directors, so the ID check goes back to review.
+  if (companyNumberChanged) await requireDirectorCheck(userId)
   if (changes.phone) await followPhoneChange(userId, changes.phone).catch(() => {})
   const origin = siteOrigin(req)
   const link = (path: string) => `${origin}${path}`

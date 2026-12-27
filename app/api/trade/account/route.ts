@@ -64,7 +64,7 @@ export async function POST(req: Request) {
 
   // The ad that brought this visit, if any. Saved only with a new account, so it can't be changed afterwards.
   const signupSource = parseSignupSource(body?.source)
-  const created = await db.insert(tradeAccount).values({ userId, businessName, trade, signupSource }).onConflictDoNothing().returning({ userId: tradeAccount.userId })
+  const created = await db.insert(tradeAccount).values({ userId, businessName, trade, signupSource, publicId: publicIdFor(userId) }).onConflictDoNothing().returning({ userId: tradeAccount.userId })
   const [row] = await db.select().from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
   // Only a genuinely new trade account counts as a registration, so repeating this call can't inflate it.
   const eventId = body?.conversionId

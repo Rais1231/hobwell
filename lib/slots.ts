@@ -98,10 +98,14 @@ export async function createSlot(userId: string, body: Record<string, unknown>, 
   const [account] = await db.select({ services: tradeAccount.services, areas: tradeAccount.areas }).from(tradeAccount).where(eq(tradeAccount.userId, userId)).limit(1)
   if (!account) return fail('not-a-trade-account')
   if (!account.services.length || !account.areas.length) return fail('no-services-or-areas')
-  const open = await db.select({ id: tradeSlot.id }).from(tradeSlot).where(and(eq(tradeSlot.tradeUserId, userId), eq(tradeSlot.status, 'open'), gte(tradeSlot.onDate, today)))
-  if (open.length >= MAX_OPEN_SLOTS) return fail('too-many-slots')
-
-  const [slot] = await db.insert(tradeSlot).values({ tradeUserId: userId, onDate, part, discount }).returning()
+  // Counted and inserted under a per-business lock, so simultaneous requests can't get past the cap.
+  const slot = await db.transaction(async tx => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`free-slot:${userId}`}))`)
+    const open = await tx.select({ id: tradeSlot.id }).from(tradeSlot).where(and(eq(tradeSlot.tradeUserId, userId), eq(tradeSlot.status, 'open'), gte(tradeSlot.onDate, today)))
+    if (open.length >= MAX_OPEN_SLOTS) return null
+    return (await tx.insert(tradeSlot).values({ tradeUserId: userId, onDate, part, discount }).returning())[0]
+  })
+  if (!slot) return fail('too-many-slots')
 
   // Open briefs for this trade's services and areas, recent, that this trade isn't already on.
   const briefs = await db
@@ -137,7 +141,14 @@ export async function createSlot(userId: string, body: Record<string, unknown>, 
     if (told >= MAX_OFFERS_PER_SLOT) break
     if (!(await isQualifiedFor(userId, brief))) continue
     const token = newToken()
-    const [offer] = await db.insert(slotOffer).values({ slotId: slot.id, briefId: brief.id, token }).onConflictDoNothing().returning({ id: slotOffer.id })
+    // The once-a-day check is repeated under a per-brief lock, so two businesses posting slots at the same moment
+    // can't both email the same homeowner.
+    const offer = await db.transaction(async tx => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`free-slot-brief:${brief.id}`}))`)
+      const [recent] = await tx.select({ id: slotOffer.id }).from(slotOffer).where(and(eq(slotOffer.briefId, brief.id), gte(slotOffer.sentAt, new Date(Date.now() - DAY)))).limit(1)
+      if (recent) return null
+      return (await tx.insert(slotOffer).values({ slotId: slot.id, briefId: brief.id, token }).onConflictDoNothing().returning({ id: slotOffer.id }))[0] ?? null
+    })
     if (!offer) continue
     const [owner] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, brief.userId)).limit(1)
     if (!owner) continue

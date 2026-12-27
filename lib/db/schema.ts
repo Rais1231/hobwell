@@ -134,6 +134,12 @@ export const tradeAccount = pgTable('trade_account', {
   companyStatus: text('company_status'),
   companyBlocked: boolean('company_blocked').notNull().default(false),
   companyCheckedAt: timestamp('company_checked_at', { withTimezone: true }),
+  // The company number staff confirmed this person is a director or PSC of, during the ID check. Any other number
+  // the account gives is unconfirmed: it sends the ID check back for review and isn't vouched for in verifications.
+  // company_number is unique where set (index trade_account_company_number_key), so no two accounts claim one company.
+  companyConfirmedNumber: text('company_confirmed_number'),
+  // publicIdFor(userId), stored so a record ID can be looked up with an index (trade_account_public_id_key).
+  publicId: text('public_id').unique(),
   // Opt-in: list this business in the public open-standard feed (/api/open/v1/trades).
   openDirectory: boolean('open_directory').notNull().default(false),
   // The Monday email of home projects approved in its areas (lib/planning.ts). Off with one click from any of them.
