@@ -1,4 +1,4 @@
-import { boolean, date, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
+import { boolean, date, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 // One-question visitor survey answers (lib/visitor-feedback.ts). Anonymous: no user, email or IP is stored, and
 // free text is scrubbed of contact details before it's saved.
@@ -796,3 +796,13 @@ export const planningApproval = pgTable('planning_approval', {
   decided: date('decided').notNull(),
   fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull().defaultNow(),
 })
+
+// Someone who asked for Hobwell updates on WhatsApp (lib/whatsapp.ts): one number per person, off until they opt in.
+// Replying STOP turns it off; START turns it back on.
+export const whatsappOptin = pgTable('whatsapp_optin', {
+  userId: text('user_id').primaryKey().references(() => user.id, { onDelete: 'cascade' }),
+  phone: text('phone').notNull(),
+  on: boolean('on').notNull().default(true),
+  source: text('source').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, t => [index('whatsapp_optin_phone').on(t.phone)])

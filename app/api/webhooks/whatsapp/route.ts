@@ -1,0 +1,57 @@
+import { timingSafeEqual } from 'node:crypto'
+import { after } from 'next/server'
+import { limited } from '@/lib/rate-limit'
+import { knownNumber, replyText, setByNumber, validSignature, waNumber } from '@/lib/whatsapp'
+
+// Meta's WhatsApp webhook. GET is the one-off subscription check; POST carries incoming messages, which are only
+// used for STOP and START. Fails closed: nothing is accepted without WHATSAPP_VERIFY_TOKEN / WHATSAPP_APP_SECRET.
+
+const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
+
+export async function GET(req: Request) {
+  const token = process.env.WHATSAPP_VERIFY_TOKEN
+  const params = new URL(req.url).searchParams
+  const given = params.get('hub.verify_token') ?? ''
+  if (!token || params.get('hub.mode') !== 'subscribe' || !same(given, token)) return new Response('Forbidden', { status: 403 })
+  return new Response(params.get('hub.challenge') ?? '', { headers: { 'Content-Type': 'text/plain' } })
+}
+
+type Incoming = { from?: string; type?: string; text?: { body?: string }; button?: { text?: string } }
+type Payload = { entry?: { changes?: { value?: { messages?: Incoming[] } }[] }[] }
+
+const STOP = /^\s*(stop|unsubscribe|cancel|end|quit|stop all)\s*[.!]?\s*$/i
+const START = /^\s*(start|unstop|resume)\s*[.!]?\s*$/i
+
+export async function POST(req: Request) {
+  if (!process.env.WHATSAPP_APP_SECRET) return new Response('Not configured', { status: 503 })
+  const raw = await req.text()
+  if (!validSignature(raw, req.headers.get('x-hub-signature-256'))) return new Response('Invalid signature', { status: 401 })
+  let payload: Payload
+  try {
+    payload = JSON.parse(raw) as Payload
+  } catch {
+    return new Response('Bad request', { status: 400 })
+  }
+  const messages = (payload.entry ?? []).flatMap(e => (e.changes ?? []).flatMap(c => c.value?.messages ?? [])).slice(0, 20)
+  after(async () => {
+    for (const m of messages) await handle(m).catch(error => console.warn('[whatsapp] message not handled:', error instanceof Error ? error.message : error))
+  })
+  // Meta retries anything that isn't a 200, so acknowledge straight away.
+  return Response.json({ ok: true })
+}
+
+async function handle(m: Incoming) {
+  const number = waNumber(m.from ? `+${m.from}` : '')
+  if (!number) return
+  const text = (m.text?.body ?? m.button?.text ?? '').slice(0, 200)
+  if (await limited(`whatsapp-in:${number}`, 10, 3600)) return
+  if (STOP.test(text)) {
+    await setByNumber(number, false)
+    await replyText(number, 'Done: you won’t get Hobwell updates on WhatsApp now. Your emails carry on as normal. Reply START to turn WhatsApp updates back on.')
+  } else if (START.test(text)) {
+    const changed = await setByNumber(number, true)
+    if (changed || (await knownNumber(number))) await replyText(number, 'WhatsApp updates from Hobwell are back on. Reply STOP at any time to turn them off.')
+  } else if (await knownNumber(number)) {
+    await replyText(number, 'This number only sends Hobwell updates, so messages here aren’t read. For help, email hello@hobwell.co.uk. Reply STOP to stop WhatsApp updates.')
+  }
+}
