@@ -388,6 +388,44 @@ export function chosenTradeEmail(
   })
 }
 
+/**
+ * To a tradesperson who signed up but stopped partway: exactly what's left before local jobs can reach them, or,
+ * once checked, the one switch that puts them in front of customers and AI assistants. At most two are ever sent.
+ */
+export function setupNudgeEmail(person: { name: string }, business: { name: string }, todo: { title: string; text: string; href: string; cta: string }[], onlyListing: boolean, link: (path: string) => string): RenderedEmail {
+  if (onlyListing) {
+    return layout({
+      subject: `${business.name} is checked, but customers can’t find you yet`,
+      preheader: 'One switch puts your checked record, badge and live check in front of customers.',
+      eyebrow: 'One step left',
+      heading: 'Switch on your public record.',
+      greeting: `Hi ${firstName(person.name)},`,
+      blocks: [
+        { type: 'p', text: `Your checks are done, but ${business.name} isn’t listed yet. Turning on your public record gives you the badge for your website and quotes. It also lets homeowners, letting agents and AI assistants find you and run a live, signed check before they pay you.` },
+        { type: 'p', text: 'It shows your checks, but never your phone, email or address, and you can turn it off at any time.' },
+        { type: 'button', label: 'Turn on my record', href: link('/trade#your-data') },
+      ],
+      reason: 'You’re getting this because you signed up as a business on Hobwell. We send at most two of these.',
+      siteUrl: link('/'),
+    })
+  }
+  return layout({
+    subject: `${todo.length === 1 ? 'One thing' : `${todo.length} things`} left before jobs can reach ${business.name}`,
+    preheader: 'Local jobs only go to businesses that have finished setting up. Here’s what’s left.',
+    eyebrow: 'Finish setting up',
+    heading: 'Almost there.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Local jobs only go to businesses that have finished setting up, so ${business.name} can’t be matched yet. Here’s what’s left:` },
+      { type: 'list', items: todo },
+      { type: 'p', text: 'Each one takes a minute or two. We check ID and insurance against the official sources, usually within a working day.' },
+      { type: 'button', label: 'Finish setting up', href: link('/trade#ready') },
+    ],
+    reason: 'You’re getting this because you signed up as a business on Hobwell. We send at most two of these.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the tradesperson, once their ID and insurance are both verified: they now receive jobs, and here's their badge. */
 export function tradeCheckedEmail(person: { name: string }, business: { name: string }, link: (path: string) => string): RenderedEmail {
   return layout({
@@ -399,7 +437,7 @@ export function tradeCheckedEmail(person: { name: string }, business: { name: st
     blocks: [
       { type: 'p', text: `We’ve verified your ID and insurance, so ${business.name} can now receive local jobs that match your trade and postcodes. We’ll email you as soon as one comes in.` },
       { type: 'p', text: 'Customers comparing quotes pick the one they trust. A “Checked on Hobwell” badge shows them you’ve been checked before they’ve even called. Turn on your public record in your dashboard to get it, then use it where customers see it:' },
-      { type: 'note', text: 'On your website: paste one line of code from your dashboard. Tapping the badge opens your public record, so customers can check for themselves.' },
+      { type: 'note', text: 'On your website: paste one line of code from your dashboard. Tapping the badge runs a live check of your company and checks, signed by Hobwell, so customers can see for themselves before they pay you.' },
       { type: 'note', text: 'On your quotes and invoices: download the badge and QR code as images and add them as a logo in Xero, QuickBooks, Tradify or your Word template.' },
       { type: 'note', text: 'In your email signature, so every email you send shows it.' },
       { type: 'note', text: 'On your van and signs: the QR code comes as a print-quality file for your sign-writer. Scanning it opens your own record, so customers can check you on the spot.' },
