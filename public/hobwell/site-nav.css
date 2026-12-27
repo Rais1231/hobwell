@@ -93,22 +93,22 @@ header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"]
 }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
-/* The homepage shows at 72% on laptop and desktop screens, like the browser zoomed out, so the whole hero fits in
+/* The homepage (and pages built to match it, marked data-scale="home") shows at 72% on laptop and desktop screens, like the browser zoomed out, so the whole hero fits in
    view with room to breathe. Shorter screens (or a browser with its toolbars showing) go to 64%. Phones and tablets
    stay at 100%. These sit before the 85% rule below but win, being more specific. */
 @media (min-width: 1024px) {
-  html[data-page="home"] { zoom: 0.72; }
-  html[data-page="home"] .min-h-screen { min-height: calc(100vh / 0.72); }
-  html[data-page="home"] .min-h-dvh { min-height: calc(100dvh / 0.72); }
+  html:is([data-page="home"], [data-scale="home"]) { zoom: 0.72; }
+  html:is([data-page="home"], [data-scale="home"]) .min-h-screen { min-height: calc(100vh / 0.72); }
+  html:is([data-page="home"], [data-scale="home"]) .min-h-dvh { min-height: calc(100dvh / 0.72); }
   /* The hero fills the screen below the banner and header and centres its content, so a roomy screen gives the
      heading open space around it. (Screen-height units shrink with the zoom, hence the division.) */
-  html[data-page="home"] [data-hero] { min-height: calc(100dvh / 0.72 - 10rem); }
+  html:is([data-page="home"], [data-scale="home"]) [data-hero] { min-height: calc(100dvh / 0.72 - 10rem); }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
-  html[data-page="home"] { zoom: 0.64; }
-  html[data-page="home"] .min-h-screen { min-height: calc(100vh / 0.64); }
-  html[data-page="home"] .min-h-dvh { min-height: calc(100dvh / 0.64); }
-  html[data-page="home"] [data-hero] { min-height: calc(100dvh / 0.64 - 10rem); }
+  html:is([data-page="home"], [data-scale="home"]) { zoom: 0.64; }
+  html:is([data-page="home"], [data-scale="home"]) .min-h-screen { min-height: calc(100vh / 0.64); }
+  html:is([data-page="home"], [data-scale="home"]) .min-h-dvh { min-height: calc(100dvh / 0.64); }
+  html:is([data-page="home"], [data-scale="home"]) [data-hero] { min-height: calc(100dvh / 0.64 - 10rem); }
 }
 
 /* The thin green strip at the very top: a touch more height and slightly larger, airier text, with a clean
@@ -122,28 +122,28 @@ body > [data-site-banner] > a:hover { border-bottom-color: #EEF1DF; }
    same line, and the hero's right side ends under the menu button. The page is zoomed out more than the header, so
    the content column is widened by the same factor the header is scaled up by (--hz, set below). */
 @media (min-width: 1024px) {
-  html[data-page="home"] { --hz: 1.3889; }
-  html[data-page="home"] main .max-w-7xl, html[data-page="home"] body > footer .max-w-7xl { max-width: calc(80rem * var(--hz)); }
-  html[data-page="home"] main .max-w-7xl.lg\:px-12, html[data-page="home"] body > footer .max-w-7xl.lg\:px-12 { padding-left: calc(3rem * var(--hz)); padding-right: calc(3rem * var(--hz)); }
+  html:is([data-page="home"], [data-scale="home"]) { --hz: 1.3889; }
+  html:is([data-page="home"], [data-scale="home"]) main .max-w-7xl, html:is([data-page="home"], [data-scale="home"]) main.max-w-7xl, html:is([data-page="home"], [data-scale="home"]) body > footer .max-w-7xl { max-width: calc(80rem * var(--hz)); }
+  html:is([data-page="home"], [data-scale="home"]) main .max-w-7xl.lg\:px-12, html:is([data-page="home"], [data-scale="home"]) main.max-w-7xl.lg\:px-12, html:is([data-page="home"], [data-scale="home"]) body > footer .max-w-7xl.lg\:px-12 { padding-left: calc(3rem * var(--hz)); padding-right: calc(3rem * var(--hz)); }
 }
-@media (min-width: 1024px) and (max-width: 1679px) { html[data-page="home"] { --hz: 1.1806; } }
-@media (min-width: 1024px) and (max-height: 760px) { html[data-page="home"] { --hz: 1.5625; } }
-@media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) { html[data-page="home"] { --hz: 1.3281; } }
+@media (min-width: 1024px) and (max-width: 1679px) { html:is([data-page="home"], [data-scale="home"]) { --hz: 1.1806; } }
+@media (min-width: 1024px) and (max-height: 760px) { html:is([data-page="home"], [data-scale="home"]) { --hz: 1.5625; } }
+@media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) { html:is([data-page="home"], [data-scale="home"]) { --hz: 1.3281; } }
 
 /* The homepage's banner and header are scaled back up so they're exactly the size they are on every other page
    (100% on big monitors, 85% on laptops). Only the content below them is smaller. Each value is the other pages'
    zoom divided by the homepage zoom for the same screen. */
 @media (min-width: 1024px) {
-  html[data-page="home"] body > header, html[data-page="home"] body > [data-site-banner] { zoom: 1.3889; }
+  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.3889; }
 }
 @media (min-width: 1024px) and (max-width: 1679px) {
-  html[data-page="home"] body > header, html[data-page="home"] body > [data-site-banner] { zoom: 1.1806; }
+  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.1806; }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
-  html[data-page="home"] body > header, html[data-page="home"] body > [data-site-banner] { zoom: 1.5625; }
+  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.5625; }
 }
 @media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) {
-  html[data-page="home"] body > header, html[data-page="home"] body > [data-site-banner] { zoom: 1.3281; }
+  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.3281; }
 }
 
 /* The header bar is white, the same as the job record card, so it stands a step apart from the off-white page.
