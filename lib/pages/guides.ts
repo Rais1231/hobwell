@@ -5,7 +5,7 @@ import { publishedGuides } from '@/lib/cms'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
-import { cardHead, label, ui } from '@/lib/pages/ui'
+import { cardHead, homeScale, label, spread, ui } from '@/lib/pages/ui'
 import { shareImage } from '@/lib/share-cards'
 
 // /guides/<slug>: cost guides and homeowner checklists, written in the CMS (.v0-cms/guides). Each one carries a quote
@@ -20,6 +20,7 @@ const KIND_LABEL = { 'cost-guide': 'Cost guide', checklist: 'Checklist' } as con
 // The CMS renders Markdown to plain HTML; these styles give it the site's type scale and rhythm.
 const PROSE_CSS = `
   .hb-prose { color: #263E34; font-size: 16px; line-height: 1.7; }
+  html[data-scale="home"] .hb-prose { font-size: 18px; }
   .hb-prose > * + * { margin-top: 1em; }
   .hb-prose h2 { margin-top: 2.2em; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 1.6rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #263E34; }
   .hb-prose h3 { margin-top: 1.8em; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; color: #263E34; }
@@ -160,6 +161,20 @@ function related(guide: Guide, all: Guide[]) {
       </nav>`
 }
 
+// Each guide opens with the photo for its kind of job (shared with the trade pages), else the guides photo.
+const GUIDE_PHOTOS: Record<string, [src: string, alt: string]> = {
+  Plumbing: ['/hobwell/img/trade-plumbers.webp', 'A Belfast sink with a brass mixer tap, the oak cabinet below open to show tidy copper pipework'],
+  Heating: ['/hobwell/img/trade-heating-engineers.webp', 'A white combi boiler on a sage green wall above neatly clipped copper pipes'],
+  'Air conditioning / HVAC': ['/hobwell/img/trade-heating-engineers.webp', 'A white combi boiler on a sage green wall above neatly clipped copper pipes'],
+  Electrical: ['/hobwell/img/trade-electricians.webp', 'A brass light switch and new double socket on a sage green hallway wall, under a warm pendant light'],
+  Handyman: ['/hobwell/img/trade-handymen.webp', 'New oak floating shelves with books and ceramics, beside a rehung panel door and a canvas tool roll'],
+  Gardening: ['/hobwell/img/trade-gardeners.webp', 'A new timber fence, freshly edged lawn and a gravel border with lavender in morning light'],
+  'Tree removal': ['/hobwell/img/trade-gardeners.webp', 'A new timber fence, freshly edged lawn and a gravel border with lavender in morning light'],
+  'Roof & driveway cleaning': ['/hobwell/img/trade-gardeners.webp', 'A new timber fence, freshly edged lawn and a gravel border with lavender in morning light'],
+  'Roofing & driveways': ['/hobwell/img/trade-gardeners.webp', 'A new timber fence, freshly edged lawn and a gravel border with lavender in morning light'],
+}
+const GUIDES_PHOTO: [string, string] = ['/hobwell/img/guides.webp', 'A tidy workbench with a canvas tool roll, a spirit level and copper pipe against a sage green wall']
+
 export async function guidePage(slug: string, origin: string) {
   const all = await publishedGuides()
   const guide = all.find(g => g.slug === slug)
@@ -173,18 +188,18 @@ export async function guidePage(slug: string, origin: string) {
   const body = `
       <style>${PROSE_CSS}</style>
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }, { name: d.title }])}
-      <article class="grid pb-6 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-x-20 lg:pt-8">
+      <article class="grid pb-6 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:gap-x-20 lg:pt-8">
         <div class="min-w-0 max-w-2xl lg:col-start-1">
           ${label(`${KIND_LABEL[d.kind]} · Updated ${formatDate(d.reviewed)}`)}
-          <h1 class="mt-6 ${ui.h1Page}">${escapeHtml(d.title)}</h1>
+          <h1 class="mt-6 ${ui.h1}">${escapeHtml(d.title)}</h1>
           ${d.description ? `<p class="mt-6 ${ui.lead}">${escapeHtml(d.description)}</p>` : ''}
           ${short ? `<div class="mt-8 rounded-[22px] border-l-0 bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] ring-1 ring-[#EEF0E9]"><p class="${ui.mono}">The short answer</p><p id="short-answer" class="mt-3 text-pretty text-[17px] leading-relaxed text-[#263E34]">${escapeHtml(short.answer)}</p></div>` : ''}
           ${priceTable(guide)}
         </div>
         <!-- On wide screens the quote box sits beside the guide and stays in view while reading; on phones it follows the short answer. -->
-        <aside id="guide-aside" aria-label="Get quotes" class="min-w-0 max-w-2xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-10">
+        <aside id="guide-aside" aria-label="Get quotes" class="mt-10 min-w-0 max-w-2xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-10">
           <div class="lg:sticky lg:top-6">
-            ${quoteBox(guide)}
+            ${spread({ src: (GUIDE_PHOTOS[d.service ?? ''] ?? GUIDES_PHOTO)[0], alt: (GUIDE_PHOTOS[d.service ?? ''] ?? GUIDES_PHOTO)[1], tag: d.kind === 'cost-guide' ? 'Know the fair price.' : 'Know before you book.', badge: KIND_LABEL[d.kind], caption: 'Plain English. A practical next step.', captionRight: `Updated ${formatDate(d.reviewed)}`, card: quoteBox(guide).replace(`class="mt-8 ${ui.tint} p-6 sm:p-7"`, `class="${ui.card} p-6 sm:p-7"`) })}
             ${regsCallout(guide)}
           </div>
         </aside>
@@ -195,7 +210,7 @@ export async function guidePage(slug: string, origin: string) {
       </article>
       ${related(guide, all)}`
 
-  return renderPage(
+  return homeScale(renderPage(
     template,
     {
       title: `${d.title} — Hobwell`,
@@ -219,7 +234,7 @@ export async function guidePage(slug: string, origin: string) {
       ],
     },
     body,
-  )
+  ))
 }
 
 // Cost guides are grouped by the kind of job, so a reader scans a few short lists instead of one long one. Groups
@@ -284,7 +299,7 @@ export async function guideListHtml() {
               ${label('Cost guides')}
               <h2 id="cost-guides-title" class="mt-4 ${ui.h2}">UK cost guides${year ? ` ${year}` : ''}</h2>
               <p class="mt-3 ${ui.body}">What common jobs typically cost${year ? ` in ${year}` : ''}. Open one for what a fair quote includes, and quotes from checked local professionals.</p>
-              ${latestReview ? `<p class="mt-2 inline-flex items-center gap-1.5 text-sm text-[#6F7C53]"><i data-lucide="calendar-check" class="shrink-0" style="width:15px;height:15px" aria-hidden="true"></i>Prices checked ${escapeHtml(formatDate(latestReview))}</p>` : ''}
+              ${latestReview ? `<p class="mt-2 inline-flex items-center gap-1.5 text-sm text-[#5E6A45]"><i data-lucide="calendar-check" class="shrink-0" style="width:15px;height:15px" aria-hidden="true"></i>Prices checked ${escapeHtml(formatDate(latestReview))}</p>` : ''}
             </div>
             <div class="w-full lg:max-w-sm">
               <label for="cost-search" class="sr-only">Search the cost guides</label>

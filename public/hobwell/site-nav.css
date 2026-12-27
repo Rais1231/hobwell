@@ -2,18 +2,23 @@
    bounce or a slow load) is the site's off-white, never bare white. */
 html { background-color: #FAF9F6; }
 
-/* Moving between pages feels like one app: the browser swaps pages without a blank flash. The old page stays solid
-   while the new one fades in on top of it, so there's never a see-through moment that lets the canvas show through.
-   The header is identical on both pages, so it appears to stay still while the content changes. Browsers without
-   cross-document view transitions simply navigate as before. */
+/* Moving between pages turns a page, like a brochure: the green banner and the header hold perfectly still (their
+   own layers, set further down), while the content beneath slides a little and fades, the old page out to
+   the left and the new one in from the right. Going back (the browser's back button) turns the other way; the
+   direction is set by a tiny script in each page's <head>, before the new page first appears. Browsers without
+   cross-document view transitions simply navigate as before, and reduced motion gets an instant change. */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: hb-page-in 140ms ease-out both; }
-/* Browsers blend the two page snapshots with plus-lighter, which adds their colours. That suits a cross-fade, where
-   the opacities sum to 1, but here the old page stays fully visible under the new one fading in, so for a moment the
-   off-white adds up to pure white: that was the white flash. Normal blending lays the new page over the old instead. */
+/* Browsers blend the two snapshots with plus-lighter, which adds their colours and can flash white where two
+   off-white pages overlap. Normal blending lays one page over the other instead. */
 ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
-@keyframes hb-page-in { from { opacity: 0; } }
+::view-transition-old(root) { animation: hb-turn-out 240ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: hb-turn-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) 40ms both; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: hb-turn-out-back; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: hb-turn-in-back; }
+@keyframes hb-turn-out { to { opacity: 0; transform: translateX(-28px); } }
+@keyframes hb-turn-in { from { opacity: 0; transform: translateX(40px); } }
+@keyframes hb-turn-out-back { to { opacity: 0; transform: translateX(28px); } }
+@keyframes hb-turn-in-back { from { opacity: 0; transform: translateX(-40px); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
@@ -337,3 +342,19 @@ main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"
   font-size: 11px;
   letter-spacing: 0.18em;
 }
+
+/* "Next page" (site-nav.js): the foot of every page turns to the next one, like a brochure. A big, quiet link on a
+   hairline rather than another box: label, statement heading, one line, and a round arrow that nudges on hover. */
+.hb-next { margin: 1.5rem 0 4.5rem; border-top: 1px solid #DDE2D5; }
+.hb-next-link { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.75rem 0 0.5rem; color: #263E34; text-decoration: none; border-radius: 1rem; outline: none; }
+.hb-next-link:focus-visible { box-shadow: 0 0 0 2px #FAF9F6, 0 0 0 4px #929E73; }
+.hb-next-text { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.hb-next-label { display: flex; align-items: center; gap: 0.625rem; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #4E5B4C; }
+.hb-next-label > span { width: 6px; height: 6px; border-radius: 9999px; background: #929E73; }
+.hb-next-title { font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-weight: 500; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.18em; text-decoration-thickness: 2px; transition: text-decoration-color 200ms ease; }
+.hb-next-line { font-size: 15px; line-height: 1.6; color: #4E5B4C; max-width: 36rem; }
+.hb-next-arrow { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 9999px; background: #244B3D; color: #FFFFFF; transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 200ms ease; }
+.hb-next-link:hover .hb-next-title, .hb-next-link:focus-visible .hb-next-title { text-decoration-color: #929E73; }
+.hb-next-link:hover .hb-next-arrow, .hb-next-link:focus-visible .hb-next-arrow { transform: translateX(6px); background: #1B3B30; }
+@media (max-width: 639px) { .hb-next-arrow { width: 3rem; height: 3rem; } .hb-next-link { gap: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .hb-next-arrow, .hb-next-title { transition: none; } }

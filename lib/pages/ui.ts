@@ -48,6 +48,32 @@ export function block(o: { id: string; label: string; title: string; purpose: st
       </section>`
 }
 
+/**
+ * The opening spread: a photo card with a dark tag, a place tag and a green caption strip, overlapped by a white card,
+ * the same composition as the homepage's photo and job record. Each page brings its own photo and card, so every
+ * page opens the same way yet looks its own. `card` is HTML; the rest is plain text.
+ */
+export function spread(o: { src: string; alt: string; tag: string; badge?: string; caption: string; captionRight?: string; card: string }) {
+  return `
+        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
+          <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
+            <div class="relative">
+              <img src="${escapeHtml(o.src)}" alt="${escapeHtml(o.alt)}" width="1200" height="900" class="aspect-[16/10] w-full object-cover" fetchpriority="high" decoding="async">
+              <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">${escapeHtml(o.tag)}</span>
+              ${o.badge ? `<span class="absolute bottom-4 right-4 rounded-full bg-[#FAF9F6]/90 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">${escapeHtml(o.badge)}</span>` : ''}
+            </div>
+            <figcaption class="flex items-center justify-between gap-4 px-6 pb-14 pt-3 text-sm text-[#E7ECE2]">
+              <span>${escapeHtml(o.caption)}</span>
+              ${o.captionRight ? `<span class="tabular-nums">${escapeHtml(o.captionRight)}</span>` : ''}
+            </figcaption>
+          </figure>
+          <div class="relative z-10 -mt-10 ml-5 sm:ml-10">${o.card}</div>
+        </div>`
+}
+
+/** Shows a server-built page at the homepage's scale on laptops and desktops (site-nav.css, data-scale="home"). */
+export const homeScale = (html: string) => html.replace('<html lang="en"', '<html lang="en" data-scale="home"')
+
 /** "On this page": every section at a glance, right under the intro, so a reader knows what's coming. */
 export function onThisPage(items: [id: string, name: string][]) {
   if (items.length < 2) return ''
