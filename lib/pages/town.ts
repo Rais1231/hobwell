@@ -942,16 +942,32 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: trade.plural }])}
-      <section class="border-b border-[#DDE2D5] pb-10 pt-2">
-        <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>Across the UK</p>
-        <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">Checked ${escapeHtml(trade.plural.toLowerCase())} near you</h1>
-        <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(trade.intro)} Describe the job and add your postcode. Hobwell sends it to up to three checked ${escapeHtml(trade.plural.toLowerCase())} who cover it, wherever you are.</p>
-        ${briefForm({ postcode: 'HP13', area: '' }, tradeBrief(trade))}
-        ${commonJobs}
+      <section class="grid gap-12 border-b border-[#DDE2D5] pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-16">
+        <div class="min-w-0">
+          <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>Across the UK</p>
+          <h1 class="mt-6 max-w-2xl ${ui.h1}">Checked ${escapeHtml(trade.plural.toLowerCase())} near you</h1>
+          <p class="mt-6 max-w-xl ${ui.lead}">${escapeHtml(trade.intro)} Describe the job and add your postcode. Hobwell sends it to up to three checked ${escapeHtml(trade.plural.toLowerCase())} who cover it, wherever you are.</p>
+          ${briefForm({ postcode: 'HP13', area: '' }, tradeBrief(trade))}
+          ${commonJobs}
+        </div>
+        ${spread({
+          src: `/hobwell/img/trade-${trade.slug}.webp`,
+          alt: TRADE_PHOTO_ALT[trade.slug] ?? '',
+          tag: 'Checked before they quote.',
+          badge: 'Across the UK',
+          caption: `${trade.plural}, close to home.`,
+          captionRight: `${LOCATIONS.length} areas`,
+          card: `<article class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:px-7 sm:py-6">
+            ${cardHead('What we check first', 'Before any brief')}
+            <h2 class="mt-4 font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Every ${escapeHtml(trade.singular)}</h2>
+            <ul class="mt-3">${[CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])].map(l => `<li class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0"><span class="text-[15px] leading-snug text-[#263E34]">${escapeHtml(l)}</span>${icon('check', 18, 'text-[#6F7C53]')}</li>`).join('')}</ul>
+          </article>`,
+        })}
       </section>
 
-      <section aria-labelledby="regions-title" class="py-10">
-        <h2 id="regions-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">By county and town</h2>
+      <section aria-labelledby="regions-title" class="pt-16 lg:pt-20">
+        ${label('Where we work', 'mb-4')}
+        <h2 id="regions-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Find ${escapeHtml(trade.plural.toLowerCase())} by county and town.</h2>
         <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">${countyBlocks}</ul>
       </section>
 
@@ -962,7 +978,7 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
       ${stepsSection()}
       ${tradeJoinBox(null, trade)}`
 
-  return renderPage(
+  return homeScale(renderPage(
     template,
     {
       title: `${trade.plural} near you: checked local quotes — Hobwell`,
@@ -972,6 +988,6 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
       jsonLd: [breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: trade.plural, path }])],
     },
     body,
-  )
+  ))
 }
 
