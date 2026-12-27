@@ -170,8 +170,9 @@ async function checkQuotePrice(args: Json): Promise<ToolResult> {
   const c = await checkFromParams(params)
   if (!c) return err('Give the quoted price in pounds, between £1 and £100,000.')
   const link = `${ISSUER}/quote-check?${params}`
-  const data = { job: c.job.name, price: c.price, typicalRange: { low: c.low, high: c.high, currency: 'GBP' }, verdict: c.verdict, detail: c.detail, gap: c.gap, questionsToAsk: c.questions, adjustments: { london: c.london, urgent: c.urgent }, source: c.job.source, result: link }
-  return ok(`${c.headline}. Typical UK range £${c.low}–£${c.high}. ${c.detail} Shareable result: ${link}`, data)
+  const costGuide = `${ISSUER}/cost/${c.job.slug}`
+  const data = { job: c.job.name, price: c.price, typicalRange: { low: c.low, high: c.high, currency: 'GBP' }, verdict: c.verdict, detail: c.detail, gap: c.gap, questionsToAsk: c.questions, adjustments: { london: c.london, urgent: c.urgent }, source: c.job.source, result: link, costGuide }
+  return ok(`${c.headline}. Typical UK range £${c.low}–£${c.high}. ${c.detail} Shareable result: ${link} What's included, paperwork to expect and what pushes the price up: ${costGuide}`, data)
 }
 
 async function findCheckedTrades(args: Json): Promise<ToolResult> {
