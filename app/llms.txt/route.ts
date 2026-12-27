@@ -94,6 +94,7 @@ ${tradeLines.join('\n')}
 
 - [Join Hobwell](${o}/join): Win local work with no lead fees, free quote links and invoices, and a public record of jobs done as quoted.
 - [No lead fees](${o}/no-lead-fees): How the fixed match fee works.
+- [Checkatrade alternative](${o}/checkatrade-alternative), [Bark alternative](${o}/bark-alternative), [MyBuilder alternative](${o}/mybuilder-alternative): How Hobwell's fee compares for tradespeople, with each company's charging model as published on its own site.
 
 ## Optional
 
