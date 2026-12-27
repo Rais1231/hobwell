@@ -1,0 +1,35 @@
+import 'server-only'
+import { escapeHtml } from '@/lib/page-template'
+
+// The homepage's design language as small building blocks, so server-built pages (costs, guides, towns) match it
+// exactly: a monospace label with a sage dot, large medium-weight Manrope headings, soft white cards with a deep
+// shadow, and dark green buttons with rounded corners.
+
+export const ui = {
+  h1: "font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]",
+  // For pages whose titles run long (a job, a guide): a step smaller, so a title stays at two or three lines.
+  h1Page: "font-['Manrope'] text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.6rem] lg:text-[2.85rem]",
+  h2: "font-['Manrope'] text-2xl font-medium leading-[1.12] tracking-[-0.02em] text-balance text-[#263E34] sm:text-[2rem]",
+  h3: "font-['Manrope'] text-lg font-medium leading-snug tracking-[-0.01em] text-[#263E34]",
+  lead: 'text-lg leading-relaxed text-[#4E5B4C] text-pretty',
+  body: 'text-[15px] leading-relaxed text-[#4E5B4C]',
+  card: 'rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)]',
+  tint: 'rounded-[28px] bg-[#F0F3E9]',
+  button: 'inline-flex h-11 items-center gap-2 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2',
+  quiet: 'inline-flex h-11 items-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 text-[15px] text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]',
+  link: 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]',
+  // A list of link rows in a card: the item carries the dividing line, the link fills the row. No underline at rest
+  // (the row reads as a link, with its price or arrow), a clear one on hover and keyboard focus.
+  rowItem: 'border-t border-[#EEF0E9] first:border-t-0',
+  row: 'group flex items-baseline justify-between gap-4 rounded-lg py-3 text-[15px] text-[#263E34] outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]',
+  rowLink: 'decoration-[#929E73] underline-offset-4 group-hover:underline group-focus-visible:underline',
+  mono: 'font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]',
+}
+
+/** The section label: small spaced-out capitals with a sage dot, like the homepage's "AN EXAMPLE JOB RECORD". */
+export const label = (text: string, extra = '') =>
+  `<p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C] ${extra}"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(text)}</p>`
+
+/** A card's header strip: two monospace labels either side of a light rule, like the record card's "AN EXAMPLE JOB RECORD · JUNE 2026". */
+export const cardHead = (left: string, right = '') =>
+  `<div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 ${ui.mono}"><span>${escapeHtml(left)}</span>${right ? `<span class="tabular-nums">${escapeHtml(right)}</span>` : ''}</div>`
