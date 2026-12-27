@@ -1,6 +1,6 @@
 import 'server-only'
 import { and, asc, eq, isNotNull, sql } from 'drizzle-orm'
-import { getProfile } from '@/lib/check/companies-house'
+import { getFreshProfile } from '@/lib/check/companies-house'
 import { standingFrom, type Standing } from '@/lib/check/standing'
 import { db } from '@/lib/db'
 import { tradeAccount, user } from '@/lib/db/schema'
@@ -23,7 +23,7 @@ export { standingFrom, type Standing }
 
 /** Reads one company from the register. Null when Companies House couldn't be reached, so nothing changes. */
 async function readStanding(number: string): Promise<Standing | null> {
-  const result = await getProfile(number)
+  const result = await getFreshProfile(number)
   if (result.ok) return standingFrom(result.data)
   return result.reason === 'not-found' ? standingFrom(null) : null
 }

@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=bc114ffa">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=397853c7">
     <style>[hidden] { display: none !important; }</style>
-    <script src="/hobwell/vendor/lucide.min.js?v=42f72ff8"></script>
+    <script src="/hobwell/vendor/lucide.min.js?v=946573d9"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=5efa2add"></script>
@@ -320,6 +320,10 @@
               <a id="ask-jump" href="#ask-section" hidden="" class="inline-flex items-center gap-2 rounded-full border border-[#244B3D] px-4 py-2.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">
                 <i data-lucide="send" class="h-4 w-4"></i>
                 Ask them to get checked
+              </a>
+              <a id="verify-live" href="#" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
+                <i data-lucide="file-check-2" class="h-4 w-4"></i>
+                Signed check before you pay
               </a>
               <button type="button" id="share-check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
                 <i data-lucide="share-2" class="h-4 w-4"></i>
@@ -820,6 +824,7 @@
           }
           // "Share this check": the phone's share sheet, or copy the link. The link's preview is the company's card.
           const shareUrl = `${location.origin}/check/${encodeURIComponent(r.number)}`;
+          $('verify-live').href = `/verify/${encodeURIComponent(r.number)}`;
           $('share-check').onclick = async () => {
             const payload = { title: `${name}: company check`, text: `Worth a look before we pay a deposit: ${name} on Hobwell`, url: shareUrl };
             try {

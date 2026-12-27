@@ -55,13 +55,13 @@ const apiKey = () => process.env.COMPANIES_HOUSE_API_KEY?.replace(/\s+/g, '') ??
 
 export const chReady = () => Boolean(apiKey())
 
-async function ch<T>(path: string): Promise<ChResult<T>> {
+async function ch<T>(path: string, revalidate = DAY): Promise<ChResult<T>> {
   const key = apiKey()
   if (!key) return { ok: false, reason: 'not-configured' }
   try {
     const res = await fetch(`${BASE}${path}`, {
       headers: { Authorization: `Basic ${Buffer.from(`${key}:`).toString('base64')}` },
-      next: { revalidate: DAY },
+      next: { revalidate },
     })
     if (res.status === 400 || res.status === 401) {
       console.error('Companies House rejected COMPANIES_HOUSE_API_KEY — it should be a REST API key (a 36-character code like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).')
@@ -104,6 +104,8 @@ export async function advancedSearch(params: Record<string, string>) {
 }
 
 export const getProfile = (n: string) => ch<CompanyProfile>(`/company/${n}`)
+/** At most an hour old, for anything that promises a live status (company watch, signed verifications). */
+export const getFreshProfile = (n: string) => ch<CompanyProfile>(`/company/${n}`, 3600)
 
 export async function getOfficers(n: string) {
   const r = await ch<{ items?: Officer[] }>(`/company/${n}/officers?items_per_page=100`)
