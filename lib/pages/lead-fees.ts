@@ -7,8 +7,8 @@ import { shareImage } from '@/lib/share-cards'
 
 // /no-lead-fees: for tradespeople comparing Hobwell with paying for leads or a monthly listing.
 // Every Hobwell fact here must match the business page and lib/matching.ts (3 professionals per brief, fee charged
-// when a customer chooses, full refund if they don't reply within 7 days). Other sites are described by model only,
-// never by name, and only in terms that hold for the model itself.
+// when a customer chooses, full refund if they don't reply within 7 days). Other sites are described by model only
+// here, in terms that hold for the model itself. Named comparisons live in lib/pages/alternatives.ts, with its rules.
 
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
 const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
