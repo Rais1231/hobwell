@@ -10,6 +10,7 @@ import { INDEX_MIN_LISTED, LOCATIONS, REGION_PRICE_NOTE, coverageLine, covers, i
 import { localGuideFor, type LocalGuide } from '@/lib/local-guides'
 import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services'
 import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
+import { jobSlug } from '@/lib/quote-check'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { planningSummary, type PlanningSummary } from '@/lib/planning'
@@ -671,7 +672,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
   const parent = location.parent ? locationBySlug(location.parent) : undefined
   const tradeName = trade.plural.toLowerCase()
   const prices = pricesFor(trade.group)
-  const priceRows = prices.map(p => `<tr class="border-b border-[#DDE2D5]"><td class="py-3 pr-4">${escapeHtml(p.job)}</td><td class="whitespace-nowrap py-3 text-right tabular-nums">£${p.low}–£${p.high}</td></tr>`).join('')
+  const priceRows = prices.map(p => `<tr class="border-b border-[#DDE2D5]"><td class="py-3 pr-4"><a href="/cost/${jobSlug(p.job)}" class="text-[#263E34] underline decoration-[#DDE2D5] underline-offset-4 transition hover:decoration-[#929E73]">${escapeHtml(p.job)}</a></td><td class="whitespace-nowrap py-3 text-right tabular-nums">£${p.low}–£${p.high}</td></tr>`).join('')
   const checkItems = [CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])]
     .map(label => `<li class="flex items-start gap-2.5 py-2">${icon('check', 16, 'mt-0.5 text-[#244B3D]')}<span class="text-[15px] text-[#263E34]">${escapeHtml(label)}</span></li>`)
     .join('')

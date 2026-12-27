@@ -15,13 +15,16 @@ import { openTrades } from '@/lib/open-standard'
 /** `source` is the cost guide a bigger job's range comes from, shown with the result. */
 export type QuoteJob = { name: string; slug: string; low: number; high: number; trade: string; source: string | null }
 
+/** A job's address part, as in /cost/<slug> and ?job=<slug>. */
+export const jobSlug = (name: string) => name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 let jobs: Promise<QuoteJob[]> | null = null
 export function quoteJobs() {
   jobs ??= readFile(path.join(process.cwd(), 'public/hobwell/quote-jobs.js'), 'utf8')
     .then(text =>
       [...text.matchAll(/\['([^']+)',\s*(\d+),\s*(\d+),\s*'([a-z]+)'(?:,\s*'(https:\/\/[^']+)')?\]/g)].map(m => ({
         name: m[1],
-        slug: m[1].toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        slug: jobSlug(m[1]),
         low: Number(m[2]),
         high: Number(m[3]),
         trade: m[4],

@@ -3,6 +3,7 @@ import { publishedGuides } from '@/lib/cms'
 import { MATCH_FEE_BANDS } from '@/lib/match-fees'
 import { pricesReady } from '@/lib/research/prices'
 import { oneIn, pct, survivalReport } from '@/lib/research/survival'
+import { jobSlug } from '@/lib/quote-check'
 import { PRICE_GUIDE, TOWN_TRADES, TOWNS } from '@/lib/towns'
 
 // /llms.txt (llmstxt.org): a plain summary of what Hobwell is and where its useful pages are, for AI assistants and
@@ -30,7 +31,7 @@ export async function GET(req: Request) {
     const range = rows.length ? ` Typical UK prices: ${rows.map(r => `${r.item} ${pounds(r.low)}–${pounds(r.high)}`).join('; ')}.` : ''
     return `- [${g.data.title}](${o}/guides/${g.slug}): ${g.data.description ?? ''}${range}`
   })
-  const priceLines = PRICE_GUIDE.map(p => `- ${p.job}: ${pounds(p.low)}–${pounds(p.high)} (single visit, standard parts)`)
+  const priceLines = PRICE_GUIDE.map(p => `- [${p.job}](${o}/cost/${jobSlug(p.job)}): ${pounds(p.low)}–${pounds(p.high)} (single visit, standard parts)`)
   const tradeLines = TOWN_TRADES.map(t => `- [${t.plural}](${o}/${t.slug}): ${t.intro} Pages for each town and county, e.g. [${t.plural} in ${TOWNS[0].name}](${o}/${t.slug}/${TOWNS[0].slug}).`)
 
   const body = `# Hobwell

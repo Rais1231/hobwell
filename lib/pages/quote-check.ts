@@ -54,6 +54,7 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
             <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>
             <p class="mt-3 text-lg tabular-nums">Typical UK range ${money(c.low)}–${money(c.high)}${c.gap ? ` · ${escapeHtml(c.gap)}` : ''}</p>
+            <p class="mt-2 text-sm"><a href="/cost/${encodeURIComponent(c.job.slug)}" class="underline underline-offset-4">What’s included, what pushes the price up and the paperwork to expect</a></p>
             ${real && !c.london && !c.urgent ? `<p class="mt-2 text-[15px] tabular-nums opacity-90">Real quotes added on Hobwell: most between ${money(real.middleLow)} and ${money(real.middleHigh)}, from ${real.people} homeowners this year.</p>` : ''}
             ${c.company ? `<p class="mt-3 flex items-start gap-2 text-[15px]">${icon(c.company.active ? 'building-2' : 'triangle-alert', 16, 'mt-1')}<span>Company: ${escapeHtml(c.company.label)}</span></p>` : ''}
             <p class="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">${escapeHtml(c.detail)}</p>

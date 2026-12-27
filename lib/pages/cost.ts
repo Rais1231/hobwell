@@ -1,4 +1,5 @@
 import 'server-only'
+import { COST_DETAILS } from '@/lib/cost-details'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
 import { realPricesFor } from '@/lib/price-index'
@@ -30,7 +31,6 @@ const TRADES: Record<string, { label: string; service: string; local: string | n
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
 const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
 const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
-const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 
 export async function costJob(slug: string) {
   return (await quoteJobs()).find(j => j.slug === slug) ?? null
@@ -91,6 +91,7 @@ export async function costPage(origin: string, job: QuoteJob) {
     checkFromParams(new URLSearchParams({ job: job.slug, price: String(Math.round((job.low + job.high) / 2)) })),
   ])
   const trade = TRADES[job.trade] ?? { label: 'tradesperson', service: '', local: null }
+  const detail = COST_DETAILS[job.slug] ?? null
   const path = `/cost/${job.slug}`
   const name = job.name
   const starter = starters.find(s => s.job === name)
@@ -101,8 +102,11 @@ export async function costPage(origin: string, job: QuoteJob) {
   const range = `${gbp(job.low)} to ${gbp(job.high)}`
 
   const faqs: [string, string][] = [
-    [`How much does ${lower(name)} cost in the UK?`, `Typically ${range}, including VAT, for a normal daytime visit outside London.${real ? ` People who checked a real quote on Hobwell in the last year paid ${gbp(real.middleLow)} to ${gbp(real.middleHigh)} (the middle half of ${real.people} prices).` : ''}`],
+    [`${name}: how much does it cost in the UK?`, `Typically ${range}, including VAT, for a normal daytime visit outside London.${real ? ` People who checked a real quote on Hobwell in the last year paid ${gbp(real.middleLow)} to ${gbp(real.middleHigh)} (the middle half of ${real.people} prices).` : ''}`],
     ['Does it cost more in London or in an emergency?', `Yes. In London expect up to about ${Math.round((LONDON - 1) * 100)}% more (${gbp(job.low * LONDON)} to ${gbp(job.high * LONDON)}). Emergency or out-of-hours work usually costs about ${Math.round((URGENT - 1) * 100)}% more again.`],
+    ...(detail ? ([[`What’s included in the price?`, `${detail.included} ${detail.time}`]] as [string, string][]) : []),
+    ...(detail?.paperwork ? ([[`What certificate or paperwork should I get?`, detail.paperwork]] as [string, string][]) : []),
+    ...(detail ? ([[`Can I do it myself?`, detail.diy]] as [string, string][]) : []),
     ['What should I ask before agreeing a price?', questions.slice(0, 4).join(' ') || 'Ask what’s included, how long the work is guaranteed for, and when payment is due.'],
     [`How do I find a ${trade.label} I can trust?`, `Check the company on Companies House, ask to see their insurance and any trade registration, and compare at least two written quotes. On Hobwell, up to three ${trade.label}s whose ID and insurance have been checked quote on the same written brief.`],
   ]
@@ -130,6 +134,31 @@ export async function costPage(origin: string, job: QuoteJob) {
         </div>
         <div class="lg:flex-1">${slider(job)}</div>
       </section>
+
+      ${
+        detail
+          ? `<section aria-labelledby="included-title" class="grid gap-10 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
+        <div class="flex flex-col gap-8">
+          <div>
+            <h2 id="included-title" class="text-2xl font-normal tracking-tight">What’s usually included</h2>
+            <p class="mt-3 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(detail.included)}</p>
+            <p class="mt-3 flex items-start gap-2 text-[15px] leading-relaxed text-[#4E5B4C]">${icon('clock', 16, 'mt-1 text-[#929E73]')}<span>${escapeHtml(detail.time)}</span></p>
+          </div>
+          ${detail.paperwork ? `<div class="rounded-2xl bg-[#F0F3E9] p-5"><h2 class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('file-check-2', 18, 'text-[#244B3D]')}Paperwork and the rules</h2><p class="mt-2 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(detail.paperwork)}</p></div>` : ''}
+        </div>
+        <div class="flex flex-col gap-8">
+          <div>
+            <h2 class="text-2xl font-normal tracking-tight">What pushes the price up</h2>
+            <ul class="mt-4 flex flex-col">${detail.drivers.map(d => `<li class="flex items-start gap-2 border-t border-[#DDE2D5] py-3 text-[15px] leading-relaxed text-[#263E34]">${icon('trending-up', 16, 'mt-1 text-[#929E73]')}${escapeHtml(d)}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <h2 class="text-lg font-normal tracking-tight">Can you do it yourself?</h2>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(detail.diy)}</p>
+          </div>
+        </div>
+      </section>`
+          : ''
+      }
 
       <section aria-labelledby="ask-title" class="grid gap-10 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
         <div>
@@ -170,7 +199,7 @@ export async function costPage(origin: string, job: QuoteJob) {
     template,
     {
       title: `${name} cost UK: typically ${range} — Hobwell`,
-      description: `How much does ${lower(name)} cost? Typically ${range} in the UK including VAT, more in London or an emergency. Check your quote and see what to ask before you agree.`,
+      description: `${name}: typically ${range} in the UK including VAT, more in London or an emergency. What’s included, the paperwork to expect, and a free check of your quote.`,
       url: `${origin}${path}`,
       jsonLd: [
         breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: 'Job costs', path: '/cost' }, { name, path }]),
