@@ -30,8 +30,8 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=f37dcb92">
-    <link rel="stylesheet" href="/hobwell/site-nav.css?v=94b1ae6c">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=5d6d6972">
+    <link rel="stylesheet" href="/hobwell/site-nav.css?v=285baefb">
     <style>
       .hb-docket {
         background: #fffefb;
@@ -208,36 +208,36 @@
           } catch {}
         })();
       </script>
-      <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-12 lg:pb-24 lg:pt-16">
+      <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20 lg:px-12 lg:py-8" data-hero>
         <div class="flex min-w-0 flex-col items-start">
           <!-- Two journeys, chosen up front. /#for-trades opens the tradesperson side. -->
-          <div role="tablist" aria-label="Choose what brings you here" class="mb-7 grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-1 sm:grid-cols-[1.25fr_1fr_1fr]">
-            <button type="button" role="tab" id="tab-home" aria-controls="path-home" aria-selected="true" data-path="home" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4">
+          <div role="tablist" aria-label="Choose what brings you here" class="mb-8 grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-1 sm:grid-cols-[1.25fr_1fr_1fr] lg:mb-8 lg:max-w-lg lg:rounded-full">
+            <button type="button" role="tab" id="tab-home" aria-controls="path-home" aria-selected="true" data-path="home" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
               <span class="text-[15px] leading-snug sm:whitespace-nowrap">I need a tradesperson</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block">Post a job for free</span>
+              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Post a job for free</span>
             </button>
-            <button type="button" role="tab" id="tab-trade" aria-controls="path-trade" aria-selected="false" tabindex="-1" data-path="trade" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4">
+            <button type="button" role="tab" id="tab-trade" aria-controls="path-trade" aria-selected="false" tabindex="-1" data-path="trade" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
               <span class="text-[15px] leading-snug sm:whitespace-nowrap">I’m a tradesperson</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block">Win work, no lead fees</span>
+              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Win work, no lead fees</span>
             </button>
-            <button type="button" role="tab" id="tab-check" aria-controls="path-check" aria-selected="false" tabindex="-1" data-path="check" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4">
+            <button type="button" role="tab" id="tab-check" aria-controls="path-check" aria-selected="false" tabindex="-1" data-path="check" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
               <span class="text-[15px] leading-snug sm:whitespace-nowrap">Check a builder</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block">Or a quote, free</span>
+              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Or a quote, free</span>
             </button>
           </div>
 
           <div id="path-home" role="tabpanel" aria-labelledby="tab-home" class="flex w-full flex-col items-start">
             <p class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#F0F3E9] px-3.5 py-1.5 text-[13px] text-[#244B3D]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>A little help making home feel right.</p>
-            <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-normal leading-[1.02] tracking-tight text-[#263E34] sm:text-6xl lg:text-[4.25rem]">
+            <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-normal leading-[1.02] tracking-tight text-[#263E34] sm:text-6xl lg:text-[4rem]">
               Get the job
               <br>
               done <span class="relative inline-block whitespace-nowrap text-[#6F7C53]">well<span aria-hidden="true" class="absolute -bottom-1.5 left-0 h-3 w-full -rotate-1 rounded-[50%] border-t-[5px] border-[#C9D2B8]"></span></span>.
             </h1>
-            <p class="mt-7 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">
               Small fixes. Big plans. A home that feels right. Start with what you know. We’ll help you turn it into a clear brief for a local tradesperson.
             </p>
 
-            <div class="mt-9 flex w-full max-w-lg items-center justify-between gap-4 text-[13px] text-[#4E5B4C]">
+            <div class="mt-9 flex w-full max-w-lg items-center justify-between gap-4 text-[13px] text-[#4E5B4C] lg:mt-8">
               <span>Your next step starts here</span>
               <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path stroke-linejoin="round" d="M12 7.5V12l2.5 2.5"/></g></svg>Takes a minute</span>
             </div>
@@ -262,13 +262,12 @@
               <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Flickering light</button>
               <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Shelves</button>
             </div>
-            <p class="mt-4 text-[13px] leading-relaxed text-[#4E5B4C]">Free to create, with no account needed. Preview before sharing. Nothing is posted or booked.</p>
-            <p class="mt-2 text-[13px] leading-relaxed text-[#4E5B4C]">
+            <p class="mt-3 max-w-lg text-[13px] leading-relaxed text-[#4E5B4C]">Free to create, with no account needed. Nothing is posted or booked.
               Someone at the door offering work?
               <a href="/check" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check a business in seconds <span aria-hidden="true">→</span></a>
             </p>
 
-            <div class="mt-8 flex w-full max-w-lg items-center gap-4 border-t border-[#DDE2D5] pt-6">
+            <div class="mt-6 flex w-full max-w-lg items-center gap-4 border-t border-[#DDE2D5] pt-5">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F3E9] text-[#6F7C53]">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.07227 8.3509C4.43827 4.598 8.00557 2.1001 11.9994 2.1001C15.9932 2.1001 19.5605 4.598 20.9265 8.3509"/><path d="M5.75026 17.1001C5.60026 15.1001 5.75026 13.1001 5.75026 11.6001C5.75026 8.1483 8.54846 5.3501 12.0003 5.3501C15.4521 5.3501 18.2503 8.1483 18.2503 11.6001C18.2503 13.1001 18.3003 14.1001 18.1003 15.1001"/><path d="M9.40035 20.6001C8.90035 17.6001 9.00035 14.1001 9.00035 11.6001C9.00035 9.9432 10.3435 8.6001 12.0004 8.6001C13.6573 8.6001 15.0004 9.9432 15.0004 11.6001C15.0004 14.1001 15.2004 16.6001 15.9004 19.1001"/><path d="M12 11.6001C12 15.1001 12.1 18.6001 12.9 21.9001"/><path d="M21.4008 14.1001C21.3008 15.6001 21.1008 16.7001 20.8008 17.9001"/><path d="M18.5996 18.4001C18.7996 19.1001 18.9996 19.7001 19.2996 20.3001"/><path d="M2.59961 14.1001C2.59961 15.1001 2.69961 16.1001 2.89961 17.1001"/></g></svg>
               </div>
@@ -352,27 +351,27 @@
           </div>
         </div>
 
-        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0">
+        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
           <figure data-docket-photo="" class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
-              <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[4/3] w-full object-cover" fetchpriority="high" decoding="async">
+              <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[16/10] w-full object-cover lg:aspect-[16/9]" fetchpriority="high" decoding="async">
               <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Beyond the before &amp; after.</span>
               <span class="absolute bottom-4 right-4 rounded-full bg-[#FAF9F6]/90 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">The finished space</span>
             </div>
-            <figcaption class="flex items-center justify-between px-6 pb-20 pt-4 text-sm text-[#E7ECE2]">
+            <figcaption class="flex items-center justify-between px-6 pb-14 pt-3 text-sm text-[#E7ECE2]">
               <span>A home, put right.</span>
               <span class="tabular-nums">14 Jun</span>
             </figcaption>
           </figure>
 
-          <article data-docket="" aria-labelledby="docket-title" class="relative z-10 -mt-16 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:p-8">
+          <article data-docket="" aria-labelledby="docket-title" class="relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:px-7 sm:py-6">
             <div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]">
               <span>An example job record</span>
               <span class="tabular-nums">June 2026</span>
             </div>
-            <div class="mt-5 flex items-start justify-between gap-4">
+            <div class="mt-4 flex items-start justify-between gap-4">
               <div class="min-w-0">
-                <h2 id="docket-title" class="font-['Manrope'] text-[28px] font-normal leading-tight tracking-tight text-[#263E34]">Oak &amp; Form</h2>
+                <h2 id="docket-title" class="font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Oak &amp; Form</h2>
                 <p class="mt-1 text-sm text-[#4E5B4C]">Home renovation · example business</p>
               </div>
               <div data-stamp="" class="shrink-0 rounded-xl bg-[#F0F3E9] px-4 py-2.5 text-center">
@@ -380,36 +379,36 @@
                 <span class="mt-0.5 block text-xs text-[#4E5B4C]">14 June</span>
               </div>
             </div>
-            <ol class="mt-4">
-              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+            <ol class="mt-3">
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
                 <span class="text-xs tabular-nums text-[#4E5B4C]">04 Jun</span>
                 <span class="text-[15px] leading-snug text-[#263E34]">The quote stayed the quote.</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
               </li>
-              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
                 <span class="text-xs tabular-nums text-[#4E5B4C]">08 Jun</span>
                 <span class="text-[15px] leading-snug text-[#263E34]">A delay, explained early.</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
               </li>
-              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
                 <span class="text-xs tabular-nums text-[#4E5B4C]">11 Jun</span>
                 <span class="text-[15px] leading-snug text-[#263E34]">A door started catching. Reported.</span>
                 <span class="h-3 w-3 justify-self-center rounded-full border-2 border-[#C99A58]" role="img" aria-label="Reported, awaiting a fix"></span>
               </li>
-              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-3.5 last:border-b-0">
+              <li class="grid grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
                 <span class="text-xs tabular-nums text-[#4E5B4C]">14 Jun</span>
                 <span class="text-[15px] leading-snug text-[#263E34]">Came back and adjusted it. No extra charge.</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Done" focusable="false" class="text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
               </li>
             </ol>
-            <button type="button" data-record="Oak &amp; Form" class="mt-6 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-4 text-left text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
+            <button type="button" data-record="Oak &amp; Form" class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
               See the story behind the work
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6m0 9V6H9"/></svg>
             </button>
           </article>
 
-          <p class="mt-7 text-center text-sm text-[#4E5B4C] sm:pl-10">Not perfect. <span class="text-[#263E34]">Accountable. That’s the difference.</span></p>
-          <p class="mt-3 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A7566] sm:pl-10"><span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span>The whole story stays visible<span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span></p>
+          <p class="mt-5 text-center text-sm text-[#4E5B4C] sm:pl-10">Not perfect. <span class="text-[#263E34]">Accountable. That’s the difference.</span></p>
+          <p class="mt-2 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A7566] sm:pl-10"><span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span>The whole story stays visible<span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span></p>
         </div>
       </section>
 
