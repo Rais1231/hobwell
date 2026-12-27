@@ -2,6 +2,7 @@ import 'server-only'
 import { COST_DETAILS } from '@/lib/cost-details'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
 import { breadcrumbLd, breadcrumbs } from '@/lib/pages/town'
+import { cardHead, label, ui } from '@/lib/pages/ui'
 import { realPricesFor } from '@/lib/price-index'
 import { checkFromParams, quoteJobs, type QuoteJob } from '@/lib/quote-check'
 import { standardBriefs } from '@/lib/standard-briefs'
@@ -29,8 +30,8 @@ const TRADES: Record<string, { label: string; service: string; local: string | n
 }
 
 const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" class="shrink-0 ${extra}" style="width:${size}px;height:${size}px"></i>`
-const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
 const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
+const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export async function costJob(slug: string) {
   return (await quoteJobs()).find(j => j.slug === slug) ?? null
@@ -41,22 +42,23 @@ function slider(job: QuoteJob) {
   const max = Math.ceil((job.high * URGENT * LONDON * 1.4) / 5) * 5
   const start = Math.round((job.low + job.high) / 2 / 5) * 5
   return `
-      <section aria-labelledby="slider-title" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
-        <h2 id="slider-title" class="text-lg font-normal tracking-tight">Where does your quote sit?</h2>
-        <form id="cost-check" action="/quote-check" method="get" class="mt-4 flex flex-col gap-4">
+      <section aria-labelledby="slider-title" class="${ui.card} p-6 sm:p-8">
+        ${cardHead('Check your quote', 'Free')}
+        <h2 id="slider-title" class="mt-5 ${ui.h3}">Where does your quote sit?</h2>
+        <form id="cost-check" action="/quote-check" method="get" class="mt-5 flex flex-col gap-5">
           <input type="hidden" name="job" value="${escapeHtml(job.slug)}">
-          <label class="flex flex-col gap-2 text-sm text-[#4E5B4C]">Your quote, including VAT
-            <span class="flex items-center gap-4">
+          <label class="flex flex-col gap-3 text-sm text-[#4E5B4C]">Your quote, including VAT
+            <span class="flex items-center gap-5">
               <input name="price" type="range" min="${min}" max="${max}" step="5" value="${start}" class="w-full accent-[#244B3D]" aria-describedby="cost-verdict">
-              <output id="cost-price" class="w-24 shrink-0 text-right text-2xl tabular-nums tracking-tight text-[#263E34]">${gbp(start)}</output>
+              <output id="cost-price" class="w-28 shrink-0 text-right font-['Manrope'] text-3xl font-medium tracking-[-0.02em] text-[#263E34]">${gbp(start)}</output>
             </span>
           </label>
           <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#263E34]">
             <label class="flex items-center gap-2"><input name="london" value="1" type="checkbox" class="h-4 w-4 accent-[#244B3D]">In London</label>
             <label class="flex items-center gap-2"><input name="urgent" value="1" type="checkbox" class="h-4 w-4 accent-[#244B3D]">Emergency or out of hours</label>
           </div>
-          <p id="cost-verdict" aria-live="polite" class="rounded-xl bg-[#F0F3E9] px-4 py-3 text-[15px] leading-relaxed text-[#263E34]"></p>
-          <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check this quote properly${icon('arrow-right', 16)}</button>
+          <p id="cost-verdict" aria-live="polite" class="rounded-2xl bg-[#F0F3E9] px-5 py-4 text-[15px] leading-relaxed text-[#263E34]"></p>
+          <button type="submit" class="${ui.button} w-full justify-between">Check this quote properly${icon('arrow-right', 18)}</button>
         </form>
         <script>
           (() => {
@@ -81,6 +83,12 @@ function slider(job: QuoteJob) {
         </script>
       </section>`
 }
+
+/** A list of label/value or icon/text rows inside a card. */
+const rows = (items: string[], iconName: string, iconClass: string) =>
+  `<ul class="mt-4 flex flex-col">${items
+    .map(d => `<li class="flex items-start gap-3 border-t border-[#EEF0E9] py-3.5 text-[15px] leading-relaxed text-[#263E34] first:border-t-0">${icon(iconName, 16, `mt-1 ${iconClass}`)}<span>${escapeHtml(d)}</span></li>`)
+    .join('')}</ul>`
 
 export async function costPage(origin: string, job: QuoteJob) {
   const [template, all, starters, real, check] = await Promise.all([
@@ -111,89 +119,99 @@ export async function costPage(origin: string, job: QuoteJob) {
     [`How do I find a ${trade.label} I can trust?`, `Check the company on Companies House, ask to see their insurance and any trade registration, and compare at least two written quotes. On Hobwell, up to three ${trade.label}s whose ID and insurance have been checked quote on the same written brief.`],
   ]
   const faqHtml = faqs
-    .map(([q, a]) => `<div class="border-t border-[#DDE2D5] py-4"><h3 class="text-[15px] font-normal text-[#263E34]">${escapeHtml(q)}</h3><p class="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(a)}</p></div>`)
+    .map(([q, a]) => `<div class="border-t border-[#EEF0E9] py-5 first:border-t-0 first:pt-0 last:pb-0"><h3 class="text-[15px] font-medium text-[#263E34]">${escapeHtml(q)}</h3><p class="mt-2 max-w-3xl ${ui.body}">${escapeHtml(a)}</p></div>`)
     .join('')
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Job costs', href: '/cost' }, { name }])}
-      <section class="flex flex-col gap-8 pb-12 pt-2 lg:flex-row lg:items-start lg:gap-14">
-        <div class="lg:w-[44%]">
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Typical UK cost</p>
-          <h1 class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(name)}: how much it costs</h1>
-          <p class="mt-5 text-5xl font-normal tabular-nums tracking-tight text-[#263E34]">${range}</p>
-          <p class="mt-3 text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">The typical UK price including VAT, for a normal daytime visit outside London. ${source ? `Range from <a href="${escapeHtml(job.source!)}" rel="noopener" class="${link}">${escapeHtml(source)}</a>’s published cost guide.` : 'From published UK trade price guides.'}</p>
+      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
+        <div class="min-w-0">
+          ${label(`Typical UK cost · ${capitalise(trade.label)} job`)}
+          <h1 class="mt-6 ${ui.h1Page}">${escapeHtml(name)}: how much it costs</h1>
+          <p class="mt-8 font-['Manrope'] text-5xl font-medium tracking-[-0.03em] text-[#244B3D] sm:text-6xl">${range}</p>
+          <p class="mt-4 max-w-xl ${ui.body}">The typical UK price including VAT, for a normal daytime visit outside London. ${source ? `Range from <a href="${escapeHtml(job.source!)}" rel="noopener" class="${ui.link}">${escapeHtml(source)}</a>’s published cost guide.` : 'From published UK trade price guides.'}</p>
           ${
             real
-              ? `<p class="mt-5 flex items-start gap-2 rounded-xl bg-[#F0F3E9] px-4 py-3 text-[15px] leading-relaxed text-[#263E34]">${icon('users', 16, 'mt-1 text-[#244B3D]')}<span>Real quotes checked on Hobwell in the last year: <strong class="font-medium">${gbp(real.middleLow)} to ${gbp(real.middleHigh)}</strong>, median ${gbp(real.median)}, from ${real.people} people.</span></p>`
+              ? `<p class="mt-6 flex max-w-xl items-start gap-3 rounded-2xl bg-[#F0F3E9] px-5 py-4 text-[15px] leading-relaxed text-[#263E34]">${icon('users', 16, 'mt-1 text-[#244B3D]')}<span>Real quotes checked on Hobwell in the last year: <strong class="font-medium">${gbp(real.middleLow)} to ${gbp(real.middleHigh)}</strong>, median ${gbp(real.median)}, from ${real.people} people.</span></p>`
               : ''
           }
-          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href="${briefHref}" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1B3B30] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#244B3D]">Get 3 quotes from checked ${escapeHtml(trade.label)}s${icon('arrow-right', 16)}</a>
-            ${trade.local ? `<a href="${trade.local}" class="border-b border-[#929E73] pb-0.5 text-sm text-[#244B3D]">Find one near you</a>` : ''}
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="${briefHref}" class="${ui.button}">Get 3 quotes from checked ${escapeHtml(trade.label)}s${icon('arrow-right', 16)}</a>
+            ${trade.local ? `<a href="${trade.local}" class="${ui.quiet}">Find one near you</a>` : ''}
           </div>
         </div>
-        <div class="lg:flex-1">${slider(job)}</div>
+        <div class="min-w-0">${slider(job)}</div>
       </section>
 
+      <div class="grid gap-6 pb-16">
       ${
         detail
-          ? `<section aria-labelledby="included-title" class="grid gap-10 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
-        <div class="flex flex-col gap-8">
+          ? `<section aria-labelledby="included-title" class="grid gap-6 lg:grid-cols-2">
+        <div class="${ui.card} flex flex-col gap-6 p-6 sm:p-8">
           <div>
-            <h2 id="included-title" class="text-2xl font-normal tracking-tight">What’s usually included</h2>
+            ${cardHead('What you’re paying for')}
+            <h2 id="included-title" class="mt-5 ${ui.h3}">What’s usually included</h2>
             <p class="mt-3 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(detail.included)}</p>
-            <p class="mt-3 flex items-start gap-2 text-[15px] leading-relaxed text-[#4E5B4C]">${icon('clock', 16, 'mt-1 text-[#929E73]')}<span>${escapeHtml(detail.time)}</span></p>
+            <p class="mt-4 flex items-start gap-3 ${ui.body}">${icon('clock', 16, 'mt-1 text-[#929E73]')}<span>${escapeHtml(detail.time)}</span></p>
           </div>
-          ${detail.paperwork ? `<div class="rounded-2xl bg-[#F0F3E9] p-5"><h2 class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('file-check-2', 18, 'text-[#244B3D]')}Paperwork and the rules</h2><p class="mt-2 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(detail.paperwork)}</p></div>` : ''}
+          ${detail.paperwork ? `<div class="rounded-2xl bg-[#F0F3E9] p-5"><h3 class="flex items-center gap-2 text-[15px] font-medium text-[#263E34]">${icon('file-check-2', 16, 'text-[#244B3D]')}Paperwork and the rules</h3><p class="mt-2 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(detail.paperwork)}</p></div>` : ''}
         </div>
-        <div class="flex flex-col gap-8">
+        <div class="${ui.card} flex flex-col gap-6 p-6 sm:p-8">
           <div>
-            <h2 class="text-2xl font-normal tracking-tight">What pushes the price up</h2>
-            <ul class="mt-4 flex flex-col">${detail.drivers.map(d => `<li class="flex items-start gap-2 border-t border-[#DDE2D5] py-3 text-[15px] leading-relaxed text-[#263E34]">${icon('trending-up', 16, 'mt-1 text-[#929E73]')}${escapeHtml(d)}</li>`).join('')}</ul>
+            ${cardHead('What changes the price')}
+            <h2 class="mt-5 ${ui.h3}">What pushes the price up</h2>
+            ${rows(detail.drivers, 'trending-up', 'text-[#929E73]')}
           </div>
-          <div>
-            <h2 class="text-lg font-normal tracking-tight">Can you do it yourself?</h2>
-            <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(detail.diy)}</p>
+          <div class="rounded-2xl bg-[#F0F3E9] p-5">
+            <h3 class="text-[15px] font-medium text-[#263E34]">Can you do it yourself?</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(detail.diy)}</p>
           </div>
         </div>
       </section>`
           : ''
       }
 
-      <section aria-labelledby="ask-title" class="grid gap-10 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 id="ask-title" class="text-2xl font-normal tracking-tight">Questions to ask before you agree</h2>
-          <ul class="mt-4 flex flex-col">${questions.map(q => `<li class="flex items-start gap-2 border-t border-[#DDE2D5] py-3 text-[15px] leading-relaxed text-[#263E34]">${icon('check', 16, 'mt-1 text-[#244B3D]')}${escapeHtml(q)}</li>`).join('')}</ul>
+      <section aria-labelledby="ask-title" class="grid gap-6 lg:grid-cols-2">
+        <div class="${ui.card} p-6 sm:p-8">
+          ${cardHead('Before you agree')}
+          <h2 id="ask-title" class="mt-5 ${ui.h3}">Questions to ask before you agree</h2>
+          ${rows(questions, 'check', 'text-[#244B3D]')}
         </div>
-        <div>
-          <h2 class="text-2xl font-normal tracking-tight">London and emergencies</h2>
+        <div class="${ui.card} p-6 sm:p-8">
+          ${cardHead('Where and when', 'Incl. VAT')}
+          <h2 class="mt-5 ${ui.h3}">London and emergencies</h2>
           <dl class="mt-4 flex flex-col">
             ${[
               ['Normal visit, outside London', range],
               ['London', `${gbp(job.low * LONDON)} to ${gbp(job.high * LONDON)}`],
               ['Emergency or out of hours', `${gbp(job.low * URGENT)} to ${gbp(job.high * URGENT)}`],
             ]
-              .map(([k, v]) => `<div class="flex items-baseline justify-between gap-4 border-t border-[#DDE2D5] py-3"><dt class="text-[15px] text-[#4E5B4C]">${k}</dt><dd class="text-lg tabular-nums text-[#263E34]">${v}</dd></div>`)
+              .map(([k, v]) => `<div class="flex items-baseline justify-between gap-4 border-t border-[#EEF0E9] py-3.5 first:border-t-0"><dt class="text-[15px] text-[#4E5B4C]">${k}</dt><dd class="font-['Manrope'] text-lg font-medium text-[#263E34]">${v}</dd></div>`)
               .join('')}
           </dl>
-          <p class="mt-3 text-sm text-[#4E5B4C]">Before you pay a deposit, <a href="/check" class="${link}">check the company</a> on Companies House.</p>
+          <p class="mt-4 ${ui.body}">Before you pay a deposit, <a href="/check" class="${ui.link}">check the company</a> on Companies House.</p>
         </div>
       </section>
 
-      <section aria-labelledby="faq-title" class="border-t border-[#DDE2D5] py-12">
-        <h2 id="faq-title" class="text-2xl font-normal tracking-tight">Common questions</h2>
-        <div class="mt-4 border-b border-[#DDE2D5]">${faqHtml}</div>
+      <section aria-labelledby="faq-title" class="${ui.card} grid gap-8 p-6 sm:p-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-14">
+        <div>
+          ${label('Good to know')}
+          <h2 id="faq-title" class="mt-4 ${ui.h2}">Common questions</h2>
+        </div>
+        <div>${faqHtml}</div>
       </section>
 
       ${
         related.length
-          ? `<nav aria-labelledby="related-title" class="mb-12 border-t border-[#DDE2D5] py-10">
-        <h2 id="related-title" class="text-lg font-normal tracking-tight">Other ${escapeHtml(trade.label)} jobs</h2>
-        <ul class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">${related.map(j => `<li class="flex items-baseline justify-between gap-3 text-[15px]"><a href="/cost/${encodeURIComponent(j.slug)}" class="${link}">${escapeHtml(j.name)}</a><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></li>`).join('')}</ul>
-        <p class="mt-5 text-sm"><a href="/cost" class="${link}">All job costs</a></p>
+          ? `<nav aria-labelledby="related-title" class="${ui.card} p-6 sm:p-8">
+        ${cardHead(`Other ${trade.label} jobs`, `${related.length} more`)}
+        <h2 id="related-title" class="sr-only">Other ${escapeHtml(trade.label)} jobs</h2>
+        <ul class="mt-2 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">${related.map(j => `<li class="${ui.rowItem} sm:[&:nth-child(-n+2)]:border-t-0 lg:[&:nth-child(-n+3)]:border-t-0"><a href="/cost/${encodeURIComponent(j.slug)}" class="${ui.row}"><span class="${ui.rowLink}">${escapeHtml(j.name)}</span><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`).join('')}</ul>
+        <p class="mt-5 text-sm"><a href="/cost" class="${ui.link}">All job costs</a></p>
       </nav>`
           : ''
-      }`
+      }
+      </div>`
 
   return renderPage(
     template,
@@ -210,27 +228,82 @@ export async function costPage(origin: string, job: QuoteJob) {
   )
 }
 
+/** The index's example card: one real job's typical range drawn as a bar, with an example quote marked on it. */
+function exampleCard(job: QuoteJob | undefined) {
+  if (!job) return ''
+  const top = job.high * 1.6
+  const pct = (n: number) => `${Math.max(0, Math.min(100, (n / top) * 100)).toFixed(1)}%`
+  const quote = Math.round((job.low + job.high) / 2 / 5) * 5
+  return `
+        <aside aria-label="An example price check" class="${ui.card} p-6 sm:p-8">
+          ${cardHead('An example price check', job.name.length > 24 ? '' : job.name)}
+          <p class="mt-6 text-sm text-[#4E5B4C]">${escapeHtml(job.name)}, typical UK range</p>
+          <p class="mt-1 font-['Manrope'] text-4xl font-medium tracking-[-0.03em] text-[#263E34]">${gbp(job.low)}–${gbp(job.high)}</p>
+          <div class="relative mt-8 h-2.5 rounded-full bg-[#EEF0E9]" aria-hidden="true">
+            <span class="absolute inset-y-0 rounded-full bg-[#C9D2B8]" style="left:${pct(job.low)};width:calc(${pct(job.high)} - ${pct(job.low)})"></span>
+            <span class="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#FFFFFF] bg-[#244B3D] shadow" style="left:${pct(quote)}"></span>
+          </div>
+          <div class="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#6A7566]" aria-hidden="true"><span>Low</span><span>Typical</span><span>High</span></div>
+          <p class="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-[#F0F3E9] px-5 py-4 text-[15px] text-[#263E34]"><span>A quote of ${gbp(quote)}</span><span class="font-medium text-[#244B3D]">Within range</span></p>
+          <a href="/quote-check" class="mt-6 ${ui.button} w-full justify-between">Check a quote you’ve been given${icon('arrow-right', 18)}</a>
+        </aside>`
+}
+
 export async function costIndexPage(origin: string) {
   const [template, all] = await Promise.all([loadTemplate('town'), quoteJobs()])
   const groups = Object.entries(TRADES)
     .map(([key, t]) => ({ t, jobs: all.filter(j => j.trade === key) }))
     .filter(g => g.jobs.length)
+  const example = all.find(j => /boiler service/i.test(j.name)) ?? all[0]
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'Job costs' }])}
-      <section class="pb-10 pt-2">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Typical UK costs</p>
-        <h1 class="mt-4 max-w-2xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-5xl">What common home jobs cost.</h1>
-        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#4E5B4C]">Typical UK prices including VAT, from published trade price guides. Pick a job to check a quote against it.</p>
+      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
+        <div class="min-w-0">
+          ${label('Typical UK costs')}
+          <h1 class="mt-6 max-w-2xl ${ui.h1}">What common home jobs cost.</h1>
+          <p class="mt-6 max-w-xl ${ui.lead}">Typical UK prices including VAT, from published trade price guides. Pick a job to see what’s included and what to ask, or check a quote you’ve been given.</p>
+          <div class="mt-9 max-w-lg">
+            <label for="cost-search" class="mb-3 block text-[13px] text-[#4E5B4C]">Find a job</label>
+            <div class="flex items-center gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3.5 shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+              ${icon('search', 18, 'text-[#6F7C53]')}
+              <input id="cost-search" type="search" autocomplete="off" placeholder="e.g. boiler service, fence panel" aria-describedby="cost-count" class="w-0 min-w-0 flex-1 bg-transparent text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566]">
+            </div>
+            <p id="cost-count" aria-live="polite" class="mt-3 text-[13px] text-[#4E5B4C]">${all.length} jobs across ${groups.length} trades</p>
+          </div>
+        </div>
+        <div class="min-w-0">${exampleCard(example)}</div>
       </section>
-      <div class="mb-12 grid gap-10 border-t border-[#DDE2D5] pt-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div id="cost-groups" class="mb-16 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
         ${groups
           .map(
-            g => `<section><h2 class="text-lg font-normal tracking-tight">${escapeHtml(g.t.label.charAt(0).toUpperCase() + g.t.label.slice(1))} jobs</h2><ul class="mt-3 flex flex-col">${g.jobs
-              .map(j => `<li class="flex items-baseline justify-between gap-3 border-t border-[#DDE2D5] py-2.5 text-[15px]"><a href="/cost/${encodeURIComponent(j.slug)}" class="${link}">${escapeHtml(j.name)}</a><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></li>`)
-              .join('')}</ul></section>`,
+            g => `<section data-cost-group class="${ui.card} p-6 sm:p-7">
+              ${cardHead(`${g.t.label} jobs`, `${g.jobs.length}`)}
+              <h2 class="sr-only">${escapeHtml(capitalise(g.t.label))} jobs</h2>
+              <ul class="mt-2 flex flex-col">${g.jobs
+                .map(j => `<li data-cost-job="${escapeHtml(j.name.toLowerCase())}" class="${ui.rowItem}"><a href="/cost/${encodeURIComponent(j.slug)}" class="${ui.row}"><span class="${ui.rowLink}">${escapeHtml(j.name)}</span><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`)
+                .join('')}</ul>
+            </section>`,
           )
           .join('')}
-      </div>`
+      </div>
+      <p id="cost-empty" hidden class="mb-16 ${ui.card} p-8 text-center ${ui.body}">No job matches that yet. <a href="/brief" class="${ui.link}">Describe it in your own words</a> and checked local professionals will quote.</p>
+      <script>
+        (() => {
+          const input = document.getElementById('cost-search');
+          const count = document.getElementById('cost-count');
+          const total = count.textContent;
+          const items = [...document.querySelectorAll('[data-cost-job]')];
+          const groups = [...document.querySelectorAll('[data-cost-group]')];
+          input.addEventListener('input', () => {
+            const q = input.value.trim().toLowerCase();
+            let shown = 0;
+            for (const li of items) { const hit = !q || li.dataset.costJob.includes(q); li.hidden = !hit; if (hit) shown++; }
+            for (const g of groups) g.hidden = !g.querySelector('[data-cost-job]:not([hidden])');
+            document.getElementById('cost-empty').hidden = shown > 0;
+            count.textContent = q ? shown + (shown === 1 ? ' job matches' : ' jobs match') : total;
+          });
+        })();
+      </script>`
   return renderPage(
     template,
     {

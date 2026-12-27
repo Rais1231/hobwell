@@ -179,8 +179,8 @@ function stepsSection() {
     ['Choose, or don’t', 'Compare price, checks and track record side by side. Pay the professional directly. Hobwell never holds your money.'],
   ]
   return `
-        <section aria-labelledby="steps-title" class="border-t border-[#DDE2D5] py-10">
-          <h2 id="steps-title" class="text-xl font-normal tracking-tight">How it works</h2>
+        <section aria-labelledby="steps-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+          <h2 id="steps-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">How it works</h2>
           <ol class="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">
             ${steps.map(([title, text], i) => `<li class="border-t border-[#DDE2D5] pt-4"><span class="text-sm tabular-nums text-[#929E73]">${i + 1}</span><h3 class="mt-2 text-sm text-[#263E34]">${title}</h3><p class="mt-1.5 text-[15px] leading-relaxed text-[#4E5B4C]">${text}</p></li>`).join('')}
           </ol>
@@ -196,7 +196,7 @@ function nearbyAreas(town: Town) {
     .map(t => `<li><a href="/${t.slug}" class="inline-flex items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-1.5 text-sm text-[#263E34] transition hover:border-[#929E73] hover:text-[#244B3D]">${escapeHtml(t.name)}</a></li>`)
     .join('')
   return `
-      <nav aria-labelledby="nearby-title" class="border-t border-[#DDE2D5] py-8">
+      <nav aria-labelledby="nearby-title" class="mt-6 py-10">
         <h2 id="nearby-title" class="flex items-center gap-2 text-sm text-[#4E5B4C]">${icon('map-pin', 15, 'text-[#929E73]')}Nearby areas</h2>
         <ul class="mt-3 flex flex-wrap gap-2">${items}</ul>
       </nav>`
@@ -205,9 +205,9 @@ function nearbyAreas(town: Town) {
 function tradeJoinBox(placeName: string | null, trade: TownTrade | null) {
   const who = trade ? trade.singular : 'tradesperson'
   return `
-        <section class="mb-10 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+        <section class="mb-10 mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#F0F3E9] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
           <div>
-            <h2 class="text-lg font-normal tracking-tight">Are you ${escapeHtml(withArticle(who))}${placeName ? ` in ${escapeHtml(placeName)}` : ''}?</h2>
+            <h2 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Are you ${escapeHtml(withArticle(who))}${placeName ? ` in ${escapeHtml(placeName)}` : ''}?</h2>
             <p class="mt-1 text-sm text-[#4E5B4C]">No sign-up fee, no monthly fee. You only pay a fixed fee when a customer chooses your quote, refunded if they never reply.</p>
           </div>
           <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
@@ -260,23 +260,23 @@ export async function nationalServicePage(s: NationalService, origin: string) {
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: s.plural }])}
-      <section class="grid gap-10 border-b border-[#DDE2D5] pb-10 pt-2 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Across the UK · for small businesses and sole traders</p>
-          <h1 class="mt-4 max-w-xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(s.heading)}</h1>
+          <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>Across the UK · for small businesses and sole traders</p>
+          <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">${escapeHtml(s.heading)}</h1>
           <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(s.intro)} Describe what you need and Hobwell sends it to up to three checked ${escapeHtml(plural)} who cover your postcode. Compare blind quotes on price, checks and track record. No per-lead fees, for you or them.</p>
           ${briefForm({ postcode: 'SW1A', area: '' }, brief)}
         </div>
-        <aside aria-labelledby="checks-title" class="rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
-          <h2 id="checks-title" class="text-base font-normal tracking-tight">What we check first</h2>
+        <aside aria-labelledby="checks-title" class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-8">
+          <h2 id="checks-title" class="font-['Manrope'] text-lg font-medium tracking-[-0.01em] text-[#263E34]">What we check first</h2>
           <ul class="mt-2">${checkItems}</ul>
           <p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">Checked against the official source before any brief is sent.</p>
         </aside>
       </section>
 
-      <section aria-labelledby="prices-title" class="grid gap-8 py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <section aria-labelledby="prices-title" class="mt-6 grid gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <h2 id="prices-title" class="text-xl font-normal tracking-tight">Typical prices in 2026</h2>
+          <h2 id="prices-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Typical prices in 2026</h2>
           <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(s.pricesNote)}</p>
         </div>
         <table class="w-full text-left text-[15px]">
@@ -287,26 +287,26 @@ export async function nationalServicePage(s: NationalService, origin: string) {
         ${commonJobs}
       </section>
 
-      <section aria-labelledby="listed-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="listed-title" class="text-xl font-normal tracking-tight">${escapeHtml(s.plural)} with a public Hobwell record</h2>
+      <section aria-labelledby="listed-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="listed-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(s.plural)} with a public Hobwell record</h2>
         ${listing}
       </section>
       ${stepsSection()}
 
-      <section aria-labelledby="faq-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="faq-title" class="text-xl font-normal tracking-tight">Questions</h2>
+      <section aria-labelledby="faq-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="faq-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Questions</h2>
         <div class="mt-4 max-w-3xl border-b border-[#DDE2D5]">${faqHtml}</div>
       </section>
 
-      <section class="mb-10 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+      <section class="mb-10 mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#F0F3E9] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
         <div>
-          <h2 class="text-lg font-normal tracking-tight">Are you ${escapeHtml(withArticle(s.singular))}?</h2>
+          <h2 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Are you ${escapeHtml(withArticle(s.singular))}?</h2>
           <p class="mt-1 text-sm text-[#4E5B4C]">No sign-up fee, no monthly fee, no per-lead fees. You only pay a fixed fee when a client chooses your quote, refunded if they never reply.</p>
         </div>
         <a href="/business" class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Join Hobwell free${icon('arrow-right', 16)}</a>
       </section>
 
-      <nav aria-labelledby="more-title" class="border-t border-[#DDE2D5] py-8">
+      <nav aria-labelledby="more-title" class="mt-6 py-10">
         <h2 id="more-title" class="text-sm text-[#4E5B4C]">More on Hobwell</h2>
         <ul class="mt-3 flex flex-wrap gap-2">${other}${towns}</ul>
       </nav>`
@@ -346,8 +346,8 @@ function doorstepBox(town: Town, warnings: Warning[]) {
       <p class="mb-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-[15px] text-[#263E34]">${icon('door-open', 18, 'text-[#929E73]')}<span>Pushy doorstep caller in ${escapeHtml(town.name)}?</span><a href="${link}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Report it anonymously</a></p>`
   }
   return `
-      <section aria-labelledby="doorstep-title" class="mb-10 rounded-2xl bg-[#FAF0DF] p-5 text-[#5C4A2E] sm:p-6">
-        <h2 id="doorstep-title" class="flex items-center gap-3 text-lg font-normal tracking-tight">${icon('alert-triangle', 20)}Doorstep warnings near ${escapeHtml(town.name)}</h2>
+      <section aria-labelledby="doorstep-title" class="mb-10 mt-6 rounded-[22px] bg-[#FAF0DF] p-6 text-[#5C4A2E] sm:p-8">
+        <h2 id="doorstep-title" class="flex items-center gap-3 font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">${icon('alert-triangle', 20)}Doorstep warnings near ${escapeHtml(town.name)}</h2>
         <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${warnings.slice(0, 3).map(w => `<li>${escapeHtml(w.text)}</li>`).join('')}</ul>
         <p class="mt-3 text-[15px] leading-relaxed">Don’t agree to anything on the day, and never pay cash upfront. <a href="/check" class="underline underline-offset-4">Check a business</a> or <a href="${link}" class="underline underline-offset-4">report a caller</a>.</p>
       </section>`
@@ -362,10 +362,10 @@ function planningBox(town: Town, s: PlanningSummary | null) {
   const kinds = s.byKind.slice(0, 6).map(k => `<li class="flex items-baseline justify-between gap-4 border-t border-[#DDE2D5] py-2 text-[15px]"><span class="text-[#263E34]">${escapeHtml(k.kind)}</span><span class="tabular-nums text-[#4E5B4C]">${k.count}</span></li>`).join('')
   const busiest = s.byDistrict.slice(0, 3).map(d => `${escapeHtml(d.district)} (${d.count})`).join(', ')
   return `
-      <section aria-labelledby="planning-title" class="border-t border-[#DDE2D5] py-10">
+      <section aria-labelledby="planning-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
           <div class="flex flex-col gap-4">
-            <h2 id="planning-title" class="text-xl font-normal tracking-tight">Planning approved in ${escapeHtml(town.name)}</h2>
+            <h2 id="planning-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Planning approved in ${escapeHtml(town.name)}</h2>
             <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">${s.total} home projects in ${escapeHtml(town.name)}’s postcode districts got planning permission in the last 90 days, most in ${busiest}. From the council’s planning register.</p>
             <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34] text-pretty">Got yours approved? Before you hire: get at least three written, itemised quotes for the approved plans, <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">check each company</a>, agree stage payments rather than a large deposit, and make sure building regulations sign-off is included.</p>
             <a href="/brief?service=${encodeURIComponent('Building & extensions')}&amp;utm_source=town-planning" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get quotes for your project</a>
@@ -404,21 +404,21 @@ export async function townHubPage(town: Town, origin: string) {
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: town.name }])}
-      <section class="grid gap-10 border-b border-[#DDE2D5] pb-10 pt-2 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${escapeHtml(town.name)}, ${escapeHtml(town.county)}</p>
-          <h1 class="mt-4 max-w-xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Checked tradespeople in ${escapeHtml(town.name)}</h1>
+          <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(town.name)}, ${escapeHtml(town.county)}</p>
+          <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">Checked tradespeople in ${escapeHtml(town.name)}</h1>
           <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">Describe the job and add your postcode. Hobwell sends it to up to three local professionals whose ID and insurance we’ve checked, and you compare their quotes. Free to post, nothing booked until you choose.</p>
           ${briefForm(townPlace(town), null)}
         </div>
-        <aside aria-labelledby="areas-title">
-          <h2 id="areas-title" class="text-sm text-[#4E5B4C]">Areas covered</h2>
+        <aside aria-labelledby="areas-title" class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-8">
+          <h2 id="areas-title" class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-[#4E5B4C]"><span>Areas covered</span><span>${escapeHtml(town.name)}</span></h2>
           <ul class="mt-2">${districts}</ul>
         </aside>
       </section>
 
       <section aria-labelledby="trades-title" class="py-10">
-        <h2 id="trades-title" class="text-xl font-normal tracking-tight">Find a professional by trade</h2>
+        <h2 id="trades-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Find a professional by trade</h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</ul>
       </section>
       ${doorstepBox(town, doorstep)}
@@ -519,7 +519,7 @@ function localPicture(location: Location, trade: TownTrade, listed: number, acti
   const districts = activity.byDistrict.slice(0, 8).map(d => `<li class="flex items-baseline justify-between gap-4 border-t border-[#DDE2D5] py-2 text-[15px]"><span class="tabular-nums text-[#263E34]">${escapeHtml(d.code)}</span><span class="text-[#4E5B4C]">${plural(d.count, 'job', 'jobs')}</span></li>`).join('')
   return `
       <section aria-labelledby="local-title" class="border-b border-[#DDE2D5] py-10">
-        <h2 id="local-title" class="text-xl font-normal tracking-tight">${escapeHtml(trade.plural)} on Hobwell in ${escapeHtml(location.name)}</h2>
+        <h2 id="local-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(trade.plural)} on Hobwell in ${escapeHtml(location.name)}</h2>
         <dl class="mt-6 grid gap-6 sm:grid-cols-3">${stats.map(([n, label]) => `<div class="border-t border-[#263E34] pt-3"><dt class="sr-only">${escapeHtml(label)}</dt><dd><span class="block text-3xl font-normal tabular-nums tracking-tight text-[#263E34]">${n}</span><span class="mt-1 block text-sm text-[#4E5B4C]">${escapeHtml(label)}</span></dd></div>`).join('')}</dl>
         ${districts ? `<h3 class="mt-8 text-sm text-[#4E5B4C]">Where jobs were posted</h3><ul class="mt-2 max-w-md border-b border-[#DDE2D5]">${districts}</ul>` : ''}
         <p class="mt-4 text-sm text-[#4E5B4C]">Counted from real Hobwell briefs and quotes. We never show what customers wrote or where they live.</p>
@@ -531,8 +531,8 @@ function coverageSection(location: Location, trade: TownTrade) {
   if (location.kind === 'county') {
     const towns = location.children.map(slug => locationBySlug(slug)).filter((l): l is Location => Boolean(l))
     return `
-      <section aria-labelledby="coverage-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="coverage-title" class="text-xl font-normal tracking-tight">${escapeHtml(trade.plural)} by town in ${escapeHtml(location.name)}</h2>
+      <section aria-labelledby="coverage-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="coverage-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(trade.plural)} by town in ${escapeHtml(location.name)}</h2>
         <ul class="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">${towns.map(t => `<li class="border-t border-[#DDE2D5] py-3"><a href="/${trade.slug}/${t.slug}" class="${link} text-[15px]">${escapeHtml(trade.plural)} in ${escapeHtml(t.name)}</a><p class="mt-1 text-sm text-[#4E5B4C]">${escapeHtml(t.districts.map(d => d.code).join(', '))}</p></li>`).join('')}</ul>
       </section>`
   }
@@ -540,8 +540,8 @@ function coverageSection(location: Location, trade: TownTrade) {
     ? location.postcodeAreas.map(a => [a, `Every district in the ${a} postcode area`])
     : location.districts.map(d => [d.code, d.places])
   return `
-      <section aria-labelledby="coverage-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="coverage-title" class="text-xl font-normal tracking-tight">Areas this page covers</h2>
+      <section aria-labelledby="coverage-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="coverage-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Areas this page covers</h2>
         <ul class="mt-4 max-w-2xl">${rows.map(([code, places]) => `<li class="flex items-baseline gap-4 border-t border-[#DDE2D5] py-2.5"><span class="w-12 shrink-0 text-sm tabular-nums text-[#263E34]">${escapeHtml(code)}</span><span class="text-[15px] text-[#4E5B4C]">${escapeHtml(places)}</span></li>`).join('')}</ul>
       </section>`
 }
@@ -552,7 +552,7 @@ function locationNearby(location: Location, trade: TownTrade) {
   const places = [...new Set(slugs)].map(slug => locationBySlug(slug)).filter((l): l is Location => Boolean(l))
   if (!places.length) return ''
   return `
-      <nav aria-labelledby="nearby-title" class="border-t border-[#DDE2D5] py-8">
+      <nav aria-labelledby="nearby-title" class="mt-6 py-10">
         <h2 id="nearby-title" class="flex items-center gap-2 text-sm text-[#4E5B4C]">${icon('map-pin', 15, 'text-[#929E73]')}Nearby areas</h2>
         <ul class="mt-3 flex flex-wrap gap-2">${places.map(p => `<li><a href="/${trade.slug}/${p.slug}" class="${pill}">${escapeHtml(trade.plural)} in ${escapeHtml(p.name)}</a></li>`).join('')}</ul>
       </nav>`
@@ -591,16 +591,16 @@ function emergencySection(location: Location, trade: TownTrade) {
   const e = EMERGENCY[trade.slug]
   if (!e) return ''
   return `
-      <section aria-labelledby="urgent-title" class="border-t border-[#DDE2D5] py-10">
+      <section aria-labelledby="urgent-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
         <h2 id="urgent-title" class="flex items-center gap-2 text-xl font-normal tracking-tight">${icon('siren', 20, 'text-[#5C4A2E]')}Need ${escapeHtml(withArticle(trade.singular))} urgently in ${escapeHtml(location.name)}?</h2>
         <div class="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
           <div>
-            <h3 class="text-base font-normal tracking-tight">Do this first</h3>
+            <h3 class="font-['Manrope'] text-lg font-medium tracking-[-0.01em] text-[#263E34]">Do this first</h3>
             <ol class="mt-3 flex flex-col gap-3">${e.first.map((step, i) => `<li class="flex items-start gap-3 text-[15px] leading-relaxed text-[#263E34]"><span aria-hidden="true" class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FAF0DF] text-xs text-[#5C4A2E]">${i + 1}</span><span>${escapeHtml(step)}</span></li>`).join('')}</ol>
             <p class="mt-4 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(e.when)}</p>
           </div>
           <div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
-            <h3 class="text-base font-normal tracking-tight">Evenings, weekends and call-outs</h3>
+            <h3 class="font-['Manrope'] text-lg font-medium tracking-[-0.01em] text-[#263E34]">Evenings, weekends and call-outs</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">Out-of-hours visits usually cost noticeably more than daytime ones, with a call-out charge and a higher hourly rate. Before anyone comes, ask for the call-out fee, the hourly rate and any minimum charge, and check their ID and insurance.</p>
             <p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">If it can wait until a working day, post your job: checked ${escapeHtml(trade.plural.toLowerCase())} who cover your postcode quote first, so you can compare before anything is booked.</p>
           </div>
@@ -626,8 +626,8 @@ async function localCompaniesSection(location: Location, trade: TownTrade) {
     .map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="flex h-full flex-col gap-0.5 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(niceName(c.name))}</span><span class="text-sm text-[#4E5B4C]">${c.incorporated ? `Trading since ${escapeHtml(c.incorporated.slice(0, 4))} · ` : ''}Company ${escapeHtml(c.number)}</span></a></li>`)
     .join('')
   return `
-      <section aria-labelledby="companies-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="companies-title" class="text-xl font-normal tracking-tight">Local companies to check before you hire</h2>
+      <section aria-labelledby="companies-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="companies-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Local companies to check before you hire</h2>
         <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Limited companies registered in ${escapeHtml(location.name)} for this kind of work, longest trading first. See each one’s Companies House status, filing record and any warning signs. These come from the public register: being listed here isn’t an endorsement, and Hobwell hasn’t checked them unless they have a Hobwell record.</p>
         <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">${items}</ul>
         <p class="mt-4 text-sm"><a href="/check" class="${link}">Check any other company</a></p>
@@ -640,7 +640,7 @@ function localGuideSection(guide: LocalGuide | null) {
     .map(
       s => `
           <section class="border-t border-[#DDE2D5] pt-6">
-            <h3 class="text-lg font-normal tracking-tight">${escapeHtml(s.heading)}</h3>
+            <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">${escapeHtml(s.heading)}</h3>
             ${s.paragraphs.map(p => `<p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(p)}</p>`).join('')}
             ${s.points?.length ? `<ul class="mt-3 flex flex-col gap-2">${s.points.map(p => `<li class="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#263E34]">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span>${escapeHtml(p)}</span></li>`).join('')}</ul>` : ''}
             ${s.links?.length ? `<p class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">${s.links.map(l => `<a href="${escapeHtml(l.href)}" class="${link}">${escapeHtml(l.label)}</a>`).join('')}</p>` : ''}
@@ -648,8 +648,8 @@ function localGuideSection(guide: LocalGuide | null) {
     )
     .join('')
   return `
-      <section aria-labelledby="guide-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="guide-title" class="text-xl font-normal tracking-tight">${escapeHtml(guide.heading)}</h2>
+      <section aria-labelledby="guide-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="guide-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(guide.heading)}</h2>
         <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(guide.intro)}</p>
         <div class="mt-6 flex max-w-3xl flex-col gap-6">${sections}</div>
       </section>`
@@ -709,15 +709,15 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
 
   const body = `
       ${breadcrumbs(crumbs)}
-      <section class="grid gap-10 border-b border-[#DDE2D5] pb-10 pt-2 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
-          <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${escapeHtml(eyebrow)}</p>
-          <h1 class="mt-4 max-w-xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(trade.plural)} in ${escapeHtml(location.name)}</h1>
+          <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(eyebrow)}</p>
+          <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">${escapeHtml(trade.plural)} in ${escapeHtml(location.name)}</h1>
           <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(trade.intro)} Describe the job and Hobwell sends it to up to three checked ${escapeHtml(tradeName)} who cover your postcode, so you can compare quotes without handing out your number.</p>
           ${briefForm(locationPlace(location), tradeBrief(trade))}
         </div>
-        <aside aria-labelledby="checks-title" class="rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
-          <h2 id="checks-title" class="text-base font-normal tracking-tight">What we check first</h2>
+        <aside aria-labelledby="checks-title" class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-8">
+          <h2 id="checks-title" class="font-['Manrope'] text-lg font-medium tracking-[-0.01em] text-[#263E34]">What we check first</h2>
           <ul class="mt-2">${checkItems}</ul>
           <p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">Checked against the official source before any brief is sent.</p>
           <p class="mt-3 border-t border-[#DDE2D5] pt-3 text-sm leading-relaxed"><a href="${regsCheckerHref(REGS_JOB_FOR_TRADE[trade.slug])}" class="${link} block">Does your job need Building Regulations approval?</a></p>
@@ -725,9 +725,9 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       </section>
       ${localPicture(location, trade, listed.length, activity)}
 
-      <section aria-labelledby="prices-title" class="grid gap-8 py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <section aria-labelledby="prices-title" class="mt-6 grid gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <h2 id="prices-title" class="text-xl font-normal tracking-tight">What ${escapeHtml(tradeName)} charge</h2>
+          <h2 id="prices-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">What ${escapeHtml(tradeName)} charge</h2>
           ${quotes ? `<p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#263E34]">On Hobwell in ${escapeHtml(location.name)}, a typical ${escapeHtml(trade.singular)} quote is <strong class="font-medium">£${quotes.median}</strong>, and the middle half ran from £${quotes.low} to £${quotes.high} (${quotes.count} quotes, last 12 months).</p>` : ''}
           <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">The table shows typical UK prices for a single visit with standard parts. ${escapeHtml(REGION_PRICE_NOTE[location.region])} Evening, weekend and emergency visits usually cost more.</p>
           ${/* The ONS figure measures building repair and maintenance, which garden work isn't. */ trade.slug === 'gardeners' ? '' : `<p class="mt-3 max-w-md text-sm leading-relaxed text-[#4E5B4C]">${costTrendSentence(link)}</p>`}
@@ -742,8 +742,8 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       </section>
       ${localGuideSection(guide)}
 
-      <section aria-labelledby="listed-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="listed-title" class="text-xl font-normal tracking-tight">${escapeHtml(trade.plural)} with a public Hobwell record</h2>
+      <section aria-labelledby="listed-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="listed-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(trade.plural)} with a public Hobwell record</h2>
         ${listing}
         ${waiting ? `<p class="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-[#263E34]">${icon('bell', 16, 'mt-1 text-[#929E73]')}<span>${plural(waiting, 'homeowner', 'homeowners')} in ${escapeHtml(location.name)} ${waiting === 1 ? 'is' : 'are'} waiting for ${escapeHtml(withArticle(trade.singular))} right now. <a href="/jobs-waiting" class="${link}">See jobs waiting</a></span></p>` : ''}
       </section>
@@ -752,8 +752,8 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       ${coverageSection(location, trade)}
       ${stepsSection()}
 
-      <section aria-labelledby="faq-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="faq-title" class="text-xl font-normal tracking-tight">Questions about ${escapeHtml(tradeName)} in ${escapeHtml(location.name)}</h2>
+      <section aria-labelledby="faq-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="faq-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Questions about ${escapeHtml(tradeName)} in ${escapeHtml(location.name)}</h2>
         <div class="mt-4 max-w-3xl border-b border-[#DDE2D5]">${faqHtml(faqs)}</div>
       </section>
 
@@ -808,20 +808,20 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: trade.plural }])}
       <section class="border-b border-[#DDE2D5] pb-10 pt-2">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Across the UK</p>
-        <h1 class="mt-4 max-w-xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Checked ${escapeHtml(trade.plural.toLowerCase())} near you</h1>
+        <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>Across the UK</p>
+        <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">Checked ${escapeHtml(trade.plural.toLowerCase())} near you</h1>
         <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(trade.intro)} Describe the job and add your postcode. Hobwell sends it to up to three checked ${escapeHtml(trade.plural.toLowerCase())} who cover it, wherever you are.</p>
         ${briefForm({ postcode: 'HP13', area: '' }, tradeBrief(trade))}
         ${commonJobs}
       </section>
 
       <section aria-labelledby="regions-title" class="py-10">
-        <h2 id="regions-title" class="text-xl font-normal tracking-tight">By county and town</h2>
+        <h2 id="regions-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">By county and town</h2>
         <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">${countyBlocks}</ul>
       </section>
 
-      <section aria-labelledby="cities-title" class="border-t border-[#DDE2D5] py-10">
-        <h2 id="cities-title" class="text-xl font-normal tracking-tight">Major cities</h2>
+      <section aria-labelledby="cities-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
+        <h2 id="cities-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Major cities</h2>
         <ul class="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">${cityItems}</ul>
       </section>
       ${stepsSection()}
