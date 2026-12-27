@@ -104,6 +104,8 @@ export type QuoteAnalysis = {
   check: QuoteCheck | null
   claims: string[]
   readable: boolean
+  /** No text at all: usually a photo or a scanned PDF. Otherwise an unreadable email was just too short. */
+  empty: boolean
 }
 
 export async function analyseQuote(rawText: string): Promise<QuoteAnalysis> {
@@ -122,5 +124,5 @@ export async function analyseQuote(rawText: string): Promise<QuoteAnalysis> {
   const check = await matchJob(text, price)
   // A business checked on Hobwell has had its registrations looked at; otherwise say which claims to check.
   const claims = company?.onHobwell ? [] : uncheckedClaims(text, new Set())
-  return { company, companyNotFound: readable && !company, price, check, claims, readable }
+  return { company, companyNotFound: readable && !company, price, check, claims, readable, empty: !text.trim() }
 }
