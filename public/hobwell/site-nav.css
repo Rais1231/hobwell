@@ -32,51 +32,44 @@ html { background-color: #FAF9F6; }
 }
 .nav-trigger[aria-expanded="true"]::after { opacity: 0; }
 
-/* The menus open as part of the header, not as a box: the header extends down into a full-width strip in the same
-   colour, with the section's links in one row lined up with the page. Moving between menu names keeps the strip
-   where it is and just fades the links over. site-nav.js adds the icons and the open/close classes; before it runs,
-   or if it can't, the strip still shows the plain links. */
+/* The menus open as one thin row of plain links under the header, starting in line with the first menu name: no
+   box, icons or descriptions on screen (the descriptions stay in the links for screen readers). The header's bottom
+   line moves down to sit under the row while it's open. site-nav.js lines the row up and adds the open/close
+   classes; before it runs, or if it can't, the row still shows the plain links. */
 header [data-nav-group] { position: static; }
 header [data-nav-group] .nav-panel {
   left: 0;
   right: 0;
   width: auto;
   margin: 0;
-  padding: 22px 0 26px;
+  padding: 0;
   border-width: 0 0 1px;
   border-style: solid;
   border-color: #DDE2D5;
   border-radius: 0;
   background: #FAF9F6;
-  box-shadow: 0 22px 32px -28px rgba(38, 62, 52, 0.45);
+  box-shadow: none;
   transform: none;
 }
-/* While a menu is open the header's own bottom line steps aside, so header and strip read as one surface. */
 header.nav-is-open { border-bottom-color: transparent; }
 /* An invisible bridge over the header's bottom edge, so moving the mouse from the menu name down never closes it. */
 header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
 
-header .nav-links {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px 32px;
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-/* One link: a small outline icon, then the name with a short line under it. No boxes: hovering just darkens it. */
-header .nav-panel a.nav-item { position: relative; display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 6px 0; border-radius: 6px; }
-header .nav-icon { display: flex; margin-top: 1px; color: #8A9670; transition: color 160ms ease, transform 200ms cubic-bezier(.2, .8, .2, 1); }
-header .nav-text { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
-header .nav-text > span:first-child { font-size: 14px; font-weight: 500; line-height: 1.35; color: #263E34; transition: color 160ms ease; }
-header .nav-text > span:last-child { font-size: 12.5px; line-height: 1.5; color: #6A7566; text-wrap: pretty; }
-header .nav-panel a.nav-item:hover .nav-text > span:first-child, header .nav-panel a.nav-item:focus-visible .nav-text > span:first-child { color: #244B3D; text-decoration: underline; text-decoration-color: #929E73; text-underline-offset: 4px; }
-header .nav-panel a.nav-item:hover .nav-icon, header .nav-panel a.nav-item:focus-visible .nav-icon { color: #244B3D; transform: translateY(-1px); }
-header .nav-panel a.nav-item:focus-visible { outline: 2px solid #929E73; outline-offset: 4px; }
-/* The page you're on: its name in the darker green with the same small sage dot as the menu name above. */
-header .nav-panel a.nav-item[aria-current="page"] .nav-icon, header .nav-panel a.nav-item[aria-current="page"] .nav-text > span:first-child { color: #244B3D; }
-header .nav-panel a.nav-item[aria-current="page"] .nav-text > span:first-child::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 8px; border-radius: 50%; background: #929E73; vertical-align: middle; }
-/* The open menu name: darker text and the turned chevron, without a pill behind it. */
+header .nav-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px; min-height: 46px; padding: 0 48px 0 var(--nav-links-start, 48px); }
+header .nav-panel a.nav-item { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0; border-radius: 4px; font-size: 13px; color: #4E5B4C; transition: color 150ms ease; }
+header .nav-icon { display: none; }
+header .nav-text { display: inline; }
+header .nav-text > span:first-child { font-size: 13px; font-weight: 400; line-height: 1.4; color: inherit; text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 150ms ease; }
+/* The short descriptions are kept for screen readers only. */
+header .nav-text > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header .nav-panel a.nav-item, header .nav-panel a.nav-item:hover, header .nav-panel a.nav-item:focus-visible { background: transparent; }
+header .nav-panel a.nav-item:hover, header .nav-panel a.nav-item:focus-visible { color: #263E34; }
+header .nav-panel a.nav-item:hover .nav-text > span:first-child, header .nav-panel a.nav-item:focus-visible .nav-text > span:first-child { text-decoration-color: #929E73; }
+header .nav-panel a.nav-item:focus-visible { outline: 2px solid #929E73; outline-offset: 3px; }
+/* The page you're on: darker, with the same small sage dot as the menu name above. */
+header .nav-panel a.nav-item[aria-current="page"] { color: #244B3D; }
+header .nav-panel a.nav-item[aria-current="page"] .nav-text > span:first-child { font-weight: 500; }
+header .nav-panel a.nav-item[aria-current="page"]::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 4px; height: 4px; border-radius: 50%; background: #929E73; transform: translateX(-50%); }
 header .nav-trigger[aria-expanded="true"] { background: transparent; color: #263E34; }
 
 /* Movement. Opening: the strip unrolls from the header and the links settle in. Closing: it rolls back up.
@@ -88,13 +81,13 @@ header [data-nav-group] .nav-panel.nav-switch:not([hidden]) .nav-links { animati
 header [data-nav-group] .nav-panel.nav-closing { animation: hb-strip-out 180ms cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
 header [data-nav-group] .nav-panel.nav-closing .nav-links { animation: hb-links-out 120ms ease-in both; }
 header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"])::after { display: none; }
-@keyframes hb-strip-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -48px 0); } }
-@keyframes hb-strip-out { from { clip-path: inset(0 0 -48px 0); } to { clip-path: inset(0 0 100% 0); } }
-@keyframes hb-links-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes hb-strip-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -2px 0); } }
+@keyframes hb-strip-out { from { clip-path: inset(0 0 -2px 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes hb-links-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hb-links-swap { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hb-links-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  header .nav-icon, header .nav-text > span:first-child { transition: none; }
+  header .nav-panel a.nav-item, header .nav-text > span:first-child { transition: none; }
   .nav-panel:not([hidden]) .nav-links, header [data-nav-group] .nav-panel.nav-closing, header [data-nav-group] .nav-panel.nav-closing .nav-links,
   header [data-nav-group] .nav-panel.nav-switch:not([hidden]) .nav-links { animation: none; }
 }
