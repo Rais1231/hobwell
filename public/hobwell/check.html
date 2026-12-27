@@ -32,10 +32,10 @@
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e7a0fea4">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=397853c7">
     <style>[hidden] { display: none !important; }</style>
-    <script src="/hobwell/vendor/lucide.min.js?v=946573d9"></script>
+    <script src="/hobwell/vendor/lucide.min.js?v=77c2e314"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=5efa2add"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js?v=e247be39"></script>
     <script src="/hobwell/site-nav.js?v=37409c4a" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -390,7 +390,7 @@
               <h2 id="compare-title" class="text-lg font-normal tracking-tight">Comparing quotes for this job?</h2>
               <p class="mt-1 max-w-xl text-[15px] leading-relaxed text-[#4E5B4C]">Get up to three blind quotes from local professionals whose ID and insurance Hobwell has checked. Free, and nobody can pay to be first.</p>
             </div>
-            <a href="/brief" class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get 3 blind quotes<i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            <a id="compare-link" href="/brief" class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get 3 blind quotes<i data-lucide="arrow-right" class="h-4 w-4"></i></a>
           </section>
 
           <div class="mt-9 grid items-start gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
@@ -866,6 +866,10 @@
           if (typeof r.contextHtml === 'string' && !$('company-context')) $('compare').insertAdjacentHTML('beforebegin', r.contextHtml);
           // That section carries its own quotes button, so the separate box only shows without it.
           $('compare').hidden = !(r.trade && !r.ceased) || Boolean($('company-context'));
+          // The brief opens on this company's trade, so the homeowner compares like with like.
+          const sic = Array.isArray(r.sic) ? r.sic : [];
+          const service = [[/^4322/, 'Plumbing'], [/^4321/, 'Electrical'], [/^4391/, 'Roofing & driveways'], [/^41|^43/, 'Building & extensions'], [/^8130/, 'Gardening & fencing']].find(([re]) => sic.some(code => re.test(code)))?.[1];
+          $('compare-link').href = `/brief?${new URLSearchParams({ ...(service ? { service } : {}), utm_source: 'hobwell', utm_medium: 'check', utm_campaign: 'compare' })}`;
 
           const style = BAND_STYLE[r.band] || BAND_STYLE.ask;
           $('verdict').className = `rounded-2xl p-5 sm:p-6 ${style.panel}`;
@@ -955,11 +959,18 @@
                 ? ['ok', 'Checked on Hobwell', `<a href="/r/${encodeURIComponent(r.hobwellRecord)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See its ID, insurance and trade checks</a>.`]
                 : ['ask', 'Not checked on Hobwell', 'Ask to see proof of public liability insurance and any trade registration (Gas Safe, NICEIC, FENSA).'],
             ];
+            // "Is it Gas Safe?" is what people search before hiring a heating company. Hobwell can only vouch for
+            // businesses it has checked, so for the rest it says so and links to the official register. These rows
+            // hold fixed, trusted HTML (the fourth element); everything else is escaped.
+            const reg = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${label}</a>`;
+            const regSic = Array.isArray(r.sic) ? r.sic : [];
+            if (!r.hobwellRecord && r.trading && regSic.some(code => /^4322/.test(code))) rows.push(['ask', 'Gas Safe: check it yourself', `Hobwell hasn’t checked this company’s Gas Safe registration. Anyone working on gas must be registered: check the engineer’s licence number on the ${reg('https://www.gassaferegister.co.uk/find-an-engineer-or-check-the-register/', 'Gas Safe Register')} before work starts.`, true]);
+            if (!r.hobwellRecord && r.trading && regSic.some(code => /^4321/.test(code))) rows.push(['ask', 'Electrical registration: check it yourself', `Hobwell hasn’t checked this company’s electrical registration. Search NICEIC, NAPIT and the other approved schemes at once on the ${reg('https://www.electricalcompetentperson.co.uk/', 'Electrical Competent Person Register')}.`, true]);
             const TONE = { ok: ['check', 'text-[#244B3D]', 'Fine'], ask: ['circle-help', 'text-[#5C4A2E]', 'Ask'], stop: ['octagon-x', 'text-[#7B2D22]', 'Stop'] };
-            $('deposit-list').innerHTML = rows.map(([tone, title, why]) => `
+            $('deposit-list').innerHTML = rows.map(([tone, title, why, trusted]) => `
               <li class="flex items-start gap-3 py-3">
                 <i data-lucide="${TONE[tone][0]}" class="mt-0.5 h-4 w-4 shrink-0 ${TONE[tone][1]}" aria-hidden="true"></i>
-                <span><span class="block text-[#263E34]"><span class="sr-only">${TONE[tone][2]}: </span>${esc(title)}</span><span class="mt-0.5 block text-sm leading-relaxed text-[#4E5B4C]">${tone === 'ok' && why.startsWith('<a ') ? why : esc(why)}</span></span>
+                <span><span class="block text-[#263E34]"><span class="sr-only">${TONE[tone][2]}: </span>${esc(title)}</span><span class="mt-0.5 block text-sm leading-relaxed text-[#4E5B4C]">${trusted || (tone === 'ok' && why.startsWith('<a ')) ? why : esc(why)}</span></span>
               </li>`).join('');
             $('deposit-advice').textContent = r.trading
               ? 'Whoever you hire: pay deposits by credit card where you can (for £100 to £30,000, Section 75 means the card company shares responsibility if things go wrong), keep the deposit to what’s needed for materials, and get the price, start date and guarantee in writing first.'

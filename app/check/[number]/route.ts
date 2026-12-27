@@ -43,8 +43,10 @@ function describe(r: PublicReport) {
   const year = r.sheet.incorporated?.slice(0, 4)
   const facts = `${niceName(r.name)} (${r.number}): ${r.status.toLowerCase()} limited company${r.sheet.office ? ` in ${r.sheet.office}` : ''}${year ? `, incorporated ${year}` : ''}.`
   const verified = r.hobwellRecord ? 'Verified on Hobwell: ID and insurance checked.' : 'Not yet verified by Hobwell.'
+  // What people search before hiring a gas or electrical firm, answered honestly: how to check it, not a claim.
+  const registration = r.hobwellRecord ? null : r.sic.some(code => code.startsWith('4322')) ? 'How to check its Gas Safe registration.' : r.sic.some(code => code.startsWith('4321')) ? 'How to check its electrical registration.' : null
   // Kept near Google's ~160-character snippet, with the facts searchers scan for first.
-  return `${facts} ${verified} Free Companies House check.`
+  return `${facts} ${verified} ${registration ?? 'Free Companies House check.'}`
 }
 
 // The check page template carries its own canonical link, so swap it rather than adding a second.
