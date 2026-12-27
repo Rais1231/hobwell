@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     const created = await createBrief(userId, input.value, link, { requestedTradeId: requested?.userId ?? (body.requestedTrade ? 'unknown' : null) })
     if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
     // Ticked "Send me updates on WhatsApp": uses the phone number they just gave, and only if it's a UK mobile.
-    if (body.whatsapp === true && whatsappReady()) await optIn(userId, input.value.phone, 'brief').catch(() => false)
+    if (body.whatsapp === true && (await whatsappReady())) await optIn(userId, input.value.phone, 'brief').catch(() => false)
     // Nobody free for it: tell opted-in tradespeople for that service and district now, after the response is sent.
     if (!created.matched) after(() => alertNewWaitingJob(created.ref, link))
     // Meta's server copy of "a job was sent" (lib/meta-capi.ts): only with advertising consent, and only the service.

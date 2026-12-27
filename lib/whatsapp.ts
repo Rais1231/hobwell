@@ -13,7 +13,26 @@ const SITE = 'https://hobwell.co.uk'
 const LANGUAGE = 'en_GB'
 const FOOTER = 'Reply STOP to stop WhatsApp updates'
 
-export const whatsappReady = () => Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID)
+const hasCredentials = () => Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID)
+
+// Credentials alone aren't enough: Meta's test number or a number still being set up can't reach customers, so
+// nothing is offered or sent until Meta reports the sending number as CONNECTED. Checked at most every 15 minutes.
+let live: { ok: boolean; at: number } | null = null
+export async function whatsappReady() {
+  if (!hasCredentials()) return false
+  if (live && Date.now() - live.at < 15 * 60_000) return live.ok
+  try {
+    const res = await fetch(`${GRAPH}/${process.env.WHATSAPP_PHONE_NUMBER_ID}?fields=status`, {
+      headers: { Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}` },
+      signal: AbortSignal.timeout(5_000),
+    })
+    const data = (await res.json().catch(() => ({}))) as { status?: string }
+    live = { ok: res.ok && data.status === 'CONNECTED', at: Date.now() }
+  } catch {
+    live = { ok: false, at: Date.now() - 14 * 60_000 }
+  }
+  return live.ok
+}
 
 /** The templates Hobwell sends. Their wording is approved by Meta, so a change here needs a new template name. */
 export const TEMPLATES = {
@@ -71,7 +90,7 @@ async function sendTemplate(to: string, key: TemplateKey, values: string[]) {
 
 /** Sends a template to whichever of these people opted in. Never throws: email and notifications go out regardless. */
 export async function whatsappUsers(userIds: string[], key: TemplateKey, values: string[]) {
-  if (!whatsappReady() || !userIds.length) return 0
+  if (!userIds.length || !(await whatsappReady())) return 0
   try {
     const rows = await db.select({ phone: whatsappOptin.phone }).from(whatsappOptin).where(and(inArray(whatsappOptin.userId, userIds), eq(whatsappOptin.on, true)))
     const sent = await Promise.all(rows.map(r => sendTemplate(r.phone, key, values).catch(() => false)))
@@ -84,7 +103,7 @@ export async function whatsappUsers(userIds: string[], key: TemplateKey, values:
 
 /** A free-text reply, only allowed within 24 hours of the person messaging Hobwell. */
 export async function replyText(to: string, text: string) {
-  if (!whatsappReady()) return false
+  if (!hasCredentials()) return false
   return (await graph(`${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, { messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }).catch(() => null))?.ok ?? false
 }
 
@@ -134,7 +153,7 @@ export function validSignature(rawBody: string, header: string | null, secret = 
 /** Submits the templates above to Meta for approval (one-off setup; existing ones are left as they are). */
 export async function submitTemplates() {
   const account = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID
-  if (!whatsappReady() || !account) throw new Error('WhatsApp credentials are not set')
+  if (!hasCredentials() || !account) throw new Error('WhatsApp credentials are not set')
   const results: { name: string; status: number; detail: string }[] = []
   for (const t of Object.values(TEMPLATES)) {
     const res = await graph(`${account}/message_templates`, {

@@ -22,14 +22,14 @@ export async function GET(req: Request) {
   const who = await trade(req)
   if ('error' in who) return who.error
   const status = await whatsappStatus(who.userId)
-  return json({ ready: whatsappReady(), on: Boolean(status?.on), number: masked(who.number), mobile: Boolean(who.number) })
+  return json({ ready: await whatsappReady(), on: Boolean(status?.on), number: masked(who.number), mobile: Boolean(who.number) })
 }
 
 export async function POST(req: Request) {
   const who = await trade(req)
   if ('error' in who) return who.error
   if (await limited(`whatsapp-optin:${who.userId}`, 10)) return json({ error: 'rate-limited' }, 429)
-  if (!whatsappReady()) return json({ error: 'not-configured' }, 503)
+  if (!(await whatsappReady())) return json({ error: 'not-configured' }, 503)
   if (!who.number) return json({ error: 'not-a-mobile' }, 400)
   await optIn(who.userId, who.number, 'trade')
   return json({ on: true, number: masked(who.number) })
