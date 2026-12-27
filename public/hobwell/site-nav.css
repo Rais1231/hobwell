@@ -380,3 +380,33 @@ main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"
 /* On pages shown at the homepage's scale the corner keeps its real size, like the header (--hz is that page's
    counter-zoom, set above for laptop and desktop screens). */
 html:is([data-page="home"], [data-scale="home"]) .hb-corner-holder { zoom: var(--hz); }
+
+/* The back corner: the same fold mirrored at the top left. */
+.hb-corner-back { right: auto; left: 0; }
+.hb-corner-back .hb-corner-fold { background: linear-gradient(135deg, #244B3D 0 50%, transparent 50%); }
+.hb-corner-back .hb-corner-fold::after { background: linear-gradient(-45deg, #FFFFFF 0%, #EEF1E8 40%, #DCE2D3 49.5%, transparent 50%); filter: drop-shadow(4px 5px 6px rgba(35, 62, 50, 0.22)); }
+.hb-corner-back .hb-corner-fold > svg { right: auto; left: 13%; }
+.hb-corner-back .hb-corner-tip { transform: translateX(-8px); }
+.hb-corner-back:hover .hb-corner-fold > svg, .hb-corner-back:focus-visible .hb-corner-fold > svg { transform: translateX(-2px); }
+
+/* Arriving on a turned page (set by each page's head script, only for page turns inside the site, so visitors
+   landing from a search see the page at once). The opening settles in one after another: the label, heading, text
+   and form rise in, the photo eases in, and the card lands on top with a small settle, a satisfying moment of
+   "here's the new page". Then the corner gives one flick to say there's more to turn. */
+@keyframes hb-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes hb-photo { from { opacity: 0; transform: scale(1.035); } }
+@keyframes hb-settle { 0% { opacity: 0; transform: translateY(42px); } 65% { opacity: 1; transform: translateY(-4px); } 100% { transform: none; } }
+@keyframes hb-flick { 0%, 100% { width: 76px; height: 76px; } 45% { width: 104px; height: 104px; } }
+html[data-arrive] main :has(> h1) > * { animation: hb-rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: 120ms; }
+html[data-arrive] main :has(> h1) > :nth-child(2) { animation-delay: 190ms; }
+html[data-arrive] main :has(> h1) > :nth-child(3) { animation-delay: 260ms; }
+html[data-arrive] main :has(> h1) > :nth-child(4) { animation-delay: 330ms; }
+html[data-arrive] main :has(> h1) > :nth-child(5) { animation-delay: 400ms; }
+html[data-arrive] main :has(> h1) > :nth-child(n+6) { animation-delay: 460ms; }
+html[data-arrive] .hb-spread figure { animation: hb-photo 760ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both; }
+html[data-arrive] .hb-spread-card { animation: hb-settle 760ms cubic-bezier(0.2, 0.7, 0.2, 1) 420ms both; }
+html[data-arrive] .hb-corner:not(.hb-corner-back) .hb-corner-fold { animation: hb-flick 620ms cubic-bezier(0.3, 0.7, 0.2, 1) 1150ms both; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-arrive] main :has(> h1) > *, html[data-arrive] .hb-spread figure, html[data-arrive] .hb-spread-card,
+  html[data-arrive] .hb-corner .hb-corner-fold { animation: none; }
+}

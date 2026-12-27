@@ -523,7 +523,7 @@
   const TOWNS = 'high-wycombe|marlow|beaconsfield|amersham|aylesbury|maidenhead|slough|reading|oxford';
   const next = [
     [/^\/$/, '/cost', 'What common jobs cost', 'Typical UK prices, so you know a fair quote when you see one.'],
-    [/^\/cost\/?$/, '/quote-check', 'Already got a quote? Check it’s fair', 'Compare it with the typical range, and see what to ask before you agree.'],
+    [/^\/cost\/?$/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
     [/^\/cost\/.+/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
     [/^\/quote-check/, '/check', 'Check the company too', 'A fair price is half of it. See who you’d be paying.'],
     [/^\/check(\/.*)?$/, '/guides', 'Guides for the jobs around your home', 'Plain-English costs and checklists for the days before you hire.'],
@@ -578,4 +578,46 @@
     holder.append(corner);
     header.after(holder);
   }
+})();
+
+// The back corner: the top left folded the other way, turning back to the previous page in the same order as
+// "Next page". Following it marks the turn as going back, so the page slides in from the left (see each page's head).
+(() => {
+  const TRADES = 'plumbers|heating-engineers|electricians|handymen|gardeners';
+  const TOWNS = 'high-wycombe|marlow|beaconsfield|amersham|aylesbury|maidenhead|slough|reading|oxford';
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const trade = path.match(new RegExp(`^/(${TRADES})/.+`));
+  const prev = [
+    [/^\/cost\/?$/, '/', 'Home'],
+    [/^\/cost\/.+/, '/cost', 'What common jobs cost'],
+    [/^\/quote-check/, '/cost', 'What common jobs cost'],
+    [/^\/check(\/.*)?$/, '/cost', 'What common jobs cost'],
+    [/^\/guides\/?$/, '/check', 'Check a company'],
+    [/^\/guides\/.+/, '/guides', 'Guides'],
+    [/^\/tools\/?$/, '/guides', 'Guides'],
+    [/^\/experiences/, '/tools', 'Free tools'],
+    [/^\/about/, '/experiences', 'Real records'],
+    [/^\/open/, '/about', 'About Hobwell'],
+    [/^\/rules/, '/about', 'About Hobwell'],
+    [/^\/business/, '/open', 'How Hobwell works'],
+    [/^\/jobs-waiting/, '/business', 'For tradespeople'],
+    [/^\/(help|contact|doorstep)/, '/', 'Home'],
+    [new RegExp(`^/(${TRADES})/?$`), '/', 'Home'],
+    [new RegExp(`^/(${TOWNS})/?$`), '/', 'Home'],
+  ];
+  let hit = prev.find(([re]) => re.test(path));
+  if (trade) hit = [null, `/${trade[1]}`, trade[1].charAt(0).toUpperCase() + trade[1].slice(1).replace(/-/g, ' ')];
+  const header = document.querySelector('body > header');
+  if (!hit || !header || document.querySelector('.hb-corner-back')) return;
+  const [, href, title] = hit;
+  let holder = document.querySelector('.hb-corner-holder');
+  if (!holder) { holder = document.createElement('div'); holder.className = 'hb-corner-holder'; header.after(holder); }
+  const corner = document.createElement('a');
+  corner.href = href;
+  corner.className = 'hb-corner hb-corner-back';
+  corner.setAttribute('aria-label', `Previous page: ${title}`);
+  corner.innerHTML = '<span class="hb-corner-fold" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="hb-corner-tip" aria-hidden="true"><span class="hb-corner-kicker">Back</span><span class="hb-corner-title"></span></span>';
+  corner.querySelector('.hb-corner-title').textContent = title;
+  corner.addEventListener('click', () => { try { sessionStorage.setItem('hb-turn', 'back'); } catch {} });
+  holder.prepend(corner);
 })();

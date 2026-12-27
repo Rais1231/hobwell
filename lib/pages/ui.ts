@@ -55,7 +55,7 @@ export function block(o: { id: string; label: string; title: string; purpose: st
  */
 export function spread(o: { src: string; alt: string; tag: string; badge?: string; caption: string; captionRight?: string; card: string }) {
   return `
-        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
+        <div class="hb-spread relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
           <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
               <img src="${escapeHtml(o.src)}" alt="${escapeHtml(o.alt)}" width="1200" height="900" class="aspect-[16/10] w-full object-cover" fetchpriority="high" decoding="async">
@@ -67,7 +67,7 @@ export function spread(o: { src: string; alt: string; tag: string; badge?: strin
               ${o.captionRight ? `<span class="tabular-nums">${escapeHtml(o.captionRight)}</span>` : ''}
             </figcaption>
           </figure>
-          <div class="relative z-10 -mt-10 ml-5 sm:ml-10">${o.card}</div>
+          <div class="hb-spread-card relative z-10 -mt-10 ml-5 sm:ml-10">${o.card}</div>
         </div>`
 }
 

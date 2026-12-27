@@ -12,7 +12,7 @@ import { NATIONAL_SERVICES, type NationalService } from '@/lib/national-services
 import { openTrades, openTradesIn, type OpenTrade } from '@/lib/open-standard'
 import { jobSlug } from '@/lib/quote-check'
 import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-template'
-import { cardHead, label, ui } from '@/lib/pages/ui'
+import { cardHead, homeScale, label, spread, ui } from '@/lib/pages/ui'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { planningSummary, type PlanningSummary } from '@/lib/planning'
 import { curatedTowns } from '@/lib/check/coverage'
@@ -405,17 +405,25 @@ export async function townHubPage(town: Town, origin: string) {
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: town.name }])}
-      <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
+      <section class="grid gap-12 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
           <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(town.name)}, ${escapeHtml(town.county)}</p>
-          <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">Checked tradespeople in ${escapeHtml(town.name)}</h1>
+          <h1 class="mt-6 max-w-2xl ${ui.h1}">Checked tradespeople in ${escapeHtml(town.name)}</h1>
           <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">Describe the job and add your postcode. Hobwell sends it to up to three local professionals whose ID and insurance we’ve checked, and you compare their quotes. Free to post, nothing booked until you choose.</p>
           ${briefForm(townPlace(town), null)}
         </div>
-        <aside aria-labelledby="areas-title" class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-8">
+        ${spread({
+          src: '/hobwell/img/town.webp',
+          alt: 'A quiet street of red-brick Victorian terraced houses with sage green and cream front doors and lavender in the front gardens',
+          tag: 'Local, and checked.',
+          badge: town.name,
+          caption: `Checked tradespeople across ${town.name}.`,
+          captionRight: town.districts.length > 1 ? `${town.districts[0].code}–${town.districts[town.districts.length - 1].code}` : town.districts[0]?.code,
+          card: `<aside aria-labelledby="areas-title" class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:px-7 sm:py-6">
           <h2 id="areas-title" class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-[#4E5B4C]"><span>Areas covered</span><span>${escapeHtml(town.name)}</span></h2>
           <ul class="mt-2">${districts}</ul>
-        </aside>
+        </aside>`,
+        })}
       </section>
 
       <section aria-labelledby="trades-title" class="py-10">
@@ -428,7 +436,7 @@ export async function townHubPage(town: Town, origin: string) {
       ${tradeJoinBox(town.name, null)}
       ${nearbyAreas(town)}`
 
-  return renderPage(
+  return homeScale(renderPage(
     template,
     {
       title: `Checked tradespeople in ${town.name} — Hobwell`,
@@ -439,7 +447,7 @@ export async function townHubPage(town: Town, origin: string) {
       jsonLd: [breadcrumbLd(origin, [{ name: 'Home', path: '/' }, { name: town.name, path }]), townHubLd(origin, town, path)],
     },
     body,
-  )
+  ))
 }
 
 // ---- /<trade>/<location>: plumbers in Reading, electricians in Buckinghamshire, plumbers in Manchester ----
@@ -854,7 +862,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
           <p class="mt-6 max-w-xl ${ui.lead}">${escapeHtml(trade.intro)} Describe the job and Hobwell sends it to up to three checked ${escapeHtml(tradeName)} who cover your postcode.</p>
           ${briefForm(locationPlace(location), tradeBrief(trade))}
         </div>
-        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
+        <div class="hb-spread relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
           <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
               <img src="/hobwell/img/trade-${trade.slug}.webp" alt="${escapeHtml(TRADE_PHOTO_ALT[trade.slug] ?? '')}" width="1200" height="900" class="aspect-[16/10] w-full object-cover" fetchpriority="high" decoding="async">
@@ -866,7 +874,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
               ${districtSpan ? `<span class="tabular-nums">${escapeHtml(districtSpan)}</span>` : ''}
             </figcaption>
           </figure>
-          <article aria-labelledby="checks-title" class="relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:px-7 sm:py-6">
+          <article aria-labelledby="checks-title" class="hb-spread-card relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:px-7 sm:py-6">
             ${cardHead('What we check first', 'Before any brief')}
             <div class="mt-4 flex items-start justify-between gap-4">
               <div class="min-w-0">

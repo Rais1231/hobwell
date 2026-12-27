@@ -259,10 +259,12 @@ function exampleCard(job: QuoteJob | undefined) {
         </aside>`
 }
 
+const H2 = "font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]"
+
 export async function costIndexPage(origin: string) {
   const [template, all] = await Promise.all([loadTemplate('town'), quoteJobs()])
   const groups = Object.entries(TRADES)
-    .map(([key, t]) => ({ t, jobs: all.filter(j => j.trade === key) }))
+    .map(([key, t]) => ({ key, t, jobs: all.filter(j => j.trade === key) }))
     .filter(g => g.jobs.length)
   const example = all.find(j => /boiler service/i.test(j.name)) ?? all[0]
   const body = `
@@ -283,20 +285,63 @@ export async function costIndexPage(origin: string) {
         </div>
         ${spread({ src: QUOTE_PHOTO[0], alt: QUOTE_PHOTO[1], tag: 'Fair prices, in the open.', badge: 'Typical UK costs', caption: 'From published UK trade price guides.', captionRight: `${all.length} jobs`, card: exampleCard(example) })}
       </section>
-      <div id="cost-groups" class="mb-16 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        ${groups
-          .map(
-            g => `<section data-cost-group class="${ui.card} p-6 sm:p-7">
-              ${cardHead(`${g.t.label} jobs`, `${g.jobs.length}`)}
-              <h2 class="sr-only">${escapeHtml(capitalise(g.t.label))} jobs</h2>
-              <ul class="mt-2 flex flex-col">${g.jobs
-                .map(j => `<li data-cost-job="${escapeHtml(j.name.toLowerCase())}" class="${ui.rowItem}"><a href="/cost/${encodeURIComponent(j.slug)}" class="${ui.row}"><span class="${ui.rowLink}">${escapeHtml(j.name)}</span><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`)
+      <section aria-labelledby="all-jobs-title" class="pt-6 lg:pt-10">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div>
+            ${label('Every job we price', 'mb-4')}
+            <h2 id="all-jobs-title" class="${H2}">Find your job, see the fair price.</h2>
+          </div>
+          <p class="max-w-md text-[15px] leading-relaxed text-pretty text-[#4E5B4C]">Tap any job for what’s usually included, what pushes the price up and the questions to ask before you agree.</p>
+        </div>
+        <div id="cost-groups" class="mt-10 columns-1 gap-x-12 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:columns-2 sm:p-9 lg:columns-3">
+          ${groups
+            .map(
+              g => `<section data-cost-group aria-labelledby="group-${escapeHtml(g.key)}" class="mb-9 break-inside-avoid last:mb-0">
+              <h3 id="group-${escapeHtml(g.key)}" class="flex items-center justify-between gap-3 border-b border-[#DDE2D5] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]"><span>${escapeHtml(capitalise(g.t.label))} jobs</span><span>${g.jobs.length}</span></h3>
+              <ul class="flex flex-col">${g.jobs
+                .map(j => `<li data-cost-job="${escapeHtml(j.name.toLowerCase())}" class="border-t border-[#EEF0E9] first:border-t-0"><a href="/cost/${encodeURIComponent(j.slug)}" class="group flex items-baseline justify-between gap-4 py-2.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span class="text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(j.name)}</span><span class="shrink-0 tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`)
                 .join('')}</ul>
             </section>`,
-          )
-          .join('')}
-      </div>
-      <p id="cost-empty" hidden class="mb-16 ${ui.card} p-8 text-center ${ui.body}">No job matches that yet. <a href="/brief" class="${ui.link}">Describe it in your own words</a> and checked local professionals will quote.</p>
+            )
+            .join('')}
+        </div>
+        <p id="cost-empty" hidden class="mt-10 rounded-[28px] border border-dashed border-[#DDE2D5] p-8 text-center ${ui.body}">No job matches that yet. <a href="/brief" class="${ui.link}">Describe it in your own words</a> and checked local professionals will quote.</p>
+      </section>
+      <section aria-labelledby="quote-check-title" class="pt-8">
+        <div class="grid gap-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
+          <div>
+            <h2 id="quote-check-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
+            <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">See if the price is fair against the typical range, and check the company on Companies House. Free, in a few seconds.</p>
+          </div>
+          <form action="/quote-check#result" method="get" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto] sm:items-end">
+            <div>
+              <label for="index-quote-job" class="mb-1.5 block text-sm text-[#4E5B4C]">The job</label>
+              <select id="index-quote-job" name="job" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">${groups.map(g => `<optgroup label="${escapeHtml(capitalise(g.t.label))} jobs">${g.jobs.map(j => `<option value="${escapeHtml(j.slug)}"${j === example ? ' selected' : ''}>${escapeHtml(j.name)}</option>`).join('')}</optgroup>`).join('')}</select>
+            </div>
+            <div>
+              <label for="index-quote-price" class="mb-1.5 block text-sm text-[#4E5B4C]">They quoted (£)</label>
+              <input id="index-quote-price" name="price" type="number" inputmode="numeric" min="1" step="1" required placeholder="e.g. 140" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
+            </div>
+            <button type="submit" class="h-[42px] rounded-xl bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check it</button>
+          </form>
+        </div>
+      </section>
+      <section aria-labelledby="numbers-title" class="mt-16 border-t border-[#DDE2D5] pt-16 lg:mt-24 lg:pt-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            ${label('How we price', 'mb-4')}
+            <h2 id="numbers-title" class="${H2}">Where the numbers come from.</h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-pretty text-[#4E5B4C]">No guesswork and nothing to sell you: each range is the middle of what published UK guides say people pay.</p>
+          </div>
+          <ul class="grid min-w-0 gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-3 sm:p-9">
+            ${[
+              ['book-open', 'From published guides', 'Each range comes from UK trade price guides and surveys. A job’s page names its source where there is one.'],
+              ['receipt', 'A normal daytime visit', 'Prices include VAT, for a standard job in working hours, outside London.'],
+              ['map-pin', 'London and emergencies', `London usually runs about ${Math.round((LONDON - 1) * 100)}% higher, and out-of-hours call-outs about ${Math.round((URGENT - 1) * 100)}% more.`],
+            ].map(([i, t, d]) => `<li><span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]">${icon(i, 18)}</span><h3 class="mt-4 text-[15px] font-medium text-[#263E34]">${t}</h3><p class="mt-1.5 text-sm leading-relaxed text-[#4E5B4C]">${d}</p></li>`).join('')}
+          </ul>
+        </div>
+      </section>
       <script>
         (() => {
           const input = document.getElementById('cost-search');
