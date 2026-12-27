@@ -174,6 +174,44 @@ export type SiteLookup =
   | { ok: true; host: string; name: string; companies: { number: string; name: string; status: string | null }[] }
   | { ok: false; reason: 'bad-url' | 'unreachable' }
 
+// Role addresses first: a business inbox rather than a named person's, where the site shows one.
+const ROLE = /^(info|enquiries|enquiry|hello|office|contact|sales|admin|bookings|mail|support|accounts|service|quotes)@/i
+const EMAIL = /[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,190}\.[A-Z]{2,24}/gi
+
+export type SiteContact = { ok: true; host: string; confirmed: boolean; emails: string[] } | { ok: false; reason: 'bad-url' | 'unreachable' }
+
+/**
+ * For staff outreach to a limited company: whether this site shows that company's number (so it's the right
+ * business), and the email addresses it publishes on its own domain, role addresses first. Same narrow fetcher and
+ * page limit as lookupSite. Addresses on other domains (web designers, Gmail) are left out.
+ */
+export async function siteContact(raw: string, companyNumber: string): Promise<SiteContact> {
+  const start = vetUrl(raw)
+  if (!start) return { ok: false, reason: 'bad-url' }
+  const home = await fetchPage(new URL('/', start))
+  const first = home ?? (start.pathname !== '/' ? await fetchPage(start) : null)
+  if (!first) return { ok: false, reason: 'unreachable' }
+  const host = first.url.hostname
+  const domain = host.replace(/^www\./, '').toLowerCase()
+  const pages = [first.html]
+  for (const path of EXTRA_PATHS.slice(0, 3)) {
+    const page = await fetchPage(new URL(path, first.url))
+    if (page && page.url.hostname === host) pages.push(page.html)
+  }
+  const confirmed = pages.some(html => numbersIn(html).includes(companyNumber))
+  const found = new Set<string>()
+  for (const html of pages) {
+    const decoded = html.replace(/&#64;|&commat;/gi, '@').replace(/%40/g, '@')
+    for (const m of decoded.matchAll(EMAIL)) {
+      const email = m[0].toLowerCase().replace(/^mailto:/, '')
+      const at = email.split('@')[1]
+      if (at === domain || at.endsWith(`.${domain}`)) found.add(email)
+    }
+  }
+  const emails = [...found].sort((a, b) => Number(ROLE.test(b)) - Number(ROLE.test(a))).slice(0, 3)
+  return { ok: true, host, confirmed, emails }
+}
+
 /** Looks for the company number on a site's homepage, then its contact, about and legal pages. */
 export async function lookupSite(raw: string): Promise<SiteLookup> {
   const start = vetUrl(raw)

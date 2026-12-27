@@ -633,6 +633,9 @@ export const tradeOutreach = pgTable('trade_outreach', {
   lastContactAt: timestamp('last_contact_at', { withTimezone: true }),
   /** The day to get back in touch, as YYYY-MM-DD (UK date). */
   callBackOn: text('call_back_on'),
+  // The company's own website (confirmed to show its company number) and the business email it publishes there.
+  website: text('website'),
+  email: text('email'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })

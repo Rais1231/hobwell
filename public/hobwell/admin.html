@@ -290,6 +290,21 @@
             </label>
             <button type="submit" class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Add</button>
           </form>
+          <form id="outreach-import" class="mt-3 flex flex-wrap items-end gap-2">
+            <label class="flex flex-col gap-1 text-sm text-[#4E5B4C]">Or add a town’s electricians, plumbers and roofers
+              <select name="town" required class="min-h-10 w-64 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-sm text-[#263E34]"></select>
+            </label>
+            <button type="submit" class="inline-flex min-h-10 items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#263E34] transition hover:border-[#929E73]">Import from Companies House</button>
+          </form>
+          <details class="mt-3 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">
+            <summary class="cursor-pointer text-[#244B3D]">Emailing these companies: the rules</summary>
+            <ul class="mt-2 flex list-disc flex-col gap-1 pl-5">
+              <li>Send from your own mailbox, one at a time, after reading the draft. Never through Hobwell’s system email: that’s what job alerts depend on.</li>
+              <li>Only limited companies (everyone here is from the register), only their business address. Every draft ends with who we are and how to opt out.</li>
+              <li>If they say no thanks, set them to <strong class="font-medium text-[#263E34]">Not interested</strong>. Hobwell won’t draft to them again.</li>
+              <li>Drafts only use facts we hold. Check Gas Safe or NICEIC yourself on their registers before mentioning them.</li>
+            </ul>
+          </details>
           <p id="outreach-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
           <ul id="outreach-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
@@ -769,6 +784,8 @@
         const LABEL = { 'to-contact': 'To contact', contacted: 'Contacted', interested: 'Interested', 'not-interested': 'Not interested' };
         const render = data => {
           const c = data.counts;
+          const towns = $('outreach-import').town;
+          if (data.towns && !towns.options.length) towns.innerHTML = data.towns.map(t => `<option value="${esc(t.slug)}"${t.slug === 'high-wycombe' ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
           $('outreach-counts').textContent = data.items.length
             ? `${c.callBacksDue ? `${c.callBacksDue} call-back${c.callBacksDue === 1 ? '' : 's'} due · ` : ''}${c.joined} joined · ${c.interested} interested · ${c.contacted} contacted · ${c['to-contact']} to contact · ${c['not-interested']} not interested`
             : '';
@@ -789,7 +806,22 @@
                     <label class="flex flex-col gap-1 text-[#4E5B4C]">Call back on<input data-field="callBackOn" type="date" value="${esc(i.callBackOn)}" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label>
                     <button type="button" data-action="update" class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-[#FFFFFF] transition hover:bg-[#1B3B30]">Save</button>
                     <button type="button" data-action="remove" class="inline-flex min-h-10 items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-[#263E34] transition hover:border-[#929E73]">Remove</button>
-                  </div>`}
+                  </div>
+                  ${i.status === 'not-interested' ? '' : `<div class="flex flex-wrap items-end gap-2 border-t border-[#DDE2D5] pt-3">
+                    <label class="flex w-full flex-col gap-1 text-[#4E5B4C] sm:w-72">Their website<input data-field="website" maxlength="300" value="${esc(i.website)}" placeholder="e.g. smithplumbing.co.uk" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label>
+                    <button type="button" data-action="contact" class="inline-flex min-h-10 items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-[#263E34] transition hover:border-[#929E73]">Find email</button>
+                    <button type="button" data-action="draft" class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-[#FFFFFF] transition hover:bg-[#1B3B30]">Write email</button>
+                    <span class="text-[#4E5B4C]">${i.email ? `Email: <a href="mailto:${esc(i.email)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(i.email)}</a>` : 'No email yet'}</span>
+                  </div>
+                  <div data-draft hidden class="flex flex-col gap-2 rounded-xl bg-[#F0F3E9] p-3">
+                    <label class="flex flex-col gap-1 text-[#4E5B4C]">Subject<input data-field="subject" maxlength="120" class="min-h-10 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 text-[#263E34]"></label>
+                    <label class="flex flex-col gap-1 text-[#4E5B4C]">Email<textarea data-field="body" rows="12" class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-3 leading-relaxed text-[#263E34]"></textarea></label>
+                    <p data-field="facts" class="text-xs leading-relaxed text-[#4E5B4C]"></p>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" data-action="send" class="inline-flex min-h-10 items-center rounded-full bg-[#244B3D] px-4 text-[#FFFFFF] transition hover:bg-[#1B3B30]">Open in my email</button>
+                      <button type="button" data-action="copy" class="inline-flex min-h-10 items-center rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-[#263E34] transition hover:border-[#929E73]">Copy</button>
+                    </div>
+                  </div>`}`}
                 </li>`;
               }).join('')
             : '<li class="text-sm text-[#4E5B4C]">No companies yet. Add one by its company number.</li>';
@@ -818,11 +850,67 @@
             button.disabled = false;
           }
         });
+        $('outreach-import').addEventListener('submit', async event => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const button = form.querySelector('button');
+          button.disabled = true;
+          status('Searching Companies House…');
+          try {
+            const data = await call({ action: 'import', town: form.town.value });
+            status(`Found ${data.imported.found} active electrical, plumbing and roofing companies. Added ${data.imported.added} new to the list.`);
+          } catch (error) {
+            status(error.code === 'rate-limited' ? 'That’s a lot of imports in an hour. Try again later.' : 'Couldn’t search Companies House. Try again in a minute.');
+          } finally {
+            button.disabled = false;
+          }
+        });
         $('outreach-list').addEventListener('click', async event => {
           const btn = event.target.closest('[data-action]');
           if (!btn) return;
           const item = btn.closest('[data-id]');
           const id = Number(item.dataset.id);
+          const action = btn.dataset.action;
+          const field = name => item.querySelector(`[data-field="${name}"]`);
+          if (action === 'copy') {
+            await navigator.clipboard.writeText(`${field('subject').value}\n\n${field('body').value}`).then(() => status('Copied. Paste it into your email.'), () => status('Couldn’t copy: select the text and copy it instead.'));
+            return;
+          }
+          if (action === 'send') {
+            const to = item.dataset.email || '';
+            location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(field('subject').value)}&body=${encodeURIComponent(field('body').value)}`;
+            status('Opened in your email. Once it’s sent, set them to Contacted and Save.');
+            return;
+          }
+          if (action === 'contact' || action === 'draft') {
+            btn.disabled = true;
+            status(action === 'contact' ? 'Checking their website…' : 'Writing a draft from what we know…');
+            try {
+              if (action === 'contact') {
+                const data = await call({ action: 'contact', id, website: field('website').value });
+                const c = data.contact;
+                status(!c.confirmed ? `${c.host} doesn’t show this company’s number, so it may not be theirs. Nothing saved.` : c.emails.length ? `Confirmed ${c.host}. Saved ${c.emails[0]}${c.emails.length > 1 ? ` (also found: ${c.emails.slice(1).join(', ')})` : ''}.` : `Confirmed ${c.host}, but it doesn’t publish an email on its own domain. Try their contact page or phone them.`);
+              } else {
+                const res = await fetch('/api/admin/outreach', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'draft', id }) });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw Object.assign(new Error(String(res.status)), { code: data.error });
+                const d = data.draft;
+                const box = item.querySelector('[data-draft]');
+                field('subject').value = d.subject;
+                field('body').value = d.body;
+                item.dataset.email = d.to || '';
+                field('facts').textContent = `Based on: ${d.facts.openJobsInTheirAreaLast60Days} open ${d.facts.trade || ''} jobs in ${d.facts.district || 'their area'} in the last 60 days, ${d.facts.checkedBusinessesListedForTheirTradeInTheirPostcodeDistrict} checked businesses listed for it there.${d.to ? '' : ' No email saved yet: find it first, or add the address in your email.'} Read it before sending.`;
+                box.hidden = false;
+                status('Draft ready below. Edit anything you like.');
+              }
+            } catch (error) {
+              const DRAFT_ERRORS = { 'opted-out': 'They asked not to be contacted, so there’s no draft.', joined: 'They’ve already joined.', 'bad-url': 'That doesn’t look like a website address.', unreachable: 'Couldn’t open that website.', 'rate-limited': 'That’s a lot in an hour. Try again later.' };
+              status(DRAFT_ERRORS[error.code] ?? 'That didn’t work. Try again.');
+            } finally {
+              btn.disabled = false;
+            }
+            return;
+          }
           if (btn.dataset.action === 'remove' && !confirm('Remove this company from the list?')) return;
           btn.disabled = true;
           try {
