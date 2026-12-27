@@ -50,6 +50,28 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
   const imageUrl = `${origin}/quote-check/og?${resultQuery(c)}`
   const shareText = `Quote check${c.area ? ` (${c.area})` : ''}: ${money(c.price)} for "${c.job.name}" vs a typical UK range of ${money(c.low)}–${money(c.high)}${c.gap ? ` (${c.gap})` : ''}.${c.company ? ` Company: ${c.company.label}.` : ''} Am I right to push back? Check yours free:`
   const conditions = [c.area, c.london ? 'London prices' : null, c.urgent ? 'emergency or out-of-hours visit' : null].filter(Boolean).join(' · ')
+  // The homeowner, not Hobwell, asks whoever quoted to get checked: one message from their own phone or email, with
+  // a link to the free trade sign-up (business.html greets them). Not shown once Hobwell has checked the company.
+  const askLink = 'https://hobwell.co.uk/business?quoted=1&utm_source=homeowner&utm_medium=message&utm_campaign=quote_check_ask'
+  const askMessage = `Hi, thanks for the quote. Before I go ahead, could you add your ID and insurance to a free Hobwell page, so I can see they’ve been checked? It only takes a few minutes and costs nothing: ${askLink}`
+  const askButton = 'inline-flex min-h-11 items-center gap-2 rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]'
+  const askBox = c.company?.checked
+    ? ''
+    : `<div class="flex flex-col gap-3 rounded-2xl border border-[#929E73] bg-[#F0F3E9] p-5 sm:p-6">
+            <h3 class="text-lg font-normal tracking-tight">Ask whoever quoted to get checked</h3>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34]">Before you go ahead, send them one message. Once they add their ID and insurance and Hobwell checks them, you can see it on their company page.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://wa.me/?text=${encodeURIComponent(askMessage)}" target="_blank" rel="noopener noreferrer" data-ask="whatsapp" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">${icon('message-circle', 16)}WhatsApp</a>
+              <a href="sms:?&body=${encodeURIComponent(askMessage)}" data-ask="text" class="${askButton}">${icon('smartphone', 16)}Text</a>
+              <a href="mailto:?subject=${encodeURIComponent('About your quote')}&body=${encodeURIComponent(askMessage)}" data-ask="email" class="${askButton}">${icon('mail', 16)}Email</a>
+              <button type="button" id="qc-ask-copy" data-message="${escapeHtml(askMessage)}" class="${askButton}">${icon('copy', 16)}<span>Copy message</span></button>
+            </div>
+            <details class="text-sm text-[#4E5B4C]">
+              <summary class="cursor-pointer text-[#244B3D]">See the message</summary>
+              <p class="mt-2 max-w-2xl rounded-xl bg-[#FFFFFF] p-3 leading-relaxed text-[#263E34]">${escapeHtml(askMessage)}</p>
+            </details>
+            <p class="text-sm leading-relaxed text-[#4E5B4C]">It’s sent from your own phone or email. Hobwell doesn’t contact them, and it’s free for them.</p>
+          </div>`
   return `
         <section id="result" aria-labelledby="qc-result" class="flex scroll-mt-6 flex-col gap-6">
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
@@ -86,6 +108,7 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
               <p id="qc-index-status" role="status" aria-live="polite" class="text-sm text-[#4E5B4C]"></p>
             </div>
           </div>
+          ${askBox}
           <div class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
               <h3 class="text-lg font-normal tracking-tight">Questions worth asking</h3>
@@ -120,6 +143,14 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             });
             // Vercel Web Analytics: a result page was viewed. Never the price or job details.
             window.va?.('event', { name: 'Quote check run', data: { where: 'quote-check' } });
+            const askCopy = document.getElementById('qc-ask-copy');
+            askCopy?.addEventListener('click', async () => {
+              await navigator.clipboard?.writeText(askCopy.dataset.message).catch(() => {});
+              askCopy.lastChild.textContent = 'Copied';
+              setTimeout(() => { askCopy.lastChild.textContent = 'Copy message'; }, 1500);
+              window.va?.('event', { name: 'Quote check ask sent', data: { how: 'copy' } });
+            });
+            document.querySelectorAll('[data-ask]').forEach(a => a.addEventListener('click', () => window.va?.('event', { name: 'Quote check ask sent', data: { how: a.dataset.ask } })));
             const copy = document.getElementById('qc-copy');
             copy.addEventListener('click', async () => {
               await navigator.clipboard?.writeText(data.url).catch(() => {});

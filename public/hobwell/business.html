@@ -174,6 +174,17 @@
           window.va?.('event', { name: 'Invite opened', data: { service } });
         })();
       </script>
+      <script>
+        (() => {
+          // Arrived from a homeowner's "Ask whoever quoted to get checked" message on the quote checker.
+          if (new URLSearchParams(location.search).get('quoted') !== '1') return;
+          const banner = document.getElementById('invite-banner');
+          banner.querySelector('span').textContent = 'A customer checked your quote on Hobwell and asked you to get checked before they go ahead. It’s free: create your business account and add your ID and insurance. Once they’re checked, every customer who looks you up can see it, and your quotes can link to your checked record.';
+          banner.hidden = false;
+          addEventListener('DOMContentLoaded', () => { document.getElementById('banner-join').hidden = false; });
+          window.va?.('event', { name: 'Quote ask opened' });
+        })();
+      </script>
       <p id="claim-banner" hidden="" role="status" class="mb-4 flex items-start gap-3 rounded-2xl bg-[#244B3D] p-4 text-[15px] leading-relaxed text-[#EEF1DF] sm:p-5"><i data-lucide="badge-check" class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true"></i><span></span></p>
       <a id="banner-join" hidden="" href="/sign-up?as=trade" class="mb-6 inline-flex items-center gap-3 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Create your free business account<i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
       <script>
