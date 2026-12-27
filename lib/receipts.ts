@@ -68,7 +68,8 @@ function addMonths(isoDay: string, months: number) {
   return d.toISOString().slice(0, 10)
 }
 
-export function signCredential(credential: ReceiptCredential) {
+/** Signs any Hobwell credential (work receipts, trade verifications) with the same published key. */
+export function signCredential(credential: { issuer: { id: string } }) {
   const k = signingKeys()
   if (!k) return null
   const header = b64url(JSON.stringify({ alg: 'EdDSA', typ: 'vc+jwt', kid: k.jwk.kid }))

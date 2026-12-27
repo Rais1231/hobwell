@@ -84,6 +84,7 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
           <section aria-labelledby="checked-title" class="mt-10 border-t border-[#DDE2D5] pt-6">
             <h2 id="checked-title" class="text-lg font-normal tracking-tight">What Hobwell has checked</h2>
             <ul class="mt-2 divide-y divide-[#DDE2D5]">${credentials}</ul>
+            <p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">About to pay them? <a href="/verify/${encodeURIComponent(trade.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Run a live, signed check</a> of their company status and checks right now.</p>
           </section>
 
           <section aria-labelledby="standard-title" class="mt-8 rounded-2xl bg-[#F0F3E9] p-5">
