@@ -3,7 +3,7 @@
   "name": "Hobwell quote links",
   "short_name": "Hobwell",
   "version": "1.0.0",
-  "description": "Highlight a quote you've written anywhere (Gmail, WhatsApp Web, Xero) and turn it into a Hobwell quote link your customer can accept.",
+  "description": "Highlight a quote you've written in Gmail, WhatsApp Web or Xero and turn it into a Hobwell quote link your customer can accept.",
   "homepage_url": "https://hobwell.co.uk/quote-links-extension",
   "permissions": ["contextMenus"],
   "background": { "service_worker": "background.js" },
