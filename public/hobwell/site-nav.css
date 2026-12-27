@@ -47,7 +47,7 @@ header [data-nav-group] .nav-panel {
   border-style: solid;
   border-color: #DDE2D5;
   border-radius: 0;
-  background: #FAF9F6;
+  background: #FFFFFF;
   box-shadow: none;
   transform: none;
 }
@@ -126,6 +126,10 @@ header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"]
 @media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) {
   html[data-page="home"] body > header, html[data-page="home"] body > [data-site-banner] { zoom: 1.3281; }
 }
+
+/* The header bar is white, the same as the job record card, so it stands a step apart from the off-white page.
+   (The [class] makes this win over the colour class written on each page's header.) */
+body > header[class] { background-color: #FFFFFF; }
 
 /* A roomier header bar on laptops and desktops, on every page, so the menu names have space around them. */
 @media (min-width: 1024px) {
