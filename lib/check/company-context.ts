@@ -185,6 +185,16 @@ export async function companyContextHtml(r: PublicReport) {
         ? `Yes. It has a <a href="/r/${encodeURIComponent(r.hobwellRecord)}" class="${link}">Hobwell record</a>, with its ID and insurance checked against the official source.`
         : 'Not yet. Hobwell hasn’t checked its ID or insurance, so ask to see proof of public liability insurance and any trade registration before you hire.',
     },
+    // What people search before hiring a gas or electrical firm. Hobwell only vouches for what it has checked, so
+    // for anyone else the answer is how to check, on the official register.
+    !r.hobwellRecord && r.sic.some(code => code.startsWith('4322')) && {
+      q: `Is ${name} Gas Safe registered?`,
+      a: `Hobwell hasn’t checked. Anyone working on gas appliances must be on the Gas Safe Register, so check the engineer’s licence number on the <a href="https://www.gassaferegister.co.uk/find-an-engineer-or-check-the-register/" rel="noopener noreferrer" class="${link}">Gas Safe Register</a> before work starts, and ask to see their ID card.`,
+    },
+    !r.hobwellRecord && r.sic.some(code => code.startsWith('4321')) && {
+      q: `Is ${name} registered with NICEIC or NAPIT?`,
+      a: `Hobwell hasn’t checked. The <a href="https://www.electricalcompetentperson.co.uk/" rel="noopener noreferrer" class="${link}">Electrical Competent Person Register</a> searches NICEIC, NAPIT and the other approved schemes at once. Notifiable work, like a new consumer unit, needs a registered electrician or building control sign-off.`,
+    },
   ].filter((x): x is { q: string; a: string } => Boolean(x))
   const answersHtml = `
             <div class="mt-6 flex flex-col gap-4 border-t border-[#DDE2D5] pt-4">
@@ -220,7 +230,7 @@ export async function companyContextHtml(r: PublicReport) {
             ${answersHtml}
             ${guidance}
             <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <a href="/brief" class="${button}">Get 3 blind quotes from checked professionals</a>
+              <a href="/brief?${escapeHtml(new URLSearchParams({ ...(services[0] ? { service: services[0] } : {}), utm_source: 'hobwell', utm_medium: 'check', utm_campaign: 'compare' }).toString())}" class="${button}">Get 3 blind quotes from checked professionals</a>
               ${claim}
               <a href="/tools/company-watch?number=${encodeURIComponent(r.number)}" class="${link} text-sm">Get an email if its status changes</a>
               ${correction}

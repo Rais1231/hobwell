@@ -31,10 +31,10 @@
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e7a0fea4">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=397853c7">
     <style>[hidden] { display: none !important; }</style>
-    <script src="/hobwell/vendor/lucide.min.js?v=946573d9"></script>
+    <script src="/hobwell/vendor/lucide.min.js?v=77c2e314"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=5efa2add"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js?v=e247be39"></script>
     <script src="/hobwell/site-nav.js?v=37409c4a" defer></script>
     <script src="/hobwell/quote-rules.js?v=6e8b87ba" defer></script>
     <script src="/hobwell/clear-quote.js?v=2bd8790a" defer></script>
@@ -441,7 +441,12 @@
               <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60"><i data-lucide="link" class="h-4 w-4"></i>Create quote link</button>
               <p id="ql-status" role="status" class="text-sm text-[#4E5B4C]"></p>
             </div>
+            <div id="ql-share" hidden class="flex flex-wrap items-center gap-2 sm:col-span-2">
+              <a id="ql-share-wa" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="message-circle" class="h-4 w-4"></i>Send on WhatsApp</a>
+              <a id="ql-share-email" href="#" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="mail" class="h-4 w-4"></i>Email</a>
+            </div>
           </form>
+          <p class="mt-2 text-sm text-[#4E5B4C]">Tip: paste a quote you’ve already written, like “New consumer unit and testing: £650”, into <strong class="font-medium text-[#263E34]">The job</strong> and we’ll split out the price. On your laptop, the <a href="/quote-links-extension" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Hobwell Chrome extension</a> does it from any page.</p>
           <ul id="quote-links-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
 
@@ -1942,8 +1947,58 @@
             const url = `${location.origin}/q/${body.id}`;
             await navigator.clipboard?.writeText(url).catch(() => {});
             $('ql-status').textContent = 'Created. The link is copied: send it to your customer by text, WhatsApp or email.';
+            const message = `Here’s your quote. You can see my checks and accept it here: ${url}`;
+            $('ql-share-wa').href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            $('ql-share-email').href = `mailto:?subject=${encodeURIComponent('Your quote')}&body=${encodeURIComponent(message)}`;
+            $('ql-share').hidden = false;
           } catch (error) { $('ql-status').textContent = error.message; } finally { submit.disabled = false; }
         });
+        // A quote written somewhere else ("New consumer unit + testing: £650 + VAT") becomes the form's fields: the last
+        // £ amount is the price, the first line the job, the rest the details. It arrives from the Chrome extension
+        // (?quote=), from sharing to the installed app (?text= / ?title=, manifest share_target), or by pasting.
+        const parseQuoteText = raw => {
+          const text = String(raw || '').replace(/\r/g, '').trim().slice(0, 2400);
+          if (!text) return null;
+          const amounts = [...text.matchAll(/£\s?(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)(?!\d)/g)];
+          const last = amounts.at(-1);
+          const price = last ? Number(last[1].replace(/,/g, '')) : NaN;
+          const rest = last ? `${text.slice(0, last.index)} ${text.slice(last.index + last[0].length)}` : text;
+          const vatExcluded = /(\+|plus|ex\.?|excl\.?|excluding)\s*vat/i.test(text);
+          const lines = rest.replace(/(\+|plus|ex\.?|excl\.?|excluding|inc\.?|incl\.?|including)\s*vat/gi, '').split('\n').map(line => line.replace(/^[\s:–—-]+|[\s:–—,+-]+$/g, '').replace(/[\s,:–—-]*\b(total|price|cost|quote|all in)\s*(is|of)?$/i, '').trim()).filter(Boolean);
+          let title = lines[0] || '';
+          let details = lines.slice(1).join('\n');
+          if (title.length > 120) {
+            const cut = title.slice(0, 120).lastIndexOf(' ');
+            details = `${title.slice(cut > 40 ? cut + 1 : 120)}\n${details}`.trim();
+            title = title.slice(0, cut > 40 ? cut : 120);
+          }
+          return { title, details: details.slice(0, 2000), price: price >= 1 && price <= 100000 ? price : null, vatExcluded };
+        };
+        const fillQuote = parsed => {
+          if (!parsed || parsed.title.length < 3) return false;
+          $('ql-title').value = parsed.title;
+          if (parsed.details) $('ql-details').value = parsed.details;
+          if (parsed.price !== null) $('ql-price').value = String(parsed.price);
+          if (parsed.vatExcluded) $('ql-vat').checked = false;
+          renderQuoteChecklist();
+          $('ql-status').textContent = parsed.price === null ? 'Filled in from your text. Add the price, check it, then create the link.' : 'Filled in from your text. Check it, then create the link.';
+          return true;
+        };
+        $('ql-title').addEventListener('paste', event => {
+          const pasted = event.clipboardData?.getData('text') || '';
+          if (!/£\s?\d/.test(pasted) && !pasted.includes('\n')) return;
+          event.preventDefault();
+          fillQuote(parseQuoteText(pasted));
+        });
+        {
+          const params = new URLSearchParams(location.search);
+          const shared = params.get('quote') || [params.get('title'), params.get('text')].filter(Boolean).join('\n');
+          if (shared && fillQuote(parseQuoteText(shared))) {
+            ['quote', 'title', 'text', 'url'].forEach(key => params.delete(key));
+            history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}#quote-links`);
+            setTimeout(() => { $('quote-links').scrollIntoView({ block: 'start' }); $('ql-price').focus({ preventScroll: true }); }, 600);
+          }
+        }
         $('quote-links-list').addEventListener('submit', async event => {
           const form = event.target.closest('[data-visit-form]');
           if (!form) return;
