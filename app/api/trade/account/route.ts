@@ -21,7 +21,7 @@ const MAX_PAUSE_DAYS = 60
 
 function view(row: typeof tradeAccount.$inferSelect) {
   const paused = row.pausedUntil && row.pausedUntil.getTime() > Date.now() ? row.pausedUntil.toISOString() : null
-  return { trade: true, businessName: row.businessName, tradeType: row.trade, autoCalls: row.autoCalls, autoQuotes: row.autoQuotes, autoGaps: row.autoGaps, openDirectory: row.openDirectory, pausedUntil: paused }
+  return { trade: true, businessName: row.businessName, tradeType: row.trade, areas: row.areas, autoCalls: row.autoCalls, autoQuotes: row.autoQuotes, autoGaps: row.autoGaps, openDirectory: row.openDirectory, pausedUntil: paused }
 }
 
 async function readBody(req: Request) {
