@@ -111,6 +111,25 @@ header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"]
   html[data-page="home"] [data-hero] { min-height: calc(100dvh / 0.64 - 10rem); }
 }
 
+/* The thin green strip at the very top: a touch more height and slightly larger, airier text, with a clean
+   underline on the link. */
+body > [data-site-banner] { gap: 14px; padding-top: 10px; padding-bottom: 10px; font-size: 13px; letter-spacing: 0.01em; }
+body > [data-site-banner] > span:first-child { width: 5px; height: 5px; }
+body > [data-site-banner] > a { border-bottom-color: rgba(238, 241, 223, 0.55); padding-bottom: 1px; transition: border-color 150ms ease; }
+body > [data-site-banner] > a:hover { border-bottom-color: #EEF1DF; }
+
+/* The homepage content lines up with the header: the logo, the hero text and the sections below all start on the
+   same line, and the hero's right side ends under the menu button. The page is zoomed out more than the header, so
+   the content column is widened by the same factor the header is scaled up by (--hz, set below). */
+@media (min-width: 1024px) {
+  html[data-page="home"] { --hz: 1.3889; }
+  html[data-page="home"] main .max-w-7xl, html[data-page="home"] body > footer .max-w-7xl { max-width: calc(80rem * var(--hz)); }
+  html[data-page="home"] main .max-w-7xl.lg\:px-12, html[data-page="home"] body > footer .max-w-7xl.lg\:px-12 { padding-left: calc(3rem * var(--hz)); padding-right: calc(3rem * var(--hz)); }
+}
+@media (min-width: 1024px) and (max-width: 1679px) { html[data-page="home"] { --hz: 1.1806; } }
+@media (min-width: 1024px) and (max-height: 760px) { html[data-page="home"] { --hz: 1.5625; } }
+@media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) { html[data-page="home"] { --hz: 1.3281; } }
+
 /* The homepage's banner and header are scaled back up so they're exactly the size they are on every other page
    (100% on big monitors, 85% on laptops). Only the content below them is smaller. Each value is the other pages'
    zoom divided by the homepage zoom for the same screen. */
