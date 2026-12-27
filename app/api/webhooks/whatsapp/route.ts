@@ -2,9 +2,10 @@ import { timingSafeEqual } from 'node:crypto'
 import { after } from 'next/server'
 import { limited } from '@/lib/rate-limit'
 import { knownNumber, replyText, setByNumber, validSignature, waNumber } from '@/lib/whatsapp'
+import { declineFromWhatsApp } from '@/lib/whatsapp-actions'
 
 // Meta's WhatsApp webhook. GET is the one-off subscription check; POST carries incoming messages, which are only
-// used for STOP and START. Fails closed: nothing is accepted without WHATSAPP_VERIFY_TOKEN / WHATSAPP_APP_SECRET.
+// used for STOP and START, and for "Not for me" taps on new-job messages. Fails closed: nothing is accepted without WHATSAPP_VERIFY_TOKEN / WHATSAPP_APP_SECRET.
 
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
 
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
   return new Response(params.get('hub.challenge') ?? '', { headers: { 'Content-Type': 'text/plain' } })
 }
 
-type Incoming = { from?: string; type?: string; text?: { body?: string }; button?: { text?: string } }
+type Incoming = { from?: string; type?: string; text?: { body?: string }; button?: { text?: string; payload?: string } }
 type Payload = { entry?: { changes?: { value?: { messages?: Incoming[] } }[] }[] }
 
 const STOP = /^\s*(stop|unsubscribe|cancel|end|quit|stop all)\s*[.!]?\s*$/i
@@ -45,6 +46,13 @@ async function handle(m: Incoming) {
   if (!number) return
   const text = (m.text?.body ?? m.button?.text ?? '').slice(0, 200)
   if (await limited(`whatsapp-in:${number}`, 10, 3600)) return
+  const payload = (m.button?.payload ?? '').slice(0, 100)
+  if (m.type === 'button' && payload.startsWith('nj.')) {
+    const result = await declineFromWhatsApp(number, payload)
+    if (result === 'declined') await replyText(number, 'Done: you’ve passed on that job, so it can go to another checked business. New jobs will keep coming here.')
+    else if (result === 'not-open') await replyText(number, 'That job isn’t open to pass on any more (the customer may already be choosing). Open your jobs on Hobwell to see where it stands.')
+    return
+  }
   if (STOP.test(text)) {
     await setByNumber(number, false)
     await replyText(number, 'Done: you won’t get Hobwell updates on WhatsApp now. Your emails carry on as normal. Reply START to turn WhatsApp updates back on.')

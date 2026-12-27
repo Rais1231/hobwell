@@ -187,7 +187,7 @@ export async function addTradeToBrief(briefId: number, tradeUserId: string, link
   const title = redactContacts(brief.title).text
   if (trade) await sendEmail({ to: trade.email, ...newJobEmail({ name: trade.name }, { title, area: brief.outward }, link) })
   await sendPushTo([tradeUserId], { title: 'New job near you', body: `${title} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${briefId}` })
-  await whatsappUsers([tradeUserId], 'new_job', [title, brief.outward])
+  await whatsappUsers([tradeUserId], 'new_job', [title, brief.outward], { declineBrief: briefId })
   return { ok: true as const, value: 'added' as const }
 }
 
@@ -241,7 +241,7 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
       ...people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title, area: outward }, link) })),
       // Same details as the email: the job and the postcode district, nothing about the customer.
       sendPushTo(trades, { title: 'New job near you', body: `${title} · ${outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` }),
-      whatsappUsers(trades, 'new_job', [title, outward]),
+      whatsappUsers(trades, 'new_job', [title, outward], { declineBrief: brief.id }),
     ])
   } else {
     await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
@@ -285,7 +285,7 @@ export async function expandDirectRequests(link: (path: string) => string) {
       ),
     )
     await sendPushTo(more, { title: 'New job near you', body: `${title} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` })
-    await whatsappUsers(more, 'new_job', [title, brief.outward])
+    await whatsappUsers(more, 'new_job', [title, brief.outward], { declineBrief: brief.id })
     expanded++
   }
   return expanded
@@ -318,7 +318,7 @@ export async function retryUnmatched(link: (path: string) => string) {
       ),
     )
     await sendPushTo(trades, { title: 'New job near you', body: `${redactContacts(brief.title).text} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` })
-    await whatsappUsers(trades, 'new_job', [redactContacts(brief.title).text, brief.outward])
+    await whatsappUsers(trades, 'new_job', [redactContacts(brief.title).text, brief.outward], { declineBrief: brief.id })
     matched++
   }
   return matched
