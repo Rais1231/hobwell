@@ -314,19 +314,25 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const timers = new WeakMap();
+  const header = document.querySelector('header');
+  // The header's bottom line steps aside while a menu strip is open, so the two read as one surface.
+  const syncHeader = () => header?.classList.toggle('nav-is-open', groups.some(g => !parts(g).panel.hidden));
   const parts = group => ({ button: group.querySelector('button'), panel: group.querySelector('.nav-panel') });
   // A closing panel fades out briefly before it's hidden. Moving to the next menu swaps it straight away instead.
   const hide = (panel, instant) => {
     clearTimeout(timers.get(panel));
     if (panel.hidden) return;
-    if (instant || reducedMotion.matches) { panel.classList.remove('nav-closing'); panel.hidden = true; return; }
+    if (instant || reducedMotion.matches) { panel.classList.remove('nav-closing'); panel.hidden = true; syncHeader(); return; }
     panel.classList.add('nav-closing');
-    timers.set(panel, setTimeout(() => { panel.hidden = true; panel.classList.remove('nav-closing'); }, 140));
+    timers.set(panel, setTimeout(() => { panel.hidden = true; panel.classList.remove('nav-closing'); syncHeader(); }, 180));
   };
   const close = (group, instant) => { const { button, panel } = parts(group); button.setAttribute('aria-expanded', 'false'); hide(panel, instant); };
   const open = group => {
-    // Already reading one menu and moving to the next: the new one appears in place, without the full entrance.
-    const switching = groups.some(g => g !== group && isOpen(g));
+    const { panel: current } = parts(group);
+    // Moving around inside the menu that's already open: leave it be, so its animation never restarts.
+    if (isOpen(group) && !current.hidden && !current.classList.contains('nav-closing')) { clearTimeout(timers.get(current)); return; }
+    // Already reading one menu and moving to the next: the strip stays and only the links change.
+    const switching = groups.some(g => g !== group && isOpen(g) && !parts(g).panel.classList.contains('nav-closing'));
     groups.forEach(g => g !== group && close(g, true));
     const { button, panel } = parts(group);
     clearTimeout(timers.get(panel));
@@ -334,6 +340,7 @@
     panel.classList.toggle('nav-switch', switching);
     button.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
+    syncHeader();
   };
   const isOpen = group => parts(group).button.getAttribute('aria-expanded') === 'true';
 
@@ -453,28 +460,6 @@
     panel.classList.add('nav-rich');
   });
 
-  // Keep an open panel inside the header's width: one under a menu name near the edge of a smaller screen slides
-  // across rather than running off the side. The header row is the reference, so the page zoom doesn't matter.
-  const fit = panel => {
-    panel.style.setProperty('--nav-shift', '0px');
-    const row = panel.closest('header')?.querySelector('nav')?.parentElement;
-    if (!row) return;
-    const outer = row.getBoundingClientRect();
-    const rect = panel.getBoundingClientRect();
-    if (!rect.width) return;
-    const scale = panel.offsetWidth / rect.width;
-    // The row's content edge (inside its padding), which is where the logo and the last header button sit.
-    const style = getComputedStyle(row);
-    const left = outer.left + parseFloat(style.paddingLeft) / scale;
-    const right = outer.right - parseFloat(style.paddingRight) / scale;
-    let shift = 0;
-    if (rect.left < left) shift = left - rect.left;
-    else if (rect.right > right) shift = right - rect.right;
-    if (shift) panel.style.setProperty('--nav-shift', `${Math.round(shift * scale)}px`);
-  };
-  panels.forEach(panel => {
-    new MutationObserver(() => { if (!panel.hidden) fit(panel); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-  });
 })();
 
 // Pages open instantly: the browser fetches a page in the background before it's clicked, so it's ready on arrival.

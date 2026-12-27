@@ -32,54 +32,72 @@ html { background-color: #FAF9F6; }
 }
 .nav-trigger[aria-expanded="true"]::after { opacity: 0; }
 
-/* The panel: a light list that floats just under the menu name, with a soft shadow and a quiet border so it reads
-   as part of the header rather than a block landing on the page. site-nav.js adds a small outline icon to each link;
-   before that runs, or if it can't, the plain list still works. */
+/* The menus open as part of the header, not as a box: the header extends down into a full-width strip in the same
+   colour, with the section's links in one row lined up with the page. Moving between menu names keeps the strip
+   where it is and just fades the links over. site-nav.js adds the icons and the open/close classes; before it runs,
+   or if it can't, the strip still shows the plain links. */
+header [data-nav-group] { position: static; }
 header [data-nav-group] .nav-panel {
-  width: 23.5rem;
-  margin-top: 10px;
-  padding: 6px;
-  border-color: #E7EAE1;
-  border-radius: 16px;
-  background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(38, 62, 52, 0.04), 0 14px 32px -14px rgba(38, 62, 52, 0.2);
-  transform: translate(calc(-50% + var(--nav-shift, 0px)), 0);
-  transform-origin: top center;
+  left: 0;
+  right: 0;
+  width: auto;
+  margin: 0;
+  padding: 22px 0 26px;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: #DDE2D5;
+  border-radius: 0;
+  background: #FAF9F6;
+  box-shadow: 0 22px 32px -28px rgba(38, 62, 52, 0.45);
+  transform: none;
 }
-/* An invisible bridge over the gap, so moving the mouse from the menu name down to the panel never closes it. */
-header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
-header .nav-links { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* While a menu is open the header's own bottom line steps aside, so header and strip read as one surface. */
+header.nav-is-open { border-bottom-color: transparent; }
+/* An invisible bridge over the header's bottom edge, so moving the mouse from the menu name down never closes it. */
+header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
 
-/* One link: a small outline icon, then the name with a short line under it. */
-header .nav-panel a.nav-item { position: relative; display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 9px 12px; border-radius: 10px; transition: background-color 150ms ease; }
-header .nav-panel a.nav-item:hover, header .nav-panel a.nav-item:focus-visible { background: #F4F6F0; }
-header .nav-icon { display: flex; margin-top: 1px; color: #8A9670; transition: color 150ms ease; }
-header .nav-panel a.nav-item:hover .nav-icon, header .nav-panel a.nav-item:focus-visible .nav-icon { color: #244B3D; }
-header .nav-text { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
-header .nav-text > span:first-child { font-size: 14px; font-weight: 500; line-height: 1.35; color: #263E34; }
-header .nav-text > span:last-child { font-size: 12.5px; line-height: 1.45; color: #6A7566; }
-/* The page you're on: a tinted row with the same sage dot as the menu name. */
-header .nav-panel a.nav-item[aria-current="page"] { background: #F0F3E9; padding-right: 28px; }
-header .nav-panel a.nav-item[aria-current="page"] .nav-icon { color: #244B3D; }
-header .nav-panel a.nav-item[aria-current="page"]::after { content: ''; position: absolute; top: 16px; right: 12px; width: 5px; height: 5px; border-radius: 50%; background: #929E73; }
-header .nav-panel a.nav-item:focus-visible { outline: 2px solid #929E73; outline-offset: 1px; }
+header .nav-links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 32px;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+/* One link: a small outline icon, then the name with a short line under it. No boxes: hovering just darkens it. */
+header .nav-panel a.nav-item { position: relative; display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 6px 0; border-radius: 6px; }
+header .nav-icon { display: flex; margin-top: 1px; color: #8A9670; transition: color 160ms ease, transform 200ms cubic-bezier(.2, .8, .2, 1); }
+header .nav-text { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+header .nav-text > span:first-child { font-size: 14px; font-weight: 500; line-height: 1.35; color: #263E34; transition: color 160ms ease; }
+header .nav-text > span:last-child { font-size: 12.5px; line-height: 1.5; color: #6A7566; text-wrap: pretty; }
+header .nav-panel a.nav-item:hover .nav-text > span:first-child, header .nav-panel a.nav-item:focus-visible .nav-text > span:first-child { color: #244B3D; text-decoration: underline; text-decoration-color: #929E73; text-underline-offset: 4px; }
+header .nav-panel a.nav-item:hover .nav-icon, header .nav-panel a.nav-item:focus-visible .nav-icon { color: #244B3D; transform: translateY(-1px); }
+header .nav-panel a.nav-item:focus-visible { outline: 2px solid #929E73; outline-offset: 4px; }
+/* The page you're on: its name in the darker green with the same small sage dot as the menu name above. */
+header .nav-panel a.nav-item[aria-current="page"] .nav-icon, header .nav-panel a.nav-item[aria-current="page"] .nav-text > span:first-child { color: #244B3D; }
+header .nav-panel a.nav-item[aria-current="page"] .nav-text > span:first-child::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 8px; border-radius: 50%; background: #929E73; vertical-align: middle; }
+/* The open menu name: darker text and the turned chevron, without a pill behind it. */
+header .nav-trigger[aria-expanded="true"] { background: transparent; color: #263E34; }
 
-/* Movement: the first menu settles in gently, a menu fades out on close, and moving between menu names swaps the
-   panel in place with a quick cross-fade instead of replaying the whole entrance. */
-.nav-panel:not([hidden]) { animation: hb-panel-in 220ms cubic-bezier(.2, .8, .2, 1) both; }
-header [data-nav-group] .nav-panel.nav-switch:not([hidden]) { animation: hb-panel-swap 140ms ease-out both; }
-header [data-nav-group] .nav-panel.nav-closing { animation: hb-panel-out 140ms ease-in both; pointer-events: none; }
+/* Movement. Opening: the strip unrolls from the header and the links settle in. Closing: it rolls back up.
+   Switching menus: the strip stays put and only the links cross-fade. */
+.nav-panel:not([hidden]) { animation: hb-strip-in 260ms cubic-bezier(.2, .8, .2, 1) both; }
+.nav-panel:not([hidden]) .nav-links { animation: hb-links-in 300ms cubic-bezier(.2, .8, .2, 1) 40ms both; }
+header [data-nav-group] .nav-panel.nav-switch:not([hidden]) { animation: none; }
+header [data-nav-group] .nav-panel.nav-switch:not([hidden]) .nav-links { animation: hb-links-swap 180ms ease-out both; }
+header [data-nav-group] .nav-panel.nav-closing { animation: hb-strip-out 180ms cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
+header [data-nav-group] .nav-panel.nav-closing .nav-links { animation: hb-links-out 120ms ease-in both; }
 header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"])::after { display: none; }
-@keyframes hb-panel-in {
-  from { opacity: 0; transform: translate(calc(-50% + var(--nav-shift, 0px)), 4px) scale(0.985); }
-  to { opacity: 1; transform: translate(calc(-50% + var(--nav-shift, 0px)), 0) scale(1); }
+@keyframes hb-strip-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -48px 0); } }
+@keyframes hb-strip-out { from { clip-path: inset(0 0 -48px 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes hb-links-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes hb-links-swap { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hb-links-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  header .nav-icon, header .nav-text > span:first-child { transition: none; }
+  .nav-panel:not([hidden]) .nav-links, header [data-nav-group] .nav-panel.nav-closing, header [data-nav-group] .nav-panel.nav-closing .nav-links,
+  header [data-nav-group] .nav-panel.nav-switch:not([hidden]) .nav-links { animation: none; }
 }
-@keyframes hb-panel-swap { from { opacity: 0.35; } to { opacity: 1; } }
-@keyframes hb-panel-out {
-  from { opacity: 1; transform: translate(calc(-50% + var(--nav-shift, 0px)), 0); }
-  to { opacity: 0; transform: translate(calc(-50% + var(--nav-shift, 0px)), 2px); }
-}
-@media (prefers-reduced-motion: reduce) { header .nav-icon, header .nav-panel a.nav-item { transition: none; } header [data-nav-group] .nav-panel.nav-closing, header [data-nav-group] .nav-panel.nav-switch:not([hidden]) { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
 /* Laptop screens show the whole site at 85%, like the browser zoomed out a step or two, so pages keep the airy feel of
