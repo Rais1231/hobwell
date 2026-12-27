@@ -6,8 +6,8 @@ export function GET() {
     {
       name: 'uk.co.hobwell/hobwell',
       title: 'Hobwell: UK home repairs, checked',
-      description: 'Check UK companies and quotes, find ID- and insurance-checked tradespeople near a postcode, and prepare job requests homeowners send themselves.',
-      version: '1.1.0',
+      description: 'Find ID- and insurance-checked UK tradespeople near a postcode, filtered by registration (e.g. Gas Safe) and free days. Get a live, signed check of any business before paying, check companies and quotes, and prepare job requests homeowners send themselves.',
+      version: '1.2.0',
       websiteUrl: 'https://hobwell.co.uk/developers',
       remotes: [{ type: 'streamable-http', url: 'https://hobwell.co.uk/mcp' }],
       openapi: 'https://hobwell.co.uk/openapi.json',

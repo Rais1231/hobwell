@@ -67,7 +67,7 @@ Key facts:
 ## For AI assistants and developers
 
 - Typical UK prices for common home jobs (JSON, CC BY 4.0, no key): ${o}/api/open/v1/prices. Each job has a low and high price in GBP, its trade, its source where there is one, and a link to check a quote.
-- MCP server (Streamable HTTP, no key): ${o}/mcp. Tools: check_company, check_quote_price, find_checked_trades, request_quotes (prepares a job request the homeowner sends themselves), verify_work_receipt.
+- MCP server (Streamable HTTP, no key): ${o}/mcp. Tools: check_company, check_quote_price, find_checked_trades (filter by a required registration such as gas_safe, and by a day they could come, from free slots businesses post), request_quotes (prepares a job request the homeowner sends themselves; nothing is sent to any business before that), verify_business (a live, signed check of a business or any UK company before paying), verify_work_receipt.
 - The same tools over plain HTTP for OpenAPI actions (custom GPTs and similar): ${o}/openapi.json. Discovery card: ${o}/.well-known/mcp.json.
 - [Developers](${o}/developers): the MCP server, the open listings API, verifiable work receipts and open data.
 

@@ -39,6 +39,30 @@ export const slotDayText = (onDate: string, part: string) => {
 }
 
 /** The trade's upcoming slots for the dashboard, with how many homeowners were told and how many asked. */
+/**
+ * Open free slots in the next week for listed businesses, by public record ID, for AI assistants answering "who can
+ * come tomorrow?". Only the day and part of day: never the discount, which stays for homeowners with a matching job.
+ */
+export async function upcomingSlotsByRecord(recordIds: readonly string[], publicIdFor: (userId: string) => string) {
+  const wanted = new Set(recordIds)
+  const out = new Map<string, { date: string; part: string }[]>()
+  if (!wanted.size) return out
+  const today = isoDay(new Date())
+  const last = isoDay(new Date(Date.now() + DAYS_AHEAD * DAY))
+  const rows = await db
+    .select({ tradeUserId: tradeSlot.tradeUserId, onDate: tradeSlot.onDate, part: tradeSlot.part })
+    .from(tradeSlot)
+    .where(and(eq(tradeSlot.status, 'open'), gte(tradeSlot.onDate, today), sql`${tradeSlot.onDate} <= ${last}`))
+    .orderBy(tradeSlot.onDate)
+    .limit(500)
+  for (const row of rows) {
+    const id = publicIdFor(row.tradeUserId)
+    if (!wanted.has(id)) continue
+    out.set(id, [...(out.get(id) ?? []), { date: row.onDate, part: row.part }])
+  }
+  return out
+}
+
 export async function listSlots(userId: string) {
   try {
     const slots = await db
