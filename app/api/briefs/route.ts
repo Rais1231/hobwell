@@ -7,6 +7,7 @@ import { recordReferral, referrerFor } from '@/lib/pass-on'
 import { flagQuote, myFlags } from '@/lib/quote-flags'
 import { alertNewWaitingJob } from '@/lib/recruitment'
 import { limited } from '@/lib/rate-limit'
+import { parseSignupSource } from '@/lib/signup-source'
 import { optIn, whatsappReady } from '@/lib/whatsapp'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
@@ -43,7 +44,7 @@ export async function POST(req: Request) {
     if (!input.ok) return json({ error: input.reason }, 400)
     // "Ask this business for a quote": only a real, ID-checked, unblocked business (the same lookup as pass-on links).
     const requested = body.requestedTrade ? await referrerFor(body.requestedTrade).catch(() => null) : null
-    const created = await createBrief(userId, input.value, link, { requestedTradeId: requested?.userId ?? (body.requestedTrade ? 'unknown' : null) })
+    const created = await createBrief(userId, input.value, link, { requestedTradeId: requested?.userId ?? (body.requestedTrade ? 'unknown' : null), source: parseSignupSource(body.source) })
     if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
     // Ticked "Send me updates on WhatsApp": uses the phone number they just gave, and only if it's a UK mobile.
     if (body.whatsapp === true && (await whatsappReady())) await optIn(userId, input.value.phone, 'brief').catch(() => false)

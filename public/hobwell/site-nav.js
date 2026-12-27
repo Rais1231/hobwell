@@ -406,8 +406,10 @@
 (() => {
   const KEY = 'hobwell:source';
   const params = new URLSearchParams(location.search);
-  const pick = name => (params.get(name) || '').trim().slice(0, 60);
-  const tags = { source: pick('utm_source'), medium: pick('utm_medium'), campaign: pick('utm_campaign'), content: pick('utm_content') };
+  // Meta and Google fill these with campaign, ad set and ad names (e.g. utm_campaign={{campaign.name}}), which can be
+  // long and contain dashes or brackets; the server tidies them (lib/signup-source.ts).
+  const pick = name => (params.get(name) || '').trim().slice(0, 100);
+  const tags = { source: pick('utm_source'), medium: pick('utm_medium'), campaign: pick('utm_campaign'), term: pick('utm_term'), content: pick('utm_content') };
   if (!tags.source && params.has('fbclid')) tags.source = 'facebook';
   if (!tags.source && params.has('gclid')) tags.source = 'google';
   try {

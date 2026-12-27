@@ -1,5 +1,8 @@
 import { boolean, date, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
+/** The ad or tagged link a visit started from (lib/signup-source.ts): utm_source, medium, campaign, term (ad set), content (ad). */
+export type AdSource = { source: string; medium?: string; campaign?: string; term?: string; content?: string; landing?: string }
+
 // One-question visitor survey answers (lib/visitor-feedback.ts). Anonymous: no user, email or IP is stored, and
 // free text is scrubbed of contact details before it's saved.
 export const visitorFeedback = pgTable('visitor_feedback', {
@@ -147,7 +150,7 @@ export const tradeAccount = pgTable('trade_account', {
   /** The readable /p/<slug> address, fixed the first time it's given out so printed links keep working. */
   profileSlug: text('profile_slug').unique(),
   /** The ad or tagged link that brought the visit this business signed up in (lib/signup-source.ts). Set once, at sign-up. */
-  signupSource: jsonb('signup_source').$type<{ source: string; medium?: string; campaign?: string; content?: string; landing?: string }>(),
+  signupSource: jsonb('signup_source').$type<AdSource>(),
   /** "Finish setting up" emails sent (lib/setup-nudges.ts), at most two ever, and when the last one went. */
   setupNudges: integer('setup_nudges').notNull().default(0),
   setupNudgedAt: timestamp('setup_nudged_at', { withTimezone: true }),
@@ -199,6 +202,8 @@ export const jobBrief = pgTable('job_brief', {
   referredBy: text('referred_by'),
   /** The customer said this is putting right someone else's work, so businesses know before they quote. */
   remedial: boolean('remedial').notNull().default(false),
+  // The ad or tagged link the homeowner's visit started from, so each ad angle's job requests can be counted.
+  source: jsonb('source').$type<AdSource>(),
   // "Ask this business for a quote" (lib/matching.ts): the business the customer chose gets first refusal until
   // exclusiveUntil; after that, or if it declines, the daily job sends the brief to others too.
   requestedTradeId: text('requested_trade_id'),
