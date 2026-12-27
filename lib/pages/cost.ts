@@ -225,7 +225,7 @@ export async function costIndexPage(origin: string) {
       <div class="mb-12 grid gap-10 border-t border-[#DDE2D5] pt-10 sm:grid-cols-2 lg:grid-cols-3">
         ${groups
           .map(
-            g => `<section><h2 class="text-lg font-normal capitalize tracking-tight">${escapeHtml(g.t.label)} jobs</h2><ul class="mt-3 flex flex-col">${g.jobs
+            g => `<section><h2 class="text-lg font-normal tracking-tight">${escapeHtml(g.t.label.charAt(0).toUpperCase() + g.t.label.slice(1))} jobs</h2><ul class="mt-3 flex flex-col">${g.jobs
               .map(j => `<li class="flex items-baseline justify-between gap-3 border-t border-[#DDE2D5] py-2.5 text-[15px]"><a href="/cost/${encodeURIComponent(j.slug)}" class="${link}">${escapeHtml(j.name)}</a><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></li>`)
               .join('')}</ul></section>`,
           )
