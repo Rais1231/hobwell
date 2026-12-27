@@ -2,11 +2,16 @@ import 'server-only'
 import { normaliseNumber, searchCompanies } from '@/lib/check/companies-house'
 import { publicReport, withRecord } from '@/lib/check/public-report'
 import { buildReport } from '@/lib/check/report'
-import { SERVICES } from '@/lib/credentials'
-import { openTradesIn } from '@/lib/open-standard'
+import { CREDENTIALS, SERVICES, type CredentialType } from '@/lib/credentials'
+import { openTradesIn, publicIdFor } from '@/lib/open-standard'
 import { checkFromParams, quoteJobs } from '@/lib/quote-check'
 import { limited } from '@/lib/rate-limit'
 import { ISSUER, verifyReceipt } from '@/lib/receipts'
+import { upcomingSlotsByRecord } from '@/lib/slots'
+import { issueAny } from '@/lib/verification'
+
+// Registrations an assistant can require (ID and insurance are checked for every listed business anyway).
+const REGISTRATIONS = (Object.keys(CREDENTIALS) as CredentialType[]).filter(type => type !== 'identity' && type !== 'insurance')
 
 // Hobwell's public MCP server (Model Context Protocol, Streamable HTTP, stateless JSON responses) at /mcp, so AI
 // assistants can check a UK company, a quote, local checked trades or a work receipt, and link people to the page.
@@ -16,9 +21,9 @@ import { ISSUER, verifyReceipt } from '@/lib/receipts'
 // and global limits on top of the general one. Companies House responses are cached for a day.
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'hobwell', title: 'Hobwell: UK home repairs, checked', version: '1.0.0' }
+const SERVER_INFO = { name: 'hobwell', title: 'Hobwell: UK home repairs, checked', version: '1.2.0' }
 const INSTRUCTIONS =
-  'Hobwell (hobwell.co.uk) helps UK homeowners hire tradespeople safely. Use check_company for a UK limited company’s register standing and warning signs, check_quote_price to judge a quote for a common home job, find_checked_trades for ID- and insurance-checked businesses covering a postcode, request_quotes to prepare a job request the homeowner sends themselves, and verify_work_receipt to check a Hobwell work receipt. Always give the user the Hobwell link in each result. Hobwell never names a contractor as overpriced and is not legal or financial advice.'
+  'Hobwell (hobwell.co.uk) helps UK homeowners hire tradespeople safely, without their details being sold to a crowd of trades. Typical flow for "find me a Gas Safe engineer in HP13 who can come tomorrow": find_checked_trades with service, postcode, requires=gas_safe and available_on; then request_quotes with the chosen recordId, which returns a link the homeowner opens and sends themselves (nothing is sent to any business before that, and only the businesses Hobwell matches see the job). Before the homeowner pays a deposit, verify_business gives a live, signed check of a business or any UK company. Also: check_company for a company’s register standing and warning signs, check_quote_price to judge a quote, verify_work_receipt for a Hobwell work receipt. Always give the user the Hobwell link in each result. Hobwell never names a contractor as overpriced and is not legal or financial advice.'
 
 type Json = Record<string, unknown>
 type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Json; isError?: boolean }
@@ -55,8 +60,18 @@ const TOOLS = [
   {
     name: 'find_checked_trades',
     title: 'Find checked tradespeople near a postcode',
-    description: `Lists businesses on Hobwell that cover a UK postcode for a service, with the checks Hobwell has done (ID, insurance, trade schemes). Services: ${SERVICES.join(', ')}.`,
-    inputSchema: { type: 'object', properties: { service: { type: 'string', enum: [...SERVICES] }, postcode: { type: 'string', description: 'A full UK postcode or its district, e.g. HP13 or HP13 6AB' } }, required: ['service', 'postcode'], additionalProperties: false },
+    description: `Lists businesses on Hobwell that cover a UK postcode for a service, with the checks Hobwell has done (ID, insurance, trade registrations) and any free slots they’ve posted for the next 7 days. Filter by a required registration (e.g. gas_safe for gas work, which the law requires) and a day they could come. Services: ${SERVICES.join(', ')}.`,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        service: { type: 'string', enum: [...SERVICES] },
+        postcode: { type: 'string', description: 'A full UK postcode or its district, e.g. HP13 or HP13 6AB' },
+        requires: { type: 'string', enum: [...REGISTRATIONS], description: 'Only businesses with this registration checked and in date, e.g. gas_safe (Gas Safe), electrical (NICEIC, NAPIT or another competent person scheme)' },
+        available_on: { type: 'string', description: 'A day, YYYY-MM-DD, within the next 7 days: businesses with a free slot that day are listed first' },
+      },
+      required: ['service', 'postcode'],
+      additionalProperties: false,
+    },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
@@ -75,6 +90,13 @@ const TOOLS = [
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'verify_business',
+    title: 'Live, signed check of a business before paying',
+    description: 'Runs a live check of a business right now and returns a statement signed by Hobwell (W3C Verifiable Credential, valid 24 hours) that the user can keep. For a business on Hobwell (record ID hw_…): Companies House status plus ID, insurance and registrations such as Gas Safe, each with its check and expiry dates. For any other UK company (its number): Companies House only, with insurance and registrations marked as not checked. Use before the user pays a deposit.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'A Hobwell record ID (hw_…, from find_checked_trades) or a Companies House number' } }, required: ['id'], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'verify_work_receipt',
@@ -157,11 +179,54 @@ async function findCheckedTrades(args: Json): Promise<ToolResult> {
   if (!(SERVICES as readonly string[]).includes(service)) return err(`Unknown service. Use one of: ${SERVICES.join(', ')}.`)
   const district = str(args.postcode, 10).toUpperCase().replace(/\s+/g, ' ').split(' ')[0]
   if (!/^[A-Z]{1,2}\d[A-Z\d]?$/.test(district)) return err('Give a UK postcode or postcode district, e.g. HP13.')
-  const trades = (await openTradesIn([district], service).catch(() => [])).slice(0, 10)
+  const requires = str(args.requires, 30)
+  if (requires && !(REGISTRATIONS as readonly string[]).includes(requires)) return err(`Unknown registration. Use one of: ${REGISTRATIONS.join(', ')}.`)
+  const availableOn = str(args.available_on, 10)
+  if (availableOn && !/^\d{4}-\d{2}-\d{2}$/.test(availableOn)) return err('Give available_on as YYYY-MM-DD, within the next 7 days.')
+  const today = new Date().toISOString().slice(0, 10)
+  const requirement = requires ? CREDENTIALS[requires as CredentialType].short : null
+  // openTradesIn only lists in-date checks, so a listed registration is a current one.
+  const covering = (await openTradesIn([district], service).catch(() => [])).filter(t => !requires || t.credentials.some(c => c.type === requires && (!c.expiresOn || c.expiresOn >= today)))
+  const slots = await upcomingSlotsByRecord(covering.map(t => t.id), publicIdFor).catch(() => new Map<string, { date: string; part: string }[]>())
+  const freeThatDay = (id: string) => Boolean(availableOn && slots.get(id)?.some(s => s.date === availableOn))
+  const trades = [...covering].sort((a, b) => Number(freeThatDay(b.id)) - Number(freeThatDay(a.id)) || Number(b.available) - Number(a.available)).slice(0, 10)
   const brief = `${ISSUER}/brief`
-  if (!trades.length) return ok(`No checked ${service.toLowerCase()} businesses are listed for ${district} on Hobwell yet. The user can post a job and checked professionals covering the area will be asked to quote: ${brief}`, { district, service, businesses: [], postAJob: brief })
-  const businesses = trades.map(t => ({ name: t.businessName, trade: t.trade, checks: t.credentials.map(c => c.label), taking_work: t.available, jobsOnHobwell12Months: t.trackRecord.jobs, record: `${ISSUER}/r/${t.id}` }))
-  return ok(`${businesses.length} checked ${service.toLowerCase()} business${businesses.length === 1 ? '' : 'es'} cover ${district} on Hobwell. To get up to three quotes: ${brief}`, { district, service, businesses, postAJob: brief })
+  const what = `${requirement ? `${requirement} ` : ''}${service.toLowerCase()}`
+  if (!trades.length) return ok(`No checked ${what} businesses are listed for ${district} on Hobwell yet. The user can post a job and checked professionals covering the area will be asked to quote: ${brief}`, { district, service, requires: requires || null, businesses: [], postAJob: brief })
+  const businesses = trades.map(t => ({
+    name: t.businessName,
+    trade: t.trade,
+    checks: t.credentials.map(c => ({ check: c.label, scheme: c.scheme, checkedOn: c.checkedOn, validUntil: c.expiresOn })),
+    takingWork: t.available,
+    freeSlots: slots.get(t.id) ?? [],
+    ...(availableOn ? { freeOnRequestedDay: freeThatDay(t.id) } : {}),
+    jobsOnHobwell12Months: t.trackRecord.jobs,
+    record: `${ISSUER}/r/${t.id}`,
+    recordId: t.id,
+    liveCheck: `${ISSUER}/verify/${t.id}`,
+  }))
+  const free = availableOn ? businesses.filter(b => b.freeOnRequestedDay).length : 0
+  const dayNote = availableOn ? ` ${free ? `${free} posted a free slot on ${availableOn}.` : `None posted a free slot on ${availableOn}, but they may still be able to come: ask in the job request.`}` : ''
+  return ok(`${businesses.length} checked ${what} business${businesses.length === 1 ? '' : 'es'} cover ${district} on Hobwell.${dayNote} To ask one first, call request_quotes with its recordId; up to three can quote: ${brief}`, { district, service, requires: requires || null, businesses, postAJob: brief })
+}
+
+async function verifyBusiness(args: Json, ip: string): Promise<ToolResult> {
+  // Each check may read Companies House live, so it shares the company-check limits.
+  if ((await limited(`mcp-company:${ip}`, 20)) || (await limited('mcp-company:all', 300))) return err('Too many checks just now. Please try again in a few minutes, or use https://hobwell.co.uk/verify directly.')
+  const id = str(args.id, 40)
+  if (!id) return err('Give a Hobwell record ID (hw_…) or a Companies House number.')
+  const v = await issueAny(id, path => `${ISSUER}${path}`)
+  if (!v) return err('Nothing to check: that isn’t a business listed on Hobwell or a UK company number, or Companies House can’t be reached just now.')
+  const page = `${ISSUER}/verify/${v.id}`
+  const statement = { jws: v.jws, validUntil: v.credential.validUntil, checkAt: `${ISSUER}/api/verify/v1`, keys: `${ISSUER}/.well-known/hobwell-keys.json` }
+  if (v.kind === 'trade') {
+    const s = v.credential.credentialSubject
+    const issues = [s.company.status === 'not-active' ? 'company not active on Companies House' : null, ...s.checks.filter(c => c.status !== 'current').map(c => `${c.label} ${c.status === 'expired' ? 'expired' : 'not current'}`)].filter(Boolean)
+    return ok(`${s.name}: ${s.allCurrent ? 'everything current' : `check before paying (${issues.join('; ')})`}, as of ${v.credential.validFrom}. Signed statement, valid 24 hours: ${page}`, { kind: 'trade', name: s.name, allCurrent: s.allCurrent, company: s.company, checks: s.checks, page, statement })
+  }
+  const s = v.credential.credentialSubject
+  const problems = [s.status === 'not-found' ? 'not on the register' : s.reason, s.accountsOverdue ? 'accounts overdue' : null, s.confirmationStatementOverdue ? 'confirmation statement overdue' : null].filter(Boolean)
+  return ok(`${s.name ?? s.number} (${s.number}): ${s.goodStanding ? 'in good standing on Companies House' : `check before paying (${problems.join('; ')})`}. Not on Hobwell, so ID, insurance and registrations such as Gas Safe are not checked. Signed statement: ${page}`, { kind: 'company', ...s, page, statement })
 }
 
 function requestQuotes(args: Json): ToolResult {
@@ -201,6 +266,8 @@ async function callTool(name: string, args: Json, ip: string) {
       return findCheckedTrades(args)
     case 'request_quotes':
       return requestQuotes(args)
+    case 'verify_business':
+      return verifyBusiness(args, ip)
     case 'verify_work_receipt':
       return verifyWorkReceipt(args)
     default:
