@@ -54,6 +54,8 @@ export async function outreachList() {
       note: r.note,
       lastContactAt: r.lastContactAt,
       callBackOn: r.callBackOn,
+      website: r.website,
+      email: r.email,
       joinedAt: joinedAt.get(r.companyNumber) ?? null,
     }))
     .map(i => ({ ...i, callBackDue: Boolean(i.callBackOn && !i.joinedAt && i.status !== 'not-interested' && i.callBackOn <= today) }))

@@ -9,12 +9,69 @@ import { clientIp, limited } from '@/lib/rate-limit'
 //   https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
 //   https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26
 
+//
+// AI search crawlers (ChatGPT, Perplexity) are verified the way their makers document instead: the address must be in
+// the IP ranges they publish, fetched at most once a day. Citation by AI assistants depends on them being able to read
+// company checks and records, so genuine ones get the same allowance as search engines.
+//   https://platform.openai.com/docs/bots   https://docs.perplexity.ai/guides/bots
+
 const CRAWLERS = [
   { name: 'google', agent: /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google/i, host: /\.(googlebot|google)\.com$/i },
   { name: 'bing', agent: /bingbot|BingPreview|adidxbot/i, host: /\.search\.msn\.com$/i },
+  { name: 'openai', agent: /OAI-SearchBot|GPTBot|ChatGPT-User/i, ranges: ['https://openai.com/searchbot.json', 'https://openai.com/gptbot.json', 'https://openai.com/chatgpt-user.json'] },
+  { name: 'perplexity', agent: /PerplexityBot|Perplexity-User/i, ranges: ['https://www.perplexity.com/perplexitybot.json', 'https://www.perplexity.com/perplexity-user.json'] },
 ] as const
 
 type CrawlerName = (typeof CRAWLERS)[number]['name']
+
+// Published ranges as [network, prefix length, family], from { prefixes: [{ ipv4Prefix } | { ipv6Prefix }] }.
+type Range = [bigint, number, 4 | 6]
+const rangeCache = new Map<string, { at: number; ranges: Range[] }>()
+
+function toBig(ip: string): bigint | null {
+  if (isIP(ip) === 4) return ip.split('.').reduce((n, part) => (n << BigInt(8)) + BigInt(Number(part)), BigInt(0))
+  if (isIP(ip) !== 6) return null
+  const [head, tail = ''] = ip.split('::')
+  const a = head ? head.split(':') : []
+  const b = tail ? tail.split(':') : []
+  const groups = ip.includes('::') ? [...a, ...Array(8 - a.length - b.length).fill('0'), ...b] : a
+  return groups.length === 8 ? groups.reduce((n, g) => (n << BigInt(16)) + BigInt(parseInt(g || '0', 16)), BigInt(0)) : null
+}
+
+async function publishedRanges(urls: readonly string[]): Promise<Range[]> {
+  const all: Range[] = []
+  for (const url of urls) {
+    const hit = rangeCache.get(url)
+    if (hit && Date.now() - hit.at < CONFIRMED_FOR_MS) {
+      all.push(...hit.ranges)
+      continue
+    }
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(3000), next: { revalidate: 86_400 } })
+      const data = (await res.json()) as { prefixes?: { ipv4Prefix?: string; ipv6Prefix?: string }[] }
+      const ranges = (data.prefixes ?? []).flatMap((p): Range[] => {
+        const cidr = p.ipv4Prefix ?? p.ipv6Prefix
+        const [net, bits] = (cidr ?? '').split('/')
+        const n = toBig(canonical(net ?? ''))
+        return n === null || !bits ? [] : [[n, Number(bits), p.ipv4Prefix ? 4 : 6]]
+      })
+      rangeCache.set(url, { at: Date.now(), ranges })
+      all.push(...ranges)
+    } catch {
+      // Unreachable list: keep the last good copy, if any, rather than verifying no one.
+      if (hit) all.push(...hit.ranges)
+    }
+  }
+  return all
+}
+
+function inRanges(ip: string, ranges: Range[]) {
+  const n = toBig(ip)
+  if (n === null) return false
+  const family = isIP(ip) === 4 ? 4 : 6
+  const width = family === 4 ? BigInt(32) : BigInt(128)
+  return ranges.some(([net, bits, f]) => f === family && n >> (width - BigInt(bits)) === net >> (width - BigInt(bits)))
+}
 
 const DNS_TIMEOUT_MS = 1500
 const CONFIRMED_FOR_MS = 24 * 60 * 60_000
@@ -56,7 +113,7 @@ export async function verifiedCrawler(req: Request): Promise<CrawlerName | null>
   if (known && known.until > now) return known.crawler
 
   let ok = false
-  try { ok = await confirm(ip, claimed.host) } catch {}
+  try { ok = 'ranges' in claimed ? inRanges(ip, await publishedRanges(claimed.ranges)) : await confirm(ip, claimed.host) } catch {}
   if (verified.size > 10_000) verified.clear()
   verified.set(key, { crawler: ok ? claimed.name : null, until: now + (ok ? CONFIRMED_FOR_MS : REJECTED_FOR_MS) })
   if (!ok) console.warn(`[crawler] ${claimed.name} user agent from ${ip} didn't verify; normal limits apply`)
