@@ -9,6 +9,10 @@ html { background-color: #FAF9F6; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: hb-page-in 140ms ease-out both; }
+/* Browsers blend the two page snapshots with plus-lighter, which adds their colours. That suits a cross-fade, where
+   the opacities sum to 1, but here the old page stays fully visible under the new one fading in, so for a moment the
+   off-white adds up to pure white: that was the white flash. Normal blending lays the new page over the old instead. */
+::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
 @keyframes hb-page-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -19,12 +23,40 @@ html { background-color: #FAF9F6; }
 .nav-trigger[aria-expanded="true"] { background: #F0F3E9; color: #263E34; }
 .nav-trigger[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 .nav-chevron { transition: transform .18s ease; }
-.nav-trigger[data-current], header .nav-trade[aria-current="page"] { color: #263E34; font-weight: 600; box-shadow: inset 0 -2px 0 #929E73; border-radius: 999px 999px 4px 4px; }
-.nav-panel:not([hidden]) { animation: hb-panel-in .16s ease-out both; }
-.nav-panel a[aria-current="page"] { background: #F0F3E9; }
-.nav-panel a[aria-current="page"] span:first-child::after { content: ' ·  You’re here'; font-weight: 500; color: #6F7C53; }
-header nav[aria-label="Main navigation"] > a.nav-trade::after { display: none; }
-@keyframes hb-panel-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* The section holding the current page: darker text and one small sage dot under it. A single quiet marker, so it
+   never competes with the open menu's pill. */
+.nav-trigger[data-current], header .nav-trade[aria-current="page"] { position: relative; color: #263E34; font-weight: 600; }
+.nav-trigger[data-current]::after, header nav[aria-label="Main navigation"] > a.nav-trade[aria-current="page"]::after {
+  content: ''; position: absolute; left: 50%; right: auto; bottom: -3px; width: 4px; height: 4px; border-radius: 50%;
+  background: #929E73; transform: translateX(-50%); transition: none;
+}
+.nav-trigger[aria-expanded="true"]::after { opacity: 0; }
+
+/* The panel: a white card that clearly sits above the off-white page, with a soft, deep shadow instead of a hairline
+   that blends into what's behind it. */
+header [data-nav-group] .nav-panel {
+  width: 21rem;
+  margin-top: 12px;
+  padding: 6px;
+  border-color: #E4E8DC;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(38, 62, 52, 0.05), 0 24px 48px -16px rgba(38, 62, 52, 0.24);
+}
+/* An invisible bridge over the gap, so moving the mouse from the menu name down to the panel never closes it. */
+header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+header [data-nav-group] .nav-panel a { position: relative; gap: 3px; padding: 11px 14px; border-radius: 13px; transition: background-color 140ms ease; }
+header [data-nav-group] .nav-panel a:hover, header [data-nav-group] .nav-panel a:focus-visible { background: #F3F5EF; }
+header [data-nav-group] .nav-panel a > span:first-child { font-size: 14px; line-height: 1.35; }
+header [data-nav-group] .nav-panel a > span:last-child { font-size: 12.5px; line-height: 1.45; color: #5C6858; }
+/* The page you're on: a tinted row with the same sage dot, rather than extra words squeezed after the title. */
+header [data-nav-group] .nav-panel a[aria-current="page"] { background: #F0F3E9; padding-right: 30px; }
+header [data-nav-group] .nav-panel a[aria-current="page"]::after {
+  content: ''; position: absolute; top: 17px; right: 14px; width: 6px; height: 6px; border-radius: 50%; background: #929E73;
+}
+.nav-panel:not([hidden]) { animation: hb-panel-in .18s cubic-bezier(.22,1,.36,1) both; }
+header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"])::after { display: none; }
+@keyframes hb-panel-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
 /* Laptop screens show the whole site at 85%, like the browser zoomed out a step or two, so pages keep the airy feel of
