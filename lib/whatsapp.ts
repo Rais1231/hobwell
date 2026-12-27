@@ -13,21 +13,26 @@ const SITE = 'https://hobwell.co.uk'
 const LANGUAGE = 'en_GB'
 const FOOTER = 'Reply STOP to stop WhatsApp updates'
 
-const hasCredentials = () => Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID)
+// Hobwell's own number uses the WA_* names; the WHATSAPP_* ones held Meta's test setup and are only a fallback.
+const token = () => process.env.WA_ACCESS_TOKEN || process.env.WHATSAPP_ACCESS_TOKEN
+const phoneId = () => process.env.WA_PHONE_NUMBER_ID || process.env.WHATSAPP_PHONE_NUMBER_ID
+const accountId = () => process.env.WA_BUSINESS_ACCOUNT_ID || process.env.WHATSAPP_BUSINESS_ACCOUNT_ID
+const hasCredentials = () => Boolean(token() && phoneId())
 
-// Credentials alone aren't enough: Meta's test number or a number still being set up can't reach customers, so
-// nothing is offered or sent until Meta reports the sending number as CONNECTED. Checked at most every 15 minutes.
+// Credentials alone aren't enough: nothing is offered or sent until Meta reports the sending number as CONNECTED
+// and has approved every template Hobwell uses (in en_GB). Checked at most every 15 minutes.
 let live: { ok: boolean; at: number } | null = null
 export async function whatsappReady() {
-  if (!hasCredentials()) return false
+  if (!hasCredentials() || !accountId()) return false
   if (live && Date.now() - live.at < 15 * 60_000) return live.ok
   try {
-    const res = await fetch(`${GRAPH}/${process.env.WHATSAPP_PHONE_NUMBER_ID}?fields=status`, {
-      headers: { Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}` },
-      signal: AbortSignal.timeout(5_000),
-    })
-    const data = (await res.json().catch(() => ({}))) as { status?: string }
-    live = { ok: res.ok && data.status === 'CONNECTED', at: Date.now() }
+    const get = (path: string) => fetch(`${GRAPH}/${path}`, { headers: { Authorization: `Bearer ${token()}` }, signal: AbortSignal.timeout(5_000) })
+    const [numberRes, templatesRes] = await Promise.all([get(`${phoneId()}?fields=status`), get(`${accountId()}/message_templates?fields=name,status,language&limit=200`)])
+    const number = (await numberRes.json().catch(() => ({}))) as { status?: string }
+    const templates = (await templatesRes.json().catch(() => ({}))) as { data?: { name: string; status: string; language: string }[] }
+    const approved = new Set((templates.data ?? []).filter(t => t.status === 'APPROVED' && t.language === LANGUAGE).map(t => t.name))
+    const allApproved = Object.values(TEMPLATES).every(t => approved.has(t.name))
+    live = { ok: numberRes.ok && templatesRes.ok && number.status === 'CONNECTED' && allApproved, at: Date.now() }
   } catch {
     live = { ok: false, at: Date.now() - 14 * 60_000 }
   }
@@ -70,7 +75,7 @@ const param = (text: string) => text.replace(/[\n\t]+/g, ' ').replace(/ {2,}/g, 
 async function graph(path: string, body: unknown) {
   const res = await fetch(`${GRAPH}/${path}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10_000),
   })
@@ -79,7 +84,7 @@ async function graph(path: string, body: unknown) {
 }
 
 async function sendTemplate(to: string, key: TemplateKey, values: string[]) {
-  const res = await graph(`${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+  const res = await graph(`${phoneId()}/messages`, {
     messaging_product: 'whatsapp',
     to,
     type: 'template',
@@ -104,7 +109,7 @@ export async function whatsappUsers(userIds: string[], key: TemplateKey, values:
 /** A free-text reply, only allowed within 24 hours of the person messaging Hobwell. */
 export async function replyText(to: string, text: string) {
   if (!hasCredentials()) return false
-  return (await graph(`${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, { messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }).catch(() => null))?.ok ?? false
+  return (await graph(`${phoneId()}/messages`, { messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }).catch(() => null))?.ok ?? false
 }
 
 /** Turns updates on for this person's number. False when the number isn't a UK mobile. */
@@ -152,7 +157,7 @@ export function validSignature(rawBody: string, header: string | null, secret = 
 
 /** Submits the templates above to Meta for approval (one-off setup; existing ones are left as they are). */
 export async function submitTemplates() {
-  const account = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID
+  const account = accountId()
   if (!hasCredentials() || !account) throw new Error('WhatsApp credentials are not set')
   const results: { name: string; status: number; detail: string }[] = []
   for (const t of Object.values(TEMPLATES)) {
