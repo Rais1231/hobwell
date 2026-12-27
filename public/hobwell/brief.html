@@ -361,6 +361,10 @@
               <div>
                 <label for="contact-phone" class="mb-1.5 block text-sm text-[#263E34]">Your phone number</label>
                 <input id="contact-phone" type="tel" autocomplete="tel" maxlength="20" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm outline-none transition focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <label id="whatsapp-optin-row" hidden class="mt-2.5 flex items-start gap-2.5 text-sm leading-relaxed text-[#4E5B4C]">
+                  <input id="whatsapp-optin" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
+                  <span>Also send me updates on WhatsApp when quotes arrive, to this number if it’s a UK mobile. Reply STOP at any time.</span>
+                </label>
               </div>
               <div>
                 <label for="contact-address" class="mb-1.5 block text-sm text-[#263E34]">Full address <span class="text-[#4E5B4C]">(optional)</span></label>
@@ -748,6 +752,8 @@
 
     <script>
       const $ = id => document.getElementById(id);
+      // WhatsApp updates (lib/whatsapp.ts): only offered once they're switched on.
+      fetch('/api/whatsapp').then(r => (r.ok ? r.json() : null)).then(s => { if (s?.ready) $('whatsapp-optin-row').hidden = false; }).catch(() => {});
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       // /brief?job=…&postcode=… (from AI assistants via the request_quotes tool, lib/mcp.ts): the same hand-off as the
       // homepage form, so the homeowner lands on a brief already written and still checks and sends it themselves.
@@ -1080,7 +1086,7 @@
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id, conversionId: leadId }),
+            body: JSON.stringify({ action: 'create', remedial: $('remedial').checked, service: brief.service, title: brief.title, job: brief.job, scope: brief.scope, access: brief.access, timing: brief.timing, location: brief.location, address: $('contact-address').value, phone, range: brief.range, referredBy: referral?.id, requestedTrade: requestedTrade?.id, conversionId: leadId, whatsapp: !$('whatsapp-optin-row').hidden && $('whatsapp-optin').checked }),
           });
           const data = await res.json().catch(() => ({}));
           const askedFor = requestedTrade?.name || 'The business you asked for';

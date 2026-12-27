@@ -11,6 +11,7 @@ import { chosenCustomerEmail, chosenTradeEmail, dayBeforeTradeEmail, feeApproval
 import { bandForJobTotal, chargeMatchFee, liveMode, refundMatchFee } from '@/lib/match-fees'
 import { mediaFor } from '@/lib/job-media'
 import { sendPushTo } from '@/lib/push'
+import { whatsappUsers } from '@/lib/whatsapp'
 import { uncheckedClaims } from '@/lib/quote-claims'
 import { redactContacts } from '@/lib/redact'
 
@@ -186,6 +187,7 @@ export async function addTradeToBrief(briefId: number, tradeUserId: string, link
   const title = redactContacts(brief.title).text
   if (trade) await sendEmail({ to: trade.email, ...newJobEmail({ name: trade.name }, { title, area: brief.outward }, link) })
   await sendPushTo([tradeUserId], { title: 'New job near you', body: `${title} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${briefId}` })
+  await whatsappUsers([tradeUserId], 'new_job', [title, brief.outward])
   return { ok: true as const, value: 'added' as const }
 }
 
@@ -239,6 +241,7 @@ export async function createBrief(userId: string, input: BriefInput, link: (path
       ...people.map(p => sendEmail({ to: p.email, ...newJobEmail({ name: p.name }, { title, area: outward }, link) })),
       // Same details as the email: the job and the postcode district, nothing about the customer.
       sendPushTo(trades, { title: 'New job near you', body: `${title} · ${outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` }),
+      whatsappUsers(trades, 'new_job', [title, outward]),
     ])
   } else {
     await db.update(jobBrief).set({ status: 'unmatched', updatedAt: new Date() }).where(eq(jobBrief.id, brief.id))
@@ -282,6 +285,7 @@ export async function expandDirectRequests(link: (path: string) => string) {
       ),
     )
     await sendPushTo(more, { title: 'New job near you', body: `${title} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` })
+    await whatsappUsers(more, 'new_job', [title, brief.outward])
     expanded++
   }
   return expanded
@@ -314,6 +318,7 @@ export async function retryUnmatched(link: (path: string) => string) {
       ),
     )
     await sendPushTo(trades, { title: 'New job near you', body: `${redactContacts(brief.title).text} · ${brief.outward}`, url: '/trade?source=push#jobs', tag: `brief-${brief.id}` })
+    await whatsappUsers(trades, 'new_job', [redactContacts(brief.title).text, brief.outward])
     matched++
   }
   return matched
@@ -441,13 +446,17 @@ export async function sendQuote(tradeUserId: string, matchId: number, quote: { p
   if (!updated) return fail('not-open')
   if (before?.status === 'sent' && link) {
     const [row] = await db
-      .select({ title: jobBrief.title, email: user.email, name: user.name, businessName: tradeAccount.businessName })
+      .select({ customerId: jobBrief.userId, title: jobBrief.title, email: user.email, name: user.name, businessName: tradeAccount.businessName })
       .from(jobBrief)
       .innerJoin(user, eq(user.id, jobBrief.userId))
       .innerJoin(tradeAccount, eq(tradeAccount.userId, tradeUserId))
       .where(eq(jobBrief.id, updated.briefId))
       .limit(1)
-    if (row) await sendEmail({ to: row.email, ...quoteReceivedEmail({ name: row.name }, { title: row.title, pence: quote.pence }, link) })
+    if (row) {
+      await sendEmail({ to: row.email, ...quoteReceivedEmail({ name: row.name }, { title: row.title, pence: quote.pence }, link) })
+      const price = `£${(quote.pence / 100).toLocaleString('en-GB', { minimumFractionDigits: quote.pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
+      await whatsappUsers([row.customerId], 'quote_received', [redactContacts(row.title).text, price])
+    }
   }
   return { ok: true as const, value: { removed: message.removed || availability.removed } }
 }
@@ -939,6 +948,7 @@ export async function sendDayBeforeTradeReminders(link: (path: string) => string
     )
     if (await sendEmail({ to: trade.email, ...email })) sent++
     await sendPushTo([row.match.tradeUserId], { title: 'Job tomorrow', body: `${title} · ${row.brief.outward}`, url: '/trade?source=push#jobs', tag: `start-${row.match.id}` })
+    await whatsappUsers([row.match.tradeUserId], 'job_tomorrow', [title, row.brief.outward])
   }
   return { due: due.length, sent }
 }

@@ -1,0 +1,153 @@
+import 'server-only'
+import { createHmac, timingSafeEqual } from 'node:crypto'
+import { and, eq, inArray, sql } from 'drizzle-orm'
+import { db } from '@/lib/db'
+import { whatsappOptin } from '@/lib/db/schema'
+
+// Hobwell updates on WhatsApp (Meta's WhatsApp Business Cloud API), alongside the emails and browser notifications.
+// Only for people who opted in, only Meta-approved "utility" templates, and every button opens a fixed Hobwell page:
+// no personal links, contact details or customer information in a message. Off until the credentials are set.
+
+const GRAPH = 'https://graph.facebook.com/v27.0'
+const SITE = 'https://hobwell.co.uk'
+const LANGUAGE = 'en_GB'
+const FOOTER = 'Reply STOP to stop WhatsApp updates'
+
+export const whatsappReady = () => Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID)
+
+/** The templates Hobwell sends. Their wording is approved by Meta, so a change here needs a new template name. */
+export const TEMPLATES = {
+  new_job: {
+    name: 'hobwell_new_job',
+    body: 'New job near you on Hobwell: {{1}} in {{2}}. Open your jobs to see the details and send a quote.',
+    example: ['Leaking kitchen tap', 'HP13'],
+    button: { text: 'See the job', path: '/trade?source=whatsapp#jobs' },
+  },
+  job_tomorrow: {
+    name: 'hobwell_job_tomorrow',
+    body: 'Reminder from Hobwell: {{1}} in {{2}} is booked for tomorrow. The customer’s details are in your jobs.',
+    example: ['Leaking kitchen tap', 'HP13'],
+    button: { text: 'Open my jobs', path: '/trade?source=whatsapp#jobs' },
+  },
+  quote_received: {
+    name: 'hobwell_quote_received',
+    body: 'You have a new quote on Hobwell for {{1}}: {{2}}. Compare your quotes and choose when you’re ready.',
+    example: ['Leaking kitchen tap', '£140'],
+    button: { text: 'Compare quotes', path: '/jobs?source=whatsapp' },
+  },
+} as const
+export type TemplateKey = keyof typeof TEMPLATES
+
+/** A UK mobile number in WhatsApp's format (447…), or null. Landlines can't receive WhatsApp. */
+export function waNumber(phone: string | null | undefined): string | null {
+  const digits = (phone ?? '').replace(/\(0\)/g, '').replace(/[^\d+]/g, '')
+  const n = digits.startsWith('+') ? digits.slice(1) : digits.startsWith('00') ? digits.slice(2) : digits.startsWith('0') ? `44${digits.slice(1)}` : digits
+  return /^447\d{9}$/.test(n) ? n : null
+}
+
+// Template values can't contain new lines, tabs or long runs of spaces, and are kept short.
+const param = (text: string) => text.replace(/[\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, 80) || '-'
+
+async function graph(path: string, body: unknown) {
+  const res = await fetch(`${GRAPH}/${path}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!res.ok) console.warn('[whatsapp] request failed:', res.status, (await res.text().catch(() => '')).slice(0, 300))
+  return res
+}
+
+async function sendTemplate(to: string, key: TemplateKey, values: string[]) {
+  const res = await graph(`${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    messaging_product: 'whatsapp',
+    to,
+    type: 'template',
+    template: { name: TEMPLATES[key].name, language: { code: LANGUAGE }, components: [{ type: 'body', parameters: values.map(text => ({ type: 'text', text: param(text) })) }] },
+  })
+  return res.ok
+}
+
+/** Sends a template to whichever of these people opted in. Never throws: email and notifications go out regardless. */
+export async function whatsappUsers(userIds: string[], key: TemplateKey, values: string[]) {
+  if (!whatsappReady() || !userIds.length) return 0
+  try {
+    const rows = await db.select({ phone: whatsappOptin.phone }).from(whatsappOptin).where(and(inArray(whatsappOptin.userId, userIds), eq(whatsappOptin.on, true)))
+    const sent = await Promise.all(rows.map(r => sendTemplate(r.phone, key, values).catch(() => false)))
+    return sent.filter(Boolean).length
+  } catch (error) {
+    console.warn('[whatsapp] not sent:', error instanceof Error ? error.message : error)
+    return 0
+  }
+}
+
+/** A free-text reply, only allowed within 24 hours of the person messaging Hobwell. */
+export async function replyText(to: string, text: string) {
+  if (!whatsappReady()) return false
+  return (await graph(`${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, { messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }).catch(() => null))?.ok ?? false
+}
+
+/** Turns updates on for this person's number. False when the number isn't a UK mobile. */
+export async function optIn(userId: string, phone: string, source: 'brief' | 'trade') {
+  const number = waNumber(phone)
+  if (!number) return false
+  await db
+    .insert(whatsappOptin)
+    .values({ userId, phone: number, on: true, source })
+    .onConflictDoUpdate({ target: whatsappOptin.userId, set: { phone: number, on: true, source, updatedAt: new Date() } })
+  return true
+}
+
+export async function optOut(userId: string) {
+  await db.update(whatsappOptin).set({ on: false, updatedAt: new Date() }).where(eq(whatsappOptin.userId, userId))
+}
+
+export async function whatsappStatus(userId: string) {
+  const [row] = await db.select({ phone: whatsappOptin.phone, on: whatsappOptin.on }).from(whatsappOptin).where(eq(whatsappOptin.userId, userId)).limit(1)
+  return row ?? null
+}
+
+/** STOP or START sent from a number: changes everyone using that number. Returns how many were changed. */
+export async function setByNumber(number: string, on: boolean) {
+  const rows = await db
+    .update(whatsappOptin)
+    .set({ on, updatedAt: new Date() })
+    .where(and(eq(whatsappOptin.phone, number), sql`${whatsappOptin.on} <> ${on}`))
+    .returning({ userId: whatsappOptin.userId })
+  return rows.length
+}
+
+export async function knownNumber(number: string) {
+  const [row] = await db.select({ userId: whatsappOptin.userId }).from(whatsappOptin).where(eq(whatsappOptin.phone, number)).limit(1)
+  return Boolean(row)
+}
+
+/** Meta signs each webhook with the app secret (X-Hub-Signature-256: sha256=<hex HMAC of the raw body>). */
+export function validSignature(rawBody: string, header: string | null, secret = process.env.WHATSAPP_APP_SECRET) {
+  if (!secret || !header?.startsWith('sha256=')) return false
+  const expected = createHmac('sha256', secret).update(rawBody, 'utf8').digest()
+  const given = Buffer.from(header.slice(7), 'hex')
+  return given.length === expected.length && timingSafeEqual(given, expected)
+}
+
+/** Submits the templates above to Meta for approval (one-off setup; existing ones are left as they are). */
+export async function submitTemplates() {
+  const account = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID
+  if (!whatsappReady() || !account) throw new Error('WhatsApp credentials are not set')
+  const results: { name: string; status: number; detail: string }[] = []
+  for (const t of Object.values(TEMPLATES)) {
+    const res = await graph(`${account}/message_templates`, {
+      name: t.name,
+      language: LANGUAGE,
+      category: 'UTILITY',
+      components: [
+        { type: 'BODY', text: t.body, example: { body_text: [t.example] } },
+        { type: 'FOOTER', text: FOOTER },
+        { type: 'BUTTONS', buttons: [{ type: 'URL', text: t.button.text, url: `${SITE}${t.button.path}` }] },
+      ],
+    })
+    results.push({ name: t.name, status: res.status, detail: (await res.text().catch(() => '')).slice(0, 200) })
+  }
+  return results
+}

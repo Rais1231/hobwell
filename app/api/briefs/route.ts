@@ -7,6 +7,7 @@ import { recordReferral, referrerFor } from '@/lib/pass-on'
 import { flagQuote, myFlags } from '@/lib/quote-flags'
 import { alertNewWaitingJob } from '@/lib/recruitment'
 import { limited } from '@/lib/rate-limit'
+import { optIn, whatsappReady } from '@/lib/whatsapp'
 
 const noStore = { 'Cache-Control': 'private, no-store' }
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: noStore })
@@ -44,6 +45,8 @@ export async function POST(req: Request) {
     const requested = body.requestedTrade ? await referrerFor(body.requestedTrade).catch(() => null) : null
     const created = await createBrief(userId, input.value, link, { requestedTradeId: requested?.userId ?? (body.requestedTrade ? 'unknown' : null) })
     if (body.referredBy) await recordReferral(userId, created.ref, body.referredBy)
+    // Ticked "Send me updates on WhatsApp": uses the phone number they just gave, and only if it's a UK mobile.
+    if (body.whatsapp === true && whatsappReady()) await optIn(userId, input.value.phone, 'brief').catch(() => false)
     // Nobody free for it: tell opted-in tradespeople for that service and district now, after the response is sent.
     if (!created.matched) after(() => alertNewWaitingJob(created.ref, link))
     // Meta's server copy of "a job was sent" (lib/meta-capi.ts): only with advertising consent, and only the service.
