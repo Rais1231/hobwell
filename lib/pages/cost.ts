@@ -138,6 +138,7 @@ export async function costPage(origin: string, job: QuoteJob) {
         <div class="min-w-0">
           ${label(`Typical UK cost · ${capitalise(trade.label)} job`)}
           <h1 class="mt-6 max-w-2xl ${ui.h1}">${escapeHtml(name)}: how much it costs</h1>
+          <p class="mt-3 text-[13px] text-[#4E5B4C]">Typical UK prices including VAT. <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How we check our prices</a></p>
           <p class="mt-8 font-['Manrope'] text-5xl font-medium tracking-[-0.03em] text-[#244B3D] sm:text-6xl">${range}</p>
           <p class="mt-4 max-w-xl ${ui.body}">The typical UK price including VAT, for a normal daytime visit outside London. ${source ? `Range from <a href="${escapeHtml(job.source!)}" rel="noopener" class="${ui.link}">${escapeHtml(source)}</a>’s published cost guide.` : 'From published UK trade price guides.'}</p>
           ${
@@ -273,7 +274,7 @@ export async function costIndexPage(origin: string) {
         <div class="min-w-0">
           ${label('Typical UK costs')}
           <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">What common home jobs cost.</h1>
-          <p class="mt-6 max-w-xl ${ui.lead}">Typical UK prices including VAT, from published trade price guides. Pick a job to see what’s included and what to ask, or check a quote you’ve been given.</p>
+          <p class="mt-6 max-w-xl ${ui.lead}">Typical UK prices including VAT, from <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">published trade price guides</a>. Pick a job to see what’s included and what to ask, or check a quote you’ve been given.</p>
           <div class="mt-9 max-w-lg">
             <label for="cost-search" class="mb-3 block text-[13px] text-[#4E5B4C]">Find a job</label>
             <div class="flex items-center gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3.5 shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
