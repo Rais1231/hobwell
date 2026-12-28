@@ -113,11 +113,16 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
           </div>
           ${askBox}
           ${c.price >= 2500 ? `<div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
-            <h3 class="text-lg font-normal tracking-tight">Would deposit protection help with this job?</h3>
-            <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">We’re thinking about holding deposits safely, through a regulated payments partner, until each stage of the work is done. <span class="text-[#263E34]">We don’t offer this yet.</span> Would you use it for a job like this?</p>
+            <h3 class="text-lg font-normal tracking-tight">What would make you more confident about this job?</h3>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">We’re looking at two kinds of protection, both through regulated partners. <span class="text-[#263E34]">We don’t offer either yet.</span> Which would you use for a job like this?</p>
+            <ul class="flex max-w-2xl flex-col gap-1 text-sm leading-relaxed text-[#4E5B4C]">
+              <li><span class="text-[#263E34]">Deposit protection:</span> your deposit is held safely until each stage of the work is done.</li>
+              <li><span class="text-[#263E34]">An insurance-backed guarantee:</span> if the business stops trading, an insurer honours its guarantee on the work.</li>
+            </ul>
             <div id="qc-deposit" class="flex flex-wrap items-center gap-2">
-              <button type="button" data-deposit="yes" class="inline-flex min-h-11 items-center rounded-full border border-[#244B3D] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Yes, I’d use it</button>
-              <button type="button" data-deposit="no" class="inline-flex min-h-11 items-center rounded-full border border-[#DDE2D5] px-5 text-sm text-[#263E34] transition hover:border-[#929E73]">No thanks</button>
+              <button type="button" data-deposit="protection" class="inline-flex min-h-11 items-center rounded-full border border-[#244B3D] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Deposit protection</button>
+              <button type="button" data-deposit="guarantee" class="inline-flex min-h-11 items-center rounded-full border border-[#244B3D] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Insurance-backed guarantee</button>
+              <button type="button" data-deposit="neither" class="inline-flex min-h-11 items-center rounded-full border border-[#DDE2D5] px-5 text-sm text-[#263E34] transition hover:border-[#929E73]">Neither</button>
             </div>
             <p id="qc-deposit-status" role="status" aria-live="polite" class="text-sm text-[#4E5B4C]"></p>
           </div>` : ''}

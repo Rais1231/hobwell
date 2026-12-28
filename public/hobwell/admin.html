@@ -224,7 +224,8 @@
                     + card('Letters scanned, by hook', Object.entries(d.lettersByHook).filter(([, v]) => v > 0))
                     + card('Asked for enquiries, by hook', d.enquiries.map(r => [r.name, r.count]))
                     + card('Leaflet scans, by area', d.leaflets.map(r => [r.name.toUpperCase(), r.count]))
-                    + card('Would use deposit protection (quotes £2,500+)', d.deposit.map(r => [r.name, r.count]));
+                    + card('Homeowners on £2,500+ quotes would use', d.deposit.map(r => [r.name, r.count]))
+                    + card('Insurance partner demand (all time)', [['Trades wanting a quote', d.insurance.wantQuote], ['Checked insurance policies', d.insurance.checkedPolicies], ['Renewing in the next 60 days', d.insurance.renewingIn60Days]]);
                 })
                 .catch(() => { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; });
             })();

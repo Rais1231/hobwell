@@ -542,6 +542,46 @@
           <p class="mt-2 text-sm leading-relaxed text-[#4E5B4C]">When a job you passed on goes ahead with another checked business, you get half its match fee as credit off your own next match fees. Up to four credits a month; not for jobs you win yourself. <span id="pass-on-credit" class="text-[#244B3D]"></span></p>
         </section>
 
+        <section id="insurance-offer" hidden aria-labelledby="insurance-offer-title" class="mt-9 scroll-mt-6 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5">
+          <h2 id="insurance-offer-title" class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="shield-check" class="h-5 w-5 text-[#244B3D]"></i>Insurance that knows you’re checked</h2>
+          <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-[#263E34]">We’re talking to an FCA-authorised insurance broker about public liability quotes for businesses Hobwell has checked: your ID, insurance, company record and signed-off jobs show the kind of risk insurers like.</p>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#4E5B4C]">Nothing is agreed yet, and Hobwell doesn’t sell or advise on insurance. If a partner is agreed, we’ll tell you who it is <span id="insurance-renews"></span>, and you decide. Nothing about you is passed on unless you ask.</p>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button type="button" id="insurance-yes" class="inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">Yes, send me a quote at renewal</button>
+            <button type="button" id="insurance-no" hidden class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-2.5 text-sm text-[#263E34] transition hover:border-[#929E73] disabled:opacity-60">I’ve changed my mind</button>
+            <p id="insurance-status" role="status" aria-live="polite" class="text-sm text-[#244B3D]"></p>
+          </div>
+          <script>
+            (() => {
+              const $ = id => document.getElementById(id);
+              const when = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+              const show = state => {
+                $('insurance-offer').hidden = false;
+                $('insurance-renews').textContent = state.renews ? 'before your insurance renews on ' + when(state.renews) : 'before your insurance next renews';
+                $('insurance-yes').hidden = state.wanted;
+                $('insurance-no').hidden = !state.wanted;
+                $('insurance-status').textContent = state.wanted ? 'You’re on the list for a quote.' : '';
+              };
+              const send = async wanted => {
+                $('insurance-yes').disabled = $('insurance-no').disabled = true;
+                try {
+                  const res = await fetch('/api/trade/insurance-quote', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ wanted }) });
+                  if (res.ok) show(await res.json());
+                  else $('insurance-status').textContent = 'That didn’t save. Please try again.';
+                } finally {
+                  $('insurance-yes').disabled = $('insurance-no').disabled = false;
+                }
+              };
+              $('insurance-yes').addEventListener('click', () => send(true));
+              $('insurance-no').addEventListener('click', () => send(false));
+              fetch('/api/trade/insurance-quote', { credentials: 'same-origin', cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(state => { if (state) show(state); })
+                .catch(() => {});
+            })();
+          </script>
+        </section>
+
         <section id="record" aria-labelledby="record-title" class="mt-9 scroll-mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
           <h2 id="record-title" class="flex items-center gap-2 text-lg font-normal tracking-tight"><i data-lucide="badge-check" class="h-5 w-5 text-[#244B3D]"></i>Your Hobwell record</h2>
           <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-[#4E5B4C]">A public page showing your checks and track record, with a badge for your website and a QR code for your van, invoices or cards. It never shows your phone, email or address.</p>
