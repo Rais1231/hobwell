@@ -4,6 +4,7 @@ import { siteOrigin } from '@/lib/check/public-report'
 import { sendEmail } from '@/lib/email'
 import { quoteInboxReplyEmail } from '@/lib/email-templates'
 import { readOriginalEmail, type EmailProof } from '@/lib/email-proof'
+import { quoteExtras } from '@/lib/check/quote-extras'
 import { checkInvoiceBank } from '@/lib/invoice-bank'
 import { mailboxKey } from '@/lib/mailbox'
 import { looksEdited, pdfFacts, type PdfFacts } from '@/lib/pdf-facts'
@@ -119,6 +120,7 @@ async function handle(resend: Resend, emailId: string, inbox: string, origin: st
   }
   const analysis = await analyseQuote(text)
   const bank = await checkInvoiceBank(text, analysis.company?.number ?? null)
+  const extras = await quoteExtras(text, analysis.company?.name ?? null, proof?.fromDomain && !proof.freeMail ? [proof.fromDomain] : []).catch(() => [])
   const pdf = facts.find(looksEdited) ?? facts[0] ?? null
-  await sendEmail({ to: from, ...quoteInboxReplyEmail(analysis, inbox, path => `${origin}${path}`, { proof, pdf, bank }) })
+  await sendEmail({ to: from, ...quoteInboxReplyEmail(analysis, inbox, path => `${origin}${path}`, { proof, pdf, bank, extras }) })
 }

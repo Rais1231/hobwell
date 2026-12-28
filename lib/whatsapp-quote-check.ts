@@ -1,5 +1,6 @@
 import 'server-only'
 import { generateText } from 'ai'
+import { quoteExtras, type Extra } from '@/lib/check/quote-extras'
 import { checkInvoiceBank, type InvoiceBank } from '@/lib/invoice-bank'
 import { looksEdited, pdfFacts, type PdfFacts } from '@/lib/pdf-facts'
 import { analyseQuote, pdfText, type QuoteAnalysis } from '@/lib/quote-inbox'
@@ -130,16 +131,18 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
   } else return null
   const analysis = await analyseQuote(text)
   const bank = await checkInvoiceBank(text, analysis.company?.number ?? null).catch(() => ({ found: false, result: null }) as InvoiceBank)
-  return { text: formatReply(analysis, { pdf: facts, bank }), button: replyButtonFor(analysis) }
+  const extras = await quoteExtras(text, analysis.company?.name ?? null).catch(() => [] as Extra[])
+  return { text: formatReply(analysis, { pdf: facts, bank, extras }), button: replyButtonFor(analysis) }
 }
 
 /** The verdict as a WhatsApp message: short paragraphs, *bold* for the headline, one link per check. */
-export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null; bank?: InvoiceBank } = {}) {
+export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null; bank?: InvoiceBank; extras?: Extra[] } = {}) {
   const out: string[] = []
   if (!a.readable) return HELP
   const warnings: string[] = []
   if (looksEdited(evidence.pdf ?? null))
     warnings.push(`*Check the bank details by phone.* This PDF ${evidence.pdf?.madeWith ? `was made with ${evidence.pdf.madeWith}, then ` : ''}changed afterwards${evidence.pdf?.editedWith ? ` with ${evidence.pdf.editedWith}` : ''}. That can be innocent, but fake invoices are usually a real one with the bank details edited.`)
+  for (const x of evidence.extras ?? []) warnings.push(x.serious ? `*Worth checking:* ${x.text}` : x.text)
   if (evidence.bank?.result === 'no-match') warnings.push('*Don’t pay yet:* the bank details don’t match the account Hobwell has checked for this business. Call them on a number you already trust and confirm.')
   if (a.company) {
     const c = a.company

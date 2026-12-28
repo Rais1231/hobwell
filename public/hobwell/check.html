@@ -1327,6 +1327,10 @@
                 return;
               }
               window.va?.('event', { name: 'Website checked', data: { found: data.companies.length } });
+              if (data.companies.length === 1 && data.newDomain) {
+                siteStatus.innerHTML = `Found ${esc(data.companies[0].name)}. One thing first: ${esc(data.newDomain)} <a href="/check/${encodeURIComponent(data.companies[0].number)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See the company check</a>`;
+                return;
+              }
               if (data.companies.length === 1) {
                 siteStatus.textContent = `Found ${data.companies[0].name}. Opening its check…`;
                 location.href = `/check/${encodeURIComponent(data.companies[0].number)}`;

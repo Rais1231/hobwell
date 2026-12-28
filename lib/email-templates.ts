@@ -1307,6 +1307,7 @@ type QuoteEvidence = {
   proof: import('@/lib/email-proof').EmailProof | null
   pdf: import('@/lib/pdf-facts').PdfFacts | null
   bank: import('@/lib/invoice-bank').InvoiceBank
+  extras?: import('@/lib/check/quote-extras').Extra[]
 }
 
 /** "Is this email genuine?", "Was the PDF changed?" and "Do the bank details match?", in plain words. */
@@ -1329,6 +1330,9 @@ function evidenceBlocks(e: QuoteEvidence, companyNumber: string | null): Block[]
   if (e.pdf?.madeWith && !e.pdf.editedWith && !e.pdf.savedAgain && !e.pdf.modifiedAfter) blocks.push({ type: 'p', text: `The PDF was made with ${e.pdf.madeWith} and shows no sign of being changed since.` })
   else if (e.pdf && (e.pdf.editedWith || ((e.pdf.savedAgain || e.pdf.modifiedAfter) && e.pdf.madeWith)))
     blocks.push({ type: 'note', text: `The PDF ${e.pdf.madeWith ? `was made with ${e.pdf.madeWith}, then ` : ''}changed afterwards${e.pdf.editedWith ? ` with ${e.pdf.editedWith}` : ''}. That can be innocent, but a fake invoice is usually a real one with the bank details edited. Before paying, call the business on a number you already trust and confirm their bank details.` })
+  if (p && !p.freeMail && p.fromDomain && (p.dmarc === 'missing' || p.dmarc === 'none'))
+    blocks.push({ type: 'p', text: `${p.fromDomain} doesn’t tell email providers to block forged email (it has no DMARC protection), so anyone could send email that appears to come from it. Be extra careful if an email from them ever changes the bank details.` })
+  for (const x of e.extras ?? []) blocks.push({ type: x.serious ? 'note' : 'p', text: x.text })
   if (e.bank.result === 'match') blocks.push({ type: 'p', text: 'The bank details in the quote match the account Hobwell has checked for this business.' })
   else if (e.bank.result === 'no-match') blocks.push({ type: 'note', text: 'The bank details in the quote don’t match the account Hobwell has checked for this business. Don’t pay yet: call them on a number you already trust (not one from this email) and confirm their details.' })
   else if (e.bank.found && e.bank.result === 'not-checked') blocks.push({ type: 'p', text: 'The quote includes bank details. This business hasn’t had its bank account checked on Hobwell, so confirm them by phone before paying.' })
