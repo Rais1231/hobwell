@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b38dd6d3">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=41ba1068">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <style>
       .hb-docket {
@@ -578,6 +578,16 @@
         </div>
 
         <div id="records" class="grid gap-6 md:grid-cols-3 md:gap-6 lg:gap-8" aria-label="Example business experiences"></div>
+        <div id="register-row" hidden class="mt-12 flex flex-col gap-5 border-t border-[#DDE2D5] pt-10">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h3 class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34]">On the register near you</h3>
+              <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Real local companies, long-established with their filings up to date, from Companies House. Hobwell hasn’t checked their ID or insurance yet: that happens once a business claims its free page.</p>
+            </div>
+            <a href="/check/companies" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See more local companies</a>
+          </div>
+          <ul id="register-list" class="grid gap-4 md:grid-cols-3"></ul>
+        </div>
         <div id="empty-state" class="hidden rounded-2xl border border-dashed border-[#DDE2D5] p-10 text-center">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" class="mb-3 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>
           <h3>No matching example records</h3>
@@ -980,6 +990,27 @@
       };
       const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
       const monthLabel = ym => new Date(ym + '-15T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+      // Real local companies from the register, clearly not checked by Hobwell yet, each with its company check and a
+      // way for the business to claim its page (app/api/local-companies).
+      fetch('/api/local-companies', { headers: { Accept: 'application/json' } })
+        .then(res => (res.ok ? res.json() : { companies: [] }))
+        .then(({ companies }) => {
+          if (!Array.isArray(companies) || !companies.length) return;
+          document.getElementById('register-list').innerHTML = companies.map(c => `
+            <li class="flex flex-col gap-3 rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_24px_50px_-40px_rgba(35,62,50,0.4)]">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex flex-col"><span class="text-[15px] text-[#263E34]">${escapeText(c.name)}</span><span class="mt-0.5 text-xs text-[#4E5B4C]">${escapeText(c.trade)}${c.town ? ` · ${escapeText(c.town)}` : ''}</span></span>
+                <span class="shrink-0 rounded-full bg-[#F0F3E9] px-2.5 py-1 text-xs text-[#4E5B4C]">Since ${escapeText(c.since)}</span>
+              </div>
+              <p class="flex items-center gap-1.5 text-xs text-[#4E5B4C]">${icon('info-circle', 14)}Not checked on Hobwell yet</p>
+              <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#EEF0E9] pt-3 text-sm">
+                <a href="/check/${encodeURIComponent(c.number)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Company check</a>
+                <a href="/business?claim=${encodeURIComponent(c.number)}&utm_source=homepage&utm_medium=register" class="text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 hover:text-[#244B3D]">Your company? Claim it free</a>
+              </div>
+            </li>`).join('');
+          document.getElementById('register-row').hidden = false;
+        })
+        .catch(() => {});
       fetch('/api/work-records', { headers: { Accept: 'application/json' } })
         .then(res => (res.ok ? res.json() : { records: [] }))
         .then(({ records: real }) => {
