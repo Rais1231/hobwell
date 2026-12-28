@@ -78,6 +78,27 @@ export async function reviewBank(userId: string, staffId: string, status: unknow
   return Boolean(row)
 }
 
+const plainName = (s: string) =>
+  s.toLowerCase().replace(/&/g, ' and ').replace(/\b(ltd|limited|llp|plc|t\/a|trading as)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim()
+
+/**
+ * What the deposit page (/pay/<record>) says about a business's bank details, without revealing any of them: whether
+ * staff have checked them against a bank letter, and whether the account is in the business's own name. Plus the
+ * company's standing as Hobwell last saw it on the register.
+ */
+export async function depositFacts(recordId: string) {
+  const [row] = await db
+    .select({ businessName: tradeAccount.businessName, companyStatus: tradeAccount.companyStatus, companyBlocked: tradeAccount.companyBlocked, accountName: tradeBank.accountName, status: tradeBank.status })
+    .from(tradeAccount)
+    .leftJoin(tradeBank, eq(tradeBank.userId, tradeAccount.userId))
+    .where(eq(tradeAccount.publicId, recordId))
+    .limit(1)
+  if (!row) return null
+  const verified = row.status === 'verified'
+  const inBusinessName = verified && row.accountName ? plainName(row.accountName) === plainName(row.businessName) : null
+  return { bankVerified: verified, inBusinessName, companyStatus: row.companyStatus, companyBlocked: row.companyBlocked }
+}
+
 /**
  * The public check, for the business with this record ID. Only details staff have verified count; anything else is
  * "not-checked". The answer reveals nothing about the real details, not even the last digits.

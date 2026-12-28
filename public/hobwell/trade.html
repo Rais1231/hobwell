@@ -639,6 +639,15 @@
                   <a id="record-open" href="/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="external-link" class="h-4 w-4"></i>Open</a>
                 </div>
               </div>
+              <div class="rounded-2xl bg-[#F0F3E9] p-4">
+                <label for="deposit-line" class="text-[15px] text-[#263E34]"><span class="font-medium">Asking for a deposit?</span> Send this with your bank details</label>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  <input id="deposit-line" type="text" readonly="" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]">
+                  <button type="button" data-copy="deposit-line" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4"></i>Copy</button>
+                  <a id="deposit-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="message-circle" class="h-4 w-4"></i>Send on WhatsApp</a>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-[#4E5B4C]">Your customer sees your company, ID and insurance checks, and can confirm your bank details are really yours, so deposits get paid without the worry. Add your bank details under “Bank details” below and we’ll check them. <a id="deposit-preview" href="#" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See what they see</a></p>
+              </div>
               <div>
                 <label for="trust-line" class="text-sm text-[#4E5B4C]">A line for the bottom of your quotes, emails and WhatsApp messages</label>
                 <div class="mt-1.5 flex flex-wrap gap-2">
@@ -947,6 +956,13 @@
           $('record-open').href = record.url;
           // A reply to a "need a plumber" post: who they are, their checked record, and a link that sends the job to
           // them first (/brief?for=). Written once; the trade edits it to answer the actual post.
+          if (record.id) {
+            const payUrl = `${new URL(record.url).origin}/pay/${encodeURIComponent(record.id)}`;
+            const depositText = `Before you pay the deposit, you can check our company, ID and insurance, and that these bank details are really ours, on Hobwell: ${payUrl}`;
+            $('deposit-line').value = depositText;
+            $('deposit-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(depositText)}`;
+            $('deposit-preview').href = payUrl;
+          }
           $('trust-line').value = `${record.badge?.png ? 'ID, insurance and company record' : 'ID and insurance'} checked on Hobwell: ${record.url}`;
           if (record.id && !$('reply-message').value) {
             const origin = new URL(record.url).origin;
