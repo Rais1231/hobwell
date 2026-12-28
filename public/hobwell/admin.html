@@ -188,6 +188,26 @@
           <p id="flags-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
           <ul id="flags-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
+        <section id="mcp-admin" aria-labelledby="mcp-admin-title" class="mt-10">
+          <h2 id="mcp-admin-title" class="text-lg font-normal tracking-tight">AI assistants (MCP)</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">How often AI assistants used Hobwell’s MCP server (hobwell.co.uk/mcp) in the last 30 days: calls per tool, and which apps connected. Counts only, never what was asked.</p>
+          <div id="mcp-usage" class="mt-4 grid gap-4 sm:grid-cols-2"><p class="text-sm text-[#4E5B4C]">Loading…</p></div>
+          <script>
+            (() => {
+              const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+              const box = document.getElementById('mcp-usage');
+              const list = (title, rows, unit) => `<div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm"><h3 class="text-[#263E34]">${title}</h3>${rows.length ? `<ul class="mt-2 flex flex-col divide-y divide-[#EEF0E9]">${rows.map(r => `<li class="flex justify-between gap-4 py-1.5"><span class="text-[#263E34]">${esc(r.name)}</span><span class="tabular-nums text-[#4E5B4C]">${r.calls} ${unit}${r.calls === 1 ? '' : 's'}</span></li>`).join('')}</ul>` : '<p class="mt-2 text-[#4E5B4C]">None yet.</p>'}</div>`;
+              fetch('/api/admin/mcp-usage', { credentials: 'same-origin', cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(data => {
+                  if (!data) { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; return; }
+                  const total = data.tools.reduce((sum, t) => sum + t.calls, 0);
+                  box.innerHTML = `<p class="text-sm text-[#263E34] sm:col-span-2">${total} tool call${total === 1 ? '' : 's'} in the last ${data.days} days.</p>` + list('Tools', data.tools, 'call') + list('Apps that connected', data.clients, 'connection');
+                })
+                .catch(() => { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; });
+            })();
+          </script>
+        </section>
         <section id="partners-admin" aria-labelledby="partners-admin-title" class="mt-10">
           <h2 id="partners-admin-title" class="text-lg font-normal tracking-tight">Agent partners</h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Estate and letting agents with a free check page in their name to send clients to. Add one, send them the link, and tell them each month what their clients did with it. The public pitch is <a href="/partners" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">/partners</a>.</p>
