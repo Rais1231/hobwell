@@ -295,6 +295,7 @@ export function buildingRegsBody() {
             <button id="regs-reset" type="button" class="${quiet}">Check another job</button>
           </div>
           <p class="text-sm leading-relaxed text-[#4E5B4C]">Your job goes to up to three nearby professionals whose ID and insurance we’ve checked, plus registrations like Gas Safe where the work needs them. Free to post, nothing booked until you choose.</p>
+          <p class="text-sm leading-relaxed text-[#4E5B4C]">Once it’s done, keep the certificate: buyers’ conveyancers ask for it when you sell. See <a href="/guides/paperwork-to-keep-for-home-work" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">what paperwork to keep for work on your home</a>.</p>
         </section>
 
         <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">

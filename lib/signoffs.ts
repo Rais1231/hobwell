@@ -13,6 +13,7 @@ import { ISSUER, issueReceipt, receiptUrl } from '@/lib/receipts'
 import { sameOwner } from '@/lib/mailbox'
 import { openTrades, publicIdFor } from '@/lib/open-standard'
 import { businessViewFor } from '@/lib/shared-quotes'
+import { CERTIFICATE_TYPES, isCertificateType } from '@/lib/signoff-files'
 
 // Scope locks and work records (/lock/<id>), for any job, however the business found the customer.
 //
@@ -143,7 +144,7 @@ export async function listSignoffs(userId: string) {
   const rows = await db.select().from(jobSignoff).where(eq(jobSignoff.tradeUserId, userId)).orderBy(desc(jobSignoff.createdAt)).limit(100)
   const files = rows.length
     ? await db
-        .select({ id: signoffFile.id, signoffId: signoffFile.signoffId, name: signoffFile.name })
+        .select({ id: signoffFile.id, signoffId: signoffFile.signoffId, name: signoffFile.name, kind: signoffFile.kind, certType: signoffFile.certType, certRef: signoffFile.certRef })
         .from(signoffFile)
         .where(inArray(signoffFile.signoffId, rows.map(r => r.id)))
         .orderBy(signoffFile.createdAt)
@@ -153,7 +154,10 @@ export async function listSignoffs(userId: string) {
     id: s.id,
     title: s.title,
     stage: stageOf(s),
-    receipts: files.filter(f => f.signoffId === s.id).map(f => ({ id: f.id, name: f.name, url: `/api/signoff-files?id=${f.id}` })),
+    receipts: files.filter(f => f.signoffId === s.id && f.kind !== 'certificate').map(f => ({ id: f.id, name: f.name, url: `/api/signoff-files?id=${f.id}` })),
+    certificates: files
+      .filter(f => f.signoffId === s.id && f.kind === 'certificate')
+      .map(f => ({ id: f.id, name: f.name, label: isCertificateType(f.certType) ? CERTIFICATE_TYPES[f.certType] : 'Certificate', reference: f.certRef, url: `/api/signoff-files?id=${f.id}` })),
     startOn: s.startOn,
     targetOn: s.targetOn,
     completedOn: s.completedOn,

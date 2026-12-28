@@ -52,6 +52,7 @@ export async function receiptPage(v: ReceiptView) {
           ${row('Finished', day(s.finishedOn))}
           ${row('Parts and materials', s.parts ? escapeHtml(s.parts) : null)}
           ${row('Warranty', s.warrantyUntil ? `Until ${escapeHtml(day(s.warrantyUntil) ?? '')}` : null)}
+          ${row('Certificates', s.certificates?.length ? s.certificates.map(c => escapeHtml(c.label + (c.reference ? ` (ref. ${c.reference})` : ''))).join('<br>') : null)}
           ${row('Customer confirmed', [yesNo(s.customer.promiseKept, 'The work was done as promised', 'The work wasn’t done as promised'), yesNo(s.customer.priceKept, 'The price stayed as agreed', 'The price changed from what was agreed')].filter(Boolean).join('<br>') || null)}
           ${row('Signed off', day(s.customer.signedOn))}
           ${row('Problems and fixes', trail)}

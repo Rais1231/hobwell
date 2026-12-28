@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   if (!pack || !pack.ok) {
     body = `<section class="note"><h2>Confirm your email first</h2><p>Your pack collects the jobs signed off from your email address, so we need to know it’s yours. Open the confirmation email we sent when you joined, or <a href="/account#settings">ask for a new one in your account</a>.</p></section>`
   } else if (!pack.jobs.length) {
-    body = `<section class="note"><h2>No signed-off jobs yet</h2><p>When a business on Hobwell finishes a job for you, you’ll get an email to sign it off. Each job you sign off gets a receipt signed by Hobwell, and appears here. Ask the businesses you use to send you their Hobwell sign-off when they finish.</p></section>`
+    body = `<section class="note"><h2>No signed-off jobs yet</h2><p>When a business on Hobwell finishes a job for you, you’ll get an email to sign it off. Each job you sign off gets a receipt signed by Hobwell, and appears here. Ask the businesses you use to send you their Hobwell sign-off when they finish. Not sure which certificates you should have? See <a href="/guides/paperwork-to-keep-for-home-work">what paperwork to keep for work on your home</a>.</p></section>`
   } else {
     const cards = await Promise.all(
       pack.jobs.map(async j => {
@@ -33,6 +33,7 @@ export async function GET(req: Request) {
           ['Warranty', s?.warrantyUntil ? `until ${day(s.warrantyUntil)}` : null],
           ['Parts', s?.parts ? escapeHtml(s.parts) : null],
           ['Checks', s?.business.checks.length ? escapeHtml(s.business.checks.join(', ')) : null],
+          ['Certificates', j.certificates.length ? j.certificates.map(c => `<a href="${escapeHtml(c.url)}">${escapeHtml(c.label)}${c.reference ? ` (ref. ${escapeHtml(c.reference)})` : ''}</a>`).join('<br>') : 'none attached: ask the business for any certificate the work needed'],
           ['Problems', s?.trail.length ? escapeHtml(s.trail.map(t => `${t.type === 'problem' ? 'reported' : 'put right'} ${day(t.on)}`).join('; ')) : 'none reported'],
         ].filter(([, v]) => v)
         return `<article class="job"><div class="main"><h2>${escapeHtml(s?.work ?? 'Signed-off job')}</h2><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="sig">${j.verified ? 'Receipt signature valid' : 'Receipt signature could not be checked'} · ${escapeHtml(url.replace(/^https?:[/][/]/, ''))}</p></div><div class="qr" aria-hidden="true">${qr}</div></article>`
@@ -61,7 +62,7 @@ export async function GET(req: Request) {
   .meta, .lede, .foot, .sig { color: var(--muted); } .foot { font-size: 12px; border-top: 1px solid var(--line); padding-top: 10px; } .foot a { color: var(--green); }
   .job { display: flex; gap: 14px; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; break-inside: avoid; }
   .job h2 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 17px; color: var(--deep); margin-bottom: 6px; }
-  dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2px 10px; } dt { color: var(--muted); } dd { color: var(--ink); }
+  dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2px 10px; } dt { color: var(--muted); } dd { color: var(--ink); } dd a { color: var(--green); }
   .sig { font-size: 12px; margin-top: 6px; } .qr svg { width: 24mm; height: 24mm; display: block; }
   .note { padding: 14px; border-radius: 12px; background: var(--wash); } .note h2 { font-family: 'Manrope', sans-serif; font-size: 17px; margin-bottom: 4px; } .note a { color: var(--green); }
   @page { size: A4; margin: 12mm; }

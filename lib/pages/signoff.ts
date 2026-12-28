@@ -131,14 +131,24 @@ function actions(v: SignoffView, customer: boolean) {
   }
 }
 
-type ReceiptLink = { id: number; name: string; type: string; url: string }
+type ReceiptLink = { id: number; name: string; type: string; url: string; kind?: string; certificate?: string | null; reference?: string | null }
 
-function receiptsSection(receipts: ReceiptLink[], total: number) {
-  if (!total) return ''
-  if (!receipts.length) {
+const fileLink = (r: ReceiptLink, label: string) => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${icon(r.type === 'application/pdf' ? 'file-text' : 'image', 16)}${escapeHtml(label)}</a></li>`
+
+function receiptsSection(files: ReceiptLink[], total: number) {
+  if (!total && !files.length) return ''
+  if (!files.length) {
     return `<p class="flex items-center gap-2 text-sm text-[#4E5B4C]">${icon('receipt', 16, 'text-[#244B3D]')}${total} materials receipt${total === 1 ? '' : 's'} shared with the customer.</p>`
   }
-  return `<section aria-labelledby="receipts-title" class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="receipts-title" class="text-lg font-normal tracking-tight">Materials receipts</h2><ul class="flex flex-col gap-1.5 text-[15px]">${receipts.map(r => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${icon(r.type === 'application/pdf' ? 'file-text' : 'image', 16)}${escapeHtml(r.name)}</a></li>`).join('')}</ul></section>`
+  const certificates = files.filter(f => f.kind === 'certificate')
+  const receipts = files.filter(f => f.kind !== 'certificate')
+  const certs = certificates.length
+    ? `<section aria-labelledby="certs-title" class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="certs-title" class="text-lg font-normal tracking-tight">Certificates</h2><p class="text-sm leading-relaxed text-[#4E5B4C]">Keep these: you’ll need them when you sell. They’re also in your <a href="/home-pack" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Home Work Pack</a> once you’ve signed off.</p><ul class="flex flex-col gap-1.5 text-[15px]">${certificates.map(r => fileLink(r, `${r.certificate ?? 'Certificate'}${r.reference ? ` (ref. ${r.reference})` : ''}`)).join('')}</ul></section>`
+    : ''
+  const recs = receipts.length
+    ? `<section aria-labelledby="receipts-title" class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6"><h2 id="receipts-title" class="text-lg font-normal tracking-tight">Materials receipts</h2><ul class="flex flex-col gap-1.5 text-[15px]">${receipts.map(r => fileLink(r, r.name)).join('')}</ul></section>`
+    : ''
+  return certs + recs
 }
 
 export async function signoffPage(v: SignoffView, origin: string, token: string | null, extras: { receipts?: ReceiptLink[]; receiptTotal?: number } = {}) {

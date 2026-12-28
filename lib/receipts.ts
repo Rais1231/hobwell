@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { jobSignoff, tradeAccount } from '@/lib/db/schema'
 import { businessViewFor } from '@/lib/shared-quotes'
+import { certificatesOn } from '@/lib/signoff-files'
 
 // Signed work receipts. Once a customer signs off a job, Hobwell issues a receipt for it: a W3C Verifiable
 // Credential (v2 data model) signed as a compact JWS with Ed25519 ("vc+jwt"). Anyone can check it against the public
@@ -58,6 +59,8 @@ export type ReceiptCredential = {
     parts: string | null
     customer: { signedOn: string | null; promiseKept: boolean | null; priceKept: boolean | null }
     trail: { type: 'problem' | 'put-right'; on: string }[]
+    /** Paperwork the business attached: type and reference only. Absent on older receipts. */
+    certificates?: { type: string; label: string; reference: string | null }[]
     business: { name: string; trade: string | null; hobwellRecord: string | null; companyNumber: string | null; companyStatus: string | null; checks: string[] }
   }
 }
@@ -131,9 +134,10 @@ export async function issueReceipt(id: string) {
   try {
     const [s] = await db.select().from(jobSignoff).where(eq(jobSignoff.id, id)).limit(1)
     if (!s?.signedAt) return null
-    const [business, [account]] = await Promise.all([
+    const [business, [account], certificates] = await Promise.all([
       businessViewFor(s.tradeUserId),
       db.select({ companyStatus: tradeAccount.companyStatus, companyBlocked: tradeAccount.companyBlocked }).from(tradeAccount).where(eq(tradeAccount.userId, s.tradeUserId)).limit(1),
+      certificatesOn(s.id).catch(() => []),
     ])
     if (!business) return null
     const now = new Date()
@@ -155,6 +159,7 @@ export async function issueReceipt(id: string) {
         parts: s.parts,
         customer: { signedOn: s.signedAt.toISOString().slice(0, 10), promiseKept: s.promiseKept, priceKept: s.priceKept },
         trail: (s.events ?? []).filter(e => (e.type === 'problem' || e.type === 'put-right') && typeof e.at === 'string').map(e => ({ type: e.type, on: e.at.slice(0, 10) })),
+        ...(certificates.length ? { certificates } : {}),
         business: {
           name: business.name,
           trade: business.trade,
