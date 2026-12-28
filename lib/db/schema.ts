@@ -823,3 +823,11 @@ export const whatsappOptin = pgTable('whatsapp_optin', {
   source: text('source').notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 }, t => [index('whatsapp_optin_phone').on(t.phone)])
+
+// How much Hobwell's MCP server (lib/mcp.ts) is used: calls per tool per day ("tool:check_company"), and which AI apps
+// connected ("client:claude-ai", from the name they send when connecting). Counts only, never what was asked.
+export const mcpUsage = pgTable('mcp_usage', {
+  day: date('day').notNull(),
+  name: text('name').notNull(),
+  calls: integer('calls').notNull().default(0),
+}, t => [uniqueIndex('mcp_usage_pkey').on(t.day, t.name)])

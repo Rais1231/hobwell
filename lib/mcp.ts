@@ -9,6 +9,7 @@ import { limited } from '@/lib/rate-limit'
 import { ISSUER, verifyReceipt } from '@/lib/receipts'
 import { upcomingSlotsByRecord } from '@/lib/slots'
 import { issueAny } from '@/lib/verification'
+import { clientName, countMcp } from '@/lib/mcp-usage'
 
 // Registrations an assistant can require (ID and insurance are checked for every listed business anyway).
 const REGISTRATIONS = (Object.keys(CREDENTIALS) as CredentialType[]).filter(type => type !== 'identity' && type !== 'insurance')
@@ -292,6 +293,8 @@ export async function handleRpc(msg: RpcRequest, ip: string) {
 
   switch (msg.method) {
     case 'initialize': {
+      const client = msg.params?.clientInfo && typeof msg.params.clientInfo === 'object' ? (msg.params.clientInfo as Json).name : null
+      await countMcp(`client:${clientName(client)}`)
       const asked = str(msg.params?.protocolVersion, 20)
       return reply({ protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS })
     }
@@ -304,6 +307,7 @@ export async function handleRpc(msg: RpcRequest, ip: string) {
       const args = (msg.params?.arguments && typeof msg.params.arguments === 'object' ? msg.params.arguments : {}) as Json
       try {
         const result = await callTool(name, args, ip)
+        if (result) await countMcp(`tool:${name}`)
         return result ? reply(result) : rpcError(msg.id, -32602, `Unknown tool: ${name}`)
       } catch (error) {
         console.warn('[mcp] tool failed:', name, error instanceof Error ? error.message : error)
