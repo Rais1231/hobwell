@@ -695,6 +695,8 @@
               <img id="record-qr" alt="QR code that opens your Hobwell record" width="148" height="148" class="rounded-lg border border-[#DDE2D5] bg-[#FFFFFF]">
               <a id="record-qr-download" href="/" download="hobwell-record-qr.svg" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="download" class="h-4 w-4"></i>Download QR code</a>
               <p class="max-w-[12rem] text-xs leading-relaxed text-[#4E5B4C]">A sharp SVG file that stays crisp at any size, ready for a printer or sign-writer.</p>
+              <a id="record-stickers" href="/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="sticker" class="h-4 w-4"></i>Print van and quote stickers</a>
+              <p class="max-w-[12rem] text-xs leading-relaxed text-[#4E5B4C]">“Checked by Hobwell, scan to verify”, for your dashboard, quotes and invoices. Customers who scan see your live checks.</p>
             </div>
           </div>
         </section>
@@ -983,6 +985,7 @@
           $('record-qr-png').href = `${record.url}/qr?format=png&download=1`;
           $('record-qr').src = `${record.url}/qr`;
           $('record-qr-download').href = `${record.url}/qr?download=1`;
+          $('record-stickers').href = `${record.url}/sticker`;
         }
 
         async function loadRecord() {

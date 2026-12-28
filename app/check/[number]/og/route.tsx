@@ -29,6 +29,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
   const months = created ? Math.max(0, Math.floor((Date.now() - created.getTime()) / (30.44 * 86_400_000))) : null
   const age = months === null ? null : months < 12 ? `Set up ${months <= 1 ? 'in the last month' : `${months} months ago`}` : `Trading ${Math.floor(months / 12)} year${months < 24 ? '' : 's'}`
   const facts = [age, report?.profile.company_status === 'active' ? 'Active on Companies House' : null].filter(Boolean).join(' · ')
+  // The one thing worth knowing before paying, so a card shared into a group chat says why, not just a badge.
+  const top = band && band !== 'clear' ? (report?.signals.find(s => s.severity === 'serious') ?? report?.signals.find(s => s.severity === 'ask')) : null
+  const warning = top ? (top.title.length > 64 ? `${top.title.slice(0, 63).trimEnd()}…` : top.title) : null
 
   return new ImageResponse(
     (
@@ -47,6 +50,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', marginTop: 32 }}>
               <div style={{ display: 'flex', background: tone.bg, color: tone.fg, fontSize: 34, padding: '16px 30px', borderRadius: 999, whiteSpace: 'nowrap' }}>{BAND[band].label}</div>
               {facts && <div style={{ display: 'flex', marginTop: 18, fontSize: 28, color: '#4E5B4C' }}>{facts}</div>}
+              {warning && <div style={{ display: 'flex', marginTop: 12, fontSize: 30, color: '#7A2E22' }}>{`Before you pay: ${warning}`}</div>}
             </div>
           )}
         </div>
