@@ -1,6 +1,7 @@
 import 'server-only'
 import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 import { checkJourney, nextStep } from '@/lib/pages/journey'
+import { QUOTE_WHATSAPP } from '@/lib/whatsapp-quote-check'
 
 // /tools/quote-analyser: paste a quote, estimate, proposal or engagement letter and get plain-English checks. It
 // runs entirely in the browser from public/hobwell/quote-rules.js: the text is never sent anywhere. "Did we miss
@@ -60,6 +61,7 @@ export function quoteAnalyserBody() {
         <aside class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
           <p><span class="text-[#263E34]">What this does, and doesn’t.</span> It reads the wording for the things a clear quote should cover: the price and VAT, what’s included, payment, dates, guarantees, insurance, certificates and your right to cancel. It can tell you something isn’t mentioned, not whether the work or price is good. Not legal advice.</p>
           <p>For the price itself, use the <a href="/quote-check" class="${link}">quote checker</a>. To check the business, <a href="/check" class="${link}">look up the company</a>.</p>
+          <p>Quote on your phone? Send it, or a photo of it, to Hobwell on WhatsApp at <a href="${QUOTE_WHATSAPP.link}" target="_blank" rel="noopener noreferrer" class="${link}">${QUOTE_WHATSAPP.display}</a> for a company and price check.</p>
           <p>Run a local or community website? <a href="/tools/quote-widget" class="${link}">Add a free quote price checker to it</a>.</p>
         </aside>
 
