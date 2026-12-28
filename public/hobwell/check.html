@@ -340,6 +340,10 @@
                 <i data-lucide="message-circle" class="h-4 w-4"></i>
                 Send on WhatsApp
               </a>
+              <button type="button" id="share-check-image" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] disabled:opacity-60">
+                <i data-lucide="image" class="h-4 w-4"></i>
+                <span id="share-check-image-label">Share as a picture</span>
+              </button>
               <button type="button" id="share-check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
                 <i data-lucide="share-2" class="h-4 w-4"></i>
                 <span id="share-check-label">Share this check</span>
@@ -909,6 +913,35 @@
           // One tap to a partner, the builder or a street group; the link's preview is the company's card.
           $('whatsapp-check').href = `https://wa.me/?text=${encodeURIComponent(`I checked ${name} on Hobwell: ${r.label}. Worth a look before we pay anything: ${shareUrl}?utm_source=whatsapp&utm_medium=share`)}`;
           $('whatsapp-check').onclick = () => window.va?.('event', { name: 'Company check shared', data: { how: 'whatsapp' } });
+          // The card as a picture (with its main warning, if any): on phones straight into WhatsApp or Facebook;
+          // elsewhere saved, with the link copied to paste beside it. Same as the quote checker's.
+          $('share-check-image').onclick = async () => {
+            const button = $('share-check-image'), label = $('share-check-image-label');
+            const text = `${name} on Hobwell’s company check: ${r.label}.`;
+            const link = `${shareUrl}?utm_source=share-image&utm_medium=social`;
+            button.disabled = true;
+            label.textContent = 'Making the picture…';
+            try {
+              const blob = await (await fetch(`${shareUrl}/og`)).blob();
+              const file = new File([blob], `hobwell-check-${r.number}.png`, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: 'Company check', text: `${text} ${link}` }).catch(() => {});
+                label.textContent = 'Share as a picture';
+              } else {
+                const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name });
+                document.body.append(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+                await navigator.clipboard?.writeText(`${text} ${link}`).catch(() => {});
+                label.textContent = 'Saved, and the link copied';
+                setTimeout(() => { label.textContent = 'Share as a picture'; }, 2500);
+              }
+              window.va?.('event', { name: 'Company check shared', data: { how: 'picture' } });
+            } catch {
+              label.textContent = 'That didn’t work. Try again';
+            } finally {
+              button.disabled = false;
+            }
+          };
           $('share-check').onclick = async () => {
             const payload = { title: `${name}: company check`, text: `Worth a look before we pay a deposit: ${name} on Hobwell`, url: shareUrl };
             try {
@@ -1066,7 +1099,8 @@
           if (!r.hobwellRecord && r.trading) {
             const who = niceName(r.name);
             const link = `https://hobwell.co.uk/business?claim=${encodeURIComponent(r.number)}&asked=1&utm_source=homeowner&utm_medium=message&utm_campaign=ask_to_verify`;
-            const message = `Hi, before I pay the deposit, could I see proof of your insurance? If it’s easier than sending certificates over, you can add your ID and insurance to your free Hobwell page, and I’ll see they’ve been checked. It only takes a few minutes: ${link}`;
+            // A clear next step, not an open question: confirm the details, then the deposit follows.
+            const message = `Hi, I’m ready to book you in. Once you’ve confirmed your insurance and company details on your free Hobwell page, I’ll send the deposit over. It only takes a few minutes: ${link}`;
             $('ask-title').textContent = `Ask ${who} to get checked before you pay`;
             $('ask-text').textContent = `Send them one message. Once they add their ID and insurance and Hobwell checks them, this page shows it.`;
             $('ask-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(message)}`;
