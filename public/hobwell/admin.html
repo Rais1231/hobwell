@@ -29,7 +29,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b079dfa9">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b38dd6d3">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <style>[hidden] { display: none !important; }</style>
     <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
@@ -187,6 +187,27 @@
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Customers’ private flags. The business is never told who flagged. Each flag re-ran the official checks; act on what the checks show, not the flag alone. <strong class="font-medium text-[#263E34]">Uphold</strong> only when a rule was broken, and contact the business yourself.</p>
           <p id="flags-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
           <ul id="flags-list" class="mt-4 flex flex-col gap-3"></ul>
+        </section>
+        <section id="channels-admin" aria-labelledby="channels-admin-title" class="mt-10">
+          <h2 id="channels-admin-title" class="text-lg font-normal tracking-tight">WhatsApp checks and letter hooks</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Last 30 days. Quote checks on WhatsApp (+44 7561 453337) by what people sent, and the letter test: letters scanned and trades who asked for enquiries, by hook (A: jobs waiting, B: clean record, C: already on Hobwell, L: the original letters, site: from /join directly). Counts only.</p>
+          <div id="channels-usage" class="mt-4 grid gap-4 sm:grid-cols-3"><p class="text-sm text-[#4E5B4C]">Loading…</p></div>
+          <script>
+            (() => {
+              const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+              const box = document.getElementById('channels-usage');
+              const card = (title, rows) => `<div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm"><h3 class="text-[#263E34]">${title}</h3>${rows.length ? `<ul class="mt-2 flex flex-col divide-y divide-[#EEF0E9]">${rows.map(([k, v]) => `<li class="flex justify-between gap-4 py-1.5"><span class="text-[#263E34]">${esc(k)}</span><span class="tabular-nums text-[#4E5B4C]">${v}</span></li>`).join('')}</ul>` : '<p class="mt-2 text-[#4E5B4C]">None yet.</p>'}</div>`;
+              fetch('/api/admin/channels', { credentials: 'same-origin', cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(d => {
+                  if (!d) { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; return; }
+                  box.innerHTML = card('WhatsApp quote checks', d.whatsapp.map(r => [r.name, r.count]))
+                    + card('Letters scanned, by hook', Object.entries(d.lettersByHook).filter(([, v]) => v > 0))
+                    + card('Asked for enquiries, by hook', d.enquiries.map(r => [r.name, r.count]));
+                })
+                .catch(() => { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; });
+            })();
+          </script>
         </section>
         <section id="mcp-admin" aria-labelledby="mcp-admin-title" class="mt-10">
           <h2 id="mcp-admin-title" class="text-lg font-normal tracking-tight">AI assistants (MCP)</h2>

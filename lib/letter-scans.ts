@@ -7,7 +7,8 @@ import { letterScan } from '@/lib/db/schema'
 // which letters were opened and who to follow up. Only the code and counts are kept: no IP, device or visitor.
 // The code-to-company list lives in the team's tracking sheet, not in the database.
 
-const LETTER_CODE = /^L\d{3}$/
+// L: the original letters. A, B and C: the three hooks being tested (see lib/pages/join.ts), 30 letters each.
+const LETTER_CODE = /^[LABC]\d{3}$/
 const NOT_A_PERSON = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|embedly|headless|lighthouse/i
 
 /** The letter code in a /join request, or null when it isn't a real visit from a letter. */
@@ -38,8 +39,10 @@ export async function letterScanSummary(now = new Date()) {
     db.select().from(letterScan).orderBy(desc(letterScan.lastScanAt)).limit(300),
     db.select({ n: sql<number>`count(*)::int` }).from(letterScan).where(gte(letterScan.firstScanAt, weekAgo)),
   ])
+  const byHook = Object.fromEntries(['A', 'B', 'C', 'L'].map(h => [h, rows.filter(r => r.code.startsWith(h)).length]))
   return {
     lettersScanned: rows.length,
+    byHook,
     newThisWeek: week?.n ?? 0,
     letters: rows.map(r => ({ code: r.code, scans: r.scans, firstScan: r.firstScanAt.toISOString().slice(0, 10), lastScan: r.lastScanAt.toISOString().slice(0, 10) })),
   }
