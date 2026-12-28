@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
   if (process.env.VERCEL_ENV !== 'production') return { rules: { userAgent: '*', disallow: '/' } }
   return {
     rules: { userAgent: '*', allow: '/', disallow: ['/api/', '/account', '/sign-in', '/sign-up', '/forgot-password', '/reset-password'] },
-    sitemap: `${origin()}/sitemap.xml`,
+    sitemap: [`${origin()}/sitemap.xml`, `${origin()}/sitemap-companies.xml`],
   }
 }
