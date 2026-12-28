@@ -45,7 +45,7 @@
     <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=becfcc37"></script>
-    <script src="/hobwell/site-nav.js?v=e98a0e51" defer></script>
+    <script src="/hobwell/site-nav.js?v=23878bc4" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
     <link rel="canonical" href="https://hobwell.co.uk/tools">
@@ -858,14 +858,14 @@
           icons();
           const quoted = price > 0 ? `your quote of ${money(price)}` : 'your quote';
           // An invite from the trade's own customer, tagged so a sign-up from it is credited. It links to the company's
-          // page when one was picked, otherwise to /join (sole traders aren't on the register). None for a company
+          // claim page when one was picked, otherwise to the trade sign-up (sole traders aren't on the register). None for a company
           // that isn't active.
           const picked = $('quote-company').dataset.number || '';
           const tags = 'utm_source=homeowner&utm_medium=message&utm_campaign=quote_check';
           const invite = !$('quote-invite').checked || picked === 'inactive' ? ''
             : picked
-              ? `\n\nI’ve looked your company up on Hobwell. Could you add your ID and insurance to your free page there, so I can see they’ve been checked? https://hobwell.co.uk/check/${encodeURIComponent(picked)}?${tags}`
-              : `\n\nCould you also get your ID and insurance checked on Hobwell? It’s free for trades, and means I can see they’ve been checked: https://hobwell.co.uk/join?${tags}`;
+              ? `\n\nIf it’s easier than sending certificates over, you can add your insurance and trade details to your free Hobwell page, and I’ll see they’ve been checked: https://hobwell.co.uk/business?claim=${encodeURIComponent(picked)}&asked=1&${tags}`
+              : `\n\nIf it’s easier than sending certificates over, you can get your ID and insurance checked free on Hobwell and share the checked record with me: https://hobwell.co.uk/business?quoted=1&${tags}`;
           $('quote-message').value = `Hi,\n\nThanks for ${quoted} for the ${name.toLowerCase()}. Before I go ahead, could you confirm:\n\n${questions.map(question => `• ${question}`).join('\n')}${invite}\n\nThanks very much.`;
         };
         ['quote-job', 'quote-price', 'quote-second', 'quote-london', 'quote-urgent', 'quote-invite'].forEach(id => ['input', 'change'].forEach(type => $(id).addEventListener(type, renderQuote)));
