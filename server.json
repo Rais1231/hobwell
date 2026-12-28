@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.co.hobwell/hobwell",
+  "title": "Hobwell: UK home repairs, checked",
+  "description": "Check UK companies and quote prices, and find ID- and insurance-checked tradespeople nearby.",
+  "version": "1.2.0",
+  "websiteUrl": "https://hobwell.co.uk/developers",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hobwell.co.uk/mcp"
+    }
+  ]
+}
