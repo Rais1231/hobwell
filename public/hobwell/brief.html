@@ -539,6 +539,13 @@
                 <button type="button" id="group-copy" class="inline-flex items-center gap-2 self-start rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4"></i><span>Copy post</span></button>
               </div>
             </div>
+            <div id="scaffold-box" hidden="" class="mt-4 flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-4 sm:p-5">
+              <p class="text-[15px] leading-relaxed text-[#263E34]"><span class="font-medium">Will this need scaffolding?</span> Scaffolding often costs £800 to £2,000. Neighbours who need roof, chimney or gutter work could have theirs done while it’s up, and save a lot. Tell them with a note through their door, or a message in your street’s group. Your name and address are never on either.</p>
+              <div class="flex flex-wrap gap-2">
+                <a id="scaffold-notes" href="/neighbour-notes" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-[#244B3D] px-3.5 py-2 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]"><i data-lucide="printer" class="h-4 w-4"></i>Print notes for neighbours<span class="sr-only"> (opens in a new tab)</span></a>
+                <button type="button" id="scaffold-copy" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4"></i><span>Copy a message for your street</span></button>
+              </div>
+            </div>
           </div>
           <aside class="flex flex-col gap-8 lg:pt-8">
             <div class="rounded-2xl bg-[#244B3D] p-5 text-[#FFFFFF]">
@@ -1187,6 +1194,22 @@
               setTimeout(() => { $('group-copy').lastChild.textContent = 'Copy post'; }, 1500);
             };
             window.va?.('event', { name: 'Invite shown', data: { service: String(brief.service || '').slice(0, 60) } });
+          }
+          // High-level outside work usually means scaffolding: offer notes so neighbours can share it.
+          const briefWords = Object.values(brief).filter(v => typeof v === 'string').join(' ');
+          const scaffoldWork = (briefWords.match(/\b(roof|chimney|gutter|fascia|soffit|render|repoint|scaffold)/i) || [''])[0].toLowerCase();
+          $('scaffold-box').hidden = !scaffoldWork;
+          if (scaffoldWork) {
+            const district = (String(brief.location || '').toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/) || [''])[0];
+            const work = { roof: 'roof', chimney: 'chimney', gutter: 'gutter', fascia: 'fascia and soffit', soffit: 'fascia and soffit', render: 'rendering', repoint: 'repointing', scaffold: 'outside' }[scaffoldWork] || 'roof';
+            $('scaffold-notes').href = `/neighbour-notes?work=${encodeURIComponent(work)}${district ? `&area=${encodeURIComponent(district)}` : ''}`;
+            const streetLink = `${location.origin}/brief?job=${encodeURIComponent(`I’d like to share scaffolding going up nearby${district ? ` in ${district}` : ''}. The work I need while it’s up: `)}${district ? `&postcode=${encodeURIComponent(district)}` : ''}&utm_source=neighbour-note&utm_medium=message`;
+            const streetMessage = `Hi neighbours, I’m having ${work} work done soon and there’ll be scaffolding up. If your roof, chimney or gutters need anything, it could save you a lot to have it done while it’s there. Message me, or post your job free (checked trades only): ${streetLink}`;
+            $('scaffold-copy').onclick = async () => {
+              await navigator.clipboard?.writeText(streetMessage).catch(() => {});
+              $('scaffold-copy').lastChild.textContent = 'Copied';
+              setTimeout(() => { $('scaffold-copy').lastChild.textContent = 'Copy a message for your street'; }, 1500);
+            };
           }
           $('submitted-unmatched').textContent = 'No one verified for this kind of work covers your area just yet. Your brief is saved, the Hobwell team has been told, and we’ll email you as soon as someone suitable can quote.';
           $('submitted-support').hidden = !$('support-optin').checked;
