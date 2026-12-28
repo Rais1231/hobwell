@@ -35,7 +35,7 @@
     <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=becfcc37"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js?v=90489543"></script>
     <script src="/hobwell/site-nav.js?v=23878bc4" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -226,6 +226,7 @@
                     + card('Leaflet scans, by area', d.leaflets.map(r => [r.name.toUpperCase(), r.count]))
                     + card('Homeowners on £2,500+ quotes would use', d.deposit.map(r => [r.name, r.count]))
                     + card('Bank details checks by homeowners', d.bankChecks.map(r => [r.name, r.count]))
+                    + card('Briefs written from a photo', d.photoBriefs.map(r => [r.name, r.count]))
                     + card('Insurance partner demand (all time)', [['Trades wanting a quote', d.insurance.wantQuote], ['Checked insurance policies', d.insurance.checkedPolicies], ['Renewing in the next 60 days', d.insurance.renewingIn60Days]]);
                 })
                 .catch(() => { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; });
