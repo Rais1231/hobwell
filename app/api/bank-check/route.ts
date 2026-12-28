@@ -1,4 +1,7 @@
+import { after } from 'next/server'
 import { checkBank, normaliseBank } from '@/lib/bank-check'
+import { noteBankAttempt } from '@/lib/bank-nudges'
+import { siteOrigin } from '@/lib/check/public-report'
 import { issueDepositCheck } from '@/lib/deposit-check'
 import { isPublicId } from '@/lib/open-standard'
 import { clientIp, limited } from '@/lib/rate-limit'
@@ -24,6 +27,10 @@ export async function POST(req: Request) {
     const bank = normaliseBank({ sortCode: body.sortCode, account: body.account })
     const receipt = bank ? await issueDepositCheck(id, bank.sortCode, bank.account).catch(() => null) : null
     return json({ result, receipt })
+  }
+  if (result === 'not-checked') {
+    const origin = siteOrigin(req)
+    after(() => noteBankAttempt(id, path => `${origin}${path}`).catch(error => console.warn('[bank-check] reminder failed:', error instanceof Error ? error.message : error)))
   }
   return json({ result })
 }

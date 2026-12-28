@@ -156,6 +156,10 @@ export const tradeAccount = pgTable('trade_account', {
   /** "Finish setting up" emails sent (lib/setup-nudges.ts), at most two ever, and when the last one went. */
   setupNudges: integer('setup_nudges').notNull().default(0),
   setupNudgedAt: timestamp('setup_nudged_at', { withTimezone: true }),
+  /** Bank details reminders (lib/bank-nudges.ts): the one-off invite once listed, and the last "a customer tried to
+   *  check your bank details" email (at most one a week). */
+  bankInvitedAt: timestamp('bank_invited_at', { withTimezone: true }),
+  bankAskedAt: timestamp('bank_asked_at', { withTimezone: true }),
   // When the business asked for a public liability quote from Hobwell's insurance partner, once there is one
   // (lib/insurance-interest.ts). Null when it hasn't, or changed its mind.
   insuranceQuoteWantedAt: timestamp('insurance_quote_wanted_at', { withTimezone: true }),

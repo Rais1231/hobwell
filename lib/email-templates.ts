@@ -427,6 +427,44 @@ export function setupNudgeEmail(person: { name: string }, business: { name: stri
   })
 }
 
+const BANK_SAFETY = 'Add your business account once: sort code, account number and the name on it. We check it against a bank letter or statement. Hobwell never stores the full account number, never shows it to anyone, and never moves money.'
+
+/** To a business, when a homeowner tried to check its bank details before paying and it hasn't added any (lib/bank-nudges.ts). */
+export function bankAttemptEmail(person: { name: string }, business: { name: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'A customer tried to check your bank details before paying you',
+    preheader: 'Hobwell couldn’t confirm them, because you haven’t added any yet.',
+    eyebrow: 'Before they pay',
+    heading: 'Someone wanted to check before paying.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Someone looking at ${business.name}’s Hobwell record just tried to check the bank details on your quote or invoice. You haven’t added any yet, so Hobwell couldn’t confirm them and told them to phone you first. That usually means they’re about to pay you.` },
+      { type: 'p', text: `${BANK_SAFETY} After that, anyone who checks gets a clear match and a signed receipt to keep, so they can pay you without the worry.` },
+      { type: 'button', label: 'Add bank details', href: link('/trade#bank-details') },
+    ],
+    reason: 'You’re getting this because a customer tried to check your bank details on Hobwell. We send at most one a week.',
+    siteUrl: link('/'),
+  })
+}
+
+/** To a listed, checked business without bank details: a one-off invite (lib/bank-nudges.ts). */
+export function bankInviteEmail(person: { name: string }, business: { name: string }, link: (path: string) => string): RenderedEmail {
+  return layout({
+    subject: 'Let customers check your bank details before they pay',
+    preheader: 'They get a clear match and a signed receipt, so paying your deposit feels safe.',
+    eyebrow: 'Getting paid',
+    heading: 'Make paying you feel safe.',
+    greeting: `Hi ${firstName(person.name)},`,
+    blocks: [
+      { type: 'p', text: `Fake invoices that swap the bank details are one of the commonest ways homeowners lose a deposit, so more of them check before they pay. Add your business account to Hobwell and anyone paying ${business.name} can confirm the details match on your record, and get a signed receipt saying so.` },
+      { type: 'p', text: BANK_SAFETY },
+      { type: 'button', label: 'Add bank details', href: link('/trade#bank-details') },
+    ],
+    reason: 'You’re getting this because your business is listed on Hobwell. We send this once.',
+    siteUrl: link('/'),
+  })
+}
+
 /** To the tradesperson, once their ID and insurance are both verified: they now receive jobs, and here's their badge. */
 export function tradeCheckedEmail(person: { name: string }, business: { name: string }, link: (path: string) => string): RenderedEmail {
   return layout({
