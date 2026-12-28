@@ -53,6 +53,23 @@ async function photoText(bytes: Uint8Array, mime: string) {
 const BARE_NUMBER = /^\s*((?:SC|NI|OC|SO|NC)?\d{6,8})\s*$/i
 const BARE_NAME = /^\s*([A-Za-z0-9&'’.\- ]{2,60}\s(?:ltd|limited))\.?\s*$/i
 
+export type QuoteReply = { text: string; button?: { body: string; label: string; url: string } }
+
+// The one-tap next step after a verdict. For a business Hobwell hasn't checked, a ready-written message to the builder
+// (wa.me opens WhatsApp's own contact picker), asking for proof of insurance and offering their free Hobwell page as
+// the easy way to share it. For a checked business, its record.
+export function replyButtonFor(a: QuoteAnalysis): QuoteReply['button'] {
+  if (!a.readable) return undefined
+  const c = a.company
+  if (c?.onHobwell) return { body: 'This business is checked on Hobwell. See its ID, insurance and registrations, and what customers say:', label: 'See their record', url: `${SITE}/check/${c.number}?${TAG}` }
+  if (c && !c.trading) return undefined
+  const link = c
+    ? `${SITE}/business?claim=${encodeURIComponent(c.number)}&asked=1&utm_source=homeowner&utm_medium=whatsapp&utm_campaign=quote_check`
+    : `${SITE}/business?quoted=1&utm_source=homeowner&utm_medium=whatsapp&utm_campaign=quote_check`
+  const message = `Hi, thanks for the quote. Before I go ahead, could I see proof of your insurance? If it’s easier than sending certificates over, you can add your ID and insurance to your free Hobwell page, and I’ll see they’ve been checked: ${link}`
+  return { body: 'Send the builder a ready-written message from your WhatsApp: it asks for proof of insurance, and gives them a free, easy way to share it. You can edit it before sending.', label: 'Message the builder', url: `https://wa.me/?text=${encodeURIComponent(message)}` }
+}
+
 export const HELP =
   'Hi, this is Hobwell. Send me a quote you’ve been given and I’ll check it before you pay a deposit:\n\n' +
   '• paste the quote’s text, or send the PDF or a clear photo\n' +
@@ -60,7 +77,7 @@ export const HELP =
   'I’ll reply with what the official register shows about the company and whether the price is fair for the job. Free, and nothing you send is kept.'
 
 /** What to reply to one message, or null if there's nothing to say (a sticker, a reaction). */
-export async function whatsappQuoteReply(number: string, m: { type?: string; text?: string; image?: WhatsAppMedia; document?: WhatsAppMedia }) {
+export async function whatsappQuoteReply(number: string, m: { type?: string; text?: string; image?: WhatsAppMedia; document?: WhatsAppMedia }): Promise<QuoteReply | null> {
   let text = ''
   if (m.type === 'text') {
     const t = (m.text ?? '').trim()
@@ -71,14 +88,14 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
     else if (bareName) text = `${bareName.replace(/\blimited\b/i, 'Limited').replace(/\bltd\b/i, 'Ltd')} (sent on WhatsApp for a company check)`
     else if (t.replace(/\s+/g, ' ').length < 30) {
       await countDaily('whatsapp:hello')
-      return HELP
+      return { text: HELP }
     } else {
       await countDaily('whatsapp:text')
       text = t
     }
   } else if (m.type === 'document' || m.type === 'image') {
     const media = await mediaBytes((m.type === 'document' ? m.document : m.image) ?? {})
-    if (!media) return 'Sorry, I couldn’t open that file. Please send it again, or paste the quote’s text instead.'
+    if (!media) return { text: 'Sorry, I couldn’t open that file. Please send it again, or paste the quote’s text instead.' }
     if (m.type === 'document' && /pdf/i.test(media.mime)) {
       await countDaily('whatsapp:pdf')
       text = (await pdfText(media.bytes)) ?? ''
@@ -86,16 +103,19 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
     else if (/^image\/(jpeg|png|webp)$/i.test(media.mime) || m.type === 'image') {
       // Reading a photo costs a model call, so each number gets a few an hour and the whole service a daily cap.
       if ((await limited(`whatsapp-photo:${number}`, 5, 3600)) || (await limited('whatsapp-photo:all', 300, 86_400)))
-        return 'I’ve read a lot of photos just now. Please paste the quote’s text or send the PDF instead, or try the photo again later.'
+        return { text: 'I’ve read a lot of photos just now. Please paste the quote’s text or send the PDF instead, or try the photo again later.' }
       await countDaily('whatsapp:photo')
       text = await photoText(media.bytes, /^image\//i.test(media.mime) ? media.mime : 'image/jpeg').catch(() => '')
-    } else return 'I can read PDFs and photos of quotes. Please send the quote as a PDF or a photo, or paste its text.'
+    } else return { text: 'I can read PDFs and photos of quotes. Please send the quote as a PDF or a photo, or paste its text.' }
     if (!text.trim())
-      return m.type === 'image'
-        ? 'I couldn’t read a quote in that photo. Try a clear, straight-on photo of the printed quote in good light, or paste its text.'
-        : 'I couldn’t find any text in that PDF (it may be a scan). Send a photo of it instead, or paste the quote’s text.'
+      return {
+        text: m.type === 'image'
+          ? 'I couldn’t read a quote in that photo. Try a clear, straight-on photo of the printed quote in good light, or paste its text.'
+          : 'I couldn’t find any text in that PDF (it may be a scan). Send a photo of it instead, or paste the quote’s text.',
+      }
   } else return null
-  return formatReply(await analyseQuote(text))
+  const analysis = await analyseQuote(text)
+  return { text: formatReply(analysis), button: replyButtonFor(analysis) }
 }
 
 /** The verdict as a WhatsApp message: short paragraphs, *bold* for the headline, one link per check. */
