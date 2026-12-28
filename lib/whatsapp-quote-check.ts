@@ -122,6 +122,6 @@ export function formatReply(a: QuoteAnalysis) {
   }
   if (a.claims.length) out.push(`The quote mentions ${a.claims.join(' and ')}. Look them up on that official register before work starts: for some work, like gas, it’s a legal requirement.`)
   out.push('Paying a deposit? Keep it to what’s needed for materials, and pay by credit card where you can: for £100 to £30,000, Section 75 means the card company shares responsibility.')
-  out.push('Send me your next quote any time. Nothing you send is kept.')
+  out.push('Forward this to your builder or anyone helping you decide. Checked free by Hobwell: hobwell.co.uk. Send me your next quote any time; nothing you send is kept.')
   return out.join('\n\n').slice(0, 4000)
 }
