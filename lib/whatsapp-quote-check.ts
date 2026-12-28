@@ -1,5 +1,6 @@
 import 'server-only'
 import { generateText } from 'ai'
+import { checkPhone, nationalPhone } from '@/lib/check/phone-lookup'
 import { quoteExtras, type Extra } from '@/lib/check/quote-extras'
 import { checkInvoiceBank, payeeSentences, type InvoiceBank } from '@/lib/invoice-bank'
 import { looksEdited, pdfFacts, type PdfFacts } from '@/lib/pdf-facts'
@@ -115,6 +116,17 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
     if (adRef && t.length < 120) {
       await countDaily(`whatsapp:ad-${adRef}`)
       return { text: HELP }
+    }
+    // Just a phone number ("who is 07…?"): what kind of number it is, and the checked business it belongs to, if any.
+    if (t.length < 40 && nationalPhone(t.replace(/^(?:who\s+is|who'?s|check)\s+/i, '').replace(/[?.!]+$/, ''))) {
+      await countDaily('whatsapp:phone')
+      if (await limited(`wa-phone:${number}`, 10)) return { text: 'You’ve checked a lot of numbers in a short time. Please try again later.' }
+      const r = await checkPhone(t.replace(/^(?:who\s+is|who'?s|check)\s+/i, '').replace(/[?.!]+$/, '')).catch(() => null)
+      if (r) {
+        const b = r.businesses.length === 1 ? r.businesses[0] : null
+        const links = b ? `\n\nTheir record: https://hobwell.co.uk/r/${b.id}${b.companyNumber ? `\nCompany check: https://hobwell.co.uk/check/${b.companyNumber}` : ''}` : ''
+        return { text: `${r.warning ? '*Worth checking:* ' : ''}${r.text}${links}\n\nSend me their company name, or paste their quote, and I’ll check that too.` }
+      }
     }
     const { number: bareNumber, name: bareName } = companyInShortMessage(t)
     if (bareNumber || bareName) await countDaily('whatsapp:company')

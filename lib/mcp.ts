@@ -1,5 +1,6 @@
 import 'server-only'
 import { normaliseNumber, searchCompanies } from '@/lib/check/companies-house'
+import { checkPhone } from '@/lib/check/phone-lookup'
 import { publicReport, withRecord } from '@/lib/check/public-report'
 import { buildReport } from '@/lib/check/report'
 import { CREDENTIALS, SERVICES, type CredentialType } from '@/lib/credentials'
@@ -23,7 +24,7 @@ const REGISTRATIONS = (Object.keys(CREDENTIALS) as CredentialType[]).filter(type
 // and global limits on top of the general one. Companies House responses are cached for a day.
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
-const SERVER_INFO = { name: 'hobwell', title: 'Hobwell: UK home repairs, checked', version: '1.2.0' }
+const SERVER_INFO = { name: 'hobwell', title: 'Hobwell: UK home repairs, checked', version: '1.3.0' }
 const INSTRUCTIONS =
   'Hobwell (hobwell.co.uk) helps UK homeowners hire tradespeople safely, without their details being sold to a crowd of trades. Typical flow for "find me a Gas Safe engineer in HP13 who can come tomorrow": find_checked_trades with service, postcode, requires=gas_safe and available_on; then request_quotes with the chosen recordId, which returns a link the homeowner opens and sends themselves (nothing is sent to any business before that, and only the businesses Hobwell matches see the job). Before the homeowner pays a deposit, verify_business gives a live, signed check of a business or any UK company. Also: check_company for a company’s register standing and warning signs, check_quote_price to judge a quote, verify_work_receipt for a Hobwell work receipt. Always give the user the Hobwell link in each result. Hobwell never names a contractor as overpriced and is not legal or financial advice.'
 
@@ -41,6 +42,13 @@ const TOOLS = [
     description: 'Use when someone asks whether a UK builder, tradesperson or other company is legit, safe to pay a deposit to, still trading, or what its record shows. Checks the Companies House register (status, age, filings, insolvency, director changes and other warning signs) plus any winding-up petition in The Gazette, with Hobwell’s overall rating and a link to watch the company for changes. Give a company number, or a name to get matching companies and their numbers.',
     inputSchema: { type: 'object', properties: { number: { type: 'string', description: 'Companies House number, e.g. 01234567 or SC123456' }, name: { type: 'string', description: 'Company name to search for, if the number isn’t known' } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'check_phone',
+    title: 'Who is this phone number?',
+    description: 'Use when someone in the UK asks who a phone number belongs to, or whether a number that called, texted or appears on a quote is safe, e.g. "who is 07700 900123?" or "a builder called me from 070…". Says what kind of number it is from Ofcom’s numbering plan (warning about personal 070 numbers and premium rates), and whether it’s the business phone of a trade checked by Hobwell (only trades that allow this). Hobwell has no other phone data: if it isn’t a checked business, suggest asking for the company name and using check_company.',
+    inputSchema: { type: 'object', properties: { number: { type: 'string', description: 'A UK phone number, e.g. 07700 900123 or +44 1494 123456' } }, required: ['number'], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'check_quote_price',
@@ -263,8 +271,24 @@ function verifyWorkReceipt(args: Json): ToolResult {
   return ok(`Genuine Hobwell receipt: ${s.work} by ${s.business.name}${s.finishedOn ? `, finished ${s.finishedOn}` : ''}. Record: ${result.credential.id}`, { valid: true, receipt: result.credential })
 }
 
+async function checkPhoneTool(args: Json, ip: string): Promise<ToolResult> {
+  if ((await limited(`mcp-phone:${ip}`, 20)) || (await limited('mcp-phone:all', 300))) return err('Too many phone checks just now. Please try again in a few minutes.')
+  const r = await checkPhone(str(args.number, 30))
+  if (!r) return err('That isn’t a UK phone number. Give it with the area code, e.g. 01494 123456 or 07700 900123.')
+  const b = r.businesses.length === 1 ? r.businesses[0] : null
+  return ok(r.text, {
+    number: r.number,
+    kind: r.kind,
+    warning: r.warning,
+    business: b ? { name: b.businessName, trade: b.trade, record: `https://hobwell.co.uk/r/${b.id}`, companyNumber: b.companyNumber } : null,
+    source: 'Hobwell (hobwell.co.uk): Ofcom numbering plan, and businesses checked by Hobwell that allow phone matching',
+  })
+}
+
 async function callTool(name: string, args: Json, ip: string) {
   switch (name) {
+    case 'check_phone':
+      return checkPhoneTool(args, ip)
     case 'check_company':
       return checkCompany(args, ip)
     case 'check_quote_price':
