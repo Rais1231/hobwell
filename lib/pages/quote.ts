@@ -45,7 +45,9 @@ function checks(quote: QuoteView) {
       ? `<p class="mt-4 flex items-start gap-2 rounded-xl bg-[#FAF0DF] p-3 text-[15px] leading-relaxed text-[#5C4A2E]">${icon('info', 16, 'mt-1')}<span>Companies House shows company ${escapeHtml(b.companyNumber)} isn’t currently trading. <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">See the company check</a> before you pay anything.</span></p>`
       : `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#4E5B4C]">${icon('building-2', 16, 'text-[#929E73]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
     : ''
-  const record = b.recordId ? `<p class="mt-3 text-[15px]"><a href="/r/${encodeURIComponent(b.recordId)}" class="${link}">See their public Hobwell record</a></p>` : ''
+  const record = b.recordId
+    ? `<p class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]"><a href="/r/${encodeURIComponent(b.recordId)}" class="${link}">See their public Hobwell record</a><a href="/pay/${encodeURIComponent(b.recordId)}" class="${link}">Paying a deposit? Check their bank details first</a></p>`
+    : ''
   return `
         <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="checks-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 18, 'text-[#244B3D]')}Checked by Hobwell</h2>

@@ -180,7 +180,24 @@ export function builderContractBody() {
           </form>
           <div id="ag-preview" aria-live="polite">${agreementDocHtml({ customerName: 'the customer', businessName: 'the business', scope: 'Describe the work on the left.', pricePence: 0, depositPence: 0, paymentTerms: '', startOn: null, finishBy: null, guaranteeMonths: 12, materialsIncluded: true, includesVat: true })}</div>
         </div>
-        <script>${AGREEMENT_SCRIPT}</script>`
+        <script>${AGREEMENT_SCRIPT}</script>
+        <script>
+          // Pre-filled from a link (e.g. "Going with this one?" on /quote-compare): ?business=&price=&deposit=&scope=
+          (() => {
+            const p = new URLSearchParams(location.search);
+            const set = (id, value) => {
+              const input = document.getElementById(id);
+              if (!input || !value) return;
+              input.value = value.slice(0, input.maxLength > 0 ? input.maxLength : 200);
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+            };
+            const amount = key => { const n = Number(p.get(key)); return n > 0 && n <= 100000 ? String(Math.round(n * 100) / 100) : ''; };
+            set('ag-business', (p.get('business') || '').trim());
+            set('ag-price', amount('price'));
+            set('ag-deposit', amount('deposit'));
+            set('ag-scope', (p.get('scope') || '').trim());
+          })();
+        </script>`
 }
 
 // The browser side of the agreement tool: builds the same clauses as agreementDocHtml for the live preview.

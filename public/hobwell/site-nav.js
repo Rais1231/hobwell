@@ -527,6 +527,7 @@
     [/^\/cost\/?$/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
     [/^\/cost\/.+/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
     [/^\/quote-check/, '/check', 'Check the company too', 'A fair price is half of it. See who you’d be paying.'],
+    [/^\/quote-compare/, '/brief', 'Get checked quotes to compare', 'Up to three quotes from local trades whose ID and insurance are checked.'],
     [/^\/pay\//, '/quote-check', 'Is the price fair too?', 'See your quote against typical UK prices for the job.'],
     [/^\/survey-check/, '/check', 'Check who you hire for it', 'Before anyone starts on the new house, see who you’d be paying.'],
     [/^\/check(\/.*)?$/, '/guides', 'Guides for the jobs around your home', 'Plain-English costs and checklists for the days before you hire.'],
