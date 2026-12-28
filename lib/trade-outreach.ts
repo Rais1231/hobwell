@@ -143,7 +143,7 @@ export async function requestEnquiries(raw: { number: unknown; contact: unknown;
     if (added === 'not-found' || added === 'invalid') return { ok: false as const, error: 'number' }
     if (added === 'unavailable') return { ok: false as const, error: 'unavailable' }
   }
-  const code = typeof raw.code === 'string' && /^[LABC]\d{3}$/.test(raw.code) ? raw.code : null
+  const code = typeof raw.code === 'string' && /^[LABCD]\d{3}$/.test(raw.code) ? raw.code : null
   const today = ukToday()
   // The form is public, so a request never overwrites what staff hold: it's added to the end of the note, marked
   // unverified; phone and email are filled in only when empty; and a company staff recorded as not interested keeps

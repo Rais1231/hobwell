@@ -110,3 +110,24 @@ export async function recheckDemand() {
   }
   return removed
 }
+
+/**
+ * Companies the most different people checked in the last WINDOW_DAYS that no business on Hobwell has claimed:
+ * the ones to write to with letter hook D ("N people checked you"). For staff only.
+ */
+export async function mostChecked(limit = 15) {
+  try {
+    const since = new Date(Date.now() - WINDOW_DAYS * 86_400_000)
+    const rows = await db
+      .select({ number: companyLookup.companyNumber, n: sql<number>`count(*)::int` })
+      .from(companyLookup)
+      .where(and(gte(companyLookup.createdAt, since), sql`not exists (select 1 from trade_account t where t.company_number = ${companyLookup.companyNumber})`))
+      .groupBy(companyLookup.companyNumber)
+      .having(sql`count(*) >= ${MIN_VISITORS}`)
+      .orderBy(sql`count(*) desc`)
+      .limit(limit)
+    return rows
+  } catch {
+    return []
+  }
+}

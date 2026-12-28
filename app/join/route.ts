@@ -10,6 +10,7 @@ import { niceName, publicReport } from '@/lib/check/public-report'
 import { buildReport } from '@/lib/check/report'
 import { unmatchedDemand } from '@/lib/recruitment'
 import { qrSvg } from '@/lib/pages/record'
+import { lookupCount } from '@/lib/check/demand'
 
 // The pitch for tradespeople, to share as a link: hobwell.co.uk/join.
 export async function GET(req: Request) {
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url)
   // A letter's hook (its code's first letter) and, when the QR carries it, the company it was sent to.
   const ref = (url.searchParams.get('ref') ?? '').trim().toUpperCase()
-  const hookCode = /^[LABC]\d{3}$/.test(ref) ? ref : null
+  const hookCode = /^[LABCD]\d{3}$/.test(ref) ? ref : null
   const number = normaliseNumber(url.searchParams.get('co') ?? '')
   const [qr, template, founding, company, demand] = await Promise.all([
     qrSvg(`${origin}/business?ref=join`),
@@ -28,7 +29,7 @@ export async function GET(req: Request) {
     number
       ? buildReport(number)
           .then(r => (r.ok ? publicReport(number, r.report) : null))
-          .then(r => (r ? { number, name: niceName(r.name), trading: r.trading, clean: r.trading && r.signals.every(sig => sig.severity === 'good'), label: r.label } : null))
+          .then(async r => (r ? { number, name: niceName(r.name), trading: r.trading, clean: r.trading && r.signals.every(sig => sig.severity === 'good'), label: r.label, lookups: r.trading ? await lookupCount(number) : 0 } : null))
           .catch(() => null)
       : Promise.resolve(null),
     hookCode?.startsWith('A') ? unmatchedDemand().catch(() => []) : Promise.resolve([]),

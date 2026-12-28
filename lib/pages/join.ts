@@ -13,6 +13,8 @@ import type { Demand } from '@/lib/recruitment'
 //   A: real jobs waiting nearby (only shown when there are some; otherwise the page opens as usual)
 //   B: the company has a clean record on Hobwell (only when the register shows it trading with no warning signs)
 //   C: the company already has a page on Hobwell; just say where to send enquiries
+//   D: "N people checked your company on Hobwell in the last 30 days" (only when at least 3 did; otherwise C).
+//      Also shown, without a letter, to a company arriving from its own page's "Get checked" link.
 // Every visitor gets "Send me enquiries": one mobile or email, no account, and their company card to use today.
 
 const SIGN_UP = '/sign-up?as=trade'
@@ -63,7 +65,7 @@ const foundingLine = (f: FoundingStatus | null, withCount: boolean) =>
 
 export type JoinHook = {
   code: string | null
-  company: { number: string; name: string; trading: boolean; clean: boolean; label: string } | null
+  company: { number: string; name: string; trading: boolean; clean: boolean; label: string; lookups: number } | null
   demand: Demand[]
 }
 
@@ -78,8 +80,10 @@ function hookOpening(h: JoinHook) {
     const total = h.demand.reduce((n, d) => n + d.count, 0)
     return { kicker: 'Jobs waiting near you', title: `Homeowners nearby have ${total} job${total === 1 ? '' : 's'} waiting for a checked trade.`, text: 'No lead fees: you pay one fixed fee only if a customer picks your quote. Leave your number and we’ll send you the briefs.', extra: `<ul class="max-w-xl rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-2">${jobs}</ul>` }
   }
+  if (c && c.trading && c.lookups >= 3 && (hook === 'D' || !hook))
+    return { kicker: 'People are checking you', title: `${c.lookups} people checked ${escapeHtml(c.name)} on Hobwell in the last 30 days.`, text: 'They’re homeowners looking you up before they hire. Leave a mobile or email so they can reach you, and get your ID and insurance checked so they see you’re checked.' }
   if (hook === 'B' && c?.clean) return { kicker: 'Your record on Hobwell', title: `${escapeHtml(c.name)} has a clean record on Hobwell.`, text: `From Companies House: ${escapeHtml(c.label.charAt(0).toLowerCase() + c.label.slice(1))}. That’s what homeowners see when they look you up before paying a deposit. Leave a mobile or email so their enquiries reach you directly.`, extra: '' }
-  if (hook === 'B' || hook === 'C') return { kicker: 'You’re already on Hobwell', title: c ? `${escapeHtml(c.name)} already has a page on Hobwell.` : 'Your company already has a page on Hobwell.', text: 'Homeowners look companies up here before they pay a deposit. You don’t need to sign up to start: just tell us where to send enquiries.', extra: '' }
+  if (hook === 'B' || hook === 'C' || hook === 'D') return { kicker: 'You’re already on Hobwell', title: c ? `${escapeHtml(c.name)} already has a page on Hobwell.` : 'Your company already has a page on Hobwell.', text: 'Homeowners look companies up here before they pay a deposit. You don’t need to sign up to start: just tell us where to send enquiries.', extra: '' }
   return null
 }
 
