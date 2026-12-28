@@ -37,6 +37,23 @@ const TOKEN = /^[A-Za-z0-9_-]{20,64}$/
 
 const safeName = (name: string) => name.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/^[._]+/, '').slice(0, 80) || 'receipt'
 
+/**
+ * Saves a file's row only if the job is still under its limit. The job row is locked first, so uploads sent at the
+ * same moment are counted one after another instead of all passing the check. The uploaded blob is removed when
+ * the limit was reached in the meantime.
+ */
+async function saveWithinLimit(signoffId: string, kind: 'receipt' | 'certificate', max: number, pathname: string, values: typeof signoffFile.$inferInsert) {
+  const saved = await db.transaction(async tx => {
+    await tx.execute(sql`select 1 from job_signoff where id = ${signoffId} for update`)
+    const [c] = await tx.select({ n: sql<number>`count(*)::int` }).from(signoffFile).where(and(eq(signoffFile.signoffId, signoffId), eq(signoffFile.kind, kind)))
+    if ((c?.n ?? 0) >= max) return false
+    await tx.insert(signoffFile).values(values)
+    return true
+  })
+  if (!saved) await del(pathname).catch(() => {})
+  return saved
+}
+
 /** The business adds one receipt to its own work record. */
 export async function addReceipt(userId: string, signoffId: string, file: FormDataEntryValue | null) {
   if (!ID.test(signoffId)) return { ok: false as const, reason: 'not-found' }
@@ -47,7 +64,8 @@ export async function addReceipt(userId: string, signoffId: string, file: FormDa
   if ((count?.n ?? 0) >= MAX_RECEIPTS) return { ok: false as const, reason: 'too-many' }
   const name = safeName(file.name)
   const blob = await put(`receipts/${s.id}/${name}`, file, { access: 'private', contentType: file.type, addRandomSuffix: true, allowOverwrite: false })
-  await db.insert(signoffFile).values({ signoffId: s.id, pathname: blob.pathname, contentType: file.type, size: file.size, name })
+  if (!(await saveWithinLimit(s.id, 'receipt', MAX_RECEIPTS, blob.pathname, { signoffId: s.id, pathname: blob.pathname, contentType: file.type, size: file.size, name })))
+    return { ok: false as const, reason: 'too-many' }
   return { ok: true as const }
 }
 
@@ -64,7 +82,8 @@ export async function addCertificate(userId: string, signoffId: string, file: Fo
   if ((count?.n ?? 0) >= MAX_CERTIFICATES) return { ok: false as const, reason: 'too-many' }
   const name = safeName(file.name)
   const blob = await put(`certificates/${s.id}/${name}`, file, { access: 'private', contentType: file.type, addRandomSuffix: true, allowOverwrite: false })
-  await db.insert(signoffFile).values({ signoffId: s.id, pathname: blob.pathname, contentType: file.type, size: file.size, name, kind: 'certificate', certType: type, certRef: ref || null })
+  if (!(await saveWithinLimit(s.id, 'certificate', MAX_CERTIFICATES, blob.pathname, { signoffId: s.id, pathname: blob.pathname, contentType: file.type, size: file.size, name, kind: 'certificate', certType: type, certRef: ref || null })))
+    return { ok: false as const, reason: 'too-many' }
   return { ok: true as const }
 }
 

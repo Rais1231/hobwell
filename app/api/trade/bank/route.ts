@@ -1,4 +1,5 @@
 import { getUserId } from '@/lib/auth'
+import { isTrustedAppOrigin } from '@/lib/auth-origin'
 import { bankFor, removeBank, setBank } from '@/lib/bank-check'
 import { limited } from '@/lib/rate-limit'
 
@@ -14,6 +15,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const userId = await getUserId(req)
   if (!userId) return json({ error: 'signed-out' }, 401)
+  if (!(await isTrustedAppOrigin(req))) return json({ error: 'forbidden' }, 403)
   if (await limited(`trade-bank:${userId}`, 5, 3600)) return json({ error: 'rate-limited' }, 429)
   let body: Record<string, unknown> = {}
   try {

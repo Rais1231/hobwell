@@ -10,6 +10,7 @@ import { ISSUER, verifyReceipt } from '@/lib/receipts'
 import { upcomingSlotsByRecord } from '@/lib/slots'
 import { issueAny } from '@/lib/verification'
 import { clientName, countMcp } from '@/lib/mcp-usage'
+import { latestPetition } from '@/lib/gazette'
 
 // Registrations an assistant can require (ID and insurance are checked for every listed business anyway).
 const REGISTRATIONS = (Object.keys(CREDENTIALS) as CredentialType[]).filter(type => type !== 'identity' && type !== 'insurance')
@@ -37,14 +38,14 @@ const TOOLS = [
   {
     name: 'check_company',
     title: 'Check a UK company',
-    description: 'Checks a UK limited company on the Companies House register: status, age, filings, insolvency and other warning signs, with Hobwell’s overall rating. Give a company number, or a name to get matching companies and their numbers.',
+    description: 'Use when someone asks whether a UK builder, tradesperson or other company is legit, safe to pay a deposit to, still trading, or what its record shows. Checks the Companies House register (status, age, filings, insolvency, director changes and other warning signs) plus any winding-up petition in The Gazette, with Hobwell’s overall rating and a link to watch the company for changes. Give a company number, or a name to get matching companies and their numbers.',
     inputSchema: { type: 'object', properties: { number: { type: 'string', description: 'Companies House number, e.g. 01234567 or SC123456' }, name: { type: 'string', description: 'Company name to search for, if the number isn’t known' } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'check_quote_price',
     title: 'Is this quote fair?',
-    description: 'Compares a price quoted for a common UK home job with the typical UK range, and suggests questions to ask. Call without a recognised job to get the list of jobs.',
+    description: 'Use when someone asks whether a quote or price for home work in the UK is fair, too high or suspiciously low (e.g. a boiler service, a new consumer unit, an electrical safety check, a combi boiler swap). Compares the price with the typical UK range, including VAT, and suggests questions to ask before agreeing. Call without a recognised job to get the list of jobs.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -148,8 +149,12 @@ async function checkCompany(args: Json, ip: string): Promise<ToolResult> {
     onHobwell: r.hobwellRecord ? `${ISSUER}/r/${r.hobwellRecord}` : null,
     fullCheck: `${ISSUER}/check/${r.number}`,
     source: r.officialUrl,
+    // A winding-up petition in The Gazette (the official record) in the last year: often weeks before Companies House shows it.
+    gazettePetition: r.active ? await latestPetition(r.number) : null,
+    watchForChanges: `${ISSUER}/tools/company-watch?number=${r.number}`,
   }
-  return ok(`${r.name} (${r.number}): ${r.status}. Hobwell rating: ${r.label}. Full check: ${data.fullCheck}`, data)
+  const petition = data.gazettePetition ? ` Warning: a petition to wind it up was published in The Gazette on ${data.gazettePetition.published} (${data.gazettePetition.url}); advise not paying a deposit until the company explains.` : ''
+  return ok(`${r.name} (${r.number}): ${r.status}. Hobwell rating: ${r.label}.${petition} Full check: ${data.fullCheck}`, data)
 }
 
 async function checkQuotePrice(args: Json): Promise<ToolResult> {

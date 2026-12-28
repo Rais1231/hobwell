@@ -5,6 +5,7 @@ import { companyContextHtml } from '@/lib/check/company-context'
 import { coveredDistricts } from '@/lib/check/coverage'
 import { inDemand, lookupCount } from '@/lib/check/demand'
 import { companyExtrasHtml, companyFaq } from '@/lib/check/company-faq'
+import { latestPetition } from '@/lib/gazette'
 import { qualifies } from '@/lib/check/local-companies'
 import { placeForDistrict, tradesForSic } from '@/lib/check/local-links'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
@@ -78,8 +79,10 @@ async function fullReport(number: string, report: Report) {
   const records = r.hobwellRecord ? await workRecords({ companyNumber: r.number, limit: 10 }).catch(() => []) : []
   const recordsHtml = workRecordsHtml(records)
   const contextHtml = isIndexed(r) ? await companyContextHtml(r) : null
-  const extrasHtml = companyExtrasHtml(r, { indexed: isIndexed(r), lookups: r.trading ? await lookupCount(number) : 0 })
-  return contextHtml || recordsHtml || extrasHtml ? { ...r, contextHtml: `${contextHtml ?? ''}${extrasHtml}${recordsHtml}` } : r
+  const [lookups, petition] = await Promise.all([r.trading ? lookupCount(number) : Promise.resolve(0), r.active ? latestPetition(number) : Promise.resolve(null)])
+  const extrasHtml = companyExtrasHtml(r, { indexed: isIndexed(r), lookups, petition })
+  const rWithPetition = petition ? { ...r, petition } : r
+  return contextHtml || recordsHtml || extrasHtml ? { ...rWithPetition, contextHtml: `${contextHtml ?? ''}${extrasHtml}${recordsHtml}` } : rWithPetition
 }
 
 function render(html: string, origin: string, r: PublicReport) {
@@ -136,7 +139,7 @@ function render(html: string, origin: string, r: PublicReport) {
     url,
   }
   // The same questions the page shows, so search results can show them too. Indexed pages only.
-  const faq = isIndexed(r) ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: companyFaq(r).map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) } : null
+  const faq = isIndexed(r) ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: companyFaq(r, (r as { petition?: { published: string; url: string } }).petition ?? null).map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) } : null
   out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n    <script type="application/ld+json">${safeJson(organization)}</script>\n${faq ? `    <script type="application/ld+json">${safeJson(faq)}</script>\n` : ''}  </head>`)
 
   // Show the report straight away instead of the search view and the loading message.

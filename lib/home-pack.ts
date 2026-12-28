@@ -12,7 +12,7 @@ import { CERTIFICATE_TYPES, isCertificateType } from '@/lib/signoff-files'
 
 export type HomePack =
   | { ok: false; reason: 'unverified' }
-  | { ok: true; email: string; jobs: { id: string; jws: string | null; verified: boolean; credential: ReceiptCredential | null; certificates: { label: string; reference: string | null; url: string }[] }[] }
+  | { ok: true; email: string; jobs: { id: string; jws: string | null; verified: boolean; credential: ReceiptCredential | null; certificates: { type: string | null; label: string; reference: string | null; url: string }[] }[] }
 
 export async function homePack(userId: string): Promise<HomePack | null> {
   const [account] = await db.select({ email: user.email, verified: user.emailVerified }).from(user).where(eq(user.id, userId)).limit(1)
@@ -38,7 +38,7 @@ export async function homePack(userId: string): Promise<HomePack | null> {
     if (!view) continue
     const certificates = files
       .filter(f => f.signoffId === r.id)
-      .map(f => ({ label: isCertificateType(f.type) ? CERTIFICATE_TYPES[f.type] : 'Certificate', reference: f.reference, url: `/api/signoff-files?id=${f.id}${r.token ? `&t=${encodeURIComponent(r.token)}` : ''}` }))
+      .map(f => ({ type: f.type, label: isCertificateType(f.type) ? CERTIFICATE_TYPES[f.type] : 'Certificate', reference: f.reference, url: `/api/signoff-files?id=${f.id}${r.token ? `&t=${encodeURIComponent(r.token)}` : ''}` }))
     jobs.push({ id: view.id, jws: view.jws, verified: view.verified, credential: view.credential, certificates })
   }
   return { ok: true, email: account.email, jobs }

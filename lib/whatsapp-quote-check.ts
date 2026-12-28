@@ -70,6 +70,11 @@ export function replyButtonFor(a: QuoteAnalysis): QuoteReply['button'] {
   return { body: 'Send the builder a ready-written message from your WhatsApp: it asks for proof of insurance, and gives them a free, easy way to share it. You can edit it before sending.', label: 'Message the builder', url: `https://wa.me/?text=${encodeURIComponent(message)}` }
 }
 
+const AD_REF = /\(ref ([A-Za-z0-9]{2,6})\)\s*$/
+
+/** The chat link an ad uses: the code lets the dashboard count chats per ad. */
+export const adChatLink = (ref: string) => `https://wa.me/447561453337?text=${encodeURIComponent(`Hi Hobwell, can you check a builder’s quote for me? (ref ${ref})`)}`
+
 export const HELP =
   'Hi, this is Hobwell. Send me a quote you’ve been given and I’ll check it before you pay a deposit:\n\n' +
   '• paste the quote’s text, or send the PDF or a clear photo\n' +
@@ -81,6 +86,12 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
   let text = ''
   if (m.type === 'text') {
     const t = (m.text ?? '').trim()
+    // A click-to-WhatsApp ad opens the chat with its code typed in ("… (ref FB1)"), so each ad's chats are counted.
+    const adRef = AD_REF.exec(t)?.[1]?.toUpperCase()
+    if (adRef && t.length < 120) {
+      await countDaily(`whatsapp:ad-${adRef}`)
+      return { text: HELP }
+    }
     const bareNumber = BARE_NUMBER.exec(t)?.[1]
     const bareName = BARE_NAME.exec(t)?.[1]
     if (bareNumber || bareName) await countDaily('whatsapp:company')

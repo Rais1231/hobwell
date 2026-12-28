@@ -10,6 +10,7 @@ import { sendEmail } from '@/lib/email'
 import { companyAlertChangeEmail, companyAlertConfirmEmail } from '@/lib/email-templates'
 import { pingIndexNow } from '@/lib/indexnow'
 import { recordIdForCompany } from '@/lib/open-standard'
+import { latestPetition } from '@/lib/gazette'
 
 // Company status alerts (/tools/company-watch). Anyone can watch a UK company: a builder holding their deposit,
 // a supplier, a client. A daily check of the Companies House register emails them if it changes for the worse or
@@ -130,6 +131,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
       .catch(() => null)
     // Null when it couldn't be read: then it's left as it was, never reported as changed.
     const checkedOnHobwell = await recordIdForCompany(number).then(Boolean).catch(() => null)
+    const petition = await latestPetition(number)
     const watchers = await db.select().from(companyAlert).where(and(eq(companyAlert.number, number), isNotNull(companyAlert.confirmedAt)))
     for (const w of watchers) {
       const changes: string[] = []
@@ -143,15 +145,17 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
         for (const name of directors.filter(d => !w.lastDirectors!.includes(d))) changes.push(`${name} has been appointed as a director.`)
         for (const name of w.lastDirectors.filter(d => !directors.includes(d))) changes.push(`${name} is no longer a director.`)
       }
+      const newPetition = Boolean(petition && w.lastPetition !== null && w.lastPetition !== petition.id)
+      if (newPetition && petition) changes.unshift(`A petition to wind up the company was published in The Gazette on ${petition.published}. A creditor has asked the court to close it. Hold off further payments and ask the company about it. The notice: ${petition.url}`)
       if (changes.length) {
         if (!changed.includes(number)) changed.push(number)
-        await sendEmail({ to: w.email, ...companyAlertChangeEmail({ name: w.name, number, changes, serious: Boolean(now.reason) || now.insolvency }, link, `/api/company-alerts/unsubscribe?t=${w.unsubscribeToken}`) })
+        await sendEmail({ to: w.email, ...companyAlertChangeEmail({ name: w.name, number, changes, serious: Boolean(now.reason) || now.insolvency || newPetition }, link, `/api/company-alerts/unsubscribe?t=${w.unsubscribeToken}`) })
         emailed++
       }
     }
     await db
       .update(companyAlert)
-      .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, ...(office ? { lastOffice: office.key } : {}), ...(directors ? { lastDirectors: directors } : {}), ...(checkedOnHobwell === null ? {} : { lastHobwellChecked: checkedOnHobwell }), lastCheckedAt: new Date() })
+      .set({ lastStatus: now.status, lastInsolvency: now.insolvency, lastAccountsOverdue: now.accountsOverdue, lastPetition: petition?.id ?? '', ...(office ? { lastOffice: office.key } : {}), ...(directors ? { lastDirectors: directors } : {}), ...(checkedOnHobwell === null ? {} : { lastHobwellChecked: checkedOnHobwell }), lastCheckedAt: new Date() })
       .where(inArray(companyAlert.id, watchers.map(w => w.id).concat(-1)))
   }
   // Their /check pages now show the new status: one IndexNow ping for the lot.
