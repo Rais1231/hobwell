@@ -640,6 +640,14 @@
                 </div>
               </div>
               <div>
+                <label for="trust-line" class="text-sm text-[#4E5B4C]">A line for the bottom of your quotes, emails and WhatsApp messages</label>
+                <div class="mt-1.5 flex flex-wrap gap-2">
+                  <input id="trust-line" type="text" readonly="" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#263E34] outline-none focus:border-[#929E73]">
+                  <button type="button" data-copy="trust-line" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]"><i data-lucide="copy" class="h-4 w-4"></i>Copy line</button>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-[#4E5B4C]">Customers who tap it see your checks live, so it helps you win against cheaper quotes from people nobody has checked.</p>
+              </div>
+              <div>
                 <label for="reply-message" class="text-sm text-[#4E5B4C]">Replying to someone who needs a trade? (Facebook, Nextdoor, Gumtree)</label>
                 <textarea id="reply-message" rows="4" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]"></textarea>
                 <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -939,6 +947,7 @@
           $('record-open').href = record.url;
           // A reply to a "need a plumber" post: who they are, their checked record, and a link that sends the job to
           // them first (/brief?for=). Written once; the trade edits it to answer the actual post.
+          $('trust-line').value = `${record.badge?.png ? 'ID, insurance and company record' : 'ID and insurance'} checked on Hobwell: ${record.url}`;
           if (record.id && !$('reply-message').value) {
             const origin = new URL(record.url).origin;
             const areas = (account.areas || []).slice(0, 3).join(', ');
