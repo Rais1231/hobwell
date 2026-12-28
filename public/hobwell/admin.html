@@ -188,6 +188,25 @@
           <p id="flags-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#244B3D] empty:hidden"></p>
           <ul id="flags-list" class="mt-4 flex flex-col gap-3"></ul>
         </section>
+        <section id="leaflets-admin" aria-labelledby="leaflets-admin-title" class="mt-10">
+          <h2 id="leaflets-admin-title" class="text-lg font-normal tracking-tight">Leaflet areas</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Postcode districts with the most home-project planning approvals in the last 90 days: homeowners there are about to get quotes. Print the leaflet for an area and put it through every door (Royal Mail Door to Door or a local distributor). Unaddressed, so no one’s personal data is used. Scans show under “Leaflet scans, by area” below.</p>
+          <ul id="leaflet-areas" class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><li class="text-sm text-[#4E5B4C]">Loading…</li></ul>
+          <script>
+            (() => {
+              const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+              const list = document.getElementById('leaflet-areas');
+              fetch('/api/admin/leaflets', { credentials: 'same-origin', cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(d => {
+                  if (!d) { list.innerHTML = '<li class="text-sm text-[#4E5B4C]">Couldn’t load the areas.</li>'; return; }
+                  if (!d.areas.length) { list.innerHTML = '<li class="text-sm text-[#4E5B4C]">No approvals in the last 90 days yet.</li>'; return; }
+                  list.innerHTML = d.areas.map(a => `<li class="flex items-center justify-between gap-3 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-3 text-sm"><span><span class="block text-[#263E34]">${esc(a.district)} · ${a.count} approval${a.count === 1 ? '' : 's'}</span><span class="block text-xs text-[#4E5B4C]">${a.kinds.map(k => `${esc(k.kind)} ${k.count}`).join(', ')}</span></span><a href="/leaflet/${encodeURIComponent(a.district.toLowerCase())}" target="_blank" rel="noopener" class="shrink-0 rounded-full border border-[#244B3D] px-3 py-1.5 text-[#244B3D] hover:bg-[#F0F3E9]">Print leaflet</a></li>`).join('');
+                })
+                .catch(() => { list.innerHTML = '<li class="text-sm text-[#4E5B4C]">Couldn’t load the areas.</li>'; });
+            })();
+          </script>
+        </section>
         <section id="channels-admin" aria-labelledby="channels-admin-title" class="mt-10">
           <h2 id="channels-admin-title" class="text-lg font-normal tracking-tight">WhatsApp checks and letter hooks</h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Last 30 days. Quote checks on WhatsApp (+44 7561 453337) by what people sent, and the letter test: letters scanned and trades who asked for enquiries, by hook (A: jobs waiting, B: clean record, C: already on Hobwell, L: the original letters, site: from /join directly). Counts only.</p>
@@ -203,7 +222,9 @@
                   if (!d) { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; return; }
                   box.innerHTML = card('WhatsApp quote checks', d.whatsapp.map(r => [r.name, r.count]))
                     + card('Letters scanned, by hook', Object.entries(d.lettersByHook).filter(([, v]) => v > 0))
-                    + card('Asked for enquiries, by hook', d.enquiries.map(r => [r.name, r.count]));
+                    + card('Asked for enquiries, by hook', d.enquiries.map(r => [r.name, r.count]))
+                    + card('Leaflet scans, by area', d.leaflets.map(r => [r.name.toUpperCase(), r.count]))
+                    + card('Would use deposit protection (quotes £2,500+)', d.deposit.map(r => [r.name, r.count]));
                 })
                 .catch(() => { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; });
             })();

@@ -11,6 +11,6 @@ export async function GET(req: Request) {
   const userId = await getUserId(req)
   if (!userId) return json({ error: 'signed-out' }, 401)
   if (!(await isStaff(userId))) return json({ error: 'forbidden' }, 403)
-  const [whatsapp, enquiries, letters] = await Promise.all([dailyTotals('whatsapp:'), dailyTotals('enquiries:'), letterScanSummary()])
-  return json({ whatsapp, enquiries, lettersByHook: letters.byHook })
+  const [whatsapp, enquiries, letters, leaflets, deposit] = await Promise.all([dailyTotals('whatsapp:'), dailyTotals('enquiries:'), letterScanSummary(), dailyTotals('leaflet:'), dailyTotals('deposit:')])
+  return json({ whatsapp, enquiries, lettersByHook: letters.byHook, leaflets, deposit })
 }

@@ -112,6 +112,15 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             </div>
           </div>
           ${askBox}
+          ${c.price >= 2500 ? `<div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <h3 class="text-lg font-normal tracking-tight">Would deposit protection help with this job?</h3>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">We’re thinking about holding deposits safely, through a regulated payments partner, until each stage of the work is done. <span class="text-[#263E34]">We don’t offer this yet.</span> Would you use it for a job like this?</p>
+            <div id="qc-deposit" class="flex flex-wrap items-center gap-2">
+              <button type="button" data-deposit="yes" class="inline-flex min-h-11 items-center rounded-full border border-[#244B3D] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Yes, I’d use it</button>
+              <button type="button" data-deposit="no" class="inline-flex min-h-11 items-center rounded-full border border-[#DDE2D5] px-5 text-sm text-[#263E34] transition hover:border-[#929E73]">No thanks</button>
+            </div>
+            <p id="qc-deposit-status" role="status" aria-live="polite" class="text-sm text-[#4E5B4C]"></p>
+          </div>` : ''}
           ${nextStep({
             step: 3,
             title: 'Check the company before you pay',
@@ -155,6 +164,11 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             });
             // Vercel Web Analytics: a result page was viewed. Never the price or job details.
             window.va?.('event', { name: 'Quote check run', data: { where: 'quote-check' } });
+            document.querySelectorAll('[data-deposit]').forEach(b => b.addEventListener('click', async () => {
+              document.querySelectorAll('[data-deposit]').forEach(x => (x.disabled = true));
+              await fetch('/api/deposit-interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answer: b.dataset.deposit }) }).catch(() => {});
+              document.getElementById('qc-deposit-status').textContent = 'Thank you. That helps us decide.';
+            }));
             const askCopy = document.getElementById('qc-ask-copy');
             askCopy?.addEventListener('click', async () => {
               await navigator.clipboard?.writeText(askCopy.dataset.message).catch(() => {});
