@@ -45,7 +45,8 @@ function form(jobs: QuoteJob[], c: QuoteCheck | null, inboxReady: boolean) {
 function inboxNote() {
   const inbox = QUOTE_INBOX()
   return `
-        <p class="rounded-2xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]">Got the quote by email? Forward it, with any PDF, to <a href="mailto:${escapeHtml(inbox)}" class="${link}">${escapeHtml(inbox)}</a>. We’ll reply in a minute or two with the company check and how the price compares. We don’t keep the quote.</p>`
+        <p class="rounded-2xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]">Got the quote by email? Forward it, with any PDF, to <a href="mailto:${escapeHtml(inbox)}" class="${link}">${escapeHtml(inbox)}</a>. We’ll reply in a minute or two with the company check and how the price compares. We don’t keep the quote.</p>
+        <p class="text-sm leading-relaxed text-[#4E5B4C]">To check the email is really from them, forward it <span class="text-[#263E34]">as an attachment</span> (Gmail: the three dots, then Forward as attachment. Outlook: More, then Forward as attachment). That keeps the business’s own email signature, so we can confirm it came from their mail server and wasn’t changed, then check any bank details in it.</p>`
 }
 
 function result(c: QuoteCheck, origin: string, real: RealPrices | null) {

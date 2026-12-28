@@ -1,6 +1,7 @@
 {
   "crons": [
     { "path": "/api/cron/follow-ups", "schedule": "0 9 * * *" },
-    { "path": "/api/cron/planning", "schedule": "0 2 * * *" }
+    { "path": "/api/cron/planning", "schedule": "0 2 * * *" },
+    { "path": "/api/cron/new-sites", "schedule": "30 3 * * *" }
   ]
 }

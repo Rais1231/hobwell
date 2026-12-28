@@ -2,6 +2,7 @@ import { getUserId } from '@/lib/auth'
 import { chReady } from '@/lib/check/companies-house'
 import { siteOrigin } from '@/lib/check/public-report'
 import { isStaff } from '@/lib/matching'
+import { sitesFor } from '@/lib/new-sites'
 import { postcardCandidates, postcardsPdf, postcardStats } from '@/lib/postcards'
 
 // Staff only: new trade companies to send a postcard to, and the printable PDF of their cards (lib/postcards.ts).
@@ -20,7 +21,10 @@ export async function GET(req: Request) {
   const summary = new URL(req.url).searchParams.get('summary') === '1'
   const denied = await staff(req, !summary)
   if (denied) return denied
-  return summary ? json({ stats: await postcardStats() }) : json({ items: await postcardCandidates() })
+  if (summary) return json({ stats: await postcardStats() })
+  const items = await postcardCandidates()
+  const sites = await sitesFor(items.map(i => i.number))
+  return json({ items: items.map(i => ({ ...i, site: sites.get(i.number) ?? null })) })
 }
 
 export const maxDuration = 60

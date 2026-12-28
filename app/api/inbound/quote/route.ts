@@ -3,7 +3,10 @@ import { Resend } from 'resend'
 import { siteOrigin } from '@/lib/check/public-report'
 import { sendEmail } from '@/lib/email'
 import { quoteInboxReplyEmail } from '@/lib/email-templates'
+import { readOriginalEmail, type EmailProof } from '@/lib/email-proof'
+import { checkInvoiceBank } from '@/lib/invoice-bank'
 import { mailboxKey } from '@/lib/mailbox'
+import { looksEdited, pdfFacts, type PdfFacts } from '@/lib/pdf-facts'
 import { analyseQuote, pdfText, plainText, QUOTE_INBOX } from '@/lib/quote-inbox'
 import { limited } from '@/lib/rate-limit'
 
@@ -86,13 +89,36 @@ async function handle(resend: Resend, emailId: string, inbox: string, origin: st
 
   let text = data.text?.trim() || plainText(data.html ?? '')
   const list = await resend.emails.receiving.attachments.list({ emailId }).catch(() => null)
-  const pdfs = (list?.data?.data ?? []).filter(a => a.content_type === 'application/pdf' && (a.size ?? 0) <= MAX_PDF_BYTES).slice(0, 3)
-  for (const pdf of pdfs) {
-    const res = await fetch(pdf.download_url).catch(() => null)
-    if (!res?.ok) continue
-    const extracted = await pdfText(new Uint8Array(await res.arrayBuffer()))
+  const attachments = list?.data?.data ?? []
+  const download = async (url: string) => {
+    const res = await fetch(url).catch(() => null)
+    return res?.ok ? new Uint8Array(await res.arrayBuffer()) : null
+  }
+  const pdfBytes: Uint8Array[] = []
+  // The builder's own email, forwarded as an attachment: verify its signature and read the quote inside it.
+  let proof: EmailProof | null = null
+  const eml = attachments.find(a => (a.content_type === 'message/rfc822' || /\.eml$/i.test(a.filename ?? '')) && (a.size ?? 0) <= MAX_PDF_BYTES)
+  if (eml) {
+    const bytes = await download(eml.download_url)
+    const original = bytes ? await readOriginalEmail(Buffer.from(bytes)) : null
+    if (original) {
+      proof = original.proof
+      text = `${original.text}\n\n${text}`
+      pdfBytes.push(...original.pdfs)
+    }
+  }
+  for (const pdf of attachments.filter(a => a.content_type === 'application/pdf' && (a.size ?? 0) <= MAX_PDF_BYTES).slice(0, 3)) {
+    const bytes = await download(pdf.download_url)
+    if (bytes) pdfBytes.push(bytes)
+  }
+  const facts: PdfFacts[] = []
+  for (const bytes of pdfBytes.slice(0, 3)) {
+    const [extracted, f] = await Promise.all([pdfText(new Uint8Array(bytes)), pdfFacts(bytes)])
     if (extracted) text += `\n\n${extracted}`
+    if (f) facts.push(f)
   }
   const analysis = await analyseQuote(text)
-  await sendEmail({ to: from, ...quoteInboxReplyEmail(analysis, inbox, path => `${origin}${path}`) })
+  const bank = await checkInvoiceBank(text, analysis.company?.number ?? null)
+  const pdf = facts.find(looksEdited) ?? facts[0] ?? null
+  await sendEmail({ to: from, ...quoteInboxReplyEmail(analysis, inbox, path => `${origin}${path}`, { proof, pdf, bank }) })
 }

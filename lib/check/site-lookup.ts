@@ -111,6 +111,12 @@ function fetchOnce(url: URL): Promise<{ status: number; location?: string; type:
 }
 
 /** Fetches one page, following up to MAX_REDIRECTS redirects, each re-vetted. Null on anything unexpected. */
+/** One page through the same narrow fetcher (for a page a homeowner shared: lib/check/shared-page.ts). */
+export async function fetchPublicPage(raw: string) {
+  const start = vetUrl(raw)
+  return start ? fetchPage(start) : null
+}
+
 async function fetchPage(start: URL) {
   let url = start
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {

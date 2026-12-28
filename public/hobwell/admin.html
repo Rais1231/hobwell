@@ -824,7 +824,7 @@
                 return `<li class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm">
                   <label class="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
                     <input type="checkbox" value="${esc(i.number)}"${tick ? ' checked' : ''}${i.joined ? ' disabled' : ''} class="mt-1 h-4 w-4 accent-[#244B3D]">
-                    <span class="flex min-w-0 flex-col"><span class="text-[#263E34]">${esc(i.name)}</span><span class="text-[#4E5B4C]">${facts}</span></span>
+                    <span class="flex min-w-0 flex-col"><span class="text-[#263E34]">${esc(i.name)}</span><span class="text-[#4E5B4C]">${facts}</span>${i.site ? `<span class="text-[#4E5B4C]">Website: <a href="https://${esc(i.site.domain)}" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(i.site.domain)}</a> (shows their company number${i.site.certSince ? `, live since ${esc(when(i.site.certSince))}` : ''})${i.site.emails.length ? ` · ${i.site.emails.map(e => `<a href="mailto:${esc(e)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(e)}</a>`).join(', ')}` : ''}</span>` : ''}</span>
                   </label>
                   <span class="flex items-center gap-2"><a href="/check/${esc(i.number)}" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Their page</a>${state}</span>
                 </li>`;

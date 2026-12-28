@@ -1303,9 +1303,41 @@ export function followUpEmail(person: { name: string }, job: { title: string; bu
 }
 
 /** The reply to a quote forwarded to Hobwell's quote inbox (lib/quote-inbox.ts, app/api/inbound/quote). */
-export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (path: string) => string): RenderedEmail {
-  const tag = 'utm_source=quote-inbox&utm_medium=email'
+type QuoteEvidence = {
+  proof: import('@/lib/email-proof').EmailProof | null
+  pdf: import('@/lib/pdf-facts').PdfFacts | null
+  bank: import('@/lib/invoice-bank').InvoiceBank
+}
+
+/** "Is this email genuine?", "Was the PDF changed?" and "Do the bank details match?", in plain words. */
+function evidenceBlocks(e: QuoteEvidence, companyNumber: string | null): Block[] {
   const blocks: Block[] = []
+  const p = e.proof
+  if (p) {
+    const domain = p.fromDomain ?? 'the sender’s address'
+    if (p.status === 'verified' && p.freeMail) blocks.push({ type: 'p', text: `Is the email genuine? It really was sent from that ${domain} address: its signature checks out. But it’s a personal email service, so it can’t be tied to a company. Check the company by its number instead.` })
+    else if (p.status === 'verified') {
+      const match = companyNumber && p.siteCompanies.includes(companyNumber)
+      const other = p.siteCompanies.length && companyNumber && !match
+      blocks.push({ type: 'p', text: `Is the email genuine? Yes: it was signed by ${domain}’s own mail server${p.sentOn ? ` on ${p.sentOn}` : ''}, and hasn’t been changed since.${match ? ` ${domain}’s website shows company ${companyNumber}, the same company as in the quote.` : other ? '' : p.siteCompanies.length ? ` ${domain}’s website shows company ${p.siteCompanies[0]}.` : ''}` })
+      if (other) blocks.push({ type: 'note', text: `${domain}’s website shows a different company number (${p.siteCompanies.join(', ')}) from the one in the quote (${companyNumber}). Ask the business which company you’d be contracting with.` })
+    } else if (p.status === 'changed') blocks.push({ type: 'note', text: `Is the email genuine? Its signature no longer matches: the email was changed after ${domain} sent it. Don’t rely on any bank details in it. Call the business on a number you already trust and confirm them.` })
+    else if (p.status === 'other-signer') blocks.push({ type: 'p', text: `Is the email genuine? It was signed by ${p.signer}, not by ${domain} itself (often an emailing service used by the business). That proves it wasn’t changed in transit, but not that ${domain} sent it.` })
+    else if (p.status === 'unsigned') blocks.push({ type: 'note', text: `Is the email genuine? It has no signature, so we can’t confirm it came from ${domain}. That’s common for small businesses, but be careful with any bank details in it: confirm them by phone.` })
+    else blocks.push({ type: 'p', text: `Is the email genuine? We couldn’t check its signature (this often happens with older emails, after a business changes its keys).` })
+  }
+  if (e.pdf?.madeWith && !e.pdf.editedWith && !e.pdf.savedAgain && !e.pdf.modifiedAfter) blocks.push({ type: 'p', text: `The PDF was made with ${e.pdf.madeWith} and shows no sign of being changed since.` })
+  else if (e.pdf && (e.pdf.editedWith || ((e.pdf.savedAgain || e.pdf.modifiedAfter) && e.pdf.madeWith)))
+    blocks.push({ type: 'note', text: `The PDF ${e.pdf.madeWith ? `was made with ${e.pdf.madeWith}, then ` : ''}changed afterwards${e.pdf.editedWith ? ` with ${e.pdf.editedWith}` : ''}. That can be innocent, but a fake invoice is usually a real one with the bank details edited. Before paying, call the business on a number you already trust and confirm their bank details.` })
+  if (e.bank.result === 'match') blocks.push({ type: 'p', text: 'The bank details in the quote match the account Hobwell has checked for this business.' })
+  else if (e.bank.result === 'no-match') blocks.push({ type: 'note', text: 'The bank details in the quote don’t match the account Hobwell has checked for this business. Don’t pay yet: call them on a number you already trust (not one from this email) and confirm their details.' })
+  else if (e.bank.found && e.bank.result === 'not-checked') blocks.push({ type: 'p', text: 'The quote includes bank details. This business hasn’t had its bank account checked on Hobwell, so confirm them by phone before paying.' })
+  return blocks
+}
+
+export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (path: string) => string, evidence: QuoteEvidence = { proof: null, pdf: null, bank: { found: false, result: null } }): RenderedEmail {
+  const tag = 'utm_source=quote-inbox&utm_medium=email'
+  const blocks: Block[] = evidenceBlocks(evidence, a.company?.number ?? null)
   if (!a.readable) {
     blocks.push({
       type: 'p',
@@ -1339,6 +1371,7 @@ export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (pat
   }
   if (a.claims.length) blocks.push({ type: 'note', text: `The quote mentions ${a.claims.join(' and ')}. Look the business up on that official register before the work starts: being registered is a legal requirement for some work, like gas.` })
   blocks.push({ type: 'p', text: `Paying a deposit? Keep it to what’s needed for materials, and pay by credit card where you can: for £100 to £30,000, Section 75 means the card company shares responsibility. Getting other quotes? Forward each one to ${inbox}, or get up to three from checked professionals.` })
+  if (!evidence.proof) blocks.push({ type: 'p', text: `Want to know if the email itself is genuine? Forward it again “as attachment” (in Gmail: the three dots, then Forward as attachment; in Outlook: More, then Forward as attachment). That keeps the business’s own signature, so we can check it really came from them and wasn’t changed.` })
   blocks.push({ type: 'button', label: 'Get quotes from checked professionals', href: link(`/brief?${tag}`) })
   return layout({
     subject: a.company ? `Your quote check: ${a.company.name}` : 'Your quote check',
