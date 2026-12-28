@@ -10,6 +10,8 @@ const CLAIMS: [CredentialType, RegExp][] = [
   ['hetas', /\bhetas\b/i],
   ['f_gas', /\bf[\s-]?gas\b/i],
   ['waste_carrier', /\bwaste\s+carrier/i],
+  ['trustmark', /\btrust\s?mark\b/i],
+  ['mcs', /\bMCS\b|\bmcs[\s-]?(certified|accredited|registered|approved)\b/],
 ]
 
 /** Short labels ("Gas Safe") for registrations the text mentions that aren't verified and in date for this business. */
