@@ -1,7 +1,4 @@
 import type { MetadataRoute } from 'next'
-import { curatedTowns } from '@/lib/check/coverage'
-import { demandCompanies } from '@/lib/check/demand'
-import { localCompanies } from '@/lib/check/local-companies'
 import { publishedGuides } from '@/lib/cms'
 import { listedIn } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
@@ -10,7 +7,7 @@ import { openTrades, type OpenTrade } from '@/lib/open-standard'
 import { NATIONAL_SERVICES } from '@/lib/national-services'
 import { quoteJobs } from '@/lib/quote-check'
 import { pricesReady } from '@/lib/research/prices'
-import { CURATED_TOWNS, TOWN_TRADES, TOWNS } from '@/lib/towns'
+import { TOWN_TRADES, TOWNS } from '@/lib/towns'
 
 // Rebuilt hourly so newly listed businesses appear without a deploy.
 export const revalidate = 3600
@@ -82,23 +79,16 @@ function localPages(records: OpenTrade[]) {
   return [...always, ...tradePages, ...hubs].map(page => ({ ...page, changeFrequency: 'weekly' as const }))
 }
 
-// Company pages: exactly the set /check/[number] marks "index, follow" (see isIndexed there). That's the curated
-// local companies in the sectors Hobwell serves, plus companies a checked, listed business on Hobwell has claimed.
-// Every other company page is noindex and never listed here, so Search Console sees no conflicts.
+// Hobwell's own pages. The ~3,000 company check pages have their own sitemap (/sitemap-companies.xml), so these
+// ~150 are what Google reads first, and Search Console reports the two groups separately.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const [records, guides, curated, pricesLive, jobs] = await Promise.all([
+  const [records, guides, pricesLive, jobs] = await Promise.all([
     openTrades().catch(() => []),
     publishedGuides().catch(() => []),
-    // Curated towns (always-on plus any that joined through coverage), and companies indexed on demand.
-    curatedTowns()
-      .catch(() => CURATED_TOWNS)
-      .then(towns => Promise.all([...towns.map(town => localCompanies(town).catch(() => [])), demandCompanies().then(rows => rows.map(r => ({ number: r.companyNumber })))]))
-      .then(lists => lists.flat().map(c => c.number)),
     pricesReady(),
     quoteJobs().catch(() => []),
   ])
-  const companies = new Set([...curated, ...records.flatMap(trade => (trade.companyNumber ? [trade.companyNumber] : []))])
   // The price report only joins the sitemap once it publishes itself (lib/research/prices.ts).
   const research = pricesLive ? [{ path: '/research/home-repair-prices', priority: 0.7, changeFrequency: 'daily' as const }] : []
   return [
@@ -107,6 +97,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/cost`, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...jobs.map(j => ({ url: `${base}/cost/${j.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
-    ...[...companies].map(number => ({ url: `${base}/check/${number}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
   ]
 }
