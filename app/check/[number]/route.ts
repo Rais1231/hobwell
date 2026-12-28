@@ -3,7 +3,8 @@ import path from 'node:path'
 import { normaliseNumber } from '@/lib/check/companies-house'
 import { companyContextHtml } from '@/lib/check/company-context'
 import { coveredDistricts } from '@/lib/check/coverage'
-import { inDemand } from '@/lib/check/demand'
+import { inDemand, lookupCount } from '@/lib/check/demand'
+import { companyExtrasHtml, companyFaq } from '@/lib/check/company-faq'
 import { qualifies } from '@/lib/check/local-companies'
 import { placeForDistrict, tradesForSic } from '@/lib/check/local-links'
 import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } from '@/lib/check/public-report'
@@ -36,7 +37,11 @@ function fillText(html: string, id: string, text: string) {
 }
 
 /** Name first, since people search by business name; the number tells apart companies with similar names. */
-const pageTitle = (r: Pick<PublicReport, 'name' | 'number'>) => `${niceName(r.name)} (${r.number}) – Check Credentials & Work Record | Hobwell`
+const pageTitle = (r: Pick<PublicReport, 'name' | 'number' | 'sheet'>) => {
+  const town = r.sheet.office?.split(',')[0]?.trim()
+  const year = r.sheet.incorporated?.slice(0, 4)
+  return `${niceName(r.name)}${town ? `, ${town}` : ''}: company check${year ? ` (est. ${year})` : ''} | Hobwell`
+}
 
 /** Status, incorporation year, area and Hobwell verification, in the order a searcher scans for them. */
 function describe(r: PublicReport) {
@@ -73,7 +78,8 @@ async function fullReport(number: string, report: Report) {
   const records = r.hobwellRecord ? await workRecords({ companyNumber: r.number, limit: 10 }).catch(() => []) : []
   const recordsHtml = workRecordsHtml(records)
   const contextHtml = isIndexed(r) ? await companyContextHtml(r) : null
-  return contextHtml || recordsHtml ? { ...r, contextHtml: `${contextHtml ?? ''}${recordsHtml}` } : r
+  const extrasHtml = companyExtrasHtml(r, { indexed: isIndexed(r), lookups: r.trading ? await lookupCount(number) : 0 })
+  return contextHtml || recordsHtml || extrasHtml ? { ...r, contextHtml: `${contextHtml ?? ''}${extrasHtml}${recordsHtml}` } : r
 }
 
 function render(html: string, origin: string, r: PublicReport) {
@@ -129,7 +135,9 @@ function render(html: string, origin: string, r: PublicReport) {
     ...(r.officialUrl ? { sameAs: [r.officialUrl] } : {}),
     url,
   }
-  out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n    <script type="application/ld+json">${safeJson(organization)}</script>\n  </head>`)
+  // The same questions the page shows, so search results can show them too. Indexed pages only.
+  const faq = isIndexed(r) ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: companyFaq(r).map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) } : null
+  out = out.replace('</head>', () => `    <script type="application/ld+json">${safeJson(breadcrumbs)}</script>\n    <script type="application/ld+json">${safeJson(organization)}</script>\n${faq ? `    <script type="application/ld+json">${safeJson(faq)}</script>\n` : ''}  </head>`)
 
   // Show the report straight away instead of the search view and the loading message.
   out = out

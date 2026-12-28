@@ -888,7 +888,7 @@
           // Someone checking a trade company is usually weighing up a quote, so offer competing ones.
           // Indexed companies get an "About this company" section, built and escaped on the server. It's already
           // in the HTML for full page loads; when the report arrived later in the response, add it here.
-          if (typeof r.contextHtml === 'string' && !$('company-context')) $('compare').insertAdjacentHTML('beforebegin', r.contextHtml);
+          if (typeof r.contextHtml === 'string' && !$('company-context') && !$('company-extras')) $('compare').insertAdjacentHTML('beforebegin', r.contextHtml);
           // That section carries its own quotes button, so the separate box only shows without it.
           $('compare').hidden = !(r.trade && !r.ceased) || Boolean($('company-context'));
           // The brief opens on this company's trade, so the homeowner compares like with like.

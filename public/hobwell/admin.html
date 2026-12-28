@@ -208,8 +208,9 @@
           </script>
         </section>
         <section id="channels-admin" aria-labelledby="channels-admin-title" class="mt-10">
-          <h2 id="channels-admin-title" class="text-lg font-normal tracking-tight">WhatsApp checks and letter hooks</h2>
-          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Last 30 days. Quote checks on WhatsApp (+44 7561 453337) by what people sent, and the letter test: letters scanned and trades who asked for enquiries, by hook (A: jobs waiting, B: clean record, C: already on Hobwell, L: the original letters, site: from /join directly). Counts only.</p>
+          <h2 id="channels-admin-title" class="text-lg font-normal tracking-tight">This week at a glance</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Last 30 days. Quote checks on WhatsApp (+44 7561 453337) by what people sent, and the letter test: letters scanned and trades who asked for enquiries, by hook (A: jobs waiting, B: clean record, C: already on Hobwell, D: people are checking you, L: the original letters, site: from /join directly). Counts only.</p>
+          <div id="channels-glance" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
           <div id="channels-usage" class="mt-4 grid gap-4 sm:grid-cols-3"><p class="text-sm text-[#4E5B4C]">Loading…</p></div>
           <script>
             (() => {
@@ -220,6 +221,20 @@
                 .then(res => (res.ok ? res.json() : null))
                 .then(d => {
                   if (!d) { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; return; }
+                  const sum = rows => rows.reduce((n, r) => n + r.count, 0);
+                  const tile = (label, value, note) => `<div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4"><p class="text-xs text-[#4E5B4C]">${label}</p><p class="mt-1 text-2xl tabular-nums text-[#263E34]">${value}</p>${note ? `<p class="mt-1 text-xs text-[#4E5B4C]">${note}</p>` : ''}</div>`;
+                  const s = d.search;
+                  const change = (now, then) => (then ? `${now >= then ? '+' : ''}${Math.round(((now - then) / then) * 100)}% on last week` : 'first week');
+                  document.getElementById('channels-glance').innerHTML =
+                    tile('Google clicks, 7 days', s ? s.thisWeek.clicks : '–', s ? change(s.thisWeek.clicks, s.lastWeek.clicks) : 'Search Console not connected')
+                    + tile('Google impressions, 7 days', s ? s.thisWeek.impressions.toLocaleString('en-GB') : '–', s ? `${change(s.thisWeek.impressions, s.lastWeek.impressions)}${s.thisWeek.position ? ` · avg position ${s.thisWeek.position.toFixed(0)}` : ''}` : '')
+                    + tile('AI assistant checks, 7 days', d.mcpToolCalls7d ?? '–', 'Real tool calls on the MCP server')
+                    + tile('WhatsApp checks, 30 days', sum(d.whatsapp), '')
+                    + tile('Letters scanned', Object.values(d.lettersByHook).reduce((n, v) => n + v, 0), 'All hooks')
+                    + tile('Trades asking for enquiries', sum(d.enquiries), '30 days')
+                    + tile('Leaflet scans', sum(d.leaflets), '30 days')
+                    + tile('Bank details checks', sum(d.bankChecks), '30 days');
+                  const checkedCard = `<div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm sm:col-span-3"><h3 class="text-[#263E34]">Most-checked companies not on Hobwell (30 days): send these hook D letters</h3>${d.mostChecked.length ? `<ul class="mt-2 grid gap-x-6 sm:grid-cols-2">${d.mostChecked.map(c => `<li class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] py-1.5"><a href="/check/${encodeURIComponent(c.number)}" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(c.number)}</a><span class="tabular-nums text-[#4E5B4C]">${c.n} people · <span class="font-mono">/join?ref=D…&amp;co=${esc(c.number)}</span></span></li>`).join('')}</ul>` : '<p class="mt-2 text-[#4E5B4C]">None yet: a company shows here once 3 or more different people check it.</p>'}</div>`;
                   box.innerHTML = card('WhatsApp quote checks', d.whatsapp.map(r => [r.name, r.count]))
                     + card('Letters scanned, by hook', Object.entries(d.lettersByHook).filter(([, v]) => v > 0))
                     + card('Asked for enquiries, by hook', d.enquiries.map(r => [r.name, r.count]))
@@ -227,7 +242,8 @@
                     + card('Homeowners on £2,500+ quotes would use', d.deposit.map(r => [r.name, r.count]))
                     + card('Bank details checks by homeowners', d.bankChecks.map(r => [r.name, r.count]))
                     + card('Briefs written from a photo', d.photoBriefs.map(r => [r.name, r.count]))
-                    + card('Insurance partner demand (all time)', [['Trades wanting a quote', d.insurance.wantQuote], ['Checked insurance policies', d.insurance.checkedPolicies], ['Renewing in the next 60 days', d.insurance.renewingIn60Days]]);
+                    + card('Insurance partner demand (all time)', [['Trades wanting a quote', d.insurance.wantQuote], ['Checked insurance policies', d.insurance.checkedPolicies], ['Renewing in the next 60 days', d.insurance.renewingIn60Days]])
+                    + checkedCard;
                 })
                 .catch(() => { box.innerHTML = '<p class="text-sm text-[#4E5B4C]">Couldn’t load the counts.</p>'; });
             })();
