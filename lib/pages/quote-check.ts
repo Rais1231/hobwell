@@ -256,7 +256,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
         </script>
         ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}
         ${c ? result(c, origin, opts.realPrices ?? null) : ''}
-        <p class="text-sm text-[#4E5B4C]">Want to compare two quotes or copy a polite message to send? <a href="/tools#tool-quote" class="${link}">Use the full quote tool</a>.</p>
+        <p class="text-sm text-[#4E5B4C]">Got two or three quotes? <a href="/quote-compare" class="${link}">Compare them side by side</a>: price, what each leaves out, and how safe each company is. Or <a href="/tools#tool-quote" class="${link}">copy a polite message to send</a>.</p>
       </div>`
 
   const query = c ? `?${resultQuery(c)}` : ''
