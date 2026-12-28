@@ -7,6 +7,7 @@
   { "path": "/api/auth/delete-user", "method": "POST" },
   { "path": "/api/check/report", "method": "GET" },
   { "path": "/api/check/suggest", "method": "GET" },
+  { "path": "/api/check/phone", "method": "GET" },
   { "path": "/api/check/seen", "method": "POST" },
   { "path": "/api/check/site", "method": "POST" },
   { "path": "/api/date-reminders", "method": "POST" },
