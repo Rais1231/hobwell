@@ -1,6 +1,7 @@
 import 'server-only'
 import { asc, eq, inArray } from 'drizzle-orm'
 import { getProfile, normaliseNumber } from '@/lib/check/companies-house'
+import { niceName } from '@/lib/check/public-report'
 import { db } from '@/lib/db'
 import { tradeAccount, tradeOutreach } from '@/lib/db/schema'
 
@@ -113,4 +114,38 @@ export async function removeOutreach(id: unknown) {
   if (typeof id !== 'number' || !Number.isInteger(id) || id < 1) return false
   const [row] = await db.delete(tradeOutreach).where(eq(tradeOutreach.id, id)).returning({ id: tradeOutreach.id })
   return Boolean(row)
+}
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i
+/** A UK mobile as +447…, or null. */
+const ukMobile = (raw: string) => {
+  const digits = raw.replace(/[\s()-]/g, '')
+  const m = /^(?:\+44|0044|0)(7\d{9})$/.exec(digits)
+  return m ? `+44${m[1]}` : null
+}
+
+/**
+ * "Send me enquiries" on /join: a business leaves one mobile or email, with its company number (usually from the
+ * letter's QR). It joins the outreach list as interested, with a call-back today, so staff ring or email the same
+ * day. No account is created; jobs still need the ID and insurance checks.
+ */
+export async function requestEnquiries(raw: { number: unknown; contact: unknown; code: unknown }) {
+  const number = typeof raw.number === 'string' && raw.number.length <= 20 ? normaliseNumber(raw.number) : null
+  if (!number) return { ok: false as const, error: 'number' }
+  const contact = typeof raw.contact === 'string' ? raw.contact.trim().slice(0, 254) : ''
+  const phone = ukMobile(contact)
+  const email = !phone && EMAIL.test(contact) ? contact.toLowerCase() : null
+  if (!phone && !email) return { ok: false as const, error: 'contact' }
+  const added = await addOutreach(number)
+  if (added === 'not-found' || added === 'invalid') return { ok: false as const, error: 'number' }
+  if (added === 'unavailable') return { ok: false as const, error: 'unavailable' }
+  const code = typeof raw.code === 'string' && /^[LABC]\d{3}$/.test(raw.code) ? raw.code : null
+  const today = ukToday()
+  const note = `Asked for enquiries on hobwell.co.uk/join${code ? ` (letter ${code})` : ''} on ${today}: ${phone ?? email}.`
+  const [row] = await db
+    .update(tradeOutreach)
+    .set({ status: 'interested', note, callBackOn: today, lastContactAt: new Date(), updatedAt: new Date(), ...(phone ? { phone } : {}), ...(email ? { email } : {}) })
+    .where(eq(tradeOutreach.companyNumber, number))
+    .returning({ name: tradeOutreach.name })
+  return { ok: true as const, number, name: row ? niceName(row.name) : number, code, by: phone ? ('mobile' as const) : ('email' as const) }
 }

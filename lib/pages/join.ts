@@ -4,9 +4,16 @@ import { MATCH_FEE_BANDS } from '@/lib/match-fees'
 import { escapeHtml } from '@/lib/page-template'
 import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 import { STANDARD } from '@/lib/standard'
+import type { Demand } from '@/lib/recruitment'
 
 // /join: the pitch for tradespeople, to share by link, and /join/flyer: the same as a printable A4 sheet.
 // Fees come from MATCH_FEE_BANDS, so both stay right if prices change.
+//
+// Letters test three hooks, by the first letter of their code (/join?ref=B017&co=12345678):
+//   A: real jobs waiting nearby (only shown when there are some; otherwise the page opens as usual)
+//   B: the company has a clean record on Hobwell (only when the register shows it trading with no warning signs)
+//   C: the company already has a page on Hobwell; just say where to send enquiries
+// Every visitor gets "Send me enquiries": one mobile or email, no account, and their company card to use today.
 
 const SIGN_UP = '/sign-up?as=trade'
 
@@ -54,15 +61,102 @@ const foundingLine = (f: FoundingStatus | null, withCount: boolean) =>
     ? `Founding offer: the first ${f.places} trades pay no match fee on their first ${f.freeJobs} jobs.${withCount ? ` ${f.placesLeft} of ${f.places} places left.` : ''} One per business.`
     : ''
 
-export function joinBody(qr: string, founding: FoundingStatus | null = null) {
+export type JoinHook = {
+  code: string | null
+  company: { number: string; name: string; trading: boolean; clean: boolean; label: string } | null
+  demand: Demand[]
+}
+
+const hookTitle = 'max-w-3xl font-[\'Manrope\'] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl'
+
+/** The opening for a letter's hook, or null for the usual page. Every line is something we hold. */
+function hookOpening(h: JoinHook) {
+  const hook = h.code?.[0]
+  const c = h.company
+  if (hook === 'A' && h.demand.length) {
+    const jobs = h.demand.slice(0, 4).map(d => `<li class="flex items-center justify-between gap-4 border-t border-[#DDE2D5] py-2.5 first:border-t-0"><span class="text-[15px] text-[#263E34]">${escapeHtml(d.service)} · ${escapeHtml(d.outward)}</span><span class="text-sm tabular-nums text-[#4E5B4C]">${d.count} waiting</span></li>`).join('')
+    const total = h.demand.reduce((n, d) => n + d.count, 0)
+    return { kicker: 'Jobs waiting near you', title: `Homeowners nearby have ${total} job${total === 1 ? '' : 's'} waiting for a checked trade.`, text: 'No lead fees: you pay one fixed fee only if a customer picks your quote. Leave your number and we’ll send you the briefs.', extra: `<ul class="max-w-xl rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-2">${jobs}</ul>` }
+  }
+  if (hook === 'B' && c?.clean) return { kicker: 'Your record on Hobwell', title: `${escapeHtml(c.name)} has a clean record on Hobwell.`, text: `From Companies House: ${escapeHtml(c.label.charAt(0).toLowerCase() + c.label.slice(1))}. That’s what homeowners see when they look you up before paying a deposit. Leave a mobile or email so their enquiries reach you directly.`, extra: '' }
+  if (hook === 'B' || hook === 'C') return { kicker: 'You’re already on Hobwell', title: c ? `${escapeHtml(c.name)} already has a page on Hobwell.` : 'Your company already has a page on Hobwell.', text: 'Homeowners look companies up here before they pay a deposit. You don’t need to sign up to start: just tell us where to send enquiries.', extra: '' }
+  return null
+}
+
+/** "Send me enquiries": one field (plus the company number when the letter didn't carry it), no account. */
+function enquiryForm(h: JoinHook) {
+  const c = h.company
+  return `
+        <section aria-labelledby="enquire-title" class="flex max-w-2xl flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 shadow-[0_18px_40px_-28px_rgba(35,62,50,0.4)] sm:p-6">
+          <h2 id="enquire-title" class="text-xl font-normal tracking-tight">Send me enquiries</h2>
+          <form id="enquire-form" class="flex flex-col gap-3" novalidate>
+            <input type="hidden" name="code" value="${escapeHtml(h.code ?? '')}">
+            ${c ? `<input type="hidden" name="number" value="${escapeHtml(c.number)}"><p class="text-sm text-[#4E5B4C]">For ${escapeHtml(c.name)} (company ${escapeHtml(c.number)})</p>` : `<label for="enquire-number" class="text-sm text-[#4E5B4C]">Your company number</label><input id="enquire-number" name="number" required maxlength="10" autocomplete="off" inputmode="text" placeholder="e.g. 12345678" class="min-h-11 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3.5 text-[15px] uppercase outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">`}
+            <label for="enquire-contact" class="text-sm text-[#4E5B4C]">Your mobile or email</label>
+            <div class="flex flex-wrap gap-2">
+              <input id="enquire-contact" name="contact" required maxlength="254" autocomplete="tel" placeholder="07… or you@business.co.uk" class="min-h-11 min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3.5 text-[15px] outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
+              <button type="submit" class="${button}">Send me enquiries${icon('arrow-right', 16)}</button>
+            </div>
+            <p id="enquire-status" role="status" aria-live="polite" class="text-sm text-[#7A2E22] empty:hidden"></p>
+            <p class="text-xs leading-relaxed text-[#4E5B4C]">No account, no fee. We use this only to send you job enquiries and help you get checked. Jobs reach you once your ID and insurance are checked, which is what makes them worth having. Ask us to delete it any time: hello@hobwell.co.uk.</p>
+          </form>
+          <div id="enquire-done" hidden class="flex flex-col gap-3">
+            <p class="text-[15px] leading-relaxed text-[#263E34]"><span id="enquire-name"></span> is on our list. Someone from Hobwell will be in touch today.</p>
+            <p class="text-sm text-[#4E5B4C]">Use your company record with customers straight away:</p>
+            <div class="flex flex-wrap gap-2">
+              <a id="enquire-card" href="/" download class="${quiet}">${icon('download', 16)}Download your company card</a>
+              <a id="enquire-page" href="/" class="${quiet}">${icon('external-link', 16)}Your company page</a>
+              <a id="enquire-finish" href="${SIGN_UP}" class="${button}">Finish joining, about 2 minutes${icon('arrow-right', 16)}</a>
+            </div>
+          </div>
+          <script>
+            (() => {
+              const form = document.getElementById('enquire-form');
+              const status = document.getElementById('enquire-status');
+              form.addEventListener('submit', async event => {
+                event.preventDefault();
+                status.textContent = '';
+                const data = Object.fromEntries(new FormData(form));
+                const button = form.querySelector('button[type=submit]');
+                button.disabled = true;
+                try {
+                  const res = await fetch('/api/join/interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                  const body = await res.json().catch(() => ({}));
+                  if (!res.ok) {
+                    status.textContent = body.error === 'contact' ? 'Please enter a UK mobile or an email address.' : body.error === 'number' ? 'We couldn’t find that company number on Companies House. Check it and try again.' : body.error === 'busy' ? 'Too many tries just now. Please try again in a little while.' : 'Something went wrong. Please try again, or email hello@hobwell.co.uk.';
+                    return;
+                  }
+                  const n = encodeURIComponent(body.number);
+                  document.getElementById('enquire-name').textContent = body.name;
+                  document.getElementById('enquire-card').href = '/check/' + n + '/og';
+                  document.getElementById('enquire-card').setAttribute('download', 'company-card-' + body.number + '.png');
+                  document.getElementById('enquire-page').href = '/check/' + n;
+                  document.getElementById('enquire-finish').href = '/sign-up?as=trade&claim=' + n;
+                  form.hidden = true;
+                  document.getElementById('enquire-done').hidden = false;
+                  window.va?.('event', { name: 'Enquiries requested', data: { hook: data.code ? String(data.code)[0] : 'site' } });
+                } finally {
+                  button.disabled = false;
+                }
+              });
+            })();
+          </script>
+        </section>`
+}
+
+export function joinBody(qr: string, founding: FoundingStatus | null = null, hook: JoinHook = { code: null, company: null, demand: [] }) {
   const offer = foundingLine(founding, true)
+  const opening = hookOpening(hook)
   const steps = STEPS.map(([t, d], i) => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm text-[#FFFFFF]">${i + 1}</span><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d)}</span></li>`).join('')
   const fees = FEES.map(([label, pence]) => `<tr class="border-t border-[#DDE2D5] first:border-t-0"><td class="px-4 py-2.5 text-[15px]">${label}</td><td class="px-4 py-2.5 text-right text-[15px] tabular-nums text-[#244B3D]">${pounds(pence)}</td></tr>`).join('')
   const nots = NOTS.map(n => `<li class="flex items-start gap-3 text-[15px] leading-relaxed">${icon('x', 16, 'mt-1 text-[#929E73]')}<span>${escapeHtml(n)}</span></li>`).join('')
   const tools = TOOLS.map(([t, d, href]) => `<li><a href="${href}" class="flex h-full flex-col gap-1 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 transition hover:border-[#929E73]"><span class="text-[15px] text-[#263E34]">${escapeHtml(t)}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d)}</span></a></li>`).join('')
   return `
       <div class="flex flex-col gap-10 py-10">
-        ${header('For tradespeople in and around High Wycombe', 'Win local work on your record, not your ad spend.', 'Homeowners send Hobwell a clear brief. Only businesses whose ID and insurance we’ve checked can quote. You pay nothing to join, nothing per lead, and nothing at all unless a customer picks you.')}
+        ${opening
+          ? `<header class="flex flex-col gap-4"><p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>${opening.kicker}</p><h1 class="${hookTitle}">${opening.title}</h1><p class="max-w-2xl text-pretty text-lg leading-relaxed text-[#4E5B4C]">${opening.text}</p>${opening.extra}</header>`
+          : header('For tradespeople in and around High Wycombe', 'Win local work on your record, not your ad spend.', 'Homeowners send Hobwell a clear brief. Only businesses whose ID and insurance we’ve checked can quote. You pay nothing to join, nothing per lead, and nothing at all unless a customer picks you.')}
+        ${enquiryForm(hook)}
         <div class="flex flex-wrap gap-3">
           <a href="${SIGN_UP}" class="${button}">Join free${icon('arrow-right', 16)}</a>
           <a href="/join/try" class="${quiet}">${icon('eye', 16)}Try it first, no account</a>

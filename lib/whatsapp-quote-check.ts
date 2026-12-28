@@ -1,6 +1,7 @@
 import 'server-only'
 import { generateText } from 'ai'
 import { analyseQuote, pdfText, type QuoteAnalysis } from '@/lib/quote-inbox'
+import { countDaily } from '@/lib/daily-count'
 import { limited } from '@/lib/rate-limit'
 
 // The quote checker on WhatsApp: a homeowner sends Hobwell's number a quote (pasted text, a PDF or a photo), a
@@ -65,18 +66,28 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
     const t = (m.text ?? '').trim()
     const bareNumber = BARE_NUMBER.exec(t)?.[1]
     const bareName = BARE_NAME.exec(t)?.[1]
+    if (bareNumber || bareName) await countDaily('whatsapp:company')
     if (bareNumber) text = `Company number ${bareNumber.toUpperCase()} (sent on WhatsApp for a company check)`
     else if (bareName) text = `${bareName.replace(/\blimited\b/i, 'Limited').replace(/\bltd\b/i, 'Ltd')} (sent on WhatsApp for a company check)`
-    else if (t.replace(/\s+/g, ' ').length < 30) return HELP
-    else text = t
+    else if (t.replace(/\s+/g, ' ').length < 30) {
+      await countDaily('whatsapp:hello')
+      return HELP
+    } else {
+      await countDaily('whatsapp:text')
+      text = t
+    }
   } else if (m.type === 'document' || m.type === 'image') {
     const media = await mediaBytes((m.type === 'document' ? m.document : m.image) ?? {})
     if (!media) return 'Sorry, I couldn’t open that file. Please send it again, or paste the quote’s text instead.'
-    if (m.type === 'document' && /pdf/i.test(media.mime)) text = (await pdfText(media.bytes)) ?? ''
+    if (m.type === 'document' && /pdf/i.test(media.mime)) {
+      await countDaily('whatsapp:pdf')
+      text = (await pdfText(media.bytes)) ?? ''
+    }
     else if (/^image\/(jpeg|png|webp)$/i.test(media.mime) || m.type === 'image') {
       // Reading a photo costs a model call, so each number gets a few an hour and the whole service a daily cap.
       if ((await limited(`whatsapp-photo:${number}`, 5, 3600)) || (await limited('whatsapp-photo:all', 300, 86_400)))
         return 'I’ve read a lot of photos just now. Please paste the quote’s text or send the PDF instead, or try the photo again later.'
+      await countDaily('whatsapp:photo')
       text = await photoText(media.bytes, /^image\//i.test(media.mime) ? media.mime : 'image/jpeg').catch(() => '')
     } else return 'I can read PDFs and photos of quotes. Please send the quote as a PDF or a photo, or paste its text.'
     if (!text.trim())

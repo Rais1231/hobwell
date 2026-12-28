@@ -641,6 +641,8 @@ export const tradeOutreach = pgTable('trade_outreach', {
   // The company's own website (confirmed to show its company number) and the business email it publishes there.
   website: text('website'),
   email: text('email'),
+  // A mobile the business left with "Send me enquiries" on /join (lib/trade-outreach.ts requestEnquiries).
+  phone: text('phone'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
@@ -831,3 +833,11 @@ export const mcpUsage = pgTable('mcp_usage', {
   name: text('name').notNull(),
   calls: integer('calls').notNull().default(0),
 }, t => [uniqueIndex('mcp_usage_pkey').on(t.day, t.name)])
+
+// Simple daily counts (lib/daily-count.ts): WhatsApp quote checks by kind ("whatsapp:photo"), and trades asking for
+// enquiries by letter hook ("enquiries:B"). Counts only, never content or contact details.
+export const dailyCount = pgTable('daily_count', {
+  day: date('day').notNull(),
+  name: text('name').notNull(),
+  count: integer('count').notNull().default(0),
+}, t => [uniqueIndex('daily_count_pkey').on(t.day, t.name)])
