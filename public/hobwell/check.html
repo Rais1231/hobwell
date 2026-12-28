@@ -179,10 +179,10 @@
             </p>
 
             <form data-check-search="" role="search" class="mt-7 max-w-2xl" novalidate="">
-              <label for="check-input" class="mb-2 block text-sm text-[#4E5B4C]">Company name or number</label>
+              <label for="check-input" class="mb-2 block text-sm text-[#4E5B4C]">Company name, number or phone</label>
               <div class="relative">
                 <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#929E73]"></i>
-                <input id="check-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-options" placeholder="Name or number" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-3 pl-12 pr-32 text-sm outline-none transition placeholder:text-[#4E5B4C] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
+                <input id="check-input" data-check-input="" type="text" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="check-options" placeholder="Name, number or phone" class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] py-3 pl-12 pr-32 text-sm outline-none transition placeholder:text-[#4E5B4C] focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
                 <button type="submit" class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">
                   Check
                   <i data-lucide="arrow-right" class="h-4 w-4"></i>
@@ -727,11 +727,32 @@
             }
           };
 
+          const looksLikePhone = q => /^(?:\+44|0044|0)[\d\s()-]{9,16}$/.test(q) && q.replace(/\D/g, '').length >= 10;
+          const checkPhone = async query => {
+            close();
+            status.textContent = 'Checking that number…';
+            try {
+              const res = await fetch(`/api/check/phone?n=${encodeURIComponent(query)}`);
+              const data = await res.json();
+              if (!res.ok) {
+                status.textContent = res.status === 429 ? 'You’ve checked a lot of numbers in a short time. Try again later.'
+                  : data.error === 'bad-number' ? 'That doesn’t look like a UK phone number. Check the digits and try again.'
+                  : 'We couldn’t check that number just now. Please try again in a minute.';
+                return;
+              }
+              const b = (data.businesses || [])[0];
+              status.innerHTML = esc(data.text) + (b && data.businesses.length === 1
+                ? ` <a href="/r/${encodeURIComponent(b.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See their record</a>${b.companyNumber ? ` · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Company check</a>` : ''}`
+                : '');
+            } catch {
+              status.textContent = 'We couldn’t check that number just now. Please try again in a minute.';
+            }
+          };
           input.addEventListener('input', () => {
             clearTimeout(timer);
             status.textContent = '';
             const query = input.value.trim();
-            if (query.length < 2 || normalise(query)) { items = []; close(); return; }
+            if (query.length < 2 || normalise(query) || looksLikePhone(query)) { items = []; close(); return; }
             timer = setTimeout(async () => {
               const found = await fetchItems(query);
               if (found === null) return;
@@ -762,6 +783,7 @@
             event.preventDefault();
             const query = input.value.trim();
             if (active >= 0 && items[active]) { goTo(items[active].number, items[active].name); return; }
+            if (looksLikePhone(query)) { checkPhone(query); return; }
             const number = normalise(query);
             if (number) { goTo(number); return; }
             if (query.length < 2) { status.textContent = 'Type at least two letters of the company name, or its number.'; input.focus(); return; }
