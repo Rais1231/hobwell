@@ -56,7 +56,7 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
   // The homeowner, not Hobwell, asks whoever quoted to get checked: one message from their own phone or email, with
   // a link to the free trade sign-up (business.html greets them). Not shown once Hobwell has checked the company.
   const askLink = 'https://hobwell.co.uk/business?quoted=1&utm_source=homeowner&utm_medium=message&utm_campaign=quote_check_ask'
-  const askMessage = `Hi, thanks for the quote. Before I go ahead, could you add your ID and insurance to a free Hobwell page, so I can see they’ve been checked? It only takes a few minutes and costs nothing: ${askLink}`
+  const askMessage = `Hi, thanks for the quote. Before I go ahead, could I see proof of your insurance? If it’s easier than sending certificates over, you can add your ID and insurance to a free Hobwell page, and I’ll see they’ve been checked. It only takes a few minutes and costs nothing: ${askLink}`
   const askButton = 'inline-flex min-h-11 items-center gap-2 rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]'
   const askBox = c.company?.checked
     ? ''

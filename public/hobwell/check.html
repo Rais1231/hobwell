@@ -37,7 +37,7 @@
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=becfcc37"></script>
-    <script src="/hobwell/site-nav.js?v=e98a0e51" defer></script>
+    <script src="/hobwell/site-nav.js?v=23878bc4" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
     <link rel="canonical" href="https://hobwell.co.uk/check">
@@ -475,7 +475,7 @@
                 <div id="questions-invite-row" hidden>
                   <label class="mt-3 flex items-start gap-3 text-sm leading-relaxed text-[#4E5B4C]">
                     <input id="questions-invite" type="checkbox" checked class="mt-1 h-4 w-4 shrink-0 accent-[#244B3D]">
-                    <span>Ask them to add their ID and insurance to their free Hobwell page, so you can see they’ve been checked. You can edit or remove the line.</span>
+                    <span>Offer them an easier way to show their insurance: adding it to their free Hobwell page, so you can see it’s been checked. You can edit or remove the line.</span>
                   </label>
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-4">
@@ -1005,7 +1005,7 @@
           if (!r.hobwellRecord && r.trading) {
             const who = niceName(r.name);
             const link = `https://hobwell.co.uk/business?claim=${encodeURIComponent(r.number)}&asked=1&utm_source=homeowner&utm_medium=message&utm_campaign=ask_to_verify`;
-            const message = `Hi, before I pay the deposit, could you add your ID and insurance to your free Hobwell page, so I can see they’ve been checked? It only takes a few minutes: ${link}`;
+            const message = `Hi, before I pay the deposit, could I see proof of your insurance? If it’s easier than sending certificates over, you can add your ID and insurance to your free Hobwell page, and I’ll see they’ve been checked. It only takes a few minutes: ${link}`;
             $('ask-title').textContent = `Ask ${who} to get checked before you pay`;
             $('ask-text').textContent = `Send them one message. Once they add their ID and insurance and Hobwell checks them, this page shows it.`;
             $('ask-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(message)}`;
@@ -1026,7 +1026,7 @@
               </li>`).join('');
             // A company not yet on Hobwell gets an invite from its own customer, tagged so a sign-up from it is credited.
             const invite = !r.hobwellRecord && !r.ceased
-              ? `I’ve looked your company up on Hobwell before we go ahead. Could you add your ID and insurance to your free page there, so I can see they’ve been checked? https://hobwell.co.uk/business?claim=${encodeURIComponent(r.number)}&asked=1&utm_source=homeowner&utm_medium=message&utm_campaign=company_check`
+              ? `If it’s easier than sending certificates over, you can add your insurance and trade details to your free Hobwell page, and I’ll see they’ve been checked: https://hobwell.co.uk/business?claim=${encodeURIComponent(r.number)}&asked=1&utm_source=homeowner&utm_medium=message&utm_campaign=company_check`
               : '';
             $('questions-invite').dataset.line = invite;
             $('questions-invite-row').hidden = !invite;

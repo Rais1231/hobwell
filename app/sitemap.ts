@@ -40,6 +40,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/no-lead-fees', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/subcontractors', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/quote-links-extension', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/checkatrade-alternative', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/bark-alternative', priority: 0.6, changeFrequency: 'monthly' },
