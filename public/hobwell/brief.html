@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=becfcc37"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js?v=90489543"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
     <script src="/hobwell/site-nav.js?v=23878bc4" defer></script>
     <script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
@@ -693,9 +693,16 @@
             <input id="field-location" maxlength="100" placeholder="e.g. HP13 · High Wycombe" class="w-full rounded-xl border border-[#DDE2D5] bg-white px-4 py-2.5 outline-none placeholder:text-[#4E5B4C] focus:border-[#929E73] focus:ring-2 focus:ring-[#DDE2D5]">
           </div>
           <div class="sm:col-span-2">
-            <label for="field-job" class="mb-2 block text-sm text-[#4E5B4C]">
-              What needs doing?
-            </label>
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <label for="field-job" class="block text-sm text-[#4E5B4C]">
+                What needs doing?
+              </label>
+              <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#929E73] px-3 py-1.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#929E73]">
+                <i data-lucide="camera" class="h-4 w-4"></i>Write it from a photo
+                <input id="photo-draft" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+              </label>
+            </div>
+            <p id="photo-draft-status" role="status" aria-live="polite" class="mb-2 text-sm leading-relaxed text-[#4E5B4C] empty:hidden"></p>
             <textarea id="field-job" required="" minlength="10" rows="4" class="w-full resize-y rounded-xl border border-[#DDE2D5] bg-white p-4 leading-relaxed outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#DDE2D5]"></textarea>
           </div>
           <div>
@@ -729,6 +736,40 @@
           </button>
         </div>
       </form>
+      <script>
+        // "Write it from a photo": drafts the two boxes from one photo (app/api/brief-photo). Fills empty boxes only,
+        // so it never overwrites what someone has written.
+        (() => {
+          const input = document.getElementById('photo-draft'), status = document.getElementById('photo-draft-status');
+          const fill = (id, text) => {
+            const box = document.getElementById(id);
+            if (!box || !text) return false;
+            if (!box.value.trim()) box.value = text;
+            else if (!box.value.includes(text)) box.value = box.value.trim() + '\n\nFrom the photo: ' + text;
+            box.dispatchEvent(new Event('input', { bubbles: true }));
+            return true;
+          };
+          input.addEventListener('change', async () => {
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (!file) return;
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { status.textContent = 'Please choose a JPEG, PNG or WebP photo. (iPhone photos: share them as “Most compatible”, or take a screenshot.)'; return; }
+            if (file.size > 8 * 1024 * 1024) { status.textContent = 'That photo is over 8 MB. Please choose a smaller one.'; return; }
+            status.textContent = 'Looking at your photo…';
+            const body = new FormData(); body.append('photo', file);
+            try {
+              const res = await fetch('/api/brief-photo', { method: 'POST', body });
+              const data = await res.json().catch(() => ({}));
+              if (res.status === 429) { status.textContent = 'Lots of photos just now. Please describe the job in your own words, or try again later.'; return; }
+              if (data.result === 'not-a-job') { status.textContent = 'I couldn’t see a job to describe in that photo. Try a closer photo of the problem, or describe it in your own words.'; return; }
+              if (data.result !== 'ok') { status.textContent = 'That didn’t work. Please describe the job in your own words.'; return; }
+              fill('field-job', data.job); fill('field-scope', data.details);
+              status.textContent = 'Draft written from your photo. Please check it and change anything that’s wrong: you know the job best. The photo isn’t kept; add it under Photos if you’d like professionals to see it.';
+              document.getElementById('field-job').focus();
+            } catch { status.textContent = 'That didn’t work. Please describe the job in your own words.'; }
+          });
+        })();
+      </script>
     </dialog>
 
     <dialog id="copy-dialog" aria-labelledby="copy-title" class="m-auto w-[calc(100%_-_2rem)] max-w-xl rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-5 text-[#263E34] shadow-2xl backdrop:bg-[#1B3B30]/50">
