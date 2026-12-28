@@ -26,7 +26,9 @@ type Received = {
 
 const header = (h: Received['headers'], name: string) => {
   const value = h?.[name] ?? h?.[name.toLowerCase()] ?? Object.entries(h ?? {}).find(([k]) => k.toLowerCase() === name)?.[1]
-  return Array.isArray(value) ? value.join(' ') : value ?? ''
+  // Only the topmost copy: the receiving server adds its own Authentication-Results above the message's headers,
+  // and anything further down (or merged in) could have been written by the sender.
+  return Array.isArray(value) ? value[0] ?? '' : value ?? ''
 }
 
 /**

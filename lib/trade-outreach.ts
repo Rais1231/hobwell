@@ -136,15 +136,36 @@ export async function requestEnquiries(raw: { number: unknown; contact: unknown;
   const phone = ukMobile(contact)
   const email = !phone && EMAIL.test(contact) ? contact.toLowerCase() : null
   if (!phone && !email) return { ok: false as const, error: 'contact' }
-  const added = await addOutreach(number)
-  if (added === 'not-found' || added === 'invalid') return { ok: false as const, error: 'number' }
-  if (added === 'unavailable') return { ok: false as const, error: 'unavailable' }
+  // Only a company not yet on the list needs looking up on Companies House.
+  const [listed] = await db.select({ id: tradeOutreach.id }).from(tradeOutreach).where(eq(tradeOutreach.companyNumber, number)).limit(1)
+  if (!listed) {
+    const added = await addOutreach(number)
+    if (added === 'not-found' || added === 'invalid') return { ok: false as const, error: 'number' }
+    if (added === 'unavailable') return { ok: false as const, error: 'unavailable' }
+  }
   const code = typeof raw.code === 'string' && /^[LABC]\d{3}$/.test(raw.code) ? raw.code : null
   const today = ukToday()
-  const note = `Asked for enquiries on hobwell.co.uk/join${code ? ` (letter ${code})` : ''} on ${today}: ${phone ?? email}.`
+  // The form is public, so a request never overwrites what staff hold: it's added to the end of the note, marked
+  // unverified; phone and email are filled in only when empty; and a company staff recorded as not interested keeps
+  // that status (staff see the request and decide).
+  const request = `Asked for enquiries on hobwell.co.uk/join${code ? ` (letter ${code})` : ''} on ${today}: ${phone ?? email} (not verified).`
+  const [current] = await db
+    .select({ status: tradeOutreach.status, note: tradeOutreach.note, phone: tradeOutreach.phone, email: tradeOutreach.email, callBackOn: tradeOutreach.callBackOn })
+    .from(tradeOutreach)
+    .where(eq(tradeOutreach.companyNumber, number))
+    .limit(1)
+  const optedOut = current?.status === 'not-interested'
+  const kept = current?.note?.trim() ?? ''
+  const note = kept ? `${kept}\n${request}`.slice(0, MAX_NOTE) : request.slice(0, MAX_NOTE)
   const [row] = await db
     .update(tradeOutreach)
-    .set({ status: 'interested', note, callBackOn: today, lastContactAt: new Date(), updatedAt: new Date(), ...(phone ? { phone } : {}), ...(email ? { email } : {}) })
+    .set({
+      note: kept.length >= MAX_NOTE ? kept : note,
+      updatedAt: new Date(),
+      ...(optedOut ? {} : { status: 'interested', callBackOn: today }),
+      ...(phone && !current?.phone ? { phone } : {}),
+      ...(email && !current?.email ? { email } : {}),
+    })
     .where(eq(tradeOutreach.companyNumber, number))
     .returning({ name: tradeOutreach.name })
   return { ok: true as const, number, name: row ? niceName(row.name) : number, code, by: phone ? ('mobile' as const) : ('email' as const) }
