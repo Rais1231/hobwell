@@ -30,7 +30,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b38dd6d3">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=41ba1068">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
@@ -179,7 +179,7 @@
           // Arrived from a homeowner's "Ask whoever quoted to get checked" message on the quote checker.
           if (new URLSearchParams(location.search).get('quoted') !== '1') return;
           const banner = document.getElementById('invite-banner');
-          banner.querySelector('span').textContent = 'A customer checked your quote on Hobwell and asked you to get checked before they go ahead. It’s free: create your business account and add your ID and insurance. Once they’re checked, every customer who looks you up can see it, and your quotes can link to your checked record.';
+          banner.querySelector('span').textContent = 'Someone asked to see your details before going ahead with your quote. Add your photo ID, public liability insurance and any trade registrations, free. Once they’re checked, you get a single link you can send to any customer instead of emailing certificates each time.';
           banner.hidden = false;
           addEventListener('DOMContentLoaded', () => { document.getElementById('banner-join').hidden = false; });
           window.va?.('event', { name: 'Quote ask opened' });
@@ -198,7 +198,7 @@
           const banner = document.getElementById('claim-banner');
           const asked = new URLSearchParams(location.search).get('asked') === '1';
           banner.querySelector('span').textContent = asked
-            ? `A customer looked up company ${number} on Hobwell and asked you to get checked before they pay a deposit. It’s free: create your business account, add your ID and insurance, and once they’re checked, your company page shows it to every customer who looks you up.`
+            ? `Someone asked to see your details before going ahead. Add your photo ID, public liability insurance and any trade registrations, free. Once they’re checked, you get a single link you can send to any customer instead of emailing certificates each time.`
             : `You’re claiming company ${number}. Create your free business account and we’ll add it to your profile. Once your ID and insurance are checked, its company check shows as verified, with your public record of checks and work.`;
           banner.hidden = false;
           const join = document.getElementById('banner-join');
