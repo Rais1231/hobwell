@@ -3,6 +3,7 @@ import { escapeHtml, loadTemplate, renderPage, safeJson } from '@/lib/page-templ
 import { MIN_PEOPLE, type RealPrices } from '@/lib/price-index'
 import { type QuoteCheck, type QuoteJob, resultQuery } from '@/lib/quote-check'
 import { QUOTE_INBOX, quoteInboxReady } from '@/lib/quote-inbox'
+import { checkJourney, nextStep } from '@/lib/pages/journey'
 
 // /quote-check: "Is this quote fair?" as its own page, with a result anyone can share. Built on the server, so the
 // form works without JavaScript and every result has a link and a share card. Never names the contractor.
@@ -109,6 +110,16 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             </div>
           </div>
           ${askBox}
+          ${nextStep({
+            step: 3,
+            title: 'Check the company before you pay',
+            text: 'Look it up on the official register: how long it’s traded, whether its accounts are up to date, and any warning signs.',
+            body: `<form action="/check" method="get" role="search" class="flex max-w-xl flex-wrap gap-2">
+              <label for="qc-next-q" class="sr-only">Company name or number</label>
+              <input id="qc-next-q" name="q" type="search" required maxlength="160" autocomplete="off" placeholder="Company name or number" class="min-h-11 min-w-0 flex-1 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#263E34] outline-none placeholder:text-[#6A7566] focus:ring-2 focus:ring-[#C9D2B8]">
+              <button type="submit" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Check it${icon('arrow-right', 16)}</button>
+            </form>`,
+          })}
           <div class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
               <h3 class="text-lg font-normal tracking-tight">Questions worth asking</h3>
@@ -118,7 +129,6 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
               <h3 class="text-lg font-normal tracking-tight">Want something to compare it with?</h3>
               <p class="text-[15px] leading-relaxed text-[#263E34]">Get up to three blind quotes from local professionals whose ID and insurance Hobwell has checked. Free.</p>
               <a href="/brief" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get 3 blind quotes${icon('arrow-right', 16)}</a>
-              <p class="text-sm text-[#4E5B4C]">Quoted by a limited company? <a href="/check" class="${link}">Check it on Companies House</a>.</p>
             </div>
           </div>
         </section>
@@ -203,7 +213,25 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
           <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Is this quote fair?</h1>
           <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
         </div>
+        ${checkJourney(2)}
         ${form(jobs, c, inboxReady)}
+        <script>
+          // Arrived from the quote analyser: it passes the price and company number after the #, so they never reach
+          // a server. Fill the form with them and leave the job for the visitor to pick. A page the site got ready in
+          // the background (prerendered) runs this before the visitor arrives, so wait until it's actually shown.
+          const fill = () => {
+            const carry = new URLSearchParams(location.hash.slice(1));
+            const price = Number(carry.get('price'));
+            const company = (carry.get('company') || '').toUpperCase();
+            if (!(price > 0 && price <= 100000) && !/^[A-Z0-9]{8}$/.test(company)) return;
+            if (price > 0 && price <= 100000) document.getElementById('qc-price').value = String(Math.round(price));
+            if (/^[A-Z0-9]{8}$/.test(company)) document.getElementById('qc-company').value = company;
+            history.replaceState(null, '', location.pathname + location.search);
+            document.getElementById('qc-job').focus();
+          };
+          if (document.prerendering) document.addEventListener('prerenderingchange', fill, { once: true });
+          else fill();
+        </script>
         ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}
         ${c ? result(c, origin, opts.realPrices ?? null) : ''}
         <p class="text-sm text-[#4E5B4C]">Want to compare two quotes or copy a polite message to send? <a href="/tools#tool-quote" class="${link}">Use the full quote tool</a>.</p>

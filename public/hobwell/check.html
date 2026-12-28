@@ -30,14 +30,14 @@
     <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=60b25194">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b079dfa9">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <style>[hidden] { display: none !important; }</style>
     <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=becfcc37"></script>
-    <script src="/hobwell/site-nav.js?v=49a919b6" defer></script>
+    <script src="/hobwell/site-nav.js?v=e98a0e51" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
     <link rel="canonical" href="https://hobwell.co.uk/check">
@@ -154,6 +154,14 @@
           </ol>
         </nav>
         <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#4E5B4C]">Free · read from Companies House</span>
+      </div>
+
+      <!-- "Before you pay": the three checks as one journey. A static copy of checkJourney(3) in lib/pages/journey.ts. -->
+      <div class="mb-8">
+        <nav aria-label="Before you pay: three free checks" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-2">
+          <p class="px-3 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#4E5B4C]">Before you pay · three free checks</p>
+          <ol class="grid gap-1 sm:grid-cols-3"><li><a href="/tools/quote-analyser" class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] tabular-nums border border-[#DDE2D5] text-[#4E5B4C]">1</span><span class="min-w-0"><span class="block text-sm text-[#244B3D]">Read the quote</span><span class="block text-xs text-[#4E5B4C]">What’s missing or risky</span></span></a></li><li><a href="/quote-check" class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] tabular-nums border border-[#DDE2D5] text-[#4E5B4C]">2</span><span class="min-w-0"><span class="block text-sm text-[#244B3D]">Check the price</span><span class="block text-xs text-[#4E5B4C]">Against typical UK prices</span></span></a></li><li><a href="/check" aria-current="step" class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] tabular-nums bg-[#244B3D] text-[#FFFFFF]">3</span><span class="min-w-0"><span class="block text-sm text-[#263E34]">Check the company<span class="sr-only"> (this page)</span></span><span class="block text-xs text-[#4E5B4C]">On the official register</span></span></a></li></ol>
+        </nav>
       </div>
 
       <!-- Search view -->
@@ -417,6 +425,16 @@
                 <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Five things from the public record, in plain English. They describe the company, not the quality of its work.</p>
                 <ul id="deposit-list" class="mt-4 flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></ul>
                 <p id="deposit-advice" class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#263E34]"></p>
+              </section>
+
+              <section id="journey-next" aria-labelledby="journey-next-title" class="flex flex-col gap-3 rounded-2xl bg-[#244B3D] p-5 text-[#EEF1DF] sm:p-6">
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8]">Before you pay · the other two checks</p>
+                <h2 id="journey-next-title" class="text-xl font-normal tracking-tight text-[#FFFFFF]">Got a quote from them?</h2>
+                <p class="max-w-2xl text-[15px] leading-relaxed">Read it for anything missing or risky, then check the price against typical UK prices. We’ll bring this company across.</p>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="/tools/quote-analyser" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Read the quote<i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+                  <a id="journey-price" href="/quote-check" class="text-sm text-[#FFFFFF] underline decoration-[#C9D2B8] underline-offset-4">Check the price</a>
+                </div>
               </section>
 
               <section id="ask-section" aria-labelledby="ask-title" hidden="" class="rounded-2xl border border-[#929E73] bg-[#F0F3E9] p-5 sm:p-6">
@@ -828,6 +846,8 @@
           // "Share this check": the phone's share sheet, or copy the link. The link's preview is the company's card.
           const shareUrl = `${location.origin}/check/${encodeURIComponent(r.number)}`;
           $('verify-live').href = `/verify/${encodeURIComponent(r.number)}`;
+          // The other two checks carry this company across (after the #, so it never reaches a server).
+          $('journey-price').href = `/quote-check#company=${encodeURIComponent(r.number)}`;
           $('share-check').onclick = async () => {
             const payload = { title: `${name}: company check`, text: `Worth a look before we pay a deposit: ${name} on Hobwell`, url: shareUrl };
             try {

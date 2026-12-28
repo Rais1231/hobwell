@@ -1,5 +1,6 @@
 import 'server-only'
 import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
+import { checkJourney, nextStep } from '@/lib/pages/journey'
 
 // /tools/quote-analyser: paste a quote, estimate, proposal or engagement letter and get plain-English checks. It
 // runs entirely in the browser from public/hobwell/quote-rules.js: the text is never sent anywhere. "Did we miss
@@ -8,6 +9,7 @@ import { button, header, icon, link, quiet } from '@/lib/pages/micro-tools'
 export function quoteAnalyserBody() {
   return `
         ${header('Free tool · before you sign', 'Quote and contract checker', 'Paste the text of a quote, estimate, web proposal or accountant’s engagement letter. In seconds you’ll see what’s clear, what’s missing and what to ask, with the company checked if its number is there. The text stays in your browser.')}
+        ${checkJourney(1)}
         <form id="qa-form" class="flex flex-col gap-4" novalidate>
           <div class="flex flex-col gap-2 rounded-2xl border border-dashed border-[#C9D1BD] bg-[#FAF9F6] p-4">
             <label for="qa-file" class="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]">${icon('camera', 16)}Upload a photo or PDF of the quote<input id="qa-file" type="file" accept="image/*,application/pdf" class="sr-only"></label>
@@ -30,8 +32,18 @@ export function quoteAnalyserBody() {
           </div>
           <ul id="qa-items" class="flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></ul>
           <div id="qa-extras" class="flex flex-col gap-3"></div>
+          ${nextStep({
+            step: 2,
+            title: 'Check the price is fair',
+            textId: 'qa-next-text',
+            text: 'Pick the job and enter the total, and see how it compares with typical UK prices.',
+            body: `<div class="flex flex-wrap items-center gap-3">
+              <a id="qa-next-price" href="/quote-check" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Check the price${icon('arrow-right', 16)}</a>
+              <a id="qa-next-company" href="/check" class="text-sm text-[#FFFFFF] underline decoration-[#C9D2B8] underline-offset-4">Then check the company</a>
+            </div>`,
+          })}
           <div class="flex flex-wrap gap-3">
-            <a href="/brief" class="${button}">${icon('users', 16)}Get up to 3 quotes to compare</a>
+            <a href="/brief" class="${quiet}">${icon('users', 16)}Get up to 3 quotes to compare</a>
             <a href="/guides/questions-before-accepting-a-quote" class="${quiet}">Questions before you accept</a>
           </div>
           <details id="qa-feedback" class="rounded-xl bg-[#F0F3E9] p-4 text-sm">
@@ -98,6 +110,17 @@ export function quoteAnalyserBody() {
               const prices = [...text.matchAll(/£\\s?([\\d,]+(?:\\.\\d{2})?)/g)].map(m => Number(m[1].replace(/,/g, ''))).filter(n => n > 0).sort((a, b) => b - a);
               if (prices.length) extras.push('<p class="flex items-start gap-2 text-[15px] text-[#263E34]"><i data-lucide="pound-sterling" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span>The largest price mentioned is £' + prices[0].toLocaleString('en-GB') + '. <a href="/quote-check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See if it’s fair for the job</a>.</span></p>');
               $('qa-extras').innerHTML = extras.join('');
+              // Next step: carry the largest price and the company number to the quote check, after the # so they
+              // never reach a server (the quote check fills its form from it in the browser).
+              const co = number ? number.toUpperCase().replace(/^(\\d{6,7})$/, m => m.padStart(8, '0')) : '';
+              const carry = new URLSearchParams();
+              if (prices.length && prices[0] <= 100000) carry.set('price', String(Math.round(prices[0])));
+              if (co) carry.set('company', co);
+              $('qa-next-price').href = '/quote-check' + (carry.toString() ? '#' + carry.toString() : '');
+              $('qa-next-company').href = co ? '/check/' + encodeURIComponent(co) : '/check';
+              $('qa-next-text').textContent = prices.length
+                ? 'We’ll bring the £' + prices[0].toLocaleString('en-GB') + ' total across' + (co ? ' with the company number' : '') + ', so you only need to pick the job.'
+                : 'Pick the job and enter the total, and see how it compares with typical UK prices.';
 
               $('qa-feedback').open = false;
               $('qa-feedback-status').textContent = '';
