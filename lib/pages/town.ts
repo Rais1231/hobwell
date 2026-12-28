@@ -581,18 +581,28 @@ async function localCompaniesSection(location: Location, trade: TownTrade) {
   const town = (await curatedTowns().catch(() => CURATED_TOWNS)).find(t => t.slug === location.slug)
   const codes = sicForTrade(trade.slug)
   if (!town || !codes.length) return ''
-  const companies = (await localCompanies(town).catch(() => []))
-    .filter(c => c.sic.some(code => codes.includes(code)))
-    .sort((a, b) => (a.incorporated ?? '9999').localeCompare(b.incorporated ?? '9999'))
-    .slice(0, 8)
+  // Firms trading two years or more, the ones homeowners look for, checked on Hobwell first, then longest trading.
+  const twoYearsAgo = new Date(Date.now() - 2 * 365.25 * 86_400_000).toISOString().slice(0, 10)
+  const [found, listed] = await Promise.all([localCompanies(town).catch(() => []), openTrades().catch(() => [] as OpenTrade[])])
+  const records = new Map(listed.filter(t => t.companyNumber).map(t => [t.companyNumber as string, t.id]))
+  const companies = found
+    .filter(c => c.sic.some(code => codes.includes(code)) && c.incorporated && c.incorporated <= twoYearsAgo)
+    .sort((a, b) => Number(records.has(b.number)) - Number(records.has(a.number)) || (a.incorporated ?? '9999').localeCompare(b.incorporated ?? '9999'))
+    .slice(0, 12)
   if (!companies.length) return ''
   const items = companies
-    .slice(0, 6)
-    .map(c => `<li><a href="/check/${encodeURIComponent(c.number)}" class="group flex h-full flex-col gap-1 rounded-2xl border border-[#EEF0E9] bg-[#FFFFFF] p-4 shadow-[0_18px_40px_-30px_rgba(35,62,50,0.45)] transition hover:border-[#929E73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E5B4C]">${escapeHtml(trade.plural)}</span><span class="text-[15px] text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(niceName(c.name))}</span><span class="mt-auto pt-1 text-[13px] text-[#4E5B4C]">${c.incorporated ? `Trading since ${escapeHtml(c.incorporated.slice(0, 4))} · ` : ''}Company ${escapeHtml(c.number)}</span></a></li>`)
+    .map(c => {
+      const record = records.get(c.number)
+      const status = record
+        ? `<span class="inline-flex items-center gap-1.5 text-[13px] text-[#244B3D]">${icon('badge-check', 14, 'text-[#244B3D]')}Checked on Hobwell</span>`
+        : `<span class="text-[13px] text-[#4E5B4C]">Not checked by Hobwell yet</span>`
+      const claim = record ? '' : `<a href="/business?claim=${encodeURIComponent(c.number)}&amp;utm_source=town&amp;utm_medium=register" class="mt-2 self-start text-[13px] text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 hover:text-[#244B3D]">Your company? Get checked free<span class="sr-only">: ${escapeHtml(niceName(c.name))}</span></a>`
+      return `<li class="flex h-full flex-col rounded-2xl border border-[#EEF0E9] bg-[#FFFFFF] p-4 shadow-[0_18px_40px_-30px_rgba(35,62,50,0.45)] transition hover:border-[#929E73]"><a href="${record ? `/r/${encodeURIComponent(record)}` : `/check/${encodeURIComponent(c.number)}`}" class="group flex flex-1 flex-col gap-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E5B4C]">${escapeHtml(trade.plural)}</span><span class="text-[15px] text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(niceName(c.name))}</span><span class="pt-1 text-[13px] text-[#4E5B4C]">Trading since ${escapeHtml((c.incorporated ?? '').slice(0, 4))} · Company ${escapeHtml(c.number)}</span><span class="mt-auto pt-2">${status}</span></a>${claim}</li>`
+    })
     .join('')
   return `
           <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${items}</ul>
-          <p class="mt-4 text-[13px] leading-relaxed text-[#4E5B4C]">From Companies House, longest trading first. Being shown here isn’t a recommendation, and Hobwell hasn’t checked a company unless it has a Hobwell record. <a href="/check" class="${ui.link}">Check any company</a></p>`
+          <p class="mt-4 text-[13px] leading-relaxed text-[#4E5B4C]">Active companies from Companies House trading two years or more, those checked on Hobwell first. Being shown here isn’t a recommendation: “Checked on Hobwell” means their ID and insurance have been confirmed, and a company without it hasn’t been checked by Hobwell. <a href="/check" class="${ui.link}">Check any company</a></p>`
 }
 
 /** The local guide's topics as fold-out rows in one card: the first is open, the rest are a tap away. */

@@ -533,6 +533,11 @@
                 <a id="invite-email" href="mailto:" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="mail" class="h-4 w-4"></i>Email it</a>
                 <button type="button" id="invite-copy" class="inline-flex items-center gap-2 rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4"></i><span>Copy link</span></button>
               </div>
+              <div class="flex flex-col gap-2 border-t border-[#DDE2D5] pt-3">
+                <p class="text-[15px] leading-relaxed text-[#263E34]"><span class="font-medium">Asking in a local Facebook or Nextdoor group?</span> Post this instead of your number. Trades who want the job get checked on Hobwell first, so you hear from checked people only. It never includes your name, number or address.</p>
+                <p id="group-post" class="whitespace-pre-line rounded-xl bg-[#FAF9F6] p-3 text-sm leading-relaxed text-[#263E34]"></p>
+                <button type="button" id="group-copy" class="inline-flex items-center gap-2 self-start rounded-xl border border-[#DDE2D5] px-3.5 py-2 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="copy" class="h-4 w-4"></i><span>Copy post</span></button>
+              </div>
             </div>
           </div>
           <aside class="flex flex-col gap-8 lg:pt-8">
@@ -1170,6 +1175,16 @@
               await navigator.clipboard?.writeText(invite).catch(() => {});
               $('invite-copy').lastChild.textContent = 'Copied';
               setTimeout(() => { $('invite-copy').lastChild.textContent = 'Copy link'; }, 1500);
+            };
+            const job = String(brief.service || 'home').toLowerCase();
+            const groupLink = `${location.origin}/business?invite=1&service=${encodeURIComponent(brief.service || '')}${area ? `&area=${encodeURIComponent(area)}` : ''}&utm_source=local-group&utm_medium=social#join`;
+            const post = `Looking for quotes for a ${job} job${area ? ` in ${area}` : ''}.\nI’ve put it on Hobwell, so only trades with checked ID and insurance can quote, please don’t DM. If you’re a local trade, get checked (free, no lead fees) and it comes to you: ${groupLink}`;
+            $('group-post').textContent = post;
+            $('group-copy').onclick = async () => {
+              await navigator.clipboard?.writeText(post).catch(() => {});
+              $('group-copy').lastChild.textContent = 'Copied';
+              window.va?.('event', { name: 'Group post copied', data: { service: String(brief.service || '').slice(0, 60) } });
+              setTimeout(() => { $('group-copy').lastChild.textContent = 'Copy post'; }, 1500);
             };
             window.va?.('event', { name: 'Invite shown', data: { service: String(brief.service || '').slice(0, 60) } });
           }
