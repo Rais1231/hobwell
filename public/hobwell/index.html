@@ -211,9 +211,13 @@
       </script>
       <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20 lg:px-12 lg:py-8" data-hero>
         <div class="flex min-w-0 flex-col items-start">
-          <!-- Two journeys, chosen up front. /#for-trades opens the tradesperson side. -->
+          <!-- Three journeys, chosen up front. The check comes first: it works for every visitor today. /#get-quotes opens the brief, /#for-trades the tradesperson side. -->
           <div role="tablist" aria-label="Choose what brings you here" class="mb-8 grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-1 sm:grid-cols-[1.25fr_1fr_1fr] lg:mb-8 lg:max-w-lg lg:rounded-full">
-            <button type="button" role="tab" id="tab-home" aria-controls="path-home" aria-selected="true" data-path="home" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
+            <button type="button" role="tab" id="tab-check" aria-controls="path-check" aria-selected="true" data-path="check" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
+              <span class="text-[15px] leading-snug sm:whitespace-nowrap">Check a builder</span>
+              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Before you pay, free</span>
+            </button>
+            <button type="button" role="tab" id="tab-home" aria-controls="path-home" aria-selected="false" tabindex="-1" data-path="home" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
               <span class="text-[15px] leading-snug sm:whitespace-nowrap">I need a tradesperson</span>
               <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Post a job for free</span>
             </button>
@@ -221,19 +225,15 @@
               <span class="text-[15px] leading-snug sm:whitespace-nowrap">I’m a tradesperson</span>
               <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Win work, no lead fees</span>
             </button>
-            <button type="button" role="tab" id="tab-check" aria-controls="path-check" aria-selected="false" tabindex="-1" data-path="check" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
-              <span class="text-[15px] leading-snug sm:whitespace-nowrap">Check a builder</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Or a quote, free</span>
-            </button>
           </div>
 
-          <div id="path-home" role="tabpanel" aria-labelledby="tab-home" class="flex w-full flex-col items-start">
+          <div id="path-home" role="tabpanel" aria-labelledby="tab-home" hidden class="w-full">
             <a href="/check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#F0F3E9] px-3.5 py-1.5 text-[13px] text-[#244B3D] transition hover:border-[#929E73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>About to pay a deposit? Check them first<span aria-hidden="true">→</span></a>
-            <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] sm:text-6xl lg:text-[4rem]">
+            <h2 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] sm:text-6xl lg:text-[4rem]">
               Get the job
               <br>
               done <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">well<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
-            </h1>
+            </h2>
             <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">
               Small fixes. Big plans. A home that feels right. Start with what you know. We’ll help you turn it into a clear brief for a local tradesperson.
             </p>
@@ -283,14 +283,18 @@
             </div>
           </div>
 
-          <div id="path-check" role="tabpanel" aria-labelledby="tab-check" hidden class="w-full">
-            <h2 class="max-w-xl font-['Manrope'] text-3xl font-normal leading-[1.08] tracking-tight text-balance sm:text-4xl">Check a builder or a quote in seconds.</h2>
-            <p class="mt-5 max-w-md text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">Free, with no sign-up. Before you pay a deposit, see what the official records say about the company, and whether the price is in line with typical UK prices.</p>
+          <div id="path-check" role="tabpanel" aria-labelledby="tab-check" class="w-full">
+            <p class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#F0F3E9] px-3.5 py-1.5 text-[13px] text-[#244B3D]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Before you transfer a deposit · Free, no sign-up</p>
+            <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">
+              Check your builder and quote
+              <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">before you pay<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
+            </h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">See whether the company is closing, has an insolvency history or overdue accounts, and whether the price is fair. Read straight from the official UK records, in seconds.</p>
 
             <form action="/check" method="get" role="search" class="mt-6 w-full max-w-lg">
-              <label for="hero-check-company" class="mb-1.5 block text-sm text-[#263E34]">The company’s name or number</label>
+              <label for="hero-check-company" class="mb-1.5 block text-sm text-[#263E34]">The company’s name, number or phone</label>
               <div class="flex items-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 pl-3.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
-                <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="Name or company number" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#4E5B4C]">
+                <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#4E5B4C]">
                 <button type="submit" class="flex h-9 shrink-0 items-center rounded-lg bg-[#1B3B30] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span></button>
               </div>
             </form>
@@ -313,7 +317,8 @@
               </div>
               <button type="submit" class="inline-flex min-h-11 w-fit items-center rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Check the price</button>
             </form>
-            <p class="mt-4 max-w-lg text-xs leading-relaxed text-[#4E5B4C]">Company facts come from Companies House. Hobwell only confirms ID and insurance for trades with a Hobwell record, so ask anyone else for proof. Sole traders aren’t on the register; <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4">what to ask them instead</a>.</p>
+            <p class="mt-5 max-w-lg text-sm leading-relaxed text-[#263E34]">Got the quote on WhatsApp? Forward it to <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Hobwell on WhatsApp</a> and we’ll check the price and the company.</p>
+            <p class="mt-3 max-w-lg text-xs leading-relaxed text-[#4E5B4C]">Company facts come from Companies House. Hobwell only confirms ID and insurance for trades with a Hobwell record, so ask anyone else for proof. Sole traders aren’t on the register; <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4">what to ask them instead</a>.</p>
           </div>
 
           <div id="path-trade" role="tabpanel" aria-labelledby="tab-trade" hidden class="w-full">
@@ -831,7 +836,7 @@
         };
         const choose = (path, focus) => {
           select(path, focus);
-          history.replaceState(null, '', path === 'trade' ? '#for-trades' : path === 'check' ? '#check' : location.pathname + location.search);
+          history.replaceState(null, '', path === 'trade' ? '#for-trades' : path === 'home' ? '#get-quotes' : location.pathname + location.search);
           if (window.va) window.va('event', { name: 'homepage_path', path });
         };
         tabs.forEach((tab, i) => {
@@ -843,7 +848,12 @@
             choose(tabs[next].dataset.path, true);
           });
         });
-        const fromHash = () => { if (location.hash === '#for-trades') select('trade'); else if (location.hash === '#check') select('check'); };
+        // The check is the default tab. Older links to /#check still land on it; /#get-quotes opens the brief.
+        const fromHash = () => {
+          if (location.hash === '#for-trades') select('trade');
+          else if (['#get-quotes', '#job-form', '#quick-job'].includes(location.hash)) select('home');
+          else if (location.hash === '#check') select('check');
+        };
         fromHash();
         window.addEventListener('hashchange', fromHash);
       })();
