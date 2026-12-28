@@ -204,7 +204,7 @@ function drawCard(page: PDFPage, card: Card, x0: number, y0: number, f: { regula
     y -= 15
   }
   y -= 4
-  const body = `When homeowners look up ${card.name} on Hobwell, they see its Companies House record. Claim the page free to add your trade, ID and insurance, and get local job requests with no lead fees.`
+  const body = `Homeowners check companies on Hobwell before they pay a deposit. When they look up ${card.name}, they see its Companies House record. Claim the page free to add your trade, ID and insurance, and get local job requests with no lead fees.`
   for (const line of wrap(f.regular, 8.5, body, colWidth)) {
     text(page, f.regular, line, left, y, 8.5, MUTED)
     y -= 11.5

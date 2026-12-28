@@ -213,7 +213,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
   return renderPage(
     template,
     {
-      title: c ? `Quote check: ${money(c.price)} for ${lowerFirst(c.job.name)} — Hobwell` : 'Is this quote fair? Free UK quote check — Hobwell',
+      title: c ? `Quote check: ${money(c.price)} for ${lowerFirst(c.job.name)} — Hobwell` : 'Is this quote fair? Check it before you pay a deposit — Hobwell',
       description: c
         ? `${money(c.price)} vs a typical UK range of ${money(c.low)}–${money(c.high)} for ${lowerFirst(c.job.name)}. ${c.verdict.replace(': ask why', '')}. Check your own quote free.`
         : 'Check a price you’ve been quoted against typical UK prices for common home jobs, and get the questions worth asking. Free, nothing saved.',
@@ -235,7 +235,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
           name: 'Is this quote fair? Free UK quote check',
-          description: 'Check a price you’ve been quoted against typical UK prices for common home jobs, and get the questions worth asking.',
+          description: 'Before you pay a deposit, check a price you’ve been quoted against typical UK prices for common home jobs, and get the questions worth asking.',
           url: `${origin}/quote-check`,
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'Any',
