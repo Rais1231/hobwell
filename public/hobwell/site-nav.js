@@ -18,7 +18,8 @@
     const link = event.target.closest('a[href*="#"]');
     if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
     const url = new URL(link.getAttribute('href'), location.href);
-    if (url.origin !== location.origin || url.hash.length < 2) return;
+    // A # carrying data for the next page (#price=…&company=…), not a section to glide to, is left to the browser.
+    if (url.origin !== location.origin || url.hash.length < 2 || url.hash.includes('=')) return;
     const id = url.hash.slice(1);
 
     if (url.pathname === location.pathname) {
