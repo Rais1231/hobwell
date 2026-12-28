@@ -1,4 +1,5 @@
-import { checkBank } from '@/lib/bank-check'
+import { checkBank, normaliseBank } from '@/lib/bank-check'
+import { issueDepositCheck } from '@/lib/deposit-check'
 import { isPublicId } from '@/lib/open-standard'
 import { clientIp, limited } from '@/lib/rate-limit'
 
@@ -19,5 +20,10 @@ export async function POST(req: Request) {
     return json({ error: 'rate-limited' }, 429)
   const { result } = await checkBank(id, { sortCode: body.sortCode, account: body.account })
   if (result === 'bad-details') return json({ error: 'bad-details' }, 400)
+  if (result === 'match') {
+    const bank = normaliseBank({ sortCode: body.sortCode, account: body.account })
+    const receipt = bank ? await issueDepositCheck(id, bank.sortCode, bank.account).catch(() => null) : null
+    return json({ result, receipt })
+  }
   return json({ result })
 }

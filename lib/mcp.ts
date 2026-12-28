@@ -268,6 +268,10 @@ function verifyWorkReceipt(args: Json): ToolResult {
   const result = verifyReceipt(args.jws)
   if (!result.valid) return err(`Not a genuine Hobwell receipt (${result.reason}).`)
   const s = result.credential.credentialSubject
+  if ((s as { type?: string }).type === 'BankDetailsCheck') {
+    const d = s as unknown as { checkedAt: string; account: { sortCode: string; endsWith: string }; business: { name: string } }
+    return ok(`Genuine Hobwell deposit check: sort code ${d.account.sortCode}, account ending ${d.account.endsWith}, matched the bank account Hobwell checked for ${d.business.name} on ${d.checkedAt.slice(0, 10)}.`, { valid: true, receipt: result.credential })
+  }
   return ok(`Genuine Hobwell receipt: ${s.work} by ${s.business.name}${s.finishedOn ? `, finished ${s.finishedOn}` : ''}. Record: ${result.credential.id}`, { valid: true, receipt: result.credential })
 }
 
