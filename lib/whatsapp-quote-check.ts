@@ -1,5 +1,7 @@
 import 'server-only'
 import { generateText } from 'ai'
+import { checkInvoiceBank, type InvoiceBank } from '@/lib/invoice-bank'
+import { looksEdited, pdfFacts, type PdfFacts } from '@/lib/pdf-facts'
 import { analyseQuote, pdfText, type QuoteAnalysis } from '@/lib/quote-inbox'
 import { countDaily } from '@/lib/daily-count'
 import { limited } from '@/lib/rate-limit'
@@ -84,6 +86,7 @@ export const HELP =
 /** What to reply to one message, or null if there's nothing to say (a sticker, a reaction). */
 export async function whatsappQuoteReply(number: string, m: { type?: string; text?: string; image?: WhatsAppMedia; document?: WhatsAppMedia }): Promise<QuoteReply | null> {
   let text = ''
+  let facts: PdfFacts | null = null
   if (m.type === 'text') {
     const t = (m.text ?? '').trim()
     // A click-to-WhatsApp ad opens the chat with its code typed in ("… (ref FB1)"), so each ad's chats are counted.
@@ -109,7 +112,7 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
     if (!media) return { text: 'Sorry, I couldn’t open that file. Please send it again, or paste the quote’s text instead.' }
     if (m.type === 'document' && /pdf/i.test(media.mime)) {
       await countDaily('whatsapp:pdf')
-      text = (await pdfText(media.bytes)) ?? ''
+      ;[text, facts] = await Promise.all([pdfText(new Uint8Array(media.bytes)).then(t => t ?? ''), pdfFacts(new Uint8Array(media.bytes))])
     }
     else if (/^image\/(jpeg|png|webp)$/i.test(media.mime) || m.type === 'image') {
       // Reading a photo costs a model call, so each number gets a few an hour and the whole service a daily cap.
@@ -126,20 +129,29 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
       }
   } else return null
   const analysis = await analyseQuote(text)
-  return { text: formatReply(analysis), button: replyButtonFor(analysis) }
+  const bank = await checkInvoiceBank(text, analysis.company?.number ?? null).catch(() => ({ found: false, result: null }) as InvoiceBank)
+  return { text: formatReply(analysis, { pdf: facts, bank }), button: replyButtonFor(analysis) }
 }
 
 /** The verdict as a WhatsApp message: short paragraphs, *bold* for the headline, one link per check. */
-export function formatReply(a: QuoteAnalysis) {
+export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null; bank?: InvoiceBank } = {}) {
   const out: string[] = []
   if (!a.readable) return HELP
+  const warnings: string[] = []
+  if (looksEdited(evidence.pdf ?? null))
+    warnings.push(`*Check the bank details by phone.* This PDF ${evidence.pdf?.madeWith ? `was made with ${evidence.pdf.madeWith}, then ` : ''}changed afterwards${evidence.pdf?.editedWith ? ` with ${evidence.pdf.editedWith}` : ''}. That can be innocent, but fake invoices are usually a real one with the bank details edited.`)
+  if (evidence.bank?.result === 'no-match') warnings.push('*Don’t pay yet:* the bank details don’t match the account Hobwell has checked for this business. Call them on a number you already trust and confirm.')
   if (a.company) {
     const c = a.company
     out.push(`*${c.name}* (company ${c.number}): ${c.label}. ${c.summary}`)
+    out.push(...warnings)
+    if (evidence.bank?.result === 'match') out.push('The bank details match the account Hobwell has checked for this business.')
     if (c.warnings.length) out.push(`Worth asking about: ${c.warnings.join('; ')}.`)
     if (c.onHobwell) out.push('Good news: this business is checked on Hobwell, including its ID, insurance and trade registrations.')
     else if (c.trading) out.push('Hobwell hasn’t checked their ID or insurance yet. You can ask them to get checked before you pay, free for them:')
     out.push(`${SITE}/check/${c.number}?${TAG}${!c.onHobwell && c.trading ? '#ask-section' : ''}`)
+  } else if (warnings.length) {
+    out.push(...warnings)
   } else if (a.companyNotFound) {
     out.push('I couldn’t find a limited company in that. Ask them for their company number (limited companies must show it on quotes and invoices). If they’re a sole trader they won’t be on the register, so ask for proof of insurance and a fixed address.')
   }

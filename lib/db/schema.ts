@@ -894,3 +894,14 @@ export const districtSales = pgTable('district_sales', {
   since: text('since').notNull(),
   refreshedAt: timestamp('refreshed_at', { withTimezone: true }).notNull().defaultNow(),
 })
+
+// Websites of newly registered trade companies (lib/new-sites.ts), found from their name, their DNS and certificate
+// transparency, and kept only when the site itself shows the company's number. For staff outreach.
+export const companySite = pgTable('company_site', {
+  companyNumber: text('company_number').primaryKey(),
+  domain: text('domain'),
+  certSince: text('cert_since'),
+  confirmed: boolean('confirmed').notNull().default(false),
+  emails: text('emails').array().notNull().default([]),
+  checkedAt: timestamp('checked_at', { withTimezone: true }).notNull().defaultNow(),
+})
