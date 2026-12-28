@@ -1,10 +1,10 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { and, eq, isNull } from 'drizzle-orm'
+import { and, eq, isNull, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { workAgreement } from '@/lib/db/schema'
 import { sendEmail } from '@/lib/email'
-import { agreementConfirmEmail } from '@/lib/email-templates'
+import { agreementConfirmEmail, agreementStageEmail, agreementStageLinkEmail } from '@/lib/email-templates'
 import { sameOwner } from '@/lib/mailbox'
 
 // Home work agreements logged on Hobwell (/tools/builder-contract). The record is a plain statement of what both
@@ -33,6 +33,19 @@ const isoDate = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-
 /** A confirm link works for CONFIRM_FOR_DAYS from when it was sent. */
 const linkFresh = (sentAt: Date | null) => Boolean(sentAt && sentAt.getTime() > Date.now() - CONFIRM_FOR_DAYS * DAY)
 
+export type Stage = { label: string; pence: number }
+export type StageMark = { readyAt?: string; paidAt?: string }
+export const MAX_STAGES = 5
+
+/** 2 to 5 named stages adding up exactly to the price, or null when the job isn't paid in stages. */
+function parseStages(raw: unknown, pricePence: number): Stage[] | null | 'bad' {
+  if (raw === undefined || raw === null || (Array.isArray(raw) && raw.length === 0)) return null
+  if (!Array.isArray(raw) || raw.length < 2 || raw.length > MAX_STAGES) return 'bad'
+  const stages = raw.map(s => ({ label: clean((s as { label?: unknown })?.label, 60), pence: pounds((s as { amount?: unknown })?.amount) ?? 0 }))
+  if (stages.some(s => s.label.length < 2 || s.pence < 100)) return 'bad'
+  return stages.reduce((n, s) => n + s.pence, 0) === pricePence ? stages : 'bad'
+}
+
 type Fail = { ok: false; reason: string }
 const fail = (reason: string): Fail => ({ ok: false, reason })
 
@@ -57,6 +70,8 @@ export async function createAgreement(body: Record<string, unknown> | null, link
   if (![0, 3, 6, 12, 24, 60, 120].includes(guaranteeMonths)) return fail('bad-guarantee')
   if (!role) return fail('bad-role')
   if (!EMAIL.test(email)) return fail('bad-email')
+  const stages = parseStages(body?.stages, pricePence)
+  if (stages === 'bad') return fail('bad-stages')
 
   const id = newId()
   const token = newToken()
@@ -66,8 +81,11 @@ export async function createAgreement(body: Record<string, unknown> | null, link
     businessName,
     scope,
     pricePence,
-    depositPence,
+    // With stages, the first stage is the deposit if there is one, so there's never a second, separate figure.
+    depositPence: stages ? 0 : depositPence,
     paymentTerms,
+    stages,
+    stageMarks: stages ? stages.map(() => ({})) : [],
     startOn,
     finishBy,
     guaranteeMonths,
@@ -146,6 +164,59 @@ export async function verifyConfirm(token: string): Promise<{ id: string; role: 
   return null
 }
 
+/**
+ * Once both sides have confirmed, either can ask for a link to tick off payment stages. It goes only to the email
+ * that side confirmed with, and works for CONFIRM_FOR_DAYS like a confirm link.
+ */
+export async function requestStageLink(body: Record<string, unknown> | null, link: (path: string) => string): Promise<{ ok: true } | Fail> {
+  const id = typeof body?.id === 'string' ? body.id : ''
+  const role = ROLES.find(r => r === body?.role)
+  const email = clean(body?.email, 254).toLowerCase()
+  if (!ID.test(id) || !role) return fail('not-found')
+  if (!EMAIL.test(email)) return fail('bad-email')
+  const [a] = await db.select().from(workAgreement).where(eq(workAgreement.id, id)).limit(1)
+  if (!a?.stages?.length) return fail('not-found')
+  if (!a.customerConfirmedAt || !a.businessConfirmedAt) return fail('not-agreed')
+  // Same answer whether or not the address matches, so the link can't be used to test whose email it is.
+  if ((role === 'customer' ? a.customerEmail : a.businessEmail) !== email) return { ok: true }
+  const token = newToken()
+  await db.update(workAgreement).set(role === 'customer' ? { customerToken: token, customerTokenSentAt: new Date() } : { businessToken: token, businessTokenSentAt: new Date() }).where(eq(workAgreement.id, id))
+  await sendEmail({ to: email, ...agreementStageLinkEmail({ role, customerName: a.customerName, businessName: a.businessName }, link(`/a/${id}?t=${token}`), link) })
+  return { ok: true }
+}
+
+/**
+ * One tick on one stage: the business marks it ready to be paid, the customer marks it paid. Needs a fresh link
+ * for that side and both sides' confirmation. Ticks can't be undone, and the other side is told by email.
+ */
+export async function markStage(body: Record<string, unknown> | null, link: (path: string) => string): Promise<{ ok: true; id: string } | Fail> {
+  const token = typeof body?.token === 'string' ? body.token : ''
+  const stage = Number(body?.stage)
+  if (!TOKEN.test(token) || !Number.isInteger(stage) || stage < 0 || stage >= MAX_STAGES) return fail('expired')
+  for (const role of ROLES) {
+    const tokenColumn = role === 'customer' ? workAgreement.customerToken : workAgreement.businessToken
+    const [a] = await db.select().from(workAgreement).where(eq(tokenColumn, token)).limit(1)
+    if (!a) continue
+    if (!linkFresh(role === 'customer' ? a.customerTokenSentAt : a.businessTokenSentAt)) return fail('expired')
+    if (!a.customerConfirmedAt || !a.businessConfirmedAt || !a.stages || stage >= a.stages.length) return fail('not-agreed')
+    const marks = a.stages.map((_, i) => ({ ...(a.stageMarks[i] ?? {}) }))
+    const key = role === 'business' ? 'readyAt' : 'paidAt'
+    if (marks[stage][key]) return fail('already-marked')
+    marks[stage][key] = new Date().toISOString()
+    // Only applies if nobody else ticked anything since we read it, so two ticks at once can't overwrite each other.
+    const [done] = await db
+      .update(workAgreement)
+      .set({ stageMarks: marks })
+      .where(and(eq(workAgreement.id, a.id), sql`${workAgreement.stageMarks} = ${JSON.stringify(a.stageMarks)}::jsonb`))
+      .returning({ id: workAgreement.id })
+    if (!done) return fail('try-again')
+    const other = role === 'customer' ? a.businessEmail : a.customerEmail
+    if (other) await sendEmail({ to: other, ...agreementStageEmail({ role, customerName: a.customerName, businessName: a.businessName, stage: a.stages[stage], number: stage + 1, of: a.stages.length }, link(`/a/${a.id}`), link) }).catch(() => {})
+    return { ok: true, id: a.id }
+  }
+  return fail('expired')
+}
+
 export type AgreementView = NonNullable<Awaited<ReturnType<typeof agreementView>>>
 
 /** What the private record page shows. Never the email addresses. */
@@ -166,6 +237,8 @@ export async function agreementView(id: string) {
     guaranteeMonths: a.guaranteeMonths,
     materialsIncluded: a.materialsIncluded,
     includesVat: a.includesVat,
+    stages: a.stages ?? null,
+    stageMarks: (a.stages ?? []).map((_, i) => a.stageMarks[i] ?? {}) as StageMark[],
     createdBy: a.createdBy as Role,
     createdAt: a.createdAt.toISOString(),
     customer: { confirmedAt: a.customerConfirmedAt?.toISOString() ?? null, pending: Boolean(a.customerToken) && !a.customerConfirmedAt && linkFresh(a.customerTokenSentAt) },

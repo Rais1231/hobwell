@@ -666,6 +666,56 @@ export function agreementConfirmEmail(
   })
 }
 
+const stageGbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
+export function agreementStageLinkEmail(a: { role: 'customer' | 'business'; customerName: string; businessName: string }, url: string, link: (path: string) => string): RenderedEmail {
+  const what = a.role === 'business' ? 'mark a stage as ready to be paid' : 'mark a stage as paid'
+  return layout({
+    subject: `Your link to update the job with ${a.role === 'business' ? a.customerName : a.businessName}`,
+    preheader: `Use it to ${what}.`,
+    eyebrow: 'Home work agreement',
+    heading: 'Update a payment stage.',
+    greeting: 'Hi there,',
+    blocks: [
+      { type: 'p', text: `Here’s your link to ${what} on the work agreement between ${a.customerName} and ${a.businessName}. It works for 14 days.` },
+      { type: 'button', label: 'Open the agreement', href: url },
+      { type: 'fallback-link', href: url },
+      { type: 'note', text: 'If you didn’t ask for this, ignore this email. Nothing changes unless you press a button on the agreement.' },
+    ],
+    reason: 'You’re getting this because you confirmed a Hobwell work agreement with this address.',
+    siteUrl: link('/'),
+  })
+}
+
+export function agreementStageEmail(
+  a: { role: 'customer' | 'business'; customerName: string; businessName: string; stage: { label: string; pence: number }; number: number; of: number },
+  recordUrl: string,
+  link: (path: string) => string,
+): RenderedEmail {
+  const stage = `stage ${a.number} of ${a.of}, “${a.stage.label}” (${stageGbp(a.stage.pence)})`
+  const ready = a.role === 'business'
+  return layout({
+    subject: ready ? `${a.businessName}: ${a.stage.label} is ready to be paid` : `${a.customerName} marked ${a.stage.label} as paid`,
+    preheader: ready ? `${stageGbp(a.stage.pence)}, from your work agreement.` : `${stageGbp(a.stage.pence)}. Check it has arrived.`,
+    eyebrow: 'Home work agreement',
+    heading: ready ? 'A stage is ready to be paid.' : 'A stage is marked as paid.',
+    greeting: 'Hi there,',
+    blocks: ready
+      ? [
+          { type: 'p', text: `${a.businessName} says ${stage} of your agreed job is done and ready to be paid.` },
+          { type: 'p', text: 'Check the work for this stage is done as agreed before you pay. Pay only to the bank details on your quote, and if they’ve changed, call the business on a number you already trust first.' },
+          { type: 'button', label: 'See the agreement', href: recordUrl },
+        ]
+      : [
+          { type: 'p', text: `${a.customerName} says they’ve paid ${stage} of your agreed job.` },
+          { type: 'p', text: 'It’s worth checking the money has arrived. If it hasn’t after a few days, reply to the customer in writing.' },
+          { type: 'button', label: 'See the agreement', href: recordUrl },
+        ],
+    reason: 'You’re getting this because you confirmed a Hobwell work agreement with this address.',
+    siteUrl: link('/'),
+  })
+}
+
 export function companyAlertConfirmEmail(company: { name: string; number: string; reason: string | null }, confirmUrl: string, link: (path: string) => string): RenderedEmail {
   return layout({
     subject: `Confirm your alert for ${company.name}`,
