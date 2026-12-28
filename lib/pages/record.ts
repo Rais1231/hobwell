@@ -31,6 +31,53 @@ function trackSentence(trade: OpenTrade) {
   return matched + arranged
 }
 
+/** "Check bank details before you pay": the form and its live check (lib/bank-check.ts). Shared by /r and /pay. */
+export function bankCheckSection(trade: Pick<OpenTrade, 'id'>) {
+  return `
+          <section aria-labelledby="bank-title" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
+            <h2 id="bank-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('landmark', 20, 'text-[#244B3D]')}Check bank details before you pay</h2>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#4E5B4C]">Fake invoices and hacked emails can change the account you’re asked to pay. Type in the details from the invoice to see if they match the account Hobwell has checked for this business. Nothing you type is kept. <a href="/guides/check-builder-bank-details-before-paying" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How invoice fraud works</a>.</p>
+            <form id="bank-form" class="mt-4 flex flex-wrap items-end gap-3" novalidate>
+              <div><label for="bank-sort" class="block text-sm text-[#4E5B4C]">Sort code</label><input id="bank-sort" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="12-34-56" class="mt-1.5 w-32 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73]"></div>
+              <div><label for="bank-account" class="block text-sm text-[#4E5B4C]">Account number</label><input id="bank-account" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="12345678" class="mt-1.5 w-40 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73]"></div>
+              <button type="submit" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">Check</button>
+            </form>
+            <p id="bank-result" role="status" aria-live="polite" class="mt-3 max-w-xl text-[15px] leading-relaxed empty:hidden"></p>
+            <script>
+              (() => {
+                const form = document.getElementById('bank-form'), out = document.getElementById('bank-result');
+                const say = (text, tone) => { out.textContent = text; out.style.color = tone === 'good' ? '#244B3D' : tone === 'bad' ? '#7A2E22' : '#4E5B4C'; };
+                form.addEventListener('submit', async event => {
+                  event.preventDefault();
+                  const sortCode = document.getElementById('bank-sort').value.replace(/[\\s-]/g, ''), account = document.getElementById('bank-account').value.replace(/\\s/g, '');
+                  if (!/^\\d{6}$/.test(sortCode) || !/^\\d{8}$/.test(account)) return say('Enter the 6-digit sort code and the 8-digit account number from the invoice.');
+                  const button = form.querySelector('button'); button.disabled = true;
+                  try {
+                    const res = await fetch('/api/bank-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: ${JSON.stringify(trade.id)}, sortCode, account }) });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.status === 429) return say('Lots of checks just now. Please try again in an hour.');
+                    if (data.result === 'match') {
+                      say('These match the bank account Hobwell has checked for this business.', 'good');
+                      if (data.receipt) {
+                        const link = document.createElement('a');
+                        link.href = '/deposit-check#' + encodeURIComponent(data.receipt);
+                        link.target = '_blank'; link.rel = 'noopener';
+                        link.textContent = 'Keep your deposit check receipt';
+                        link.className = 'mt-2 block text-[15px] underline decoration-[#929E73] underline-offset-4';
+                        out.append(document.createElement('br'), link);
+                      }
+                      return;
+                    }
+                    if (data.result === 'no-match') return say('These don’t match the account Hobwell has checked for this business. Don’t pay yet: call them on a number you already trust (not one from the invoice or email) and confirm their details.', 'bad');
+                    if (data.result === 'not-checked') return say('This business hasn’t added checked bank details to Hobwell yet. Before paying, call them on a number you already trust to confirm the account.');
+                    say('That didn’t work. Please try again.');
+                  } catch { say('That didn’t work. Please try again.'); } finally { button.disabled = false; }
+                });
+              })();
+            </script>
+          </section>`
+}
+
 function recordBody(trade: OpenTrade, recordsHtml = '') {
   const name = escapeHtml(trade.businessName)
   const tradeName = escapeHtml(trade.trade)
@@ -87,48 +134,7 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
             <p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">About to pay them? <a href="/verify/${encodeURIComponent(trade.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Run a live, signed check</a> of their company status and checks right now.</p>
           </section>
 
-          <section aria-labelledby="bank-title" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5">
-            <h2 id="bank-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('landmark', 20, 'text-[#244B3D]')}Check bank details before you pay</h2>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#4E5B4C]">Fake invoices and hacked emails can change the account you’re asked to pay. Type in the details from the invoice to see if they match the account Hobwell has checked for this business. Nothing you type is kept. <a href="/guides/check-builder-bank-details-before-paying" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How invoice fraud works</a>.</p>
-            <form id="bank-form" class="mt-4 flex flex-wrap items-end gap-3" novalidate>
-              <div><label for="bank-sort" class="block text-sm text-[#4E5B4C]">Sort code</label><input id="bank-sort" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="12-34-56" class="mt-1.5 w-32 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73]"></div>
-              <div><label for="bank-account" class="block text-sm text-[#4E5B4C]">Account number</label><input id="bank-account" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="12345678" class="mt-1.5 w-40 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none focus:border-[#929E73]"></div>
-              <button type="submit" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60">Check</button>
-            </form>
-            <p id="bank-result" role="status" aria-live="polite" class="mt-3 max-w-xl text-[15px] leading-relaxed empty:hidden"></p>
-            <script>
-              (() => {
-                const form = document.getElementById('bank-form'), out = document.getElementById('bank-result');
-                const say = (text, tone) => { out.textContent = text; out.style.color = tone === 'good' ? '#244B3D' : tone === 'bad' ? '#7A2E22' : '#4E5B4C'; };
-                form.addEventListener('submit', async event => {
-                  event.preventDefault();
-                  const sortCode = document.getElementById('bank-sort').value.replace(/[\\s-]/g, ''), account = document.getElementById('bank-account').value.replace(/\\s/g, '');
-                  if (!/^\\d{6}$/.test(sortCode) || !/^\\d{8}$/.test(account)) return say('Enter the 6-digit sort code and the 8-digit account number from the invoice.');
-                  const button = form.querySelector('button'); button.disabled = true;
-                  try {
-                    const res = await fetch('/api/bank-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: ${JSON.stringify(trade.id)}, sortCode, account }) });
-                    const data = await res.json().catch(() => ({}));
-                    if (res.status === 429) return say('Lots of checks just now. Please try again in an hour.');
-                    if (data.result === 'match') {
-                      say('These match the bank account Hobwell has checked for this business.', 'good');
-                      if (data.receipt) {
-                        const link = document.createElement('a');
-                        link.href = '/deposit-check#' + encodeURIComponent(data.receipt);
-                        link.target = '_blank'; link.rel = 'noopener';
-                        link.textContent = 'Keep your deposit check receipt';
-                        link.className = 'mt-2 block text-[15px] underline decoration-[#929E73] underline-offset-4';
-                        out.append(document.createElement('br'), link);
-                      }
-                      return;
-                    }
-                    if (data.result === 'no-match') return say('These don’t match the account Hobwell has checked for this business. Don’t pay yet: call them on a number you already trust (not one from the invoice or email) and confirm their details.', 'bad');
-                    if (data.result === 'not-checked') return say('This business hasn’t added checked bank details to Hobwell yet. Before paying, call them on a number you already trust to confirm the account.');
-                    say('That didn’t work. Please try again.');
-                  } catch { say('That didn’t work. Please try again.'); } finally { button.disabled = false; }
-                });
-              })();
-            </script>
-          </section>
+          ${bankCheckSection(trade)}
 
           <section aria-labelledby="standard-title" class="mt-8 rounded-2xl bg-[#F0F3E9] p-5">
             <h2 id="standard-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 20, 'text-[#244B3D]')}Meets the Hobwell standard</h2>

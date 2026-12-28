@@ -336,6 +336,10 @@
                 <i data-lucide="file-check-2" class="h-4 w-4"></i>
                 Signed check before you pay
               </a>
+              <a id="whatsapp-check" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                Send on WhatsApp
+              </a>
               <button type="button" id="share-check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] px-4 py-2.5 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
                 <i data-lucide="share-2" class="h-4 w-4"></i>
                 <span id="share-check-label">Share this check</span>
@@ -902,6 +906,9 @@
           $('verify-live').href = `/verify/${encodeURIComponent(r.number)}`;
           // The other two checks carry this company across (after the #, so it never reaches a server).
           $('journey-price').href = `/quote-check#company=${encodeURIComponent(r.number)}`;
+          // One tap to a partner, the builder or a street group; the link's preview is the company's card.
+          $('whatsapp-check').href = `https://wa.me/?text=${encodeURIComponent(`I checked ${name} on Hobwell: ${r.label}. Worth a look before we pay anything: ${shareUrl}?utm_source=whatsapp&utm_medium=share`)}`;
+          $('whatsapp-check').onclick = () => window.va?.('event', { name: 'Company check shared', data: { how: 'whatsapp' } });
           $('share-check').onclick = async () => {
             const payload = { title: `${name}: company check`, text: `Worth a look before we pay a deposit: ${name} on Hobwell`, url: shareUrl };
             try {
