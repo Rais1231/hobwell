@@ -74,7 +74,7 @@ export const HELP =
   'Hi, this is Hobwell. Send me a quote you’ve been given and I’ll check it before you pay a deposit:\n\n' +
   '• paste the quote’s text, or send the PDF or a clear photo\n' +
   '• or just send the company’s name (ending in Ltd) or its company number\n\n' +
-  'I’ll reply with what the official register shows about the company and whether the price is fair for the job. Free, and nothing you send is kept.'
+  'I’ll reply with what the official register shows about the company and whether the price is fair for the job. Free, and nothing you send is kept.\n\nSave this number for next time: https://hobwell.co.uk/hobwell.vcf'
 
 /** What to reply to one message, or null if there's nothing to say (a sticker, a reaction). */
 export async function whatsappQuoteReply(number: string, m: { type?: string; text?: string; image?: WhatsAppMedia; document?: WhatsAppMedia }): Promise<QuoteReply | null> {
@@ -142,6 +142,6 @@ export function formatReply(a: QuoteAnalysis) {
   }
   if (a.claims.length) out.push(`The quote mentions ${a.claims.join(' and ')}. Look them up on that official register before work starts: for some work, like gas, it’s a legal requirement.`)
   out.push('Paying a deposit? Keep it to what’s needed for materials, and pay by credit card where you can: for £100 to £30,000, Section 75 means the card company shares responsibility.')
-  out.push('Forward this to your builder or anyone helping you decide. Checked free by Hobwell: hobwell.co.uk. Send me your next quote any time; nothing you send is kept.')
+  out.push('Forward this to your builder or anyone helping you decide. Know someone getting quotes? Send them this number: https://wa.me/447561453337\n\nSave Hobwell to your contacts: https://hobwell.co.uk/hobwell.vcf. Send me your next quote any time; nothing you send is kept.')
   return out.join('\n\n').slice(0, 4000)
 }

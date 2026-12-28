@@ -5,6 +5,7 @@ import { publishedGuides } from '@/lib/cms'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
 import { paperworkFor, paperworkSection } from '@/lib/pages/paperwork'
+import { TOWNS, TOWN_TRADES } from '@/lib/towns'
 import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
 import { cardHead, homeScale, label, spread, ui } from '@/lib/pages/ui'
 import { shareImage } from '@/lib/share-cards'
@@ -147,6 +148,18 @@ function faqSection(guide: Guide) {
 }
 
 /** Up to four other guides, sharing the most tags first. */
+// The guide's trade in every town Hobwell covers, so a national guide leads to the local pages people can act on.
+function nearYou(guide: Guide) {
+  const trade = TOWN_TRADES.find(t => t.service === guide.data.service)
+  if (!trade) return ''
+  return `
+        <section aria-labelledby="near-title" class="mt-12 ${ui.card} p-6 sm:p-8">
+          <h2 id="near-title" class="${ui.h3}">Find checked ${escapeHtml(trade.plural.toLowerCase())} near you</h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5B4C]">Local prices, the longest-trading companies on the register, and quotes from ${escapeHtml(trade.plural.toLowerCase())} whose ID and insurance we’ve checked.</p>
+          <ul class="mt-4 flex flex-wrap gap-2">${TOWNS.map(t => `<li><a href="/${trade.slug}/${t.slug}" class="inline-flex rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">${escapeHtml(trade.plural)} in ${escapeHtml(t.name)}</a></li>`).join('')}</ul>
+        </section>`
+}
+
 function related(guide: Guide, all: Guide[]) {
   const others = all
     .filter(g => g.slug !== guide.slug)
@@ -199,6 +212,7 @@ export async function guidePage(slug: string, origin: string) {
           ${label(`${KIND_LABEL[d.kind]} · Updated ${formatDate(d.reviewed)}`)}
           <h1 class="mt-6 ${ui.h1}">${escapeHtml(d.title)}</h1>
           ${d.description ? `<p class="mt-6 ${ui.lead}">${escapeHtml(d.description)}</p>` : ''}
+          <p class="mt-3 text-[13px] text-[#4E5B4C]">Prices and facts checked ${formatDate(d.reviewed)}. <a href="/how-we-check" class="${link}">How we check</a></p>
           ${short ? `<div class="mt-8 rounded-[22px] border-l-0 bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] ring-1 ring-[#EEF0E9]"><p class="${ui.mono}">The short answer</p><p id="short-answer" class="mt-3 text-pretty text-[17px] leading-relaxed text-[#263E34]">${escapeHtml(short.answer)}</p></div>` : ''}
           ${priceTable(guide)}
         </div>
@@ -212,6 +226,7 @@ export async function guidePage(slug: string, origin: string) {
         <div class="min-w-0 max-w-2xl lg:col-start-1">
           <div class="mt-10">${articleHtml(guide.body)}</div>
           ${paperworkSection(guide.slug)}
+          ${nearYou(guide)}
           ${faqSection(shownGuide)}
         </div>
       </article>
