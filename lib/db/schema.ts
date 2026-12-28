@@ -145,6 +145,8 @@ export const tradeAccount = pgTable('trade_account', {
   publicId: text('public_id').unique(),
   // Opt-in: list this business in the public open-standard feed (/api/open/v1/trades).
   openDirectory: boolean('open_directory').notNull().default(false),
+  // "Let homeowners check your number": someone who types this business phone into /check sees it's this business.
+  phoneLookup: boolean('phone_lookup').notNull().default(false),
   // The Monday email of home projects approved in its areas (lib/planning.ts). Off with one click from any of them.
   planningEmails: boolean('planning_emails').notNull().default(true),
   /** The readable /p/<slug> address, fixed the first time it's given out so printed links keep working. */

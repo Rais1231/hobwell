@@ -21,7 +21,7 @@ const MAX_PAUSE_DAYS = 60
 
 function view(row: typeof tradeAccount.$inferSelect) {
   const paused = row.pausedUntil && row.pausedUntil.getTime() > Date.now() ? row.pausedUntil.toISOString() : null
-  return { trade: true, businessName: row.businessName, tradeType: row.trade, areas: row.areas, autoCalls: row.autoCalls, autoQuotes: row.autoQuotes, autoGaps: row.autoGaps, openDirectory: row.openDirectory, pausedUntil: paused }
+  return { trade: true, businessName: row.businessName, tradeType: row.trade, areas: row.areas, autoCalls: row.autoCalls, autoQuotes: row.autoQuotes, autoGaps: row.autoGaps, openDirectory: row.openDirectory, phoneLookup: row.phoneLookup, pausedUntil: paused }
 }
 
 async function readBody(req: Request) {
@@ -89,7 +89,7 @@ export async function PATCH(req: Request) {
   const body = await readBody(req)
   if (!body) return json({ error: 'bad-request' }, 400)
   const changes: Partial<typeof tradeAccount.$inferInsert> = {}
-  for (const [field, column] of [['autoCalls', 'autoCalls'], ['autoQuotes', 'autoQuotes'], ['autoGaps', 'autoGaps'], ['openDirectory', 'openDirectory']] as const) {
+  for (const [field, column] of [['autoCalls', 'autoCalls'], ['autoQuotes', 'autoQuotes'], ['autoGaps', 'autoGaps'], ['openDirectory', 'openDirectory'], ['phoneLookup', 'phoneLookup']] as const) {
     if (field in body) {
       if (typeof body[field] !== 'boolean') return json({ error: `bad-${field}` }, 400)
       changes[column] = body[field] as boolean
