@@ -9,6 +9,7 @@ import { tradeAccount, tradeCredential } from '@/lib/db/schema'
 import { credentialState } from '@/lib/matching'
 import { isPublicId, publicIdFor } from '@/lib/open-standard'
 import { ISSUER, signCredential, verifyReceipt } from '@/lib/receipts'
+import { latestPetition } from '@/lib/gazette'
 
 // Live trade verification. Anyone (a homeowner, letting agent, insurer or lender) can ask Hobwell for a signed
 // statement of where a listed business stands right now: its Companies House status, re-read from the register
@@ -182,6 +183,8 @@ export type CompanyVerificationCredential = {
     goodStanding: boolean
     /** Always false here: a business Hobwell has checked gets the full trade verification instead. */
     checkedByHobwell: false
+    /** A winding-up petition published in The Gazette in the last year (lib/gazette.ts), or null. */
+    gazettePetition: { published: string; url: string } | null
     readAt: string
     source: string
   }
@@ -212,6 +215,7 @@ export async function issueCompanyVerification(raw: string, link: (path: string)
   const status = !profile ? 'not-found' : standing.blocked ? 'not-active' : 'active'
   const accountsOverdue = Boolean(profile?.accounts?.overdue)
   const confirmationStatementOverdue = Boolean(profile?.confirmation_statement?.overdue)
+  const petition = status === 'active' ? await latestPetition(number) : null
   const now = new Date()
   const credential: CompanyVerificationCredential = {
     '@context': ['https://www.w3.org/ns/credentials/v2'],
@@ -234,6 +238,7 @@ export async function issueCompanyVerification(raw: string, link: (path: string)
       insolvencyHistory: Boolean(profile?.has_insolvency_history),
       goodStanding: status === 'active' && !accountsOverdue && !confirmationStatementOverdue,
       checkedByHobwell: false,
+      gazettePetition: petition ? { published: petition.published, url: petition.url } : null,
       readAt: now.toISOString(),
       source: CH_URL(number),
     },

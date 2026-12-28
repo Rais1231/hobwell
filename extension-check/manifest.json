@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Hobwell Contractor Check",
+  "short_name": "Hobwell Check",
+  "version": "1.0.0",
+  "description": "Check a contractor's Companies House standing and Hobwell ID and insurance checks from any website or directory page.",
+  "homepage_url": "https://hobwell.co.uk/contractor-check-extension",
+  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "host_permissions": ["https://hobwell.co.uk/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Check this contractor with Hobwell" },
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+}

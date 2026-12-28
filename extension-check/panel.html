@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobwell Contractor Check</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="brand">hobwell<span>.</span></div>
+    <p class="sub">Contractor Check</p>
+  </header>
+  <main>
+    <section class="page" aria-live="polite">
+      <p id="page-host" class="muted">Click the Hobwell icon on a contractor’s website or directory page.</p>
+      <button id="check" type="button">Check this page</button>
+    </section>
+    <form id="manual" class="manual">
+      <label for="manual-input">Or check a company number or name</label>
+      <div class="row"><input id="manual-input" autocomplete="off" placeholder="12345678 or Smith Building Ltd" maxlength="120"><button type="submit">Check</button></div>
+    </form>
+    <p id="status" class="muted" role="status" aria-live="polite"></p>
+    <ul id="results" class="results"></ul>
+    <section class="auto">
+      <label class="toggle"><input id="auto" type="checkbox"> Check pages automatically</label>
+      <p class="muted small">Off by default. Turning it on asks Chrome to let this extension read the pages you open, so each contractor page is checked as you browse. You can turn it off at any time.</p>
+    </section>
+  </main>
+  <footer class="muted small">Facts from the Companies House register and The Gazette, and Hobwell’s own ID and insurance checks. Not a recommendation of any business. <a href="https://hobwell.co.uk/privacy#extension" target="_blank" rel="noopener">Privacy</a></footer>
+  <script src="reader.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -42,6 +42,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/no-lead-fees', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/subcontractors', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/quote-links-extension', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/contractor-check-extension', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/checkatrade-alternative', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/bark-alternative', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/mybuilder-alternative', priority: 0.6, changeFrequency: 'monthly' },
