@@ -298,6 +298,28 @@
             })();
           </script>
         </section>
+        <section id="referrals-admin" aria-labelledby="referrals-admin-title" class="mt-10">
+          <h2 id="referrals-admin-title" class="text-lg font-normal tracking-tight">Who links to their check</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Companies whose Hobwell check page other websites sent people to in the last 30 days, such as their own site, a quote link or a directory listing. Those not on Hobwell come first: they’re quoting now and want to look checked, so they’re the best ones to invite. Only the referring site’s name is kept.</p>
+          <ul id="referrals-list" class="mt-4 flex flex-col gap-2"><li class="text-sm text-[#4E5B4C]">Loading…</li></ul>
+          <script>
+            (() => {
+              const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+              const box = document.getElementById('referrals-list');
+              fetch('/api/admin/referrals', { credentials: 'same-origin', cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(data => {
+                  if (!data) { box.innerHTML = '<li class="text-sm text-[#4E5B4C]">Couldn’t load the referrals.</li>'; return; }
+                  if (!data.companies.length) { box.innerHTML = '<li class="text-sm text-[#4E5B4C]">No other websites have sent anyone to a check page yet.</li>'; return; }
+                  box.innerHTML = data.companies.map(c => `<li class="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3 text-sm">
+                    <span><a href="/check/${encodeURIComponent(c.companyNumber)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(c.companyNumber)}</a> <span class="text-[#4E5B4C]">· ${c.visits} visit${c.visits === 1 ? '' : 's'} from ${c.sites.map(s => esc(s.host)).join(', ')}</span></span>
+                    <span class="rounded-full px-2.5 py-1 text-xs ${c.onHobwell ? 'bg-[#F0F3E9] text-[#244B3D]' : 'bg-[#FBEFD9] text-[#6B4A12]'}">${c.onHobwell ? 'On Hobwell' : 'Not on Hobwell yet'}</span>
+                  </li>`).join('');
+                })
+                .catch(() => { box.innerHTML = '<li class="text-sm text-[#4E5B4C]">Couldn’t load the referrals.</li>'; });
+            })();
+          </script>
+        </section>
         <section id="partners-admin" aria-labelledby="partners-admin-title" class="mt-10">
           <h2 id="partners-admin-title" class="text-lg font-normal tracking-tight">Agent partners</h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Estate and letting agents with a free check page in their name to send clients to. Add one, send them the link, and tell them each month what their clients did with it. The public pitch is <a href="/partners" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">/partners</a>.</p>
