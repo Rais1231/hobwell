@@ -95,7 +95,12 @@ export type AgreementDoc = {
   materialsIncluded: boolean
   includesVat: boolean
   address?: string
+  stages?: { label: string; pence: number }[] | null
 }
+
+const stageList = (stages: { label: string; pence: number }[], e: (s: string) => string) =>
+  `<span class="mt-2 flex flex-col gap-1 rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">${stages.map((s, i) => `<span class="flex justify-between gap-4"><span>${i + 1}. ${e(s.label)}</span><span>${gbp(s.pence)}</span></span>`).join('')}</span>`
+const STAGE_RULE = 'Each stage is paid once the business says it’s ready to be paid and the customer agrees the work for it is done.'
 
 const gbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const longDate = (iso: string | null) => (iso ? new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : null)
@@ -110,7 +115,12 @@ export function agreementDocHtml(d: AgreementDoc) {
   const clauses = [
     ['The work', `${e(d.businessName)} will carry out the following work for ${e(d.customerName)}${d.address ? ` at ${e(d.address)}` : ''}:<span class="mt-2 block whitespace-pre-line rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">${e(d.scope)}</span>`],
     ['Price', `The total price is <strong class="font-medium">${gbp(d.pricePence)}</strong> ${d.includesVat ? 'including any VAT' : 'plus VAT'}, and ${d.materialsIncluded ? 'includes all materials' : 'does not include materials, which the customer will pay for separately'}. Nothing else will be charged unless agreed under “Changes” below.`],
-    ['Payment', `${d.depositPence ? `A deposit of ${gbp(d.depositPence)} is due before work starts. ` : ''}${d.paymentTerms ? e(d.paymentTerms) : `The ${d.depositPence ? 'balance' : 'price'} is due when the work is finished.`}`],
+    [
+      'Payment',
+      d.stages?.length
+        ? `The price is paid in ${d.stages.length} stages. ${STAGE_RULE}${stageList(d.stages, e)}${d.paymentTerms ? `<span class="mt-2 block">${e(d.paymentTerms)}</span>` : ''}`
+        : `${d.depositPence ? `A deposit of ${gbp(d.depositPence)} is due before work starts. ` : ''}${d.paymentTerms ? e(d.paymentTerms) : `The ${d.depositPence ? 'balance' : 'price'} is due when the work is finished.`}`,
+    ],
     ['Dates', d.startOn || d.finishBy ? [d.startOn ? `Work starts on ${longDate(d.startOn)}.` : '', d.finishBy ? `It will be finished by ${longDate(d.finishBy)}, unless something outside the business’s control gets in the way, in which case they’ll say so promptly.` : ''].filter(Boolean).join(' ') : 'Start and finish dates will be agreed in writing.'],
     ['Changes', 'Any change to the work or the price is agreed in writing (a message or email is fine) before it’s done.'],
     ['Standard of work', 'The work will be done with reasonable care and skill, using materials of satisfactory quality, as the Consumer Rights Act 2015 requires. The site will be kept safe and left tidy, and waste from the job taken away.'],
@@ -153,6 +163,15 @@ export function builderContractBody() {
               <label class="flex items-center gap-2 text-sm text-[#4E5B4C]"><input id="ag-vat" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Price includes any VAT</label>
               <label class="flex items-center gap-2 text-sm text-[#4E5B4C]"><input id="ag-materials" type="checkbox" checked class="h-4 w-4 accent-[#244B3D]">Price includes materials</label>
             </div>
+            <fieldset class="flex flex-col gap-3 rounded-xl border border-[#DDE2D5] p-4">
+              <legend class="sr-only">Payment stages</legend>
+              <label class="flex items-start gap-2 text-sm text-[#263E34]"><input id="ag-staged" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#244B3D]"><span>Pay in stages<span class="block text-xs leading-relaxed text-[#4E5B4C]">Split the price into 2 to 5 payments, each paid once that part of the work is done. Once you’ve both confirmed, you each tick them off here.</span></span></label>
+              <div id="ag-stages" hidden class="flex flex-col gap-2"></div>
+              <div id="ag-stages-foot" hidden class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" id="ag-stage-add" class="${quiet}">${icon('plus', 16)}Add a stage</button>
+                <p id="ag-stages-sum" class="text-sm text-[#4E5B4C]"></p>
+              </div>
+            </fieldset>
             <div><label for="ag-terms" class="text-sm text-[#4E5B4C]">Payment terms (optional)</label><textarea id="ag-terms" rows="2" maxlength="600" placeholder="Half when the old bathroom is removed, the rest when it’s finished." class="${field} leading-relaxed"></textarea></div>
             <div class="grid gap-4 sm:grid-cols-3">
               ${text('ag-start', 'Start date', { type: 'date' })}
@@ -208,7 +227,33 @@ const AGREEMENT_SCRIPT = `
     const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const longDate = iso => iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : null;
     const pence = id => { const n = Number($(id).value); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0; };
+    const amount = input => { const n = Number(input.value); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0; };
+    // Payment stages: rows of name + amount, starting with a typical three.
+    const FIRST = ['Deposit, to book the job', 'Halfway', 'When it’s finished'];
+    const stageRow = label => {
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-[minmax(0,1fr)_7rem_auto] items-end gap-2';
+      row.innerHTML = '<label class="text-xs text-[#4E5B4C]">Stage<input data-stage-label maxlength="60" class="${field}"></label><label class="text-xs text-[#4E5B4C]">£<input data-stage-amount type="number" inputmode="decimal" min="0" step="0.01" class="${field}"></label><button type="button" data-stage-remove class="mb-1 rounded-full p-2 text-[#4E5B4C] hover:bg-[#F0F3E9]" aria-label="Remove this stage">×</button>';
+      row.querySelector('[data-stage-label]').value = label;
+      return row;
+    };
+    const stageRows = () => [...$('ag-stages').children];
+    const staged = () => $('ag-staged').checked;
+    $('ag-staged').addEventListener('change', () => {
+      const on = staged();
+      $('ag-stages').hidden = $('ag-stages-foot').hidden = !on;
+      $('ag-deposit').disabled = on;
+      if (on && !stageRows().length) FIRST.forEach(l => $('ag-stages').append(stageRow(l)));
+    });
+    $('ag-stage-add').addEventListener('click', () => { if (stageRows().length < 5) $('ag-stages').append(stageRow('')); render(); });
+    $('ag-stages').addEventListener('click', event => {
+      if (!event.target.closest('[data-stage-remove]') || stageRows().length <= 2) return;
+      event.target.closest('.grid').remove();
+      render();
+    });
+    const stagesData = () => staged() ? stageRows().map(r => ({ label: r.querySelector('[data-stage-label]').value.trim(), pence: amount(r.querySelector('[data-stage-amount]')) })) : null;
     const data = () => ({
+      stages: stagesData(),
       customerName: $('ag-customer').value.trim(), businessName: $('ag-business').value.trim(), scope: $('ag-scope').value.trim(),
       address: $('ag-address').value.trim(), pricePence: pence('ag-price'), depositPence: pence('ag-deposit'), paymentTerms: $('ag-terms').value.trim(),
       startOn: $('ag-start').value || null, finishBy: $('ag-finish').value || null, guaranteeMonths: Number($('ag-guarantee').value),
@@ -219,7 +264,9 @@ const AGREEMENT_SCRIPT = `
       return [
         ['The work', esc(b) + ' will carry out the following work for ' + esc(c) + (d.address ? ' at ' + esc(d.address) : '') + ':<span class="mt-2 block whitespace-pre-line rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">' + esc(d.scope || 'Describe the work on the left.') + '</span>'],
         ['Price', 'The total price is <strong class="font-medium">' + gbp(d.pricePence) + '</strong> ' + (d.includesVat ? 'including any VAT' : 'plus VAT') + ', and ' + (d.materialsIncluded ? 'includes all materials' : 'does not include materials, which the customer will pay for separately') + '. Nothing else will be charged unless agreed under “Changes” below.'],
-        ['Payment', (d.depositPence ? 'A deposit of ' + gbp(d.depositPence) + ' is due before work starts. ' : '') + (d.paymentTerms ? esc(d.paymentTerms) : 'The ' + (d.depositPence ? 'balance' : 'price') + ' is due when the work is finished.')],
+        ['Payment', d.stages
+          ? 'The price is paid in ' + d.stages.length + ' stages. ${STAGE_RULE}<span class="mt-2 flex flex-col gap-1 rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">' + d.stages.map((s, i) => '<span class="flex justify-between gap-4"><span>' + (i + 1) + '. ' + esc(s.label || 'Stage ' + (i + 1)) + '</span><span>' + gbp(s.pence) + '</span></span>').join('') + '</span>' + (d.paymentTerms ? '<span class="mt-2 block">' + esc(d.paymentTerms) + '</span>' : '')
+          : (d.depositPence ? 'A deposit of ' + gbp(d.depositPence) + ' is due before work starts. ' : '') + (d.paymentTerms ? esc(d.paymentTerms) : 'The ' + (d.depositPence ? 'balance' : 'price') + ' is due when the work is finished.')],
         ['Dates', d.startOn || d.finishBy ? [d.startOn ? 'Work starts on ' + longDate(d.startOn) + '.' : '', d.finishBy ? 'It will be finished by ' + longDate(d.finishBy) + ', unless something outside the business’s control gets in the way, in which case they’ll say so promptly.' : ''].filter(Boolean).join(' ') : 'Start and finish dates will be agreed in writing.'],
         ['Changes', 'Any change to the work or the price is agreed in writing (a message or email is fine) before it’s done.'],
         ['Standard of work', 'The work will be done with reasonable care and skill, using materials of satisfactory quality, as the Consumer Rights Act 2015 requires. The site will be kept safe and left tidy, and waste from the job taken away.'],
@@ -231,7 +278,13 @@ const AGREEMENT_SCRIPT = `
     // Terms that can't both be true. Printing and copying wait until they're fixed, as logging does.
     function problems(d) {
       const list = [];
-      if (d.pricePence && d.depositPence > d.pricePence) list.push('The deposit (' + gbp(d.depositPence) + ') is more than the total price (' + gbp(d.pricePence) + ').');
+      if (!d.stages && d.pricePence && d.depositPence > d.pricePence) list.push('The deposit (' + gbp(d.depositPence) + ') is more than the total price (' + gbp(d.pricePence) + ').');
+      if (d.stages) {
+        const sum = d.stages.reduce((n, s) => n + s.pence, 0);
+        if (d.stages.some(s => s.label.length < 2)) list.push('Give every stage a name.');
+        if (d.stages.some(s => !s.pence)) list.push('Give every stage an amount.');
+        else if (d.pricePence && sum !== d.pricePence) list.push('The stages add up to ' + gbp(sum) + ', but the price is ' + gbp(d.pricePence) + '.');
+      }
       if (d.startOn && d.finishBy && d.finishBy < d.startOn) list.push('The finish date is before the start date.');
       return list;
     }
@@ -240,6 +293,11 @@ const AGREEMENT_SCRIPT = `
       const doc = document.getElementById('agreement-doc');
       doc.querySelector('p.text-sm').textContent = 'Between ' + (d.customerName || 'the customer') + ' (customer) and ' + (d.businessName || 'the business') + ' (business)';
       doc.querySelector('ol').innerHTML = clauses(d).map(([t, x], i) => '<li><h3 class="text-sm uppercase tracking-widest text-[#4E5B4C]">' + (i + 1) + '. ' + t + '</h3><p class="mt-1">' + x + '</p></li>').join('');
+      if (d.stages) {
+        const left = d.pricePence - d.stages.reduce((n, s) => n + s.pence, 0);
+        $('ag-stages-sum').textContent = !d.pricePence ? 'Enter the total price first.' : left === 0 ? 'Adds up to the price.' : left > 0 ? gbp(left) + ' still to split' : gbp(-left) + ' more than the price';
+        $('ag-stage-add').disabled = d.stages.length >= 5;
+      }
       const issues = problems(d);
       const box = $('ag-problems');
       box.hidden = !issues.length;
@@ -256,7 +314,7 @@ const AGREEMENT_SCRIPT = `
       $('ag-copy').lastChild.textContent = 'Copied';
       setTimeout(() => { $('ag-copy').lastChild.textContent = 'Copy text'; }, 1500);
     });
-    const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', 'bad-names': 'Add both the customer’s name and the business name.', 'bad-scope': 'Describe the work in a sentence or more.', 'bad-price': 'Enter the total price.', 'bad-deposit': 'The deposit can’t be more than the price.', 'bad-dates': 'The finish date is before the start date.', 'bad-email': 'Enter a valid email address.', 'rate-limited': 'Too many requests just now. Please try again later.' };
+    const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', 'bad-names': 'Add both the customer’s name and the business name.', 'bad-scope': 'Describe the work in a sentence or more.', 'bad-price': 'Enter the total price.', 'bad-deposit': 'The deposit can’t be more than the price.', 'bad-stages': 'Use 2 to 5 stages, each with a name and at least £1, adding up to the price.', 'bad-dates': 'The finish date is before the start date.', 'bad-email': 'Enter a valid email address.', 'rate-limited': 'Too many requests just now. Please try again later.' };
     $('ag-log').addEventListener('click', async () => {
       const d = data();
       const status = $('ag-status');
@@ -264,14 +322,15 @@ const AGREEMENT_SCRIPT = `
       if (!d.customerName || !d.businessName) { status.textContent = ERRORS['bad-names']; return; }
       if (d.scope.length < 10) { status.textContent = ERRORS['bad-scope']; return; }
       if (!d.pricePence) { status.textContent = ERRORS['bad-price']; return; }
-      if (d.depositPence > d.pricePence) { status.textContent = ERRORS['bad-deposit']; return; }
+      if (!d.stages && d.depositPence > d.pricePence) { status.textContent = ERRORS['bad-deposit']; return; }
+      if (d.stages && problems(d).length) { status.textContent = problems(d).join(' '); return; }
       if (d.startOn && d.finishBy && d.finishBy < d.startOn) { status.textContent = ERRORS['bad-dates']; return; }
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { status.textContent = ERRORS['bad-email']; return; }
       $('ag-log').disabled = true;
       status.textContent = 'Saving…';
       try {
-        const { address, ...record } = d;
-        const res = await fetch('/api/agreements', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...record, price: d.pricePence / 100, deposit: d.depositPence / 100, role: document.querySelector('input[name=ag-role]:checked').value, email }) });
+        const { address, stages, ...record } = d;
+        const res = await fetch('/api/agreements', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...record, price: d.pricePence / 100, deposit: stages ? 0 : d.depositPence / 100, stages: stages ? stages.map(s => ({ label: s.label, amount: s.pence / 100 })) : undefined, role: document.querySelector('input[name=ag-role]:checked').value, email }) });
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(ERRORS[body.error] || 'That didn’t work. Please try again.');
         const url = location.origin + body.path;
@@ -302,11 +361,38 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
   const askBox = !confirmBox && open.length
     ? `<section class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:p-6"><h2 class="text-lg font-normal tracking-tight">Are you the ${open.length === 1 ? open[0] : 'customer or the business'}?</h2><p class="text-[15px] leading-relaxed text-[#263E34]">Read the agreement below, then confirm it from your own inbox.</p><form id="rec-ask" class="flex flex-col gap-3 sm:flex-row sm:items-end" novalidate>${open.length > 1 ? `<div><label for="rec-role" class="text-sm text-[#4E5B4C]">I’m the</label><select id="rec-role" class="${field}"><option value="customer">customer</option><option value="business">business</option></select></div>` : `<input type="hidden" id="rec-role" value="${open[0]}">`}<div class="flex-1"><label for="rec-email" class="text-sm text-[#4E5B4C]">Your email</label><input id="rec-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a link to confirm</button></form><p id="rec-ask-status" role="status" class="text-sm text-[#4E5B4C]"></p></section>`
     : ''
+  // Payment stages: where the job is, and (with a fresh link from their own inbox) that side's ticks.
+  const stages = a.stages ?? []
+  const actRole = both && confirmRole && a[confirmRole].confirmedAt ? confirmRole : null
+  const paidPence = stages.reduce((n, s, i) => n + (a.stageMarks[i]?.paidAt ? s.pence : 0), 0)
+  const stageRow = (s: { label: string; pence: number }, i: number) => {
+    const m = a.stageMarks[i] ?? {}
+    const tick = (on: string | undefined, yes: string, no: string) =>
+      on ? `<span class="inline-flex items-center gap-1.5 text-[#244B3D]">${icon('circle-check', 16)}${yes} ${when(on)}</span>` : `<span class="inline-flex items-center gap-1.5 text-[#4E5B4C]">${icon('circle-dashed', 16)}${no}</span>`
+    const action =
+      actRole === 'business' && !m.readyAt
+        ? `<button type="button" data-stage="${i}" class="${quiet}">${icon('check', 16)}Mark ready to be paid</button>`
+        : actRole === 'customer' && !m.paidAt
+          ? `<button type="button" data-stage="${i}" class="${quiet}">${icon('check', 16)}Mark as paid</button>`
+          : ''
+    return `<li class="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex flex-col gap-1"><span class="text-[15px] text-[#263E34]">${i + 1}. ${escapeHtml(s.label)} <span class="text-[#4E5B4C]">· ${gbp(s.pence)}</span></span><span class="flex flex-wrap gap-x-5 gap-y-1 text-sm">${tick(m.readyAt, 'Ready to be paid', 'Not ready yet')}${tick(m.paidAt, 'Paid', 'Not paid yet')}</span></div>
+              ${action}
+            </li>`
+  }
+  const stagesBox = stages.length
+    ? `<section aria-labelledby="stages-title" class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><h2 id="stages-title" class="text-lg font-normal tracking-tight">Payment stages</h2><p class="text-sm text-[#4E5B4C]">${gbp(paidPence)} of ${gbp(a.pricePence)} paid</p></div>
+            <p class="text-sm leading-relaxed text-[#4E5B4C]">${both ? 'The business marks each stage ready to be paid, and the customer marks it paid. Ticks can’t be undone, and the other side gets an email each time.' : 'Once both sides have confirmed, you each tick off the stages here.'}</p>
+            <ul class="divide-y divide-[#EEF0E9]">${stages.map(stageRow).join('')}</ul>
+            ${actRole ? `<p id="stage-status" role="status" class="text-sm text-[#4E5B4C]"></p>` : both ? `<form id="stage-ask" class="mt-2 flex flex-col gap-3 border-t border-[#EEF0E9] pt-4 sm:flex-row sm:items-end" novalidate><div><label for="stage-role" class="text-sm text-[#4E5B4C]">Update a stage: I’m the</label><select id="stage-role" class="${field}"><option value="customer">customer</option><option value="business">business</option></select></div><div class="flex-1"><label for="stage-email" class="text-sm text-[#4E5B4C]">The email you confirmed with</label><input id="stage-email" type="email" maxlength="254" autocomplete="email" class="${field}"></div><button type="submit" class="${button}">Email me a link</button></form><p id="stage-ask-status" role="status" class="text-sm text-[#4E5B4C]"></p>` : ''}
+          </section>`
+    : ''
   return `
         ${PRINT_STYLE}
         ${header('Logged on Hobwell', both ? 'Agreed by both sides' : 'Home work agreement', `Logged on ${when(a.createdAt)}. The terms below can’t be changed. Only people with this link can see it.`)}
         <ul class="grid gap-3 sm:grid-cols-2">${side('customer')}${side('business')}</ul>
-        ${confirmBox}${askBox}
+        ${confirmBox}${askBox}${stagesBox}
         ${agreementDocHtml(a)}
         <div class="flex flex-wrap gap-2"><button type="button" onclick="print()" class="${quiet}">${icon('printer', 16)}Print or save as PDF</button></div>
         <script>
@@ -320,6 +406,26 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
               const res = await fetch('/api/agreements/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: confirm.dataset.token }) }).catch(() => null);
               if (res && res.ok) { location.replace('/a/' + id); return; }
               status.textContent = 'This link has expired or was already used. Ask for a new one below.';
+            });
+            const token = ${JSON.stringify(actRole ? token : '')};
+            document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', async () => {
+              const status = document.getElementById('stage-status');
+              document.querySelectorAll('[data-stage]').forEach(x => (x.disabled = true));
+              status.textContent = 'Saving…';
+              const res = await fetch('/api/agreements/stage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, stage: Number(b.dataset.stage) }) }).catch(() => null);
+              if (res && res.ok) { location.reload(); return; }
+              const body = res ? await res.json().catch(() => ({})) : {};
+              status.textContent = body.error === 'expired' ? 'This link has expired. Ask for a new one from the agreement page.' : body.error === 'already-marked' ? 'That stage is already ticked.' : 'That didn’t work. Please try again.';
+              document.querySelectorAll('[data-stage]').forEach(x => (x.disabled = false));
+            }));
+            const stageAsk = document.getElementById('stage-ask');
+            stageAsk?.addEventListener('submit', async event => {
+              event.preventDefault();
+              const status = document.getElementById('stage-ask-status');
+              const email = document.getElementById('stage-email').value.trim();
+              if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { status.textContent = 'Enter a valid email address.'; return; }
+              const res = await fetch('/api/agreements/stage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, role: document.getElementById('stage-role').value, email }) }).catch(() => null);
+              status.textContent = res && res.ok ? 'If that’s the email this side confirmed with, a link is on its way.' : res && res.status === 429 ? 'Too many requests just now. Please try again later.' : 'That didn’t work. Please try again.';
             });
             const ask = document.getElementById('rec-ask');
             ask?.addEventListener('submit', async event => {

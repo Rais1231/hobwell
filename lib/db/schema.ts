@@ -544,6 +544,10 @@ export const workAgreement = pgTable('work_agreement', {
   businessToken: text('business_token').unique(),
   businessTokenSentAt: timestamp('business_token_sent_at', { withTimezone: true }),
   businessConfirmedAt: timestamp('business_confirmed_at', { withTimezone: true }),
+  // Optional payment stages, fixed with the rest of the terms (they add up to the price), and each stage's two
+  // ticks: the business marks it ready to be paid, the customer marks it paid. Ticks are only ever added.
+  stages: jsonb('stages').$type<{ label: string; pence: number }[]>(),
+  stageMarks: jsonb('stage_marks').$type<{ readyAt?: string; paidAt?: string }[]>().notNull().default([]),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
