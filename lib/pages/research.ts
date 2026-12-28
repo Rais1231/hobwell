@@ -34,12 +34,12 @@ async function researchPage(meta: { slug: string; title: string; description: st
   )
 }
 
-function useThisData(slug: string, csv: string | null) {
+function useThisData(slug: string, csv: string | null, json: string | null = null) {
   return `
         <aside aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="use-title" class="text-base font-normal tracking-tight">Use this data</h2>
           <p class="max-w-3xl text-[15px] leading-relaxed text-[#4E5B4C]">Free to quote and republish. Please credit <span class="text-[#263E34]">“Hobwell analysis of Companies House data”</span> with a link to this page. For a local breakdown or a comment, email <a href="mailto:hello@hobwell.co.uk?subject=${encodeURIComponent(`Press: research ${slug}`)}" class="${link}">hello@hobwell.co.uk</a>.</p>
-          ${csv ? `<a href="${csv}" class="${quiet}" download>${icon('download', 16)}Download the figures (CSV)</a>` : ''}
+          ${csv || json ? `<div class="flex flex-wrap gap-x-5 gap-y-2">${csv ? `<a href="${csv}" class="${quiet}" download>${icon('download', 16)}Download the figures (CSV)</a>` : ''}${json ? `<a href="${json}" class="${quiet}">${icon('braces', 16)}The same figures as JSON</a>` : ''}</div>` : ''}
         </aside>`
 }
 
@@ -136,7 +136,7 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
           <p>Thinking of hiring one? <a href="/check" class="${link}">Check any company free</a>, or <a href="/tools/company-watch" class="${link}">get an email if its status changes</a>.</p>
         </section>
 
-        ${useThisData('trade-closures', '/research/trade-closures.csv')}`
+        ${useThisData('trade-closures', '/research/trade-closures.csv', '/research/trade-closures.json')}`
 
   return researchPage(
     {
@@ -158,7 +158,7 @@ export async function closuresPage(r: ClosuresReport, origin: string) {
           license: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
           creator: { '@type': 'Organization', name: 'Hobwell', url: origin },
           isBasedOn: 'https://find-and-update.company-information.service.gov.uk/',
-          distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${origin}/research/trade-closures.csv` }],
+          distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${origin}/research/trade-closures.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${origin}/research/trade-closures.json` }],
         },
       ],
     },
@@ -173,6 +173,17 @@ export function closuresCsv(r: ClosuresReport) {
     ...r.towns.map(t => ['town', t.name, t.active, t.incorporated, t.dissolved, t.insolvent, closureRate(t)].join(',')),
     ...r.groups.map(g => ['trade', `"${g.label}"`, g.active, g.incorporated, g.dissolved, g.insolvent, closureRate(g)].join(',')),
     ['total', 'All towns', r.totals.active, r.totals.incorporated, r.totals.dissolved, r.totals.insolvent, closureRate(r.totals)].join(','),
+  ]
+  return lines.join('\n') + '\n'
+}
+
+export function survivalCsv(r: SurvivalReport) {
+  const share = (t: { formed: number; closedWithin2: number }) => (t.formed ? ((t.closedWithin2 / t.formed) * 100).toFixed(1) : '')
+  const lines = [
+    `# Hobwell analysis of Companies House data. Building-trade limited companies (SIC 41201-41202, 43110-43999) incorporated ${r.from} to ${r.to}, by registered office postcode district. "closed_within_2_years" = dissolved within 730 days of incorporation. Generated ${r.generatedAt.slice(0, 10)}.`,
+    'section,name,formed,closed_within_2_years,share_closed_within_2_years_pct,still_active,insolvency_now',
+    ...r.towns.map(t => ['town', `"${t.name}"`, t.formed, t.closedWithin2, share(t), t.stillActive, t.insolventNow].join(',')),
+    ['total', 'All towns', r.totals.formed, r.totals.closedWithin2, share(r.totals), r.totals.stillActive, r.totals.insolventNow].join(','),
   ]
   return lines.join('\n') + '\n'
 }
@@ -254,7 +265,7 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
           <p><span class="text-[#263E34]">Source:</span> the Companies House register, read through its official advanced search on ${escapeHtml(day(r.generatedAt))}. Sole traders and partnerships aren’t on the register.</p>
         </section>
 
-        ${useThisData('new-company-survival', null)}`
+        ${useThisData('new-company-survival', '/research/new-company-survival.csv', '/research/new-company-survival.json')}`
 
   return researchPage(
     {
@@ -276,6 +287,7 @@ export async function survivalPage(r: SurvivalReport, origin: string) {
           isAccessibleForFree: true,
           license: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
           creator: { '@type': 'Organization', name: 'Hobwell', url: origin },
+          distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${origin}/research/new-company-survival.csv` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${origin}/research/new-company-survival.json` }],
           isBasedOn: 'https://find-and-update.company-information.service.gov.uk/',
         },
       ],

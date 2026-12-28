@@ -482,6 +482,9 @@ export const companyAlert = pgTable(
     // Whether the company had a checked Hobwell record when last seen. Null until first seen, like the two above,
     // so only a real change from "not checked" to "checked" sends an email.
     lastHobwellChecked: boolean('last_hobwell_checked'),
+    // The newest Gazette winding-up petition seen (lib/gazette.ts). Null until first seen, so an old petition never
+    // arrives as news.
+    lastPetition: text('last_petition'),
     confirmToken: text('confirm_token').notNull().unique(),
     unsubscribeToken: text('unsubscribe_token').notNull().unique(),
     confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
@@ -864,4 +867,30 @@ export const tradeBank = pgTable('trade_bank', {
   checkedBy: text('checked_by'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+// Winding-up petitions published in The Gazette (the official public record), synced nightly by lib/gazette.ts.
+// A petition usually appears weeks before Companies House shows a company in trouble. Company notices only.
+export const gazetteNotice = pgTable(
+  'gazette_notice',
+  {
+    id: text('id').primaryKey(),
+    companyNumber: text('company_number').notNull(),
+    companyName: text('company_name').notNull(),
+    noticeCode: text('notice_code').notNull(),
+    category: text('category').notNull(),
+    publishedAt: timestamp('published_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  t => [index('gazette_notice_company_idx').on(t.companyNumber, t.publishedAt)],
+)
+
+// Homes sold per postcode district in the last 6 months, from HM Land Registry Price Paid Data (open data), for the
+// leaflet planner: new owners renovate. Street totals only; no owners, prices or house numbers are kept.
+export const districtSales = pgTable('district_sales', {
+  district: text('district').primaryKey(),
+  sold: integer('sold').notNull(),
+  streets: jsonb('streets').$type<{ street: string; town: string; count: number }[]>().notNull().default([]),
+  since: text('since').notNull(),
+  refreshedAt: timestamp('refreshed_at', { withTimezone: true }).notNull().defaultNow(),
 })

@@ -19,14 +19,16 @@ function tradingFor(iso: string | null) {
   return `${years} year${years === 1 ? '' : 's'}`
 }
 
-export function companyFaq(r: PublicReport) {
+type Petition = { published: string; url: string } | null
+
+export function companyFaq(r: PublicReport, petition: Petition = null) {
   const name = niceName(r.name)
   const today = new Date().toISOString().slice(0, 10)
   const out: { question: string; answer: string }[] = []
   out.push({
     question: `Is ${name} still trading?`,
     answer: r.trading
-      ? `Yes. Companies House lists ${name} (company ${r.number}) as ${r.status.toLowerCase()}, with no insolvency or strike-off action showing.`
+      ? `Companies House lists ${name} (company ${r.number}) as ${r.status.toLowerCase()}, with no insolvency or strike-off action showing.${petition ? ` But a petition to wind it up was published in The Gazette on ${day(petition.published)}, so check before paying anything.` : ''}`
       : `Companies House lists ${name} (company ${r.number}) as ${r.status.toLowerCase()}. Don’t pay a deposit before checking the latest entry on the register.`,
   })
   const age = tradingFor(r.sheet.incorporated)
@@ -49,9 +51,15 @@ export function companyFaq(r: PublicReport) {
 
 const esc = (value: string) => value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] as string)
 
-export function companyExtrasHtml(r: PublicReport, opts: { indexed: boolean; lookups: number }) {
+export function companyExtrasHtml(r: PublicReport, opts: { indexed: boolean; lookups: number; petition?: Petition }) {
   const name = esc(niceName(r.name))
   const parts: string[] = []
+  const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
+  // The Gazette's own words: a creditor's petition is a court application, not a closure, and is often settled.
+  if (opts.petition && r.active)
+    parts.push(`<section aria-label="Gazette notice" class="mt-6 rounded-2xl border border-[#E9A23B] bg-[#FFFFFF] p-5"><p class="text-[15px] font-medium text-[#7A2E22]">A petition to wind up ${name} was published in The Gazette on ${esc(day(opts.petition.published))}.</p><p class="mt-2 text-sm leading-relaxed text-[#4E5B4C]">A creditor has asked the court to close the company. Petitions are sometimes paid off or dismissed, but don’t pay a deposit until you’ve asked the company about it. <a href="${esc(opts.petition.url)}" rel="noopener" class="${link}">Read the notice</a></p></section>`)
+  if (r.trading)
+    parts.push(`<p class="mt-4 text-sm text-[#4E5B4C]">Paid a deposit, or about to? <a href="/tools/company-watch?number=${encodeURIComponent(r.number)}" class="${link}">Watch ${name}</a> and we’ll email you if its record changes, including any court petition to close it.</p>`)
   if (r.trading && opts.lookups >= MIN_SHOWN) {
     const claim = r.hobwellRecord
       ? ''
@@ -59,7 +67,7 @@ export function companyExtrasHtml(r: PublicReport, opts: { indexed: boolean; loo
     parts.push(`<section aria-label="How often this company is checked" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5"><p class="text-[15px] text-[#263E34]"><span class="font-medium">${opts.lookups} people</span> checked ${name} on Hobwell in the last 30 days.</p>${claim}</section>`)
   }
   if (opts.indexed) {
-    const items = companyFaq(r)
+    const items = companyFaq(r, opts.petition ?? null)
       .map(f => `<details class="border-t border-[#DDE2D5] py-3"><summary class="cursor-pointer text-[15px] text-[#263E34]">${esc(f.question)}</summary><p class="mt-2 text-sm leading-relaxed text-[#4E5B4C]">${esc(f.answer)}</p></details>`)
       .join('')
     parts.push(`<section aria-labelledby="company-faq-title" class="mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><h2 id="company-faq-title" class="text-lg font-normal tracking-tight">Questions about ${name}</h2><div class="mt-2">${items}</div></section>`)

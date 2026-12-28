@@ -32,10 +32,10 @@
     <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=ad7fd020">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <style>[hidden] { display: none !important; }</style>
-    <script src="/hobwell/vendor/lucide.min.js?v=8e3db6d4"></script>
+    <script src="/hobwell/vendor/lucide.min.js?v=aeeaaf39"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=2828a886"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js?v=c73fa47c"></script>
     <script src="/hobwell/site-nav.js?v=fef8e7f4" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -190,7 +190,7 @@
         </section>
         <section id="leaflets-admin" aria-labelledby="leaflets-admin-title" class="mt-10">
           <h2 id="leaflets-admin-title" class="text-lg font-normal tracking-tight">Leaflet areas</h2>
-          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Postcode districts with the most home-project planning approvals in the last 90 days: homeowners there are about to get quotes. Print the leaflet for an area and put it through every door (Royal Mail Door to Door or a local distributor). Unaddressed, so no one’s personal data is used. Scans show under “Leaflet scans, by area” below.</p>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Postcode districts with the most home-project planning approvals in the last 90 days: homeowners there are about to get quotes. Homes sold there in the last 6 months (HM Land Registry) show where new owners are; start a round on the streets with the most sales. Print the leaflet for an area and put it through every door (Royal Mail Door to Door or a local distributor). Unaddressed, so no one’s personal data is used. Scans show under “Leaflet scans, by area” below.</p>
           <ul id="leaflet-areas" class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><li class="text-sm text-[#4E5B4C]">Loading…</li></ul>
           <script>
             (() => {
@@ -201,7 +201,7 @@
                 .then(d => {
                   if (!d) { list.innerHTML = '<li class="text-sm text-[#4E5B4C]">Couldn’t load the areas.</li>'; return; }
                   if (!d.areas.length) { list.innerHTML = '<li class="text-sm text-[#4E5B4C]">No approvals in the last 90 days yet.</li>'; return; }
-                  list.innerHTML = d.areas.map(a => `<li class="flex items-center justify-between gap-3 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-3 text-sm"><span><span class="block text-[#263E34]">${esc(a.district)} · ${a.count} approval${a.count === 1 ? '' : 's'}</span><span class="block text-xs text-[#4E5B4C]">${a.kinds.map(k => `${esc(k.kind)} ${k.count}`).join(', ')}</span></span><a href="/leaflet/${encodeURIComponent(a.district.toLowerCase())}" target="_blank" rel="noopener" class="shrink-0 rounded-full border border-[#244B3D] px-3 py-1.5 text-[#244B3D] hover:bg-[#F0F3E9]">Print leaflet</a></li>`).join('');
+                  list.innerHTML = d.areas.map(a => `<li class="flex items-center justify-between gap-3 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-3 text-sm"><span><span class="block text-[#263E34]">${esc(a.district)} · ${a.count} approval${a.count === 1 ? '' : 's'}</span>${a.sold != null ? `<span class="block text-xs text-[#4E5B4C]">${a.sold} homes sold in 6 months${a.streets.length ? `: most on ${a.streets.map(s => `${esc(s.street)} (${s.count})`).join(', ')}` : ''}</span>` : ''}<span class="block text-xs text-[#4E5B4C]">${a.kinds.map(k => `${esc(k.kind)} ${k.count}`).join(', ')}</span></span><a href="/leaflet/${encodeURIComponent(a.district.toLowerCase())}" target="_blank" rel="noopener" class="shrink-0 rounded-full border border-[#244B3D] px-3 py-1.5 text-[#244B3D] hover:bg-[#F0F3E9]">Print leaflet</a></li>`).join('');
                 })
                 .catch(() => { list.innerHTML = '<li class="text-sm text-[#4E5B4C]">Couldn’t load the areas.</li>'; });
             })();
@@ -210,7 +210,7 @@
         <section id="channels-admin" aria-labelledby="channels-admin-title" class="mt-10">
           <h2 id="channels-admin-title" class="text-lg font-normal tracking-tight">This week at a glance</h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">Last 30 days. Quote checks on WhatsApp (+44 7561 453337) by what people sent, and the letter test: letters scanned and trades who asked for enquiries, by hook (A: jobs waiting, B: clean record, C: already on Hobwell, D: people are checking you, L: the original letters, site: from /join directly). Counts only.</p>
-          <div id="channels-glance" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+          <div id="channels-glance" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"></div>
           <div id="channels-usage" class="mt-4 grid gap-4 sm:grid-cols-3"><p class="text-sm text-[#4E5B4C]">Loading…</p></div>
           <script>
             (() => {
@@ -233,7 +233,8 @@
                     + tile('Letters scanned', Object.values(d.lettersByHook).reduce((n, v) => n + v, 0), 'All hooks')
                     + tile('Trades asking for enquiries', sum(d.enquiries), '30 days')
                     + tile('Leaflet scans', sum(d.leaflets), '30 days')
-                    + tile('Bank details checks', sum(d.bankChecks), '30 days');
+                    + tile('Bank details checks', sum(d.bankChecks), '30 days')
+                    + tile('Postcards to new trades', d.postcards ? `${d.postcards.scans} scans` : '–', d.postcards ? `${d.postcards.printed} printed, all time` : '');
                   const checkedCard = `<div class="rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-sm sm:col-span-3"><h3 class="text-[#263E34]">Most-checked companies not on Hobwell (30 days): send these hook D letters</h3>${d.mostChecked.length ? `<ul class="mt-2 grid gap-x-6 sm:grid-cols-2">${d.mostChecked.map(c => `<li class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] py-1.5"><a href="/check/${encodeURIComponent(c.number)}" target="_blank" rel="noopener" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(c.number)}</a><span class="tabular-nums text-[#4E5B4C]">${c.n} people · <span class="font-mono">/join?ref=D…&amp;co=${esc(c.number)}</span></span></li>`).join('')}</ul>` : '<p class="mt-2 text-[#4E5B4C]">None yet: a company shows here once 3 or more different people check it.</p>'}</div>`;
                   box.innerHTML = card('WhatsApp quote checks', d.whatsapp.map(r => [r.name, r.count]))
                     + card('Letters scanned, by hook', Object.entries(d.lettersByHook).filter(([, v]) => v > 0))

@@ -8,6 +8,33 @@ import { qrSvg } from '@/lib/pages/record'
 const day = (iso: string | null | undefined) => (iso ? new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null)
 const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' }
 
+// "For your sale": the same jobs, grouped under the topics a seller's property information form asks about, so the
+// seller or their conveyancer can copy each answer across with its certificate and a receipt anyone can check.
+// Grouped by the certificates attached, then by the trade; it never states that the work met Building Regulations.
+const TOPICS: { key: string; title: string; certs: string[]; trades: RegExp }[] = [
+  { key: 'electrical', title: 'Electrical work', certs: ['eic', 'meiwc', 'eicr'], trades: /electric/i },
+  { key: 'heating', title: 'Gas, heating and boilers', certs: ['gas-safety', 'benchmark', 'hetas'], trades: /heating|boiler|gas/i },
+  { key: 'windows', title: 'Windows and doors', certs: ['fensa'], trades: /window|door|glaz/i },
+  { key: 'building', title: 'Building work and alterations', certs: ['building-regs', 'building-control'], trades: /build|extension|loft|roof/i },
+  { key: 'renewables', title: 'Heat pumps, solar and air conditioning', certs: ['mcs', 'fgas'], trades: /solar|heat pump|air con|renewable/i },
+]
+
+type PackJob = Extract<Awaited<ReturnType<typeof homePack>>, { ok: true }>['jobs'][number]
+
+function forYourSale(jobs: PackJob[], origin: string) {
+  const topicFor = (j: PackJob) =>
+    TOPICS.find(t => j.certificates.some(c => c.type && t.certs.includes(c.type))) ?? TOPICS.find(t => t.trades.test(j.credential?.credentialSubject.trade ?? '')) ?? null
+  const groups = TOPICS.map(t => ({ t, jobs: jobs.filter(j => topicFor(j)?.key === t.key) })).filter(g => g.jobs.length)
+  const other = jobs.filter(j => !topicFor(j))
+  const line = (j: PackJob) => {
+    const s = j.credential?.credentialSubject
+    const certs = j.certificates.length ? j.certificates.map(c => `${escapeHtml(c.label)}${c.reference ? ` (ref. ${escapeHtml(c.reference)})` : ''}`).join('; ') : 'no certificate attached'
+    return `<li>${escapeHtml(s?.work ?? 'Signed-off job')}, by ${escapeHtml(s?.business.name ?? 'the business')}${s?.finishedOn ? `, finished ${day(s.finishedOn)}` : ''}. ${certs}. Receipt: ${escapeHtml(`${origin}/receipt/${j.id}`.replace(/^https?:[/][/]/, ''))}</li>`
+  }
+  const sections = [...groups.map(g => `<h3>${g.t.title}</h3><ul>${g.jobs.map(line).join('')}</ul>`), ...(other.length ? [`<h3>Other work</h3><ul>${other.map(line).join('')}</ul>`] : [])]
+  return `<section class="sale"><h2>For your sale</h2><p>When you sell, the property information form asks what work has been done and for its certificates and guarantees. Here is the work signed off through Hobwell, grouped the way the form asks, for you or your conveyancer to copy across. Attach the certificates themselves, and keep any you got outside Hobwell with this pack.</p>${sections.join('')}</section>`
+}
+
 export async function GET(req: Request) {
   const userId = await getUserId(req)
   if (!userId) return new Response(null, { status: 303, headers: { Location: '/sign-in?next=/home-pack', 'Cache-Control': 'no-store' } })
@@ -39,7 +66,7 @@ export async function GET(req: Request) {
         return `<article class="job"><div class="main"><h2>${escapeHtml(s?.work ?? 'Signed-off job')}</h2><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="sig">${j.verified ? 'Receipt signature valid' : 'Receipt signature could not be checked'} · ${escapeHtml(url.replace(/^https?:[/][/]/, ''))}</p></div><div class="qr" aria-hidden="true">${qr}</div></article>`
       }),
     )
-    body = `<p class="lede">${pack.jobs.length} job${pack.jobs.length === 1 ? '' : 's'} signed off through Hobwell, newest first. Each has a receipt signed by Hobwell: scan its code, or open the link, to check it hasn’t been changed. Prices and private notes are never included.</p>${cards.join('')}<p class="foot">For conveyancers and surveyors: each receipt is a W3C Verifiable Credential signed with Ed25519. The signed receipts are in <a href="/home-pack/receipts.json">receipts.json</a>; check them against Hobwell’s public keys at ${escapeHtml(origin.replace(/^https?:[/][/]/, ''))}/.well-known/hobwell-keys.json. Certificates the law requires (for example an Electrical Installation Certificate, a Gas Safe record or a Building Regulations completion certificate) should be kept with this pack.</p>`
+    body = `${forYourSale(pack.jobs, origin)}<p class="lede">${pack.jobs.length} job${pack.jobs.length === 1 ? '' : 's'} signed off through Hobwell, newest first. Each has a receipt signed by Hobwell: scan its code, or open the link, to check it hasn’t been changed. Prices and private notes are never included.</p>${cards.join('')}<p class="foot">For conveyancers and surveyors: each receipt is a W3C Verifiable Credential signed with Ed25519. The signed receipts are in <a href="/home-pack/receipts.json">receipts.json</a>; check them against Hobwell’s public keys at ${escapeHtml(origin.replace(/^https?:[/][/]/, ''))}/.well-known/hobwell-keys.json. Certificates the law requires (for example an Electrical Installation Certificate, a Gas Safe record or a Building Regulations completion certificate) should be kept with this pack.</p>`
   }
   const html = `<!doctype html>
 <html lang="en-GB">
@@ -63,6 +90,7 @@ export async function GET(req: Request) {
   .job { display: flex; gap: 14px; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; break-inside: avoid; }
   .job h2 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 17px; color: var(--deep); margin-bottom: 6px; }
   dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2px 10px; } dt { color: var(--muted); } dd { color: var(--ink); } dd a { color: var(--green); }
+  .sale { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 22px; break-inside: avoid; } .sale h2 { font-size: 18px; margin: 0 0 6px; } .sale h3 { font-size: 14px; margin: 14px 0 4px; } .sale p, .sale li { font-size: 13px; line-height: 1.55; color: var(--muted); } .sale ul { margin: 0; padding-left: 18px; }
   .sig { font-size: 12px; margin-top: 6px; } .qr svg { width: 24mm; height: 24mm; display: block; }
   .note { padding: 14px; border-radius: 12px; background: var(--wash); } .note h2 { font-family: 'Manrope', sans-serif; font-size: 17px; margin-bottom: 4px; } .note a { color: var(--green); }
   @page { size: A4; margin: 12mm; }
