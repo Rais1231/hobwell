@@ -19,7 +19,7 @@ export const SERVICES = [
   'Web development / AI / software',
 ] as const
 
-export type CredentialType = 'identity' | 'insurance' | 'gas_safe' | 'electrical' | 'f_gas' | 'oftec' | 'hetas' | 'waste_carrier' | 'accountancy_body'
+export type CredentialType = 'identity' | 'insurance' | 'gas_safe' | 'electrical' | 'f_gas' | 'oftec' | 'hetas' | 'waste_carrier' | 'trustmark' | 'mcs' | 'accountancy_body'
 
 export const CREDENTIALS: Record<
   CredentialType,
@@ -112,6 +112,37 @@ export const CREDENTIALS: Record<
     expires: true,
     register: 'https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers',
   },
+  // TrustMark and MCS: what government grant schemes (ECO4, the Great British Insulation Scheme, the Boiler Upgrade
+  // Scheme) and many council home-improvement schemes ask installers for. Recommended (RECOMMENDED below), never
+  // required for matching, and checked by the Hobwell team against the scheme's public register.
+  trustmark: {
+    label: 'TrustMark registration',
+    short: 'TrustMark',
+    help: 'The government-endorsed quality scheme. Grant schemes such as ECO4 and the Great British Insulation Scheme use TrustMark-registered businesses.',
+    referenceLabel: 'TrustMark licence number',
+    pattern: /^[A-Z0-9-]{4,12}$/,
+    expires: true,
+    register: 'https://www.trustmark.org.uk/find-a-tradesperson',
+    reviewChecklist: [
+      { key: 'listed', label: 'Listed on the TrustMark register with this licence number' },
+      { key: 'name', label: 'The business name matches this Hobwell business (and its company number, if it has one)' },
+      { key: 'current', label: 'Registration is current, with the trades it covers noted' },
+    ],
+  },
+  mcs: {
+    label: 'MCS certification',
+    short: 'MCS',
+    help: 'Certification for installing heat pumps, solar panels and batteries. The Boiler Upgrade Scheme and export payments need an MCS-certified installer.',
+    referenceLabel: 'MCS certification number',
+    pattern: /^[A-Z0-9 -]{4,20}$/,
+    expires: true,
+    register: 'https://mcscertified.com/find-an-installer/',
+    reviewChecklist: [
+      { key: 'listed', label: 'Listed in the MCS installer directory with this certification number' },
+      { key: 'name', label: 'The business name matches this Hobwell business (and its company number, if it has one)' },
+      { key: 'current', label: 'Certification is current for the technologies they install (heat pumps, solar, batteries)' },
+    ],
+  },
   // Recommended for accountants (RECOMMENDED below), not required: matching never depends on it, so briefs keep
   // reaching accountants who haven't added it. Checked by the Hobwell team against the body's public directory.
   accountancy_body: {
@@ -154,6 +185,10 @@ export const CREDENTIALS: Record<
  */
 const RECOMMENDED: Partial<Record<string, CredentialType[]>> = {
   'Accounting & tax': ['accountancy_body'],
+  // Grant-funded work (heat pumps, insulation, retrofit) asks for these; recommended, never required.
+  Heating: ['mcs', 'trustmark'],
+  'Air conditioning / HVAC': ['mcs'],
+  'Building & extensions': ['trustmark'],
 }
 export const recommendedFor = (service: string): CredentialType[] => RECOMMENDED[service] ?? []
 
