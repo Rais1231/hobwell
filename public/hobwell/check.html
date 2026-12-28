@@ -885,7 +885,7 @@
             // Counts towards indexing companies people actually check (lib/check/demand.ts). Nothing personal is sent.
             // The reply says how many different people checked it in the last 30 days. Shown from 3, as below that it
             // is mostly the visitor themselves.
-            fetch('/api/check/seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: r.number }), keepalive: true })
+            fetch('/api/check/seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: r.number, from: (() => { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch { return ''; } })() }), keepalive: true })
               .then(res => (res.status === 200 ? res.json() : null))
               .then(data => {
                 const checked = Number(data && data.checked);

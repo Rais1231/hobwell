@@ -166,6 +166,8 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
   return { text: formatReply(analysis, { pdf: facts, bank, extras }), button: replyButtonFor(analysis) }
 }
 
+const companyKey = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/\b(the|ltd|limited|llp|plc|co|company|uk)\b|[^a-z0-9]/g, '')
+
 /** The verdict as a WhatsApp message: short paragraphs, *bold* for the headline, one link per check. */
 export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null; bank?: InvoiceBank; extras?: Extra[] } = {}) {
   const out: string[] = []
@@ -174,6 +176,9 @@ export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null;
   if (looksEdited(evidence.pdf ?? null))
     warnings.push(`*Check the bank details by phone.* This PDF ${evidence.pdf?.madeWith ? `was made with ${evidence.pdf.madeWith}, then ` : ''}changed afterwards${evidence.pdf?.editedWith ? ` with ${evidence.pdf.editedWith}` : ''}. That can be innocent, but fake invoices are usually a real one with the bank details edited.`)
   for (const x of evidence.extras ?? []) warnings.push(x.serious ? `*Worth checking:* ${x.text}` : x.text)
+  const madeBy = evidence.pdf?.madeBy
+  if (madeBy && a.company && companyKey(madeBy) !== companyKey(a.company.name))
+    warnings.push(`*Worth checking:* the PDF’s own details say it was made by “${madeBy}”, not ${a.company.name}. That can be innocent, such as a template from another firm or an accountant’s software, but a fake invoice is often another business’s file with the details changed. Check the bank details by phone before paying.`)
   if (evidence.bank?.result === 'no-match') warnings.push('*Don’t pay yet:* the bank details don’t match the account Hobwell has checked for this business. Call them on a number you already trust and confirm.')
   const payee = evidence.bank ? payeeSentences(evidence.bank) : []
   for (const x of payee) if (x.serious) warnings.push(`*Don’t pay yet:* ${x.text}`)

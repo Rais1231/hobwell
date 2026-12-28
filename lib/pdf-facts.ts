@@ -11,7 +11,9 @@ import 'server-only'
 const INVOICING = /xero|quickbooks|intuit|sage|freeagent|tradify|servicem8|fergus|jobber|powered ?now|zoho|kashflow|quickfile|wave|invoice ?ninja|clearbooks|freshbooks/i
 const EDITORS = /ilovepdf|smallpdf|sejda|pdfescape|pdf-xchange|foxit (phantom|editor|pdf editor)|pdffiller|dochub|pdfelement|wondershare|nitro|soda pdf|pdf candy|adobe acrobat (pro|standard|dc)|acrobat pro/i
 
-export type PdfFacts = { madeWith: string | null; editedWith: string | null; savedAgain: boolean; modifiedAfter: boolean }
+// madeBy: a business name in the file's Author or Company field (Word and Excel fill these in from the account that
+// made the file), so a quote can be compared with the company it claims to be from.
+export type PdfFacts = { madeWith: string | null; editedWith: string | null; savedAgain: boolean; modifiedAfter: boolean; madeBy?: string | null }
 
 const pdfDate = (raw?: string) => {
   const m = /D:(\d{4})(\d{2})(\d{2})(\d{2})?(\d{2})?(\d{2})?/.exec(raw ?? '')
@@ -40,6 +42,7 @@ export async function pdfFacts(bytes: Uint8Array): Promise<PdfFacts | null> {
       editedWith: edited ? (EDITORS.exec(edited)?.[0] ?? edited) : null,
       savedAgain: eofs > (linearised ? 2 : 1),
       modifiedAfter: Boolean(created && modified && modified - created > 10 * 60_000),
+      madeBy: [info?.Company, info?.Author].map(v => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 120)).find(v => /\b(ltd|limited|llp|plc)\b\.?/i.test(v)) ?? null,
     }
   } catch {
     return null

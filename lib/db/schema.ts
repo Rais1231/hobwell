@@ -854,6 +854,16 @@ export const dailyCount = pgTable('daily_count', {
   count: integer('count').notNull().default(0),
 }, t => [uniqueIndex('daily_count_pkey').on(t.day, t.name)])
 
+// Which websites send people to a company's check page (lib/check/referrals.ts): only the referring site's name
+// (e.g. "wycombeproheating.co.uk"), never the page, the visitor or their IP. Search engines, social media and webmail
+// aren't recorded.
+export const checkReferral = pgTable('check_referral', {
+  day: date('day').notNull(),
+  companyNumber: text('company_number').notNull(),
+  host: text('host').notNull(),
+  visits: integer('visits').notNull().default(0),
+}, t => [uniqueIndex('check_referral_pkey').on(t.day, t.companyNumber, t.host)])
+
 // Bank details a business added so customers can check an invoice's account before paying (lib/bank-check.ts).
 // Never the full account number: a keyed fingerprint to compare against, plus the sort code, last 4 digits and the
 // name on the account so staff can check them against a bank letter or statement.
