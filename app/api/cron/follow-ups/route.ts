@@ -15,6 +15,7 @@ import { deleteOldMedia } from '@/lib/job-media'
 import { sendJobAlerts, sendStaffDemand } from '@/lib/recruitment'
 import { expandDirectRequests, retryUnmatched, sendDayBeforeTradeReminders, sendFollowUps, sendStartDayReminders } from '@/lib/matching'
 import { sendDueReminders, syncCredentialReminders } from '@/lib/reminders'
+import { sendBankInvites } from '@/lib/bank-nudges'
 import { sendSetupNudges } from '@/lib/setup-nudges'
 
 // Called daily by Vercel Cron, which sends "Authorization: Bearer <CRON_SECRET>". Refuses everything without the secret.
@@ -108,5 +109,10 @@ export async function GET(req: Request) {
     console.warn('[cron] setup nudges failed:', error instanceof Error ? error.message : error)
     return 0
   })
-  return Response.json({ ...result, startDays, dayBefore, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, planningDigests, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise, setupNudges }, { headers: { 'Cache-Control': 'no-store' } })
+  // Listed, checked businesses without bank details: a one-off invite to add them (lib/bank-nudges.ts).
+  const bankInvites = await sendBankInvites(link).catch(error => {
+    console.warn('[cron] bank invites failed:', error instanceof Error ? error.message : error)
+    return 0
+  })
+  return Response.json({ ...result, bankInvites, startDays, dayBefore, rematched, renewals, checkins, companies, staffDemand, jobAlerts, companyAlerts, dateReminders, searchReport, growthAdvice, newTrades, planningDigests, sitemapSubmitted, doorstepAlerts, doorstepDeleted, mediaDeleted, demandRemoved, directExpanded, googlePromise, setupNudges }, { headers: { 'Cache-Control': 'no-store' } })
 }
