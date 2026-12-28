@@ -4,6 +4,7 @@ import { MIN_PEOPLE, type RealPrices } from '@/lib/price-index'
 import { type QuoteCheck, type QuoteJob, resultQuery } from '@/lib/quote-check'
 import { QUOTE_INBOX, quoteInboxReady } from '@/lib/quote-inbox'
 import { checkJourney, nextStep } from '@/lib/pages/journey'
+import { QUOTE_WHATSAPP } from '@/lib/whatsapp-quote-check'
 
 // /quote-check: "Is this quote fair?" as its own page, with a result anyone can share. Built on the server, so the
 // form works without JavaScript and every result has a link and a share card. Never names the contractor.
@@ -36,7 +37,8 @@ function form(jobs: QuoteJob[], c: QuoteCheck | null, inboxReady: boolean) {
             <div><label for="qc-area" class="text-sm text-[#4E5B4C]">Your postcode district (optional)</label><input id="qc-area" name="area" type="text" maxlength="5" placeholder="HP13" autocomplete="off" value="${escapeHtml(c?.area ?? '')}" aria-describedby="qc-area-help" class="${field} uppercase"><p id="qc-area-help" class="mt-1.5 text-xs text-[#4E5B4C]">The first part only, like HP13. Shown on your card.</p></div>
             <div><label for="qc-company" class="text-sm text-[#4E5B4C]">Their company number (optional)</label><input id="qc-company" name="company" type="text" maxlength="10" placeholder="12345678" autocomplete="off" aria-describedby="qc-company-help" class="${field} uppercase"><p id="qc-company-help" class="mt-1.5 text-xs text-[#4E5B4C]">From the quote or invoice. We check its status on Companies House; your card shows the facts, never the name or number.</p></div>
           </div>
-        </form>${inboxReady ? inboxNote() : ''}`
+        </form>${inboxReady ? inboxNote() : ''}
+        <p class="rounded-2xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]">Got the quote on WhatsApp? Forward it, a photo of it or the PDF to Hobwell on WhatsApp at <a href="${QUOTE_WHATSAPP.link}" target="_blank" rel="noopener noreferrer" class="${link}">${QUOTE_WHATSAPP.display}</a>, or just send the company’s name. We’ll reply in a minute with the company check and how the price compares. We don’t keep the quote.</p>`
 }
 
 // Shown only once the quote inbox can receive mail (quoteInboxReady), so the address never bounces.
