@@ -1,7 +1,7 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
 import { and, asc, count, eq, inArray, isNotNull, sql } from 'drizzle-orm'
-import { getOfficersOrNull, getProfile, normaliseNumber, type CompanyProfile } from '@/lib/check/companies-house'
+import { getLiveProfile, getOfficersOrNull, getProfile, normaliseNumber, type CompanyProfile } from '@/lib/check/companies-house'
 import { niceName } from '@/lib/check/public-report'
 import { standingFrom } from '@/lib/check/standing'
 import { db } from '@/lib/db'
@@ -13,7 +13,7 @@ import { recordIdForCompany } from '@/lib/open-standard'
 import { latestPetition } from '@/lib/gazette'
 
 // Company status alerts (/tools/company-watch). Anyone can watch a UK company: a builder holding their deposit,
-// a supplier, a client. A daily check of the Companies House register emails them if it changes for the worse or
+// a supplier, a client. An hourly check of the live Companies House register (app/api/cron/company-alerts) emails them if it changes for the worse or
 // better: insolvency, a strike-off proposal, dissolution, overdue accounts, or recovering from any of these. Also
 // director appointments and resignations, and a move of registered office.
 //
@@ -106,7 +106,7 @@ export async function unsubscribeCompanyAlert(token: string) {
   return deleted ?? null
 }
 
-/** Daily: re-reads the register for watched companies and emails each watcher about any change. */
+/** Hourly (and in the daily run): re-reads the live register for watched companies and emails each watcher about any change. */
 export async function checkCompanyAlerts(link: (path: string) => string) {
   const due = await db
     .select({ number: companyAlert.number, oldest: sql<Date>`min(coalesce(${companyAlert.lastCheckedAt}, ${companyAlert.createdAt}))` })
@@ -119,7 +119,7 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
   let emailed = 0
   const changed: string[] = []
   for (const { number } of due) {
-    const profile = await getProfile(number).catch(() => null)
+    const profile = await getLiveProfile(number).catch(() => null)
     // Companies House unreachable or the company gone from the register: try again tomorrow, change nothing.
     if (!profile?.ok) continue
     checked++

@@ -1,7 +1,7 @@
 import 'server-only'
 import { generateText } from 'ai'
 import { quoteExtras, type Extra } from '@/lib/check/quote-extras'
-import { checkInvoiceBank, type InvoiceBank } from '@/lib/invoice-bank'
+import { checkInvoiceBank, payeeSentences, type InvoiceBank } from '@/lib/invoice-bank'
 import { looksEdited, pdfFacts, type PdfFacts } from '@/lib/pdf-facts'
 import { analyseQuote, pdfText, type QuoteAnalysis } from '@/lib/quote-inbox'
 import { countDaily } from '@/lib/daily-count'
@@ -149,7 +149,7 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
       }
   } else return null
   const analysis = await analyseQuote(text)
-  const bank = await checkInvoiceBank(text, analysis.company?.number ?? null).catch(() => ({ found: false, result: null }) as InvoiceBank)
+  const bank = await checkInvoiceBank(text, analysis.company?.number ?? null, analysis.company?.name ?? null).catch(() => ({ found: false, result: null }) as InvoiceBank)
   const extras = await quoteExtras(text, analysis.company?.name ?? null).catch(() => [] as Extra[])
   return { text: formatReply(analysis, { pdf: facts, bank, extras }), button: replyButtonFor(analysis) }
 }
@@ -163,11 +163,14 @@ export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null;
     warnings.push(`*Check the bank details by phone.* This PDF ${evidence.pdf?.madeWith ? `was made with ${evidence.pdf.madeWith}, then ` : ''}changed afterwards${evidence.pdf?.editedWith ? ` with ${evidence.pdf.editedWith}` : ''}. That can be innocent, but fake invoices are usually a real one with the bank details edited.`)
   for (const x of evidence.extras ?? []) warnings.push(x.serious ? `*Worth checking:* ${x.text}` : x.text)
   if (evidence.bank?.result === 'no-match') warnings.push('*Don’t pay yet:* the bank details don’t match the account Hobwell has checked for this business. Call them on a number you already trust and confirm.')
+  const payee = evidence.bank ? payeeSentences(evidence.bank) : []
+  for (const x of payee) if (x.serious) warnings.push(`*Don’t pay yet:* ${x.text}`)
   if (a.company) {
     const c = a.company
     out.push(`*${c.name}* (company ${c.number}): ${c.label}. ${c.summary}`)
     out.push(...warnings)
     if (evidence.bank?.result === 'match') out.push('The bank details match the account Hobwell has checked for this business.')
+    for (const x of payee) if (!x.serious) out.push(x.text)
     if (c.warnings.length) out.push(`Worth asking about: ${c.warnings.join('; ')}.`)
     if (c.onHobwell) out.push('Good news: this business is checked on Hobwell, including its ID, insurance and trade registrations.')
     else if (c.trading) out.push('Hobwell hasn’t checked their ID or insurance yet. You can ask them to get checked before you pay, free for them:')

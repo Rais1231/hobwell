@@ -1,5 +1,6 @@
 // Branded HTML emails with a plain-text twin. Table layout and inline styles, because many mail apps ignore <style> and flexbox.
 
+import { payeeSentences } from '@/lib/invoice-bank'
 import type { PlanningSummary } from '@/lib/planning'
 import type { QuoteAnalysis } from '@/lib/quote-inbox'
 
@@ -1336,6 +1337,7 @@ function evidenceBlocks(e: QuoteEvidence, companyNumber: string | null): Block[]
   if (e.bank.result === 'match') blocks.push({ type: 'p', text: 'The bank details in the quote match the account Hobwell has checked for this business.' })
   else if (e.bank.result === 'no-match') blocks.push({ type: 'note', text: 'The bank details in the quote don’t match the account Hobwell has checked for this business. Don’t pay yet: call them on a number you already trust (not one from this email) and confirm their details.' })
   else if (e.bank.found && e.bank.result === 'not-checked') blocks.push({ type: 'p', text: 'The quote includes bank details. This business hasn’t had its bank account checked on Hobwell, so confirm them by phone before paying.' })
+  for (const x of payeeSentences(e.bank)) blocks.push({ type: x.serious ? 'note' : 'p', text: x.text })
   return blocks
 }
 
