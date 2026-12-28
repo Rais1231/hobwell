@@ -55,6 +55,26 @@ async function photoText(bytes: Uint8Array, mime: string) {
 
 const BARE_NUMBER = /^\s*((?:SC|NI|OC|SO|NC)?\d{6,8})\s*$/i
 const BARE_NAME = /^\s*([A-Za-z0-9&'’.\- ]{2,60}\s(?:ltd|limited))\.?\s*$/i
+// In a short message ("check 00628253", "is SC123456 ok?"): 8 digits or a prefixed number anywhere, but 6-7 digits
+// only right after "company"/"reg", so part of a phone number (01494 555123) is never taken for one.
+const NUMBER_IN_SHORT = /(?:\b(?:company|co|reg(?:istration)?|crn)\.?\s*(?:no\.?|number|num\.?)?\s*[:#]?\s*((?:SC|NI|OC|SO|NC)?\d{6,8})\b|(?<!\d[\s-]?)\b((?:SC|NI|OC|SO|NC)\d{6}|\d{8})\b(?![\s-]?\d))/i
+// Words around a name that aren't part of it: "can you check X Ltd please", "are X Ltd any good?".
+const FILLER = /^(?:hi|hello|hey|please|pls|can you|could you|would you|check|look up|lookup|look at|vet|what about|what do you think of|is|are|have you heard of|any info on|info on|about|the company|company)\b[\s,:]*/i
+const TRAILING = /[\s,]*(?:please|pls|thanks|thank you|any good|ok|okay|legit|safe|reliable|real|trustworthy|for me|for us)?[\s?!.]*$/i
+
+/** A company number or "… Ltd" name in a short, casual message, or nulls. */
+export function companyInShortMessage(t: string) {
+  const text = t.replace(/\s+/g, ' ').trim()
+  const exactNumber = BARE_NUMBER.exec(text)?.[1]
+  if (exactNumber) return { number: exactNumber, name: null }
+  if (text.length > 120) return { number: null, name: null }
+  const m = NUMBER_IN_SHORT.exec(text)
+  if (m) return { number: m[1] ?? m[2], name: null }
+  let rest = text
+  for (let i = 0; i < 4; i++) rest = rest.replace(FILLER, '')
+  for (let i = 0; i < 3; i++) rest = rest.replace(TRAILING, '')
+  return { number: null, name: BARE_NAME.exec(rest)?.[1] ?? null }
+}
 
 export type QuoteReply = { text: string; button?: { body: string; label: string; url: string } }
 
@@ -96,8 +116,7 @@ export async function whatsappQuoteReply(number: string, m: { type?: string; tex
       await countDaily(`whatsapp:ad-${adRef}`)
       return { text: HELP }
     }
-    const bareNumber = BARE_NUMBER.exec(t)?.[1]
-    const bareName = BARE_NAME.exec(t)?.[1]
+    const { number: bareNumber, name: bareName } = companyInShortMessage(t)
     if (bareNumber || bareName) await countDaily('whatsapp:company')
     if (bareNumber) text = `Company number ${bareNumber.toUpperCase()} (sent on WhatsApp for a company check)`
     else if (bareName) text = `${bareName.replace(/\blimited\b/i, 'Limited').replace(/\bltd\b/i, 'Ltd')} (sent on WhatsApp for a company check)`
