@@ -153,6 +153,21 @@ export async function replyText(to: string, text: string) {
   return (await graph(`${phoneId()}/messages`, { messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }).catch(() => null))?.ok ?? false
 }
 
+/**
+ * A message with one link button (WhatsApp's "cta_url" interactive message), also only within the 24-hour window.
+ * The label shows on the button (WhatsApp allows 20 characters); the link must be https.
+ */
+export async function replyButton(to: string, body: string, label: string, url: string) {
+  if (!hasCredentials() || !url.startsWith('https://')) return false
+  const message = {
+    messaging_product: 'whatsapp',
+    to,
+    type: 'interactive',
+    interactive: { type: 'cta_url', body: { text: body.slice(0, 1024) }, action: { name: 'cta_url', parameters: { display_text: label.slice(0, 20), url } } },
+  }
+  return (await graph(`${phoneId()}/messages`, message).catch(() => null))?.ok ?? false
+}
+
 /** Turns updates on for this person's number. False when the number isn't a UK mobile. */
 export async function optIn(userId: string, phone: string, source: 'brief' | 'trade') {
   const number = waNumber(phone)

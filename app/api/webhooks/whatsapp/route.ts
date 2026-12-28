@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import { after } from 'next/server'
 import { limited } from '@/lib/rate-limit'
-import { knownNumber, replyText, setByNumber, validSignature, waNumber } from '@/lib/whatsapp'
+import { knownNumber, replyButton, replyText, setByNumber, validSignature, waNumber } from '@/lib/whatsapp'
 import { declineFromWhatsApp } from '@/lib/whatsapp-actions'
 import { whatsappQuoteReply, type WhatsAppMedia } from '@/lib/whatsapp-quote-check'
 
@@ -67,6 +67,7 @@ async function handle(m: Incoming) {
     const reply = await whatsappQuoteReply(number, { type: m.type, text: fullText, image: m.image, document: m.document })
     if (!reply) return
     const known = await knownNumber(number)
-    await replyText(number, known ? `${reply}\n\nReply STOP to stop Hobwell updates on WhatsApp.` : reply)
+    await replyText(number, known ? `${reply.text}\n\nReply STOP to stop Hobwell updates on WhatsApp.` : reply.text)
+    if (reply.button) await replyButton(number, reply.button.body, reply.button.label, reply.button.url)
   }
 }
