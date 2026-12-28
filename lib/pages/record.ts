@@ -109,7 +109,18 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
                     const res = await fetch('/api/bank-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: ${JSON.stringify(trade.id)}, sortCode, account }) });
                     const data = await res.json().catch(() => ({}));
                     if (res.status === 429) return say('Lots of checks just now. Please try again in an hour.');
-                    if (data.result === 'match') return say('These match the bank account Hobwell has checked for this business.', 'good');
+                    if (data.result === 'match') {
+                      say('These match the bank account Hobwell has checked for this business.', 'good');
+                      if (data.receipt) {
+                        const link = document.createElement('a');
+                        link.href = '/deposit-check#' + encodeURIComponent(data.receipt);
+                        link.target = '_blank'; link.rel = 'noopener';
+                        link.textContent = 'Keep your deposit check receipt';
+                        link.className = 'mt-2 block text-[15px] underline decoration-[#929E73] underline-offset-4';
+                        out.append(document.createElement('br'), link);
+                      }
+                      return;
+                    }
                     if (data.result === 'no-match') return say('These don’t match the account Hobwell has checked for this business. Don’t pay yet: call them on a number you already trust (not one from the invoice or email) and confirm their details.', 'bad');
                     if (data.result === 'not-checked') return say('This business hasn’t added checked bank details to Hobwell yet. Before paying, call them on a number you already trust to confirm the account.');
                     say('That didn’t work. Please try again.');
