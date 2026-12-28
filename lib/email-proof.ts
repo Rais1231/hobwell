@@ -1,6 +1,7 @@
 import 'server-only'
 import { dkimVerify, type DNSResolver } from 'mailauth'
 import { simpleParser } from 'mailparser'
+import { dmarcPolicy, registeredOn, type Dmarc } from '@/lib/check/domain-facts'
 import { lookupSite } from '@/lib/check/site-lookup'
 
 // Proof that a quote email really came from the business's own mail server. A forwarded email has lost the builder's
@@ -25,6 +26,9 @@ export type EmailProof = {
   sentOn: string | null
   /** Company numbers shown on the From domain's website (only looked up for a verified, non-free-mail domain). */
   siteCompanies: string[]
+  /** The From domain's DMARC policy and registration date (business domains only). */
+  dmarc: Dmarc | null
+  domainRegistered: string | null
 }
 
 export type OriginalEmail = { proof: EmailProof; text: string; pdfs: Uint8Array[] }
@@ -68,5 +72,6 @@ export async function readOriginalEmail(eml: Buffer, resolver?: DNSResolver): Pr
     .slice(0, 3)
     .map(a => new Uint8Array(a.content))
   const text = (parsed.text ?? '').trim() || (typeof parsed.html === 'string' ? parsed.html.replace(/<[^>]+>/g, ' ') : '')
-  return { proof: { status, fromDomain, signer, freeMail, sentOn: parsed.date ? parsed.date.toISOString().slice(0, 10) : null, siteCompanies }, text, pdfs }
+  const [dmarc, domainRegistered] = fromDomain && !freeMail ? await Promise.all([dmarcPolicy(fromDomain).catch(() => null), registeredOn(fromDomain).catch(() => null)]) : [null, null]
+  return { proof: { status, fromDomain, signer, freeMail, sentOn: parsed.date ? parsed.date.toISOString().slice(0, 10) : null, siteCompanies, dmarc, domainRegistered }, text, pdfs }
 }

@@ -1,5 +1,6 @@
 import { isTrustedAppOrigin } from '@/lib/auth-origin'
 import { botResponse, isBot } from '@/lib/bot-protection'
+import { newDomainSentence, registeredOn } from '@/lib/check/domain-facts'
 import { lookupSite } from '@/lib/check/site-lookup'
 import { clientIp, limited } from '@/lib/rate-limit'
 
@@ -15,5 +16,8 @@ export async function POST(req: Request) {
   if ((await limited(`check-site:${clientIp(req)}`, 10)) || (await limited('check-site:all', 300, 3600))) return json({ error: 'rate-limited' }, 429)
   const body = (await req.json().catch(() => null)) as { url?: unknown } | null
   const result = await lookupSite(typeof body?.url === 'string' ? body.url : '')
-  return result.ok ? json(result) : json({ error: result.reason }, result.reason === 'bad-url' ? 400 : 422)
+  if (!result.ok) return json({ error: result.reason }, result.reason === 'bad-url' ? 400 : 422)
+  const domain = result.host.replace(/^www\./, '')
+  const registered = await registeredOn(domain).catch(() => null)
+  return json({ ...result, registered, newDomain: newDomainSentence(domain, registered) })
 }
