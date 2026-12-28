@@ -1,6 +1,7 @@
 import { getUserId } from '@/lib/auth'
 import { isTrustedAppOrigin } from '@/lib/auth-origin'
 import { limited } from '@/lib/rate-limit'
+import { issueReceipt } from '@/lib/receipts'
 import { addReceipt, removeReceipt } from '@/lib/signoff-files'
 import { listSignoffs } from '@/lib/signoffs'
 
@@ -31,6 +32,8 @@ export async function DELETE(req: Request) {
   const g = await gate(req)
   if ('error' in g) return g.error
   const fileId = Number(new URL(req.url).searchParams.get('file'))
-  if (!(await removeReceipt(g.userId, fileId))) return json({ error: 'not-found' }, 404)
+  const removed = await removeReceipt(g.userId, fileId)
+  if (!removed) return json({ error: 'not-found' }, 404)
+  if (removed.kind === 'certificate') await issueReceipt(removed.signoffId)
   return json({ signoffs: await listSignoffs(g.userId) })
 }

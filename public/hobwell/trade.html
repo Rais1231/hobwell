@@ -29,10 +29,10 @@
     <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=d3cfbdd5">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e4293bbb">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
     <style>[hidden] { display: none !important; }</style>
-    <script src="/hobwell/vendor/lucide.min.js?v=fcc5c51e"></script>
+    <script src="/hobwell/vendor/lucide.min.js?v=8e3db6d4"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
     <script src="/hobwell/vendor/botid.js?v=45e186a9"></script>
     <script src="/hobwell/vendor/hobwell-icons.js?v=90489543"></script>
@@ -1810,6 +1810,16 @@
                 ${s.receipts.length < 10 ? `<label class="flex flex-col gap-1 text-[#4E5B4C]">Add a receipt (photo or PDF, up to 4 MB)<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-receipt-upload="${esc(s.id)}" class="text-sm file:mr-2 file:rounded-full file:border-0 file:bg-[#F0F3E9] file:px-3 file:py-1 file:text-[#244B3D]"></label>` : ''}
                 <p class="text-xs text-[#4E5B4C]">Only you and the customer (through their private link) can open receipts. Cover anything you don’t want to share, like account numbers.</p>
               </div>` : ''}
+              ${s.completedOn || s.signedAt ? `<div class="flex flex-col gap-2 rounded-xl border border-[#DDE2D5] p-3 text-sm" data-cert-box="${esc(s.id)}">
+                <p class="text-[#263E34]">Certificates · ${s.certificates && s.certificates.length ? `${s.certificates.length} attached` : 'none yet'}</p>
+                ${s.certificates && s.certificates.length ? `<ul class="flex flex-col gap-1">${s.certificates.map(c => `<li class="flex items-center justify-between gap-2"><a href="${esc(c.url)}" target="_blank" rel="noopener" class="min-w-0 truncate text-[#244B3D] underline decoration-[#929E73] underline-offset-4">${esc(c.label)}${c.reference ? ` (ref. ${esc(c.reference)})` : ''}</a><button type="button" data-receipt-remove="${c.id}" data-signoff-id="${esc(s.id)}" class="shrink-0 text-xs text-[#4E5B4C] hover:text-[#7B2D22]">Remove</button></li>`).join('')}</ul>` : ''}
+                ${!s.certificates || s.certificates.length < 6 ? `<div class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_10rem]">
+                  <label class="flex flex-col gap-1 text-[#4E5B4C]">Type<select data-cert-type class="rounded-lg border border-[#DDE2D5] bg-[#FFFFFF] px-2 py-1.5 text-[#263E34]">${CERT_TYPES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+                  <label class="flex flex-col gap-1 text-[#4E5B4C]">Reference (optional)<input data-cert-ref maxlength="60" class="rounded-lg border border-[#DDE2D5] bg-[#FFFFFF] px-2 py-1.5 text-[#263E34]"></label>
+                </div>
+                <label class="flex flex-col gap-1 text-[#4E5B4C]">Add the certificate (photo or PDF, up to 4 MB)<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-cert-upload="${esc(s.id)}" class="text-sm file:mr-2 file:rounded-full file:border-0 file:bg-[#F0F3E9] file:px-3 file:py-1 file:text-[#244B3D]"></label>` : ''}
+                <p class="text-xs leading-relaxed text-[#4E5B4C]">Customers need these when they sell. They go in the customer’s Home Work Pack, and the type and reference are written into the signed receipt. Only you and the customer can open the file.</p>
+              </div>` : ''}
               ${s.signedAt ? `<p class="flex flex-wrap gap-x-4 gap-y-1 text-sm"><a href="/receipt/${encodeURIComponent(s.id)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Signed receipt</a><a href="/receipt/${encodeURIComponent(s.id)}/sticker" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Print a fuse box sticker</a></p>` : ''}
               ${fb}
               <div class="flex flex-wrap items-center gap-2">
@@ -1828,6 +1838,24 @@
           $('signoff-list').innerHTML = list.map(signoffRow).join('');
           icons();
         }
+        const CERT_TYPES = [['eic', 'Electrical Installation Certificate (EIC)'], ['meiwc', 'Minor Electrical Installation Works Certificate'], ['eicr', 'Electrical Installation Condition Report (EICR)'], ['gas-safety', 'Gas Safety Record'], ['benchmark', 'Boiler commissioning checklist (Benchmark)'], ['building-regs', 'Building Regulations compliance certificate'], ['building-control', 'Building control completion certificate'], ['fensa', 'FENSA or CERTASS certificate'], ['hetas', 'HETAS certificate'], ['fgas', 'F-Gas installation record'], ['mcs', 'MCS certificate'], ['other', 'Other certificate']];
+        // Certificates: picking the file uploads it with the chosen type and reference.
+        $('signoff-list').addEventListener('change', async event => {
+          const input = event.target.closest('[data-cert-upload]');
+          if (!input || !input.files || !input.files[0]) return;
+          const file = input.files[0];
+          if (file.size > 4 * 1024 * 1024) { alert('That file is over 4 MB. Try a smaller photo or PDF.'); input.value = ''; return; }
+          const box = input.closest('[data-cert-box]');
+          input.disabled = true;
+          const form = new FormData();
+          form.append('file', file);
+          form.append('type', box.querySelector('[data-cert-type]').value);
+          form.append('reference', box.querySelector('[data-cert-ref]').value);
+          const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(input.dataset.certUpload)}/certificates`, { method: 'POST', credentials: 'same-origin', body: form }).catch(() => null);
+          const body = res ? await res.json().catch(() => ({})) : {};
+          if (res && res.ok) renderSignoffs(body.signoffs);
+          else { alert(body.error === 'bad-file' ? 'Use a photo (JPEG, PNG, WebP) or a PDF, up to 4 MB.' : body.error === 'bad-reference' ? 'Use only letters, numbers, spaces, dots, dashes and slashes in the reference.' : body.error === 'too-many' ? 'Up to 6 certificates per job.' : 'That didn’t upload. Please try again.'); input.disabled = false; input.value = ''; }
+        });
         // Materials receipts: picking a file uploads it straight away.
         $('signoff-list').addEventListener('change', async event => {
           const input = event.target.closest('[data-receipt-upload]');
@@ -1885,7 +1913,7 @@
           }
           const remove = event.target.closest('[data-receipt-remove]');
           if (remove) {
-            if (!confirm('Remove this receipt? The customer won’t see it any more.')) return;
+            if (!confirm('Remove this file? The customer won’t see it any more.')) return;
             remove.disabled = true;
             const res = await fetch(`/api/trade/signoffs/${encodeURIComponent(remove.dataset.signoffId)}/receipts?file=${encodeURIComponent(remove.dataset.receiptRemove)}`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
             const body = res ? await res.json().catch(() => ({})) : {};

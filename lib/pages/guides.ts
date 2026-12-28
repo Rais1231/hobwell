@@ -4,6 +4,7 @@ import { formatDate as cmsDate } from 'v0-cms/react'
 import { publishedGuides } from '@/lib/cms'
 import { escapeHtml, loadTemplate, renderPage } from '@/lib/page-template'
 import { regsCheckerHref } from '@/lib/pages/building-regs'
+import { paperworkFor, paperworkSection } from '@/lib/pages/paperwork'
 import { breadcrumbLd, breadcrumbs, briefForm, type BriefFor } from '@/lib/pages/town'
 import { cardHead, homeScale, label, spread, ui } from '@/lib/pages/ui'
 import { shareImage } from '@/lib/share-cards'
@@ -37,7 +38,7 @@ const PROSE_CSS = `
     #guide-aside > div > section:first-child { margin-top: 0; }
     #guide-aside #town-brief button span { display: none; }
   }
-`
+ .hb-prose table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 15px; } .hb-prose th { text-align: left; font-weight: 500; color: #4E5B4C; font-size: 13px; padding: 0 12px 8px 0; border-bottom: 1px solid #DDE2D5; } .hb-prose td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid #EEF0E9; color: #263E34; } .hb-prose td:first-child { width: 42%; }`
 
 // Same output as the CMS's <Content> component. The pages here are HTML strings, and react-dom/server isn't
 // allowed in route handlers, so the Markdown is rendered directly.
@@ -183,7 +184,12 @@ export async function guidePage(slug: string, origin: string) {
   const path = `/guides/${guide.slug}`
   const d = guide.data
   const short = shortAnswer(guide)
-  const faqs = short && !d.faqs.some(f => f.question.toLowerCase() === short.question.toLowerCase()) ? [short, ...d.faqs] : d.faqs
+  const paperwork = paperworkFor(guide.slug)
+  // The paperwork question joins the guide's own questions (shown and in the FAQ data), unless the guide asks it already.
+  const paperFaq = paperwork && !d.faqs.some(f => /certificate|paperwork/i.test(f.question)) ? { question: 'Will I get a certificate for the work?', answer: paperwork.answer } : null
+  const shownGuide = paperFaq ? { ...guide, data: { ...d, faqs: [...d.faqs, paperFaq] } } : guide
+  const ownFaqs = shownGuide.data.faqs
+  const faqs = short && !ownFaqs.some(f => f.question.toLowerCase() === short.question.toLowerCase()) ? [short, ...ownFaqs] : ownFaqs
 
   const body = `
       <style>${PROSE_CSS}</style>
@@ -205,7 +211,8 @@ export async function guidePage(slug: string, origin: string) {
         </aside>
         <div class="min-w-0 max-w-2xl lg:col-start-1">
           <div class="mt-10">${articleHtml(guide.body)}</div>
-          ${faqSection(guide)}
+          ${paperworkSection(guide.slug)}
+          ${faqSection(shownGuide)}
         </div>
       </article>
       ${related(guide, all)}`

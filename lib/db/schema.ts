@@ -602,6 +602,10 @@ export const signoffFile = pgTable('signoff_file', {
   contentType: text('content_type').notNull(),
   size: integer('size').notNull(),
   name: text('name').notNull(),
+  // 'receipt' (materials) or 'certificate' (EIC, Gas Safe record, Building Regs certificate…, lib/signoff-files.ts).
+  kind: text('kind').notNull().default('receipt'),
+  certType: text('cert_type'),
+  certRef: text('cert_ref'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
