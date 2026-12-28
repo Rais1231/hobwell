@@ -844,3 +844,20 @@ export const dailyCount = pgTable('daily_count', {
   name: text('name').notNull(),
   count: integer('count').notNull().default(0),
 }, t => [uniqueIndex('daily_count_pkey').on(t.day, t.name)])
+
+// Bank details a business added so customers can check an invoice's account before paying (lib/bank-check.ts).
+// Never the full account number: a keyed fingerprint to compare against, plus the sort code, last 4 digits and the
+// name on the account so staff can check them against a bank letter or statement.
+export const tradeBank = pgTable('trade_bank', {
+  userId: text('user_id').primaryKey(),
+  fingerprint: text('fingerprint').notNull(),
+  sortCode: text('sort_code').notNull(),
+  last4: text('last4').notNull(),
+  accountName: text('account_name').notNull(),
+  status: text('status').notNull().default('pending'),
+  note: text('note'),
+  checkedAt: timestamp('checked_at', { withTimezone: true }),
+  checkedBy: text('checked_by'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
