@@ -1,0 +1,23 @@
+# Hourly company status alerts. Vercel's free plan runs its own cron once a day, so this calls Hobwell every hour.
+# ALERTS_TRIGGER_SECRET (a repository secret, matching the Vercel environment variable) can only start this check.
+name: Company status alerts
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check watched companies on the live register
+        env:
+          TRIGGER: ${{ secrets.ALERTS_TRIGGER_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 90 \
+            -H "Authorization: Bearer $TRIGGER" \
+            https://hobwell.co.uk/api/cron/company-alerts

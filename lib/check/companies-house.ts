@@ -106,6 +106,8 @@ export async function advancedSearch(params: Record<string, string>) {
 export const getProfile = (n: string) => ch<CompanyProfile>(`/company/${n}`)
 /** At most an hour old, for anything that promises a live status (company watch, signed verifications). */
 export const getFreshProfile = (n: string) => ch<CompanyProfile>(`/company/${n}`, 3600)
+/** Straight from the register, never cached: for status alerts, where a day-old copy could miss a liquidation. */
+export const getLiveProfile = (n: string) => ch<CompanyProfile>(`/company/${n}`, 0)
 
 export async function getOfficers(n: string) {
   const r = await ch<{ items?: Officer[] }>(`/company/${n}/officers?items_per_page=100`)

@@ -119,7 +119,7 @@ async function handle(resend: Resend, emailId: string, inbox: string, origin: st
     if (f) facts.push(f)
   }
   const analysis = await analyseQuote(text)
-  const bank = await checkInvoiceBank(text, analysis.company?.number ?? null)
+  const bank = await checkInvoiceBank(text, analysis.company?.number ?? null, analysis.company?.name ?? null)
   const extras = await quoteExtras(text, analysis.company?.name ?? null, proof?.fromDomain && !proof.freeMail ? [proof.fromDomain] : []).catch(() => [])
   const pdf = facts.find(looksEdited) ?? facts[0] ?? null
   await sendEmail({ to: from, ...quoteInboxReplyEmail(analysis, inbox, path => `${origin}${path}`, { proof, pdf, bank, extras }) })
