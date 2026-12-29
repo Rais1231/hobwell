@@ -21,8 +21,10 @@ export function quoteAnalyserBody() {
           <textarea id="qa-text" rows="10" maxlength="30000" placeholder="Paste the quote here. Copy it from the email or PDF, or type the main parts: the work, the price, payment terms and any small print." class="w-full rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 text-[15px] leading-relaxed outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60"></textarea>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="${button}">${icon('scan-search', 16)}Check it</button>
+            <button type="button" id="qa-example" class="${quiet}">${icon('flask-conical', 16)}Try a risky example</button>
             <p class="flex items-center gap-1.5 text-sm text-[#465245]">${icon('lock', 14, 'text-[#244B3D]')}Checked in your browser. Nothing is uploaded or stored.</p>
           </div>
+          <p id="qa-example-note" hidden class="text-sm text-[#465245]">This is a made-up quote with some common traps in it, so you can see what the checker catches. Paste your own to check it.</p>
           <p id="qa-status" role="status" class="text-sm text-[#465245]"></p>
         </form>
 
@@ -78,6 +80,19 @@ export function quoteAnalyserBody() {
             let fired = [];
             const kindOf = text => (KINDS.web || []).some(r => r.test(text)) ? 'web' : (KINDS.accounting || []).some(r => r.test(text)) ? 'accounting' : 'home';
             const KIND_LABEL = { home: 'Read as a quote for home or building work.', web: 'Read as a website or software proposal.', accounting: 'Read as an accountant’s quote or engagement letter.' };
+            // "Try a risky example": a made-up quote with common traps, checked straight away.
+            const EXAMPLE = 'Quote for replacing a combi boiler and two radiators.\\nTotal price £4,800.\\n50% deposit required before we start, cash preferred.\\nStart date to be confirmed.\\nAny extra work found will be charged as needed.\\nPrice valid for 7 days.';
+            $('qa-example').addEventListener('click', () => {
+              $('qa-text').value = EXAMPLE;
+              $('qa-text').dataset.example = '1';
+              $('qa-example-note').hidden = false;
+              $('qa-form').requestSubmit();
+              window.va?.('event', { name: 'Quote example tried' });
+            });
+            $('qa-text').addEventListener('input', () => {
+              delete $('qa-text').dataset.example;
+              $('qa-example-note').hidden = true;
+            });
             $('qa-form').addEventListener('submit', event => {
               event.preventDefault();
               const text = $('qa-text').value.trim();
@@ -128,7 +143,8 @@ export function quoteAnalyserBody() {
               $('qa-feedback').open = false;
               $('qa-feedback-status').textContent = '';
               $('qa-result').hidden = false;
-              (window.hbJourney = window.hbJourney || []).push(1);
+              // The made-up example doesn't count as checking your own quote.
+              if (!$('qa-text').dataset.example) (window.hbJourney = window.hbJourney || []).push(1);
               if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
               $('qa-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
               window.va?.('event', { name: 'Quote analysed', data: { kind, warn, ask } });
