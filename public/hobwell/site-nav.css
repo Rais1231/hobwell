@@ -436,7 +436,7 @@ body > [data-site-banner] > a { margin-left: auto; }
    and "Add your experience" shows as its round + button (label kept for screen readers), so the row still fits. */
 @media (min-width: 1024px) and (max-width: 1439px) {
   header.z-30 > div { column-gap: 1rem; }
-  header.z-30 nav > a, header.z-30 nav > div > :is(a, button):first-child { padding-left: 0.5rem; padding-right: 0.5rem; }
+  header.z-30 nav > a, header.z-30 nav > div > :is(a, button):first-child { padding-left: 0.4375rem; padding-right: 0.4375rem; }
   header.z-30 a[aria-label="Hobwell home"] .font-mono { letter-spacing: 0.12em; }
   header.z-30 [data-contribute] { width: 2rem; height: 2rem; padding: 0; gap: 0; }
   header.z-30 [data-contribute] > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -445,3 +445,12 @@ body > [data-site-banner] > a { margin-left: auto; }
 /* The homepage opens on the green check band; its folded "next page" corner competed with the search and the sample
    check, so it's left off there. The next-page band at the foot of the page still leads on. Other pages keep theirs. */
 html[data-page="home"] .hb-corner { display: none; }
+
+/* A confident top bar and menu: deeper green, white medium-weight message, amber dot, and the link as a bright
+   amber button. Menu labels in the dark ink colour at medium weight instead of muted grey. */
+body > [data-site-banner] { background: #1B3B30; color: #FFFFFF; font-weight: 500; }
+body > [data-site-banner] > span:first-child { background: #E9A23B; width: 7px; height: 7px; }
+body > [data-site-banner] > a { border: 0; padding: 4px 12px; border-radius: 999px; background: #E9A23B; color: #1B3B30; font-weight: 600; transition: background-color 150ms ease; }
+body > [data-site-banner] > a:hover { background: #F1B456; }
+body > [data-site-banner] > a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+header.z-30 nav > a:not([class*="rounded-full"]), header.z-30 nav > div > button:first-child { color: #263E34; font-weight: 500; }
