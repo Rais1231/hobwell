@@ -459,7 +459,7 @@
           <p class="max-w-md text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">Tap a job and the job post is written for you. Checked local professionals then quote the real price.</p>
         </div>
         <div id="common-jobs-list" class="mt-10 grid gap-x-10 gap-y-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-2 sm:p-9 lg:grid-cols-4"></div>
-        <p class="mt-4 text-sm text-[#4E5B4C]"><a href="/cost" class="inline-flex items-center gap-1.5 text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:text-[#1B3B30]">Prices for every job we cover<span aria-hidden="true">→</span></a></p>
+        <div class="mt-6"><a href="/cost" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">See all 56 job prices<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a></div>
         <script>
           (() => {
             const jobs = window.HOBWELL_QUOTE_JOBS || [];
@@ -516,10 +516,7 @@
                 <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Quote and contract scanner</h3>
               </div>
               <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Spot missing clauses, vague allowances and deposit traps before you sign.</p>
-              <div class="mt-auto rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4">
-                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p>
-                <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:danger-triangle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#7A2E22]"></iconify-icon>Missing: a written start and finish date, and a VAT breakdown</p>
-              </div>
+              <div class="mt-auto flex flex-col gap-2.5 rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4"><p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p><span class="flex w-fit items-center gap-1.5 rounded-full bg-[#F6E7E3] px-2.5 py-1 text-[13px] text-[#7A2E22]"><iconify-icon icon="solar:danger-triangle-linear" width="14" aria-hidden="true"></iconify-icon>Missing: written start and finish date</span><span class="flex w-fit items-center gap-1.5 rounded-full bg-[#F6E7E3] px-2.5 py-1 text-[13px] text-[#7A2E22]"><iconify-icon icon="solar:danger-triangle-linear" width="14" aria-hidden="true"></iconify-icon>Missing: VAT breakdown</span></div>
               <a href="/tools/quote-analyser" class="flex min-h-12 w-full items-center justify-between rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Scan a quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
             </li>
             <li class="flex flex-col gap-4 rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.45)] sm:p-7">
@@ -529,10 +526,7 @@
                 <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Building Regulations checker</h3>
               </div>
               <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Find out whether your job needs council sign-off or a registered installer.</p>
-              <div class="mt-auto rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4">
-                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p>
-                <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>New consumer unit: needs a registered electrician’s certificate</p>
-              </div>
+              <div class="mt-auto flex flex-col gap-2.5 rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4"><p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p><span class="flex w-fit items-center gap-1.5 rounded-full bg-[#244B3D] px-2.5 py-1 text-[13px] text-[#FFFFFF]"><iconify-icon icon="solar:check-circle-linear" width="14" aria-hidden="true"></iconify-icon>Certificate required</span><p class="text-[14px] leading-snug text-[#263E34]">Consumer unit swap: Part P, by a registered electrician</p></div>
               <a href="/tools/building-regs" class="flex min-h-12 w-full items-center justify-between rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check building rules<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
             </li>
             <li class="flex flex-col gap-4 rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.45)] sm:p-7">
@@ -542,10 +536,7 @@
                 <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">56 job price guides</h3>
               </div>
               <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Typical UK prices for common home jobs, before you ask for quotes.</p>
-              <div class="mt-auto rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4">
-                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p>
-                <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:chart-2-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>New combi boiler, like-for-like: typically £1,800 to £2,800</p>
-              </div>
+              <div class="mt-auto flex flex-col gap-2.5 rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4"><p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p><div class="flex items-baseline justify-between text-[13px] text-[#4E5B4C]"><span>Combi boiler swap</span><span class="font-[Manrope] text-[15px] font-medium text-[#263E34]">£1,800–£2,800</span></div><div aria-hidden="true" class="relative h-2 rounded-full bg-[#E3E7DC]"><span class="absolute inset-y-0 left-[28%] right-[22%] rounded-full bg-[#244B3D]"></span><span class="absolute -top-1 left-[62%] h-4 w-1 rounded-full bg-[#7A2E22]"></span></div><p class="text-[13px] text-[#4E5B4C]">A £2,450 quote sits within the typical range</p></div>
               <a href="/cost" class="flex min-h-12 w-full items-center justify-between rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">See 56 job prices<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
             </li>
           </ul>
@@ -577,6 +568,7 @@
           <div>
             <p class="mb-3 text-sm text-[#4E5B4C]">From Companies House. Listed, not recommended. <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check any company</a></p>
             <ul data-register-sample class="flex flex-col divide-y divide-[#EEF0E9] rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] px-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:px-7"></ul>
+            <div class="mt-6"><a href="/check" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check a company now<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a></div>
           </div>
         </div>
       </section>
@@ -588,7 +580,7 @@
             <h2 id="for-trades-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance sm:text-[2.5rem]">Win work without paying for leads.</h2>
             <p class="mt-4 max-w-md text-[15px] leading-relaxed text-[#DDE2D5]">Get your ID and insurance checked free, quote on clear local briefs, and pay one fixed fee only when a customer chooses you.</p>
             <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="/business" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#FFFFFF] px-5 text-[15px] text-[#244B3D] transition hover:bg-[#F0F3E9]">Join free<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+              <a href="/business" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#FFFFFF] px-5 text-[15px] text-[#244B3D] transition hover:bg-[#F0F3E9]">Claim your free checked record<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
               <a href="/business#fees" class="border-b border-[#929E73] pb-1 text-sm text-[#FFFFFF]">See every fee</a>
             </div>
           </div>
@@ -610,6 +602,16 @@
               </dl>
               <p class="text-sm leading-relaxed text-[#4E5B4C]">One fixed fee by job size. Refunded if the customer doesn’t reply within 7 days.</p>
             </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C9D2B8]">One fixed fee, by job size, only when you’re chosen</p>
+            <ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+              <li class="flex flex-col gap-1 rounded-2xl border border-[#3E6354] bg-[#1F4335] p-5"><span class="font-[Manrope] text-4xl font-medium tracking-[-0.03em] text-[#FFFFFF]">£9</span><span class="text-sm text-[#DDE2D5]">Jobs under £300</span></li>
+              <li class="flex flex-col gap-1 rounded-2xl border border-[#3E6354] bg-[#1F4335] p-5"><span class="font-[Manrope] text-4xl font-medium tracking-[-0.03em] text-[#FFFFFF]">£25</span><span class="text-sm text-[#DDE2D5]">Jobs £300 to £1,500</span></li>
+              <li class="flex flex-col gap-1 rounded-2xl border border-[#3E6354] bg-[#1F4335] p-5"><span class="font-[Manrope] text-4xl font-medium tracking-[-0.03em] text-[#FFFFFF]">£49</span><span class="text-sm text-[#DDE2D5]">Jobs £1,500 to £5,000</span></li>
+              <li class="flex flex-col gap-1 rounded-2xl border border-[#3E6354] bg-[#1F4335] p-5"><span class="font-[Manrope] text-4xl font-medium tracking-[-0.03em] text-[#FFFFFF]">£95</span><span class="text-sm text-[#DDE2D5]">Jobs over £5,000</span></li>
+            </ul>
           </div>
         </div>
       </section>
