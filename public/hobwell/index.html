@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=31105876">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e191626d">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -479,16 +479,25 @@
 
       <section id="toolkit" aria-labelledby="toolkit-title" class="bg-[#FFFFFF]">
         <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-          <div class="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-10">
-            <div>
-            <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2"><span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3.5 py-1.5 text-sm font-bold text-[#1B3B30]"><iconify-icon icon="solar:shield-check-bold" width="16" aria-hidden="true"></iconify-icon>Free quote check</span><span class="text-[15px] font-semibold text-[#263E34]">Results in seconds</span><span aria-hidden="true" class="h-1 w-1 rounded-full bg-[#263E34]"></span><span class="text-[15px] font-semibold text-[#263E34]">Paste, snap or forward</span></p>
+          <div class="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-10">
+            <div class="flex flex-col gap-5 lg:pb-16">
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3.5 py-1.5 text-sm font-bold text-[#1B3B30]"><iconify-icon icon="solar:shield-check-bold" width="16" aria-hidden="true"></iconify-icon>Free quote check</span><span class="text-[15px] font-semibold text-[#263E34]">Results in seconds</span><span aria-hidden="true" class="h-1 w-1 rounded-full bg-[#263E34]"></span><span class="text-[15px] font-semibold text-[#263E34]">Paste, snap or forward</span></p>
             <h2 id="toolkit-title" class="max-w-3xl font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">Spot the traps in your quote <span class="underline decoration-[#E9A23B] decoration-[3px] underline-offset-[8px]">before you sign.</span></h2>
+            <p class="max-w-xl font-['Manrope'] text-xl font-medium leading-snug tracking-[-0.01em] text-[#263E34] text-pretty">Once the deposit is paid, you’ve lost your leverage. <span class="text-[#465245]">Check the quote first, and get the exact questions to send back.</span></p>
             </div>
-            <p class="max-w-xl font-['Manrope'] text-xl font-medium leading-snug tracking-[-0.01em] text-[#263E34] text-pretty lg:pb-2">Once the deposit is paid, you’ve lost your leverage. <span class="text-[#465245]">Check the quote first: catch big deposits, unfixed prices and missing sign-off, and get the exact questions to send back.</span></p>
+            <figure aria-label="The sample quote with the problems the check finds marked up" class="relative flex flex-col gap-1 rounded-md border border-[#DDE2D5] bg-[#FFFFFF] px-5 pb-8 pt-4 text-[15px] leading-loose text-[#55594F] shadow-[0_2px_4px_rgba(10,30,22,0.08),0_24px_48px_-18px_rgba(10,30,22,0.45)] sm:px-7 lg:-mb-16 lg:rotate-[-1.2deg]">
+              <figcaption class="mb-2 flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7C8378]"><span>Quote · Pennway Heating Ltd</span><span class="rounded border border-[#DDE2D5] px-1.5 py-0.5">Sample</span></figcaption>
+              <p>Quote for a new combi boiler fitted. Total price £2,450.</p>
+              <p class="flex flex-wrap items-baseline gap-x-2"><span class="text-[#1F1F1F]"><mark class="rounded-sm bg-[#F6D9A4] px-0.5 text-[#1F1F1F] [box-decoration-break:clone]">40% deposit (£980)</mark> required before we start, <mark class="rounded-sm bg-[#F6D9A4] px-0.5 text-[#1F1F1F] [box-decoration-break:clone]">cash preferred.</mark></span><span class="whitespace-nowrap font-['Manrope'] text-xs font-bold text-[#9A5B07]">← 40% up front, no paper trail</span></p>
+              <p class="flex flex-wrap items-baseline gap-x-2"><span class="text-[#1F1F1F]">Start date <mark class="rounded-sm bg-[#F6D9A4] px-0.5 text-[#1F1F1F] [box-decoration-break:clone]">to be confirmed.</mark></span><span class="whitespace-nowrap font-['Manrope'] text-xs font-bold text-[#9A5B07]">← not fixed</span></p>
+              <p>Materials included, old boiler removed and taken away.</p>
+              <p>Price valid for 30 days.</p>
+              <p class="mt-1 border-t border-dashed border-[#E3C88F] pt-2 whitespace-nowrap font-['Manrope'] text-xs font-bold text-[#9A5B07]">Missing: who signs off the gas work?</p>
+            </figure>
           </div>
 
-          <div class="mt-10 overflow-hidden rounded-[28px] bg-[#244B3D] bg-[linear-gradient(180deg,#285341_0%,#22473A_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-inset ring-[#FFFFFF]/10 lg:mt-14 text-[#FFFFFF] lg:-mx-8">
-            <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+          <div class="mt-10 overflow-hidden rounded-[28px] bg-[#244B3D] bg-[linear-gradient(180deg,#285341_0%,#22473A_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-inset ring-[#FFFFFF]/10 lg:mt-0 text-[#FFFFFF] lg:-mx-8">
+            <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:pt-[6.5rem]">
               <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <label for="home-quote-text" class="font-['Manrope'] text-xl font-semibold tracking-tight">Paste your quote</label>
