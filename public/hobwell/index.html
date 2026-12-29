@@ -499,34 +499,57 @@
         </script>
       </section>
 
-      <section id="toolkit" aria-labelledby="toolkit-title" class="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Before you hire</p>
-            <h2 id="toolkit-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">More free checks before you hire.</h2>
+      <section id="toolkit" aria-labelledby="toolkit-title" class="mt-16 border-y border-[#DDE2D5] bg-[#F0F3E9] lg:mt-20">
+        <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Before you hire</p>
+              <h2 id="toolkit-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">More free checks before you hire.</h2>
+            </div>
+            <a href="/tools" class="inline-flex items-center gap-2 border-b border-[#929E73] pb-1 text-sm text-[#263E34]">All free tools</a>
           </div>
-          <a href="/tools" class="inline-flex items-center gap-2 border-b border-[#929E73] pb-1 text-sm text-[#263E34]">All free tools</a>
+          <ul class="mt-10 grid gap-5 md:grid-cols-3">
+            <li class="flex flex-col gap-4 rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.45)] sm:p-7">
+              <span class="w-fit rounded-full bg-[#244B3D] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]">Catch contract traps</span>
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]"><iconify-icon icon="solar:document-text-linear" width="20" aria-hidden="true"></iconify-icon></span>
+                <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Quote and contract scanner</h3>
+              </div>
+              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Spot missing clauses, vague allowances and deposit traps before you sign.</p>
+              <div class="mt-auto rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4">
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p>
+                <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:danger-triangle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#7A2E22]"></iconify-icon>Missing: a written start and finish date, and a VAT breakdown</p>
+              </div>
+              <a href="/tools/quote-analyser" class="flex min-h-12 w-full items-center justify-between rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Scan a quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+            </li>
+            <li class="flex flex-col gap-4 rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.45)] sm:p-7">
+              <span class="w-fit rounded-full bg-[#244B3D] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]">Avoid unsigned work</span>
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]"><iconify-icon icon="solar:buildings-2-linear" width="20" aria-hidden="true"></iconify-icon></span>
+                <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Building Regulations checker</h3>
+              </div>
+              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Find out whether your job needs council sign-off or a registered installer.</p>
+              <div class="mt-auto rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4">
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p>
+                <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>New consumer unit: needs a registered electrician’s certificate</p>
+              </div>
+              <a href="/tools/building-regs" class="flex min-h-12 w-full items-center justify-between rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check building rules<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+            </li>
+            <li class="flex flex-col gap-4 rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.45)] sm:p-7">
+              <span class="w-fit rounded-full bg-[#244B3D] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]">Check fair prices</span>
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]"><iconify-icon icon="solar:tag-price-linear" width="20" aria-hidden="true"></iconify-icon></span>
+                <h3 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">56 job price guides</h3>
+              </div>
+              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Typical UK prices for common home jobs, before you ask for quotes.</p>
+              <div class="mt-auto rounded-2xl border border-dashed border-[#C9D2B8] bg-[#FAF9F6] p-4">
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]">Example result</p>
+                <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:chart-2-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>New combi boiler, like-for-like: typically £1,800 to £2,800</p>
+              </div>
+              <a href="/cost" class="flex min-h-12 w-full items-center justify-between rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">See 56 job prices<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+            </li>
+          </ul>
         </div>
-        <ul class="mt-8 grid gap-4 md:grid-cols-3">
-            <li><a href="/tools/quote-analyser" class="group flex h-full flex-col gap-3 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] transition hover:border-[#C9D2B8]">
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]"><iconify-icon icon="solar:document-text-linear" width="20" aria-hidden="true"></iconify-icon></span>
-              <span class="text-[17px] font-medium text-[#263E34]">Quote and contract scanner</span>
-              <span class="text-[15px] leading-relaxed text-[#4E5B4C]">Spot missing clauses, vague allowances and deposit traps before you sign.</span>
-              <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm text-[#244B3D]">Open it<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></span>
-            </a></li>
-            <li><a href="/tools/building-regs" class="group flex h-full flex-col gap-3 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] transition hover:border-[#C9D2B8]">
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]"><iconify-icon icon="solar:buildings-2-linear" width="20" aria-hidden="true"></iconify-icon></span>
-              <span class="text-[17px] font-medium text-[#263E34]">Building Regulations checker</span>
-              <span class="text-[15px] leading-relaxed text-[#4E5B4C]">Find out whether your job needs council sign-off or a registered installer.</span>
-              <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm text-[#244B3D]">Open it<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></span>
-            </a></li>
-            <li><a href="/cost" class="group flex h-full flex-col gap-3 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] transition hover:border-[#C9D2B8]">
-              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]"><iconify-icon icon="solar:tag-price-linear" width="20" aria-hidden="true"></iconify-icon></span>
-              <span class="text-[17px] font-medium text-[#263E34]">56 job price guides</span>
-              <span class="text-[15px] leading-relaxed text-[#4E5B4C]">Typical UK prices for common home jobs, before you ask for quotes.</span>
-              <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm text-[#244B3D]">Open it<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></span>
-            </a></li>
-        </ul>
         <script>
           (() => {
             // Same short code as the shareable /quote-check links (the slug in lib/quote-check.ts), for clean addresses.
@@ -552,8 +575,41 @@
             <ul data-register-trades class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"></ul>
           </div>
           <div>
-            <ul data-register-sample class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
-            <p class="mt-4 text-sm leading-relaxed text-[#4E5B4C]">From Companies House. Being shown here isn’t a recommendation, and Hobwell hasn’t checked a company unless it has a Hobwell record. Sole traders aren’t on the register. <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check any company</a></p>
+            <p class="mb-3 text-sm text-[#4E5B4C]">From Companies House. Listed, not recommended. <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check any company</a></p>
+            <ul data-register-sample class="flex flex-col divide-y divide-[#EEF0E9] rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] px-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:px-7"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="for-trades" aria-labelledby="for-trades-title" class="mt-16 bg-[#244B3D] text-[#FFFFFF] lg:mt-20">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.4fr] lg:items-center lg:gap-16 lg:px-12 lg:py-20">
+          <div>
+            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C9D2B8]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#C9D2B8]"></span>For tradespeople</p>
+            <h2 id="for-trades-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance sm:text-[2.5rem]">Win work without paying for leads.</h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-[#DDE2D5]">Get your ID and insurance checked free, quote on clear local briefs, and pay one fixed fee only when a customer chooses you.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href="/business" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#FFFFFF] px-5 text-[15px] text-[#244B3D] transition hover:bg-[#F0F3E9]">Join free<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+              <a href="/business#fees" class="border-b border-[#929E73] pb-1 text-sm text-[#FFFFFF]">See every fee</a>
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-4 rounded-[28px] border border-[#3E6354] p-6">
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C9D2B8]">Typical lead and listing sites</p>
+              <ul class="flex flex-col gap-3 text-[15px] leading-snug text-[#DDE2D5]">
+                <li class="flex gap-2.5"><iconify-icon icon="solar:close-circle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#C9D2B8]"></iconify-icon>Pay per lead or shortlist, even if you don’t win the job</li>
+                <li class="flex gap-2.5"><iconify-icon icon="solar:close-circle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#C9D2B8]"></iconify-icon>Or a monthly membership just to be listed</li>
+                <li class="flex gap-2.5"><iconify-icon icon="solar:close-circle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#C9D2B8]"></iconify-icon>Pay even when the customer goes quiet</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-4 rounded-[28px] bg-[#FFFFFF] p-6 text-[#263E34] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]">
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#244B3D]">Hobwell</p>
+              <dl class="flex flex-col divide-y divide-[#EEF0E9]">
+                <div class="flex items-baseline justify-between gap-4 pb-3"><dt class="text-[15px] text-[#4E5B4C]">To join</dt><dd class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em]">£0</dd></div>
+                <div class="flex items-baseline justify-between gap-4 py-3"><dt class="text-[15px] text-[#4E5B4C]">Per lead</dt><dd class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em]">£0</dd></div>
+                <div class="flex items-baseline justify-between gap-4 pt-3"><dt class="text-[15px] text-[#4E5B4C]">When you’re chosen</dt><dd class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#244B3D]">£9–£95</dd></div>
+              </dl>
+              <p class="text-sm leading-relaxed text-[#4E5B4C]">One fixed fee by job size. Refunded if the customer doesn’t reply within 7 days.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -653,21 +709,25 @@
               <a href="/business" class="inline-flex items-center gap-2 border-b border-[#929E73] pb-1 text-sm">Running a business? Join Hobwell</a>
             </div>
           </div>
-          <ol class="grid gap-x-10 gap-y-9 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 md:grid-cols-3">
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#244B3D] font-mono text-[11px] tabular-nums text-[#FFFFFF]">1</span>
-              <h3 class="mb-2 mt-4 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 1: </span>Post your brief in a minute</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Describe the job in your own words. Your name, number and address stay private until you choose.</p>
+          <ol class="relative grid gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 md:grid-cols-3 md:gap-6">
+            <span aria-hidden="true" class="absolute left-9 right-9 top-[3.25rem] hidden h-px bg-[#C9D2B8] md:block"></span>
+            <li class="relative flex flex-col gap-3">
+              <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#244B3D] font-mono text-xs tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF]">1</span>
+              <h3 class="mt-1 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 1: </span>Post your brief in a minute</h3>
+              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Describe the job in your own words.</p>
+              <p class="flex items-start gap-2 text-[15px] font-medium leading-snug text-[#244B3D]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0"></iconify-icon>Your name, number and address stay private</p>
             </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#244B3D] font-mono text-[11px] tabular-nums text-[#FFFFFF]">2</span>
-              <h3 class="mb-2 mt-4 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 2: </span>Compare up to 3 checked quotes</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Only nearby professionals whose ID, insurance and registrations we’ve checked can quote. Fixed rules decide who, never payment.</p>
+            <li class="relative flex flex-col gap-3">
+              <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#244B3D] font-mono text-xs tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF]">2</span>
+              <h3 class="mt-1 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 2: </span>Compare up to 3 checked quotes</h3>
+              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Only nearby professionals can quote, chosen by fixed rules, never payment.</p>
+              <p class="flex items-start gap-2 text-[15px] font-medium leading-snug text-[#244B3D]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0"></iconify-icon>ID, insurance and registrations checked</p>
             </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#244B3D] font-mono text-[11px] tabular-nums text-[#FFFFFF]">3</span>
-              <h3 class="mb-2 mt-4 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 3: </span>Pay them directly, then record it</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">No middleman holding your money. Once the job’s done, say how it went and it can go on their work record.</p>
+            <li class="relative flex flex-col gap-3">
+              <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#244B3D] font-mono text-xs tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF]">3</span>
+              <h3 class="mt-1 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 3: </span>Pay them directly, then record it</h3>
+              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Once the job’s done, say how it went and it can go on their work record.</p>
+              <p class="flex items-start gap-2 text-[15px] font-medium leading-snug text-[#244B3D]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0"></iconify-icon>Hobwell never holds your money</p>
             </li>
           </ol>
         </div>
@@ -1287,13 +1347,17 @@
             return li;
           }));
           section.querySelector('[data-register-sample]').replaceChildren(...data.sample.map(c => {
-            const link = el('a', 'flex h-full flex-col gap-1.5 rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:-translate-y-0.5 hover:border-[#DDE2D5]');
+            // A ledger row: who and since when, the status every listed company meets, and the way in.
+            const link = el('a', 'group grid items-center gap-x-5 gap-y-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto]');
             link.href = `/check/${encodeURIComponent(c.number)}`;
-            link.append(
-              el('span', 'font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]', c.trade),
-              el('span', 'font-[Manrope] text-base font-medium leading-snug tracking-[-0.01em] text-[#263E34]', c.name),
-              el('span', 'mt-auto pt-2 text-sm text-[#4E5B4C]', `${c.since ? `Trading since ${c.since} · ` : ''}Company ${c.number}`),
+            const who = el('span', 'flex min-w-0 flex-col gap-0.5');
+            who.append(
+              el('span', 'truncate font-[Manrope] text-[17px] font-medium tracking-[-0.01em] text-[#263E34] group-hover:text-[#244B3D]', c.name),
+              el('span', 'text-sm text-[#4E5B4C]', [c.trade, c.since ? `Since ${c.since}` : null, `No. ${c.number}`].filter(Boolean).join(' · ')),
             );
+            const status = el('span', 'w-fit rounded-full bg-[#E3EBDD] px-3 py-1 text-xs text-[#244B3D]', 'Active · trading 2+ years');
+            const inspect = el('span', 'inline-flex items-center gap-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4', 'Inspect record →');
+            link.append(who, status, inspect);
             const li = el('li');
             li.append(link);
             return li;
