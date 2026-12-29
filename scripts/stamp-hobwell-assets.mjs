@@ -12,6 +12,8 @@ const pages = [
   path.join(root, 'lib/pages/join.ts'),
   path.join(root, 'lib/pages/journey.ts'),
   path.join(root, 'lib/pages/embed.ts'),
+  path.join(root, 'lib/pages/quote-analyser.ts'),
+  path.join(root, 'lib/pages/quote.ts'),
 ]
 const ASSET = /(["'`(])(\/hobwell\/[A-Za-z0-9_./-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(?=["'`)\s])/g
 

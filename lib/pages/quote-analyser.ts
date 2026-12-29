@@ -81,8 +81,8 @@ export function quoteAnalyserBody() {
           <p>Run a local or community website? <a href="/tools/quote-widget" class="${link}">Add a free quote price checker to it</a>.</p>
         </aside>
 
-        <script src="/hobwell/quote-rules.js"></script>
-        <script src="/hobwell/quote-engine.js"></script>
+        <script src="/hobwell/quote-rules.js?v=1a2078f8"></script>
+        <script src="/hobwell/quote-engine.js?v=b111e157"></script>
         <script>
           (() => {
             const $ = id => document.getElementById(id);
@@ -201,8 +201,8 @@ export function quoteAnalyserBody() {
               return pdfLib;
             };
             const loadOcr = async onProgress => {
-              if (!window.Tesseract) await new Promise((resolve, reject) => { const s = Object.assign(document.createElement('script'), { src: '/hobwell/vendor/ocr/tesseract.min.js', onload: resolve, onerror: reject }); document.head.appendChild(s); });
-              if (!ocrWorker) ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: '/hobwell/vendor/ocr/worker.min.js', corePath: '/hobwell/vendor/ocr/', langPath: '/hobwell/vendor/ocr', workerBlobURL: false, gzip: true, logger: m => m.status === 'recognizing text' && onProgress(m.progress) });
+              if (!window.Tesseract) await new Promise((resolve, reject) => { const s = Object.assign(document.createElement('script'), { src: '/hobwell/vendor/ocr/tesseract.min.js?v=a8e29918', onload: resolve, onerror: reject }); document.head.appendChild(s); });
+              if (!ocrWorker) ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: '/hobwell/vendor/ocr/worker.min.js?v=aca12296', corePath: '/hobwell/vendor/ocr/', langPath: '/hobwell/vendor/ocr', workerBlobURL: false, gzip: true, logger: m => m.status === 'recognizing text' && onProgress(m.progress) });
               return ocrWorker;
             };
             // Phone photos are huge; about 2000px on the long side reads just as well, much faster.

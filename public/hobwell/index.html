@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=0530ac50">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e7217584">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -481,7 +481,7 @@
         <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
           <div class="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
             <div>
-            <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2"><span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3.5 py-1.5 text-sm font-bold text-[#1B3B30]"><iconify-icon icon="solar:shield-check-bold" width="16" aria-hidden="true"></iconify-icon>Free quote check</span><span class="text-[15px] font-semibold text-[#263E34]">Results in seconds. Paste it, snap it or forward it.</span></p>
+            <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2"><span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3.5 py-1.5 text-sm font-bold text-[#1B3B30]"><iconify-icon icon="solar:shield-check-bold" width="16" aria-hidden="true"></iconify-icon>Free quote check</span><span class="text-[15px] font-semibold text-[#263E34]">Results in seconds</span><span aria-hidden="true" class="h-1 w-1 rounded-full bg-[#263E34]"></span><span class="text-[15px] font-semibold text-[#263E34]">Paste, snap or forward</span></p>
             <h2 id="toolkit-title" class="max-w-3xl font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">Spot the traps in your quote <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">before you sign.</span></h2>
             </div>
             <p class="max-w-xl font-['Manrope'] text-xl font-medium leading-snug tracking-[-0.01em] text-[#263E34] text-pretty lg:pb-2">Catch big deposits, missing dates and prices that can change, in seconds. <span class="text-[#465245]">Then get the exact questions to send back before you pay a penny.</span></p>
@@ -503,10 +503,11 @@
 Start date to be confirmed.
 Materials included, old boiler removed and taken away.
 Price valid for 30 days.</textarea>
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Try an example quote"><span class="text-sm text-[#DDE4D3]">Try another:</span><button type="button" data-example="boiler" aria-pressed="true" class="rounded-full border border-[#FFFFFF]/25 px-3 py-1 text-sm font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] aria-pressed:border-[#E9A23B] aria-pressed:bg-[#E9A23B] aria-pressed:text-[#1B3B30]">Boiler swap</button><button type="button" data-example="kitchen" aria-pressed="false" class="rounded-full border border-[#FFFFFF]/25 px-3 py-1 text-sm font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] aria-pressed:border-[#E9A23B] aria-pressed:bg-[#E9A23B] aria-pressed:text-[#1B3B30]">Kitchen fit</button><button type="button" data-example="roof" aria-pressed="false" class="rounded-full border border-[#FFFFFF]/25 px-3 py-1 text-sm font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] aria-pressed:border-[#E9A23B] aria-pressed:bg-[#E9A23B] aria-pressed:text-[#1B3B30]">Roof repair</button></div>
                 <p id="home-quote-status" role="status" class="-mt-2 text-sm text-[#F6D9A4] empty:hidden"></p>
                 <div class="flex flex-col gap-3.5 rounded-2xl border border-[#3E6354] px-5 py-5">
                   <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8]">What it checks</p>
-                  <ul class="grid gap-x-6 gap-y-4 sm:grid-cols-2" aria-label="What the quote check looks for"><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Deposit size</span><span class="text-sm leading-snug text-[#C9D2B8]">30% or more up front is a lot to risk.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Fixed or changing price</span><span class="text-sm leading-snug text-[#C9D2B8]">Watch for “TBC”, “approx.” or “subject to”.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Start and finish dates</span><span class="text-sm leading-snug text-[#C9D2B8]">No date means no deadline to hold them to.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">VAT and certificates</span><span class="text-sm leading-snug text-[#C9D2B8]">Is VAT included? Who signs the work off?</span></span></li></ul>
+                  <ul class="grid gap-x-6 gap-y-4 sm:grid-cols-2" aria-label="What the quote check looks for"><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Deposit size</span><span class="text-sm leading-snug text-[#DDE4D3]">30% or more up front is a lot to risk.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Fixed or changing price</span><span class="text-sm leading-snug text-[#DDE4D3]">Watch for “TBC”, “approx.” or “subject to”.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Start and finish dates</span><span class="text-sm leading-snug text-[#DDE4D3]">No date means no deadline to hold them to.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">VAT and certificates</span><span class="text-sm leading-snug text-[#DDE4D3]">Is VAT included? Who signs it off?</span></span></li></ul>
                 </div>
                 <div class="flex flex-col gap-3 sm:flex-row">
                   <button type="submit" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Check my quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
@@ -521,8 +522,9 @@ Price valid for 30 days.</textarea>
                     <p id="quote-live-label" class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]">Result for the sample</p>
                     <h3 id="quote-example-title" class="mt-1.5 font-['Manrope'] text-xl font-semibold tracking-tight">New combi boiler · £2,450</h3>
                     <p id="quote-live-sub" class="mt-0.5 text-sm text-[#465245]">Pennway Heating Ltd, the sample company above</p>
+                    <p id="quote-live-fair" class="mt-2"><span class="inline-flex items-center gap-1 rounded-full bg-[#AFCDA3] px-2.5 py-0.5 text-xs font-bold text-[#12301F]"><iconify-icon icon="solar:check-circle-bold" width="14" aria-hidden="true"></iconify-icon>Fair price: typical £1,800–£2,800</span></p>
                   </div>
-                  <span id="quote-live-badge" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 to fix · 5 to ask</span>
+                  <span id="quote-live-badge" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>4 to fix · 5 to ask</span>
                 </div>
                 <dl id="quote-live-rows" class="mt-4 flex flex-col gap-2">
                     <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
@@ -537,14 +539,15 @@ Price valid for 30 days.</textarea>
                       <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Some of the price may change</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F2C46D] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#3D2604]">Not fixed</dd></div>
                       <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">“To be confirmed” means it isn’t fixed yet.</p>
                     </div>
-                    <div class="flex flex-col gap-1.5 rounded-2xl bg-[#F0F3E9] px-4 py-3.5">
-                      <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>The price</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#AFCDA3] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#12301F]">Fair</dd></div>
-                      <p class="pl-[26px] text-sm leading-snug text-[#465245]">Picked out and compared: typical £1,800–£2,800.</p>
+                    <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
+                      <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Asks for cash</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F2C46D] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#3D2604]">Cash preferred</dd></div>
+                      <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">Cash leaves you with little proof or protection.</p>
                     </div>
                 </dl>
-                <div id="quote-live-reply-box" class="mt-3 flex flex-col gap-2 rounded-2xl bg-[#F0F3E9] p-4">
-                  <p class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#244B3D]"><span>Ready-to-send reply</span><span class="shrink-0">Copy or WhatsApp</span></p>
+                <div id="quote-live-reply-box" class="mt-3 flex flex-col gap-2.5 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2"><p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#244B3D]">Ready-to-send reply</p><div class="flex gap-1.5"><button type="button" data-reply-copy class="inline-flex items-center gap-1 rounded-full border border-[#C9D2B8] bg-[#FFFFFF] px-2.5 py-1 text-xs font-semibold text-[#244B3D] transition hover:border-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><iconify-icon icon="solar:copy-linear" width="14" aria-hidden="true"></iconify-icon>Copy</button><button type="button" data-reply-wa class="inline-flex items-center gap-1 rounded-full bg-[#244B3D] px-2.5 py-1 text-xs font-semibold text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><iconify-icon icon="solar:chat-round-dots-linear" width="14" aria-hidden="true"></iconify-icon>WhatsApp</button></div></div>
                   <p id="quote-live-reply" class="rounded-2xl rounded-bl-md border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-snug text-[#263E34]">“Hi, thanks for the quote for £2,450. Before I go ahead, could you let me know: 1. Which parts of the price could change, and by how much? 2. Could we agree a smaller deposit…”</p>
+                  <p id="quote-live-more" class="flex items-center justify-between gap-3 text-xs text-[#465245]"><span>+ 4 more questions in the full reply</span><span id="quote-live-copied" role="status" class="font-semibold text-[#244B3D]"></span></p>
                 </div>
               </article>
             </div>
@@ -585,7 +588,7 @@ Price valid for 30 days.</textarea>
             }
           })();
         </script>
-        <script src="/hobwell/quote-rules.js?v=4f4c27f9" defer></script>
+        <script src="/hobwell/quote-rules.js?v=1a2078f8" defer></script>
         <script src="/hobwell/quote-engine.js?v=b111e157" defer></script>
         <script>
           // Live result: as the visitor edits the quote, re-run the same engine the full checker uses (in the
@@ -613,6 +616,7 @@ Price valid for 30 days.</textarea>
               if (shown === 'sample') { card.innerHTML = original; }
               shown = 'live';
               $('quote-live-label').textContent = 'Live result · updates as you type';
+              $('quote-live-fair').hidden = true;
               const badge = $('quote-live-badge'), rows = $('quote-live-rows'), replyBox = $('quote-live-reply-box');
               if (text.length < 40) {
                 $('quote-example-title').textContent = 'Waiting for your quote';
@@ -635,10 +639,47 @@ Price valid for 30 days.</textarea>
               if (r.reply) {
                 const flat = r.reply.replace(/\n+/g, ' ').replace(/\s*Thanks\.$/, '');
                 $('quote-live-reply').textContent = '“' + (flat.length > 170 ? flat.slice(0, 170).replace(/\s+\S*$/, '') + '…' : flat) + '”';
+                const total = (r.reply.match(/^\d+\. /gm) || []).length, previewed = (flat.slice(0, 170).match(/\b\d+\. /g) || []).length;
+                $('quote-live-more').firstElementChild.textContent = total > previewed ? '+ ' + (total - previewed) + ' more question' + (total - previewed === 1 ? '' : 's') + ' in the full reply' : total + ' question' + (total === 1 ? '' : 's') + ' in the reply';
                 replyBox.hidden = false;
               } else replyBox.hidden = true;
             };
             field.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 250); });
+            // Example quotes (no real company names or numbers): one tap swaps the text and the live result redraws.
+            const EXAMPLES = {
+              boiler: sample,
+              kitchen: 'Quote for a new kitchen fitted.\nTotal £8,200 including VAT.\nFull payment up front please, cash only.\nWork guaranteed for 12 months.',
+              roof: 'Roof repair: replace 5 broken tiles and repoint the ridge.\nApprox £650, 50% deposit before we start.\nWe can start next week, done in one day.\nAll waste taken away. Fully insured.',
+            };
+            const chips = [...document.querySelectorAll('#home-quote-form [data-example]')];
+            const markChip = () => chips.forEach(c => c.setAttribute('aria-pressed', String(EXAMPLES[c.dataset.example].trim() === field.value.trim())));
+            chips.forEach(chip => chip.addEventListener('click', () => {
+              field.value = EXAMPLES[chip.dataset.example];
+              markChip();
+              draw();
+              window.va?.('event', { name: 'Homepage quote example', data: { example: chip.dataset.example } });
+            }));
+            field.addEventListener('input', markChip);
+            // Copy and WhatsApp send the full reply for whatever is in the box (the sample until it's edited).
+            const fullReply = () => {
+              const text = field.value.trim().length >= 40 ? field.value.trim() : sample;
+              return window.HOBWELL_QUOTE_ENGINE ? window.HOBWELL_QUOTE_ENGINE.analyse(text).reply : '';
+            };
+            card.addEventListener('click', async event => {
+              const copy = event.target.closest('[data-reply-copy]'), wa = event.target.closest('[data-reply-wa]');
+              if (!copy && !wa) return;
+              const reply = fullReply();
+              if (!reply) return;
+              if (wa) {
+                window.open('https://wa.me/?text=' + encodeURIComponent(reply), '_blank', 'noopener');
+                window.va?.('event', { name: 'Homepage quote reply WhatsApp' });
+                return;
+              }
+              try { await navigator.clipboard.writeText(reply); $('quote-live-copied').textContent = 'Copied'; }
+              catch { $('quote-live-copied').textContent = 'Couldn’t copy here'; }
+              setTimeout(() => { if ($('quote-live-copied')) $('quote-live-copied').textContent = ''; }, 2400);
+              window.va?.('event', { name: 'Homepage quote reply copied' });
+            });
             document.querySelector('[data-clear-quote]')?.addEventListener('click', () => setTimeout(draw, 0));
           })();
         </script>
