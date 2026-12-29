@@ -380,6 +380,80 @@ function planningBox(town: Town, s: PlanningSummary | null) {
       </section>`
 }
 
+/** Towns app/api/local-register can answer for (one cached Companies House search each). */
+const REGISTER_TOWNS = new Set(['high-wycombe', 'marlow', 'beaconsfield'])
+
+/**
+ * Real local companies from the public register, for the town hubs the register API covers. Moved here from the
+ * homepage; the section stays hidden unless the town's companies load.
+ */
+function localRegisterSection(town: Town) {
+  if (!REGISTER_TOWNS.has(town.slug)) return ''
+  const name = escapeHtml(town.name)
+  return `
+      <section id="local-register" aria-labelledby="local-register-title" hidden data-register-town="${escapeHtml(town.slug)}" class="scroll-mt-6 py-10 lg:py-14">
+        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.7fr] lg:gap-16">
+          <div>
+            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Real local records</p>
+            <h2 id="local-register-title" class="font-['Manrope'] text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Look up any trade company around ${name} before you pay them.</h2>
+            <p aria-live="polite" class="mt-4 text-pretty text-[15px] leading-relaxed text-[#465245]"><span data-register-total>Hundreds of</span> limited companies in the trades homeowners hire are registered here and have traded for two years or more. Six are shown, picked at random each day. Each page shows the company’s Companies House status, filing record and any warning signs.</p>
+            <ul data-register-trades class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"></ul>
+          </div>
+          <div>
+            <form action="/check" method="get" role="search" aria-label="Check a company" class="mb-6 flex flex-col gap-3 rounded-[24px] bg-[#244B3D] p-4 sm:flex-row sm:items-center sm:p-5">
+              <label for="register-check" class="sr-only">Company name or number</label>
+              <input id="register-check" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="Their company name or number" class="h-12 w-full min-w-0 rounded-xl border border-transparent bg-[#FFFFFF] px-4 text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/40">
+              <button type="submit" class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-medium text-[#1B3B30] transition hover:bg-[#F1B456]">Check it now${icon('arrow-right', 16)}</button>
+            </form>
+            <p class="mb-3 text-sm text-[#465245]">Or pick one from the register:</p>
+            <ul data-register-sample class="flex flex-col divide-y divide-[#EEF0E9] rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] px-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:px-7"></ul>
+            <p class="mt-3 text-xs text-[#6A7566]">From Companies House. Listed, not recommended.</p>
+            <p class="mt-5 flex items-start gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-4 py-3.5 text-[15px] leading-snug text-[#263E34]">${icon('badge-check', 20, 'mt-0.5 text-[#244B3D]')}<span><span class="font-semibold">Can’t find them?</span> Sole traders aren’t on the register. <a href="/check#sole-traders" class="whitespace-nowrap font-medium text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Here’s what to ask them instead <span aria-hidden="true">→</span></a></span></p>
+          </div>
+        </div>
+        <script>
+          (() => {
+            const section = document.getElementById('local-register');
+            if (!section) return;
+            const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
+            fetch('/api/local-register?town=' + encodeURIComponent(section.dataset.registerTown))
+              .then(res => (res.ok ? res.json() : null))
+              .then(data => {
+                if (!data || !data.total || !Array.isArray(data.sample) || !data.sample.length) return;
+                section.querySelector('[data-register-total]').textContent = Number(data.total).toLocaleString('en-GB');
+                section.querySelector('[data-register-trades]').replaceChildren(...data.trades.map(t => {
+                  const link = el('a', 'text-[#465245] underline decoration-[#DDE2D5] underline-offset-4 transition hover:text-[#244B3D] hover:decoration-[#929E73]', t.label + ' · ' + Number(t.count).toLocaleString('en-GB'));
+                  link.href = t.href;
+                  const li = el('li');
+                  li.append(link);
+                  return li;
+                }));
+                section.querySelector('[data-register-sample]').replaceChildren(...data.sample.map(c => {
+                  const link = el('a', 'group -mx-3 grid items-center gap-x-5 gap-y-2 rounded-xl px-3 py-4 transition hover:bg-[#F0F3E9] sm:grid-cols-[minmax(0,1fr)_auto_auto]');
+                  link.href = '/check/' + encodeURIComponent(c.number);
+                  const who = el('span', 'flex min-w-0 flex-col gap-0.5');
+                  who.append(
+                    el('span', 'truncate font-[Manrope] text-[17px] font-medium tracking-[-0.01em] text-[#263E34] group-hover:text-[#244B3D]', c.name),
+                    el('span', 'text-sm text-[#465245]', [c.trade, c.since ? 'Since ' + c.since : null, 'No. ' + c.number].filter(Boolean).join(' · ')),
+                  );
+                  link.append(
+                    who,
+                    el('span', 'inline-flex w-fit items-center gap-1.5 rounded-full bg-[#244B3D] px-3 py-1 text-xs font-medium text-[#FFFFFF]', '✓ Active · trading 2+ years'),
+                    el('span', 'inline-flex items-center gap-1.5 text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4', 'Inspect record →'),
+                  );
+                  const li = el('li');
+                  li.append(link);
+                  return li;
+                }));
+                section.hidden = false;
+                if (location.hash === '#local-register') section.scrollIntoView();
+              })
+              .catch(() => {});
+          })();
+        </script>
+      </section>`
+}
+
 export async function townHubPage(town: Town, origin: string) {
   const [template, listed, doorstep, planning] = await Promise.all([
     loadTemplate('town'),
@@ -430,6 +504,7 @@ export async function townHubPage(town: Town, origin: string) {
         <h2 id="trades-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Find a professional by trade</h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</ul>
       </section>
+      ${localRegisterSection(town)}
       ${doorstepBox(town, doorstep)}
       ${planningBox(town, planning)}
       ${stepsSection()}
