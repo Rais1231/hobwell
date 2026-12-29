@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=776dd137">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e6ecdcb3">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -485,63 +485,75 @@
             <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-semibold text-[#263E34]">Paste a quote or add a photo.</span> In seconds, Hobwell flags big deposits, missing dates and missing VAT, and picks out the company and the price to check next.</p>
           </div>
 
-          <div class="mt-8 overflow-hidden rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF]">
-            <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-[#244B3D] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8] sm:px-8"><span class="text-[#FFFFFF]">Hobwell quote check</span><span>Free · no sign-up · read on your device</span></p>
-            <div class="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#EEF0E9]">
-              <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4 p-6 sm:p-8">
-                <div class="flex flex-wrap items-center justify-between gap-3"><label for="home-quote-text" class="font-['Manrope'] text-xl font-semibold tracking-tight text-[#263E34]">Paste your quote</label><div class="flex flex-wrap gap-2"><a href="/tools/quote-analyser#qa-upload" class="inline-flex items-center gap-1.5 rounded-full border border-[#C9D2B8] bg-[#FFFFFF] px-3 py-1.5 text-sm font-medium text-[#244B3D] transition hover:border-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><iconify-icon icon="solar:camera-linear" width="16" aria-hidden="true"></iconify-icon>Add a photo or PDF</a><button type="button" data-sample-quote class="inline-flex items-center gap-1.5 rounded-full border border-[#E9C98F] bg-[#FAF0DF] px-3 py-1.5 text-sm font-semibold text-[#5C3A06] transition hover:border-[#B7791F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9A23B]">Try a sample quote</button></div></div>
-                <textarea id="home-quote-text" rows="7" style="min-height:13rem" maxlength="30000" placeholder="e.g. Supply and fit a new combi boiler: £2,450. 40% deposit before we start. Start date to be confirmed." aria-describedby="home-quote-status" class="w-full flex-1 resize-y rounded-2xl border-2 border-[#C9D2B8] bg-[#FFFFFF] px-4 py-3 text-[15px] leading-relaxed text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/40"></textarea>
-                <p id="home-quote-status" role="status" class="-mt-2 text-sm text-[#8A5A12] empty:hidden"></p>
-                <div class="flex flex-col gap-3 sm:flex-row">
-                  <button type="submit" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] focus-visible:ring-offset-2">Check my quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
-                  <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#244B3D] bg-[#FFFFFF] px-5 text-[15px] font-medium text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><iconify-icon icon="solar:chat-round-dots-linear" width="18" aria-hidden="true"></iconify-icon>Forward it on WhatsApp</a>
+          <div class="mt-8 overflow-hidden rounded-[28px] bg-[#244B3D] text-[#FFFFFF]">
+            <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#3E6354] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8] sm:px-8"><span class="text-[#FFFFFF]">Hobwell quote check</span><span>Free · no sign-up · read on your device</span></p>
+            <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+              <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <label for="home-quote-text" class="font-['Manrope'] text-xl font-semibold tracking-tight">Paste your quote</label>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="/tools/quote-analyser#qa-upload" class="inline-flex items-center gap-1.5 rounded-full border border-[#C9D2B8]/60 px-3 py-1.5 text-sm font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]"><iconify-icon icon="solar:camera-linear" width="16" aria-hidden="true"></iconify-icon>Add a photo or PDF</a>
+                    <button type="button" data-clear-quote class="inline-flex items-center rounded-full border border-[#C9D2B8]/60 px-3 py-1.5 text-sm font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">Clear</button>
+                  </div>
                 </div>
-                <p class="text-sm text-[#465245]">Read on your device. The builder never knows you checked.</p>
+                <p class="-mt-2 text-sm text-[#C9D2B8]">A sample quote is filled in. Check it, or paste your own over it.</p>
+                <textarea id="home-quote-text" rows="6" maxlength="30000" placeholder="Copy it from the email or PDF: the work, the price, the deposit and the dates." aria-describedby="home-quote-status" style="min-height:11rem" class="w-full flex-1 resize-y rounded-2xl border-2 border-[#3E6354] bg-[#1F4335] px-4 py-3 text-[15px] leading-relaxed text-[#FFFFFF] outline-none placeholder:text-[#C9D2B8] focus:border-[#C9D2B8]">Quote for a new combi boiler fitted. Total price £2,450.
+40% deposit (£980) required before we start, cash preferred.
+Start date to be confirmed.</textarea>
+                <p id="home-quote-status" role="status" class="-mt-2 text-sm text-[#F6D9A4] empty:hidden"></p>
+                <div class="flex flex-col gap-3 sm:flex-row">
+                  <button type="submit" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Check my quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
+                  <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#C9D2B8]/70 px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]"><iconify-icon icon="solar:chat-round-dots-linear" width="18" aria-hidden="true"></iconify-icon>Forward it on WhatsApp</a>
+                </div>
+                <p class="text-sm text-[#C9D2B8]">Read on your device. The builder never knows you checked.</p>
               </form>
 
-              <div class="flex flex-col bg-[#244B3D] p-6 text-[#FFFFFF] sm:p-8">
+              <article aria-labelledby="quote-example-title" class="flex flex-col rounded-[22px] bg-[#FFFFFF] p-5 text-[#263E34] sm:p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8]">Example result</p>
-                    <h3 class="mt-1.5 font-['Manrope'] text-xl font-semibold tracking-tight text-[#FFFFFF]">New combi boiler · £2,450</h3>
-                    <p class="mt-0.5 text-sm text-[#C9D2B8]">Pennway Heating Ltd, the sample company above</p>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]">Result for the sample</p>
+                    <h3 id="quote-example-title" class="mt-1.5 font-['Manrope'] text-xl font-semibold tracking-tight">New combi boiler · £2,450</h3>
+                    <p class="mt-0.5 text-sm text-[#465245]">Pennway Heating Ltd, the sample company above</p>
                   </div>
                   <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 to fix · 7 to ask</span>
                 </div>
                 <dl class="mt-4 flex flex-col gap-2">
-                  <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FFFFFF] px-4 py-3.5">
-                    <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>A large deposit</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F6D9A4] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#4A2F05]">40% up front</dd></div>
-                    <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">£980 before work starts. 30% or more is a lot to risk.</p>
-                  </div>
-                  <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FFFFFF] px-4 py-3.5">
-                    <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>No sign-off mentioned</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F6D9A4] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#4A2F05]">Missing</dd></div>
-                    <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">Gas work needs a certificate. Ask who provides it.</p>
-                  </div>
-                  <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FFFFFF] px-4 py-3.5">
-                    <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Some of the price may change</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F6D9A4] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#4A2F05]">Not fixed</dd></div>
-                    <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">“To be confirmed” means it isn’t fixed yet.</p>
-                  </div>
-                  <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FFFFFF] px-4 py-3.5">
-                    <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>The price</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#CFE0C6] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#1B3B30]">Fair</dd></div>
-                    <p class="pl-[26px] text-sm leading-snug text-[#465245]">Picked out and compared: typical £1,800–£2,800.</p>
-                  </div>
+                    <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
+                      <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>A large deposit</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F6D9A4] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#4A2F05]">40% up front</dd></div>
+                      <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">£980 before work starts. 30% or more is a lot to risk.</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
+                      <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>No sign-off mentioned</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F6D9A4] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#4A2F05]">Missing</dd></div>
+                      <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">Gas work needs a certificate. Ask who provides it.</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
+                      <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Some of the price may change</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F6D9A4] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#4A2F05]">Not fixed</dd></div>
+                      <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">“To be confirmed” means it isn’t fixed yet.</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 rounded-2xl bg-[#F0F3E9] px-4 py-3.5">
+                      <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>The price</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#CFE0C6] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#1B3B30]">Fair</dd></div>
+                      <p class="pl-[26px] text-sm leading-snug text-[#465245]">Picked out and compared: typical £1,800–£2,800.</p>
+                    </div>
                 </dl>
-                <p class="mt-3 rounded-2xl border border-[#3E6354] bg-[#1F4335] px-4 py-3 text-sm leading-snug text-[#DDE2D5]"><span class="font-semibold text-[#FFFFFF]">Includes a ready-to-send reply</span> asking the builder about each point, to copy or send on WhatsApp.</p>
-              </div>
+                <p class="mt-3 rounded-2xl bg-[#F0F3E9] px-4 py-3 text-sm leading-snug text-[#263E34]"><span class="font-semibold">Includes a ready-to-send reply</span> asking the builder about each point, to copy or send on WhatsApp.</p>
+              </article>
             </div>
           </div>
         </div>
         <script>
-          // "Try a sample quote": the Pennway example shown on the right, ready to check in one more click.
-          document.querySelector('[data-sample-quote]')?.addEventListener('click', () => {
+          // The box starts with the sample quote. The first click into it selects it, so pasting replaces it; "Clear" empties it.
+          (() => {
             const field = document.getElementById('home-quote-text');
-            field.value = 'Quote for a new combi boiler fitted. Total price £2,450.\n40% deposit (£980) required before we start, cash preferred.\nStart date to be confirmed.';
-            document.getElementById('home-quote-status').textContent = '';
-            const go = document.querySelector('#home-quote-form button[type=submit]');
-            go.focus();
-            go.classList.add('ring-4', 'ring-[#E9A23B]/40');
-            setTimeout(() => go.classList.remove('ring-4', 'ring-[#E9A23B]/40'), 2400);
-          });
+            let fresh = true;
+            field?.addEventListener('focus', () => { if (fresh) { fresh = false; setTimeout(() => field.select(), 0); } });
+            field?.addEventListener('input', () => { fresh = false; });
+            document.querySelector('[data-clear-quote]')?.addEventListener('click', () => {
+              field.value = '';
+              fresh = false;
+              document.getElementById('home-quote-status').textContent = '';
+              field.focus();
+            });
+          })();
           // Pasted quotes go to the quote checker in this tab only (sessionStorage), never to a server.
           document.getElementById('home-quote-form')?.addEventListener('submit', event => {
             const field = document.getElementById('home-quote-text');
