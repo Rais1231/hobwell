@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=4921511a">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=eff78cf9">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <script src="/hobwell/vendor/lucide.min.js?v=a4ea31a7"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
@@ -96,7 +96,7 @@
               <a href="/guides" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Guides</span><span class="text-xs leading-relaxed text-[#465245]">Costs and checklists for jobs at home</span></a>
               <a href="/tools" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">All free tools</span><span class="text-xs leading-relaxed text-[#465245]">Everything we’ve built to help, in one place</span></a>
               <a href="/new" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">What’s new</span><span class="text-xs leading-relaxed text-[#465245]">The newest checks and tools, and why they help</span></a>
-              <a href="/#how-it-works" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">How Hobwell works</span><span class="text-xs leading-relaxed text-[#465245]">From a clear brief to a job done well</span></a>
+              <a href="/rules" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">How Hobwell works</span><span class="text-xs leading-relaxed text-[#465245]">From a clear brief to a job done well</span></a>
               <a href="/about" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">About Hobwell</span><span class="text-xs leading-relaxed text-[#465245]">Who we are, and why records beat ratings</span></a>
             </div>
           </div>
@@ -137,7 +137,7 @@
         <a href="/guides" class="block lg:hidden">Guides</a>
         <a href="/tools" class="block lg:hidden">All free tools</a>
         <a href="/new" class="block lg:hidden">What’s new</a>
-        <a href="/#how-it-works" class="block lg:hidden">How Hobwell works</a>
+        <a href="/rules" class="block lg:hidden">How Hobwell works</a>
         <a href="/about" class="block lg:hidden">About Hobwell</a>
         <a href="/business" class="block font-semibold lg:hidden">For tradespeople</a>
         <hr class="border-[#DDE2D5] lg:hidden">
@@ -569,6 +569,32 @@
             </div>
           </aside>
         </div>
+      </section>
+
+      <section id="how-it-works" data-reveal="" aria-labelledby="how-brief-heading" class="mt-8 scroll-mt-6 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:mt-9 sm:p-6">
+        <p class="text-xs uppercase tracking-widest text-[#465245]">How it works</p>
+        <h2 id="how-brief-heading" class="mt-2 text-lg font-normal tracking-tight">Up to 3 checked quotes, free. Three steps.</h2>
+        <ol class="mt-5 grid gap-5 border-t border-[#DDE2D5] pt-5 md:grid-cols-3 md:gap-6">
+          <li class="flex flex-col gap-1.5">
+            <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm font-semibold tabular-nums text-[#FFFFFF]">1</span>
+            <h3 class="mt-1 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 1: </span>Post your brief in a minute</h3>
+            <p class="text-[15px] leading-relaxed text-[#465245]">Describe the job in your own words.</p>
+            <p class="flex items-start gap-2 text-sm font-medium leading-snug text-[#244B3D]"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0"></i>Your name, number and address stay private</p>
+          </li>
+          <li class="flex flex-col gap-1.5">
+            <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm font-semibold tabular-nums text-[#FFFFFF]">2</span>
+            <h3 class="mt-1 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 2: </span>Compare up to 3 checked quotes</h3>
+            <p class="text-[15px] leading-relaxed text-[#465245]">Only nearby professionals can quote, chosen by fixed rules, never payment.</p>
+            <p class="flex items-start gap-2 text-sm font-medium leading-snug text-[#244B3D]"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0"></i>ID, insurance and registrations checked</p>
+          </li>
+          <li class="flex flex-col gap-1.5">
+            <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm font-semibold tabular-nums text-[#FFFFFF]">3</span>
+            <h3 class="mt-1 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 3: </span>Pay them directly, then record it</h3>
+            <p class="text-[15px] leading-relaxed text-[#465245]">Once the job’s done, say how it went and it can go on their work record.</p>
+            <p class="flex items-start gap-2 text-sm font-medium leading-snug text-[#244B3D]"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0"></i>Hobwell never holds your money</p>
+          </li>
+        </ol>
+        <p class="mt-5 border-t border-[#DDE2D5] pt-4 text-sm leading-relaxed text-[#465245]">Free to post, no booking fees. The professional you choose pays Hobwell one fixed match fee, never a share of your job. If nobody suitable is available, you’ll hear within three working days, and you won’t pay anything. <a href="/rules#matching" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Exactly how jobs are shared</a></p>
       </section>
 
       <section id="next-steps" data-reveal="" aria-labelledby="next-heading" class="mt-8 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-5 sm:mt-9 sm:p-6 shadow-[inset_0_1px_0_#ffffff]">
