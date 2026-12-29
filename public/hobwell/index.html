@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=0b16dbe8">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=a89d2e1b">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -705,6 +705,44 @@ Thanks, Dave</textarea>
             });
             document.querySelector('[data-clear-quote]')?.addEventListener('click', () => setTimeout(draw, 0));
           })();
+        </script>
+      </section>
+
+      <section id="what-we-do" aria-labelledby="what-we-do-title" class="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12 lg:pt-24">
+        <div class="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
+          <div>
+            <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2"><span class="inline-flex items-center gap-1.5 rounded-full bg-[#244B3D] px-3.5 py-1.5 text-sm font-bold text-[#FFFFFF]"><iconify-icon icon="solar:document-text-linear" width="16" aria-hidden="true"></iconify-icon>What Hobwell does</span><span class="text-[15px] font-semibold text-[#263E34]">All free for homeowners.</span></p>
+            <h2 id="what-we-do-title" class="font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">That was one free tool. <span class="underline decoration-[#E9A23B] decoration-[3px] underline-offset-[8px]">Here’s the rest.</span></h2>
+          </div>
+          <p class="max-w-xl font-['Manrope'] text-xl font-medium leading-snug tracking-[-0.01em] text-[#263E34] text-pretty lg:pb-2">Everything you need before you pay a builder, in one place. <span class="text-[#465245]">Jump to any of them, or keep scrolling and read it like a brochure.</span></p>
+        </div>
+        <nav aria-label="Everything Hobwell does" class="mt-10 lg:mt-14">
+          <ol class="flex flex-col border-t border-[#263E34] [counter-reset:toc]">
+            <li data-open-tab="tab-check"><a href="#path-check" class="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#DDE2D5] py-4 before:font-mono before:text-[13px] before:tabular-nums before:text-[#465245] before:content-[counter(toc,decimal-leading-zero)] [counter-increment:toc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_7rem_8rem] md:gap-6 lg:py-5"><span class="font-['Manrope'] text-xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] decoration-[#E9A23B] decoration-2 underline-offset-[6px] group-hover:underline sm:text-2xl lg:text-[1.75rem]">Check a builder</span><span class="hidden text-[15px] leading-snug text-[#465245] md:block">See a company’s record before you hand over a deposit.</span><span class="hidden h-16 w-28 overflow-hidden rounded-xl md:block"><img src="/hobwell/img/check-doorstep.webp" alt="" width="112" height="64" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><span class="justify-self-end whitespace-nowrap text-sm font-semibold text-[#263E34]">Check one →</span></a></li>
+            <li><a href="#toolkit" class="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#DDE2D5] py-4 before:font-mono before:text-[13px] before:tabular-nums before:text-[#465245] before:content-[counter(toc,decimal-leading-zero)] [counter-increment:toc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_7rem_8rem] md:gap-6 lg:py-5 -mx-3 rounded-xl border-transparent bg-[#F0F3E9] px-3"><span class="font-['Manrope'] text-xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] decoration-[#E9A23B] decoration-2 underline-offset-[6px] group-hover:underline sm:text-2xl lg:text-[1.75rem]">Check a quote</span><span class="hidden text-[15px] leading-snug text-[#465245] md:block">Spot the traps and get the questions to send back.</span><span class="hidden h-16 w-28 overflow-hidden rounded-xl md:block"><img src="/hobwell/img/check-quote.webp" alt="" width="112" height="64" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><span class="justify-self-end whitespace-nowrap text-sm font-semibold text-[#263E34]"><span class="rounded-full bg-[#E9A23B] px-2.5 py-1 text-xs font-bold text-[#1B3B30]">You’re here</span></span></a></li>
+            <li><a href="#common-jobs" class="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#DDE2D5] py-4 before:font-mono before:text-[13px] before:tabular-nums before:text-[#465245] before:content-[counter(toc,decimal-leading-zero)] [counter-increment:toc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_7rem_8rem] md:gap-6 lg:py-5"><span class="font-['Manrope'] text-xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] decoration-[#E9A23B] decoration-2 underline-offset-[6px] group-hover:underline sm:text-2xl lg:text-[1.75rem]">Know the fair price</span><span class="hidden text-[15px] leading-snug text-[#465245] md:block">Typical UK prices for 56 jobs, sourced and dated.</span><span class="hidden h-16 w-28 overflow-hidden rounded-xl md:block"><img src="/hobwell/img/cost.webp" alt="" width="112" height="64" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><span class="justify-self-end whitespace-nowrap text-sm font-semibold text-[#263E34]">See prices →</span></a></li>
+            <li data-follows="local-register" hidden><a href="#local-register" class="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#DDE2D5] py-4 before:font-mono before:text-[13px] before:tabular-nums before:text-[#465245] before:content-[counter(toc,decimal-leading-zero)] [counter-increment:toc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_7rem_8rem] md:gap-6 lg:py-5"><span class="font-['Manrope'] text-xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] decoration-[#E9A23B] decoration-2 underline-offset-[6px] group-hover:underline sm:text-2xl lg:text-[1.75rem]">Look up local companies</span><span class="hidden text-[15px] leading-snug text-[#465245] md:block">Real records for trade companies around High Wycombe.</span><span class="hidden h-16 w-28 overflow-hidden rounded-xl md:block"><img src="/hobwell/img/town.webp" alt="" width="112" height="64" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><span class="justify-self-end whitespace-nowrap text-sm font-semibold text-[#263E34]">Look one up →</span></a></li>
+            <li><a href="#how-it-works" class="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#DDE2D5] py-4 before:font-mono before:text-[13px] before:tabular-nums before:text-[#465245] before:content-[counter(toc,decimal-leading-zero)] [counter-increment:toc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_7rem_8rem] md:gap-6 lg:py-5"><span class="font-['Manrope'] text-xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] decoration-[#E9A23B] decoration-2 underline-offset-[6px] group-hover:underline sm:text-2xl lg:text-[1.75rem]">Get 3 checked quotes</span><span class="hidden text-[15px] leading-snug text-[#465245] md:block">Describe the job once and get up to 3 checked quotes, free.</span><span class="hidden h-16 w-28 overflow-hidden rounded-xl md:block"><img src="/hobwell/img/brief-home.webp" alt="" width="112" height="64" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><span class="justify-self-end whitespace-nowrap text-sm font-semibold text-[#263E34]">Get quotes →</span></a></li>
+            <li><a href="#trades-band" class="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#DDE2D5] py-4 before:font-mono before:text-[13px] before:tabular-nums before:text-[#465245] before:content-[counter(toc,decimal-leading-zero)] [counter-increment:toc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244B3D] md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_7rem_8rem] md:gap-6 lg:py-5"><span class="font-['Manrope'] text-xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] decoration-[#E9A23B] decoration-2 underline-offset-[6px] group-hover:underline sm:text-2xl lg:text-[1.75rem]">For tradespeople</span><span class="hidden text-[15px] leading-snug text-[#465245] md:block">Win work on your record, without paying for leads.</span><span class="hidden h-16 w-28 overflow-hidden rounded-xl md:block"><img src="/hobwell/img/business.webp" alt="" width="112" height="64" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><span class="justify-self-end whitespace-nowrap text-sm font-semibold text-[#263E34]">Join free →</span></a></li>
+          </ol>
+        </nav>
+        <script>
+          // The local records row mirrors its section, which only appears once real records load; "Check a builder"
+          // also switches the hero back to its tab.
+          const wireContents = () => {
+            document.querySelectorAll('#what-we-do [data-follows]').forEach(row => {
+              const target = document.getElementById(row.dataset.follows);
+              if (!target) return;
+              const sync = () => { row.hidden = target.hidden; };
+              sync();
+              new MutationObserver(sync).observe(target, { attributes: true, attributeFilter: ['hidden'] });
+            });
+            document.querySelectorAll('#what-we-do [data-open-tab] a').forEach(link => link.addEventListener('click', () => {
+              document.getElementById(link.parentElement.dataset.openTab)?.click();
+            }));
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireContents);
+          else wireContents();
         </script>
       </section>
 
