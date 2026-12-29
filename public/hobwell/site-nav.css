@@ -151,6 +151,17 @@ body > [data-site-banner] > a:hover { border-bottom-color: #EEF1DF; }
   html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.3281; }
 }
 
+/* Big, tall monitors have room for the hero at a larger size, so these pages show at 85% there instead of 72%: at 72%
+   the text and cards came out smaller than on a phone, with wide empty gaps. Laptops and short screens keep 72% (above)
+   so the whole hero still fits in view. --hz and the header zoom follow the same rule as above (100% / 85%). */
+@media (min-width: 1680px) and (min-height: 900px) {
+  html:is([data-page="home"], [data-scale="home"]) { zoom: 0.85; --hz: 1.1765; }
+  html:is([data-page="home"], [data-scale="home"]) .min-h-screen { min-height: calc(100vh / 0.85); }
+  html:is([data-page="home"], [data-scale="home"]) .min-h-dvh { min-height: calc(100dvh / 0.85); }
+  html:is([data-page="home"], [data-scale="home"]) [data-hero] { min-height: calc(100dvh / 0.85 - 10rem); }
+  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.1765; }
+}
+
 /* The header bar is white, the same as the job record card, so it stands a step apart from the off-white page.
    (The [class] makes this win over the colour class written on each page's header.) */
 body > header[class] { background-color: #FFFFFF; }
