@@ -430,3 +430,4 @@ html[data-arrive] .hb-corner:not(.hb-corner-back) .hb-corner-fold { animation: h
 body > [data-site-banner] { justify-content: flex-start; text-align: left; padding-left: max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem)); padding-right: max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem)); }
 @media (min-width: 640px) { body > [data-site-banner] { padding-left: max(2rem, calc((100% - 80rem) / 2 + 2rem)); padding-right: max(2rem, calc((100% - 80rem) / 2 + 2rem)); } }
 @media (min-width: 1024px) { body > [data-site-banner] { padding-left: max(3rem, calc((100% - 80rem) / 2 + 3rem)); padding-right: max(3rem, calc((100% - 80rem) / 2 + 3rem)); } }
+body > [data-site-banner] > a { margin-left: auto; }
