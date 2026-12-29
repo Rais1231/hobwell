@@ -12,7 +12,7 @@ export function quoteAnalyserBody() {
         ${header('Free tool · before you sign', 'Quote and contract checker', 'Paste the text of a quote, estimate, web proposal or accountant’s engagement letter. In seconds you’ll see what’s clear, what’s missing and what to ask, with the company checked if its number is there. The text stays in your browser.')}
         ${checkJourney(1)}
         <form id="qa-form" class="flex flex-col gap-4" novalidate>
-          <div class="flex flex-col gap-2 rounded-2xl border border-dashed border-[#C9D1BD] bg-[#FAF9F6] p-4">
+          <div id="qa-upload" class="flex scroll-mt-28 flex-col gap-2 rounded-2xl border border-dashed border-[#C9D1BD] bg-[#FAF9F6] p-4">
             <label for="qa-file" class="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3 text-sm text-[#244B3D] transition hover:border-[#929E73] hover:bg-[#F0F3E9] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#DDE2D5]">${icon('camera', 16)}Upload a photo or PDF of the quote<input id="qa-file" type="file" accept="image/*,application/pdf" class="sr-only"></label>
             <p class="text-sm text-[#465245]">We read it on your device, so the quote isn’t uploaded anywhere. Clear photos of printed quotes work best.</p>
             <div id="qa-file-progress" hidden="" class="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8D4]"><div class="h-full w-0 rounded-full bg-[#244B3D] transition-[width]"></div></div>
