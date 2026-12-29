@@ -517,13 +517,13 @@
 
 // "Next page": every page ends by turning to the natural next one, like the foot of a brochure page, so the site
 // reads as one continuous publication. One map covers static and server-built pages; utility pages (sign-in,
-// account, admin, the brief form) aren't listed and get no band. Placed at the end of <main> so it lines up with
+// account, admin, the brief form) aren't listed and get no band. The homepage isn't listed either: its "Next steps
+// when you're hiring" section already turns to every next page. Placed at the end of <main> so it lines up with
 // the page's own column.
 (() => {
   const TRADES = 'plumbers|heating-engineers|electricians|handymen|gardeners';
   const TOWNS = 'high-wycombe|marlow|beaconsfield|amersham|aylesbury|maidenhead|slough|reading|oxford';
   const next = [
-    [/^\/$/, '/cost', 'What common jobs cost', 'Typical UK prices, so you know a fair quote when you see one.'],
     [/^\/cost\/?$/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
     [/^\/cost\/.+/, '/check', 'Before you pay, check the company', 'Its Companies House status, filing record and any warning signs, in seconds.'],
     [/^\/quote-check/, '/check', 'Check the company too', 'A fair price is half of it. See who you’d be paying.'],
