@@ -533,6 +533,7 @@
     [/^\/check(\/.*)?$/, '/guides', 'Guides for the jobs around your home', 'Plain-English costs and checklists for the days before you hire.'],
     [/^\/guides\/?$/, '/tools', 'Free tools for every step', 'Quote checks, Building Regulations, grants and more, in one place.'],
     [/^\/guides\/.+/, '/cost', 'What common jobs cost', 'Typical UK prices for the jobs people ask about most.'],
+    [/^\/new\/?$/, '/tools', 'Every free tool, in one place', 'Quote checks, Building Regulations, grants and more, all free.'],
     [/^\/tools\/?$/, '/experiences', 'Real records, not star ratings', 'How work actually went: quotes kept, problems put right.'],
     [/^\/experiences/, '/about', 'Why records beat ratings', 'Who we are, and the idea Hobwell is built on.'],
     [/^\/how-we-check/, '/rules', 'The rules every business keeps', 'How businesses are checked, matched and held to account.'],

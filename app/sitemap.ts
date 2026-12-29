@@ -22,6 +22,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/doorstep', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/check/companies', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/tools', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/new', priority: 0.6, changeFrequency: 'weekly' },
   { path: '/quote-check', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/survey-check', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/quote-compare', priority: 0.7, changeFrequency: 'monthly' },

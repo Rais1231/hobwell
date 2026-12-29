@@ -90,6 +90,8 @@ const nextConfig = {
     ...Object.fromEntries(TOWN_SLUGS.map(slug => [`/${slug}`, ['./public/hobwell/town.html']])),
     // Trade pages also show common jobs (lib/standard-briefs.ts), priced from the quote checker's list.
     ...Object.fromEntries(TRADE_SLUGS.flatMap(slug => [[`/${slug}`, ['./public/hobwell/town.html', './public/hobwell/standard-briefs.js', './public/hobwell/quote-jobs.js']], [`/${slug}/[location]`, ['./public/hobwell/town.html', './public/hobwell/standard-briefs.js', './public/hobwell/quote-jobs.js']]])),
+    // What's new reads its entries from the CMS at request time.
+    '/new': ['./public/hobwell/town.html', './.v0-cms/**/*.md'],
     '/guides': ['./public/hobwell/guides.html', './.v0-cms/**/*.md'],
     '/guides/[slug]': ['./public/hobwell/town.html', './.v0-cms/**/*.md'],
     '/sitemap.xml': ['./.v0-cms/**/*.md'],
