@@ -89,11 +89,11 @@
       [data-mode="check"] #path-check .text-\[\#263E34\]:not(form > div *) { color: #FFFFFF; }
       [data-mode="check"] #path-check .text-\[\#465245\]:not(form > div *) { color: #C9D2B8; }
       [data-mode="check"] #path-check a.text-\[\#244B3D\], [data-mode="check"] #path-check p a, [data-mode="check"] #path-check p a:hover { color: #FFFFFF; }
-      [data-mode="check"] #path-check ul li { background-color: rgba(255, 255, 255, 0.11); --tw-ring-color: rgba(255, 255, 255, 0.3); }
-      [data-mode="check"] #path-check ul li .text-\[\#465245\] { color: #E3E9D6; }
+      [data-mode="check"] #path-check ul.grid > li { background-color: rgba(255, 255, 255, 0.11); --tw-ring-color: rgba(255, 255, 255, 0.3); }
+      [data-mode="check"] #path-check ul.grid > li .text-\[\#465245\] { color: #E3E9D6; }
       [data-mode="check"] [data-hero-pill] { border-color: rgba(255, 255, 255, 0.3); background-color: rgba(255, 255, 255, 0.08); }
       [data-mode="check"] [data-hero-pill]:hover { background-color: rgba(255, 255, 255, 0.16); }
-      [data-mode="check"] #path-check ul li .text-\[\#465245\] { color: #DDE2D5; }
+      [data-mode="check"] #path-check ul.grid > li .text-\[\#465245\] { color: #DDE2D5; }
       [data-mode="check"] #path-check form > div { border-color: transparent; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55); }
       [data-mode="check"] [data-visual="home"] > p, [data-mode="check"] [data-visual="home"] > p .text-\[\#263E34\] { color: #D5DDC6; }
       /* Get checked quotes: deep oak, from the site's warm browns. The white form is the one bright action; anything
@@ -105,7 +105,9 @@
       [data-mode="home"] #path-home .text-\[\#263E34\]:not(form *) { color: #FFFFFF; }
       [data-mode="home"] #path-home .text-\[\#465245\]:not(form *) { color: #E6DCCB; }
       [data-mode="home"] #path-home .text-\[\#244B3D\]:not(form *) { color: #FFFFFF; }
-      [data-mode="home"] #path-home ul li { background-color: rgba(255, 255, 255, 0.11); --tw-ring-color: rgba(255, 255, 255, 0.3); }
+      [data-mode="home"] #path-home ul.grid > li { background-color: rgba(255, 255, 255, 0.11); --tw-ring-color: rgba(255, 255, 255, 0.3); }
+      [data-mode="check"] #path-check iconify-icon.text-\[\#244B3D\]:not(form *), [data-mode="home"] #path-home iconify-icon.text-\[\#244B3D\]:not(form *) { color: #E9A23B; }
+      [data-mode="home"] #path-home p a { color: #FFFFFF; }
       [data-mode="home"] #path-home form { border-color: transparent; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6); }
       [data-mode="home"] [data-visual="brief"] figure { background-color: #4A3D2F; }
       [data-mode="home"] [data-visual="brief"] figcaption { color: #E6DCCB; }
@@ -300,6 +302,11 @@
                 <button type="submit" class="flex h-12 shrink-0 items-center gap-2 rounded-xl px-5 text-[15px] bg-[#E9A23B] font-medium text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
               </div>
             </form>
+            <ul class="mt-6 flex max-w-2xl flex-col gap-3">
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Read from the official record.</span> Companies House status, accounts, insolvency and the directors’ past companies. Sole traders aren’t listed: <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4">what to ask them</a>.</p></li>
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Check the price too.</span> See how a quote compares with typical UK prices before you agree.</p></li>
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">ID and insurance, once checked.</span> Trades with a Hobwell record show the ID, insurance and registrations Hobwell has checked.</p></li>
+            </ul>
             <ul class="mt-6 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="The warning signs the company check looks for">
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3.5 text-center ring-1 ring-[#DDE2D5]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="text-[#E9A23B]"></iconify-icon><span class="mt-1.5 font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#263E34]">Struck off</span><span class="mt-0.5 text-[13px] text-[#465245]">Closing down</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3.5 text-center ring-1 ring-[#DDE2D5]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="text-[#E9A23B]"></iconify-icon><span class="mt-1.5 font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#263E34]">Insolvent</span><span class="mt-0.5 text-[13px] text-[#465245]">In administration</span></li>
@@ -310,7 +317,6 @@
               <a href="/quote-check" data-hero-pill class="inline-flex items-center gap-2 rounded-full border border-[#C9D2B8] px-4 py-2 text-sm font-medium text-[#244B3D] transition hover:bg-[#F0F3E9]"><iconify-icon icon="solar:tag-price-linear" width="16" aria-hidden="true"></iconify-icon>Check a quote’s price</a>
               <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill data-hero-pill class="inline-flex items-center gap-2 rounded-full border border-[#C9D2B8] px-4 py-2 text-sm font-medium text-[#244B3D] transition hover:bg-[#F0F3E9]"><iconify-icon icon="solar:chat-round-dots-linear" width="16" aria-hidden="true"></iconify-icon>Forward a quote on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
             </div>
-            <p class="mt-5 max-w-2xl text-[13px] leading-relaxed text-[#465245]">From Companies House. Hobwell confirms ID and insurance only for trades with a Hobwell record. Sole traders aren’t listed: <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4 hover:text-[#244B3D]">what to ask them</a>.</p>
           </div>
 
           <div id="path-home" role="tabpanel" aria-labelledby="tab-home" hidden class="w-full">
@@ -332,6 +338,11 @@
               </div>
             </form>
             <p id="form-error" role="alert" class="mt-3 hidden max-w-2xl rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
+            <ul class="mt-6 flex max-w-2xl flex-col gap-3">
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Your details stay private.</span> Trades see the job and your area, not your name or number, until you choose who to hear from.</p></li>
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Every trade is checked.</span> ID, insurance and registrations like Gas Safe, checked against the official source.</p></li>
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Free, with no account.</span> Nothing is posted until you send it, and Hobwell never holds your money.</p></li>
+            </ul>
             <ul class="mt-6 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="How getting quotes works">
               <li class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="mt-0.5 text-xs text-[#465245]">To write your brief</span><span class="font-['Manrope'] text-xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">1 min</span></li>
               <li class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="mt-0.5 text-xs text-[#465245]">Checked quotes</span><span class="font-['Manrope'] text-xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">Up to 3</span></li>
@@ -344,7 +355,6 @@
               <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Flickering light</button>
               <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Shelves</button>
             </div>
-            <p class="mt-5 max-w-2xl text-[13px] leading-relaxed text-[#465245]">Free, no account needed. Nothing is posted until you send it.</p>
           </div>
 
           <div id="path-trade" role="tabpanel" aria-labelledby="tab-trade" hidden class="w-full">
