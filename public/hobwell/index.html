@@ -535,7 +535,7 @@
               { name: 'Around the home', services: ['Handyman', 'Roof & driveway cleaning', 'Gardening & fencing', 'Roofing & driveways'] },
               { name: 'Bigger projects & more', services: ['Building & extensions', 'Air conditioning / HVAC', 'Accounting & tax'] },
             ];
-            const PER_GROUP = 5;
+            const PER_GROUP = 3;
             const placed = new Set();
             const columns = GROUPS.map(group => {
               const list = items.filter(s => group.services.includes(s.service));
@@ -596,7 +596,8 @@
                 <input id="how-postcode" name="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" class="h-12 w-full min-w-0 rounded-xl border border-[#C9D2B8] bg-[#FFFFFF] px-4 text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/40 uppercase">
                 <button type="submit" class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Get my quotes<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
               </div>
-              <p class="text-sm text-[#465245]">Free to post · your details stay private · <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">running a business?</a></p>
+              <p class="flex items-start gap-3 rounded-2xl border border-[#C9D2B8] bg-[#F0F3E9] px-4 py-3.5 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:shield-check-bold" width="22" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span><span class="font-semibold">No calls until you choose.</span> Your details stay private until you pick who to hear from.</span></p>
+              <p class="text-sm text-[#465245]">Free to post · <a href="/business" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">running a business?</a></p>
             </form>
           </div>
           <div class="flex flex-col justify-between gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9">
@@ -741,7 +742,7 @@
                 <div class="flex items-baseline justify-between gap-4 py-3"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="text-[#244B3D]"></iconify-icon>Per lead</dt><dd class="font-['Manrope'] text-3xl font-bold tracking-[-0.03em] tabular-nums">£0</dd></div>
                 <div class="flex items-baseline justify-between gap-4 pt-3"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="text-[#244B3D]"></iconify-icon>When you’re chosen</dt><dd class="font-['Manrope'] text-3xl font-bold tracking-[-0.03em] tabular-nums text-[#244B3D]">£9–£95</dd></div>
               </dl>
-              <p class="text-sm leading-relaxed text-[#465245]">One fixed fee by job size. Refunded if the customer doesn’t reply within 7 days.</p>
+              <p class="flex items-start gap-3 rounded-2xl border border-[#C9D2B8] bg-[#F0F3E9] px-4 py-3.5 text-[15px] leading-snug text-[#263E34]"><iconify-icon icon="solar:shield-check-bold" width="22" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span><span class="font-semibold">Fee back in full</span> if the customer doesn’t reply within 7 days. One fixed fee by job size.</span></p>
             </div>
           </div>
 
@@ -927,16 +928,16 @@
             <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${record.badgeStyle}">${icon(record.badgeIcon, 12)}${record.badge}</span>
             <span class="shrink-0 text-xs text-[#465245]">${record.date}</span>
           </div>
-          <h3 class="mt-4 font-['Manrope'] text-[17px] font-medium leading-snug tracking-[-0.01em] text-[#263E34]">“${record.quote}”</h3>
-          <p class="mb-3 mt-1.5 text-sm leading-relaxed text-[#465245]">${record.summary}</p>
-          <div class="mb-3 flex items-center gap-1.5 text-xs ${record.category === 'open' ? 'text-[#465245]' : 'text-[#465245]'}">
+          <h3 class="mt-4 font-['Manrope'] text-xl font-medium leading-snug tracking-[-0.01em] text-[#263E34]">“${record.quote}”</h3>
+          <p class="mb-3 mt-2 text-[15px] leading-relaxed text-[#465245]">${record.summary}</p>
+          <div class="mb-4 flex items-center gap-2 text-sm font-medium text-[#244B3D] ">
             <span class="flex shrink-0">${icon(record.attachmentIcon, 14)}</span>${record.attachment}
           </div>
           <div class="mt-auto flex items-center gap-2.5 border-t border-[#EEF0E9] pt-3.5">
             <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${record.iconStyle}">${icon(record.icon, 20)}</span>
             <div class="min-w-0 flex-1">
-              <p class="text-sm">${record.name}</p>
-              <p class="mt-0.5 text-xs text-[#465245]">${record.trade} · High Wycombe</p>
+              <p class="text-[15px] font-medium text-[#263E34]">${record.name}</p>
+              <p class="mt-0.5 text-sm text-[#465245]">${record.trade} · High Wycombe</p>
             </div>
             <button data-record="${record.name}" aria-label="Read ${record.name} example record" class="flex shrink-0 rounded-full p-2 transition hover:bg-[#F0F3E9]">${icon('arrow-right-up', 20)}</button>
           </div>
