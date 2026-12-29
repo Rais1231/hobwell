@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=574f4901">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=da7c0eff">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=0bb32b6d">
     <style>
       .hb-docket {
@@ -238,13 +238,13 @@
               Check your builder and quote
               <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">before you pay<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
             </h1>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">See whether the company is closing, has an insolvency history or overdue accounts, and whether the price is fair. Read straight from the official UK records, in seconds.</p>
+            <p class="mt-6 max-w-lg text-[17px] leading-relaxed text-[#4E5B4C] text-pretty"><span class="font-medium text-[#263E34]">Free, in seconds, from the official UK records.</span> See if the company is closing, has an insolvency history or overdue accounts, and whether the price is fair.</p>
 
             <form action="/check" method="get" role="search" class="mt-6 w-full max-w-lg">
-              <label for="hero-check-company" class="mb-1.5 block text-sm text-[#263E34]">The company’s name, number or phone</label>
-              <div class="flex items-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 pl-3.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
-                <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#4E5B4C]">
-                <button type="submit" class="flex h-9 shrink-0 items-center rounded-lg bg-[#1B3B30] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span></button>
+              <label for="hero-check-company" class="mb-2 block text-[15px] font-medium text-[#263E34]">The company’s name, number or phone</label>
+              <div class="flex items-center gap-2 rounded-2xl border border-[#C9D2B8] bg-[#FFFFFF] p-2 pl-4 shadow-[0_18px_40px_-20px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+                <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#263E34] outline-none placeholder:text-[#6A7566]">
+                <button type="submit" class="flex h-12 shrink-0 items-center gap-2 rounded-xl px-5 text-[15px] bg-[#E9A23B] font-medium text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
               </div>
             </form>
             <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill class="mt-3 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#C9D2B8] bg-[#FFFFFF] py-2 pl-2 pr-4 text-sm text-[#263E34] transition hover:border-[#244B3D] hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]">
@@ -252,24 +252,24 @@
               <span>Quote on WhatsApp? <span class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Forward it to Hobwell</span></span>
               <span class="sr-only">(opens WhatsApp)</span>
             </a>
-            <ul class="mt-3 flex max-w-lg flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#4E5B4C]" aria-label="What the company check looks at">
-              <li>Closed or being struck off</li>
-              <li>Insolvency history</li>
-              <li>Overdue accounts</li>
-              <li>Directors’ past failed companies</li>
-              <li>Pays suppliers late</li>
+            <ul class="mt-5 grid max-w-lg gap-x-6 gap-y-2 sm:grid-cols-2" aria-label="What the company check looks at">
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Closed or being struck off</li>
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Insolvency history</li>
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Overdue accounts</li>
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Directors’ failed companies</li>
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Pays suppliers late</li>
             </ul>
 
             <form action="/quote-check#result" method="get" class="mt-7 grid w-full max-w-lg gap-3 border-t border-[#DDE2D5] pt-6 sm:grid-cols-[minmax(0,1fr)_8rem_auto] sm:items-end">
               <div>
-                <label for="hero-quote-job" class="mb-1.5 block text-sm text-[#263E34]">Got a quote? The job</label>
-                <select id="hero-quote-job" name="job" data-quote-jobs class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30"></select>
+                <label for="hero-quote-job" class="mb-2 block text-[15px] font-medium text-[#263E34]">Got a quote? The job</label>
+                <select id="hero-quote-job" name="job" data-quote-jobs class="h-12 w-full rounded-xl border border-[#C9D2B8] bg-[#FFFFFF] px-3.5 text-[15px] text-[#263E34] outline-none focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/30"></select>
               </div>
               <div>
-                <label for="hero-quote-price" class="mb-1.5 block text-sm text-[#263E34]">They quoted (£)</label>
-                <input id="hero-quote-price" name="price" type="number" inputmode="decimal" required min="1" max="100000" step="1" placeholder="e.g. 140" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums text-[#263E34] outline-none placeholder:text-[#4E5B4C] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
+                <label for="hero-quote-price" class="mb-2 block text-[15px] font-medium text-[#263E34]">They quoted (£)</label>
+                <input id="hero-quote-price" name="price" type="number" inputmode="decimal" required min="1" max="100000" step="1" placeholder="e.g. 140" class="h-12 w-full rounded-xl border border-[#C9D2B8] bg-[#FFFFFF] px-3.5 text-[15px] tabular-nums text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/30">
               </div>
-              <button type="submit" class="inline-flex min-h-11 w-fit items-center rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Check the price</button>
+              <button type="submit" class="inline-flex h-12 w-fit items-center rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check the price</button>
             </form>
             <p class="mt-4 max-w-lg text-xs leading-relaxed text-[#4E5B4C]">Company facts come from Companies House. Hobwell only confirms ID and insurance for trades with a Hobwell record, so ask anyone else for proof. Sole traders aren’t on the register; <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4">what to ask them instead</a>.</p>
           </div>
@@ -281,15 +281,14 @@
               <br>
               done <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">well<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
             </h2>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">
-              Small fixes. Big plans. A home that feels right. Start with what you know. We’ll help you turn it into a clear brief for a local tradesperson.
-            </p>
+            <p class="mt-6 max-w-lg text-[17px] leading-relaxed text-[#4E5B4C] text-pretty"><span class="font-medium text-[#263E34]">Up to 3 checked local trades quote, free.</span> Describe the job in your own words and we’ll turn it into a clear brief, from a small fix to a big plan.</p>
 
-            <div class="mt-9 flex w-full max-w-lg items-center justify-between gap-4 text-[13px] text-[#4E5B4C] lg:mt-8">
-              <span>Your next step starts here</span>
-              <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path stroke-linejoin="round" d="M12 7.5V12l2.5 2.5"/></g></svg>Takes a minute</span>
-            </div>
-            <form id="job-form" novalidate class="mt-3 w-full max-w-lg scroll-mt-24 overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+            <ul class="mt-5 flex max-w-lg flex-col gap-2">
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Your details stay private until you choose</li>
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>ID and insurance checked on every quote</li>
+              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Hobwell never holds your money</li>
+            </ul>
+            <form id="job-form" novalidate class="mt-6 w-full max-w-lg scroll-mt-24 overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
               <div class="flex items-center gap-3 px-5 py-4">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14.36 4.08l.93-.93a3.93 3.93 0 0 1 5.56 5.56l-.93.93M14.36 4.08s.12 1.97 1.85 3.71c1.74 1.74 3.71 1.85 3.71 1.85M14.36 4.08 5.84 12.6c-.58.58-.87.87-1.11 1.18-.29.38-.54.78-.75 1.21-.17.37-.3.75-.56 1.53l-1.1 3.28-.26.8a.85.85 0 0 0 1.07 1.07l.8-.26 3.28-1.1c.78-.26 1.16-.39 1.53-.56.43-.2.83-.46 1.21-.75.31-.24.6-.53 1.18-1.11l8.52-8.52"/></svg>
                 <label for="quick-job" class="sr-only">What needs doing?</label>
@@ -300,7 +299,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.46 21.67a3.47 3.47 0 0 1-2.92 0C6.55 19.81 4 14.6 4 10.14 4 5.65 7.58 2 12 2s8 3.65 8 8.14c0 4.46-2.55 9.67-6.54 11.53Z"/><circle cx="12" cy="10" r="3"/></g></svg>
                 <label for="postcode" class="sr-only">Postcode</label>
                 <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-[15px] uppercase text-[#263E34] outline-none placeholder:normal-case placeholder:text-[#6A7566]">
-                <button type="submit" class="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Create brief<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
+                <button type="submit" class="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-5 text-[15px] bg-[#E9A23B] font-medium text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Get my quotes<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
               </div>
             </form>
             <p id="form-error" role="alert" class="mt-3 hidden max-w-lg rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
@@ -310,13 +309,7 @@
               <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Flickering light</button>
               <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Shelves</button>
             </div>
-            <p class="mt-3 max-w-lg text-[13px] leading-relaxed text-[#4E5B4C]">Free to create, with no account needed. Nothing is posted or booked.
-              Someone at the door offering work?
-              <a href="/check" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check a business in seconds <span aria-hidden="true">→</span></a>
-              Got a quote on WhatsApp? Forward it to
-              <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Hobwell on WhatsApp</a>
-              and we’ll check it.
-            </p>
+            <p class="mt-3 max-w-lg text-[13px] leading-relaxed text-[#4E5B4C]">Free, no account needed. Nothing is posted or booked until you send it. Got a quote already? <a href="/check" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check the business first</a>.</p>
 
             <div class="mt-6 flex w-full max-w-lg items-center gap-4 border-t border-[#DDE2D5] pt-5">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F3E9] text-[#6F7C53]">
