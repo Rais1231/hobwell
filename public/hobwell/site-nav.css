@@ -441,3 +441,7 @@ body > [data-site-banner] > a { margin-left: auto; }
   header.z-30 [data-contribute] { width: 2rem; height: 2rem; padding: 0; gap: 0; }
   header.z-30 [data-contribute] > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 }
+
+/* The homepage opens on the green check band; its folded "next page" corner competed with the search and the sample
+   check, so it's left off there. The next-page band at the foot of the page still leads on. Other pages keep theirs. */
+html[data-page="home"] .hb-corner { display: none; }
