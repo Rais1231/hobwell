@@ -121,6 +121,8 @@ header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"]
 /* The thin green strip at the very top: a touch more height and slightly larger, airier text, with a clean
    underline on the link. */
 body > [data-site-banner] { gap: 14px; padding-top: 10px; padding-bottom: 10px; font-size: 13px; letter-spacing: 0.01em; }
+/* Phones keep their screen for the page: the slogan strip is hidden there (the bottom "Check a builder" bar does the job). */
+@media (max-width: 639px) { body > [data-site-banner] { display: none; } }
 body > [data-site-banner] > span:first-child { width: 5px; height: 5px; }
 body > [data-site-banner] > a { border-bottom-color: rgba(238, 241, 223, 0.55); padding-bottom: 1px; transition: border-color 150ms ease; }
 body > [data-site-banner] > a:hover { border-bottom-color: #EEF1DF; }
