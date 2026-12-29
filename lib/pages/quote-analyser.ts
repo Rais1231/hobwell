@@ -82,6 +82,7 @@ export function quoteAnalyserBody() {
         </aside>
 
         <script src="/hobwell/quote-rules.js"></script>
+        <script src="/hobwell/quote-engine.js"></script>
         <script>
           (() => {
             const $ = id => document.getElementById(id);
@@ -103,31 +104,7 @@ export function quoteAnalyserBody() {
               window.va?.('event', { name: 'Quote example tried' });
             });
             // The question each check turns into, for the ready-to-send reply. Plain and polite, from the homeowner.
-            const QUESTIONS = {
-              'vat-plus': 'What is the total including VAT?',
-              'vat-missing': 'Does the price include VAT?',
-              'provisional': 'Which parts of the price could change, and by how much? Please agree any extra cost with me in writing first.',
-              'validity': 'How long is this price held for?',
-              'pay-upfront': 'Could we pay in stages as the work is done, rather than all up front?',
-              'deposit-large': 'Could we agree a smaller deposit, linked to materials, with the rest paid in stages?',
-              'pay-cash': 'Can I pay by bank transfer or card rather than cash?',
-              'schedule-missing': 'Could you set out what I pay and when?',
-              'waste-missing': 'Is clearing up and taking away waste included?',
-              'dates-missing': 'When can you start, and how long will the work take?',
-              'guarantee-missing': 'Is the work guaranteed, and for how long?',
-              'insurance-missing': 'Could you send me proof of your public liability insurance?',
-              'certificate': 'Who will provide the certificate or Building Regulations sign-off for this work?',
-              'deposit-non-refundable': 'When would the deposit be refunded?',
-              'limits-liability': 'Could you explain the limits on your responsibility in the terms?',
-              'building-regs': 'Does this job need Building Regulations sign-off, and who will arrange it?',
-              'cancellation': 'What are my cancellation rights?',
-              'web-ownership': 'Will I own the website and its content once it’s paid for?',
-              'web-running-costs': 'What will the running costs be after launch?',
-              'web-scope': 'Could you list exactly what is and isn’t included?',
-              'acct-fee': 'Is the fee fixed, and what would cost extra?',
-              'acct-body': 'Which professional body are you a member of?',
-              'acct-enquiry': 'What happens, and what would it cost, if HMRC opens an enquiry?',
-            };
+            const ENGINE = window.HOBWELL_QUOTE_ENGINE;
             const syncReply = () => { $('qa-reply-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent($('qa-reply-text').value); };
             $('qa-reply-text').addEventListener('input', syncReply);
             $('qa-reply-copy').addEventListener('click', async () => {
@@ -158,26 +135,16 @@ export function quoteAnalyserBody() {
               const text = $('qa-text').value.trim();
               if (text.length < 40) { $('qa-status').textContent = 'Paste a bit more of the quote: at least a few lines.'; $('qa-text').focus(); return; }
               $('qa-status').textContent = '';
-              const kind = kindOf(text);
-              const results = RULES.filter(rule => {
-                if (rule.kind !== 'any' && rule.kind !== kind) return false;
-                if (rule.onlyIf && !rule.onlyIf.some(r => r.test(text))) return false;
-                const found = rule.find.some(r => r.test(text));
-                return rule.when === 'present' ? found : !found;
-              });
-              // A clear "VAT included" beats "no mention of VAT"; both can't apply, but guard anyway.
-              const ids = new Set(results.map(r => r.id));
-              const shown = results.filter(r => !(r.id === 'vat-missing' && (ids.has('vat-included') || ids.has('vat-plus'))));
+              const analysis = ENGINE.analyse(text);
+              const { kind, shown, warn, ask, prices } = analysis;
               fired = shown.map(r => r.id);
-              shown.sort((a, b) => ORDER[a.tone] - ORDER[b.tone]);
-              const warn = shown.filter(r => r.tone === 'warn').length, ask = shown.filter(r => r.tone === 'ask').length;
               $('qa-title').textContent = warn ? warn + ' thing' + (warn === 1 ? '' : 's') + ' worth fixing before you sign' + (ask ? ', and ' + ask + ' to ask about' : '') : ask ? ask + ' thing' + (ask === 1 ? '' : 's') + ' to ask about before you sign' : 'This quote covers the main points';
               $('qa-kind').textContent = KIND_LABEL[kind];
               $('qa-items').innerHTML = shown.map(r => { const [ic, cls, label] = TONE[r.tone]; return '<li class="flex items-start gap-3 py-3"><i data-lucide="' + ic + '" class="mt-0.5 h-4 w-4 shrink-0 ' + cls + '" aria-hidden="true"></i><span><span class="block text-[15px] text-[#263E34]"><span class="sr-only">' + label + ': </span>' + esc(r.title) + '</span><span class="mt-0.5 block text-sm leading-relaxed text-[#465245]">' + esc(r.advice) + '</span></span></li>'; }).join('');
 
               // The company, if its number is in the quote ("Company No. 01234567", "Reg. no. SC123456").
               const extras = [];
-              const number = (text.match(/\\b(?:company|registration|registered|reg\\.?)\\s*(?:no\\.?|number|num\\.?)?\\s*[:.]?\\s*((?:SC|NI|OC|SO|NC)?\\d{6,8})\\b/i) || [])[1];
+              const number = analysis.rawNumber;
               if (number) {
                 const n = number.toUpperCase().replace(/^(\\d{6,7})$/, m => m.padStart(8, '0'));
                 extras.push('<p class="flex items-start gap-2 text-[15px] text-[#263E34]"><i data-lucide="building-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span>Company number ' + esc(n) + ' found. <a href="/check/' + encodeURIComponent(n) + '" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check the company before you pay a deposit</a>.</span></p>');
@@ -185,15 +152,12 @@ export function quoteAnalyserBody() {
                 extras.push('<p class="flex items-start gap-2 text-[15px] text-[#263E34]"><i data-lucide="building-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#5C4A2E]" aria-hidden="true"></i><span>It mentions a limited company but no company number. Limited companies must show their number on business documents, so ask for it, then <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">check the company</a>.</span></p>');
               }
               // Prices mentioned, largest first, so the visitor can check the total against typical UK prices.
-              const prices = [...text.matchAll(/£\\s?([\\d,]+(?:\\.\\d{2})?)/g)].map(m => Number(m[1].replace(/,/g, ''))).filter(n => n > 0).sort((a, b) => b - a);
               if (prices.length) extras.push('<p class="flex items-start gap-2 text-[15px] text-[#263E34]"><i data-lucide="pound-sterling" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span>The largest price mentioned is £' + prices[0].toLocaleString('en-GB') + '. <a href="/quote-check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See if it’s fair for the job</a>.</span></p>');
               $('qa-extras').innerHTML = extras.join('');
 
               // A ready-to-send reply: one plain question for each thing worth fixing or asking (fixes first, at most six).
-              const asks = shown.filter(r => r.tone !== 'good' && QUESTIONS[r.id]).slice(0, 6).map(r => QUESTIONS[r.id]);
-              if (asks.length) {
-                const price = prices.length ? ' for £' + prices[0].toLocaleString('en-GB') : '';
-                $('qa-reply-text').value = 'Hi, thanks for the quote' + price + '. Before I go ahead, could you let me know:\\n\\n' + asks.map((q, i) => (i + 1) + '. ' + q).join('\\n') + '\\n\\nThanks.';
+              if (analysis.reply) {
+                $('qa-reply-text').value = analysis.reply;
                 $('qa-reply-status').textContent = '';
                 syncReply();
                 $('qa-reply').hidden = false;

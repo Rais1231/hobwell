@@ -488,7 +488,6 @@
           </div>
 
           <div class="mt-10 overflow-hidden rounded-[28px] bg-[#244B3D] lg:mt-14 text-[#FFFFFF] lg:-mx-8">
-            <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#3E6354] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8] sm:px-8"><span class="text-[#FFFFFF]">Hobwell quote check</span><span>Free · no sign-up · read on your device</span></p>
             <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
               <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -513,19 +512,19 @@ Price valid for 30 days.</textarea>
                   <button type="submit" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Check my quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
                   <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#C9D2B8]/70 px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:border-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]"><iconify-icon icon="solar:chat-round-dots-linear" width="18" aria-hidden="true"></iconify-icon>Forward it on WhatsApp</a>
                 </div>
-                <p class="text-sm text-[#C9D2B8]">Read on your device. The builder never knows you checked.</p>
+                <p class="text-sm text-[#C9D2B8]">No sign-up. It’s read on your device, so the builder never knows you checked.</p>
               </form>
 
-              <article aria-labelledby="quote-example-title" class="flex flex-col rounded-[22px] bg-[#FFFFFF] p-5 text-[#263E34] sm:p-6">
+              <article id="quote-live" aria-labelledby="quote-example-title" class="flex flex-col rounded-[22px] bg-[#FFFFFF] p-5 text-[#263E34] sm:p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]">Result for the sample</p>
+                    <p id="quote-live-label" class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]">Result for the sample</p>
                     <h3 id="quote-example-title" class="mt-1.5 font-['Manrope'] text-xl font-semibold tracking-tight">New combi boiler · £2,450</h3>
-                    <p class="mt-0.5 text-sm text-[#465245]">Pennway Heating Ltd, the sample company above</p>
+                    <p id="quote-live-sub" class="mt-0.5 text-sm text-[#465245]">Pennway Heating Ltd, the sample company above</p>
                   </div>
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 to fix · 5 to ask</span>
+                  <span id="quote-live-badge" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 to fix · 5 to ask</span>
                 </div>
-                <dl class="mt-4 flex flex-col gap-2">
+                <dl id="quote-live-rows" class="mt-4 flex flex-col gap-2">
                     <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
                       <div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>A large deposit</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F2C46D] px-2.5 py-1 font-['Manrope'] text-sm font-bold text-[#3D2604]">40% up front</dd></div>
                       <p class="pl-[26px] text-sm leading-snug text-[#5C4415]">£980 before work starts. 30% or more is a lot to risk.</p>
@@ -543,9 +542,9 @@ Price valid for 30 days.</textarea>
                       <p class="pl-[26px] text-sm leading-snug text-[#465245]">Picked out and compared: typical £1,800–£2,800.</p>
                     </div>
                 </dl>
-                <div class="mt-3 flex flex-col gap-2 rounded-2xl bg-[#F0F3E9] p-4">
+                <div id="quote-live-reply-box" class="mt-3 flex flex-col gap-2 rounded-2xl bg-[#F0F3E9] p-4">
                   <p class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#244B3D]"><span>Ready-to-send reply</span><span class="shrink-0">Copy or WhatsApp</span></p>
-                  <p class="rounded-2xl rounded-bl-md border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-snug text-[#263E34]">“Hi, thanks for the quote for £2,450. Before I go ahead, could you let me know: 1. Which parts of the price could change, and by how much? 2. Could we agree a smaller deposit…”</p>
+                  <p id="quote-live-reply" class="rounded-2xl rounded-bl-md border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-snug text-[#263E34]">“Hi, thanks for the quote for £2,450. Before I go ahead, could you let me know: 1. Which parts of the price could change, and by how much? 2. Could we agree a smaller deposit…”</p>
                 </div>
               </article>
             </div>
@@ -584,6 +583,63 @@ Price valid for 30 days.</textarea>
             for (const select of [document.getElementById('home-quote-job'), document.getElementById('hero-quote-job')]) {
               if (select) for (const [name] of window.HOBWELL_QUOTE_JOBS || []) select.add(new Option(name, slug(name)));
             }
+          })();
+        </script>
+        <script src="/hobwell/quote-rules.js?v=4f4c27f9" defer></script>
+        <script src="/hobwell/quote-engine.js?v=b111e157" defer></script>
+        <script>
+          // Live result: as the visitor edits the quote, re-run the same engine the full checker uses (in the
+          // browser, nothing is sent) and redraw the card. Putting the sample back restores the hand-made card.
+          (() => {
+            const field = document.getElementById('home-quote-text');
+            const card = document.getElementById('quote-live');
+            if (!field || !card) return;
+            const $ = id => document.getElementById(id);
+            const sample = field.value.trim();
+            const original = card.innerHTML;
+            const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+            const firstSentence = t => (String(t).match(/^.*?[.!?](?=\s|$)/) || [String(t)])[0];
+            const money = n => '£' + n.toLocaleString('en-GB');
+            const WARN = '<iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon>';
+            const ASK = '<iconify-icon icon="solar:info-circle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>';
+            const row = (tone, title, sub, pill) => tone === 'warn'
+              ? '<div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5"><div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#3D2C0B]">' + WARN + '<span>' + esc(title) + '</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#F2C46D] px-2.5 py-1 font-[\'Manrope\'] text-sm font-bold text-[#3D2604]">' + esc(pill) + '</dd></div><p class="pl-[26px] text-sm leading-snug text-[#5C4415]">' + esc(sub) + '</p></div>'
+              : '<div class="flex flex-col gap-1.5 rounded-2xl bg-[#F0F3E9] px-4 py-3.5"><div class="flex items-center justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] font-semibold text-[#263E34]">' + ASK + '<span>' + esc(title) + '</span></dt><dd class="shrink-0 whitespace-nowrap rounded-full bg-[#AFCDA3] px-2.5 py-1 font-[\'Manrope\'] text-sm font-bold text-[#12301F]">' + esc(pill) + '</dd></div><p class="pl-[26px] text-sm leading-snug text-[#465245]">' + esc(sub) + '</p></div>';
+            let timer = 0, shown = 'sample';
+            const draw = () => {
+              const text = field.value.trim();
+              if (text === sample) { if (shown !== 'sample') { card.innerHTML = original; shown = 'sample'; } return; }
+              if (!window.HOBWELL_QUOTE_ENGINE) return;
+              if (shown === 'sample') { card.innerHTML = original; }
+              shown = 'live';
+              $('quote-live-label').textContent = 'Live result · updates as you type';
+              const badge = $('quote-live-badge'), rows = $('quote-live-rows'), replyBox = $('quote-live-reply-box');
+              if (text.length < 40) {
+                $('quote-example-title').textContent = 'Waiting for your quote';
+                $('quote-live-sub').textContent = 'Paste or type a few lines: the work, the price, the deposit and the dates.';
+                badge.hidden = true; rows.innerHTML = ''; replyBox.hidden = true;
+                return;
+              }
+              const r = window.HOBWELL_QUOTE_ENGINE.analyse(text);
+              $('quote-example-title').textContent = r.prices.length ? 'Your quote · ' + money(r.prices[0]) : 'Your quote';
+              $('quote-live-sub').textContent = r.number ? 'Company number ' + r.number + ' found: check the company next.' : r.limited ? 'A limited company with no number shown: ask for it.' : 'No company number found yet.';
+              badge.hidden = false;
+              badge.innerHTML = r.warn || r.ask
+                ? '<iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>' + r.warn + ' to fix · ' + r.ask + ' to ask'
+                : '<iconify-icon icon="solar:check-circle-bold" width="16" aria-hidden="true"></iconify-icon>Covers the main points';
+              const flags = r.shown.filter(f => f.tone !== 'good').slice(0, 3);
+              const extra = r.shown.filter(f => f.tone !== 'good').length - flags.length;
+              rows.innerHTML = flags.map(f => row(f.tone, f.title, firstSentence(f.advice), f.tone === 'warn' ? 'Fix' : 'Ask')).join('')
+                + (r.prices.length ? row('ask', 'The price', 'Compare ' + money(r.prices[0]) + ' with typical UK prices on the next step.', 'Check') : '')
+                + (extra > 0 ? '<p class="px-1 text-sm text-[#465245]">Plus ' + extra + ' more in the full check.</p>' : '');
+              if (r.reply) {
+                const flat = r.reply.replace(/\n+/g, ' ').replace(/\s*Thanks\.$/, '');
+                $('quote-live-reply').textContent = '“' + (flat.length > 170 ? flat.slice(0, 170).replace(/\s+\S*$/, '') + '…' : flat) + '”';
+                replyBox.hidden = false;
+              } else replyBox.hidden = true;
+            };
+            field.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 250); });
+            document.querySelector('[data-clear-quote]')?.addEventListener('click', () => setTimeout(draw, 0));
           })();
         </script>
       </section>
