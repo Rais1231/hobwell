@@ -93,6 +93,17 @@ export function quoteAnalyserBody() {
               delete $('qa-text').dataset.example;
               $('qa-example-note').hidden = true;
             });
+            // A quote pasted on the homepage arrives in this tab's sessionStorage (never sent anywhere): fill it in
+            // and check it straight away, once the submit handler below is attached.
+            setTimeout(() => {
+              try {
+                const handed = sessionStorage.getItem('hobwell:quote-text');
+                if (!handed) return;
+                sessionStorage.removeItem('hobwell:quote-text');
+                $('qa-text').value = handed.slice(0, 30000);
+                $('qa-form').requestSubmit();
+              } catch {}
+            }, 0);
             $('qa-form').addEventListener('submit', event => {
               event.preventDefault();
               const text = $('qa-text').value.trim();

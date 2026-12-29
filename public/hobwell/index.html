@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=2659a7d1">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=579aae06">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -504,73 +504,79 @@
       </section>
 
       <section id="toolkit" aria-labelledby="toolkit-title" class="bg-[#FFFFFF]">
-        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-24">
-          <div class="flex flex-col items-start lg:order-last">
+        <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+          <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
             <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#E9A23B]"></span>Before you sign · free quote check</p>
-            <h2 id="toolkit-title" class="max-w-xl font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.25rem]">Send us your quote. We’ll tell you if it’s <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">safe to sign.</span></h2>
-            <div class="mt-7 flex w-full max-w-xl items-center gap-5 rounded-2xl bg-[#FAF0DF] px-5 py-4 ring-1 ring-[#E9C98F]">
-              <span class="shrink-0 font-['Manrope'] text-[2rem] font-extrabold leading-none tracking-[-0.03em] text-[#7A4E0E]">£3,000</span>
-              <p class="text-[15px] leading-snug text-[#5C4415]"><span class="font-semibold text-[#3D2C0B]">is a 25% deposit on a £12,000 kitchen.</span> Once it’s paid, it’s hard to get back.</p>
-            </div>
-            <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-semibold text-[#263E34]">Paste it or add a photo.</span> In seconds you’ll see what’s missing or risky, with the company and the price picked out to check next.</p>
-            <div class="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row">
-              <a href="/tools/quote-analyser" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check your quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-              <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Forward it on WhatsApp<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-            </div>
-            <p class="mt-3 text-sm text-[#465245]">Free, no account. The builder never knows you checked.</p>
-            <nav aria-label="Single checks" class="mt-8 flex w-full max-w-xl flex-wrap gap-x-5 gap-y-2 border-t border-[#EEF0E9] pt-5 text-sm text-[#465245]">
-              <span>Just one thing?</span>
-              <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">The company</a>
-              <a href="/quote-check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">The price</a>
-              <a href="/tools/building-regs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Building rules</a>
-              <a href="/tools" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">All free tools</a>
-            </nav>
+            <h2 id="toolkit-title" class="font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">Spot the traps in your quote <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">before you sign.</span></h2>
+            <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-semibold text-[#263E34]">Paste a quote or add a photo.</span> In seconds, Hobwell flags big deposits, missing dates and missing VAT, and picks out the company and the price to check next.</p>
           </div>
-          <article aria-labelledby="quote-check-title" class="overflow-hidden rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)]">
-              <div class="bg-[#244B3D] px-6 pb-6 pt-5 text-[#FFFFFF] sm:px-7">
-                <p class="flex items-center justify-between gap-3 border-b border-[#3E6354] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8]"><span>Hobwell quote check · example</span><span class="shrink-0">Ready in seconds</span></p>
-                <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
+
+          <div class="mx-auto mt-12 max-w-6xl overflow-hidden rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)]">
+            <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-[#244B3D] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8] sm:px-8"><span class="text-[#FFFFFF]">Hobwell quote check</span><span>Free · no account · nothing uploaded</span></p>
+            <div class="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#EEF0E9]">
+              <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4 p-6 sm:p-8">
+                <label for="home-quote-text" class="font-['Manrope'] text-xl font-semibold tracking-tight text-[#263E34]">Paste your quote</label>
+                <textarea id="home-quote-text" rows="7" maxlength="30000" placeholder="Copy it from the email or PDF, or type the main parts: the work, the price, the deposit and the dates." aria-describedby="home-quote-status" class="w-full resize-y rounded-2xl border border-[#C9D2B8] bg-[#FAF9F6] px-4 py-3 text-[15px] leading-relaxed text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/40"></textarea>
+                <p id="home-quote-status" role="status" class="-mt-2 text-sm text-[#8A5A12] empty:hidden"></p>
+                <div class="flex flex-col gap-3 sm:flex-row">
+                  <button type="submit" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check my quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
+                  <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[#C9D2B8] bg-[#FFFFFF] px-5 text-[15px] font-medium text-[#244B3D] transition hover:border-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><iconify-icon icon="solar:chat-round-dots-linear" width="18" aria-hidden="true"></iconify-icon>Forward it on WhatsApp</a>
+                </div>
+                <p class="text-sm text-[#465245]">Got it on paper? <a href="/tools/quote-analyser" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Add a photo of it instead</a>. Read on your device; the builder never knows you checked.</p>
+              </form>
+
+              <div class="flex flex-col border-t border-[#EEF0E9] bg-[#FAF9F6] p-6 sm:p-8 lg:border-t-0">
+                <div class="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 id="quote-check-title" class="font-['Manrope'] text-2xl font-semibold tracking-tight">Kitchen refit · £12,400</h3>
-                    <p class="mt-1 text-sm text-[#C9D2B8]">From Pennway Heating Ltd (not a real company)</p>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]">Example result</p>
+                    <h3 class="mt-1.5 font-['Manrope'] text-xl font-semibold tracking-tight text-[#263E34]">New combi boiler · £2,450</h3>
+                    <p class="mt-0.5 text-sm text-[#465245]">Pennway Heating Ltd, the sample company above</p>
                   </div>
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 things to fix</span>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1.5 text-sm font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 things to fix</span>
                 </div>
-              </div>
-              <div class="px-6 pb-6 sm:px-7 sm:pb-7">
-                <dl class="flex flex-col divide-y divide-[#EEF0E9]">
-                  <div class="py-3">
-                  <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>The company</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#263E34]">In good standing</dd></div>
-                  <p class="mt-1 pl-[26px] text-[13px] leading-snug text-[#465245]">Active on the register, 6 years trading.</p>
-                </div>
-                  <div class="py-3">
-                  <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>The price</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#263E34]">Fair</dd></div>
-                  <p class="mt-1 pl-[26px] text-[13px] leading-snug text-[#465245]">Typical for a kitchen refit: £10,000–£15,000.</p>
-                </div>
-                  <div class="py-3">
-                  <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>The deposit</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#8A5A12]">40% up front</dd></div>
-                  <p class="mt-1 pl-[26px] text-[13px] leading-snug text-[#465245]">£4,960 before any work starts.</p>
-                </div>
-                  <div class="py-3">
-                  <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>The dates</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#8A5A12]">None given</dd></div>
-                  <p class="mt-1 pl-[26px] text-[13px] leading-snug text-[#465245]">“Start date to be confirmed.”</p>
-                </div>
-                  <div class="py-3">
-                  <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>VAT</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#8A5A12]">Not shown</dd></div>
-                  <p class="mt-1 pl-[26px] text-[13px] leading-snug text-[#465245]">Not clear if the total includes it.</p>
-                </div>
+                <dl class="mt-3 flex flex-col divide-y divide-[#EEF0E9] border-t border-[#EEF0E9]">
+                  <div class="py-2.5">
+                    <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>A large deposit</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#8A5A12]">40% up front</dd></div>
+                    <p class="mt-0.5 pl-[26px] text-[13px] leading-snug text-[#465245]">£980 before work starts. 30% or more is a lot to risk.</p>
+                  </div><div class="py-2.5">
+                    <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>No sign-off mentioned</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#8A5A12]">Missing</dd></div>
+                    <p class="mt-0.5 pl-[26px] text-[13px] leading-snug text-[#465245]">Gas work needs a certificate. Ask who provides it.</p>
+                  </div><div class="py-2.5">
+                    <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Some of the price may change</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#8A5A12]">Not fixed</dd></div>
+                    <p class="mt-0.5 pl-[26px] text-[13px] leading-snug text-[#465245]">“To be confirmed” means it isn’t fixed yet.</p>
+                  </div><div class="py-2.5">
+                    <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:info-circle-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#465245]"></iconify-icon><span>No mention of VAT</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#465245]">Ask</dd></div>
+                    <p class="mt-0.5 pl-[26px] text-[13px] leading-snug text-[#465245]">One of 7 things to ask about.</p>
+                  </div><div class="py-2.5">
+                    <div class="flex items-baseline justify-between gap-4"><dt class="flex items-center gap-2 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>The price</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#263E34]">Fair</dd></div>
+                    <p class="mt-0.5 pl-[26px] text-[13px] leading-snug text-[#465245]">Picked out and compared: typical £1,800–£2,800.</p>
+                  </div>
                 </dl>
-                <div class="mt-2 rounded-2xl bg-[#F0F3E9] p-4">
-                  <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#244B3D]">Before you sign, ask them to</p>
-                  <ol class="mt-2 flex list-decimal flex-col gap-1 pl-5 text-[15px] leading-snug text-[#263E34]">
-                    <li>Split the deposit into stages tied to the work.</li>
-                    <li>Add a start and a finish date.</li>
-                    <li>Confirm whether VAT is included.</li>
-                  </ol>
-                </div>
               </div>
-            </article>
+            </div>
+          </div>
+
+          <nav aria-label="Single checks" class="mx-auto mt-8 flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#465245]">
+            <span>Just one thing?</span>
+            <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check the company</a>
+            <a href="/quote-check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check the price</a>
+            <a href="/tools/building-regs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Building rules</a>
+            <a href="/tools" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">All free tools</a>
+          </nav>
         </div>
+        <script>
+          // Pasted quotes go to the quote checker in this tab only (sessionStorage), never to a server.
+          document.getElementById('home-quote-form')?.addEventListener('submit', event => {
+            const field = document.getElementById('home-quote-text');
+            const status = document.getElementById('home-quote-status');
+            const text = field.value.trim();
+            event.preventDefault();
+            if (text.length < 40) { status.textContent = 'Paste a bit more of the quote: at least a few lines.'; field.focus(); return; }
+            try { sessionStorage.setItem('hobwell:quote-text', text.slice(0, 30000)); } catch {}
+            window.va?.('event', { name: 'homepage_quote_paste' });
+            location.href = '/tools/quote-analyser';
+          });
+        </script>
         <script>
           (() => {
             // Same short code as the shareable /quote-check links (the slug in lib/quote-check.ts), for clean addresses.
