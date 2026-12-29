@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=f87838d5">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=09924215">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -484,10 +484,10 @@
             <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#E9A23B]"></span>Before you sign · free quote check</p>
             <h2 id="toolkit-title" class="max-w-3xl font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">Spot the traps in your quote <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">before you sign.</span></h2>
             </div>
-            <p class="max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty lg:pb-2"><span class="font-semibold text-[#263E34]">Paste a quote or add a photo.</span> In seconds, Hobwell flags big deposits, missing dates and missing VAT, and picks out the company and the price to check next.</p>
+            <p class="max-w-xl font-['Manrope'] text-xl font-medium leading-snug tracking-[-0.01em] text-[#263E34] text-pretty lg:pb-2">Catch big deposits, missing dates and prices that can change, in seconds. <span class="text-[#465245]">Then get the exact questions to send back before you pay a penny.</span></p>
           </div>
 
-          <div class="mt-8 overflow-hidden rounded-[28px] bg-[#244B3D] text-[#FFFFFF] lg:-mx-8">
+          <div class="mt-10 overflow-hidden rounded-[28px] bg-[#244B3D] lg:mt-14 text-[#FFFFFF] lg:-mx-8">
             <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#3E6354] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8] sm:px-8"><span class="text-[#FFFFFF]">Hobwell quote check</span><span>Free · no sign-up · read on your device</span></p>
             <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
               <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4">
@@ -499,13 +499,15 @@
                   </div>
                 </div>
                 <p class="-mt-2 text-sm text-[#C9D2B8]">A sample quote is filled in. Check it, or paste your own over it.</p>
-                <textarea id="home-quote-text" rows="5" maxlength="30000" placeholder="Copy it from the email or PDF: the work, the price, the deposit and the dates." aria-describedby="home-quote-status" style="min-height:9rem" class="w-full flex-1 resize-y rounded-2xl border-2 border-[#FFFFFF]/25 bg-[#163A2D] px-4 py-3 text-[15px] leading-relaxed text-[#FFFFFF] outline-none placeholder:text-[#C9D2B8] focus:border-[#FFFFFF]/60">Quote for a new combi boiler fitted. Total price £2,450.
+                <textarea id="home-quote-text" rows="6" maxlength="30000" placeholder="Copy it from the email or PDF: the work, the price, the deposit and the dates." aria-describedby="home-quote-status" style="min-height:9rem" class="w-full flex-1 resize-y rounded-2xl border-2 border-[#FFFFFF]/25 bg-[#163A2D] px-4 py-3 text-[15px] leading-relaxed text-[#FFFFFF] outline-none placeholder:text-[#C9D2B8] focus:border-[#FFFFFF]/60">Quote for a new combi boiler fitted. Total price £2,450.
 40% deposit (£980) required before we start, cash preferred.
-Start date to be confirmed.</textarea>
+Start date to be confirmed.
+Materials included, old boiler removed and taken away.
+Price valid for 30 days.</textarea>
                 <p id="home-quote-status" role="status" class="-mt-2 text-sm text-[#F6D9A4] empty:hidden"></p>
                 <div class="flex flex-col gap-3.5 rounded-2xl border border-[#3E6354] px-5 py-5">
                   <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9D2B8]">What it checks</p>
-                  <ul class="grid grid-cols-2 gap-x-6 gap-y-3" aria-label="What the quote check looks for"><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Deposit size</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Start dates</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>VAT</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Price changes</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Cash and stages</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Certificates</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Guarantees and insurance</li><li class="flex items-center gap-2.5 text-[15px] text-[#E6EBE1]"><iconify-icon icon="solar:check-circle-linear" width="18" aria-hidden="true" class="shrink-0 text-[#E9A23B]"></iconify-icon>Cancellation rights</li></ul>
+                  <ul class="grid gap-x-6 gap-y-4 sm:grid-cols-2" aria-label="What the quote check looks for"><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Deposit size</span><span class="text-sm leading-snug text-[#C9D2B8]">30% or more up front is a lot to risk.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Fixed or changing price</span><span class="text-sm leading-snug text-[#C9D2B8]">Watch for “TBC”, “approx.” or “subject to”.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">Start and finish dates</span><span class="text-sm leading-snug text-[#C9D2B8]">No date means no deadline to hold them to.</span></span></li><li class="flex items-start gap-2.5"><iconify-icon icon="solar:check-circle-linear" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#E9A23B]"></iconify-icon><span class="flex flex-col gap-0.5"><span class="text-base font-medium text-[#FFFFFF]">VAT and certificates</span><span class="text-sm leading-snug text-[#C9D2B8]">Is VAT included? Who signs the work off?</span></span></li></ul>
                 </div>
                 <div class="flex flex-col gap-3 sm:flex-row">
                   <button type="submit" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">Check my quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
@@ -521,7 +523,7 @@ Start date to be confirmed.</textarea>
                     <h3 id="quote-example-title" class="mt-1.5 font-['Manrope'] text-xl font-semibold tracking-tight">New combi boiler · £2,450</h3>
                     <p class="mt-0.5 text-sm text-[#465245]">Pennway Heating Ltd, the sample company above</p>
                   </div>
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 to fix · 7 to ask</span>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E9A23B] px-3 py-1.5 text-sm font-semibold text-[#1B3B30]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>3 to fix · 5 to ask</span>
                 </div>
                 <dl class="mt-4 flex flex-col gap-2">
                     <div class="flex flex-col gap-1.5 rounded-2xl bg-[#FAF0DF] px-4 py-3.5">
