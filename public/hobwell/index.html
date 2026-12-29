@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=35d2428e">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=d48b5aba">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=d394fa9c">
     <style>
       .hb-docket {
@@ -61,6 +61,16 @@
       @media (prefers-reduced-motion: no-preference) {
         [data-docket-photo] { animation: hb-drop 0.8s cubic-bezier(.22,1,.36,1) both; }
         [data-docket] { animation: hb-rise 0.9s 0.15s cubic-bezier(.22,1,.36,1) both; }
+        /* An amber link joins each step to the next one, and stops at the last step. */
+        #how-it-works ol > li:not(:last-child)::after { content: ''; position: absolute; left: 1.25rem; top: 2.5rem; bottom: -1.75rem; width: 2px; transform: translateX(-50%); background: #E9A23B; }
+        /* The single example record reads as one wide split card on laptops: photo left, record right. */
+        @media (min-width: 1024px) {
+          [data-examples] > article:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 1.75rem; padding: 1.75rem 1.75rem 1.75rem 0; }
+          [data-examples] > article > a:first-child { grid-row: 1 / -1; margin: -1.75rem 0; }
+          [data-examples] > article > a:first-child img { height: 100%; aspect-ratio: auto; }
+          [data-examples] > article > :not(:first-child) { grid-column: 2; }
+          [data-examples] > article > :last-child { align-self: end; }
+        }
         [data-stamp] { animation: hb-stamp 0.45s 0.95s cubic-bezier(.3,1.6,.5,1) both; }
       }
       /* The hero shows the card for the open tab: the sample check, or the trades card. */
@@ -498,14 +508,14 @@
       </section>
 
       <section id="common-jobs" aria-labelledby="common-jobs-title" hidden="" class="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12 lg:pt-24">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <div class="flex max-w-3xl flex-col gap-4">
           <div>
             <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Typical prices</p>
             <h2 id="common-jobs-title" class="font-['Manrope'] text-[2.125rem] font-semibold leading-[1.05] tracking-[-0.035em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">Know the fair price before anyone quotes.</h2>
           </div>
-          <p class="max-w-md text-[15px] leading-relaxed text-[#465245] text-pretty">Tap a job and the job post is written for you. Checked local professionals then quote the real price.</p>
+          <p class="max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty">Tap a job and the job post is written for you. Checked local professionals then quote the real price.</p>
         </div>
-        <div id="common-jobs-list" class="mt-8 grid gap-x-10 gap-y-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-2 sm:p-9 lg:grid-cols-4"></div>
+        <div id="common-jobs-list" class="mt-8 grid gap-x-12 gap-y-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-2 sm:p-9 lg:grid-cols-4"></div>
         <div class="mt-6"><a href="/cost" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">See all 56 job prices<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a></div>
         <script>
           (() => {
@@ -535,7 +545,7 @@
             // A job from a trade not listed above still appears, in the last column.
             const rest = items.filter(s => !placed.has(s.slug));
             if (rest.length) columns[columns.length - 1].list.push(...rest);
-            const row = s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="group -mx-2 flex items-baseline justify-between gap-4 rounded-lg px-2 py-2.5 transition hover:bg-[#F0F3E9]"><span class="min-w-0 text-sm leading-snug text-[#263E34] transition group-hover:text-[#244B3D]">${esc(s.title)}</span><span class="shrink-0 whitespace-nowrap text-[13px] tabular-nums text-[#465245]">${money(s.range[0])}–${money(s.range[1])}</span></a></li>`;
+            const row = s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="group -mx-2 flex items-baseline justify-between gap-5 rounded-lg px-2 py-3.5 transition hover:bg-[#F0F3E9]"><span class="min-w-0 text-sm leading-snug text-[#263E34] transition group-hover:text-[#244B3D]">${esc(s.title)}</span><span class="shrink-0 whitespace-nowrap text-[13px] tabular-nums text-[#465245]">${money(s.range[0])}–${money(s.range[1])}</span></a></li>`;
             document.getElementById('common-jobs-list').innerHTML = columns.filter(c => c.list.length).map(c => `
               <div class="min-w-0">
                 <h3 class="border-b border-[#EEF0E9] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]">${esc(c.name)}</h3>
@@ -590,23 +600,22 @@
             </form>
           </div>
           <div class="flex flex-col justify-between gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9">
-          <ol class="relative grid gap-8 md:grid-cols-3 md:gap-6">
-            <span aria-hidden="true" class="absolute left-0 right-0 top-5 hidden h-0.5 bg-[#E9A23B] md:block"></span>
-            <li class="relative flex flex-col gap-3">
-              <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#244B3D] font-[Manrope] text-base font-bold tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF]">1</span>
-              <h3 class="mt-1 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 1: </span>Post your brief in a minute</h3>
+          <ol class="relative flex flex-col gap-7">
+            <li class="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 [&>*:not(:first-child)]:col-start-2">
+              <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#244B3D] font-[Manrope] text-base font-bold tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF] row-span-3">1</span>
+              <h3 class="mt-2 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 1: </span>Post your brief in a minute</h3>
               <p class="text-[15px] leading-relaxed text-[#465245]">Describe the job in your own words.</p>
               <p class="flex items-start gap-2 text-[15px] font-medium leading-snug text-[#244B3D]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0"></iconify-icon>Your name, number and address stay private</p>
             </li>
-            <li class="relative flex flex-col gap-3">
-              <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#244B3D] font-[Manrope] text-base font-bold tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF]">2</span>
-              <h3 class="mt-1 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 2: </span>Compare up to 3 checked quotes</h3>
+            <li class="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 [&>*:not(:first-child)]:col-start-2">
+              <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#244B3D] font-[Manrope] text-base font-bold tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF] row-span-3">2</span>
+              <h3 class="mt-2 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 2: </span>Compare up to 3 checked quotes</h3>
               <p class="text-[15px] leading-relaxed text-[#465245]">Only nearby professionals can quote, chosen by fixed rules, never payment.</p>
               <p class="flex items-start gap-2 text-[15px] font-medium leading-snug text-[#244B3D]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0"></iconify-icon>ID, insurance and registrations checked</p>
             </li>
-            <li class="relative flex flex-col gap-3">
-              <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#244B3D] font-[Manrope] text-base font-bold tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF]">3</span>
-              <h3 class="mt-1 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 3: </span>Pay them directly, then record it</h3>
+            <li class="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 [&>*:not(:first-child)]:col-start-2">
+              <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#244B3D] font-[Manrope] text-base font-bold tabular-nums text-[#FFFFFF] ring-8 ring-[#FFFFFF] row-span-3">3</span>
+              <h3 class="mt-2 text-[17px] font-medium text-[#263E34]"><span class="sr-only">Step 3: </span>Pay them directly, then record it</h3>
               <p class="text-[15px] leading-relaxed text-[#465245]">Once the job’s done, say how it went and it can go on their work record.</p>
               <p class="flex items-start gap-2 text-[15px] font-medium leading-snug text-[#244B3D]"><iconify-icon icon="solar:shield-check-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0"></iconify-icon>Hobwell never holds your money</p>
             </li>
@@ -630,7 +639,7 @@
       </section>
 
       <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 pb-16 pt-16 sm:px-8 lg:px-12 lg:pb-24 lg:pt-24">
-        <div data-explore-layout class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-16">
+        <div data-explore-layout class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
         <div data-explore-head class="flex flex-col items-start gap-5">
           <div>
             <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>What a Hobwell record looks like</p>
