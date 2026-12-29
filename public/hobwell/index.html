@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=6da2eba9">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=89bea706">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=d394fa9c">
     <style>
       .hb-docket {
@@ -63,14 +63,6 @@
         [data-docket] { animation: hb-rise 0.9s 0.15s cubic-bezier(.22,1,.36,1) both; }
         /* An amber link joins each step to the next one, and stops at the last step. */
         #how-it-works ol > li:not(:last-child)::after { content: ''; position: absolute; left: 1.25rem; top: 2.5rem; bottom: -1.75rem; width: 2px; transform: translateX(-50%); background: #E9A23B; }
-        /* The single example record reads as one wide split card on laptops: photo left, record right. */
-        @media (min-width: 1024px) {
-          [data-examples] > article:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 1.75rem; padding: 1.75rem 1.75rem 1.75rem 0; }
-          [data-examples] > article > a:first-child { grid-row: 1 / -1; margin: -1.75rem 0; }
-          [data-examples] > article > a:first-child img { height: 100%; aspect-ratio: auto; }
-          [data-examples] > article > :not(:first-child) { grid-column: 2; }
-          [data-examples] > article > :last-child { align-self: end; }
-        }
         [data-stamp] { animation: hb-stamp 0.45s 0.95s cubic-bezier(.3,1.6,.5,1) both; }
       }
       /* The hero shows the card for the open tab: the sample check, or the trades card. */
@@ -92,8 +84,6 @@
         [data-mode="trade"] [data-hero] > [data-visual="trade"] { visibility: visible; }
         [data-hero] { align-content: center; }
       }
-      /* Until there are real records, one example stands in for the list. */
-      #records[data-examples] > article:not(:first-child) { display: none; }
       @keyframes hb-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
       @keyframes hb-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
       @keyframes hb-stamp { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
@@ -666,15 +656,19 @@
       </section>
 
       <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 pb-16 pt-16 sm:px-8 lg:px-12 lg:pb-24 lg:pt-24">
-        <div data-explore-layout class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
-        <div data-explore-head class="flex flex-col items-start gap-5">
+        <div data-explore-layout class="flex flex-col gap-10 lg:gap-12">
+        <div data-explore-head class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>What a Hobwell record looks like</p>
-            <h2 class="max-w-xl font-['Manrope'] text-[2.125rem] font-semibold leading-[1.05] tracking-[-0.035em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">See what a good record looks like.</h2>
-            <p data-explore-intro class="mt-4 max-w-xl text-[17px] leading-relaxed text-[#465245]">Every finished job can go on the business’s record: what was agreed, what happened, and how anything was put right. Signed off by the customer, with room for the business to reply.</p>
+            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Real jobs, real records</p>
+            <h2 class="max-w-3xl font-['Manrope'] text-[2.125rem] font-semibold leading-[1.05] tracking-[-0.035em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">See what a good record looks like.</h2>
           </div>
-          <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#465245]">Example · not a real business</span>
-          <a data-explore-more href="/experiences" class="inline-flex h-12 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30]">See a full example record<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+          <div class="flex max-w-md flex-col items-start gap-5">
+            <p data-explore-intro class="text-[17px] leading-relaxed text-[#465245]">Every finished job can go on the business’s record: what was agreed, what happened, and how anything was put right. Signed off by the customer, with room for the business to reply.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a data-explore-more href="/experiences" class="inline-flex h-12 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30]">See a full example record<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+              <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#465245]">Examples · not real businesses</span>
+            </div>
+          </div>
         </div>
         <div data-explore-tools hidden class="mb-6 mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDE2D5] pb-5">
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filter work records">
@@ -716,7 +710,7 @@
           </p>
         </div>
 
-        <div id="records" data-examples class="grid gap-6" aria-label="An example work record"></div>
+        <div id="records" data-examples class="grid gap-6 lg:grid-cols-3" aria-label="Example work records"></div>
         </div>
         <div id="register-row" hidden class="mt-12 flex flex-col gap-5 border-t border-[#DDE2D5] pt-10">
           <div class="flex flex-wrap items-end justify-between gap-4">
@@ -815,6 +809,28 @@
         </div>
       </section>
 
+      <section id="before-you-pay" aria-labelledby="closing-title" class="bg-[#244B3D] text-[#FFFFFF]">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-24">
+          <div class="flex flex-col items-start">
+            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C9D2B8]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#C9D2B8]"></span>Before any money moves</p>
+            <h2 id="closing-title" class="max-w-xl font-['Manrope'] text-[2.5rem] font-medium leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4rem]">Check first.<br class="hidden lg:block"> Then open <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">the door.</span></h2>
+            <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#DDE2D5] text-pretty"><span class="font-medium text-[#FFFFFF]">Free, no sign-up, in seconds.</span> Look up any UK builder’s official record before you pay a deposit, or describe the job and get up to 3 checked quotes.</p>
+            <form action="/check" method="get" role="search" class="mt-8 w-full max-w-xl">
+              <label for="closing-check-company" class="sr-only">The company’s name, number or phone</label>
+              <div class="flex items-center gap-2 rounded-2xl border border-[#3E6354] bg-[#1F4335] p-2 pl-4 transition focus-within:border-[#C9D2B8] focus-within:ring-4 focus-within:ring-[#C9D2B8]/20">
+                <input id="closing-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#FFFFFF] outline-none placeholder:text-[#C9D2B8]">
+                <button type="submit" class="flex h-12 shrink-0 items-center gap-2 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-medium text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
+              </div>
+            </form>
+            <a href="/#get-quotes" data-start-brief class="mt-5 inline-flex items-center gap-2 border-b border-[#929E73] pb-1 text-[15px] text-[#FFFFFF] transition hover:border-[#FFFFFF]">Or get up to 3 checked quotes<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+            <p class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#C9D2B8]"><a href="/quote-check" class="border-b border-[#3E6354] pb-0.5 hover:text-[#FFFFFF]">Got a quote? Check the price</a><a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" class="border-b border-[#3E6354] pb-0.5 hover:text-[#FFFFFF]">Forward a quote on WhatsApp</a></p>
+          </div>
+          <figure class="flex flex-col gap-3">
+            <img src="/hobwell/img/closing-door.webp" alt="A freshly painted green front door on a red-brick terraced house" width="1344" height="1008" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]">
+            <figcaption class="flex items-center justify-between gap-4 px-1 text-sm text-[#C9D2B8]"><span>Your home, your money, your call.</span><span class="font-mono text-[11px] uppercase tracking-[0.18em]">High Wycombe</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
     </main>
 
@@ -897,6 +913,14 @@
           input.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
           input.focus({ preventScroll: true });
         });
+        // "Or get up to 3 checked quotes" at the foot of the page: open the quotes tab, cursor in the job box.
+        document.querySelector('[data-start-brief]')?.addEventListener('click', event => {
+          event.preventDefault();
+          choose('home');
+          const input = document.getElementById('quick-job');
+          input.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+          input.focus({ preventScroll: true });
+        });
         document.querySelector('[data-wa-pill]')?.addEventListener('click', () => window.va?.('event', { name: 'homepage_whatsapp_pill' }));
       })();
     </script>
@@ -957,7 +981,7 @@
       document.getElementById('records').innerHTML = records.map(record => `
         <article data-category="${record.category}" data-name="${record.name}" data-text="${`${record.name} ${record.trade} High Wycombe ${record.quote} ${record.summary}`.toLowerCase()}" class="flex flex-col overflow-hidden rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] transition motion-safe:hover:-translate-y-1 hover:shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)]">
           <a href="/experiences?business=${record.slug}" class="group -mx-5 -mt-5 mb-4 block overflow-hidden" aria-label="Open the ${record.name} work record">
-            <img src="/hobwell/img/${record.image || record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 md:aspect-[2/1] group-hover:scale-[1.03] motion-reduce:transition-none">
+            <img src="/hobwell/img/${record.image || record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none">
           </a>
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${record.badgeStyle}">${icon(record.badgeIcon, 12)}${record.badge}</span>
