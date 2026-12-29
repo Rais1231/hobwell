@@ -76,58 +76,22 @@
       /* The hero shows the card for the open tab: the sample check, or the trades card. */
       /* Each tab has its own mood. Check a builder: the calm official record. Get checked quotes: warm sand, with a
          sample brief. I'm a tradesperson: a dark green working board with amber. The band's data-mode is set by the tabs. */
-      [data-hero-band] { transition: background-color 0.45s ease; }
       [data-visual="trade"], [data-visual="brief"] { display: none; }
       [data-mode="trade"] [data-visual="trade"], [data-mode="home"] [data-visual="brief"] { display: block; }
       [data-mode="trade"] [data-visual="home"], [data-mode="home"] [data-visual="home"] { display: none; }
-      /* Check a builder: Hobwell's own deep green, light text, the white search box as the one bright thing. Anything
-         inside the white search box keeps its dark text. */
-      [data-hero-band][data-mode="check"] { background-color: #17352B; }
-      [data-mode="check"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
-      [data-mode="check"] .hb-path:not([aria-selected="true"]), [data-mode="check"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
-      [data-mode="check"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
-      [data-mode="check"] #path-check .text-\[\#263E34\]:not(form > div *) { color: #FFFFFF; }
-      [data-mode="check"] #path-check .text-\[\#465245\]:not(form > div *) { color: #C9D2B8; }
-      [data-mode="check"] #path-check a.text-\[\#244B3D\], [data-mode="check"] #path-check p a, [data-mode="check"] #path-check p a:hover { color: #FFFFFF; }
-      [data-mode="check"] #path-check ul.grid > li { background-color: rgba(255, 255, 255, 0.11); --tw-ring-color: rgba(255, 255, 255, 0.3); }
-      [data-mode="check"] #path-check ul.grid > li .text-\[\#465245\] { color: #E3E9D6; }
-      [data-mode="check"] [data-hero-pill] { border-color: rgba(255, 255, 255, 0.3); background-color: rgba(255, 255, 255, 0.08); }
-      [data-mode="check"] [data-hero-pill]:hover { background-color: rgba(255, 255, 255, 0.16); }
-      [data-mode="check"] #path-check ul.grid > li .text-\[\#465245\] { color: #DDE2D5; }
-      [data-mode="check"] #path-check form > div, [data-mode="home"] #path-home form { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.28); box-shadow: none; }
-      [data-mode="check"] #path-check form > div { border-color: transparent; background-color: rgba(255, 255, 255, 0.1); }
-      [data-mode="check"] #path-check form > div:focus-within, [data-mode="home"] #path-home form:focus-within { border-color: #E9A23B; --tw-ring-color: rgba(233, 162, 59, 0.25); }
-      [data-mode="check"] #path-check form input, [data-mode="home"] #path-home form input { color: #FFFFFF; }
-      [data-mode="check"] #path-check form input::placeholder, [data-mode="home"] #path-home form input::placeholder { color: #C9D2B8; }
-      [data-mode="home"] #path-home form svg { color: #E6DCCB; }
-      [data-mode="home"] #path-home form .h-px { background-color: rgba(255, 255, 255, 0.18); }
-      [data-mode="check"] #path-check p a:hover, [data-mode="home"] #path-home p a:hover { color: #FFFFFF; }
-      [data-mode="check"] [data-visual="home"] > p, [data-mode="check"] [data-visual="home"] > p .text-\[\#263E34\] { color: #D5DDC6; }
-      /* Get checked quotes: deep oak, from the site's warm browns. The white form is the one bright action; anything
-         inside it keeps its dark text. */
-      [data-hero-band][data-mode="home"] { background-color: #3A2F24; }
-      [data-mode="home"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
-      [data-mode="home"] .hb-path:not([aria-selected="true"]), [data-mode="home"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #E6DCCB; }
-      [data-mode="home"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
-      [data-mode="home"] #path-home .text-\[\#263E34\]:not(form *) { color: #FFFFFF; }
-      [data-mode="home"] #path-home .text-\[\#465245\]:not(form *) { color: #E6DCCB; }
-      [data-mode="home"] #path-home .text-\[\#244B3D\]:not(form *) { color: #FFFFFF; }
-      [data-mode="home"] #path-home ul.grid > li { background-color: rgba(255, 255, 255, 0.11); --tw-ring-color: rgba(255, 255, 255, 0.3); }
-      [data-mode="check"] #path-check iconify-icon.text-\[\#244B3D\]:not(form *), [data-mode="home"] #path-home iconify-icon.text-\[\#244B3D\]:not(form *) { color: #E9A23B; }
-      [data-mode="home"] #path-home p a { color: #FFFFFF; }
-      [data-mode="home"] [data-visual="brief"] figure { background-color: #4A3D2F; }
-      [data-mode="home"] [data-visual="brief"] figcaption { color: #E6DCCB; }
-      [data-hero-band][data-mode="trade"] { background-color: #1F3F33; }
       @media (min-width: 1024px) { [data-mode="trade"] [data-hero], [data-mode="check"] [data-hero] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 5rem; } }
-      [data-mode="trade"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
-      [data-mode="trade"] .hb-path:not([aria-selected="true"]), [data-mode="trade"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
-      [data-mode="trade"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
-      [data-mode="trade"] #path-trade .text-\[\#263E34\] { color: #FFFFFF; }
-      [data-mode="trade"] #path-trade .text-\[\#465245\] { color: #C9D2B8; }
-      [data-mode="trade"] #path-trade iconify-icon.text-\[\#244B3D\] { color: #E9A23B; }
-      [data-mode="trade"] #path-trade a.text-\[\#244B3D\], [data-mode="trade"] #path-trade p a:hover { color: #FFFFFF; }
-      [data-mode="trade"] #path-trade dl > div { background-color: rgba(255, 255, 255, 0.07); --tw-ring-color: rgba(255, 255, 255, 0.16); }
-      [data-mode="trade"] [data-visual="trade"] > p, [data-mode="trade"] [data-visual="trade"] > p .text-\[\#263E34\] { color: #D5DDC6; }
+      /* On laptops every tab takes the tradesperson tab's height (the tallest), so nothing moves when you switch.
+         Its content sits invisibly behind the open tab; it can't be seen, focused or read out. */
+      @media (min-width: 1024px) {
+        [data-hero] > [data-hero-left] { display: grid; align-content: start; }
+        [data-hero] > [data-hero-left] > [role="tablist"] { grid-row: 1; }
+        [data-hero] > [data-hero-left] > [role="tabpanel"] { grid-row: 2; grid-column: 1; align-self: start; }
+        [data-hero] > [data-hero-left] > #path-trade[hidden] { display: block !important; visibility: hidden; }
+        [data-hero] > [data-visual] { grid-column: 2; grid-row: 1; align-self: start; }
+        [data-hero] > [data-visual="trade"] { display: block !important; visibility: hidden; }
+        [data-mode="trade"] [data-hero] > [data-visual="trade"] { visibility: visible; }
+        [data-hero] { align-content: center; }
+      }
       /* Until there are real records, one example stands in for the list. */
       #records[data-examples] > article:not(:first-child) { display: none; }
       @keyframes hb-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
@@ -282,7 +246,7 @@
       </script>
       <div data-hero-band data-mode="check">
       <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:px-12 lg:py-8" data-hero>
-        <div class="flex min-w-0 flex-col items-start">
+        <div data-hero-left class="flex min-w-0 flex-col items-start">
           <!-- Three journeys, chosen up front. The check comes first: it works for every visitor today. /#get-quotes opens the brief, /#for-trades the tradesperson side. -->
           <div role="tablist" aria-label="Choose what brings you here" class="mb-8 grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-1 sm:grid-cols-[1.25fr_1fr_1fr] lg:mb-8 lg:max-w-lg lg:rounded-full">
             <button type="button" role="tab" id="tab-check" aria-controls="path-check" aria-selected="true" data-path="check" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
