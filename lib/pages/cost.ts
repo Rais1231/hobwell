@@ -150,6 +150,11 @@ export async function costPage(origin: string, job: QuoteJob) {
             <a href="${briefHref}" class="${ui.button}">Get 3 quotes from checked ${escapeHtml(trade.label)}s${icon('arrow-right', 16)}</a>
             ${trade.local ? `<a href="${trade.local}" class="${ui.quiet}">Find one near you</a>` : ''}
           </div>
+          <div class="mt-6 flex max-w-xl flex-col gap-3 border-t border-[#DDE2D5] pt-5">
+            <p class="text-[15px] font-medium text-[#263E34]">Already got a quote for this job? Check it before you pay.</p>
+            <p class="${ui.body}">Slide to your price <span class="lg:hidden">below</span><span class="hidden lg:inline">on the right</span> to see where it sits, or forward the quote and we’ll check the price and the company.</p>
+            <a href="https://wa.me/447561453337?text=${encodeURIComponent(`Hi Hobwell, can you check this quote for me? (${name})`)}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 w-fit items-center gap-2.5 rounded-full border border-[#C9D2B8] bg-[#FFFFFF] py-2 pl-2 pr-4 text-sm text-[#263E34] transition hover:border-[#244B3D] hover:bg-[#F0F3E9]"><span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#244B3D] text-[#FFFFFF]">${icon('message-circle', 15)}</span><span>Forward it to Hobwell on WhatsApp</span><span class="sr-only">(opens WhatsApp)</span></a>
+          </div>
         </div>
         ${spread({ src: (PHOTOS[job.trade] ?? QUOTE_PHOTO)[0], alt: (PHOTOS[job.trade] ?? QUOTE_PHOTO)[1], tag: 'Know the fair price.', badge: `${capitalise(trade.label)} job`, caption: 'Typical UK price, including VAT.', captionRight: range, card: slider(job) })}
       </section>
