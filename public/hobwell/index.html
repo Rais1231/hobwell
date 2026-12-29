@@ -92,6 +92,36 @@
         [data-mode="trade"] [data-hero] > [data-visual="trade"] { visibility: visible; }
         [data-hero] { align-content: center; }
       }
+      /* Check a builder, page 1: a dark green opening band. Text and fields turn light, the four tiles become a slim
+         trust row under a divider, and on laptops the photo fills the column with the sample card over its foot. */
+      [data-hero-band][data-mode="check"] { background: #244B3D; }
+      [data-mode="check"] [role="tablist"] { background: #1F4335; border-color: #3E6354; }
+      [data-mode="check"] .hb-path:not([aria-selected="true"]) { color: #DDE2D5; }
+      [data-mode="check"] .hb-path:not([aria-selected="true"]) span + span { color: #C9D2B8; }
+      [data-mode="check"] #path-check h1 { color: #FFFFFF; }
+      [data-mode="check"] #path-check p { color: #DDE2D5; }
+      [data-mode="check"] #path-check p .font-medium { color: #FFFFFF; }
+      [data-mode="check"] #path-check ul:not([aria-label]) iconify-icon { color: #C9D2B8; }
+      [data-mode="check"] #path-check form > div { background: #1F4335; border-color: #3E6354; box-shadow: none; }
+      [data-mode="check"] #path-check form > div:focus-within { border-color: #C9D2B8; --tw-ring-color: rgba(201, 210, 184, 0.2); }
+      [data-mode="check"] #path-check input { color: #FFFFFF; }
+      [data-mode="check"] #path-check input::placeholder { color: #C9D2B8; }
+      [data-mode="check"] #path-check p.text-sm a { color: #DDE2D5; }
+      [data-mode="check"] #path-check ul[aria-label] { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid #3E6354; order: 10000; }
+      [data-mode="check"] #path-check ul[aria-label] > li { flex-direction: row; align-items: baseline; gap: 0.5rem; padding: 0; background: transparent; box-shadow: none; }
+      [data-mode="check"] #path-check ul[aria-label] > li > span:first-child { font-size: 1.25rem; line-height: 1.75rem; color: #FFFFFF; }
+      [data-mode="check"] #path-check ul[aria-label] > li > span + span { margin-top: 0; font-size: 0.875rem; color: #C9D2B8; }
+      @media (min-width: 1024px) {
+        [data-hero] { min-height: 0 !important; padding-top: 3.5rem; padding-bottom: 4.5rem; }
+        [data-mode="check"] [data-hero] > [data-visual="home"] { align-self: stretch; max-width: none; }
+        [data-mode="check"] [data-visual="home"] [data-docket-photo] { height: 100%; }
+        [data-mode="check"] [data-visual="home"] [data-docket-photo] > div { height: 100%; }
+        [data-mode="check"] [data-visual="home"] [data-docket-photo] img { height: 100%; aspect-ratio: auto; }
+        [data-mode="check"] [data-visual="home"] [data-docket-photo] span { left: auto; right: 1rem; }
+        [data-mode="check"] [data-visual="home"] [data-docket-photo] > div::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to bottom, rgba(27, 59, 48, 0), rgba(27, 59, 48, 0.92)); pointer-events: none; }
+        [data-mode="check"] [data-visual="home"] [data-docket-photo] figcaption { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0; z-index: 1; padding: 1rem 0 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.25); color: #FFFFFF; }
+        [data-mode="check"] [data-visual="home"] [data-docket] { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 4.25rem; margin: 0; }
+      }
       /* Until there are real records, one example stands in for the list. */
       #records[data-examples] > article:not(:first-child) { display: none; }
       @keyframes hb-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
