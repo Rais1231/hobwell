@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=cc0d9a72">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=0d31aa91">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=d394fa9c">
     <style>
       .hb-docket {
@@ -117,6 +117,7 @@
       [data-mode="home"] [data-visual="brief"] figure { background-color: #4A3D2F; }
       [data-mode="home"] [data-visual="brief"] figcaption { color: #E6DCCB; }
       [data-hero-band][data-mode="trade"] { background-color: #1F3F33; }
+      @media (min-width: 1024px) { [data-mode="trade"] [data-hero] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 5rem; } }
       [data-mode="trade"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
       [data-mode="trade"] .hb-path:not([aria-selected="true"]), [data-mode="trade"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
       [data-mode="trade"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
@@ -360,14 +361,14 @@
           </div>
 
           <div id="path-trade" role="tabpanel" aria-labelledby="tab-trade" hidden class="w-full">
-            <h2 class="max-w-2xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">Win work on your record, without paying for <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">leads.</span></h2>
-            <p class="mt-6 max-w-2xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">£0 to join, £0 a month, £0 per lead.</span> Quote on clear briefs from homeowners near you, and pay one fixed fee only when a customer chooses you.</p>
-            <ul class="mt-6 flex max-w-2xl flex-col gap-3">
+            <h2 class="max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">Win work on your record, without paying for <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">leads.</span></h2>
+            <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">£0 to join, £0 a month, £0 per lead.</span> Quote on clear briefs from homeowners near you, and pay one fixed fee only when a customer chooses you.</p>
+            <ul class="mt-6 flex max-w-xl flex-col gap-3">
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Get checked free.</span> ID, insurance and registrations like Gas Safe, checked against the official source, then send customers one live link to your checks with every quote.</p></li>
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Quote on briefs that fit.</span> Up to three checked trades quote on each job. Nobody can pay to rank higher.</p></li>
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Pay only when you’re chosen.</span> One fixed fee by job size, refunded if the customer never replies.</p></li>
             </ul>
-            <dl class="mt-6 grid max-w-2xl grid-cols-4 gap-2" aria-label="The fixed fee, by job size">
+            <dl class="mt-6 grid max-w-xl grid-cols-4 gap-2" aria-label="The fixed fee, by job size">
               <div class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><dt class="mt-0.5 text-xs text-[#465245]">Under £300</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£9</dd></div>
               <div class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><dt class="mt-0.5 text-xs text-[#465245]">Under £1.5k</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£25</dd></div>
               <div class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><dt class="mt-0.5 text-xs text-[#465245]">Under £5k</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£49</dd></div>
@@ -448,10 +449,10 @@
           </article>
 
         </div>
-        <div data-visual="trade" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-none">
+        <div data-visual="trade" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[35rem]">
           <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
-              <img src="/hobwell/img/business.webp" alt="A tidy workshop desk with a laptop, a stack of quotes and invoices, a diary and van keys in soft daylight" width="1152" height="864" class="aspect-[16/10] w-full object-cover lg:aspect-[21/9]" loading="lazy" decoding="async">
+              <img src="/hobwell/img/business.webp" alt="A tidy workshop desk with a laptop, a stack of quotes and invoices, a diary and van keys in soft daylight" width="1152" height="864" class="aspect-[16/10] w-full object-cover lg:aspect-[16/9]" loading="lazy" decoding="async">
               <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF]">Clear jobs. Fair fees.</span>
             </div>
             <figcaption class="flex items-center justify-between gap-4 px-5 pb-14 pt-4 text-sm text-[#FFFFFF]"><span>Job briefs from homeowners near you.</span><span>Free to join</span></figcaption>
