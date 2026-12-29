@@ -117,7 +117,7 @@
       [data-mode="home"] [data-visual="brief"] figure { background-color: #4A3D2F; }
       [data-mode="home"] [data-visual="brief"] figcaption { color: #E6DCCB; }
       [data-hero-band][data-mode="trade"] { background-color: #1F3F33; }
-      @media (min-width: 1024px) { [data-mode="trade"] [data-hero] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 5rem; } }
+      @media (min-width: 1024px) { [data-mode="trade"] [data-hero], [data-mode="check"] [data-hero] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 5rem; } }
       [data-mode="trade"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
       [data-mode="trade"] .hb-path:not([aria-selected="true"]), [data-mode="trade"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
       [data-mode="trade"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
@@ -299,27 +299,27 @@
           </div>
 
           <div id="path-check" role="tabpanel" aria-labelledby="tab-check" class="flex w-full flex-col">
-            <h1 class="max-w-2xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">Check your builder<br class="hidden lg:block"> and quote before<br class="hidden lg:block"> you <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">pay.</span></h1>
-            <p class="mt-6 max-w-2xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">Free, in seconds, from the official UK records.</span> See if the company is closing, has an insolvency history or overdue accounts, and whether the price is fair.</p>
-            <form action="/check" method="get" role="search" class="mt-7 w-full max-w-2xl lg:order-last">
+            <h1 class="max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">Check your builder<br class="hidden lg:block"> and quote before<br class="hidden lg:block"> you <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">pay.</span></h1>
+            <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">Free, in seconds, from the official UK records.</span> See if the company is closing, has an insolvency history or overdue accounts, and whether the price is fair.</p>
+            <form action="/check" method="get" role="search" class="mt-7 w-full max-w-xl lg:order-last">
               <label for="hero-check-company" class="sr-only">The company’s name, number or phone</label>
               <div class="flex items-center gap-2 rounded-2xl border border-[#C9D2B8] bg-[#FFFFFF] p-2 pl-4 shadow-[0_18px_40px_-20px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
                 <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#263E34] outline-none placeholder:text-[#6A7566]">
                 <button type="submit" class="flex h-12 shrink-0 items-center gap-2 rounded-xl px-5 text-[15px] bg-[#E9A23B] font-medium text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
               </div>
             </form>
-            <ul class="mt-6 flex max-w-2xl flex-col gap-3">
-              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Read from the official record.</span> Companies House status, accounts, insolvency and the directors’ past companies. Sole traders aren’t listed: <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4">what to ask them</a>.</p></li>
+            <ul class="mt-6 flex max-w-xl flex-col gap-3">
+              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Read from the official record.</span> Status, accounts, insolvency and the directors’ past companies, from Companies House.</p></li>
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Check the price too.</span> See how a quote compares with typical UK prices before you agree.</p></li>
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">ID and insurance, once checked.</span> Trades with a Hobwell record show the ID, insurance and registrations Hobwell has checked.</p></li>
             </ul>
-            <ul class="mt-6 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="The warning signs the company check looks for">
+            <ul class="mt-6 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="The warning signs the company check looks for">
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#263E34]">Struck off</span><span class="mt-0.5 text-[13px] text-[#465245]">Closing down</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#263E34]">Insolvent</span><span class="mt-0.5 text-[13px] text-[#465245]">In administration</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#263E34]">Overdue</span><span class="mt-0.5 text-[13px] text-[#465245]">Late accounts</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#263E34]">Failures</span><span class="mt-0.5 text-[13px] text-[#465245]">Past directors</span></li>
             </ul>
-            <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#465245] lg:order-last"><a href="/quote-check" class="underline decoration-[#929E73] underline-offset-4 hover:text-[#FFFFFF]">Got a quote? Check the price</a><a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill class="underline decoration-[#929E73] underline-offset-4 hover:text-[#FFFFFF]">Forward a quote on WhatsApp</a></p>
+            <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#465245] lg:order-last"><a href="/quote-check" class="underline decoration-[#929E73] underline-offset-4 hover:text-[#FFFFFF]">Got a quote? Check the price</a><a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill class="underline decoration-[#929E73] underline-offset-4 hover:text-[#FFFFFF]">Forward a quote on WhatsApp</a><a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4 hover:text-[#FFFFFF]">Sole trader? What to ask them</a></p>
           </div>
 
           <div id="path-home" role="tabpanel" aria-labelledby="tab-home" hidden class="flex w-full flex-col">
@@ -382,12 +382,11 @@
           </div>
         </div>
 
-        <div data-visual="home" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-none">
+        <div data-visual="home" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[35rem]">
           <figure data-docket-photo="" class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
-              <img src="/hobwell/img/heating-check.webp" alt="A newly fitted combi boiler with neat copper pipework above an oak worktop in a sage-green utility corner" width="1344" height="840" class="aspect-[16/10] w-full object-cover object-top lg:aspect-[21/9]" fetchpriority="high" decoding="async">
+              <img src="/hobwell/img/heating-check.webp" alt="A newly fitted combi boiler with neat copper pipework above an oak worktop in a sage-green utility corner" width="1344" height="840" class="aspect-[16/10] w-full object-cover object-top lg:aspect-[16/9]" fetchpriority="high" decoding="async">
               <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Before you pay.</span>
-              <span class="absolute bottom-4 right-4 rounded-full bg-[#FAF9F6]/90 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">Read from official records</span>
             </div>
             <figcaption class="flex items-center justify-between px-6 pb-14 pt-3 text-sm text-[#E7ECE2]">
               <span>Sample company &amp; quote check</span>
