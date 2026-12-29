@@ -113,7 +113,7 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null, example 
         <section id="result" aria-labelledby="qc-result" class="flex scroll-mt-6 flex-col gap-6">
           ${example
             ? `<p class="rounded-2xl border border-[#E6DCCB] bg-[#F4EDE0] p-4 text-[15px] leading-relaxed text-[#263E34]"><span class="font-semibold">A made-up example.</span> This shows what a high quote looks like. Enter your own job and price above to check yours.</p>`
-            : '<script>(window.hbJourney = window.hbJourney || []).push(2)</script>'}
+            : `<script>(window.hbJourney = window.hbJourney || []).push(2${c.company?.checked ? ', 4' : ''})</script>`}
           ${stepLabel(2, 'The verdict', '-mb-3')}
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
             <div class="flex flex-wrap items-center justify-between gap-3">
