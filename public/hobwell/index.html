@@ -80,8 +80,18 @@
       [data-visual="trade"], [data-visual="brief"] { display: none; }
       [data-mode="trade"] [data-visual="trade"], [data-mode="home"] [data-visual="brief"] { display: block; }
       [data-mode="trade"] [data-visual="home"], [data-mode="home"] [data-visual="home"] { display: none; }
-      [data-hero-band][data-mode="check"] { background-color: #E9EEE1; }
-      [data-mode="check"] [role="tablist"] { background-color: #FFFFFF; }
+      /* Check a builder: Hobwell's own deep green, light text, the white search box as the one bright thing. Anything
+         inside the white search box keeps its dark text. */
+      [data-hero-band][data-mode="check"] { background-color: #17352B; }
+      [data-mode="check"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
+      [data-mode="check"] .hb-path:not([aria-selected="true"]), [data-mode="check"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
+      [data-mode="check"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
+      [data-mode="check"] #path-check .text-\[\#263E34\]:not(form > div *) { color: #FFFFFF; }
+      [data-mode="check"] #path-check .text-\[\#465245\]:not(form > div *) { color: #C9D2B8; }
+      [data-mode="check"] #path-check a.text-\[\#244B3D\], [data-mode="check"] #path-check p a, [data-mode="check"] #path-check p a:hover { color: #FFFFFF; }
+      [data-mode="check"] #path-check ul li { background-color: rgba(255, 255, 255, 0.07); --tw-ring-color: rgba(255, 255, 255, 0.16); }
+      [data-mode="check"] #path-check form > div { border-color: transparent; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55); }
+      [data-mode="check"] [data-visual="home"] > p, [data-mode="check"] [data-visual="home"] > p .text-\[\#263E34\] { color: #D5DDC6; }
       [data-hero-band][data-mode="home"] { background-color: #F4EDE0; }
       [data-mode="home"] #path-home h2 .rounded-full { background-color: #EBCB94; }
       [data-hero-band][data-mode="trade"] { background-color: #1F3F33; }
