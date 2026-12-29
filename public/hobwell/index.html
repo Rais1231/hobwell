@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=ac652b07">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=62d72ae4">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=11c16c25">
     <style>
       .hb-docket {
@@ -379,7 +379,7 @@
           <figure data-docket-photo="" class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
               <img src="/hobwell/img/check-doorstep.webp" alt="A homeowner in her doorway checks a builder on her phone while he waits on the path with his quote" width="1008" height="1344" class="aspect-[16/10] w-full object-cover object-[50%_12%] lg:aspect-[16/9] lg:object-[50%_28%]" fetchpriority="high" decoding="async">
-              <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Before you pay.</span>
+              <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Caught before the deposit.</span>
             </div>
             <figcaption class="flex items-center justify-between px-6 pb-14 pt-3 text-sm text-[#E7ECE2]">
               <span>Check before any money moves.</span>
@@ -389,17 +389,23 @@
 
           <!-- A sample of what the check on the left gives you. Pennway Heating is made up (no such company on the register). -->
           <article data-docket="" aria-labelledby="docket-title" class="relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:px-7 sm:py-6">
-            <p class="flex items-center justify-between border-b border-[#EEF0E9] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]"><span>What you get</span><span>No catch</span></p>
-            <h2 id="docket-title" class="mt-4 font-['Manrope'] text-2xl font-medium tracking-tight text-[#263E34]">Know before you pay</h2>
+            <p class="flex items-center justify-between border-b border-[#EEF0E9] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]"><span>Sample check</span><span>Ready in seconds</span></p>
+            <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 id="docket-title" class="font-['Manrope'] text-2xl font-semibold tracking-tight text-[#263E34]">Pennway Heating Ltd</h2>
+                <p class="mt-1 text-sm text-[#465245]">Heating engineer · High Wycombe</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1.5 text-sm font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>Ask questions first</span>
+            </div>
             <dl class="mt-3 flex flex-col divide-y divide-[#EEF0E9]">
-              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>To check a company</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£0</dd></div>
-              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>To check a quote</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£0</dd></div>
-              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Account needed</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">None</dd></div>
-              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Official checks</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">4</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>Active on the register</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#263E34]">Yes</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Accounts</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#8A5A12]">94 days overdue</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Director’s past companies</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#8A5A12]">2 dissolved</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>Quote of £2,450</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[17px] font-bold tracking-[-0.01em] text-[#263E34]">Fair price</dd></div>
             </dl>
-            <p class="mt-2 text-sm text-[#465245]">Read from Companies House, the official register.</p>
+            <p class="mt-3 rounded-xl bg-[#F0F3E9] px-4 py-3 text-[15px] leading-snug text-[#263E34]"><span class="font-semibold">2 things to ask</span> before you hand over a deposit. Read from Companies House, free.</p>
             <a href="#hero-check-company" data-try-check class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
-              Run it on your builder
+              Run this check on your builder
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg>
             </a>
           </article>
