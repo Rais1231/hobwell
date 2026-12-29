@@ -14,7 +14,7 @@ const chip = (ok: boolean, text: string) =>
   `<span class="inline-flex w-fit shrink-0 items-center self-start gap-1.5 rounded-full ${ok ? 'bg-[#F0F3E9] text-[#244B3D]' : 'bg-[#FAF0DF] text-[#7B2D22]'} px-2.5 py-1 text-xs">${icon(ok ? 'check' : 'alert-triangle', 12)}${escapeHtml(text)}</span>`
 
 const row = (title: string, detail: string, status: string) =>
-  `<li class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"><div class="flex flex-col gap-1"><span class="text-[15px] text-[#263E34]">${title}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${detail}</span></div>${status}</li>`
+  `<li class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"><div class="flex flex-col gap-1"><span class="text-[15px] text-[#263E34]">${title}</span><span class="text-sm leading-relaxed text-[#465245]">${detail}</span></div>${status}</li>`
 
 /** Any UK company that isn't checked on Hobwell: what the register says right now, and what nobody has checked. */
 export async function companyVerifyPage(v: IssuedCompanyVerification) {
@@ -49,9 +49,9 @@ export async function companyVerifyPage(v: IssuedCompanyVerification) {
   const body = `
     <div class="flex flex-col gap-8 py-10">
       <div>
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Live company check</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Live company check</p>
         <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(name)}</h1>
-        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">Read from Companies House when you opened this page, and signed by Hobwell so it can be kept as a record. <a href="/check/${encodeURIComponent(s.number)}" class="${link}">See the full company check</a>.</p>
+        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#465245]">Read from Companies House when you opened this page, and signed by Hobwell so it can be kept as a record. <a href="/check/${encodeURIComponent(s.number)}" class="${link}">See the full company check</a>.</p>
       </div>
 
       ${banner}
@@ -66,7 +66,7 @@ export async function companyVerifyPage(v: IssuedCompanyVerification) {
 
       <section aria-labelledby="unchecked-title" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
         <h2 id="unchecked-title" class="text-lg font-normal tracking-tight">What nobody has checked yet</h2>
-        <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">A company can be active and still be uninsured, or not registered for the work. Businesses on Hobwell have these checked against the official sources.</p>
+        <p class="mt-2 text-[15px] leading-relaxed text-[#465245]">A company can be active and still be uninsured, or not registered for the work. Businesses on Hobwell have these checked against the official sources.</p>
         <ul class="mt-2 divide-y divide-[#DDE2D5]">${notChecked}</ul>
         <div class="mt-5 flex flex-wrap gap-3">
           <a href="/check/${encodeURIComponent(s.number)}#ask-section" class="${quiet}">${icon('send', 16)}Ask them to get checked</a>
@@ -74,7 +74,7 @@ export async function companyVerifyPage(v: IssuedCompanyVerification) {
         </div>
       </section>
 
-      <section aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
+      <section aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#465245] sm:p-6">
         <h2 id="use-title" class="text-lg font-normal tracking-tight text-[#263E34]">Letting agents, insurers and lenders</h2>
         <p>Check any UK company at the moment you release money, and keep the signed statement as evidence. It’s free, needs no key, and is valid for 24 hours from issue.</p>
         <pre class="overflow-x-auto rounded-xl bg-[#1B3B30] p-4 text-[13px] leading-relaxed text-[#F0F3E9]"><code class="text-[#F0F3E9]">GET  https://hobwell.co.uk${escapeHtml(api)}
@@ -127,9 +127,9 @@ export async function verifyPage(v: IssuedVerification) {
   const body = `
     <div class="flex flex-col gap-8 py-10">
       <div>
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Live verification</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Live verification</p>
         <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(s.name)}</h1>
-        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">${s.trade ? `${escapeHtml(s.trade)} · ` : ''}Checked when you opened this page, and signed by Hobwell so it can be kept as a record. <a href="/r/${encodeURIComponent(v.id)}" class="${link}">See their full record</a>.</p>
+        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#465245]">${s.trade ? `${escapeHtml(s.trade)} · ` : ''}Checked when you opened this page, and signed by Hobwell so it can be kept as a record. <a href="/r/${encodeURIComponent(v.id)}" class="${link}">See their full record</a>.</p>
       </div>
 
       ${banner}
@@ -142,7 +142,7 @@ export async function verifyPage(v: IssuedVerification) {
         </div>
       </section>
 
-      <section aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
+      <section aria-labelledby="use-title" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#465245] sm:p-6">
         <h2 id="use-title" class="text-lg font-normal tracking-tight text-[#263E34]">Letting agents, insurers and lenders</h2>
         <p>Check a business at the moment you release money, and keep the signed statement as evidence of what was true then. It’s free, needs no key, and is valid for 24 hours from issue.</p>
         <pre class="overflow-x-auto rounded-xl bg-[#1B3B30] p-4 text-[13px] leading-relaxed text-[#F0F3E9]"><code class="text-[#F0F3E9]">GET  https://hobwell.co.uk${escapeHtml(api)}

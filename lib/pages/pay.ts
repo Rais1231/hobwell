@@ -16,7 +16,7 @@ const date = (iso: string | null | undefined) =>
 type Tone = 'good' | 'warn' | 'plain'
 const row = (tone: Tone, title: string, detail: string, link = '') => {
   const mark = tone === 'good' ? icon('circle-check', 18, 'mt-0.5 text-[#244B3D]') : tone === 'warn' ? icon('circle-alert', 18, 'mt-0.5 text-[#7A2E22]') : icon('circle-dashed', 18, 'mt-0.5 text-[#929E73]')
-  return `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 py-4">${mark}<span><span class="block text-[16px] text-[#263E34]">${title}</span><span class="mt-1 block text-[15px] leading-relaxed text-[#4E5B4C]">${detail}</span>${link}</span></li>`
+  return `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 py-4">${mark}<span><span class="block text-[16px] text-[#263E34]">${title}</span><span class="mt-1 block text-[15px] leading-relaxed text-[#465245]">${detail}</span>${link}</span></li>`
 }
 
 const CHECKLIST = [
@@ -36,9 +36,9 @@ export async function payPage(trade: OpenTrade | null, origin: string, id: strin
       { title: 'Deposit check not available — Hobwell', description: 'This business isn’t checked on Hobwell right now.', url, noindex: true },
       `
       <section class="mx-auto max-w-xl py-24 text-center">
-        <p class="text-xs uppercase tracking-widest text-[#4E5B4C]">Before you pay a deposit</p>
+        <p class="text-xs uppercase tracking-widest text-[#465245]">Before you pay a deposit</p>
         <h1 class="mt-4 text-2xl font-normal tracking-tight">This business isn’t checked on Hobwell right now</h1>
-        <p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">Its checks may need renewing, or it may have left. Don’t rely on this link: check the company yourself and call them on a number you already trust before paying.</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-[#465245]">Its checks may need renewing, or it may have left. Don’t rely on this link: check the company yourself and call them on a number you already trust before paying.</p>
         <a href="/check" class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#244B3D] px-5 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check a company</a>
       </section>`,
     )
@@ -75,9 +75,9 @@ export async function payPage(trade: OpenTrade | null, origin: string, id: strin
 
   const body = `
       <section class="pb-8 pt-8">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Before you pay a deposit</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Before you pay a deposit</p>
         <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Paying a deposit to ${name}?</h1>
-        <p class="mt-4 max-w-2xl text-pretty text-[16px] leading-relaxed text-[#4E5B4C]">Here’s what Hobwell has checked, from the official records. Hobwell never holds your money: you pay ${name} directly, and this page helps you be sure it’s really them.</p>
+        <p class="mt-4 max-w-2xl text-pretty text-[16px] leading-relaxed text-[#465245]">Here’s what Hobwell has checked, from the official records. Hobwell never holds your money: you pay ${name} directly, and this page helps you be sure it’s really them.</p>
       </section>
 
       <section aria-labelledby="pay-checks-title" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-2 sm:px-7">
@@ -89,7 +89,7 @@ export async function payPage(trade: OpenTrade | null, origin: string, id: strin
 
       <section aria-labelledby="pay-list-title" class="mt-8 rounded-2xl bg-[#F0F3E9] p-5 sm:p-7">
         <h2 id="pay-list-title" class="text-lg font-normal tracking-tight">Before any deposit, make sure you have</h2>
-        <ul class="mt-3 flex flex-col gap-3">${CHECKLIST.map(([t, d]) => `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${t}</span><span class="block text-sm leading-relaxed text-[#4E5B4C]">${d}</span></span></li>`).join('')}</ul>
+        <ul class="mt-3 flex flex-col gap-3">${CHECKLIST.map(([t, d]) => `<li class="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${t}</span><span class="block text-sm leading-relaxed text-[#465245]">${d}</span></span></li>`).join('')}</ul>
       </section>
 
       <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 pb-6 text-[15px]">

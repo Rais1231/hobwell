@@ -93,9 +93,9 @@ export async function alternativePage(origin: string, key: AlternativeKey) {
     .map(
       r => `
               <tr class="border-b border-[#DDE2D5] align-top">
-                <th scope="row" class="py-4 pr-4 text-left text-sm font-normal text-[#4E5B4C]">${escapeHtml(r.label)}</th>
+                <th scope="row" class="py-4 pr-4 text-left text-sm font-normal text-[#465245]">${escapeHtml(r.label)}</th>
                 <td class="bg-[#F0F3E9] px-4 py-4 text-[15px] leading-relaxed text-[#263E34]"><span class="flex items-start gap-2">${icon('check', 16, 'mt-1 text-[#244B3D]')}${escapeHtml(r.hobwell)}</span></td>
-                <td class="py-4 pl-4 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(r.them)}</td>
+                <td class="py-4 pl-4 text-[15px] leading-relaxed text-[#465245]">${escapeHtml(r.them)}</td>
               </tr>`,
     )
     .join('')
@@ -107,7 +107,7 @@ export async function alternativePage(origin: string, key: AlternativeKey) {
     ['When exactly do I pay on Hobwell?', `Once, when a customer chooses your quote, from the card you add when you join. It’s a fixed ${FEE_RANGE} depending on the job’s size, and it’s refunded in full if the customer doesn’t reply to you within 7 days.`],
   ]
   const faqHtml = faqs
-    .map(([q, a]) => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(q)}${icon('plus', 16, 'text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none')}</summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(a)}</p></details>`)
+    .map(([q, a]) => `<details class="group border-t border-[#DDE2D5] py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(q)}${icon('plus', 16, 'text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none')}</summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#465245]">${escapeHtml(a)}</p></details>`)
     .join('')
 
   const others = (Object.keys(ALTERNATIVES) as AlternativeKey[])
@@ -118,9 +118,9 @@ export async function alternativePage(origin: string, key: AlternativeKey) {
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'For trades & professionals', href: '/business' }, { name: `${c.name} alternative` }])}
       <section class="pb-12 pt-2">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>For tradespeople</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>For tradespeople</p>
         <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-5xl">${escapeHtml(c.headline)}</h1>
-        <p class="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#4E5B4C]">${escapeHtml(c.intro)}</p>
+        <p class="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#465245]">${escapeHtml(c.intro)}</p>
         <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
           ${cta}
           <a href="#compare-title" class="border-b border-[#929E73] pb-0.5 text-sm text-[#244B3D]">See the comparison</a>
@@ -134,7 +134,7 @@ export async function alternativePage(origin: string, key: AlternativeKey) {
             <caption class="sr-only">How Hobwell and ${escapeHtml(c.name)} charge tradespeople</caption>
             <thead>
               <tr class="border-b-2 border-[#263E34] text-left">
-                <th scope="col" class="w-[22%] py-3 pr-4 text-sm font-normal text-[#4E5B4C]"><span class="sr-only">Question</span></th>
+                <th scope="col" class="w-[22%] py-3 pr-4 text-sm font-normal text-[#465245]"><span class="sr-only">Question</span></th>
                 <th scope="col" class="w-[39%] bg-[#244B3D] px-4 py-3 text-base font-normal text-[#FFFFFF]">Hobwell</th>
                 <th scope="col" class="w-[39%] py-3 pl-4 text-base font-normal text-[#263E34]">${escapeHtml(c.name)}</th>
               </tr>
@@ -142,13 +142,13 @@ export async function alternativePage(origin: string, key: AlternativeKey) {
             <tbody>${tableRows}</tbody>
           </table>
         </div>
-        <p class="mt-3 max-w-3xl text-xs leading-relaxed text-[#4E5B4C]">${escapeHtml(c.name)}’s details are from its own public website, checked on ${CHECKED_ON}. Prices and terms change, so check <a href="${c.site}" rel="noopener nofollow" class="${link}">${escapeHtml(c.site.replace('https://www.', ''))}</a> before you decide. Spotted something out of date? Tell us at <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a> and we’ll correct it.</p>
+        <p class="mt-3 max-w-3xl text-xs leading-relaxed text-[#465245]">${escapeHtml(c.name)}’s details are from its own public website, checked on ${CHECKED_ON}. Prices and terms change, so check <a href="${c.site}" rel="noopener nofollow" class="${link}">${escapeHtml(c.site.replace('https://www.', ''))}</a> before you decide. Spotted something out of date? Tell us at <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a> and we’ll correct it.</p>
       </section>
 
       <section aria-labelledby="suits-title" class="grid gap-8 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 id="suits-title" class="text-2xl font-normal tracking-tight">When ${escapeHtml(c.name)} may suit you better</h2>
-          <p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(c.suits)}</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#465245]">${escapeHtml(c.suits)}</p>
         </div>
         <div>
           <h2 class="text-2xl font-normal tracking-tight">When Hobwell may suit you better</h2>
@@ -168,13 +168,13 @@ export async function alternativePage(origin: string, key: AlternativeKey) {
       <section aria-labelledby="faq-title" class="border-t border-[#DDE2D5] py-12">
         <h2 id="faq-title" class="text-2xl font-normal tracking-tight">Questions</h2>
         <div class="mt-4 max-w-3xl border-b border-[#DDE2D5]">${faqHtml}</div>
-        <p class="mt-6 text-sm text-[#4E5B4C]">More comparisons: ${others} · <a href="/no-lead-fees" class="${link}">Work out what your leads cost</a></p>
+        <p class="mt-6 text-sm text-[#465245]">More comparisons: ${others} · <a href="/no-lead-fees" class="${link}">Work out what your leads cost</a></p>
       </section>
 
       <section class="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
         <div>
           <h2 class="text-lg font-normal tracking-tight">Only pay when you win the job</h2>
-          <p class="mt-1 text-sm text-[#4E5B4C]">No sign-up fee, no monthly fee, no contract. Refunded if the customer goes quiet.</p>
+          <p class="mt-1 text-sm text-[#465245]">No sign-up fee, no monthly fee, no contract. Refunded if the customer goes quiet.</p>
         </div>
         ${cta}
       </section>`

@@ -41,7 +41,7 @@ export async function GET(req: Request) {
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
 <style>
-  :root { --green: #244B3D; --deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #4E5B4C; --line: #DDE2D5; }
+  :root { --green: #244B3D; --deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #465245; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 12px; line-height: 1.45; padding: 20px 12px; }
   .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }

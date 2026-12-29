@@ -20,17 +20,17 @@
     <p id="ci-status" role="status" aria-live="polite" class="mt-3 text-sm text-[#244B3D] empty:hidden"></p>
     <ul id="ci-list" class="mt-4 flex flex-col"></ul>
     <button id="ci-ics" type="button" hidden class="mt-4 inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#244B3D] transition hover:border-[#929E73]"><i data-lucide="calendar-plus" class="h-4 w-4"></i>Add these to my calendar</button>
-    <p id="ci-empty" hidden class="mt-4 rounded-2xl border border-dashed border-[#DDE2D5] p-5 text-[15px] leading-relaxed text-[#4E5B4C]">${kind === 'trade'
+    <p id="ci-empty" hidden class="mt-4 rounded-2xl border border-dashed border-[#DDE2D5] p-5 text-[15px] leading-relaxed text-[#465245]">${kind === 'trade'
       ? 'Nothing yet. We add a reminder 30 days before a checked credential expires, and you can add your own below.'
       : 'Nothing yet. Plan your year in two minutes with <a href="/tools#tool-year" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Your home year</a>, or add your own below.'}</p>
     <form id="ci-form" class="mt-5 grid gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-4 sm:grid-cols-[minmax(0,1fr)_10rem_9rem_auto] sm:items-end" novalidate>
-      <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">What to check
+      <label class="flex flex-col gap-1.5 text-sm text-[#465245]">What to check
         <input id="ci-title" maxlength="140" required placeholder="${kind === 'trade' ? 'e.g. Service the van' : 'e.g. Clear the gutters'}" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2.5 text-[15px] text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
       </label>
-      <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">When
+      <label class="flex flex-col gap-1.5 text-sm text-[#465245]">When
         <input id="ci-date" type="date" required class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2.5 text-[15px] text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
       </label>
-      <label class="flex flex-col gap-1.5 text-sm text-[#4E5B4C]">Repeat
+      <label class="flex flex-col gap-1.5 text-sm text-[#465245]">Repeat
         <select id="ci-repeat" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FAF9F6] px-3 py-2.5 text-[15px] text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#E2E8D4]">
           <option value="">Just once</option><option value="1">Every month</option><option value="3">Every 3 months</option><option value="6">Every 6 months</option><option value="12" selected>Every year</option><option value="24">Every 2 years</option><option value="60">Every 5 years</option>
         </select>
@@ -52,12 +52,12 @@
       return `<li class="flex flex-col gap-3 border-b border-[#DDE2D5] py-4 sm:flex-row sm:items-center sm:justify-between">
         <span class="min-w-0">
           <span class="block text-[15px] text-[#263E34]">${esc(r.title)}${r.automatic ? ' <span class="ml-1 rounded-full bg-[#F0F3E9] px-2 py-0.5 text-xs text-[#244B3D]">Automatic</span>' : ''}</span>
-          <span class="mt-0.5 block text-sm ${due ? 'text-[#7A5A2B]' : 'text-[#4E5B4C]'}">${due ? 'Due now' : 'Due ' + esc(nice(r.dueOn))} · ${esc(every(r.repeatMonths))}</span>
-          ${r.notes ? `<span class="mt-1 block text-sm leading-relaxed text-[#4E5B4C]">${esc(r.notes)}</span>` : ''}
+          <span class="mt-0.5 block text-sm ${due ? 'text-[#7A5A2B]' : 'text-[#465245]'}">${due ? 'Due now' : 'Due ' + esc(nice(r.dueOn))} · ${esc(every(r.repeatMonths))}</span>
+          ${r.notes ? `<span class="mt-1 block text-sm leading-relaxed text-[#465245]">${esc(r.notes)}</span>` : ''}
         </span>
         <span class="flex shrink-0 gap-2">
           <button type="button" data-done="${r.id}" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#FFFFFF] px-4 text-sm text-[#244B3D] transition hover:border-[#929E73]" aria-label="Mark ${esc(r.title)} done"><i data-lucide="check" class="h-4 w-4"></i>Done</button>
-          <button type="button" data-remove="${r.id}" class="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 hover:text-[#263E34]" aria-label="Remove ${esc(r.title)}">Remove</button>
+          <button type="button" data-remove="${r.id}" class="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-[#465245] underline decoration-[#DDE2D5] underline-offset-4 hover:text-[#263E34]" aria-label="Remove ${esc(r.title)}">Remove</button>
         </span>
       </li>`;
     }).join('');

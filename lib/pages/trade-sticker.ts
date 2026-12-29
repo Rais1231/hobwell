@@ -45,7 +45,7 @@ export async function tradeStickerPage(trade: OpenTrade, origin: string) {
     body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #1B3B30; background: #FAF9F6; }
     main { max-width: 190mm; margin: 0 auto; padding: 24px 16px; }
     p { margin: 0; }
-    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; font-size: 15px; line-height: 1.5; color: #4E5B4C; }
+    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; font-size: 15px; line-height: 1.5; color: #465245; }
     .intro p { max-width: 120mm; }
     .intro button { border: 0; border-radius: 999px; background: #244B3D; color: #FFFFFF; padding: 12px 20px; font: inherit; font-size: 14px; cursor: pointer; }
     .vans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm; margin-bottom: 6mm; }
@@ -58,7 +58,7 @@ export async function tradeStickerPage(trade: OpenTrade, origin: string) {
     .qr svg, .qr-sm svg { width: 100%; height: 100%; display: block; }
     .scan { font-size: 11pt; font-weight: 600; }
     .name { font-size: 10pt; color: #263E34; }
-    .no { font-size: 8pt; letter-spacing: 0.1em; color: #4E5B4C; }
+    .no { font-size: 8pt; letter-spacing: 0.1em; color: #465245; }
     .stamps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; }
     .stamp-card { display: flex; align-items: center; gap: 3mm; height: 30mm; padding: 3mm; border: 0.4mm dashed #929E73; border-radius: 3mm; background: #FFFFFF; break-inside: avoid; }
     .qr-sm { width: 24mm; height: 24mm; flex-shrink: 0; }
@@ -66,7 +66,7 @@ export async function tradeStickerPage(trade: OpenTrade, origin: string) {
     .brand-sm { font-size: 11pt; }
     .brand-sm b { margin-left: 1mm; font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; color: #244B3D; }
     .checks-sm { font-size: 8.5pt; line-height: 1.25; }
-    .scan-sm { font-size: 7.5pt; color: #4E5B4C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .scan-sm { font-size: 7.5pt; color: #465245; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     @media print { body { background: #FFFFFF; } main { padding: 0; } .intro { display: none; } }
   </style>
 </head>

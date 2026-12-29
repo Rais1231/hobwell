@@ -9,7 +9,7 @@ import { ISSUER, receiptUrl, type ReceiptView } from '@/lib/receipts'
 
 const day = (iso: string | null) => (iso ? new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null)
 const monthYear = (iso: string | null) => (iso ? new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '')
-const row = (label: string, value: string | null) => (value ? `<div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6"><dt class="text-sm text-[#4E5B4C] sm:w-48 sm:shrink-0">${escapeHtml(label)}</dt><dd class="text-[15px] leading-relaxed text-[#263E34]">${value}</dd></div>` : '')
+const row = (label: string, value: string | null) => (value ? `<div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6"><dt class="text-sm text-[#465245] sm:w-48 sm:shrink-0">${escapeHtml(label)}</dt><dd class="text-[15px] leading-relaxed text-[#263E34]">${value}</dd></div>` : '')
 const yesNo = (v: boolean | null, yes: string, no: string) => (v === null ? null : escapeHtml(v ? yes : no))
 
 export async function receiptPage(v: ReceiptView) {
@@ -20,7 +20,7 @@ export async function receiptPage(v: ReceiptView) {
     return renderPage(
       template,
       { title: 'Work receipt — Hobwell', description: 'A signed receipt for home work done through Hobwell.', url, noindex: true },
-      `<div class="flex flex-col gap-4 py-12"><h1 class="text-3xl font-normal tracking-tight">Work receipt</h1><p class="max-w-xl text-[15px] leading-relaxed text-[#4E5B4C]">This job was signed off, but its signed receipt can’t be shown just now. Please try again later.</p></div>`,
+      `<div class="flex flex-col gap-4 py-12"><h1 class="text-3xl font-normal tracking-tight">Work receipt</h1><p class="max-w-xl text-[15px] leading-relaxed text-[#465245]">This job was signed off, but its signed receipt can’t be shown just now. Please try again later.</p></div>`,
     )
   }
   const s = c.credentialSubject
@@ -36,9 +36,9 @@ export async function receiptPage(v: ReceiptView) {
   const body = `
     <div class="flex flex-col gap-8 py-10">
       <div>
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Signed work receipt</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Signed work receipt</p>
         <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(s.work)}</h1>
-        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">By ${escapeHtml(b.name)}${s.area ? ` in ${escapeHtml(s.area)}` : ''}${s.finishedOn ? `, finished ${escapeHtml(day(s.finishedOn) ?? '')}` : ''}. Signed off by the customer and signed by Hobwell.</p>
+        <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#465245]">By ${escapeHtml(b.name)}${s.area ? ` in ${escapeHtml(s.area)}` : ''}${s.finishedOn ? `, finished ${escapeHtml(day(s.finishedOn) ?? '')}` : ''}. Signed off by the customer and signed by Hobwell.</p>
       </div>
 
       <p role="status" class="flex items-start gap-2 rounded-xl ${v.verified ? 'bg-[#F0F3E9] text-[#244B3D]' : 'bg-[#FAF0DF] text-[#5C4A2E]'} p-4 text-[15px] leading-relaxed">${icon(v.verified ? 'badge-check' : 'alert-triangle', 18, 'mt-0.5')}<span>${v.verified ? `<strong class="font-medium">Genuine.</strong> This receipt’s signature checks out against Hobwell’s public key, so it hasn’t been changed since ${escapeHtml(day(c.validFrom) ?? '')}.` : 'This receipt’s signature could not be checked.'}</span></p>
@@ -72,7 +72,7 @@ export async function receiptPage(v: ReceiptView) {
         </div>
       </section>
 
-      <details class="rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#4E5B4C] sm:p-6">
+      <details class="rounded-2xl bg-[#F0F3E9] p-5 text-[15px] leading-relaxed text-[#465245] sm:p-6">
         <summary class="cursor-pointer text-[#244B3D]">Check this receipt yourself</summary>
         <div class="mt-3 flex flex-col gap-3">
           <p>It’s a W3C Verifiable Credential signed with Ed25519 (a compact JWS, type <code class="text-[#263E34]">vc+jwt</code>). Hobwell’s public key is at <a href="/.well-known/hobwell-keys.json" class="${link}">/.well-known/hobwell-keys.json</a>. Download the <a href="/receipt/${encodeURIComponent(v.id)}/credential" class="${link}">signed credential</a>, or send it to <code class="text-[#263E34]">POST /api/receipts/verify</code> to check it.</p>
@@ -121,7 +121,7 @@ export async function stickerPage(v: ReceiptView) {
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #1B3B30; background: #FAF9F6; }
     main { max-width: 190mm; margin: 0 auto; padding: 24px 16px; }
-    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; font-size: 15px; line-height: 1.5; color: #4E5B4C; }
+    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; font-size: 15px; line-height: 1.5; color: #465245; }
     .intro button { border: 0; border-radius: 999px; background: #244B3D; color: #FFFFFF; padding: 12px 20px; font: inherit; font-size: 14px; cursor: pointer; }
     .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(85mm, 1fr)); gap: 6mm; }
     .sticker { display: flex; align-items: center; gap: 4mm; height: 50mm; padding: 4mm; border: 0.4mm dashed #929E73; border-radius: 3mm; background: #FFFFFF; break-inside: avoid; }
@@ -131,7 +131,7 @@ export async function stickerPage(v: ReceiptView) {
     .text p { margin: 0; }
     .brand { font-size: 13pt; letter-spacing: -0.02em; }
     .work { font-size: 10pt; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-    .meta { font-size: 8.5pt; color: #4E5B4C; }
+    .meta { font-size: 8.5pt; color: #465245; }
     .scan { margin-top: 1.5mm !important; font-size: 8.5pt; }
     @media print { body { background: #FFFFFF; } main { padding: 0; } .intro { display: none; } }
   </style>

@@ -7,7 +7,7 @@ import { button, header, link, quiet } from '@/lib/pages/micro-tools'
 export async function GET(req: Request) {
   const origin = siteOrigin(req)
   const ask = `mailto:hello@hobwell.co.uk?subject=${encodeURIComponent('A free check page for our clients')}&body=${encodeURIComponent('Agency name:\nWebsite:\nTown:\n')}`
-  const point = (title: string, text: string) => `<li class="flex flex-col gap-1.5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><p class="text-[15px] text-[#263E34]">${title}</p><p class="text-sm leading-relaxed text-[#4E5B4C]">${text}</p></li>`
+  const point = (title: string, text: string) => `<li class="flex flex-col gap-1.5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><p class="text-[15px] text-[#263E34]">${title}</p><p class="text-sm leading-relaxed text-[#465245]">${text}</p></li>`
   const body = `<div class="flex flex-col gap-10 py-10">
     ${header('For estate and letting agents', 'A free builder check for your clients, in your name', 'Buyers, tenants and landlords ask you who to use. Give them a page with your name on it where they can check a company’s official record and whether a quote is fair, before they pay anyone a deposit.')}
     <div class="flex flex-wrap gap-3"><a href="${ask}" class="${button}">Ask for your page</a><a href="/partners/your-agency" class="${quiet}">See an example</a></div>
@@ -23,12 +23,12 @@ export async function GET(req: Request) {
 
     <section aria-labelledby="pa-not" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 sm:p-6">
       <h2 id="pa-not" class="text-lg font-normal tracking-tight">What it isn’t</h2>
-      <p class="max-w-3xl text-[15px] leading-relaxed text-[#4E5B4C]">It isn’t a recommendation. The page says clearly that neither you nor Hobwell is recommending any business, and that the check shows public records. It also doesn’t change your own duties: if you arrange work for a landlord, your usual checks still apply. Company facts come from Companies House. Hobwell confirms ID and insurance only for businesses with a Hobwell record.</p>
+      <p class="max-w-3xl text-[15px] leading-relaxed text-[#465245]">It isn’t a recommendation. The page says clearly that neither you nor Hobwell is recommending any business, and that the check shows public records. It also doesn’t change your own duties: if you arrange work for a landlord, your usual checks still apply. Company facts come from Companies House. Hobwell confirms ID and insurance only for businesses with a Hobwell record.</p>
     </section>
 
     <section aria-labelledby="pa-widget" class="flex flex-col gap-2">
       <h2 id="pa-widget" class="text-lg font-normal tracking-tight">Rather have it on your own site?</h2>
-      <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Add the free <a href="/tools/quote-widget" class="${link}">“Is this quote fair?” widget</a> with one line of code. Questions? <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a></p>
+      <p class="max-w-2xl text-[15px] leading-relaxed text-[#465245]">Add the free <a href="/tools/quote-widget" class="${link}">“Is this quote fair?” widget</a> with one line of code. Questions? <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a></p>
     </section>
   </div>`
   const html = renderPage(

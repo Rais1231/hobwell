@@ -11,10 +11,10 @@ export function checkJourney(current: 1 | 2 | 3) {
   const steps = JOURNEY.map((s, i) => {
     const n = i + 1
     const on = n === current
-    return `<li><a href="${s.href}"${on ? ' aria-current="step"' : ''} class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition ${on ? 'bg-[#F0F3E9]' : 'hover:bg-[#FAF9F6]'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] tabular-nums ${on ? 'bg-[#244B3D] text-[#FFFFFF]' : 'border border-[#DDE2D5] text-[#4E5B4C]'}">${n}</span><span class="min-w-0"><span class="block text-sm ${on ? 'text-[#263E34]' : 'text-[#244B3D]'}">${s.title}${on ? '<span class="sr-only"> (this page)</span>' : ''}</span><span class="block text-xs text-[#4E5B4C]">${s.line}</span></span></a></li>`
+    return `<li><a href="${s.href}"${on ? ' aria-current="step"' : ''} class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition ${on ? 'bg-[#F0F3E9]' : 'hover:bg-[#FAF9F6]'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] tabular-nums ${on ? 'bg-[#244B3D] text-[#FFFFFF]' : 'border border-[#DDE2D5] text-[#465245]'}">${n}</span><span class="min-w-0"><span class="block text-sm ${on ? 'text-[#263E34]' : 'text-[#244B3D]'}">${s.title}${on ? '<span class="sr-only"> (this page)</span>' : ''}</span><span class="block text-xs text-[#465245]">${s.line}</span></span></a></li>`
   }).join('')
   return `<nav aria-label="Before you pay: three free checks" class="rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-2">
-          <p class="px-3 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#4E5B4C]">Before you pay · three free checks</p>
+          <p class="px-3 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]">Before you pay · three free checks</p>
           <ol class="grid gap-1 sm:grid-cols-3">${steps}</ol>
         </nav>`
 }

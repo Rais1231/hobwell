@@ -50,20 +50,20 @@ function column(q, i) {
   const col = el('article', 'flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5');
   col.setAttribute('aria-label', `Quote ${letter}`);
   const head = el('div', 'flex flex-col gap-1');
-  head.append(el('p', 'font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]', `Quote ${letter}`), el('h3', 'text-xl font-normal tracking-tight text-[#1B3B30]', name));
+  head.append(el('p', 'font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]', `Quote ${letter}`), el('h3', 'text-xl font-normal tracking-tight text-[#1B3B30]', name));
   col.append(head);
 
   const price = el('div', 'flex flex-col gap-1.5 border-t border-[#EEF0E9] pt-4');
   price.append(el('p', 'text-3xl font-normal tracking-tight text-[#263E34]', q.price ? pounds(q.price) : 'No total found'));
   if (q.check) {
     const row = el('div', 'flex flex-wrap items-center gap-2');
-    row.append(el('span', `rounded-full px-2.5 py-0.5 text-xs ${toneClass(q.check)}`, q.check.verdict), el('span', 'text-sm text-[#4E5B4C]', `Typical ${pounds(q.check.low)} to ${pounds(q.check.high)}`));
-    price.append(row, el('p', 'text-xs text-[#4E5B4C]', `For: ${q.check.job.toLowerCase()}`));
-  } else if (q.price) price.append(el('p', 'text-sm text-[#4E5B4C]', 'Pick the job above to see if this price is fair.'));
+    row.append(el('span', `rounded-full px-2.5 py-0.5 text-xs ${toneClass(q.check)}`, q.check.verdict), el('span', 'text-sm text-[#465245]', `Typical ${pounds(q.check.low)} to ${pounds(q.check.high)}`));
+    price.append(row, el('p', 'text-xs text-[#465245]', `For: ${q.check.job.toLowerCase()}`));
+  } else if (q.price) price.append(el('p', 'text-sm text-[#465245]', 'Pick the job above to see if this price is fair.'));
   col.append(price);
 
   const co = el('div', 'flex flex-col gap-1.5 border-t border-[#EEF0E9] pt-4');
-  co.append(el('p', 'text-sm text-[#4E5B4C]', 'The company'));
+  co.append(el('p', 'text-sm text-[#465245]', 'The company'));
   if (q.company) {
     co.append(el('p', `text-[15px] ${q.company.trading && !q.company.warnings.length ? 'text-[#244B3D]' : 'text-[#7A2E22]'}`, q.company.label));
     q.company.warnings.forEach(w => co.append(el('p', 'text-sm text-[#7A2E22]', w)));
@@ -75,7 +75,7 @@ function column(q, i) {
   col.append(co);
 
   const gaps = el('div', 'flex flex-col gap-2 border-t border-[#EEF0E9] pt-4');
-  gaps.append(el('p', 'text-sm text-[#4E5B4C]', q.wording.gaps.length ? `${q.wording.gaps.length} thing${q.wording.gaps.length === 1 ? '' : 's'} to ask about` : 'Nothing obvious missing'));
+  gaps.append(el('p', 'text-sm text-[#465245]', q.wording.gaps.length ? `${q.wording.gaps.length} thing${q.wording.gaps.length === 1 ? '' : 's'} to ask about` : 'Nothing obvious missing'));
   const list = el('ul', 'flex flex-col gap-2');
   [...q.wording.gaps.slice(0, 5).map(r => [r, r.tone === 'warn']), ...q.claims.map(c => [{ title: `Check: ${c}` }, false])].slice(0, 6).forEach(([r, warn]) => {
     list.append(el('li', `text-sm leading-snug ${warn ? 'text-[#7A2E22]' : 'text-[#263E34]'}`, r.title));

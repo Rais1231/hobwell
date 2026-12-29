@@ -21,10 +21,10 @@ async function page(req: Request, state: 'form' | 'done' | 'invalid' | 'busy', n
     ${header('Post from Hobwell', 'Stop post from Hobwell', 'Got one of our postcards and would rather not get another? Enter your company number and we’ll take you off the list for good.')}
     ${message}
     ${state === 'done' ? '' : `<form method="post" action="/no-post" class="flex flex-col gap-4">
-      <label class="flex flex-col text-sm text-[#4E5B4C]">Company number<input name="number" required maxlength="10" autocomplete="off" autocapitalize="characters" value="${escapeHtml(number)}" placeholder="e.g. 04711331" class="${field} max-w-xs"></label>
+      <label class="flex flex-col text-sm text-[#465245]">Company number<input name="number" required maxlength="10" autocomplete="off" autocapitalize="characters" value="${escapeHtml(number)}" placeholder="e.g. 04711331" class="${field} max-w-xs"></label>
       <button type="submit" class="${button}">Stop post</button>
     </form>`}
-    <p class="text-sm leading-relaxed text-[#4E5B4C]">We only post to companies’ registered office addresses from Companies House, and only to new trade businesses in the towns we cover. Questions? <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>. See our <a href="/privacy" class="${link}">privacy notice</a>.</p>
+    <p class="text-sm leading-relaxed text-[#465245]">We only post to companies’ registered office addresses from Companies House, and only to new trade businesses in the towns we cover. Questions? <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>. See our <a href="/privacy" class="${link}">privacy notice</a>.</p>
   </div></div>`
   const html = renderPage(await loadTemplate('town'), { title: 'Stop post from Hobwell', description: 'Take your company off Hobwell’s postcard list.', url: `${origin}/no-post` }, body)
   return htmlResponse(html.replace('<head>', '<head><meta name="robots" content="noindex">'))

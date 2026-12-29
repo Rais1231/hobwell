@@ -86,9 +86,9 @@ export function paperworkSection(slug: string) {
           ${cardHead('The paperwork', `${p.docs.length} to keep`)}
           <h2 id="paperwork-title" class="mt-5 ${ui.h3}">The paperwork you should get</h2>
           <ul class="mt-4 flex flex-col divide-y divide-[#EEF0E9]">
-            ${p.docs.map(d => `<li class="py-3"><p class="text-[15px] text-[#263E34]">${escapeHtml(d.name)}</p><p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d.detail)}</p></li>`).join('')}
+            ${p.docs.map(d => `<li class="py-3"><p class="text-[15px] text-[#263E34]">${escapeHtml(d.name)}</p><p class="mt-1 text-sm leading-relaxed text-[#465245]">${escapeHtml(d.detail)}</p></li>`).join('')}
           </ul>
-          <p class="mt-4 text-sm leading-relaxed text-[#4E5B4C]">Ask for it on the quote, so it’s part of the job. Our <a href="/tools/quote-analyser" class="${link}">quote analyser</a> asks who signs the work off.${p.check ? ` Before they start, see <a href="${p.check.href}" class="${link}">${escapeHtml(p.check.label)}</a>.` : ''}</p>
+          <p class="mt-4 text-sm leading-relaxed text-[#465245]">Ask for it on the quote, so it’s part of the job. Our <a href="/tools/quote-analyser" class="${link}">quote analyser</a> asks who signs the work off.${p.check ? ` Before they start, see <a href="${p.check.href}" class="${link}">${escapeHtml(p.check.label)}</a>.` : ''}</p>
           <p class="mt-3 rounded-2xl bg-[#F0F3E9] p-4 text-sm leading-relaxed text-[#263E34]">You’ll need these when you sell or remortgage: buyers’ conveyancers ask for them. When a business on Hobwell finishes the job, they can attach the certificate and you sign the work off, so it’s kept in your <a href="/home-pack" class="${link}">Home Work Pack</a> with a signed receipt. Read <a href="/guides/paperwork-to-keep-for-home-work" class="${link}">what paperwork to keep for work on your home</a>.</p>
         </section>`
 }

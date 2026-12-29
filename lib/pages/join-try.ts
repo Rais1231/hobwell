@@ -60,7 +60,7 @@ function sampleQuote(v: TryValues): QuoteView {
 }
 
 function form(v: TryValues) {
-  const label = 'block text-sm text-[#4E5B4C]'
+  const label = 'block text-sm text-[#465245]'
   const days = VALID_DAYS.map(d => `<option value="${d}"${d === v.validDays ? ' selected' : ''}>${d} days</option>`).join('')
   return `
         <form method="post" action="/join/try#preview" class="grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-6">
@@ -73,7 +73,7 @@ function form(v: TryValues) {
           <label class="flex items-center gap-3 text-sm text-[#263E34] sm:col-span-2"><input type="checkbox" name="includesVat"${v.includesVat ? ' checked' : ''} class="h-4 w-4 accent-[#244B3D]">The price includes VAT (if you charge it)</label>
           <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
             <button type="submit" class="${button}">${icon('eye', 16)}Show my quote</button>
-            <p class="text-sm text-[#4E5B4C]">Nothing is saved or sent.</p>
+            <p class="text-sm text-[#465245]">Nothing is saved or sent.</p>
           </div>
         </form>`
 }

@@ -40,22 +40,22 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
           <div style={{ display: 'flex', fontSize: 40, letterSpacing: -1 }}>
             hobwell<span style={{ color: '#929E73' }}>.</span>
           </div>
-          <div style={{ display: 'flex', fontSize: 22, color: '#4E5B4C', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
+          <div style={{ display: 'flex', fontSize: 22, color: '#465245', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {number && <div style={{ display: 'flex', fontSize: 26, color: '#4E5B4C', marginBottom: 16 }}>{`Company ${number}`}</div>}
+          {number && <div style={{ display: 'flex', fontSize: 26, color: '#465245', marginBottom: 16 }}>{`Company ${number}`}</div>}
           <div style={{ display: 'flex', fontSize: name.length > 34 ? 62 : 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1050 }}>{name}</div>
           {band && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', marginTop: 32 }}>
               <div style={{ display: 'flex', background: tone.bg, color: tone.fg, fontSize: 34, padding: '16px 30px', borderRadius: 999, whiteSpace: 'nowrap' }}>{BAND[band].label}</div>
-              {facts && <div style={{ display: 'flex', marginTop: 18, fontSize: 28, color: '#4E5B4C' }}>{facts}</div>}
+              {facts && <div style={{ display: 'flex', marginTop: 18, fontSize: 28, color: '#465245' }}>{facts}</div>}
               {warning && <div style={{ display: 'flex', marginTop: 12, fontSize: 30, color: '#7A2E22' }}>{`Before you pay: ${warning}`}</div>}
             </div>
           )}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#4E5B4C' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#465245' }}>
           <span>Read from Companies House. Free, no sign-up.</span>
           <span>hobwell.co.uk</span>
         </div>

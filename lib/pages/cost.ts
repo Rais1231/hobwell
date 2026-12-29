@@ -57,7 +57,7 @@ function slider(job: QuoteJob) {
         <h2 id="slider-title" class="mt-5 ${ui.h3}">Where does your quote sit?</h2>
         <form id="cost-check" action="/quote-check" method="get" class="mt-5 flex flex-col gap-5">
           <input type="hidden" name="job" value="${escapeHtml(job.slug)}">
-          <label class="flex flex-col gap-3 text-sm text-[#4E5B4C]">Your quote, including VAT
+          <label class="flex flex-col gap-3 text-sm text-[#465245]">Your quote, including VAT
             <span class="flex items-center gap-5">
               <input name="price" type="range" min="${min}" max="${max}" step="5" value="${start}" class="w-full accent-[#244B3D]" aria-describedby="cost-verdict">
               <output id="cost-price" class="w-28 shrink-0 text-right font-['Manrope'] text-3xl font-medium tracking-[-0.02em] text-[#263E34]">${gbp(start)}</output>
@@ -138,7 +138,7 @@ export async function costPage(origin: string, job: QuoteJob) {
         <div class="min-w-0">
           ${label(`Typical UK cost · ${capitalise(trade.label)} job`)}
           <h1 class="mt-6 max-w-2xl ${ui.h1}">${escapeHtml(name)}: how much it costs</h1>
-          <p class="mt-3 text-[13px] text-[#4E5B4C]">Typical UK prices including VAT. <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How we check our prices</a></p>
+          <p class="mt-3 text-[13px] text-[#465245]">Typical UK prices including VAT. <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How we check our prices</a></p>
           <p class="mt-8 font-['Manrope'] text-5xl font-medium tracking-[-0.03em] text-[#244B3D] sm:text-6xl">${range}</p>
           <p class="mt-4 max-w-xl ${ui.body}">The typical UK price including VAT, for a normal daytime visit outside London. ${source ? `Range from <a href="${escapeHtml(job.source!)}" rel="noopener" class="${ui.link}">${escapeHtml(source)}</a>’s published cost guide.` : 'From published UK trade price guides.'}</p>
           ${
@@ -202,7 +202,7 @@ export async function costPage(origin: string, job: QuoteJob) {
               ['London', `${gbp(job.low * LONDON)} to ${gbp(job.high * LONDON)}`],
               ['Emergency or out of hours', `${gbp(job.low * URGENT)} to ${gbp(job.high * URGENT)}`],
             ]
-              .map(([k, v]) => `<div class="flex items-baseline justify-between gap-4 border-t border-[#EEF0E9] py-3.5 first:border-t-0"><dt class="text-[15px] text-[#4E5B4C]">${k}</dt><dd class="font-['Manrope'] text-lg font-medium text-[#263E34]">${v}</dd></div>`)
+              .map(([k, v]) => `<div class="flex items-baseline justify-between gap-4 border-t border-[#EEF0E9] py-3.5 first:border-t-0"><dt class="text-[15px] text-[#465245]">${k}</dt><dd class="font-['Manrope'] text-lg font-medium text-[#263E34]">${v}</dd></div>`)
               .join('')}
           </dl>
           <p class="mt-4 ${ui.body}">Before you pay a deposit, <a href="/check" class="${ui.link}">check the company</a> on Companies House.</p>
@@ -222,7 +222,7 @@ export async function costPage(origin: string, job: QuoteJob) {
           ? `<nav aria-labelledby="related-title" class="${ui.card} p-6 sm:p-8">
         ${cardHead(`Other ${trade.label} jobs`, `${related.length} more`)}
         <h2 id="related-title" class="sr-only">Other ${escapeHtml(trade.label)} jobs</h2>
-        <ul class="mt-2 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">${related.map(j => `<li class="${ui.rowItem} sm:[&:nth-child(-n+2)]:border-t-0 lg:[&:nth-child(-n+3)]:border-t-0"><a href="/cost/${encodeURIComponent(j.slug)}" class="${ui.row}"><span class="${ui.rowLink}">${escapeHtml(j.name)}</span><span class="shrink-0 text-sm tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`).join('')}</ul>
+        <ul class="mt-2 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">${related.map(j => `<li class="${ui.rowItem} sm:[&:nth-child(-n+2)]:border-t-0 lg:[&:nth-child(-n+3)]:border-t-0"><a href="/cost/${encodeURIComponent(j.slug)}" class="${ui.row}"><span class="${ui.rowLink}">${escapeHtml(j.name)}</span><span class="shrink-0 text-sm tabular-nums text-[#465245]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`).join('')}</ul>
         <p class="mt-5 text-sm"><a href="/cost" class="${ui.link}">All job costs</a></p>
       </nav>`
           : ''
@@ -253,7 +253,7 @@ function exampleCard(job: QuoteJob | undefined) {
   return `
         <aside aria-label="An example price check" class="${ui.card} p-6 sm:p-8">
           ${cardHead('An example price check', job.name.length > 24 ? '' : job.name)}
-          <p class="mt-6 text-sm text-[#4E5B4C]">${escapeHtml(job.name)}, typical UK range</p>
+          <p class="mt-6 text-sm text-[#465245]">${escapeHtml(job.name)}, typical UK range</p>
           <p class="mt-1 font-['Manrope'] text-4xl font-medium tracking-[-0.03em] text-[#263E34]">${gbp(job.low)}–${gbp(job.high)}</p>
           <div class="relative mt-8 h-2.5 rounded-full bg-[#EEF0E9]" aria-hidden="true">
             <span class="absolute inset-y-0 rounded-full bg-[#C9D2B8]" style="left:${pct(job.low)};width:calc(${pct(job.high)} - ${pct(job.low)})"></span>
@@ -281,12 +281,12 @@ export async function costIndexPage(origin: string) {
           <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">What common home jobs cost.</h1>
           <p class="mt-6 max-w-xl ${ui.lead}">Typical UK prices including VAT, from <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">published trade price guides</a>. Pick a job to see what’s included and what to ask, or check a quote you’ve been given.</p>
           <div class="mt-9 max-w-lg">
-            <label for="cost-search" class="mb-3 block text-[13px] text-[#4E5B4C]">Find a job</label>
+            <label for="cost-search" class="mb-3 block text-[13px] text-[#465245]">Find a job</label>
             <div class="flex items-center gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3.5 shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
               ${icon('search', 18, 'text-[#6F7C53]')}
               <input id="cost-search" type="search" autocomplete="off" placeholder="e.g. boiler service, fence panel" aria-describedby="cost-count" class="w-0 min-w-0 flex-1 bg-transparent text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566]">
             </div>
-            <p id="cost-count" aria-live="polite" class="mt-3 text-[13px] text-[#4E5B4C]">${all.length} jobs across ${groups.length} trades</p>
+            <p id="cost-count" aria-live="polite" class="mt-3 text-[13px] text-[#465245]">${all.length} jobs across ${groups.length} trades</p>
           </div>
         </div>
         ${spread({ src: QUOTE_PHOTO[0], alt: QUOTE_PHOTO[1], tag: 'Fair prices, in the open.', badge: 'Typical UK costs', caption: 'From published UK trade price guides.', captionRight: `${all.length} jobs`, card: exampleCard(example) })}
@@ -297,15 +297,15 @@ export async function costIndexPage(origin: string) {
             ${label('Every job we price', 'mb-4')}
             <h2 id="all-jobs-title" class="${H2}">Find your job, see the fair price.</h2>
           </div>
-          <p class="max-w-md text-[15px] leading-relaxed text-pretty text-[#4E5B4C]">Tap any job for what’s usually included, what pushes the price up and the questions to ask before you agree.</p>
+          <p class="max-w-md text-[15px] leading-relaxed text-pretty text-[#465245]">Tap any job for what’s usually included, what pushes the price up and the questions to ask before you agree.</p>
         </div>
         <div id="cost-groups" class="mt-10 columns-1 gap-x-12 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:columns-2 sm:p-9 lg:columns-3">
           ${groups
             .map(
               g => `<section data-cost-group aria-labelledby="group-${escapeHtml(g.key)}" class="mb-9 break-inside-avoid last:mb-0">
-              <h3 id="group-${escapeHtml(g.key)}" class="flex items-center justify-between gap-3 border-b border-[#DDE2D5] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]"><span>${escapeHtml(capitalise(g.t.label))} jobs</span><span>${g.jobs.length}</span></h3>
+              <h3 id="group-${escapeHtml(g.key)}" class="flex items-center justify-between gap-3 border-b border-[#DDE2D5] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]"><span>${escapeHtml(capitalise(g.t.label))} jobs</span><span>${g.jobs.length}</span></h3>
               <ul class="flex flex-col">${g.jobs
-                .map(j => `<li data-cost-job="${escapeHtml(j.name.toLowerCase())}" class="border-t border-[#EEF0E9] first:border-t-0"><a href="/cost/${encodeURIComponent(j.slug)}" class="group flex items-baseline justify-between gap-4 py-2.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span class="text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(j.name)}</span><span class="shrink-0 tabular-nums text-[#4E5B4C]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`)
+                .map(j => `<li data-cost-job="${escapeHtml(j.name.toLowerCase())}" class="border-t border-[#EEF0E9] first:border-t-0"><a href="/cost/${encodeURIComponent(j.slug)}" class="group flex items-baseline justify-between gap-4 py-2.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span class="text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(j.name)}</span><span class="shrink-0 tabular-nums text-[#465245]">${gbp(j.low)}–${gbp(j.high)}</span></a></li>`)
                 .join('')}</ul>
             </section>`,
             )
@@ -317,15 +317,15 @@ export async function costIndexPage(origin: string) {
         <div class="grid gap-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
           <div>
             <h2 id="quote-check-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
-            <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">See if the price is fair against the typical range, and check the company on Companies House. Free, in a few seconds.</p>
+            <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#465245]">See if the price is fair against the typical range, and check the company on Companies House. Free, in a few seconds.</p>
           </div>
           <form action="/quote-check#result" method="get" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto] sm:items-end">
             <div>
-              <label for="index-quote-job" class="mb-1.5 block text-sm text-[#4E5B4C]">The job</label>
+              <label for="index-quote-job" class="mb-1.5 block text-sm text-[#465245]">The job</label>
               <select id="index-quote-job" name="job" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">${groups.map(g => `<optgroup label="${escapeHtml(capitalise(g.t.label))} jobs">${g.jobs.map(j => `<option value="${escapeHtml(j.slug)}"${j === example ? ' selected' : ''}>${escapeHtml(j.name)}</option>`).join('')}</optgroup>`).join('')}</select>
             </div>
             <div>
-              <label for="index-quote-price" class="mb-1.5 block text-sm text-[#4E5B4C]">They quoted (£)</label>
+              <label for="index-quote-price" class="mb-1.5 block text-sm text-[#465245]">They quoted (£)</label>
               <input id="index-quote-price" name="price" type="number" inputmode="numeric" min="1" step="1" required placeholder="e.g. 140" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
             </div>
             <button type="submit" class="h-[42px] rounded-xl bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check it</button>
@@ -337,14 +337,14 @@ export async function costIndexPage(origin: string) {
           <div>
             ${label('How we price', 'mb-4')}
             <h2 id="numbers-title" class="${H2}">Where the numbers come from.</h2>
-            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-pretty text-[#4E5B4C]">No guesswork and nothing to sell you: each range is the middle of what published UK guides say people pay.</p>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-pretty text-[#465245]">No guesswork and nothing to sell you: each range is the middle of what published UK guides say people pay.</p>
           </div>
           <ul class="grid min-w-0 gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-3 sm:p-9">
             ${[
               ['book-open', 'From published guides', 'Each range comes from UK trade price guides and surveys. A job’s page names its source where there is one.'],
               ['receipt', 'A normal daytime visit', 'Prices include VAT, for a standard job in working hours, outside London.'],
               ['map-pin', 'London and emergencies', `London usually runs about ${Math.round((LONDON - 1) * 100)}% higher, and out-of-hours call-outs about ${Math.round((URGENT - 1) * 100)}% more.`],
-            ].map(([i, t, d]) => `<li><span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]">${icon(i, 18)}</span><h3 class="mt-4 text-[15px] font-medium text-[#263E34]">${t}</h3><p class="mt-1.5 text-sm leading-relaxed text-[#4E5B4C]">${d}</p></li>`).join('')}
+            ].map(([i, t, d]) => `<li><span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0F3E9] text-[#244B3D]">${icon(i, 18)}</span><h3 class="mt-4 text-[15px] font-medium text-[#263E34]">${t}</h3><p class="mt-1.5 text-sm leading-relaxed text-[#465245]">${d}</p></li>`).join('')}
           </ul>
         </div>
       </section>

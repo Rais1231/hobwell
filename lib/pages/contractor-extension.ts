@@ -22,37 +22,37 @@ export async function contractorExtensionPage(origin: string) {
   const install = CHROME_STORE_URL
     ? `<a href="${escapeHtml(CHROME_STORE_URL)}" rel="noopener" class="${button}">Add to Chrome${icon('arrow-right', 16)}</a>`
     : `<a href="${DOWNLOAD}" download class="${button}">${icon('download', 16)}Download the extension</a>
-        <ol class="mt-5 flex max-w-2xl list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-[#4E5B4C]">
+        <ol class="mt-5 flex max-w-2xl list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-[#465245]">
           <li>Unzip the download into a folder you’ll keep.</li>
           <li>In Chrome or Edge, open <code class="rounded bg-[#F0F3E9] px-1.5 py-0.5 text-sm text-[#263E34]">chrome://extensions</code> and switch on <strong class="font-medium text-[#263E34]">Developer mode</strong>.</li>
           <li>Click <strong class="font-medium text-[#263E34]">Load unpacked</strong> and choose the folder. Pin the Hobwell icon to your toolbar.</li>
         </ol>
-        <p class="mt-3 max-w-2xl text-sm text-[#4E5B4C]">It’ll be in the Chrome Web Store soon, which makes this one click, and lets your IT team install it for everyone.</p>`
+        <p class="mt-3 max-w-2xl text-sm text-[#465245]">It’ll be in the Chrome Web Store soon, which makes this one click, and lets your IT team install it for everyone.</p>`
 
   const body = `
       ${breadcrumbs([{ name: 'Home', href: '/' }, { name: 'For trades & professionals', href: '/business' }, { name: 'Contractor Check extension' }])}
       <section class="pb-12 pt-2">
-        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>For letting agents, property managers and surveyors</p>
+        <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>For letting agents, property managers and surveyors</p>
         <h1 class="mt-4 max-w-2xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-5xl">Check any contractor without leaving the page you’re on.</h1>
-        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#4E5B4C]">One click on a contractor’s website or listing shows their Companies House standing, any court petition to close them, and whether Hobwell has checked their ID and insurance. Free, with a signed record for your file.</p>
+        <p class="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-[#465245]">One click on a contractor’s website or listing shows their Companies House standing, any court petition to close them, and whether Hobwell has checked their ID and insurance. Free, with a signed record for your file.</p>
         <div class="mt-7">${install}</div>
       </section>
 
       <section aria-labelledby="how-title" class="border-t border-[#DDE2D5] py-12">
         <h2 id="how-title" class="text-2xl font-normal tracking-tight">How it works</h2>
         <ol class="mt-5 flex max-w-3xl flex-col">
-          ${steps.map(([t, d], i) => `<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-t border-[#DDE2D5] py-4"><span class="text-sm tabular-nums text-[#929E73]">${i + 1}</span><div><p class="text-[15px] text-[#263E34]">${escapeHtml(t)}</p><p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(d)}</p></div></li>`).join('')}
+          ${steps.map(([t, d], i) => `<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-t border-[#DDE2D5] py-4"><span class="text-sm tabular-nums text-[#929E73]">${i + 1}</span><div><p class="text-[15px] text-[#263E34]">${escapeHtml(t)}</p><p class="mt-1 text-sm leading-relaxed text-[#465245]">${escapeHtml(d)}</p></div></li>`).join('')}
         </ol>
       </section>
 
       <section aria-labelledby="privacy-title" class="mb-12 grid gap-8 border-t border-[#DDE2D5] py-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 id="privacy-title" class="text-2xl font-normal tracking-tight">What it can and can’t see</h2>
-          <p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">Only the page you’re on, and only when you click the Hobwell icon. It reads company numbers and the business details the page publishes for search engines, sends just those to Hobwell, and keeps nothing. It can’t see your other tabs, your email or your accounts. If you switch on “Check pages automatically”, Chrome asks your permission first, and you can switch it off at any time.</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#465245]">Only the page you’re on, and only when you click the Hobwell icon. It reads company numbers and the business details the page publishes for search engines, sends just those to Hobwell, and keeps nothing. It can’t see your other tabs, your email or your accounts. If you switch on “Check pages automatically”, Chrome asks your permission first, and you can switch it off at any time.</p>
         </div>
         <div>
           <h2 class="text-2xl font-normal tracking-tight">For your compliance file</h2>
-          <p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">“Save signed record” downloads a verification signed by Hobwell, with the date and what the register showed, that anyone can check against Hobwell’s public keys later. “Copy summary” gives you a line for your notes or job file.</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#465245]">“Save signed record” downloads a verification signed by Hobwell, with the date and what the register showed, that anyone can check against Hobwell’s public keys later. “Copy summary” gives you a line for your notes or job file.</p>
         </div>
       </section>`
 

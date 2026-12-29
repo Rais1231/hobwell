@@ -11,8 +11,8 @@ export const ui = {
   h1Page: "font-['Manrope'] text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.6rem] lg:text-[2.85rem]",
   h2: "font-['Manrope'] text-2xl font-medium leading-[1.12] tracking-[-0.02em] text-balance text-[#263E34] sm:text-[2rem]",
   h3: "font-['Manrope'] text-lg font-medium leading-snug tracking-[-0.01em] text-[#263E34]",
-  lead: 'text-lg leading-relaxed text-[#4E5B4C] text-pretty',
-  body: 'text-[15px] leading-relaxed text-[#4E5B4C]',
+  lead: 'text-lg leading-relaxed text-[#465245] text-pretty',
+  body: 'text-[15px] leading-relaxed text-[#465245]',
   card: 'rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)]',
   tint: 'rounded-[28px] bg-[#F0F3E9]',
   button: 'inline-flex h-11 items-center gap-2 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2',
@@ -23,12 +23,12 @@ export const ui = {
   rowItem: 'border-t border-[#EEF0E9] first:border-t-0',
   row: 'group flex items-baseline justify-between gap-4 rounded-lg py-3 text-[15px] text-[#263E34] outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]',
   rowLink: 'decoration-[#929E73] underline-offset-4 group-hover:underline group-focus-visible:underline',
-  mono: 'font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]',
+  mono: 'font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]',
 }
 
 /** The section label: small spaced-out capitals with a sage dot, like the homepage's "AN EXAMPLE JOB RECORD". */
 export const label = (text: string, extra = '') =>
-  `<p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C] ${extra}"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(text)}</p>`
+  `<p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245] ${extra}"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(text)}</p>`
 
 /**
  * One section of a page, always the same shape, so a reader learns it once: on the left, a label saying what kind
