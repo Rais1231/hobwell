@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=c19081b3">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=a39bc108">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=d394fa9c">
     <style>
       .hb-docket {
@@ -93,8 +93,19 @@
       [data-mode="check"] #path-check ul li .text-\[\#465245\] { color: #DDE2D5; }
       [data-mode="check"] #path-check form > div { border-color: transparent; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55); }
       [data-mode="check"] [data-visual="home"] > p, [data-mode="check"] [data-visual="home"] > p .text-\[\#263E34\] { color: #D5DDC6; }
-      [data-hero-band][data-mode="home"] { background-color: #F4EDE0; }
-      [data-mode="home"] #path-home h2 .rounded-full { background-color: #EBCB94; }
+      /* Get checked quotes: deep oak, from the site's warm browns. The white form is the one bright action; anything
+         inside it keeps its dark text. */
+      [data-hero-band][data-mode="home"] { background-color: #3A2F24; }
+      [data-mode="home"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
+      [data-mode="home"] .hb-path:not([aria-selected="true"]), [data-mode="home"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #E6DCCB; }
+      [data-mode="home"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
+      [data-mode="home"] #path-home .text-\[\#263E34\]:not(form *) { color: #FFFFFF; }
+      [data-mode="home"] #path-home .text-\[\#465245\]:not(form *) { color: #E6DCCB; }
+      [data-mode="home"] #path-home .text-\[\#244B3D\]:not(form *) { color: #FFFFFF; }
+      [data-mode="home"] #path-home ul li { background-color: rgba(255, 255, 255, 0.09); --tw-ring-color: rgba(255, 255, 255, 0.2); }
+      [data-mode="home"] #path-home form { border-color: transparent; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6); }
+      [data-mode="home"] [data-visual="brief"] figure { background-color: #4A3D2F; }
+      [data-mode="home"] [data-visual="brief"] figcaption { color: #E6DCCB; }
       [data-hero-band][data-mode="trade"] { background-color: #1F3F33; }
       [data-mode="trade"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
       [data-mode="trade"] .hb-path:not([aria-selected="true"]), [data-mode="trade"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
@@ -300,19 +311,10 @@
           </div>
 
           <div id="path-home" role="tabpanel" aria-labelledby="tab-home" hidden class="w-full">
-            <h2 class="max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] sm:text-6xl lg:text-[4rem]">
-              Get the job
-              <br>
-              done <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">well<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
-            </h2>
+            <h2 class="max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">Get the job done <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">well.</span></h2>
             <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">Up to 3 checked local trades quote, free.</span> Describe the job in your own words and we’ll turn it into a clear brief, from a small fix to a big plan.</p>
 
-            <ul class="mt-5 flex max-w-xl flex-col gap-2">
-              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Your details stay private until you choose</li>
-              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>ID and insurance checked on every quote</li>
-              <li class="flex gap-2.5 text-[15px] text-[#263E34]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Hobwell never holds your money</li>
-            </ul>
-            <form id="job-form" novalidate class="mt-6 w-full max-w-xl scroll-mt-24 overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
+            <form id="job-form" novalidate class="mt-7 w-full max-w-xl scroll-mt-24 overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
               <div class="flex items-center gap-3 px-5 py-4">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14.36 4.08l.93-.93a3.93 3.93 0 0 1 5.56 5.56l-.93.93M14.36 4.08s.12 1.97 1.85 3.71c1.74 1.74 3.71 1.85 3.71 1.85M14.36 4.08 5.84 12.6c-.58.58-.87.87-1.11 1.18-.29.38-.54.78-.75 1.21-.17.37-.3.75-.56 1.53l-1.1 3.28-.26.8a.85.85 0 0 0 1.07 1.07l.8-.26 3.28-1.1c.78-.26 1.16-.39 1.53-.56.43-.2.83-.46 1.21-.75.31-.24.6-.53 1.18-1.11l8.52-8.52"/></svg>
                 <label for="quick-job" class="sr-only">What needs doing?</label>
@@ -327,6 +329,12 @@
               </div>
             </form>
             <p id="form-error" role="alert" class="mt-3 hidden max-w-xl rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
+            <ul class="mt-6 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="How getting quotes works">
+              <li class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="mt-0.5 text-xs text-[#465245]">To write your brief</span><span class="font-['Manrope'] text-xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">1 min</span></li>
+              <li class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="mt-0.5 text-xs text-[#465245]">Checked quotes</span><span class="font-['Manrope'] text-xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">Up to 3</span></li>
+              <li class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="mt-0.5 text-xs text-[#465245]">Cost to you</span><span class="font-['Manrope'] text-xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£0</span></li>
+              <li class="flex flex-col-reverse rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="mt-0.5 text-xs text-[#465245]">Until you choose</span><span class="font-['Manrope'] text-xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">0 calls</span></li>
+            </ul>
             <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-[#465245]">
               <span>Try an example:</span>
               <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Dripping tap</button>
@@ -410,38 +418,20 @@
               <span>A sample brief</span>
               <span>Illustrative · HP13</span>
             </div>
-            <div class="mt-4 flex items-start justify-between gap-4">
-              <div class="min-w-0">
-                <h2 id="brief-title" class="font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Bathroom tap keeps dripping</h2>
-                <p class="mt-1 text-sm text-[#465245]">Plumbing · written in a minute</p>
-              </div>
-              <span class="shrink-0 rounded-xl bg-[#E9A23B] px-3.5 py-2 text-sm font-medium text-[#1B3B30]">Ready for quotes</span>
-            </div>
-            <ul class="mt-3">
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <iconify-icon icon="solar:pen-new-square-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">What:</span> Drips even when it’s turned off. Please check and repair it.</span>
-              </li>
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <iconify-icon icon="solar:users-group-rounded-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">Who can quote:</span> Up to 3 checked local plumbers.</span>
-              </li>
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <iconify-icon icon="solar:eye-closed-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">Your details:</span> Hidden until you choose who to hear from.</span>
-              </li>
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <iconify-icon icon="solar:wallet-money-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">Cost to you:</span> Free. Nothing is booked until you choose.</span>
-              </li>
-            </ul>
-            <a href="#quick-job" class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl border border-[#244B3D] bg-[#FFFFFF] px-5 py-3.5 text-left text-[15px] font-medium text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
+            <h2 id="brief-title" class="mt-4 font-['Manrope'] text-2xl font-medium tracking-tight text-[#263E34]">Bathroom tap keeps dripping</h2>
+            <dl class="mt-3 flex flex-col divide-y divide-[#EEF0E9]">
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Who can quote</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">Up to 3</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Each one checked</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">ID &amp; cover</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Your details</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">Hidden</dd></div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>Cost to you</dt><dd class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£0</dd></div>
+            </dl>
+            <p class="mt-2 text-sm text-[#465245]">A sample brief. Nothing is booked until you choose.</p>
+            <a href="#quick-job" class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
               Start your brief
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg>
             </a>
           </article>
 
-          <p class="mt-5 text-center text-sm text-[#465245] sm:pl-10">Takes a minute. <span class="text-[#263E34]">No account needed.</span></p>
         </div>
         <div data-visual="trade" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[35rem]">
           <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
