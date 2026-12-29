@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=0f408d33">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e4570aa5">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=d394fa9c">
     <style>
       .hb-docket {
@@ -74,9 +74,24 @@
         [data-stamp] { animation: hb-stamp 0.45s 0.95s cubic-bezier(.3,1.6,.5,1) both; }
       }
       /* The hero shows the card for the open tab: the sample check, or the trades card. */
-      [data-visual="trade"] { display: none; }
-      [data-hero]:has(#path-trade:not([hidden])) [data-visual="trade"] { display: block; }
-      [data-hero]:has(#path-trade:not([hidden])) [data-visual="home"] { display: none; }
+      /* Each tab has its own mood. Check a builder: the calm official record. Get checked quotes: warm sand, with a
+         sample brief. I'm a tradesperson: a dark green working board with amber. The band's data-mode is set by the tabs. */
+      [data-hero-band] { transition: background-color 0.45s ease; }
+      [data-visual="trade"], [data-visual="brief"] { display: none; }
+      [data-mode="trade"] [data-visual="trade"], [data-mode="home"] [data-visual="brief"] { display: block; }
+      [data-mode="trade"] [data-visual="home"], [data-mode="home"] [data-visual="home"] { display: none; }
+      [data-hero-band][data-mode="home"] { background-color: #F4EDE0; }
+      [data-mode="home"] #path-home h2 .rounded-full { background-color: #EBCB94; }
+      [data-hero-band][data-mode="trade"] { background-color: #1F3F33; }
+      [data-mode="trade"] [role="tablist"] { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
+      [data-mode="trade"] .hb-path:not([aria-selected="true"]), [data-mode="trade"] .hb-path:not([aria-selected="true"]) .text-\[\#465245\] { color: #D5DDC6; }
+      [data-mode="trade"] .hb-path:not([aria-selected="true"]):hover { color: #FFFFFF; }
+      [data-mode="trade"] #path-trade .text-\[\#263E34\] { color: #FFFFFF; }
+      [data-mode="trade"] #path-trade .text-\[\#465245\] { color: #C9D2B8; }
+      [data-mode="trade"] #path-trade iconify-icon.text-\[\#244B3D\] { color: #E9A23B; }
+      [data-mode="trade"] #path-trade a.text-\[\#244B3D\], [data-mode="trade"] #path-trade p a:hover { color: #FFFFFF; }
+      [data-mode="trade"] #path-trade dl > div { background-color: rgba(255, 255, 255, 0.07); --tw-ring-color: rgba(255, 255, 255, 0.16); }
+      [data-mode="trade"] [data-visual="trade"] > p, [data-mode="trade"] [data-visual="trade"] > p .text-\[\#263E34\] { color: #D5DDC6; }
       /* Until there are real records, one example stands in for the list. */
       #records[data-examples] > article:not(:first-child) { display: none; }
       @keyframes hb-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
@@ -91,7 +106,7 @@
     <script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
     <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=be8c2be5"></script>
+    <script src="/hobwell/vendor/hobwell-icons.js?v=119c12e7"></script>
     <script src="/hobwell/site-nav.js?v=47680ba6" defer></script>
       <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
     <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -227,6 +242,7 @@
           } catch {}
         })();
       </script>
+      <div data-hero-band data-mode="check">
       <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20 lg:px-12 lg:py-8" data-hero>
         <div class="flex min-w-0 flex-col items-start">
           <!-- Three journeys, chosen up front. The check comes first: it works for every visitor today. /#get-quotes opens the brief, /#for-trades the tradesperson side. -->
@@ -407,6 +423,57 @@
           <p class="mt-5 text-center text-sm text-[#465245] sm:pl-10">Seconds to run. <span class="text-[#263E34]">Before any money moves.</span></p>
           <p class="mt-2 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A7566] sm:pl-10"><span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span>Free, no sign-up<span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span></p>
         </div>
+        <div data-visual="brief" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
+          <figure class="relative overflow-hidden rounded-[28px] bg-[#E6DCCB] shadow-[0_30px_60px_-34px_rgba(92,74,46,0.45)]">
+            <div class="relative">
+              <img src="/hobwell/img/brief-home.webp" alt="A freshly finished bathroom with white metro tiles, a chrome tap over a basin and an oak vanity" width="1344" height="840" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover lg:aspect-[16/9]">
+              <span class="absolute left-4 top-4 rounded-xl bg-[#FAF9F6]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">Get the job done well.</span>
+            </div>
+            <figcaption class="flex items-center justify-between px-6 pb-14 pt-3 text-sm text-[#263E34]">
+              <span>Sample brief, ready for quotes</span>
+              <span>High Wycombe</span>
+            </figcaption>
+          </figure>
+
+          <!-- A sample of the brief the form on the left writes for you. Made up, for illustration. -->
+          <article aria-labelledby="brief-title" class="relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(92,74,46,0.45)] sm:ml-10 sm:px-7 sm:py-6">
+            <div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]">
+              <span>A sample brief</span>
+              <span>Illustrative · HP13</span>
+            </div>
+            <div class="mt-4 flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <h2 id="brief-title" class="font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Bathroom tap keeps dripping</h2>
+                <p class="mt-1 text-sm text-[#465245]">Plumbing · written in a minute</p>
+              </div>
+              <span class="shrink-0 rounded-xl bg-[#E9A23B] px-3.5 py-2 text-sm font-medium text-[#1B3B30]">Ready for quotes</span>
+            </div>
+            <ul class="mt-3">
+              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
+                <iconify-icon icon="solar:pen-new-square-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
+                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">What:</span> Drips even when it’s turned off. Please check and repair it.</span>
+              </li>
+              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
+                <iconify-icon icon="solar:users-group-rounded-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
+                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">Who can quote:</span> Up to 3 checked local plumbers.</span>
+              </li>
+              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
+                <iconify-icon icon="solar:eye-closed-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
+                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">Your details:</span> Hidden until you choose who to hear from.</span>
+              </li>
+              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
+                <iconify-icon icon="solar:wallet-money-linear" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon>
+                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#465245]">Cost to you:</span> Free. Nothing is booked until you choose.</span>
+              </li>
+            </ul>
+            <a href="#quick-job" class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl border border-[#244B3D] bg-[#FFFFFF] px-5 py-3.5 text-left text-[15px] font-medium text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
+              Start your brief
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg>
+            </a>
+          </article>
+
+          <p class="mt-5 text-center text-sm text-[#465245] sm:pl-10">Takes a minute. <span class="text-[#263E34]">No account needed.</span></p>
+        </div>
         <div data-visual="trade" class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
           <figure class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
             <div class="relative">
@@ -429,6 +496,7 @@
           </article>
         </div>
       </section>
+      </div>
 
       <section id="standards" class="border-y border-[#DDE2D5] bg-[#F0F3E9]">
         <div class="mx-auto grid max-w-7xl gap-3 px-5 py-3.5 sm:grid-cols-3 sm:gap-8 sm:py-3 sm:px-8 lg:px-12">
@@ -860,6 +928,7 @@
             document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
             if (on && focus) tab.focus();
           });
+          document.querySelector('[data-hero-band]')?.setAttribute('data-mode', path);
         };
         const choose = (path, focus) => {
           select(path, focus);
