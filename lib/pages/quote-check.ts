@@ -13,6 +13,9 @@ const icon = (name: string, size = 16, extra = '') => `<i data-lucide="${name}" 
 // "Boiler service" → "boiler service" in a sentence, but "EV charger…" keeps its capitals.
 const lowerFirst = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1))
 const money = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
+// The page works like an instrument: 1 your quote, 2 the verdict, 3 your next step.
+const stepLabel = (n: number, text: string, extra = '') => `<p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C] ${extra}"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#244B3D] text-[10px] text-[#FFFFFF]">${n}</span>${text}</p>`
+const STATUS: Record<QuoteCheck['tone'], [string, string]> = { good: ['circle-check', 'Fair price'], fair: ['triangle-alert', 'A little high'], high: ['octagon-alert', 'High: ask why'], low: ['triangle-alert', 'Unusually low'] }
 const field = 'mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60'
 const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
 const TONE: Record<QuoteCheck['tone'], string> = {
@@ -22,10 +25,11 @@ const TONE: Record<QuoteCheck['tone'], string> = {
   low: 'bg-[#FAF0DF] text-[#5C4A2E]',
 }
 
-function form(jobs: QuoteJob[], c: QuoteCheck | null, inboxReady: boolean) {
+function form(jobs: QuoteJob[], c: QuoteCheck | null) {
   const options = jobs.map(j => `<option value="${escapeHtml(j.slug)}"${c?.job.slug === j.slug ? ' selected' : ''}>${escapeHtml(j.name)}</option>`).join('')
   return `
-        <form action="/quote-check#result" method="get" class="grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-6">
+        <form action="/quote-check#result" method="get" aria-label="Your quote" class="grid gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-6">
+          ${stepLabel(1, 'Your quote', 'sm:col-span-3')}
           <div><label for="qc-job" class="text-sm text-[#4E5B4C]">The job</label><select id="qc-job" name="job" class="${field}">${options}</select></div>
           <div><label for="qc-price" class="text-sm text-[#4E5B4C]">They quoted (£)</label><input id="qc-price" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" required value="${c ? c.price : ''}" class="${field} tabular-nums"></div>
           <button type="submit" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Check it</button>
@@ -37,7 +41,12 @@ function form(jobs: QuoteJob[], c: QuoteCheck | null, inboxReady: boolean) {
             <div><label for="qc-area" class="text-sm text-[#4E5B4C]">Your postcode district (optional)</label><input id="qc-area" name="area" type="text" maxlength="5" placeholder="HP13" autocomplete="off" value="${escapeHtml(c?.area ?? '')}" aria-describedby="qc-area-help" class="${field} uppercase"><p id="qc-area-help" class="mt-1.5 text-xs text-[#4E5B4C]">The first part only, like HP13. Shown on your card.</p></div>
             <div><label for="qc-company" class="text-sm text-[#4E5B4C]">Their company number (optional)</label><input id="qc-company" name="company" type="text" maxlength="10" placeholder="12345678" autocomplete="off" aria-describedby="qc-company-help" class="${field} uppercase"><p id="qc-company-help" class="mt-1.5 text-xs text-[#4E5B4C]">From the quote or invoice. We check its status on Companies House; your card shows the facts, never the name or number.</p></div>
           </div>
-        </form>${inboxReady ? inboxNote() : ''}
+        </form>`
+}
+
+/** Other ways in: forward the quote on WhatsApp or by email. Below the result once there is one. */
+function forwardNotes(inboxReady: boolean) {
+  return `${inboxReady ? inboxNote() : ''}
         <p class="rounded-2xl bg-[#F0F3E9] p-4 text-[15px] leading-relaxed text-[#263E34]">Got the quote on WhatsApp? Forward it, a photo of it or the PDF to Hobwell on WhatsApp at <a href="${QUOTE_WHATSAPP.link}" target="_blank" rel="noopener noreferrer" class="${link}">${QUOTE_WHATSAPP.display}</a>, or just send the company’s name. We’ll reply in a minute with the company check and how the price compares. We don’t keep the quote.</p>`
 }
 
@@ -76,10 +85,19 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             </details>
             <p class="text-sm leading-relaxed text-[#4E5B4C]">It’s sent from your own phone or email. Hobwell doesn’t contact them, and it’s free for them.</p>
           </div>`
+  const nextBox = askBox || `<div class="flex flex-col gap-3 rounded-2xl border border-[#929E73] bg-[#F0F3E9] p-5 sm:p-6">
+            <h3 class="text-lg font-normal tracking-tight">This business is checked on Hobwell</h3>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34]">Before you pay, ask them for their Hobwell record link: it shows their ID and insurance checks, and lets you check the bank details on the quote are really theirs. Keep the deposit small.</p>
+            <a href="/check" class="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">${icon('shield-check', 16)}Look up the company</a>
+          </div>`
   return `
         <section id="result" aria-labelledby="qc-result" class="flex scroll-mt-6 flex-col gap-6">
+          ${stepLabel(2, 'The verdict', '-mb-3')}
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
-            <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(c.job.name)}${conditions ? ` · ${escapeHtml(conditions)}` : ''}</p>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-current px-3 py-1 text-sm">${icon(STATUS[c.tone][0], 16)}${STATUS[c.tone][1]}</span>
+            </div>
             <h2 id="qc-result" class="mt-3 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(c.headline)}</h2>
             <p class="mt-3 text-lg tabular-nums">Typical UK range ${money(c.low)}–${money(c.high)}${c.gap ? ` · ${escapeHtml(c.gap)}` : ''}</p>
             <p class="mt-2 text-sm"><a href="/cost/${encodeURIComponent(c.job.slug)}" class="underline underline-offset-4">What’s included, what pushes the price up and the paperwork to expect</a></p>
@@ -88,6 +106,8 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             <p class="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">${escapeHtml(c.detail)}</p>
             ${c.job.source ? `<p class="mt-4 text-sm opacity-80">Range from <a href="${escapeHtml(c.job.source)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit including labour.</p>` : ''}
           </div>
+          ${stepLabel(3, 'Your next step', '-mb-3')}
+          ${nextBox}
           <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">Share this check</h3>
             <p class="text-sm text-[#4E5B4C]">Your card shows the job, price, range${c.area ? ', your district' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted, and nothing is saved unless you choose to add your price below.</p>
@@ -112,7 +132,6 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
               <p id="qc-index-status" role="status" aria-live="polite" class="text-sm text-[#4E5B4C]"></p>
             </div>
           </div>
-          ${askBox}
           ${c.price >= 2500 ? `<div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">What would make you more confident about this job?</h3>
             <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">We’re looking at two kinds of protection, both through regulated partners. <span class="text-[#263E34]">We don’t offer either yet.</span> Which would you use for a job like this?</p>
@@ -232,11 +251,12 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
       <div class="flex flex-col gap-8 py-10">
         <div>
           <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>Free quote check</p>
-          <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Is this quote fair?</h1>
-          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">Compare a price you’ve been quoted with typical UK prices from published trade price guides, from a dripping tap to a new boiler. Prices in your area can differ.</p>
+          <h1 class="mt-4 max-w-3xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">Is this quote fair? Check it before you pay.</h1>
+          <p class="mt-3 max-w-2xl text-pretty text-[15px] leading-relaxed text-[#4E5B4C]">Your price against typical UK prices for the job, from published trade price guides, and the questions to ask before any deposit. Prices in your area can differ.</p>
         </div>
         ${checkJourney(2)}
-        ${form(jobs, c, inboxReady)}
+        ${form(jobs, c)}
+        ${c ? '' : forwardNotes(inboxReady)}
         <script>
           // Arrived from the quote analyser: it passes the price and company number after the #, so they never reach
           // a server. Fill the form with them and leave the job for the visitor to pick. A page the site got ready in
@@ -256,6 +276,7 @@ export async function quoteCheckPage(jobs: QuoteJob[], c: QuoteCheck | null, ori
         </script>
         ${opts.companyNotFound ? `<p role="status" class="-mt-4 text-sm text-[#7A2E22]">We couldn’t find that company number on Companies House, so your card leaves the company out. Check the number on the quote, or ask for it.</p>` : ''}
         ${c ? result(c, origin, opts.realPrices ?? null) : ''}
+        ${c ? forwardNotes(inboxReady) : ''}
         <p class="text-sm text-[#4E5B4C]">Got two or three quotes? <a href="/quote-compare" class="${link}">Compare them side by side</a>: price, what each leaves out, and how safe each company is. Or <a href="/tools#tool-quote" class="${link}">copy a polite message to send</a>.</p>
       </div>`
 
