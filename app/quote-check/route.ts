@@ -27,7 +27,7 @@ export async function GET(req: Request) {
 
   const [jobs, check] = await Promise.all([quoteJobs(), checkFromParams(params)])
   const realPrices = check ? await realPricesFor(check.job.slug).catch(() => null) : null
-  const html = await quoteCheckPage(jobs, check, siteOrigin(req), { companyNotFound: params.get('nocompany') === '1', realPrices })
+  const html = await quoteCheckPage(jobs, check, siteOrigin(req), { companyNotFound: params.get('nocompany') === '1', realPrices, example: params.get('example') === '1' })
   const response = htmlResponse(html)
   if (check) response.headers.set('X-Robots-Tag', 'noindex, follow')
   return response
