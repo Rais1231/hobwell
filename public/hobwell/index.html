@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=ad025662">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=1a2eb137">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -504,53 +504,58 @@
       </section>
 
       <section id="toolkit" aria-labelledby="toolkit-title" class="bg-[#FFFFFF]">
-        <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <div class="max-w-3xl">
-              <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#E9A23B]"></span>Before you hire · 3 free checks</p>
-              <h2 id="toolkit-title" class="font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.5rem]">Catch the problem before you sign, not after you’ve <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">paid.</span></h2>
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-24">
+          <div class="flex flex-col items-start lg:order-last">
+            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#E9A23B]"></span>Before you sign · free quote check</p>
+            <h2 id="toolkit-title" class="max-w-xl font-['Manrope'] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.25rem]">Send us your quote. We’ll tell you if it’s <span class="underline decoration-[#E9A23B] decoration-[6px] underline-offset-[10px]">safe to sign.</span></h2>
+            <div class="mt-7 flex w-full max-w-xl items-center gap-5 rounded-2xl bg-[#FAF0DF] px-5 py-4 ring-1 ring-[#E9C98F]">
+              <span class="shrink-0 font-['Manrope'] text-[2rem] font-extrabold leading-none tracking-[-0.03em] text-[#7A4E0E]">£3,000</span>
+              <p class="text-[15px] leading-snug text-[#5C4415]"><span class="font-semibold text-[#3D2C0B]">is a 25% deposit on a £12,000 kitchen.</span> Once it’s paid, it’s hard to get back.</p>
             </div>
-            <div class="flex max-w-sm flex-col items-start gap-4 lg:shrink-0">
-              <p class="text-[17px] leading-relaxed text-[#465245]"><span class="font-semibold text-[#263E34]">A deposit is hard to get back.</span> Each check takes under a minute and costs nothing.</p>
-              <a href="/tools" class="inline-flex h-12 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">See all free tools<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+            <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-semibold text-[#263E34]">Paste it or add a photo.</span> In seconds you’ll see what’s missing or risky, with the company and the price picked out to check next.</p>
+            <div class="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+              <a href="/tools/quote-analyser" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check your quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+              <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-[#E9A23B] px-5 text-[15px] font-semibold text-[#1B3B30] transition hover:bg-[#F1B456] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Forward it on WhatsApp<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
             </div>
+            <p class="mt-3 text-sm text-[#465245]">Free, no account. The builder never knows you checked.</p>
+            <nav aria-label="Single checks" class="mt-8 flex w-full max-w-xl flex-wrap gap-x-5 gap-y-2 border-t border-[#EEF0E9] pt-5 text-sm text-[#465245]">
+              <span>Just one thing?</span>
+              <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">The company</a>
+              <a href="/quote-check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">The price</a>
+              <a href="/tools/building-regs" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Building rules</a>
+              <a href="/tools" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">All free tools</a>
+            </nav>
           </div>
-          <ul class="mt-12 grid gap-6 md:grid-cols-3">
-            <li class="flex flex-col rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.45)] transition duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:p-7">
-              <p class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]"><span>Quote scanner</span><span class="shrink-0">Free · 1 min</span></p>
-              <h3 class="mt-4 font-['Manrope'] text-2xl font-semibold tracking-tight text-[#263E34]">Catch contract traps</h3>
-              <p class="mt-1.5 text-[15px] leading-relaxed text-[#465245]">Spot missing clauses, vague allowances and deposit traps before you sign.</p>
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <p class="text-sm text-[#465245]"><span class="font-mono text-[10px] uppercase tracking-[0.18em]">Example</span> · a kitchen quote</p>
-                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1.5 text-sm font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>2 things missing</span>
+          <figure class="relative">
+              <div class="hb-docket relative rounded-sm px-6 pb-8 pt-10 sm:px-9 lg:-rotate-1">
+                <div class="flex flex-col gap-2 border-b-2 border-[#263E34] pb-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#263E34]">Pennway Heating Ltd</p>
+                    <p class="mt-1 font-['Manrope'] text-xl font-semibold tracking-tight text-[#263E34]">Quotation: kitchen refit</p>
+                  </div>
+                  <span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#F0F3E9] px-2.5 py-1 text-xs font-semibold text-[#244B3D] ring-1 ring-[#C9D2B8]"><iconify-icon icon="solar:check-circle-bold" width="13" aria-hidden="true"></iconify-icon>Company active, 6 years</span>
+                </div>
+                <ul class="hb-ruled mt-2">
+                  <li class="flex items-baseline justify-between gap-4 py-2 text-[15px] text-[#263E34]"><span>Units and worktops, supplied</span><span class="shrink-0 tabular-nums">£6,850</span></li>
+                  <li class="flex items-baseline justify-between gap-4 py-2 text-[15px] text-[#263E34]"><span>Fitting and labour</span><span class="shrink-0 tabular-nums">£3,900</span></li>
+                  <li class="flex items-baseline justify-between gap-4 py-2 text-[15px] text-[#263E34]"><span>Electrics: new sockets and lighting</span><span class="shrink-0 tabular-nums">£950</span></li>
+                  <li class="flex items-baseline justify-between gap-4 py-2 text-[15px] text-[#263E34]"><span>Plumbing and waste</span><span class="shrink-0 tabular-nums">£700</span></li>
+                </ul>
+                <div class="mt-1 flex flex-col gap-1.5 border-t-2 border-[#263E34] pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <p class="flex items-baseline gap-3 font-['Manrope'] text-lg font-bold text-[#263E34]">Total <mark class="rounded-sm bg-[#F6DDAE] px-1 text-[#263E34] [box-decoration-break:clone] tabular-nums">£12,400</mark></p>
+                  <div class="flex flex-wrap gap-1.5"><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#F0F3E9] px-2.5 py-1 text-xs font-semibold text-[#244B3D] ring-1 ring-[#C9D2B8]"><iconify-icon icon="solar:check-circle-bold" width="13" aria-hidden="true"></iconify-icon>Fair price</span><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#FAF0DF] px-2.5 py-1 text-xs font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="13" aria-hidden="true"></iconify-icon>No VAT shown</span></div>
+                </div>
+                <div class="mt-4 divide-y divide-dashed divide-[#D6DAC9]">
+                  <div class="flex flex-col gap-1.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4"><p class="text-[15px] leading-snug text-[#465245]"><mark class="rounded-sm bg-[#F6DDAE] px-1 text-[#263E34] [box-decoration-break:clone]">40% deposit (£4,960) before we start.</mark></p><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#FAF0DF] px-2.5 py-1 text-xs font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="13" aria-hidden="true"></iconify-icon>Large deposit: ask for stages</span></div>
+                  <div class="flex flex-col gap-1.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4"><p class="text-[15px] leading-snug text-[#465245]"><mark class="rounded-sm bg-[#F6DDAE] px-1 text-[#263E34] [box-decoration-break:clone]">Start date to be confirmed.</mark></p><span class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#FAF0DF] px-2.5 py-1 text-xs font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="13" aria-hidden="true"></iconify-icon>No start or finish date</span></div>
+                </div>
+                <div class="mt-6 flex items-end justify-between gap-4">
+                  <p class="max-w-[14rem] text-xs leading-relaxed text-[#465245]">Example quote. Pennway Heating Ltd is made up.</p>
+                  <span data-stamp class="hb-stamp shrink-0 font-mono text-[11px] font-semibold uppercase leading-tight tracking-[0.16em]">Checked<br>by Hobwell<br><span class="text-[#B7791F]">3 to fix</span></span>
+                </div>
               </div>
-              <dl class="mt-2 flex flex-col divide-y divide-[#EEF0E9] border-t border-[#EEF0E9]"><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Start and finish date</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#8A5A12]">Missing</dd></div><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>VAT breakdown</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#8A5A12]">Missing</dd></div><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>Payment stages</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#263E34]">Clear</dd></div></dl>
-              <a href="/tools/quote-analyser" class="mt-auto flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2 mt-5">Scan your quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-            </li>
-            <li class="flex flex-col rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.45)] transition duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:p-7">
-              <p class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]"><span>Building rules</span><span class="shrink-0">Free · 1 min</span></p>
-              <h3 class="mt-4 font-['Manrope'] text-2xl font-semibold tracking-tight text-[#263E34]">Avoid unsigned work</h3>
-              <p class="mt-1.5 text-[15px] leading-relaxed text-[#465245]">Find out if your job needs council sign-off or a registered installer.</p>
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <p class="text-sm text-[#465245]"><span class="font-mono text-[10px] uppercase tracking-[0.18em]">Example</span> · a consumer unit swap</p>
-                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FAF0DF] px-3 py-1.5 text-sm font-semibold text-[#7A4E0E] ring-1 ring-[#E9C98F]"><iconify-icon icon="solar:danger-triangle-bold" width="16" aria-hidden="true"></iconify-icon>Sign-off needed</span>
-              </div>
-              <dl class="mt-2 flex flex-col divide-y divide-[#EEF0E9] border-t border-[#EEF0E9]"><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:danger-triangle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#B7791F]"></iconify-icon><span>Building Regulations</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#8A5A12]">Part P</dd></div><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>Who can do it</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#263E34]">Registered electrician</dd></div><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>You should get</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#263E34]">A certificate</dd></div></dl>
-              <a href="/tools/building-regs" class="mt-auto flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2 mt-5">Check your job<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-            </li>
-            <li class="flex flex-col rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.45)] transition duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:p-7">
-              <p class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#465245]"><span>Price check</span><span class="shrink-0">Free · 1 min</span></p>
-              <h3 class="mt-4 font-['Manrope'] text-2xl font-semibold tracking-tight text-[#263E34]">Check fair prices</h3>
-              <p class="mt-1.5 text-[15px] leading-relaxed text-[#465245]">Enter the job and the quote, and see how it compares with typical UK prices.</p>
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <p class="text-sm text-[#465245]"><span class="font-mono text-[10px] uppercase tracking-[0.18em]">Example</span> · a combi boiler swap</p>
-                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F0F3E9] px-3 py-1.5 text-sm font-semibold text-[#244B3D] ring-1 ring-[#C9D2B8]"><iconify-icon icon="solar:check-circle-bold" width="16" aria-hidden="true"></iconify-icon>Fair price</span>
-              </div>
-              <dl class="mt-2 flex flex-col divide-y divide-[#EEF0E9] border-t border-[#EEF0E9]"><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>Their quote</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#263E34]">£2,450</dd></div><div class="flex items-baseline justify-between gap-4 py-2.5"><dt class="flex items-center gap-2 text-[15px] text-[#465245]"><iconify-icon icon="solar:check-circle-bold" width="18" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><span>Typical UK price</span></dt><dd class="shrink-0 whitespace-nowrap font-['Manrope'] text-[16px] font-bold tracking-[-0.01em] text-[#263E34]">£1,800–£2,800</dd></div></dl>
-              <div aria-hidden="true" class="relative mb-1 mt-1 h-2 rounded-full bg-[#E3E7DC]"><span class="absolute inset-y-0 left-[28%] right-[22%] rounded-full bg-[#244B3D]"></span><span class="absolute -top-1 left-[62%] h-4 w-4 -translate-x-1/2 rounded-full border-[3px] border-[#FFFFFF] bg-[#E9A23B] shadow"></span></div>
-              <a href="/quote-check" class="mt-auto flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2 mt-5">Check your quote price<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-            </li>
-          </ul>
+              <figcaption class="sr-only">An example builder’s quote marked up by Hobwell: the company and price are fine, but the deposit is large, there are no dates and no VAT is shown.</figcaption>
+            </figure>
         </div>
         <script>
           (() => {
