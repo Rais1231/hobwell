@@ -35,6 +35,19 @@ export function quoteAnalyserBody() {
           </div>
           <ul id="qa-items" class="flex flex-col divide-y divide-[#DDE2D5] border-y border-[#DDE2D5]"></ul>
           <div id="qa-extras" class="flex flex-col gap-3"></div>
+          <div id="qa-reply" hidden="" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-4 sm:p-5">
+            <div class="flex flex-col gap-1">
+              <h3 class="font-['Manrope'] text-lg font-semibold tracking-tight text-[#263E34]">Ready-to-send reply</h3>
+              <p class="text-sm text-[#465245]">Send this to the builder before you agree anything. Change the wording if you like.</p>
+            </div>
+            <label for="qa-reply-text" class="sr-only">Message to the builder</label>
+            <textarea id="qa-reply-text" rows="11" class="w-full resize-y rounded-xl border-2 border-[#C9D2B8] bg-[#FFFFFF] px-4 py-3 text-[15px] leading-relaxed text-[#263E34] outline-none focus:border-[#244B3D]"></textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="qa-reply-copy" type="button" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#244B3D] px-5 text-sm font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">${icon('copy', 16)}Copy message</button>
+              <a id="qa-reply-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-[#244B3D] bg-[#FFFFFF] px-5 text-sm font-medium text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">${icon('message-circle', 16)}Send on WhatsApp</a>
+              <p id="qa-reply-status" role="status" class="text-sm text-[#465245]"></p>
+            </div>
+          </div>
           ${nextStep({
             step: 2,
             title: 'Check the price is fair',
@@ -89,6 +102,42 @@ export function quoteAnalyserBody() {
               $('qa-form').requestSubmit();
               window.va?.('event', { name: 'Quote example tried' });
             });
+            // The question each check turns into, for the ready-to-send reply. Plain and polite, from the homeowner.
+            const QUESTIONS = {
+              'vat-plus': 'What is the total including VAT?',
+              'vat-missing': 'Does the price include VAT?',
+              'provisional': 'Which parts of the price could change, and by how much? Please agree any extra cost with me in writing first.',
+              'validity': 'How long is this price held for?',
+              'pay-upfront': 'Could we pay in stages as the work is done, rather than all up front?',
+              'deposit-large': 'Could we agree a smaller deposit, linked to materials, with the rest paid in stages?',
+              'pay-cash': 'Can I pay by bank transfer or card rather than cash?',
+              'schedule-missing': 'Could you set out what I pay and when?',
+              'waste-missing': 'Is clearing up and taking away waste included?',
+              'dates-missing': 'When can you start, and how long will the work take?',
+              'guarantee-missing': 'Is the work guaranteed, and for how long?',
+              'insurance-missing': 'Could you send me proof of your public liability insurance?',
+              'certificate': 'Who will provide the certificate or Building Regulations sign-off for this work?',
+              'deposit-non-refundable': 'When would the deposit be refunded?',
+              'limits-liability': 'Could you explain the limits on your responsibility in the terms?',
+              'building-regs': 'Does this job need Building Regulations sign-off, and who will arrange it?',
+              'cancellation': 'What are my cancellation rights?',
+              'web-ownership': 'Will I own the website and its content once it’s paid for?',
+              'web-running-costs': 'What will the running costs be after launch?',
+              'web-scope': 'Could you list exactly what is and isn’t included?',
+              'acct-fee': 'Is the fee fixed, and what would cost extra?',
+              'acct-body': 'Which professional body are you a member of?',
+              'acct-enquiry': 'What happens, and what would it cost, if HMRC opens an enquiry?',
+            };
+            const syncReply = () => { $('qa-reply-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent($('qa-reply-text').value); };
+            $('qa-reply-text').addEventListener('input', syncReply);
+            $('qa-reply-copy').addEventListener('click', async () => {
+              const box = $('qa-reply-text');
+              try { await navigator.clipboard.writeText(box.value); }
+              catch { box.select(); document.execCommand('copy'); }
+              $('qa-reply-status').textContent = 'Copied. Paste it into a message to the builder.';
+              window.va?.('event', { name: 'Quote reply copied' });
+            });
+            $('qa-reply-whatsapp').addEventListener('click', () => window.va?.('event', { name: 'Quote reply WhatsApp' }));
             $('qa-text').addEventListener('input', () => {
               delete $('qa-text').dataset.example;
               $('qa-example-note').hidden = true;
@@ -139,6 +188,18 @@ export function quoteAnalyserBody() {
               const prices = [...text.matchAll(/£\\s?([\\d,]+(?:\\.\\d{2})?)/g)].map(m => Number(m[1].replace(/,/g, ''))).filter(n => n > 0).sort((a, b) => b - a);
               if (prices.length) extras.push('<p class="flex items-start gap-2 text-[15px] text-[#263E34]"><i data-lucide="pound-sterling" class="mt-0.5 h-4 w-4 shrink-0 text-[#244B3D]" aria-hidden="true"></i><span>The largest price mentioned is £' + prices[0].toLocaleString('en-GB') + '. <a href="/quote-check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See if it’s fair for the job</a>.</span></p>');
               $('qa-extras').innerHTML = extras.join('');
+
+              // A ready-to-send reply: one plain question for each thing worth fixing or asking (fixes first, at most six).
+              const asks = shown.filter(r => r.tone !== 'good' && QUESTIONS[r.id]).slice(0, 6).map(r => QUESTIONS[r.id]);
+              if (asks.length) {
+                const price = prices.length ? ' for £' + prices[0].toLocaleString('en-GB') : '';
+                $('qa-reply-text').value = 'Hi, thanks for the quote' + price + '. Before I go ahead, could you let me know:\\n\\n' + asks.map((q, i) => (i + 1) + '. ' + q).join('\\n') + '\\n\\nThanks.';
+                $('qa-reply-status').textContent = '';
+                syncReply();
+                $('qa-reply').hidden = false;
+              } else {
+                $('qa-reply').hidden = true;
+              }
               // Next step: carry the largest price and the company number to the quote check, after the # so they
               // never reach a server (the quote check fills its form from it in the browser).
               const co = number ? number.toUpperCase().replace(/^(\\d{6,7})$/, m => m.padStart(8, '0')) : '';
