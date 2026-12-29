@@ -128,6 +128,7 @@ export function quoteAnalyserBody() {
               $('qa-feedback').open = false;
               $('qa-feedback-status').textContent = '';
               $('qa-result').hidden = false;
+              (window.hbJourney = window.hbJourney || []).push(1);
               if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5, 'aria-hidden': 'true' } });
               $('qa-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
               window.va?.('event', { name: 'Quote analysed', data: { kind, warn, ask } });

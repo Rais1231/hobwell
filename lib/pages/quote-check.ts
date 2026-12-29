@@ -85,6 +85,24 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             </details>
             <p class="text-sm leading-relaxed text-[#465245]">It’s sent from your own phone or email. Hobwell doesn’t contact them, and it’s free for them.</p>
           </div>`
+  // Above the typical range: one polite question the homeowner can send, asking what's included or whether there's room.
+  const priceMessage = `Hi, thanks for your quote of ${money(c.price)}. Similar jobs usually come in at ${money(c.low)}–${money(c.high)} in the UK. Could you tell me what’s included that takes it above that, or whether there’s any room on the price?`
+  const priceBox = c.price > c.high
+    ? `<div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
+            <h3 class="text-lg font-normal tracking-tight">Ask about the price</h3>
+            <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34]">${c.gap ? `It’s ${escapeHtml(lowerFirst(c.gap))}. ` : ''}A polite question often gets you a breakdown, or a better price. There may be a good reason it costs more, so ask before you decide.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://wa.me/?text=${encodeURIComponent(priceMessage)}" target="_blank" rel="noopener noreferrer" data-price-ask="whatsapp" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244B3D] px-5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">${icon('message-circle', 16)}WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+              <a href="sms:?&body=${encodeURIComponent(priceMessage)}" data-price-ask="text" class="${askButton}">${icon('smartphone', 16)}Text</a>
+              <a href="mailto:?subject=${encodeURIComponent('About your quote')}&body=${encodeURIComponent(priceMessage)}" data-price-ask="email" class="${askButton}">${icon('mail', 16)}Email</a>
+              <button type="button" id="qc-price-copy" data-message="${escapeHtml(priceMessage)}" class="${askButton}">${icon('copy', 16)}<span>Copy message</span></button>
+            </div>
+            <details class="text-sm text-[#465245]">
+              <summary class="cursor-pointer text-[#244B3D]">See the message</summary>
+              <p class="mt-2 max-w-2xl rounded-xl bg-[#FAF9F6] p-3 leading-relaxed text-[#263E34]">${escapeHtml(priceMessage)}</p>
+            </details>
+          </div>`
+    : ''
   const nextBox = askBox || `<div class="flex flex-col gap-3 rounded-2xl border border-[#929E73] bg-[#F0F3E9] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">This business is checked on Hobwell</h3>
             <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34]">Before you pay, ask them for their Hobwell record link: it shows their ID and insurance checks, and lets you check the bank details on the quote are really theirs. Keep the deposit small.</p>
@@ -92,6 +110,7 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
           </div>`
   return `
         <section id="result" aria-labelledby="qc-result" class="flex scroll-mt-6 flex-col gap-6">
+          <script>(window.hbJourney = window.hbJourney || []).push(2)</script>
           ${stepLabel(2, 'The verdict', '-mb-3')}
           <div class="rounded-2xl p-6 sm:p-8 ${TONE[c.tone]}">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -107,6 +126,7 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
             ${c.job.source ? `<p class="mt-4 text-sm opacity-80">Range from <a href="${escapeHtml(c.job.source)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">MyJobQuote’s 2026 UK cost guide<span class="sr-only"> (opens in a new tab)</span></a>, supply and fit including labour.</p>` : ''}
           </div>
           ${stepLabel(3, 'Your next step', '-mb-3')}
+          ${priceBox}
           ${nextBox}
           <div class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h3 class="text-lg font-normal tracking-tight">Share this check</h3>
@@ -201,6 +221,14 @@ function result(c: QuoteCheck, origin: string, real: RealPrices | null) {
               setTimeout(() => { askCopy.lastChild.textContent = 'Copy message'; }, 1500);
               window.va?.('event', { name: 'Quote check ask sent', data: { how: 'copy' } });
             });
+            const priceCopy = document.getElementById('qc-price-copy');
+            priceCopy?.addEventListener('click', async () => {
+              await navigator.clipboard?.writeText(priceCopy.dataset.message).catch(() => {});
+              priceCopy.lastChild.textContent = 'Copied';
+              setTimeout(() => { priceCopy.lastChild.textContent = 'Copy message'; }, 1500);
+              window.va?.('event', { name: 'Quote check price ask', data: { how: 'copy' } });
+            });
+            document.querySelectorAll('[data-price-ask]').forEach(a => a.addEventListener('click', () => window.va?.('event', { name: 'Quote check price ask', data: { how: a.dataset.priceAsk } })));
             document.querySelectorAll('[data-ask]').forEach(a => a.addEventListener('click', () => window.va?.('event', { name: 'Quote check ask sent', data: { how: a.dataset.ask } })));
             const copy = document.getElementById('qc-copy');
             copy.addEventListener('click', async () => {
