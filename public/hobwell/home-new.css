@@ -1,0 +1,65 @@
+/* The new homepage, built one recipe step at a time (see the design recipe).
+   Step 1, the canvas and grid: every size and gap on the page comes from these tokens. Nothing else is allowed. */
+
+:root {
+  /* The 8-point rule: spacing only ever uses these steps. */
+  --s-1: 8px;    /* related lines */
+  --s-2: 16px;   /* inside a group */
+  --s-3: 24px;   /* between cards, grid gutter */
+  --s-4: 32px;   /* card padding, proof bar */
+  --s-6: 48px;   /* section header to content */
+  --s-8: 64px;   /* between sections on phones */
+  --s-12: 96px;  /* between sections on laptops */
+
+  /* The canvas: 1200px of content inside a 1440px frame, 12 columns. */
+  --content: 1200px;
+  --cols: 12;
+  --gutter: var(--s-3);
+  --margin: var(--s-3);
+  --section: var(--s-8);
+}
+
+@media (min-width: 1024px) {
+  :root { --section: var(--s-12); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--s-6);
+}
+
+/* Phones stack everything in one column; from 1024px the spans apply. */
+[class*='span-'] { grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  .span-3 { grid-column: span 3; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-12 { grid-column: 1 / -1; }
+  .span-5.start-8 { grid-column: 8 / span 5; }
+}
+
+/* A section header always takes the full row, with its text kept to 7 columns. */
+.section-head { grid-column: 1 / -1; max-width: calc((var(--content) - 11 * var(--gutter)) / 12 * 7 + 6 * var(--gutter)); }
+
+.section { padding-block: var(--section); }
+.section--slim { padding-block: var(--s-4); }
+
+/* The 12-column overlay, to prove alignment while building. Toggled by the grid button. */
+.grid-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 50; display: none; }
+.grid-overlay .container, .grid-overlay .grid { height: 100%; }
+.grid-overlay .grid { row-gap: 0; }
+.grid-overlay span { background: rgba(255, 64, 129, 0.08); border-inline: 1px solid rgba(255, 64, 129, 0.35); }
+html.show-grid .grid-overlay { display: block; }

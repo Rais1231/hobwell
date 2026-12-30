@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="show-grid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>New homepage (in progress) · Hobwell</title>
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step1-2">
+  <style>
+    /* Step 1 only: grey blocks that show where each part will go on the grid. Replaced in step 2. */
+    body { font-family: system-ui, sans-serif; color: #1E1E1E; background: #FFFFFF; }
+    .block { min-height: var(--h, 96px); border-radius: var(--s-2); background: #E6E6E6; display: flex; align-items: flex-start; padding: var(--s-2); font-size: 14px; font-weight: 600; color: #555555; }
+    .dark { background: #383838; } .dark .block { background: #4A4A4A; color: #D0D0D0; }
+    .tint { background: #F3F3F3; } .tint .block { background: #E1E1E1; }
+    .chrome { height: 40px; background: #2C2C2C; }
+    .header { height: 72px; border-bottom: 1px solid #DADADA; display: flex; align-items: center; }
+    .step-note { position: fixed; left: var(--s-2); bottom: var(--s-2); z-index: 60; background: #1E1E1E; color: #FFFFFF; border-radius: var(--s-1); padding: var(--s-1) var(--s-2); font-size: 14px; display: flex; gap: var(--s-2); align-items: center; }
+    .step-note button { font: inherit; color: #1E1E1E; background: #FFFFFF; border: 0; border-radius: 6px; padding: 4px var(--s-1); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="chrome" aria-hidden="true"></div>
+  <header class="header"><div class="container"><div class="block" style="--h:32px;max-width:160px;padding:4px var(--s-1)">Logo</div></div></header>
+
+  <main>
+    <section class="section dark" aria-label="Hero">
+      <div class="container grid" style="align-items:center">
+        <div class="block span-6" style="--h:400px">Hero words · 6 columns</div>
+        <div class="block span-6" style="--h:440px">Photo and sample card · 6 columns</div>
+      </div>
+    </section>
+
+    <section class="section--slim" aria-label="Official records">
+      <div class="container grid"><div class="block span-12" style="--h:24px;padding-block:4px">Proof bar · 12 columns · 32px above and below</div></div>
+    </section>
+
+    <section class="section" aria-label="Check a quote">
+      <div class="container grid">
+        <div class="block section-head" style="--h:160px">Section header · 7 columns · full row</div>
+        <div class="block span-5" style="--h:480px">Quote tool · 5 columns</div>
+        <div class="block span-7" style="--h:480px">Result · 7 columns</div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-label="No builder yet">
+      <div class="container grid">
+        <div class="block section-head" style="--h:160px">Section header · 7 columns · full row</div>
+        <div class="block span-6" style="--h:400px">Main card with photo · 6 columns</div>
+        <div class="block span-6" style="--h:400px">Three quiet links · 6 columns</div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Why trust Hobwell">
+      <div class="container grid">
+        <div class="block section-head" style="--h:112px">Section header · 7 columns · full row</div>
+        <div class="block span-5" style="--h:240px">Founder · 5 columns</div>
+        <div class="block span-7" style="--h:240px">Four promises · 7 columns</div>
+        <div class="block span-12" style="--h:48px">Notes · 12 columns</div>
+      </div>
+    </section>
+
+    <section class="section dark" aria-label="For tradespeople">
+      <div class="container grid" style="align-items:center">
+        <div class="block span-6" style="--h:280px">Trades words · 6 columns</div>
+        <div class="block span-5 start-8" style="--h:280px">Fee card · 5 columns</div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Closing call to action">
+      <div class="container grid"><div class="block span-12" style="--h:320px">Closing headline and search · 12 columns</div></div>
+    </section>
+  </main>
+
+  <footer class="section tint" aria-label="Footer">
+    <div class="container grid">
+      <div class="block span-3">Footer · 3</div><div class="block span-3">Footer · 3</div><div class="block span-3">Footer · 3</div><div class="block span-3">Footer · 3</div>
+    </div>
+  </footer>
+
+  <div class="grid-overlay" aria-hidden="true"><div class="container grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="step-note">Step 1 of 6 · Grid <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
+</body>
+</html>
