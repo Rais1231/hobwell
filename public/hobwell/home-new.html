@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>New homepage (in progress) · Hobwell</title>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step1-a1">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step1-q1">
   <style>
-    /* Step 1 only (model A, "the search is the page"): grey blocks showing where each part goes on the grid. Replaced in step 2. */
+    /* Step 1 only (model A): grey blocks showing where each part goes on the grid. Each section below the hero answers
+       the visitor's next question, in the order they ask it. Replaced by real words in step 2. */
     body { font-family: system-ui, sans-serif; color: #1E1E1E; background: #FFFFFF; }
-    .block { min-height: var(--h, 96px); border-radius: var(--s-2); background: #E6E6E6; display: flex; align-items: flex-start; padding: var(--s-2); font-size: 14px; font-weight: 600; color: #555555; }
+    .block { min-height: var(--h, 96px); border-radius: var(--s-2); background: #E6E6E6; display: flex; flex-direction: column; gap: 4px; padding: var(--s-2); font-size: 14px; font-weight: 600; color: #555555; }
+    .block small { font-weight: 400; font-size: 13px; }
     .stack { display: flex; flex-direction: column; }
-    .dark { background: #383838; } .dark .block { background: #4A4A4A; color: #D0D0D0; }
+    .main { background: #8C8C8C; color: #FFFFFF; }
+    .dark { background: #383838; } .dark .block { background: #4A4A4A; color: #D0D0D0; } .dark .main { background: #6A6A6A; color: #FFFFFF; }
     .tint { background: #F3F3F3; } .tint .block { background: #E1E1E1; }
+    .q { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: #B23A3A; letter-spacing: 0.02em; margin-bottom: calc(var(--s-6) * -1 + var(--s-2)); }
+    .dark .q { color: #FF9C9C; }
     .header { height: 72px; border-bottom: 1px solid #DADADA; display: grid; align-items: center; }
     .header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+    .header .block { padding: var(--s-1) var(--s-2); }
     .nav { display: none; gap: var(--s-3); }
     @media (min-width: 1024px) { .nav { display: flex; } }
-    .pill { padding: var(--s-1) var(--s-2); }
     .fold { position: absolute; left: 0; right: 0; border-top: 2px dashed #E53935; z-index: 40; pointer-events: none; }
     .fold span { position: absolute; right: var(--s-2); top: 4px; font-size: 12px; font-weight: 700; color: #E53935; background: #FFFFFF; padding: 2px 6px; border-radius: 4px; }
     .step-note { position: fixed; left: var(--s-2); bottom: var(--s-2); z-index: 60; background: #1E1E1E; color: #FFFFFF; border-radius: var(--s-1); padding: var(--s-1) var(--s-2); font-size: 14px; display: flex; gap: var(--s-2); align-items: center; }
@@ -27,60 +32,74 @@
 <body>
   <header class="header">
     <div class="container">
-      <div class="block pill" style="--h:32px;width:160px">Logo</div>
-      <nav class="nav" aria-label="Main navigation (placeholder)"><div class="block pill" style="--h:32px">Get quotes</div><div class="block pill" style="--h:32px">Prices</div><div class="block pill" style="--h:32px">For trades</div></nav>
-      <div class="block pill" style="--h:40px;background:#8C8C8C;color:#FFFFFF">Check a builder</div>
+      <div class="block" style="--h:32px;width:160px">Logo</div>
+      <nav class="nav" aria-label="Main navigation (placeholder)"><div class="block" style="--h:32px">Get quotes</div><div class="block" style="--h:32px">Prices</div><div class="block" style="--h:32px">For trades</div></nav>
+      <div class="block main" style="--h:40px">Check a builder</div>
     </div>
   </header>
 
   <main>
-    <section class="section dark" aria-label="1 · Hero: the search">
+    <section class="section dark" aria-label="Hero">
       <div class="container grid">
+        <p class="q">“Is this builder OK, and is this price fair?”</p>
         <div class="span-8 start-3 stack" style="gap:var(--s-2)">
-          <div class="block" style="--h:144px">1 · Headline · 8 columns, centred</div>
+          <div class="block" style="--h:144px">Headline · 8 columns, centred</div>
           <div class="block" style="--h:64px">Two-sentence explanation</div>
-          <div class="block" style="--h:64px;margin-top:var(--s-2);background:#6A6A6A;color:#FFFFFF">The search: name, number or phone + main button</div>
-          <div class="block" style="--h:24px;padding-block:4px">Proof line: read from Companies House, HMRC, Ofcom, payment register</div>
+          <div class="block main" style="--h:64px;margin-top:var(--s-2)">The search + main button</div>
+          <div class="block" style="--h:24px;padding-block:4px">Proof line: the official records it reads</div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-label="2 · What you'll see">
+    <section class="section" aria-label="How it works">
       <div class="container grid">
-        <div class="block section-head" style="--h:112px">2 · Section header · 7 columns · full row</div>
-        <div class="block span-7" style="--h:400px">Example result: the company record · 7</div>
-        <div class="block span-5" style="--h:400px">What it means for you, plus "Try it on your builder" · 5</div>
+        <p class="q">“How does it work, and what do I get?”</p>
+        <div class="block section-head" style="--h:112px">Section header</div>
+        <div class="block span-3" style="--h:360px">1 · You type the name, number or phone<small>A real sequence, so numbered</small></div>
+        <div class="block span-3" style="--h:360px">2 · We read four official records<small>Companies House, HMRC, Ofcom, payment register</small></div>
+        <div class="block span-6" style="--h:360px">3 · You get a plain answer<small>The result itself, the biggest thing in the section</small></div>
       </div>
     </section>
 
-    <section class="section tint" aria-label="3 · Check a quote">
+    <section class="section tint" aria-label="After the check">
       <div class="container grid">
-        <div class="block section-head" style="--h:112px">3 · Section header · 7 columns · full row</div>
-        <div class="block span-5" style="--h:440px">Paste a quote · 5</div>
-        <div class="block span-7" style="--h:440px">Live result and ready-to-send reply · 7</div>
+        <p class="q">“OK, then what?”</p>
+        <div class="block section-head" style="--h:112px">Section header</div>
+        <div class="block span-7" style="--h:440px">If it looks good: check the price<small>Paste the quote, get a fair-price verdict and the questions to send back</small></div>
+        <div class="block span-5" style="--h:440px">If something is flagged: what to do<small>The exact questions to ask before paying anything</small></div>
       </div>
     </section>
 
-    <section class="section" aria-label="4 · Why trust Hobwell">
+    <section class="section" aria-label="The catch">
       <div class="container grid">
-        <div class="block section-head" style="--h:112px">4 · Section header · 7 columns · full row</div>
-        <div class="block span-5" style="--h:240px">Founder · 5</div>
-        <div class="block span-7" style="--h:240px">Three promises · 7</div>
+        <p class="q">“What’s the catch?”</p>
+        <div class="block span-5" style="--h:240px">Headline: there isn’t one, here’s how we’re paid<small>Founder’s name signs it off</small></div>
+        <div class="block span-7" style="--h:240px">Four short answers<small>Free · no account · the builder never knows · trades pay a fixed fee only when chosen, we never hold your money</small></div>
       </div>
     </section>
 
-    <section class="section dark" aria-label="5 · No builder yet">
+    <section class="section dark" aria-label="No builder yet">
       <div class="container grid" style="align-items:center">
-        <div class="block span-8" style="--h:144px">5 · No builder yet? Headline and one line · 8</div>
-        <div class="block span-4" style="--h:56px;background:#6A6A6A;color:#FFFFFF">Get checked quotes · 4</div>
-        <div class="block span-12" style="--h:40px">Quiet links: job prices · local companies · building rules</div>
+        <p class="q">“I don’t have a builder yet.”</p>
+        <div class="block span-8" style="--h:144px">Headline and one line</div>
+        <div class="block span-4 main" style="--h:56px">Get checked quotes</div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Last chance to search">
+      <div class="container grid">
+        <p class="q">Still deciding? One more chance</p>
+        <div class="span-8 start-3 stack" style="gap:var(--s-2)">
+          <div class="block" style="--h:72px">The headline again</div>
+          <div class="block main" style="--h:64px">The search again</div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="section tint" aria-label="Footer">
     <div class="container grid">
-      <div class="block span-3">Homeowners</div><div class="block span-3">Free tools</div><div class="block span-3">For trades</div><div class="block span-3">Company</div>
+      <div class="block span-3">Homeowners</div><div class="block span-3">Free tools<small>prices · local companies · building rules</small></div><div class="block span-3">For trades</div><div class="block span-3">Company</div>
     </div>
   </footer>
 
