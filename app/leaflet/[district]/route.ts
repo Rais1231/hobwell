@@ -40,7 +40,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ district
   .bar button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
   .sheet { max-width: 210mm; margin: 0 auto; display: flex; flex-direction: column; background: #fff; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); }
   .card { height: 148.5mm; padding: 11mm 14mm; display: flex; flex-direction: column; gap: 9px; background: var(--paper); border-bottom: 1px dashed var(--line); }
-  .brand { font-weight: 650; font-size: 20px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #C8A75A; }
+  .brand { font-weight: 650; font-size: 20px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #D8C796; }
   .eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
   h1 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -0.02em; color: var(--deep); max-width: 22ch; }
   .lede { font-size: 15px; max-width: 48ch; }

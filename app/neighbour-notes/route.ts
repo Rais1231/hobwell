@@ -52,7 +52,7 @@ export async function GET(req: Request) {
   .bar button.quiet { background: #fff; color: var(--green); border-color: var(--line); }
   .sheet { max-width: 210mm; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; background: #fff; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); }
   .note { height: 148.5mm; padding: 9mm 9mm; display: flex; flex-direction: column; gap: 7px; background: var(--paper); border-right: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
-  .brand { font-weight: 650; font-size: 17px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #C8A75A; }
+  .brand { font-weight: 650; font-size: 17px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #D8C796; }
   h1 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; color: var(--deep); }
   b { color: var(--deep); font-weight: 600; }
   .ask { margin-top: 2px; } .line { display: inline-block; width: 22mm; border-bottom: 1px solid var(--muted); height: 1em; vertical-align: baseline; }

@@ -449,12 +449,12 @@ html[data-page="home"] .hb-corner { display: none; }
 /* A confident top bar and menu: deeper green, white medium-weight message, amber dot, and the link as a bright
    amber button. Menu labels in the dark ink colour at medium weight instead of muted grey. */
 body > [data-site-banner] { background: #1B3B30; color: #FFFFFF; font-weight: 500; }
-body > [data-site-banner] > span:first-child { background: #C8A75A; width: 7px; height: 7px; }
+body > [data-site-banner] > span:first-child { background: #D8C796; width: 7px; height: 7px; }
 body > [data-site-banner] > a { border: 0; padding: 4px 12px; border-radius: 999px; background: #C8A75A; color: #1B3B30; font-weight: 600; transition: background-color 150ms ease; }
 body > [data-site-banner] > a:hover { background: #B8964A; }
 body > [data-site-banner] > a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 header.z-30 nav > a:not([class*="rounded-full"]), header.z-30 nav > div > button:first-child { color: #263E34; font-weight: 500; }
 
-/* Polished gold, after the Seiko Alpinist's hands and markers: a bright highlight, a deep shadow and a crisp edge. */
-.bg-\[\#C8A75A\], .aria-pressed\:bg-\[\#C8A75A\][aria-pressed="true"] { background-image: linear-gradient(180deg, #FBEFC6 0%, #E9CC7E 30%, #CFA549 62%, #A97F2F 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(80, 50, 10, 0.35); }
-.hover\:bg-\[\#B8964A\]:hover { background-image: linear-gradient(180deg, #F3E2AE 0%, #DDBD6C 30%, #C1963E 62%, #9A7229 100%); }
+/* Champagne gold, after the Seiko Alpinist's markers: pale and cool so it reads as gold, not yellow, with a soft sheen. */
+.bg-\[\#C8A75A\], .aria-pressed\:bg-\[\#C8A75A\][aria-pressed="true"], body > [data-site-banner] > a { background-image: linear-gradient(180deg, #F6EED3 0%, #E3D3A2 45%, #CDB97E 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(90, 80, 40, 0.25); }
+.hover\:bg-\[\#B8964A\]:hover, body > [data-site-banner] > a:hover { background-image: linear-gradient(180deg, #EDE2BF 0%, #D6C48E 45%, #BFA96B 100%); }

@@ -84,7 +84,7 @@ export async function GET(req: Request) {
   .bar a { color: var(--green); } .bar button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
   main { max-width: 210mm; margin: 0 auto; background: var(--paper); padding: 14mm; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); }
   header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; gap: 12px; flex-wrap: wrap; }
-  .brand { font-weight: 650; font-size: 20px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #C8A75A; }
+  .brand { font-weight: 650; font-size: 20px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #D8C796; }
   h1 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: var(--deep); }
   .meta, .lede, .foot, .sig { color: var(--muted); } .foot { font-size: 12px; border-top: 1px solid var(--line); padding-top: 10px; } .foot a { color: var(--green); }
   .job { display: flex; gap: 14px; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; break-inside: avoid; }
