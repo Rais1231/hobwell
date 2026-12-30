@@ -61,8 +61,18 @@ html, body { margin: 0; }
 
 .section { padding-block: var(--section); }
 .section--slim { padding-block: var(--s-4); }
+/* Big monitors: the whole page scales up, so the content keeps the same share of the screen as on a laptop
+   instead of becoming a narrow strip with small text. --z is the scale, used to size the hero to the screen. */
+:root { --z: 1; }
+@media (min-width: 1800px) { :root { --z: 1.25; } html { zoom: 1.25; } }
+@media (min-width: 2400px) { :root { --z: 1.5; } html { zoom: 1.5; } }
+
 /* Proportion: space follows importance. Hero biggest, main answers standard, short answers and closers compact. */
 .section--short { padding-block: var(--s-6); }
+/* The hero fills the first screen down to a 64px peek of the next section (72px header above it). */
+@media (min-width: 768px) {
+  .section--hero { min-height: calc(100svh / var(--z) - 136px); display: grid; align-content: center; }
+}
 @media (min-width: 1024px) {
   .section--hero { padding-block: var(--s-16); }
   .section--short { padding-block: var(--s-8); }
