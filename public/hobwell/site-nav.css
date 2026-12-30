@@ -448,7 +448,7 @@ html[data-page="home"] .hb-corner { display: none; }
 
 /* A confident top bar and menu: deeper green, white medium-weight message, amber dot, and the link as a bright
    amber button. Menu labels in the dark ink colour at medium weight instead of muted grey. */
-body > [data-site-banner] { background: #1B3B30; color: #FFFFFF; font-weight: 500; }
+body > [data-site-banner] { background: #173F31; color: #FFFFFF; font-weight: 500; }
 body > [data-site-banner] > span:first-child { background: #D8C796; width: 7px; height: 7px; }
 body > [data-site-banner] > a { border: 0; padding: 4px 12px; border-radius: 999px; background: #C8A75A; color: #1B3B30; font-weight: 600; transition: background-color 150ms ease; }
 body > [data-site-banner] > a:hover { background: #B8964A; }
