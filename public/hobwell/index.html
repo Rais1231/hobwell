@@ -97,8 +97,9 @@
       [data-mode="check"] .hb-path:not([aria-selected="true"]) { color: #DDE2D5; }
       [data-mode="check"] .hb-path:not([aria-selected="true"]) span + span { color: #C9D2B8; }
       [data-mode="check"] #path-check h1 { color: #FFFFFF; }
-      [data-mode="check"] #path-check p { color: #DDE2D5; }
-      [data-mode="check"] #path-check p .font-medium { color: #FFFFFF; }
+      [data-mode="check"] #path-check h1 [data-accent] { color: #F0B04A; }
+      [data-mode="check"] #path-check p { color: #B9C6BE; }
+      [data-mode="check"] #path-check p .font-medium { color: #E4EAE2; }
       [data-mode="check"] #path-check ul:not([aria-label]) iconify-icon { color: #C9D2B8; }
       [data-mode="check"] #path-check form > div { background: #1F4335; border-color: #3E6354; box-shadow: none; }
       [data-mode="check"] #path-check form > div:focus-within { border-color: #C9D2B8; --tw-ring-color: rgba(201, 210, 184, 0.2); }
@@ -283,7 +284,7 @@
 
           <div id="path-check" role="tabpanel" aria-labelledby="tab-check" class="flex w-full flex-col">
             <p class="mb-3 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F6D9A4]"><span aria-hidden="true" class="w-7 border-t-2 border-[#E9A23B]"></span>01 · Check a builder</p>
-            <h1 class="max-w-xl font-['Manrope'] text-5xl font-bold leading-[1.1] tracking-[-0.035em] text-[#263E34] text-balance sm:text-6xl sm:leading-[1.1] lg:text-[4rem]">Hire builders on<br class="hidden lg:block"> their <span class="underline decoration-[#E9A23B] decoration-[3px] underline-offset-[8px]">record,</span> not<br class="hidden lg:block"> their word.</h1>
+            <h1 class="max-w-xl font-['Manrope'] text-5xl font-bold leading-[1.1] tracking-[-0.035em] text-[#263E34] text-balance sm:text-6xl sm:leading-[1.1] lg:text-[4rem]">Hire builders on<br class="hidden lg:block"> their record, not<br class="hidden lg:block"> <span data-accent class="text-[#E9A23B]">their word.</span></h1>
             <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">£0, no sign-up: check any UK builder in seconds.</span> Closing down? Overdue accounts? Fair price? Know before you pay.</p>
             <form action="/check" method="get" role="search" class="mt-6 w-full max-w-xl lg:order-last">
               <label for="hero-check-company" class="sr-only">The company’s name, number or phone</label>
