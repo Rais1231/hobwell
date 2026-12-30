@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=7c2ad26c">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=4cab05f4">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -282,10 +282,10 @@
           </div>
 
           <div id="path-check" role="tabpanel" aria-labelledby="tab-check" class="flex w-full flex-col">
-            <p class="mb-4 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F6D9A4]"><span aria-hidden="true" class="w-7 border-t-2 border-[#E9A23B]"></span>01 · Check a builder</p>
-            <h1 class="max-w-xl font-['Manrope'] text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">Hire builders on<br class="hidden lg:block"> their <span class="underline decoration-[#E9A23B] decoration-[3px] underline-offset-[8px]">record,</span> not<br class="hidden lg:block"> their word.</h1>
-            <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">£0, no sign-up: check any UK builder in seconds.</span> Closing down? Overdue accounts? Fair price? Know before you pay.</p>
-            <form action="/check" method="get" role="search" class="mt-7 w-full max-w-xl lg:order-last">
+            <p class="mb-3 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F6D9A4]"><span aria-hidden="true" class="w-7 border-t-2 border-[#E9A23B]"></span>01 · Check a builder</p>
+            <h1 class="max-w-2xl font-['Manrope'] text-5xl font-bold leading-[1.1] tracking-[-0.035em] text-[#263E34] text-balance sm:text-[3.875rem] lg:text-[4.375rem]">Hire builders on<br class="hidden lg:block"> their <span class="underline decoration-[#E9A23B] decoration-[3px] underline-offset-[8px]">record,</span> not<br class="hidden lg:block"> their word.</h1>
+            <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-[#465245] text-pretty"><span class="font-medium text-[#263E34]">£0, no sign-up: check any UK builder in seconds.</span> Closing down? Overdue accounts? Fair price? Know before you pay.</p>
+            <form action="/check" method="get" role="search" class="mt-6 w-full max-w-xl lg:order-last">
               <label for="hero-check-company" class="sr-only">The company’s name, number or phone</label>
               <div class="flex items-center gap-2 rounded-2xl border border-[#C9D2B8] bg-[#FFFFFF] p-2 pl-4 shadow-[0_18px_40px_-20px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
                 <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#263E34] outline-none placeholder:text-[#6A7566]">
@@ -299,12 +299,12 @@
               <a href="/check#sole-traders" class="inline-flex items-center gap-1.5 rounded-md border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 px-3 py-1.5 text-sm text-[#FFFFFF] transition hover:border-[#FFFFFF]/40 hover:bg-[#FFFFFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">Sole trader? What to ask<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0 opacity-70"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
             </div>
             
-            <ul class="mt-6 flex max-w-xl flex-col gap-3">
+            <ul class="mt-5 flex max-w-xl flex-col gap-3">
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">From the official record.</span> Status, accounts, insolvency and directors’ past companies.</p></li>
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Price check included.</span> Compare a quote with typical UK prices.</p></li>
               <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">ID and insurance.</span> Shown for every trade Hobwell has checked.</p></li>
             </ul>
-            <ul class="mt-6 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="The company check at a glance">
+            <ul class="mt-5 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="The company check at a glance">
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£0</span><span class="mt-0.5 text-xs text-[#465245]">To check</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">4</span><span class="mt-0.5 text-xs text-[#465245]">Official checks</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">5M+</span><span class="mt-0.5 text-xs text-[#465245]">UK companies</span></li>
