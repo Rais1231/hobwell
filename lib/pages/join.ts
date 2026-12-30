@@ -248,7 +248,7 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
 <link rel="canonical" href="${origin}/join">
 <link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
+<link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=1171810d">
 <style>
   :root { --green: #244B3D; --green-deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #465245; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
