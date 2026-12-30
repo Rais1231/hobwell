@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>New homepage (in progress) · Hobwell</title>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step2-1">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step2-2">
   <style>
     /* Step 2, the wireframe: real words in greys only. Sizes show importance; step 3 sets the exact type, step 4 the colour. */
     :root { --ink: #1E1E1E; --muted: #5E5E5E; --line: #D4D4D4; --surface: #F2F2F2; --dark: #3A3A3A; --on-dark: #F2F2F2; --on-dark-muted: #C4C4C4; }
@@ -36,6 +36,8 @@
     .dark .search .btn-main { background: var(--ink); color: #FFFFFF; }
     .top { align-items: start; }
     .step { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+    .step-row { display: flex; gap: var(--s-2); align-items: flex-start; }
+    .step-row .num { flex-shrink: 0; }
     .link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
     .search { display: flex; gap: var(--s-1); padding: var(--s-1); background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; width: 100%; }
@@ -54,7 +56,8 @@
     .rows div { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) 0; border-top: 1px solid var(--line); font-size: 16px; }
     .rows dt { color: var(--muted); } .rows dd { font-weight: 600; }
     .badge { display: inline-flex; padding: 4px var(--s-1); border-radius: 8px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-    textarea { width: 100%; min-height: 160px; resize: vertical; font: inherit; font-size: 16px; padding: var(--s-2); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+    @media (max-width: 1023px) { .foot nav { grid-column: span 6; } .foot .grid { row-gap: var(--s-4); } }
+    textarea { width: 100%; min-height: 120px; resize: vertical; font: inherit; font-size: 16px; padding: var(--s-2); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
     textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .placeholder { border: 1px dashed #BDBDBD; border-radius: 12px; padding: var(--s-2); font-size: 14px; color: var(--muted); }
     .qa { display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
@@ -87,7 +90,7 @@
   </header>
 
   <main>
-    <section class="section dark" aria-labelledby="hero-title">
+    <section class="section section--hero dark" aria-labelledby="hero-title">
       <div class="container grid">
         <div class="span-8 start-3 stack gap-4 center">
           <div class="stack gap-2 center">
@@ -109,21 +112,27 @@
 
     <section class="section" aria-labelledby="how-title">
       <div class="container grid top">
-        <div class="section-head stack gap-2">
-          <h2 id="how-title" class="h2">How a check works</h2>
-          <p class="lead">It takes seconds, and all you need is what the builder gave you.</p>
+        <div class="span-5 stack gap-4">
+          <div class="stack gap-2">
+            <h2 id="how-title" class="h2">How a check works</h2>
+            <p class="lead">It takes seconds, and all you need is what the builder gave you.</p>
+          </div>
+          <div class="step step-row">
+            <span class="num" aria-hidden="true">1</span>
+            <div class="stack gap-1">
+              <h3 class="h3">Type what you have</h3>
+              <p>A company name, company number or phone number. A website or VAT number works too.</p>
+            </div>
+          </div>
+          <div class="step step-row">
+            <span class="num" aria-hidden="true">2</span>
+            <div class="stack gap-1">
+              <h3 class="h3">We read the official records</h3>
+              <p>Companies House for status, accounts and directors. HMRC for the VAT number. Ofcom for the phone number.</p>
+            </div>
+          </div>
         </div>
-        <div class="span-3 step stack gap-2">
-          <span class="num" aria-hidden="true">1</span>
-          <h3 class="h3">Type what you have</h3>
-          <p>A company name, company number or phone number. A website or VAT number works too.</p>
-        </div>
-        <div class="span-3 step stack gap-2">
-          <span class="num" aria-hidden="true">2</span>
-          <h3 class="h3">We read the official records</h3>
-          <p>Companies House for status, accounts and directors. HMRC for the VAT number. Ofcom for the phone number.</p>
-        </div>
-        <div class="span-6 card stack gap-3">
+        <div class="span-7 card stack gap-3">
           <div class="stack gap-2">
             <span class="num" aria-hidden="true">3</span>
             <h3 class="h3">You get a plain answer</h3>
@@ -156,7 +165,6 @@
           </div>
           <label for="quote" class="sr-only">The quote</label>
           <textarea id="quote" placeholder="Paste the quote here, or type the job and the price"></textarea>
-          <p class="placeholder">The result appears here: a fair-price verdict, what to fix, and a reply you can send.</p>
           <div style="display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap">
             <button class="btn btn-main" type="submit">Check the quote</button>
             <a class="link" href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer">Or WhatsApp it to us</a>
@@ -176,7 +184,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="catch-title">
+    <section class="section section--short" aria-labelledby="catch-title">
       <div class="container grid">
         <div class="span-5 stack gap-3">
           <h2 id="catch-title" class="h2">What’s the catch? There isn’t one.</h2>
@@ -191,7 +199,7 @@
       </div>
     </section>
 
-    <section class="section dark" aria-labelledby="none-title">
+    <section class="section section--short dark" aria-labelledby="none-title">
       <div class="container grid" style="align-items:center">
         <div class="span-8 stack gap-2">
           <h2 id="none-title" class="h2">No builder yet? Get up to 3 checked quotes.</h2>
@@ -201,7 +209,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="last-title">
+    <section class="section section--short" aria-labelledby="last-title">
       <div class="container grid">
         <div class="span-8 start-3 stack gap-3 center">
           <h2 id="last-title" class="h2">About to pay a builder? Check them first.</h2>
@@ -215,7 +223,7 @@
     </section>
   </main>
 
-  <footer class="section tint foot" aria-label="Footer">
+  <footer class="section section--short tint foot" aria-label="Footer">
     <div class="container grid">
       <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/cost">Job prices</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>

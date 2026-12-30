@@ -10,6 +10,7 @@
   --s-6: 48px;   /* section header to content */
   --s-8: 64px;   /* between sections on phones */
   --s-12: 96px;  /* between sections on laptops */
+  --s-16: 128px; /* hero on laptops: it owns the first screen */
 
   /* The canvas: 1200px of content inside a 1440px frame, 12 columns. */
   --content: 1200px;
@@ -60,6 +61,12 @@ html, body { margin: 0; }
 
 .section { padding-block: var(--section); }
 .section--slim { padding-block: var(--s-4); }
+/* Proportion: space follows importance. Hero biggest, main answers standard, short answers and closers compact. */
+.section--short { padding-block: var(--s-6); }
+@media (min-width: 1024px) {
+  .section--hero { padding-block: var(--s-16); }
+  .section--short { padding-block: var(--s-8); }
+}
 
 /* The 12-column overlay, to prove alignment while building. Toggled by the grid button. */
 .grid-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 50; display: none; }
