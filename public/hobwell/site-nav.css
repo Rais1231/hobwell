@@ -303,7 +303,7 @@ body > [data-site-banner] { view-transition-name: site-banner; }
   header a[aria-label="Hobwell home"],
   footer a,
   details > summary,
-  [data-example],
+  [data-example]:not(.rounded-full),
   ul.flex-col > li > a[href^="#"],
   #mobile-menu > a,
   #mobile-menu > button {
