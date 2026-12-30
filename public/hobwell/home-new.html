@@ -1,115 +1,230 @@
 <!doctype html>
-<html lang="en" class="show-grid">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>New homepage (in progress) · Hobwell</title>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step1-q1">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step2-1">
   <style>
-    /* Step 1 only (model A): grey blocks showing where each part goes on the grid. Each section below the hero answers
-       the visitor's next question, in the order they ask it. Replaced by real words in step 2. */
-    body { font-family: system-ui, sans-serif; color: #1E1E1E; background: #FFFFFF; }
-    .block { min-height: var(--h, 96px); border-radius: var(--s-2); background: #E6E6E6; display: flex; flex-direction: column; gap: 4px; padding: var(--s-2); font-size: 14px; font-weight: 600; color: #555555; }
-    .block small { font-weight: 400; font-size: 13px; }
+    /* Step 2, the wireframe: real words in greys only. Sizes show importance; step 3 sets the exact type, step 4 the colour. */
+    :root { --ink: #1E1E1E; --muted: #5E5E5E; --line: #D4D4D4; --surface: #F2F2F2; --dark: #3A3A3A; --on-dark: #F2F2F2; --on-dark-muted: #C4C4C4; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: #FFFFFF; line-height: 1.5; font-size: 16px; }
+    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+    a { color: inherit; }
+    .h1 { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+    .h2 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+    .h3 { font-size: 20px; line-height: 1.3; font-weight: 700; }
+    .lead { font-size: 18px; color: var(--muted); text-wrap: pretty; }
+    .small { font-size: 14px; color: var(--muted); }
+    @media (min-width: 1024px) { .h1 { font-size: 56px; } .h2 { font-size: 36px; } }
     .stack { display: flex; flex-direction: column; }
-    .main { background: #8C8C8C; color: #FFFFFF; }
-    .dark { background: #383838; } .dark .block { background: #4A4A4A; color: #D0D0D0; } .dark .main { background: #6A6A6A; color: #FFFFFF; }
-    .tint { background: #F3F3F3; } .tint .block { background: #E1E1E1; }
-    .q { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: #B23A3A; letter-spacing: 0.02em; margin-bottom: calc(var(--s-6) * -1 + var(--s-2)); }
-    .dark .q { color: #FF9C9C; }
-    .header { height: 72px; border-bottom: 1px solid #DADADA; display: grid; align-items: center; }
-    .header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
-    .header .block { padding: var(--s-1) var(--s-2); }
-    .nav { display: none; gap: var(--s-3); }
+    .gap-1 { gap: var(--s-1); } .gap-2 { gap: var(--s-2); } .gap-3 { gap: var(--s-3); } .gap-4 { gap: var(--s-4); }
+    .center { text-align: center; align-items: center; }
+
+    .header { border-bottom: 1px solid var(--line); }
+    .header .container { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+    .nav { display: none; gap: var(--s-4); font-size: 16px; }
+    .nav a { text-decoration: none; color: var(--muted); }
     @media (min-width: 1024px) { .nav { display: flex; } }
-    .fold { position: absolute; left: 0; right: 0; border-top: 2px dashed #E53935; z-index: 40; pointer-events: none; }
-    .fold span { position: absolute; right: var(--s-2); top: 4px; font-size: 12px; font-weight: 700; color: #E53935; background: #FFFFFF; padding: 2px 6px; border-radius: 4px; }
-    .step-note { position: fixed; left: var(--s-2); bottom: var(--s-2); z-index: 60; background: #1E1E1E; color: #FFFFFF; border-radius: var(--s-1); padding: var(--s-1) var(--s-2); font-size: 14px; display: flex; gap: var(--s-2); align-items: center; }
-    .step-note button { font: inherit; color: #1E1E1E; background: #FFFFFF; border: 0; border-radius: 6px; padding: 4px var(--s-1); cursor: pointer; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-3); border-radius: 12px; border: 0; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn-main { background: var(--ink); color: #FFFFFF; }
+    .btn-sm { min-height: 40px; padding: 0 var(--s-2); }
+    .dark .btn-main { background: #FFFFFF; color: var(--ink); }
+    .dark .search .btn-main { background: var(--ink); color: #FFFFFF; }
+    .top { align-items: start; }
+    .step { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+    .link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+    .search { display: flex; gap: var(--s-1); padding: var(--s-1); background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; width: 100%; }
+    .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 16px; padding: 0 var(--s-2); color: var(--ink); background: transparent; }
+    .search .btn { min-height: 56px; }
+    .search input:focus-visible { outline: none; }
+    .search:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    .dark { background: var(--dark); color: var(--on-dark); }
+    .dark .lead, .dark .small { color: var(--on-dark-muted); }
+    .tint { background: var(--surface); }
+    .card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: var(--s-3); }
+    .tint .card { border-color: #DCDCDC; }
+    .num { display: inline-flex; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+    .rows { display: flex; flex-direction: column; }
+    .rows div { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) 0; border-top: 1px solid var(--line); font-size: 16px; }
+    .rows dt { color: var(--muted); } .rows dd { font-weight: 600; }
+    .badge { display: inline-flex; padding: 4px var(--s-1); border-radius: 8px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+    textarea { width: 100%; min-height: 160px; resize: vertical; font: inherit; font-size: 16px; padding: var(--s-2); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+    textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .placeholder { border: 1px dashed #BDBDBD; border-radius: 12px; padding: var(--s-2); font-size: 14px; color: var(--muted); }
+    .qa { display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .qa { grid-template-columns: 1fr 1fr; } }
+    .ticks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+    .ticks li { padding-left: var(--s-3); position: relative; }
+    .ticks li::before { content: '?'; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--muted); }
+    .foot h2 { font-size: 14px; font-weight: 700; margin-bottom: var(--s-2); }
+    .foot ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); font-size: 14px; }
+    .foot a { text-decoration: none; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .end { justify-self: end; }
+    @media (max-width: 1023px) { .end { justify-self: start; } }
+
+    .step-note { position: fixed; left: var(--s-2); bottom: var(--s-2); z-index: 60; background: var(--ink); color: #FFFFFF; border-radius: var(--s-1); padding: var(--s-1) var(--s-2); font-size: 14px; display: flex; gap: var(--s-2); align-items: center; }
+    .step-note button { font: inherit; color: var(--ink); background: #FFFFFF; border: 0; border-radius: 6px; padding: 4px var(--s-1); cursor: pointer; }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="container">
-      <div class="block" style="--h:32px;width:160px">Logo</div>
-      <nav class="nav" aria-label="Main navigation (placeholder)"><div class="block" style="--h:32px">Get quotes</div><div class="block" style="--h:32px">Prices</div><div class="block" style="--h:32px">For trades</div></nav>
-      <div class="block main" style="--h:40px">Check a builder</div>
+      <a class="logo" href="/">hobwell</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/brief">Get quotes</a>
+        <a href="/cost">Prices</a>
+        <a href="/business">For trades</a>
+      </nav>
+      <a class="btn btn-main btn-sm" href="/check">Check a builder</a>
     </div>
   </header>
 
   <main>
-    <section class="section dark" aria-label="Hero">
+    <section class="section dark" aria-labelledby="hero-title">
       <div class="container grid">
-        <p class="q">“Is this builder OK, and is this price fair?”</p>
-        <div class="span-8 start-3 stack" style="gap:var(--s-2)">
-          <div class="block" style="--h:144px">Headline · 8 columns, centred</div>
-          <div class="block" style="--h:64px">Two-sentence explanation</div>
-          <div class="block main" style="--h:64px;margin-top:var(--s-2)">The search + main button</div>
-          <div class="block" style="--h:24px;padding-block:4px">Proof line: the official records it reads</div>
+        <div class="span-8 start-3 stack gap-4 center">
+          <div class="stack gap-2 center">
+            <h1 id="hero-title" class="h1">The right builder.<br> The right price.<br> Sorted.</h1>
+            <p class="lead">Check any builder against official UK records before you pay a penny. It’s free, there’s no sign-up, and the builder never knows it was you.</p>
+          </div>
+          <div class="stack gap-2 center" style="width:100%">
+            <form class="search" action="/check" method="get" role="search">
+              <label for="q-top" class="sr-only">Builder’s name, company number or phone number</label>
+              <input id="q-top" name="q" type="text" required maxlength="80" autocomplete="off" placeholder="Name, company number or phone">
+              <button class="btn btn-main" type="submit">Check them</button>
+            </form>
+            <p class="small">Sole trader? <a class="link" href="/check">Check their website or VAT number</a> instead.</p>
+          </div>
+          <p class="small">Read from Companies House, HMRC and Ofcom records.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-label="How it works">
-      <div class="container grid">
-        <p class="q">“How does it work, and what do I get?”</p>
-        <div class="block section-head" style="--h:112px">Section header</div>
-        <div class="block span-3" style="--h:360px">1 · You type the name, number or phone<small>A real sequence, so numbered</small></div>
-        <div class="block span-3" style="--h:360px">2 · We read four official records<small>Companies House, HMRC, Ofcom, payment register</small></div>
-        <div class="block span-6" style="--h:360px">3 · You get a plain answer<small>The result itself, the biggest thing in the section</small></div>
+    <section class="section" aria-labelledby="how-title">
+      <div class="container grid top">
+        <div class="section-head stack gap-2">
+          <h2 id="how-title" class="h2">How a check works</h2>
+          <p class="lead">It takes seconds, and all you need is what the builder gave you.</p>
+        </div>
+        <div class="span-3 step stack gap-2">
+          <span class="num" aria-hidden="true">1</span>
+          <h3 class="h3">Type what you have</h3>
+          <p>A company name, company number or phone number. A website or VAT number works too.</p>
+        </div>
+        <div class="span-3 step stack gap-2">
+          <span class="num" aria-hidden="true">2</span>
+          <h3 class="h3">We read the official records</h3>
+          <p>Companies House for status, accounts and directors. HMRC for the VAT number. Ofcom for the phone number.</p>
+        </div>
+        <div class="span-6 card stack gap-3">
+          <div class="stack gap-2">
+            <span class="num" aria-hidden="true">3</span>
+            <h3 class="h3">You get a plain answer</h3>
+          </div>
+          <div class="card stack gap-2" style="background:var(--surface)">
+            <p class="small">Sample check · not a real company</p>
+            <div style="display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap"><p class="h3">Pennway Heating Ltd</p><span class="badge">In good standing</span></div>
+            <dl class="rows">
+              <div><dt>Active on the register</dt><dd>Yes</dd></div>
+              <div><dt>Accounts filed on time</dt><dd>On time</dd></div>
+              <div><dt>Directors’ past companies</dt><dd>0 dissolved</dd></div>
+            </dl>
+            <p>This company keeps up with its legal obligations.</p>
+          </div>
+          <a class="link" href="/check/01840419">See a real example check</a>
+        </div>
       </div>
     </section>
 
-    <section class="section tint" aria-label="After the check">
-      <div class="container grid">
-        <p class="q">“OK, then what?”</p>
-        <div class="block section-head" style="--h:112px">Section header</div>
-        <div class="block span-7" style="--h:440px">If it looks good: check the price<small>Paste the quote, get a fair-price verdict and the questions to send back</small></div>
-        <div class="block span-5" style="--h:440px">If something is flagged: what to do<small>The exact questions to ask before paying anything</small></div>
+    <section class="section tint" aria-labelledby="next-title">
+      <div class="container grid top">
+        <div class="section-head stack gap-2">
+          <h2 id="next-title" class="h2">Then check the price, or ask the right questions</h2>
+          <p class="lead">What you do next depends on what the check found.</p>
+        </div>
+        <form class="span-7 card stack gap-3" action="/tools/quote-analyser" method="get">
+          <div class="stack gap-1">
+            <h3 class="h3">If it looks good: check the quote</h3>
+            <p>Paste the quote. You’ll see if the price is fair for the job, what to fix, and the questions to send back.</p>
+          </div>
+          <label for="quote" class="sr-only">The quote</label>
+          <textarea id="quote" placeholder="Paste the quote here, or type the job and the price"></textarea>
+          <p class="placeholder">The result appears here: a fair-price verdict, what to fix, and a reply you can send.</p>
+          <div style="display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap">
+            <button class="btn btn-main" type="submit">Check the quote</button>
+            <a class="link" href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer">Or WhatsApp it to us</a>
+          </div>
+        </form>
+        <div class="span-5 card stack gap-3">
+          <div class="stack gap-1">
+            <h3 class="h3">If something is flagged: ask before you pay</h3>
+            <p>Your check lists the questions that fit what it found. For example:</p>
+          </div>
+          <ul class="ticks">
+            <li>Can you put the full price in writing before you start?</li>
+            <li>Are you insured for this work, and can I see the certificate?</li>
+            <li>Is there a deposit, how much, and what does it cover?</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-label="The catch">
+    <section class="section" aria-labelledby="catch-title">
       <div class="container grid">
-        <p class="q">“What’s the catch?”</p>
-        <div class="block span-5" style="--h:240px">Headline: there isn’t one, here’s how we’re paid<small>Founder’s name signs it off</small></div>
-        <div class="block span-7" style="--h:240px">Four short answers<small>Free · no account · the builder never knows · trades pay a fixed fee only when chosen, we never hold your money</small></div>
+        <div class="span-5 stack gap-3">
+          <h2 id="catch-title" class="h2">What’s the catch? There isn’t one.</h2>
+          <p class="small">Rais Latif, founder, High Wycombe</p>
+        </div>
+        <dl class="span-7 qa">
+          <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd>Yes. Checks are free for homeowners, with no account.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Will the builder know it was me?</dt><dd>No. Checks are anonymous, and we never tell a builder who looked.</dd></div>
+          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd>Tradespeople pay one fixed fee, only when a customer chooses them. Never per lead.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Do you hold my money?</dt><dd>Never. You pay the tradesperson directly.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="section dark" aria-label="No builder yet">
+    <section class="section dark" aria-labelledby="none-title">
       <div class="container grid" style="align-items:center">
-        <p class="q">“I don’t have a builder yet.”</p>
-        <div class="block span-8" style="--h:144px">Headline and one line</div>
-        <div class="block span-4 main" style="--h:56px">Get checked quotes</div>
+        <div class="span-8 stack gap-2">
+          <h2 id="none-title" class="h2">No builder yet? Get up to 3 checked quotes.</h2>
+          <p class="lead">Describe the job once. Checked local trades quote, and your number stays hidden until you choose.</p>
+        </div>
+        <a class="span-4 end btn btn-main" href="/brief">Get checked quotes</a>
       </div>
     </section>
 
-    <section class="section" aria-label="Last chance to search">
+    <section class="section" aria-labelledby="last-title">
       <div class="container grid">
-        <p class="q">Still deciding? One more chance</p>
-        <div class="span-8 start-3 stack" style="gap:var(--s-2)">
-          <div class="block" style="--h:72px">The headline again</div>
-          <div class="block main" style="--h:64px">The search again</div>
+        <div class="span-8 start-3 stack gap-3 center">
+          <h2 id="last-title" class="h2">About to pay a builder? Check them first.</h2>
+          <form class="search" action="/check" method="get" role="search">
+            <label for="q-end" class="sr-only">Builder’s name, company number or phone number</label>
+            <input id="q-end" name="q" type="text" required maxlength="80" autocomplete="off" placeholder="Name, company number or phone">
+            <button class="btn btn-main" type="submit">Check them</button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="section tint" aria-label="Footer">
+  <footer class="section tint foot" aria-label="Footer">
     <div class="container grid">
-      <div class="block span-3">Homeowners</div><div class="block span-3">Free tools<small>prices · local companies · building rules</small></div><div class="block span-3">For trades</div><div class="block span-3">Company</div>
+      <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/cost">Job prices</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/business#fees">Fees</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
     </div>
   </footer>
 
-  <div class="fold" id="fold" aria-hidden="true"><span>Bottom of the first screen</span></div>
   <div class="grid-overlay" aria-hidden="true"><div class="container grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-  <div class="step-note">Step 1 of 6 · Grid (model A) <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
-  <script>
-    const fold = document.getElementById('fold');
-    const place = () => { fold.style.top = window.innerHeight + 'px'; };
-    place(); addEventListener('resize', place);
-  </script>
+  <div class="step-note">Step 2 of 6 · Wireframe <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
 </body>
 </html>
