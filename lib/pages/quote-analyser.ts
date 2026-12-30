@@ -37,7 +37,7 @@ export function quoteAnalyserBody() {
           <div id="qa-extras" class="flex flex-col gap-3"></div>
           <div id="qa-reply" hidden="" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-4 sm:p-5">
             <div class="flex flex-col gap-1">
-              <h3 class="font-['Manrope'] text-lg font-semibold tracking-tight text-[#263E34]">Ready-to-send reply</h3>
+              <h3 class="font-['Plus_Jakarta_Sans'] text-lg font-semibold tracking-tight text-[#263E34]">Ready-to-send reply</h3>
               <p class="text-sm text-[#465245]">Send this to the builder before you agree anything. Change the wording if you like.</p>
             </div>
             <label for="qa-reply-text" class="sr-only">Message to the builder</label>

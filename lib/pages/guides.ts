@@ -24,8 +24,8 @@ const PROSE_CSS = `
   .hb-prose { color: #263E34; font-size: 16px; line-height: 1.7; }
   html[data-scale="home"] .hb-prose { font-size: 18px; }
   .hb-prose > * + * { margin-top: 1em; }
-  .hb-prose h2 { margin-top: 2.2em; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 1.6rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #263E34; }
-  .hb-prose h3 { margin-top: 1.8em; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; color: #263E34; }
+  .hb-prose h2 { margin-top: 2.2em; font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; font-size: 1.6rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #263E34; }
+  .hb-prose h3 { margin-top: 1.8em; font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; color: #263E34; }
   .hb-prose p, .hb-prose li { color: #465245; }
   .hb-prose strong { color: #263E34; font-weight: 500; }
   .hb-prose ul, .hb-prose ol { padding-left: 1.25em; }
@@ -97,7 +97,7 @@ function priceTable(guide: Guide) {
           <table class="mt-3 w-full text-left text-[15px]">
             <caption class="sr-only">${escapeHtml(guide.data.title)}: typical prices</caption>
             <thead><tr class="border-b border-[#EEF0E9] text-sm text-[#465245]"><th scope="col" class="py-3 pr-4 font-normal">Job</th><th scope="col" class="py-3 text-right font-normal">Typical price</th></tr></thead>
-            <tbody>${rows.map(r => `<tr class="border-b border-[#EEF0E9] last:border-0"><td class="py-3.5 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3.5 text-right font-['Manrope'] text-base font-medium text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#465245]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
+            <tbody>${rows.map(r => `<tr class="border-b border-[#EEF0E9] last:border-0"><td class="py-3.5 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3.5 text-right font-['Plus_Jakarta_Sans'] text-base font-medium text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#465245]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
           </table>
           ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#465245]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
           <p class="mt-3 text-[13px] text-[#465245]">Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
@@ -171,7 +171,7 @@ function related(guide: Guide, all: Guide[]) {
       <nav aria-labelledby="related-title" class="mt-16 pb-6">
         ${label('Keep reading')}
         <h2 id="related-title" class="mt-4 ${ui.h2}">More guides</h2>
-        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:-translate-y-0.5 hover:border-[#DDE2D5]"><span class="${ui.mono}">${KIND_LABEL[g.data.kind]}</span><span class="mt-3 font-['Manrope'] text-base font-medium leading-snug tracking-[-0.01em] text-[#263E34]">${escapeHtml(g.data.title)}</span><span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm text-[#244B3D]">Read the guide<i data-lucide="arrow-right" class="transition group-hover:translate-x-0.5" style="width:14px;height:14px" aria-hidden="true"></i></span></a></li>`).join('')}</ul>
+        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:-translate-y-0.5 hover:border-[#DDE2D5]"><span class="${ui.mono}">${KIND_LABEL[g.data.kind]}</span><span class="mt-3 font-['Plus_Jakarta_Sans'] text-base font-medium leading-snug tracking-[-0.01em] text-[#263E34]">${escapeHtml(g.data.title)}</span><span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm text-[#244B3D]">Read the guide<i data-lucide="arrow-right" class="transition group-hover:translate-x-0.5" style="width:14px;height:14px" aria-hidden="true"></i></span></a></li>`).join('')}</ul>
       </nav>`
 }
 

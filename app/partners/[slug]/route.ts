@@ -22,7 +22,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const body = `<div class="flex flex-col gap-10 py-10">
     <header class="flex max-w-2xl flex-col gap-4">
       <p class="text-xs uppercase tracking-widest text-[#465245]">Shared with you by ${name}</p>
-      <h1 class="font-['Manrope'] text-3xl font-normal leading-tight tracking-tight text-balance text-[#263E34] sm:text-4xl">Check a builder before you hire them</h1>
+      <h1 class="font-['Plus_Jakarta_Sans'] text-3xl font-normal leading-tight tracking-tight text-balance text-[#263E34] sm:text-4xl">Check a builder before you hire them</h1>
       <p class="text-[15px] leading-relaxed text-[#465245] text-pretty">Moving in, letting out or getting a property ready? Before you pay anyone a deposit, see what the official records say about the company, and whether the price you’ve been quoted is in line with typical UK prices. Free, with no sign-up.</p>
     </header>
 

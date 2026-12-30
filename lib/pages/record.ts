@@ -165,7 +165,7 @@ function recordBody(trade: OpenTrade, recordsHtml = '') {
               <span>Hobwell record</span>
               <span class="tabular-nums tracking-[0.12em]">No. ${shortId}</span>
             </div>
-            <p class="pt-3 font-['Manrope'] text-base font-medium tracking-tight">${name}</p>
+            <p class="pt-3 font-['Plus_Jakarta_Sans'] text-base font-medium tracking-tight">${name}</p>
             <p class="mt-0.5 text-xs text-[#465245]">${tradeName}</p>
             <ol class="hb-ruled mt-3 text-xs">${slipRows}</ol>
             <div aria-hidden="true" class="hb-stamp pointer-events-none absolute right-4 top-14 scale-[0.8] text-center">

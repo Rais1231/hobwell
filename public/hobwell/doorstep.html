@@ -26,12 +26,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:description" content="Report a pushy doorstep caller anonymously and see warnings for your area. Never names anyone.">
     <meta name="twitter:title" content="Someone at the door? Report a doorstep caller — Hobwell">
-    <link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/hobwell/vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=1171810d">
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=49124700">
-    <link rel="stylesheet" href="/hobwell/site-nav.css?v=e6894e60">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e953b931">
+    <link rel="stylesheet" href="/hobwell/site-nav.css?v=acc5061d">
     <style>[hidden] { display: none !important; }</style>
     <script src="/hobwell/vendor/lucide.min.js?v=a4ea31a7"></script>
     <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
@@ -43,7 +41,7 @@
     <link rel="canonical" href="https://hobwell.co.uk/doorstep">
   </head>
 
-  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-sm font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
+  <body class="bg-[#FAF9F6] font-['Plus_Jakarta_Sans'] text-sm font-normal text-[#263E34] antialiased selection:bg-[#E2E8D4]">
     <div id="reading-progress" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#929E73] motion-reduce:hidden" style="transform:scaleX(0)"></div>
     <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#244B3D] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to main content
@@ -57,7 +55,7 @@
 
     <header class="relative z-30 border-b border-[#DDE2D5] bg-[#FAF9F6]/95">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-1.5 sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="inline-flex shrink-0 items-center gap-2.5 leading-none whitespace-nowrap text-[#1E4A3E]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false" class="shrink-0"><rect width="64" height="64" rx="14" fill="#1E4A3E"/><path d="M13 11h9v15.2c2.6-3.1 6.2-4.7 10.4-4.7 7.4 0 11.6 4.8 11.6 13V51h-9V36.4c0-4.3-2-6.6-5.8-6.6-4.3 0-7.2 3-7.2 7.9V51h-9z" fill="#FFFFFF"/><circle cx="51" cy="46.6" r="4.8" fill="#C8A75A"/></svg><span class="flex flex-col gap-1"><span class="font-['Manrope'] text-[24px] font-extrabold tracking-[-0.045em]">hobwell</span><span class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#465245]">Checked before you pay</span></span></a>
+        <a href="/" aria-label="Hobwell home" class="inline-flex shrink-0 items-center gap-2.5 leading-none whitespace-nowrap text-[#1E4A3E]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false" class="shrink-0"><rect width="64" height="64" rx="14" fill="#1E4A3E"/><path d="M13 11h9v15.2c2.6-3.1 6.2-4.7 10.4-4.7 7.4 0 11.6 4.8 11.6 13V51h-9V36.4c0-4.3-2-6.6-5.8-6.6-4.3 0-7.2 3-7.2 7.9V51h-9z" fill="#FFFFFF"/><circle cx="51" cy="46.6" r="4.8" fill="#C8A75A"/></svg><span class="flex flex-col gap-1"><span class="font-['Plus_Jakarta_Sans'] text-[24px] font-extrabold tracking-[-0.045em]">hobwell</span><span class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#465245]">Checked before you pay</span></span></a>
         <nav aria-label="Main navigation" class="hidden items-center gap-1 text-[13px] text-[#465245] lg:flex">
           <a href="/check" data-nav-check class="mr-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C9D2B8] bg-[#F0F3E9] px-3 py-1.5 font-medium text-[#244B3D] transition hover:border-[#244B3D] hover:bg-[#E4EADB]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g></svg>Check a builder</a>
           <div class="relative" data-nav-group>
@@ -250,7 +248,7 @@
 
     <footer class="border-t border-[#DDE2D5]">
       <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-5 py-6 sm:flex-row sm:items-center sm:px-8 lg:px-12">
-        <a href="/" aria-label="Hobwell home" class="inline-flex items-center leading-none whitespace-nowrap font-['DM_Sans'] [font-variation-settings:'opsz'_14] text-[24px] font-[650] tracking-[-0.035em] text-[#1E4A3E]">
+        <a href="/" aria-label="Hobwell home" class="inline-flex items-center leading-none whitespace-nowrap font-['Plus_Jakarta_Sans'] [font-variation-settings:'opsz'_14] text-[24px] font-[650] tracking-[-0.035em] text-[#1E4A3E]">
           hobwell<span class="text-[#D8C796]">.</span>
         </a>
         <p class="text-sm text-[#465245]">

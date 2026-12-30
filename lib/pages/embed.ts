@@ -29,10 +29,10 @@ export function embedQuoteCheck(origin: string, jobs: QuoteJob[], result: QuoteC
 <meta name="robots" content="noindex, follow">
 <title>Is this quote fair? Free UK price check by Hobwell</title>
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=1171810d">
-<link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=49124700">
+<link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=e953b931">
 <base target="_blank">
 </head>
-<body class="m-0 bg-[#FFFFFF] font-['DM_Sans'] text-[#263E34] antialiased">
+<body class="m-0 bg-[#FFFFFF] font-['Plus_Jakarta_Sans'] text-[#263E34] antialiased">
   <main class="flex flex-col gap-3 p-4">
     <h1 class="text-lg font-normal tracking-tight">Is this quote fair?</h1>
     <form method="get" action="/embed/quote-check" target="_self" class="flex flex-col gap-2">

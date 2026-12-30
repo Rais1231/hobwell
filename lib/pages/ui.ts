@@ -2,15 +2,15 @@ import 'server-only'
 import { escapeHtml } from '@/lib/page-template'
 
 // The homepage's design language as small building blocks, so server-built pages (costs, guides, towns) match it
-// exactly: a monospace label with a sage dot, large medium-weight Manrope headings, soft white cards with a deep
+// exactly: a monospace label with a sage dot, large medium-weight Plus Jakarta Sans headings, soft white cards with a deep
 // shadow, and dark green buttons with rounded corners.
 
 export const ui = {
-  h1: "font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]",
+  h1: "font-['Plus_Jakarta_Sans'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]",
   // For pages whose titles run long (a job, a guide): a step smaller, so a title stays at two or three lines.
-  h1Page: "font-['Manrope'] text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.6rem] lg:text-[2.85rem]",
-  h2: "font-['Manrope'] text-2xl font-medium leading-[1.12] tracking-[-0.02em] text-balance text-[#263E34] sm:text-[2rem]",
-  h3: "font-['Manrope'] text-lg font-medium leading-snug tracking-[-0.01em] text-[#263E34]",
+  h1Page: "font-['Plus_Jakarta_Sans'] text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.6rem] lg:text-[2.85rem]",
+  h2: "font-['Plus_Jakarta_Sans'] text-2xl font-medium leading-[1.12] tracking-[-0.02em] text-balance text-[#263E34] sm:text-[2rem]",
+  h3: "font-['Plus_Jakarta_Sans'] text-lg font-medium leading-snug tracking-[-0.01em] text-[#263E34]",
   lead: 'text-lg leading-relaxed text-[#465245] text-pretty',
   body: 'text-[15px] leading-relaxed text-[#465245]',
   card: 'rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)]',

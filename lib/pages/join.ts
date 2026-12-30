@@ -69,7 +69,7 @@ export type JoinHook = {
   demand: Demand[]
 }
 
-const hookTitle = 'max-w-3xl font-[\'Manrope\'] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl'
+const hookTitle = 'max-w-3xl font-[\'Plus_Jakarta_Sans\'] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl'
 
 /** The opening for a letter's hook, or null for the usual page. Every line is something we hold. */
 function hookOpening(h: JoinHook) {
@@ -246,16 +246,15 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
 <title>Hobwell for tradespeople: printable flyer</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${origin}/join">
-<link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/hobwell/vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=1171810d">
 <style>
   :root { --green: #244B3D; --green-deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #465245; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
+  body { background: #E9ECE3; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
   .sheet { background: var(--paper); max-width: 210mm; margin: 0 auto; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); display: flex; flex-direction: column; }
-  h1, h2, h3, .step b { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
-  .brand { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-variation-settings: 'opsz' 14; font-weight: 650; letter-spacing: -0.035em; }
+  h1, h2, h3, .step b { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  .brand { font-family: 'Plus Jakarta Sans', 'DM Sans Fallback', sans-serif; font-variation-settings: 'opsz' 14; font-weight: 650; letter-spacing: -0.035em; }
   .top { background: var(--green-deep); color: #EEF1DF; padding: 18px 30px 16px; display: flex; flex-direction: column; gap: 11px; }
   .brand { font-size: 20px; color: #fff; } .brand span { color: #D8C796; }
   .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #C9D1B4; }
@@ -263,7 +262,7 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
   .lede { font-size: 15px; max-width: 46ch; color: #E2E7D6; }
   .body { padding: 14px 30px 6px; display: flex; flex-direction: column; gap: 14px; }
   .offer { margin: 12px 30px 0; padding: 9px 16px; border-radius: 12px; background: var(--wash); border: 1px solid var(--sage); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
-  .offer b { font-family: 'Manrope', sans-serif; font-weight: 600; color: var(--green); }
+  .offer b { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; color: var(--green); }
   @media (max-width: 640px) { .offer { margin: 14px 18px 0; } }
   h2 { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
@@ -273,7 +272,7 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
   .fees { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
   .fees table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .fees td { padding: 8px 14px; border-top: 1px solid var(--line); } .fees tr:first-child td { border-top: 0; }
-  .fees td:last-child { text-align: right; font-family: 'Manrope', sans-serif; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
+  .fees td:last-child { text-align: right; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
   .fees .note { padding: 10px 14px; background: var(--wash); font-size: 12.5px; border-top: 1px solid var(--line); }
   .nots { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
   .nots li { list-style: none; display: flex; gap: 9px; align-items: baseline; font-size: 13.5px; }
@@ -283,10 +282,10 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
   .cta { margin: 6px 30px 14px; padding: 16px 18px; border-radius: 14px; background: var(--wash); display: flex; gap: 18px; align-items: center; }
   .qr { flex: 0 0 auto; width: 92px; height: 92px; background: #fff; border-radius: 8px; padding: 6px; } .qr svg { width: 100%; height: 100%; display: block; }
   .cta h3 { font-size: 18px; color: var(--green-deep); } .cta p { font-size: 13.5px; }
-  .url { font-family: 'Manrope', sans-serif; font-weight: 600; color: var(--green); font-size: 15px; }
+  .url { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; color: var(--green); font-size: 15px; }
   .foot { padding: 0 30px 16px; font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; justify-content: space-between; gap: 8px; }
-  .bar a, .bar button { font: 500 13px 'DM Sans', sans-serif; border-radius: 999px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
+  .bar a, .bar button { font: 500 13px 'Plus Jakarta Sans', sans-serif; border-radius: 999px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
   .bar a { color: var(--green); background: #fff; border: 1px solid var(--line); } .bar button { background: var(--green); color: #fff; border: 0; }
   @media (max-width: 640px) { .top, .body { padding-left: 18px; padding-right: 18px; } h1 { font-size: 25px; } .steps, .split, .free { grid-template-columns: 1fr; } .cta { margin: 8px 18px 22px; flex-direction: column; align-items: flex-start; } .foot { padding: 0 18px 20px; } }
   @page { size: A4; margin: 0; }

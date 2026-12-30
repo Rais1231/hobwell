@@ -79,20 +79,20 @@ export async function GET(req: Request) {
 <style>
   :root { --green: #244B3D; --deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #465245; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
+  body { background: #E9ECE3; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 24px 12px; }
   .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
   .bar a { color: var(--green); } .bar button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
   main { max-width: 210mm; margin: 0 auto; background: var(--paper); padding: 14mm; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); }
   header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; gap: 12px; flex-wrap: wrap; }
   .brand { font-weight: 650; font-size: 20px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #D8C796; }
-  h1 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: var(--deep); }
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: var(--deep); }
   .meta, .lede, .foot, .sig { color: var(--muted); } .foot { font-size: 12px; border-top: 1px solid var(--line); padding-top: 10px; } .foot a { color: var(--green); }
   .job { display: flex; gap: 14px; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; break-inside: avoid; }
-  .job h2 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 17px; color: var(--deep); margin-bottom: 6px; }
+  .job h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 17px; color: var(--deep); margin-bottom: 6px; }
   dl { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2px 10px; } dt { color: var(--muted); } dd { color: var(--ink); } dd a { color: var(--green); }
   .sale { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 22px; break-inside: avoid; } .sale h2 { font-size: 18px; margin: 0 0 6px; } .sale h3 { font-size: 14px; margin: 14px 0 4px; } .sale p, .sale li { font-size: 13px; line-height: 1.55; color: var(--muted); } .sale ul { margin: 0; padding-left: 18px; }
   .sig { font-size: 12px; margin-top: 6px; } .qr svg { width: 24mm; height: 24mm; display: block; }
-  .note { padding: 14px; border-radius: 12px; background: var(--wash); } .note h2 { font-family: 'Manrope', sans-serif; font-size: 17px; margin-bottom: 4px; } .note a { color: var(--green); }
+  .note { padding: 14px; border-radius: 12px; background: var(--wash); } .note h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; margin-bottom: 4px; } .note a { color: var(--green); }
   @page { size: A4; margin: 12mm; }
   @media print { body { background: none; padding: 0; } .bar { display: none; } main { box-shadow: none; padding: 0; max-width: none; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>

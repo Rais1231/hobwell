@@ -60,7 +60,7 @@ function slider(job: QuoteJob) {
           <label class="flex flex-col gap-3 text-sm text-[#465245]">Your quote, including VAT
             <span class="flex items-center gap-5">
               <input name="price" type="range" min="${min}" max="${max}" step="5" value="${start}" class="w-full accent-[#244B3D]" aria-describedby="cost-verdict">
-              <output id="cost-price" class="w-28 shrink-0 text-right font-['Manrope'] text-3xl font-medium tracking-[-0.02em] text-[#263E34]">${gbp(start)}</output>
+              <output id="cost-price" class="w-28 shrink-0 text-right font-['Plus_Jakarta_Sans'] text-3xl font-medium tracking-[-0.02em] text-[#263E34]">${gbp(start)}</output>
             </span>
           </label>
           <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#263E34]">
@@ -139,7 +139,7 @@ export async function costPage(origin: string, job: QuoteJob) {
           ${label(`Typical UK cost · ${capitalise(trade.label)} job`)}
           <h1 class="mt-6 max-w-2xl ${ui.h1}">${escapeHtml(name)}: how much it costs</h1>
           <p class="mt-3 text-[13px] text-[#465245]">Typical UK prices including VAT. <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How we check our prices</a></p>
-          <p class="mt-8 font-['Manrope'] text-5xl font-medium tracking-[-0.03em] text-[#244B3D] sm:text-6xl">${range}</p>
+          <p class="mt-8 font-['Plus_Jakarta_Sans'] text-5xl font-medium tracking-[-0.03em] text-[#244B3D] sm:text-6xl">${range}</p>
           <p class="mt-4 max-w-xl ${ui.body}">The typical UK price including VAT, for a normal daytime visit outside London. ${source ? `Range from <a href="${escapeHtml(job.source!)}" rel="noopener" class="${ui.link}">${escapeHtml(source)}</a>’s published cost guide.` : 'From published UK trade price guides.'}</p>
           ${
             real
@@ -202,7 +202,7 @@ export async function costPage(origin: string, job: QuoteJob) {
               ['London', `${gbp(job.low * LONDON)} to ${gbp(job.high * LONDON)}`],
               ['Emergency or out of hours', `${gbp(job.low * URGENT)} to ${gbp(job.high * URGENT)}`],
             ]
-              .map(([k, v]) => `<div class="flex items-baseline justify-between gap-4 border-t border-[#EEF0E9] py-3.5 first:border-t-0"><dt class="text-[15px] text-[#465245]">${k}</dt><dd class="font-['Manrope'] text-lg font-medium text-[#263E34]">${v}</dd></div>`)
+              .map(([k, v]) => `<div class="flex items-baseline justify-between gap-4 border-t border-[#EEF0E9] py-3.5 first:border-t-0"><dt class="text-[15px] text-[#465245]">${k}</dt><dd class="font-['Plus_Jakarta_Sans'] text-lg font-medium text-[#263E34]">${v}</dd></div>`)
               .join('')}
           </dl>
           <p class="mt-4 ${ui.body}">Before you pay a deposit, <a href="/check" class="${ui.link}">check the company</a> on Companies House.</p>
@@ -254,7 +254,7 @@ function exampleCard(job: QuoteJob | undefined) {
         <aside aria-label="An example price check" class="${ui.card} p-6 sm:p-8">
           ${cardHead('An example price check', job.name.length > 24 ? '' : job.name)}
           <p class="mt-6 text-sm text-[#465245]">${escapeHtml(job.name)}, typical UK range</p>
-          <p class="mt-1 font-['Manrope'] text-4xl font-medium tracking-[-0.03em] text-[#263E34]">${gbp(job.low)}–${gbp(job.high)}</p>
+          <p class="mt-1 font-['Plus_Jakarta_Sans'] text-4xl font-medium tracking-[-0.03em] text-[#263E34]">${gbp(job.low)}–${gbp(job.high)}</p>
           <div class="relative mt-8 h-2.5 rounded-full bg-[#EEF0E9]" aria-hidden="true">
             <span class="absolute inset-y-0 rounded-full bg-[#C9D2B8]" style="left:${pct(job.low)};width:calc(${pct(job.high)} - ${pct(job.low)})"></span>
             <span class="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#FFFFFF] bg-[#244B3D] shadow" style="left:${pct(quote)}"></span>
@@ -265,7 +265,7 @@ function exampleCard(job: QuoteJob | undefined) {
         </aside>`
 }
 
-const H2 = "font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]"
+const H2 = "font-['Plus_Jakarta_Sans'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]"
 
 export async function costIndexPage(origin: string) {
   const [template, all] = await Promise.all([loadTemplate('town'), quoteJobs()])
@@ -278,7 +278,7 @@ export async function costIndexPage(origin: string) {
       <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-8">
         <div class="min-w-0">
           ${label('Typical UK costs')}
-          <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">What common home jobs cost.</h1>
+          <h1 class="mt-6 max-w-xl font-['Plus_Jakarta_Sans'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">What common home jobs cost.</h1>
           <p class="mt-6 max-w-xl ${ui.lead}">Typical UK prices including VAT, from <a href="/how-we-check#prices" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">published trade price guides</a>. Pick a job to see what’s included and what to ask, or check a quote you’ve been given.</p>
           <div class="mt-9 max-w-lg">
             <label for="cost-search" class="mb-3 block text-[13px] text-[#465245]">Find a job</label>
@@ -316,7 +316,7 @@ export async function costIndexPage(origin: string) {
       <section aria-labelledby="quote-check-title" class="pt-8">
         <div class="grid gap-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
           <div>
-            <h2 id="quote-check-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
+            <h2 id="quote-check-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
             <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#465245]">See if the price is fair against the typical range, and check the company on Companies House. Free, in a few seconds.</p>
           </div>
           <form action="/quote-check#result" method="get" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto] sm:items-end">

@@ -42,7 +42,7 @@ export async function tradeStickerPage(trade: OpenTrade, origin: string) {
   <style>
     @page { size: A4; margin: 10mm; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #1B3B30; background: #FAF9F6; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1B3B30; background: #FAF9F6; }
     main { max-width: 190mm; margin: 0 auto; padding: 24px 16px; }
     p { margin: 0; }
     .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; font-size: 15px; line-height: 1.5; color: #465245; }

@@ -35,21 +35,21 @@ export async function GET(req: Request, { params }: { params: Promise<{ district
 <style>
   :root { --green: #244B3D; --deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #465245; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1.5; padding: 20px 12px; }
+  body { background: #E9ECE3; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; line-height: 1.5; padding: 20px 12px; }
   .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; justify-content: flex-end; }
   .bar button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
   .sheet { max-width: 210mm; margin: 0 auto; display: flex; flex-direction: column; background: #fff; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); }
   .card { height: 148.5mm; padding: 11mm 14mm; display: flex; flex-direction: column; gap: 9px; background: var(--paper); border-bottom: 1px dashed var(--line); }
   .brand { font-weight: 650; font-size: 20px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #D8C796; }
   .eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -0.02em; color: var(--deep); max-width: 22ch; }
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -0.02em; color: var(--deep); max-width: 22ch; }
   .lede { font-size: 15px; max-width: 48ch; }
   ul { list-style: none; display: flex; flex-direction: column; gap: 5px; max-width: 62ch; }
   li { padding-left: 14px; position: relative; color: var(--muted); } li::before { content: ''; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
   li b { color: var(--ink); font-weight: 600; }
   .cta { margin-top: auto; display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 14px; background: var(--wash); }
   .qr svg { width: 26mm; height: 26mm; display: block; border-radius: 6px; }
-  .scan { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; color: var(--deep); }
+  .scan { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: var(--deep); }
   .url { font-size: 13px; color: var(--green); } .wa { font-size: 12px; color: var(--muted); }
   .foot { font-size: 10px; color: var(--muted); }
   @page { size: A4; margin: 0; }

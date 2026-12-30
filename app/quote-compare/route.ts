@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   const slot = (n: number, letter: string) => `
           <fieldset class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5" data-slot="${n}">
             <legend class="sr-only">Quote ${letter}</legend>
-            <p class="font-['Manrope'] text-lg font-medium tracking-tight text-[#1B3B30]">Quote ${letter}${n === 2 ? ' <span class="text-sm font-normal text-[#465245]">(optional)</span>' : ''}</p>
+            <p class="font-['Plus_Jakarta_Sans'] text-lg font-medium tracking-tight text-[#1B3B30]">Quote ${letter}${n === 2 ? ' <span class="text-sm font-normal text-[#465245]">(optional)</span>' : ''}</p>
             <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#929E73] bg-[#FAF9F6] px-4 py-3 text-sm text-[#263E34] transition hover:bg-[#F0F3E9]">
               <i data-lucide="file-up" class="h-4 w-4 text-[#244B3D]"></i>
               <span data-file-label>Add the PDF</span>

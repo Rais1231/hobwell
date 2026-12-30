@@ -22,7 +22,7 @@ function spotlightCard(u: Update) {
               <span class="rounded-full bg-[#C8A75A] px-3 py-1 text-xs font-medium text-[#0A1912]">New${d.date ? ` · ${escapeHtml(shortDate(d.date))}` : ''}</span>
               <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]">For ${escapeHtml(d.audience.toLowerCase())}</span>
             </div>
-            <h2 class="mt-5 font-['Manrope'] text-2xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] text-balance">${escapeHtml(d.title)}</h2>
+            <h2 class="mt-5 font-['Plus_Jakarta_Sans'] text-2xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] text-balance">${escapeHtml(d.title)}</h2>
             ${d.description ? `<p class="mt-3 text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(d.description)}</p>` : ''}
             <p class="mt-3 text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Why it helps:</span> ${escapeHtml(d.benefit)}</p>
             <div class="mt-auto pt-6"><a href="${escapeHtml(d.link)}" class="flex min-h-12 items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] font-medium text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">${escapeHtml(d.linkLabel)}${ARROW}</a></div>
@@ -35,7 +35,7 @@ function timelineItem(u: Update) {
               <li data-audience="${escapeHtml(d.audience)}" class="grid gap-3 border-t border-[#DDE2D5] py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8">
                 <div class="min-w-0">
                   <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]">For ${escapeHtml(d.audience.toLowerCase())}</p>
-                  <h3 class="mt-2 font-['Manrope'] text-xl font-medium tracking-[-0.01em] text-[#263E34]">${escapeHtml(d.title)}</h3>
+                  <h3 class="mt-2 font-['Plus_Jakarta_Sans'] text-xl font-medium tracking-[-0.01em] text-[#263E34]">${escapeHtml(d.title)}</h3>
                   ${d.description ? `<p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#263E34]">${escapeHtml(d.description)}</p>` : ''}
                   <p class="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Why it helps:</span> ${escapeHtml(d.benefit)}</p>
                 </div>
@@ -53,7 +53,7 @@ function timeline(updates: Update[]) {
   return [...groups.entries()]
     .map(([date, items]) => `
           <section data-day aria-labelledby="day-${escapeHtml(date || 'undated')}" class="grid gap-2 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10">
-            <h2 id="day-${escapeHtml(date || 'undated')}" class="pt-6 font-['Manrope'] text-lg font-medium text-[#263E34] lg:sticky lg:top-6 lg:self-start">${date ? escapeHtml(longDate(date)) : 'Also on Hobwell'}</h2>
+            <h2 id="day-${escapeHtml(date || 'undated')}" class="pt-6 font-['Plus_Jakarta_Sans'] text-lg font-medium text-[#263E34] lg:sticky lg:top-6 lg:self-start">${date ? escapeHtml(longDate(date)) : 'Also on Hobwell'}</h2>
             <ul class="flex flex-col">${items.map(timelineItem).join('')}
             </ul>
           </section>`)
@@ -76,14 +76,14 @@ export async function whatsNewPage(origin: string) {
       <div class="flex flex-col gap-12 py-10">
         <header class="max-w-3xl">
           <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#C8A75A]"></span>What’s new</p>
-          <h1 class="mt-4 font-['Manrope'] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-[#263E34] text-balance sm:text-5xl">New on Hobwell, and worth knowing about.</h1>
+          <h1 class="mt-4 font-['Plus_Jakarta_Sans'] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-[#263E34] text-balance sm:text-5xl">New on Hobwell, and worth knowing about.</h1>
           <p class="mt-4 max-w-2xl text-[17px] leading-relaxed text-[#465245] text-pretty">The newest checks and tools for the job ahead. Each one says what it does, why it helps, and where to find it. All free.</p>
         </header>
         ${pinned.length ? `<section aria-label="Featured" class="grid gap-5 ${SPOTLIGHT_COLS[pinned.length]}">${pinned.map(spotlightCard).join('')}
         </section>` : ''}
         ${rest.length ? `<div class="flex flex-col gap-6">
           <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#DDE2D5] pb-5">
-            <h2 class="font-['Manrope'] text-3xl font-medium tracking-[-0.02em] text-[#263E34]">Everything, newest first</h2>
+            <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-medium tracking-[-0.02em] text-[#263E34]">Everything, newest first</h2>
             ${filters}
           </div>
           <div class="flex flex-col gap-4">${timeline(rest)}

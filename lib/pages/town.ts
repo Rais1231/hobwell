@@ -181,7 +181,7 @@ function stepsSection() {
   ]
   return `
         <section aria-labelledby="steps-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
-          <h2 id="steps-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">How it works</h2>
+          <h2 id="steps-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">How it works</h2>
           <ol class="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">
             ${steps.map(([title, text], i) => `<li class="border-t border-[#DDE2D5] pt-4"><span class="text-sm tabular-nums text-[#929E73]">${i + 1}</span><h3 class="mt-2 text-sm text-[#263E34]">${title}</h3><p class="mt-1.5 text-[15px] leading-relaxed text-[#465245]">${text}</p></li>`).join('')}
           </ol>
@@ -208,7 +208,7 @@ function tradeJoinBox(placeName: string | null, trade: TownTrade | null) {
   return `
         <section class="mb-10 mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#F0F3E9] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
           <div>
-            <h2 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Are you ${escapeHtml(withArticle(who))}${placeName ? ` in ${escapeHtml(placeName)}` : ''}?</h2>
+            <h2 class="font-['Plus_Jakarta_Sans'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Are you ${escapeHtml(withArticle(who))}${placeName ? ` in ${escapeHtml(placeName)}` : ''}?</h2>
             <p class="mt-1 text-sm text-[#465245]">No sign-up fee, no monthly fee. You only pay a fixed fee when a customer chooses your quote, refunded if they never reply.</p>
           </div>
           <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
@@ -264,12 +264,12 @@ export async function nationalServicePage(s: NationalService, origin: string) {
       <section class="grid gap-10 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
           <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>Across the UK · for small businesses and sole traders</p>
-          <h1 class="mt-6 max-w-2xl font-['Manrope'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">${escapeHtml(s.heading)}</h1>
+          <h1 class="mt-6 max-w-2xl font-['Plus_Jakarta_Sans'] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-balance text-[#263E34] sm:text-5xl lg:text-[3.4rem]">${escapeHtml(s.heading)}</h1>
           <p class="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[#465245]">${escapeHtml(s.intro)} Describe what you need and Hobwell sends it to up to three checked ${escapeHtml(plural)} who cover your postcode. Compare blind quotes on price, checks and track record. No per-lead fees, for you or them.</p>
           ${briefForm({ postcode: 'SW1A', area: '' }, brief)}
         </div>
         <aside aria-labelledby="checks-title" class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-8">
-          <h2 id="checks-title" class="font-['Manrope'] text-lg font-medium tracking-[-0.01em] text-[#263E34]">What we check first</h2>
+          <h2 id="checks-title" class="font-['Plus_Jakarta_Sans'] text-lg font-medium tracking-[-0.01em] text-[#263E34]">What we check first</h2>
           <ul class="mt-2">${checkItems}</ul>
           <p class="mt-3 text-sm leading-relaxed text-[#465245]">Checked against the official source before any brief is sent.</p>
         </aside>
@@ -277,7 +277,7 @@ export async function nationalServicePage(s: NationalService, origin: string) {
 
       <section aria-labelledby="prices-title" class="mt-6 grid gap-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <h2 id="prices-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Typical prices in 2026</h2>
+          <h2 id="prices-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Typical prices in 2026</h2>
           <p class="mt-3 max-w-md text-[15px] leading-relaxed text-[#465245]">${escapeHtml(s.pricesNote)}</p>
         </div>
         <table class="w-full text-left text-[15px]">
@@ -289,19 +289,19 @@ export async function nationalServicePage(s: NationalService, origin: string) {
       </section>
 
       <section aria-labelledby="listed-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
-        <h2 id="listed-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(s.plural)} with a public Hobwell record</h2>
+        <h2 id="listed-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">${escapeHtml(s.plural)} with a public Hobwell record</h2>
         ${listing}
       </section>
       ${stepsSection()}
 
       <section aria-labelledby="faq-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
-        <h2 id="faq-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Questions</h2>
+        <h2 id="faq-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Questions</h2>
         <div class="mt-4 max-w-3xl border-b border-[#DDE2D5]">${faqHtml}</div>
       </section>
 
       <section class="mb-10 mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#F0F3E9] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
         <div>
-          <h2 class="font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Are you ${escapeHtml(withArticle(s.singular))}?</h2>
+          <h2 class="font-['Plus_Jakarta_Sans'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">Are you ${escapeHtml(withArticle(s.singular))}?</h2>
           <p class="mt-1 text-sm text-[#465245]">No sign-up fee, no monthly fee, no per-lead fees. You only pay a fixed fee when a client chooses your quote, refunded if they never reply.</p>
         </div>
         <a href="/business" class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#244B3D] px-4 py-2.5 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Join Hobwell free${icon('arrow-right', 16)}</a>
@@ -348,7 +348,7 @@ function doorstepBox(town: Town, warnings: Warning[]) {
   }
   return `
       <section aria-labelledby="doorstep-title" class="mb-10 mt-6 rounded-[22px] bg-[#FAF0DF] p-6 text-[#5C4A2E] sm:p-8">
-        <h2 id="doorstep-title" class="flex items-center gap-3 font-['Manrope'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">${icon('alert-triangle', 20)}Doorstep warnings near ${escapeHtml(town.name)}</h2>
+        <h2 id="doorstep-title" class="flex items-center gap-3 font-['Plus_Jakarta_Sans'] text-xl font-medium tracking-[-0.02em] text-[#263E34]">${icon('alert-triangle', 20)}Doorstep warnings near ${escapeHtml(town.name)}</h2>
         <ul class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed">${warnings.slice(0, 3).map(w => `<li>${escapeHtml(w.text)}</li>`).join('')}</ul>
         <p class="mt-3 text-[15px] leading-relaxed">Don’t agree to anything on the day, and never pay cash upfront. <a href="/check" class="underline underline-offset-4">Check a business</a> or <a href="${link}" class="underline underline-offset-4">report a caller</a>.</p>
       </section>`
@@ -366,7 +366,7 @@ function planningBox(town: Town, s: PlanningSummary | null) {
       <section aria-labelledby="planning-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
           <div class="flex flex-col gap-4">
-            <h2 id="planning-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Planning approved in ${escapeHtml(town.name)}</h2>
+            <h2 id="planning-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Planning approved in ${escapeHtml(town.name)}</h2>
             <p class="max-w-2xl text-[15px] leading-relaxed text-[#465245] text-pretty">${s.total} home projects in ${escapeHtml(town.name)}’s postcode districts got planning permission in the last 90 days, most in ${busiest}. From the council’s planning register.</p>
             <p class="max-w-2xl text-[15px] leading-relaxed text-[#263E34] text-pretty">Got yours approved? Before you hire: get at least three written, itemised quotes for the approved plans, <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">check each company</a>, agree stage payments rather than a large deposit, and make sure building regulations sign-off is included.</p>
             <a href="/brief?service=${encodeURIComponent('Building & extensions')}&amp;utm_source=town-planning" class="inline-flex w-fit items-center gap-2 rounded-full bg-[#244B3D] px-5 py-3 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30]">Get quotes for your project</a>
@@ -395,7 +395,7 @@ function localRegisterSection(town: Town) {
         <div class="grid gap-8 lg:grid-cols-[0.8fr_1.7fr] lg:gap-16">
           <div>
             <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Real local records</p>
-            <h2 id="local-register-title" class="font-['Manrope'] text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Look up any trade company around ${name} before you pay them.</h2>
+            <h2 id="local-register-title" class="font-['Plus_Jakarta_Sans'] text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Look up any trade company around ${name} before you pay them.</h2>
             <p aria-live="polite" class="mt-4 text-pretty text-[15px] leading-relaxed text-[#465245]"><span data-register-total>Hundreds of</span> limited companies in the trades homeowners hire are registered here and have traded for two years or more. Six are shown, picked at random each day. Each page shows the company’s Companies House status, filing record and any warning signs.</p>
             <ul data-register-trades class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"></ul>
           </div>
@@ -433,7 +433,7 @@ function localRegisterSection(town: Town) {
                   link.href = '/check/' + encodeURIComponent(c.number);
                   const who = el('span', 'flex min-w-0 flex-col gap-0.5');
                   who.append(
-                    el('span', 'truncate font-[Manrope] text-[17px] font-medium tracking-[-0.01em] text-[#263E34] group-hover:text-[#244B3D]', c.name),
+                    el('span', 'truncate font-[Plus_Jakarta_Sans] text-[17px] font-medium tracking-[-0.01em] text-[#263E34] group-hover:text-[#244B3D]', c.name),
                     el('span', 'text-sm text-[#465245]', [c.trade, c.since ? 'Since ' + c.since : null, 'No. ' + c.number].filter(Boolean).join(' · ')),
                   );
                   link.append(
@@ -501,7 +501,7 @@ export async function townHubPage(town: Town, origin: string) {
       </section>
 
       <section aria-labelledby="trades-title" class="py-10">
-        <h2 id="trades-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Find a professional by trade</h2>
+        <h2 id="trades-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Find a professional by trade</h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</ul>
       </section>
       ${localRegisterSection(town)}
@@ -604,7 +604,7 @@ function localPicture(location: Location, trade: TownTrade, listed: number, acti
   return `
         <div class="${ui.card} p-6 sm:p-8">
           ${cardHead(`${trade.plural} on Hobwell`, location.name)}
-          <dl class="mt-6 grid gap-6 sm:grid-cols-3">${stats.map(([n, label]) => `<div><dt class="sr-only">${escapeHtml(label)}</dt><dd><span class="block font-['Manrope'] text-4xl font-medium tracking-[-0.03em] text-[#263E34]">${n}</span><span class="mt-1 block text-sm text-[#465245]">${escapeHtml(label)}</span></dd></div>`).join('')}</dl>
+          <dl class="mt-6 grid gap-6 sm:grid-cols-3">${stats.map(([n, label]) => `<div><dt class="sr-only">${escapeHtml(label)}</dt><dd><span class="block font-['Plus_Jakarta_Sans'] text-4xl font-medium tracking-[-0.03em] text-[#263E34]">${n}</span><span class="mt-1 block text-sm text-[#465245]">${escapeHtml(label)}</span></dd></div>`).join('')}</dl>
           ${districts ? `<h3 class="mt-8 ${ui.mono}">Where jobs were posted</h3><ul class="mt-2 max-w-md">${districts}</ul>` : ''}
           <p class="mt-5 text-[13px] text-[#465245]">Counted from real Hobwell briefs and quotes. We never show what customers wrote or where they live.</p>
         </div>`
@@ -762,7 +762,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
   // The page follows the homepage's rhythm rather than one repeated shape: a values strip under the hero, then
   // sections that alternate between "heading on top, content full width" and "heading beside content", one amber
   // band for urgent help, and a deep green band to close.
-  const H2 = "font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]"
+  const H2 = "font-['Plus_Jakarta_Sans'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]"
   const split = 'grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16'
   const topPrice = Math.max(...prices.map(p => p.high)) * 1.08
   const e = EMERGENCY[trade.slug]
@@ -798,7 +798,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
             <table class="mt-3 w-full text-left text-[15px]">
               <caption class="sr-only">Typical UK prices for ${escapeHtml(tradeName)}</caption>
               <thead class="sr-only"><tr><th scope="col">Job</th><th scope="col">Typical UK price</th></tr></thead>
-              <tbody>${prices.map(p => `<tr class="border-t border-[#EEF0E9] first:border-t-0"><td class="py-3.5 pr-4"><a href="/cost/${jobSlug(p.job)}" class="text-[#263E34] decoration-[#929E73] underline-offset-4 hover:underline">${escapeHtml(p.job)}</a></td><td class="hidden w-36 py-3.5 pr-6 sm:table-cell" aria-hidden="true"><span class="relative block h-1.5 rounded-full bg-[#EEF0E9]"><span class="absolute inset-y-0 rounded-full bg-[#929E73]" style="left:${((p.low / topPrice) * 100).toFixed(1)}%;width:${(((p.high - p.low) / topPrice) * 100).toFixed(1)}%"></span></span></td><td class="whitespace-nowrap py-3.5 text-right font-['Manrope'] font-medium text-[#263E34]">£${p.low}–£${p.high}</td></tr>`).join('')}</tbody>
+              <tbody>${prices.map(p => `<tr class="border-t border-[#EEF0E9] first:border-t-0"><td class="py-3.5 pr-4"><a href="/cost/${jobSlug(p.job)}" class="text-[#263E34] decoration-[#929E73] underline-offset-4 hover:underline">${escapeHtml(p.job)}</a></td><td class="hidden w-36 py-3.5 pr-6 sm:table-cell" aria-hidden="true"><span class="relative block h-1.5 rounded-full bg-[#EEF0E9]"><span class="absolute inset-y-0 rounded-full bg-[#929E73]" style="left:${((p.low / topPrice) * 100).toFixed(1)}%;width:${(((p.high - p.low) / topPrice) * 100).toFixed(1)}%"></span></span></td><td class="whitespace-nowrap py-3.5 text-right font-['Plus_Jakarta_Sans'] font-medium text-[#263E34]">£${p.low}–£${p.high}</td></tr>`).join('')}</tbody>
             </table>
           </div>
           <div class="min-w-0 border-t border-[#EEF0E9] pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
@@ -812,7 +812,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       <section aria-labelledby="quote-check-title" class="pt-8">
         <div class="grid gap-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
           <div>
-            <h2 id="quote-check-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
+            <h2 id="quote-check-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
             <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#465245]">See if the price is fair against typical UK prices, and check the company on Companies House. Free, in a few seconds.</p>
           </div>
           <form action="/quote-check#result" method="get" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto] sm:items-end">
@@ -849,7 +849,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
         <div class="grid gap-8 rounded-[28px] bg-[#FAF0DF] p-6 text-[#3F3220] sm:p-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
           <div>
             <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5C4A2E]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#C9883A]"></span>If it can’t wait</p>
-            <h2 id="urgent-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#3F3220] sm:text-[2.5rem]">Need ${escapeHtml(withArticle(trade.singular))} urgently?</h2>
+            <h2 id="urgent-title" class="font-['Plus_Jakarta_Sans'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#3F3220] sm:text-[2.5rem]">Need ${escapeHtml(withArticle(trade.singular))} urgently?</h2>
             <p class="mt-4 max-w-md text-[15px] leading-relaxed text-[#5C4A2E]">${escapeHtml(e.when)}</p>
             <p class="mt-4 max-w-md text-[15px] leading-relaxed text-[#5C4A2E]">Out-of-hours visits cost more. Before anyone comes, ask for the call-out fee, the hourly rate and any minimum charge, and check their ID and insurance.</p>
           </div>
@@ -927,7 +927,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
           <div class="flex items-start gap-4">
             ${icon('shield-check', 24, 'mt-1 text-[#C9D2B8]')}
             <div>
-              <h2 id="join-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#FFFFFF] sm:text-[1.75rem]">Are you ${escapeHtml(withArticle(trade.singular))} in ${escapeHtml(location.name)}?</h2>
+              <h2 id="join-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#FFFFFF] sm:text-[1.75rem]">Are you ${escapeHtml(withArticle(trade.singular))} in ${escapeHtml(location.name)}?</h2>
               <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#D5DDC6]">No sign-up fee, no monthly fee. You only pay a fixed fee when a customer chooses your quote, refunded if they never reply.</p>
             </div>
           </div>
@@ -943,7 +943,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
       <section class="grid gap-12 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-20 lg:pb-16 lg:pt-8">
         <div>
           <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#929E73]"></span>${escapeHtml(eyebrow)}</p>
-          <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">${escapeHtml(trade.plural)} in ${escapeHtml(location.name)}</h1>
+          <h1 class="mt-6 max-w-xl font-['Plus_Jakarta_Sans'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-balance text-[#263E34] sm:text-6xl lg:text-[4rem]">${escapeHtml(trade.plural)} in ${escapeHtml(location.name)}</h1>
           <p class="mt-6 max-w-xl ${ui.lead}">${escapeHtml(trade.intro)} Describe the job and Hobwell sends it to up to three checked ${escapeHtml(tradeName)} who cover your postcode.</p>
           ${briefForm(locationPlace(location), tradeBrief(trade))}
         </div>
@@ -963,7 +963,7 @@ export async function tradeLocationPage(location: Location, trade: TownTrade, or
             ${cardHead('What we check first', 'Before any brief')}
             <div class="mt-4 flex items-start justify-between gap-4">
               <div class="min-w-0">
-                <h2 id="checks-title" class="font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Every ${escapeHtml(trade.singular)}</h2>
+                <h2 id="checks-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Every ${escapeHtml(trade.singular)}</h2>
                 <p class="mt-1 text-sm text-[#465245]">Checked against the official source</p>
               </div>
               <div class="shrink-0 rounded-xl bg-[#F0F3E9] px-4 py-2.5 text-center"><span class="block text-[15px] text-[#244B3D]">Free</span><span class="mt-0.5 block text-xs text-[#465245]">to post</span></div>
@@ -1044,7 +1044,7 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
           captionRight: `${LOCATIONS.length} areas`,
           card: `<article class="rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:px-7 sm:py-6">
             ${cardHead('What we check first', 'Before any brief')}
-            <h2 class="mt-4 font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Every ${escapeHtml(trade.singular)}</h2>
+            <h2 class="mt-4 font-['Plus_Jakarta_Sans'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Every ${escapeHtml(trade.singular)}</h2>
             <ul class="mt-3">${[CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])].map(l => `<li class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0"><span class="text-[15px] leading-snug text-[#263E34]">${escapeHtml(l)}</span>${icon('check', 18, 'text-[#6F7C53]')}</li>`).join('')}</ul>
           </article>`,
         })}
@@ -1052,12 +1052,12 @@ export async function tradeIndexPage(trade: TownTrade, origin: string) {
 
       <section aria-labelledby="regions-title" class="pt-16 lg:pt-20">
         ${label('Where we work', 'mb-4')}
-        <h2 id="regions-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Find ${escapeHtml(trade.plural.toLowerCase())} by county and town.</h2>
+        <h2 id="regions-title" class="font-['Plus_Jakarta_Sans'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Find ${escapeHtml(trade.plural.toLowerCase())} by county and town.</h2>
         <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">${countyBlocks}</ul>
       </section>
 
       <section aria-labelledby="cities-title" class="mt-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] p-6 sm:p-9">
-        <h2 id="cities-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Major cities</h2>
+        <h2 id="cities-title" class="font-['Plus_Jakarta_Sans'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Major cities</h2>
         <ul class="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">${cityItems}</ul>
       </section>
       ${stepsSection()}

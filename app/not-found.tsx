@@ -13,7 +13,7 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FAF9F6] px-5 py-16 font-[family-name:var(--font-dm-sans)] text-[#263E34]">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FAF9F6] px-5 py-16 font-[family-name:var(--font-jakarta)] text-[#263E34]">
       <a href="/" aria-label="Hobwell home" className="mb-10 inline-flex items-center gap-3 leading-none text-[#1E4A3E]">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false" className="shrink-0">
           <rect width="64" height="64" rx="14" fill="#1E4A3E" />
@@ -21,7 +21,7 @@ export default function NotFound() {
           <circle cx="51" cy="46.6" r="4.8" fill="#C8A75A" />
         </svg>
         <span className="flex flex-col gap-1.5">
-          <span className="font-[family-name:var(--font-manrope)] text-3xl font-extrabold tracking-[-0.045em]">hobwell</span>
+          <span className="font-[family-name:var(--font-jakarta)] text-3xl font-extrabold tracking-[-0.045em]">hobwell</span>
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#465245]">Checked before you pay</span>
         </span>
       </a>
@@ -34,7 +34,7 @@ export default function NotFound() {
         </div>
 
         <div className="relative pr-28 pt-5">
-          <h1 className="text-balance font-[family-name:var(--font-manrope)] text-3xl font-medium leading-tight tracking-tight">
+          <h1 className="text-balance font-[family-name:var(--font-jakarta)] text-3xl font-medium leading-tight tracking-tight">
             We couldn&apos;t find that page.
           </h1>
           <p className="mt-3 text-pretty text-base leading-relaxed text-[#5F665B]">
