@@ -455,6 +455,6 @@ body > [data-site-banner] > a:hover { background: #B8964A; }
 body > [data-site-banner] > a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 header.z-30 nav > a:not([class*="rounded-full"]), header.z-30 nav > div > button:first-child { color: #263E34; font-weight: 500; }
 
-/* Brushed brass: gold surfaces get a soft light-to-dark sheen, like polished watch markers catching the light. */
-.bg-\[\#C8A75A\], .aria-pressed\:bg-\[\#C8A75A\][aria-pressed="true"] { background-image: linear-gradient(180deg, #E8D29A 0%, #C8A75A 55%, #B8964A 100%); }
-.hover\:bg-\[\#B8964A\]:hover { background-image: linear-gradient(180deg, #DCC383 0%, #B8964A 55%, #A88540 100%); }
+/* Polished gold, after the Seiko Alpinist's hands and markers: a bright highlight, a deep shadow and a crisp edge. */
+.bg-\[\#C8A75A\], .aria-pressed\:bg-\[\#C8A75A\][aria-pressed="true"] { background-image: linear-gradient(180deg, #FBEFC6 0%, #E9CC7E 30%, #CFA549 62%, #A97F2F 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(80, 50, 10, 0.35); }
+.hover\:bg-\[\#B8964A\]:hover { background-image: linear-gradient(180deg, #F3E2AE 0%, #DDBD6C 30%, #C1963E 62%, #9A7229 100%); }

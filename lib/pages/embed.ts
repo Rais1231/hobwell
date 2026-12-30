@@ -29,7 +29,7 @@ export function embedQuoteCheck(origin: string, jobs: QuoteJob[], result: QuoteC
 <meta name="robots" content="noindex, follow">
 <title>Is this quote fair? Free UK price check by Hobwell</title>
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
-<link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=7e572d53">
+<link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=5b9c76da">
 <base target="_blank">
 </head>
 <body class="m-0 bg-[#FFFFFF] font-['DM_Sans'] text-[#263E34] antialiased">
