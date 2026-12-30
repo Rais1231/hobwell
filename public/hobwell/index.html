@@ -31,7 +31,7 @@
     <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
     
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=b90e639c">
+    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=2ed0a8c3">
     <link rel="stylesheet" href="/hobwell/site-nav.css?v=3545d962">
     <style>
       .hb-docket {
@@ -92,7 +92,8 @@
       }
       /* Check a builder, page 1: a dark green opening band. Text and fields turn light, the four tiles become a slim
          trust row under a divider, and on laptops the photo fills the column with the sample card over its foot. */
-      [data-hero-band][data-mode="check"] { background: #15302A; }
+      [data-hero-band][data-mode="check"] { background: #0E2E20; }
+      @media (min-width: 1024px) { [data-mode="check"] #path-check { margin-block: auto; } }
       [data-mode="check"] [role="tablist"] { background: #1F4335; border-color: #3E6354; }
       [data-mode="check"] .hb-path:not([aria-selected="true"]) { color: #DDE2D5; }
       [data-mode="check"] .hb-path:not([aria-selected="true"]) span + span { color: #C9D2B8; }
@@ -296,15 +297,8 @@
             <div class="mt-4 flex flex-wrap items-center gap-2 lg:order-last">
               <a href="/check/01840419" class="inline-flex items-center gap-1.5 rounded-md border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 px-3 py-1.5 text-sm text-[#FFFFFF] transition hover:border-[#FFFFFF]/40 hover:bg-[#FFFFFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">Try an example check<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0 opacity-70"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
               <a href="/quote-check" class="inline-flex items-center gap-1.5 rounded-md border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 px-3 py-1.5 text-sm text-[#FFFFFF] transition hover:border-[#FFFFFF]/40 hover:bg-[#FFFFFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">Check a quote price<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0 opacity-70"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-              <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill class="inline-flex items-center gap-1.5 rounded-md border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 px-3 py-1.5 text-sm text-[#FFFFFF] transition hover:border-[#FFFFFF]/40 hover:bg-[#FFFFFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">Forward a quote on WhatsApp<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0 opacity-70"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
-              <a href="/check#sole-traders" class="inline-flex items-center gap-1.5 rounded-md border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 px-3 py-1.5 text-sm text-[#FFFFFF] transition hover:border-[#FFFFFF]/40 hover:bg-[#FFFFFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">Sole trader? What to ask<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0 opacity-70"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
+              <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill class="inline-flex items-center gap-1.5 rounded-md border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 px-3 py-1.5 text-sm text-[#FFFFFF] transition hover:border-[#FFFFFF]/40 hover:bg-[#FFFFFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8]">WhatsApp a quote<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0 opacity-70"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16m-6 6 6-6-6-6"/></svg></a>
             </div>
-            
-            <ul class="mt-5 flex max-w-xl flex-col gap-3">
-              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">From the official record.</span> Status, accounts, insolvency and directors’ past companies.</p></li>
-              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">Price check included.</span> Compare a quote with typical UK prices.</p></li>
-              <li class="flex gap-3"><iconify-icon icon="solar:check-circle-bold" width="20" aria-hidden="true" class="mt-0.5 shrink-0 text-[#244B3D]"></iconify-icon><p class="text-[15px] leading-relaxed text-[#465245]"><span class="font-medium text-[#263E34]">ID and insurance.</span> Shown for every trade Hobwell has checked.</p></li>
-            </ul>
             <ul class="mt-5 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" aria-label="The company check at a glance">
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">£0</span><span class="mt-0.5 text-xs text-[#465245]">To check</span></li>
               <li class="flex flex-col items-center rounded-2xl bg-[#FFFFFF] px-2 py-3 text-center ring-1 ring-[#DDE2D5]"><span class="font-['Manrope'] text-2xl font-bold tabular-nums tracking-[-0.03em] text-[#263E34]">4</span><span class="mt-0.5 text-xs text-[#465245]">Official checks</span></li>
@@ -499,7 +493,7 @@
             </figure>
           </div>
 
-          <div class="mt-10 overflow-hidden rounded-[28px] bg-[#15302A] bg-[linear-gradient(180deg,#183428_0%,#132C22_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-inset ring-[#FFFFFF]/10 lg:mt-0 text-[#FFFFFF] lg:-mx-8">
+          <div class="mt-10 overflow-hidden rounded-[28px] bg-[#0E2E20] bg-[linear-gradient(180deg,#113424_0%,#0C291C_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-inset ring-[#FFFFFF]/10 lg:mt-0 text-[#FFFFFF] lg:-mx-8">
             <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
               <form id="home-quote-form" action="/tools/quote-analyser" method="get" class="flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
