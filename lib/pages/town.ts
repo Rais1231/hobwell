@@ -403,7 +403,7 @@ function localRegisterSection(town: Town) {
             <form action="/check" method="get" role="search" aria-label="Check a company" class="mb-6 flex flex-col gap-3 rounded-[24px] bg-[#244B3D] p-4 sm:flex-row sm:items-center sm:p-5">
               <label for="register-check" class="sr-only">Company name or number</label>
               <input id="register-check" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="Their company name or number" class="h-12 w-full min-w-0 rounded-xl border border-transparent bg-[#FFFFFF] px-4 text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566] focus:border-[#244B3D] focus:ring-2 focus:ring-[#929E73]/40">
-              <button type="submit" class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-5 text-[15px] font-medium text-[#0A1912] transition hover:bg-[#C29B2B]">Check it now${icon('arrow-right', 16)}</button>
+              <button type="submit" class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C8A75A] px-5 text-[15px] font-medium text-[#0A1912] transition hover:bg-[#B8964A]">Check it now${icon('arrow-right', 16)}</button>
             </form>
             <p class="mb-3 text-sm text-[#465245]">Or pick one from the register:</p>
             <ul data-register-sample class="flex flex-col divide-y divide-[#EEF0E9] rounded-[28px] border border-[#DDE2D5] bg-[#FFFFFF] px-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:px-7"></ul>

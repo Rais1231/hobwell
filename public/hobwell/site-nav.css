@@ -449,8 +449,12 @@ html[data-page="home"] .hb-corner { display: none; }
 /* A confident top bar and menu: deeper green, white medium-weight message, amber dot, and the link as a bright
    amber button. Menu labels in the dark ink colour at medium weight instead of muted grey. */
 body > [data-site-banner] { background: #1B3B30; color: #FFFFFF; font-weight: 500; }
-body > [data-site-banner] > span:first-child { background: #D4AF37; width: 7px; height: 7px; }
-body > [data-site-banner] > a { border: 0; padding: 4px 12px; border-radius: 999px; background: #D4AF37; color: #1B3B30; font-weight: 600; transition: background-color 150ms ease; }
-body > [data-site-banner] > a:hover { background: #C29B2B; }
+body > [data-site-banner] > span:first-child { background: #C8A75A; width: 7px; height: 7px; }
+body > [data-site-banner] > a { border: 0; padding: 4px 12px; border-radius: 999px; background: #C8A75A; color: #1B3B30; font-weight: 600; transition: background-color 150ms ease; }
+body > [data-site-banner] > a:hover { background: #B8964A; }
 body > [data-site-banner] > a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 header.z-30 nav > a:not([class*="rounded-full"]), header.z-30 nav > div > button:first-child { color: #263E34; font-weight: 500; }
+
+/* Brushed brass: gold surfaces get a soft light-to-dark sheen, like polished watch markers catching the light. */
+.bg-\[\#C8A75A\], .aria-pressed\:bg-\[\#C8A75A\][aria-pressed="true"] { background-image: linear-gradient(180deg, #E8D29A 0%, #C8A75A 55%, #B8964A 100%); }
+.hover\:bg-\[\#B8964A\]:hover { background-image: linear-gradient(180deg, #DCC383 0%, #B8964A 55%, #A88540 100%); }

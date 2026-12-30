@@ -257,7 +257,7 @@ export function flyerHtml(qr: string, origin: string, founding: FoundingStatus |
   h1, h2, h3, .step b { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
   .brand { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; font-variation-settings: 'opsz' 14; font-weight: 650; letter-spacing: -0.035em; }
   .top { background: var(--green-deep); color: #EEF1DF; padding: 18px 30px 16px; display: flex; flex-direction: column; gap: 11px; }
-  .brand { font-size: 20px; color: #fff; } .brand span { color: #D4AF37; }
+  .brand { font-size: 20px; color: #fff; } .brand span { color: #C8A75A; }
   .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #C9D1B4; }
   h1 { font-size: 30px; line-height: 1.12; color: #fff; text-wrap: balance; }
   .lede { font-size: 15px; max-width: 46ch; color: #E2E7D6; }
