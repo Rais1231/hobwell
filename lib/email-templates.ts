@@ -12,7 +12,7 @@ const C = {
   muted: '#5C6B65',
   deep: '#1E4A3E',
   cap: '#2E6A56',
-  sage: '#E9A23B',
+  sage: '#D4AF37',
   paper: '#FFF9EE',
   surface: '#FBF1DE',
   line: '#EADFC6',

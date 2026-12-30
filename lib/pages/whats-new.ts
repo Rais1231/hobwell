@@ -19,7 +19,7 @@ function spotlightCard(u: Update) {
   return `
           <article class="flex flex-col rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-7">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-[#E9A23B] px-3 py-1 text-xs font-medium text-[#1B3B30]">New${d.date ? ` · ${escapeHtml(shortDate(d.date))}` : ''}</span>
+              <span class="rounded-full bg-[#D4AF37] px-3 py-1 text-xs font-medium text-[#0A1912]">New${d.date ? ` · ${escapeHtml(shortDate(d.date))}` : ''}</span>
               <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#465245]">For ${escapeHtml(d.audience.toLowerCase())}</span>
             </div>
             <h2 class="mt-5 font-['Manrope'] text-2xl font-medium leading-tight tracking-[-0.02em] text-[#263E34] text-balance">${escapeHtml(d.title)}</h2>
@@ -75,7 +75,7 @@ export async function whatsNewPage(origin: string) {
   const body = `
       <div class="flex flex-col gap-12 py-10">
         <header class="max-w-3xl">
-          <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#E9A23B]"></span>What’s new</p>
+          <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#465245]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#D4AF37]"></span>What’s new</p>
           <h1 class="mt-4 font-['Manrope'] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-[#263E34] text-balance sm:text-5xl">New on Hobwell, and worth knowing about.</h1>
           <p class="mt-4 max-w-2xl text-[17px] leading-relaxed text-[#465245] text-pretty">The newest checks and tools for the job ahead. Each one says what it does, why it helps, and where to find it. All free.</p>
         </header>
