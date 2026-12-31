@@ -89,10 +89,10 @@
     banner.setAttribute('aria-label', 'Cookie choice');
     // Accept and Reject look the same and sit side by side: refusing is as easy as agreeing (ICO, PECR).
     banner.innerHTML = `
-      <p>Can we use Meta’s advertising cookies? They show us which of our Facebook and Instagram ads bring people to Hobwell. Nothing is set unless you say yes. <a class="link" href="/privacy#cookies">Privacy and cookies</a></p>
+      <p>Allow Meta ad cookies? They show which of our Facebook and Instagram ads work. Nothing is set unless you say yes. <a class="link" href="/privacy#cookies">Cookie details</a></p>
       <div class="consent-actions">
-        <button type="button" class="btn btn-secondary" data-cookie-choice="yes">Accept</button>
-        <button type="button" class="btn btn-secondary" data-cookie-choice="no">Reject</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-cookie-choice="yes">Accept</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-cookie-choice="no">Reject</button>
       </div>`;
     banner.addEventListener('click', event => {
       const picked = event.target.closest('[data-cookie-choice]');

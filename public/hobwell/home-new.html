@@ -28,7 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-2">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-3">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -292,7 +292,7 @@
           <!-- The answer appears right under the search box, where the visitor is looking (Norman: feedback; Gestalt:
                proximity). Outside the search form because it contains its own "watch this company" form. -->
           <div id="q-top-answer" class="answer" hidden></div>
-          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you.</p>
+          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you. It works for the builder you’ve already found, listed with us or not.</p>
           <p class="small">Sole trader? They’re not on the company register, so <a class="link" href="/check">check their phone number, website or VAT number</a>.</p>
           <!-- Single focus (NN/g, Krug): no example card competing with the search. Real content on demand instead (Fogg). -->
           <p class="small">Not sure what you’ll see? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">Try it on Wickes Building Supplies</button></p>
@@ -468,6 +468,9 @@
     // /api/check/report). Anything unexpected falls back to opening the full check.
     // Success measures (docs/homepage-redesign/MEASURES.md): Vercel Analytics custom events, cookieless, no personal data.
     const track = (name, data) => { try { window.va && window.va('event', data ? { name, data } : { name }); } catch {} };
+    // Error monitoring (GOV.UK Service Manual, X-087): count script errors and failed checks, without personal data.
+    addEventListener('error', e => track('Page error', { where: String(e.filename || '').split('/').pop().slice(0, 40), line: e.lineno || 0 }));
+    addEventListener('unhandledrejection', () => track('Page error', { where: 'promise' }));
     const RESULT_WORD = { clear: 'Fine', ask: 'Ask first', serious: 'Serious' };
     const RESULT_ORDER = { serious: 0, ask: 1, clear: 2 };
     const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
@@ -582,7 +585,8 @@
         track('Check answered');
         if (doneNote) { doneNote.textContent = 'Done: ' + company; doneNote.closest('.step').classList.add('is-done'); }
         title.focus();
-      } catch {
+      } catch (err) {
+        track('Check failed', { reason: String(err && err.message || 'error').slice(0, 20) });
         location.href = full;
       }
     }

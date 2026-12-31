@@ -121,3 +121,20 @@ banner that doesn't block the main task; a slimmer one-line banner is an upgrade
 Still open: competitor review (X-005), screen-reader and Windows high-contrast tests (X-053, X-055), Safari and
 Windows (X-050), error monitoring (X-087), terms of use (X-081), documenting components (X-035), word list (X-029),
 tree test (X-023), and everything that needs real homeowners (TESTING.md).
+
+## Third pass: the remaining things the sources rate highly (31 December 2026)
+- **Competitor review (X-005):** `docs/homepage-redesign/COMPETITORS.md` (Checkatrade, MyBuilder, Rated People,
+  TrustMark, read 31 Dec). They only vouch for their own lists and lead with reviews and guarantees. What only Hobwell
+  offers is now said under the search: "It works for the builder you’ve already found, listed with us or not."
+- **Error monitoring (X-087):** script errors, failed promises and failed checks are counted as cookieless events
+  (`Page error`, `Check failed`) with no personal data.
+- **Cookie banner (NN/g: never block the main task):** slimmer and shorter; at 390x844 it now starts below the search
+  button (699px vs 665px). The link says "Cookie details" (P-037).
+- **Components and word list (X-035, X-029):** `docs/homepage-redesign/COMPONENTS.md`.
+- **Screen-reader names (X-053, part):** the accessibility tree reads correctly: one h1, labelled search combobox,
+  named regions per section, links that make sense alone. A real VoiceOver/NVDA pass is still in LAUNCH.md.
+- Checks at 360, 390 and 1440: rules, type and colour as before; no contrast fails, no overflow.
+
+Not done, and why: terms of use (X-081) are a legal document and should come from a solicitor or a reviewed template,
+not be written here; Safari, Windows high-contrast and NVDA need those devices (LAUNCH.md); tree test and the
+homeowner tests need real people (TESTING.md).
