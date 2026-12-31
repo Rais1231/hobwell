@@ -65,7 +65,7 @@ open the old company page and old results list. So these two come before merging
 2. "Check a builder" search results (?q= names and phones), plus the website, VAT and gas lookups.
 
 ### C. After launch: pages still on the old design, one chat each, in this order
-1. "For trades" (/business) with the paid support forms (Stripe) and the ?claim= page. Money.
+1. DONE 31 Dec: "For trades" (/business) live on the new design with the paid forms (PR #269, merge 3748d5c). /prices now lands on the fee section (id="fees", branch v0/trades-fees-anchor).
 2. Town and trade-in-town pages: the "only index once enough businesses" rule first.
 3. Privacy, once A-legal below is answered.
 4. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
