@@ -129,8 +129,7 @@
     .answer-card h2 { outline: none; }
     .dark .answer-card { color: var(--ink); }
     [hidden] { display: none !important; }
-    .hero-result { display: flex; flex-direction: column; }
-    @media (min-width: 1024px) { .hero-result { align-self: center; } }
+
     .answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
     .plain { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
     .dark .answer-status { color: var(--on-dark-muted); }
@@ -205,6 +204,7 @@
             <h1 id="hero-title" class="h1">The right builder.<br> The right price.<br> Sorted.</h1>
             <p class="lead">Check a builder against official UK records before you pay a penny. It’s free, there’s <span class="nowrap">no sign-up</span>, and the builder never knows it was you.</p>
           </div>
+          <div class="stack gap-2">
           <form class="stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder" novalidate data-search-form>
             <div class="field">
               <label for="q-top">Builder’s name, company number or phone number</label>
@@ -217,25 +217,15 @@
               </div>
               <p class="sr-only" role="status" data-suggest-status="q-top"></p>
             </div>
-            <p class="small">Sole trader? <a class="link" href="/check">Check their website or VAT number</a> instead.</p>
           </form>
-          <p class="small">Read from <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a> records. Company records are never more than a day old.</p>
-        </div>
-        <!-- A real result beside the search (NN/g: show real content). A live answer replaces it when a builder is picked. -->
-        <div class="span-4 hero-result">
+          <!-- The answer appears right under the search box, where the visitor is looking (Norman: feedback; Gestalt:
+               proximity). Outside the search form because it contains its own "watch this company" form. -->
           <div id="q-top-answer" class="answer" hidden></div>
-          <div class="answer-card" data-sample>
-            <p class="small">A real check, read on 30&nbsp;December 2026</p>
-            <div style="display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap"><p class="h3">Wickes Building Supplies Limited</p><span class="badge">In good standing</span></div>
-            <p>This company keeps up with its legal obligations.</p>
-            <dl class="rows">
-              <div><dt>Active on the register</dt><dd>Fine</dd></div>
-              <div><dt>Accounts filed on time</dt><dd>Fine</dd></div>
-              <div><dt>Directors not disqualified</dt><dd>Fine</dd></div>
-              <div><dt>Pays suppliers promptly</dt><dd>46 days on average</dd></div>
-            </dl>
-            <a class="link link-block" href="/check/01840419">Wickes’s full check</a>
+          <p class="small">Sole trader? <a class="link" href="/check">Check their website or VAT number</a> instead.</p>
+          <!-- Single focus (NN/g, Krug): no example card competing with the search. Real content on demand instead (Fogg). -->
+          <p class="small">Not sure what you get? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">See a real check: Wickes Building Supplies</button></p>
           </div>
+          <p class="small">Read from <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a> records. Company records are never more than a day old.</p>
         </div>
       </div>
     </section>
@@ -401,8 +391,6 @@
       const full = '/check/' + encodeURIComponent(item.number);
       if (!box) { location.href = full; return; }
       const name = titleCase(item.name);
-      const sample = box.parentElement.querySelector('[data-sample]');
-      if (sample) sample.hidden = true;
       box.hidden = false;
       box.replaceChildren(el('p', 'small answer-status', 'Checking ' + name + '…'));
       box.firstChild.setAttribute('role', 'status');
@@ -472,7 +460,7 @@
         how.href = '/rules#checks-title';
         const again = el('button', 'plain link link-block', 'Check another builder');
         again.type = 'button';
-        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); if (sample) sample.hidden = false; input.value = ''; input.focus(); });
+        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; input.focus(); });
         actions.append(link, how, again);
         card.append(actions);
         box.replaceChildren(card);
@@ -496,6 +484,14 @@
       top.scrollIntoView({ block: 'center' });
       top.focus({ preventScroll: true });
     });
+
+    // "See a real check": one tap runs a real check in place (Fogg: make the first step easy).
+    document.querySelectorAll('[data-try-number]').forEach(btn => btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.tryInput);
+      input.value = titleCase(btn.dataset.tryName);
+      input.closest('.field').classList.remove('has-error');
+      showAnswer(input, { number: btn.dataset.tryNumber, name: btn.dataset.tryName });
+    }));
 
     document.querySelectorAll('[data-suggest]').forEach(input => {
       const list = document.getElementById(input.getAttribute('aria-controls'));

@@ -19,7 +19,9 @@
   put('T-038', h[0][0] > h[1][0] && h[1][0] > h[2][0], 'H1 ' + h[0][0] + ', H2 ' + h[1][0] + ', H3 ' + h[2][0]);
   put('T-005', h.every(x => x[1] / x[0] <= 1.3), 'Heading line heights ' + h.map(x => (x[1] / x[0]).toFixed(2)).join(', '));
   put('T-021', h.every(x => parseFloat(x[2]) < 0), 'Heading letter spacing ' + h.map(x => x[2]).join(', '));
-  const dd = document.querySelector('.rows dd'); put('T-019', !!dd && getComputedStyle(dd).fontVariantNumeric.includes('tabular'), 'Result numbers ' + (dd ? getComputedStyle(dd).fontVariantNumeric : 'none'));
+  // Result rows may only exist after a check runs, so read the style rule rather than a rendered element.
+  const tabRule = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } }).find(r => r.selectorText && r.selectorText.includes('.rows dd') && /tabular-nums/.test(r.cssText));
+  put('T-019', !!tabRule, tabRule ? 'Result numbers use tabular figures (' + tabRule.selectorText + ')' : 'No tabular-nums rule for result rows');
   put('T-026', getComputedStyle(document.body).fontSynthesis === 'none' || getComputedStyle(document.body).fontSynthesisWeight === 'none', 'font-synthesis ' + getComputedStyle(document.body).fontSynthesis);
   put('T-041', getComputedStyle(document.documentElement).getPropertyValue('--step-body').includes('rem'), 'Body size token ' + getComputedStyle(document.documentElement).getPropertyValue('--step-body').trim());
   const files = [...new Set(performance.getEntriesByType('resource').filter(r => /\.woff2/.test(r.name)).map(r => r.name.split('/').pop().split('?')[0]))];
