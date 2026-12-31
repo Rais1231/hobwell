@@ -57,7 +57,29 @@ and focuses the field; example + "hp135ab" opens /brief with "HP13 5AB", trade P
   knowledge per town would make each one genuinely different.
 - All 7 sizes and the full 29-chapter pass: HANDOVER C2 batch 8, once live.
 
+## Before going live (stages.md: every chapter), 31 Dec, same chat
+Pages: /high-wycombe, /plumbers/high-wycombe (guide), /electricians/buckinghamshire (county), /plumbers (hub), plus
+/heating-engineers/marlow for links. All 7 sizes (360x640 to 2560x1462), runner scripts rules, type, colour, layout-audit.
+Fixed:
+- T-038: the small titles beside the job form were the first h2s, the same size as h3s. Now plain styled text in an
+  `<aside aria-label="Before you start">`. The join band heading is a full h2.
+- W-047: town headline cut from 9 to 6 words: "Builders and trades in <town>" (matches "builders <town>").
+- W-002: 2 sentences over 25 words split. W-026: "a sentence or two" reworded.
+- Tap targets (44px): job links in the price table and the county links on /<trade>.
+- Spacing: the numbered-list indent is now 24px, on the 8px scale (site-wide class, site.css v32).
+- G-023: descriptions were 158 to 171 characters; now 119 to 129 characters, about 150 or under.
+Result after fixes: no fails at any size on any page, apart from these. Recorded before as exceptions: I-036 (title
+starts with the page, not "Hobwell"), L-018 (body line height 1.5 by decision). W-022 and W-030: place and company
+names. W-026: "Two-storey extension" is the council planning term.
+Chapter 14: 276 internal links on 5 pages, none broken. Title, description, canonical, share image on every page;
+structured data parses (BreadcrumbList, Service, FAQPage).
+Chapter 10, production build of this branch, 390 wide: largest content shows in 40 to 190 ms, layout shift 0. First visit
+to a town after its cached list expires is about 1.5 s (Companies House); repeat visits under 0.1 s. Real phone: Open.
+Chapter 9 trust: every fact linked to its source; no invented numbers (all counts from the register or Hobwell data);
+"never live" wording kept. Open: real people (homeowner test), real phone and screen readers (HANDOVER A2).
+
 ## Ranked upgrades
 1. A real local photo per town (Y-038, chapter 13). High impact, needs Rais.
 2. Let the quote checker read ?job=&price= so "Check it’s fair" opens pre-filled. Medium impact, small.
 3. Per-town guide lines from Rais (who he'd call, local quirks), with his OK on each fact. Medium impact.
+4. Refresh each town's Companies House list in the background (daily job) so no visitor waits 1.5 s. Low impact, small.

@@ -69,6 +69,7 @@ open the old company page and old results list. So these two come before merging
 2. DONE 31 Dec (branch v0/town-pages, on top of v0/trades-fees-anchor): town pages, the 5 trade hubs and every
    trade-in-place page on the new design, index rule unchanged, guides rewritten from sources
    (runs/2026-12-31-town-pages.md). Note: the trade hubs (/plumbers etc.) are done too, so drop them from item 4.
+   Before-going-live check DONE (all chapters, 7 sizes, links, speed): PR #270 is ready for Rais to merge.
 3. Privacy, once A-legal below is answered.
 4. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
    the 6 tool pages.
