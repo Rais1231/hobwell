@@ -282,3 +282,20 @@ Visual (A): Pass 65, Weak 29, Fail 6. Hierarchy, structure, trust and offer (B):
    so there is no homeowner comparison page to link (site map: no new pages). Independent reviews: only once real.
 Checks: types pass; all 4 runner scripts at 7 sizes on the homepage: no fails. Example button tested (real Wickes
 check shown in place). No console errors. Page 4,499px to about 4,100px tall at 1440.
+
+## Group 8 applied 31 Dec 2026 (Rais: "Do the group 8 polish")
+- VW-013: muted text on navy is now tinted to the band's hue (#B8C5D8, 10.0:1, was neutral #B7C0CC at 9.5:1), and
+  emphasised words in a dark lead ("Reviews can be bought. Official records can't.") are full strength (RUI7).
+- VW-036: on phones the search is a field with its own edge plus a full-width button, not one tall empty white box;
+  error state (3px red edge) and focus ring moved to the field. On navy the blue button gets a light-blue edge so it
+  meets 3:1 against the band (WCAG 1.4.11: was 2.87:1 once it sat directly on navy).
+- VW-075: "56 common jobs" in bold. VW-076: each "Is it really free?" answer starts with a bold one-word answer.
+- Already fixed by groups 1 to 6: VW-048 (second navy band gone), VW-068 (side-by-side quote cards gone), VW-097
+  (paying tips headed), VW-047 (bands now navy, white, white, grey, white).
+- Reviewed, no change: VW-035 radii (16 outer, 8 inner on a 8px-padded box follows the nested-radius rule; pills are
+  for circles and badges); VW-015 borders (route line and footer rule only now); VW-085 footer (2 columns on phones,
+  all links 44px tall); VW-005 (the dark band uses 2 text colours; the page-wide 8 includes status colours).
+- Runner: colour.js C-012 now measures the field inside a search box that draws no edge of its own (phones), since the
+  field is then the visible control; before, the phone field wasn't measured at all.
+Checks: types pass; 4 runner scripts at 7 sizes: homepage and quote checker no fails. /check (W-061 placeholder,
+L-075) and the company page (W-048, W-019, a tap target) items were there before today: for the C2 pass.

@@ -418,3 +418,19 @@ article p { max-width: 30em; }
 .preview-tag { font-size: var(--step-small); font-weight: var(--weight-strong); color: var(--text-muted); text-transform: none; }
 .preview .trust-list { display: flex; flex-direction: column; }
 .proof-count { font-weight: var(--weight-strong); }
+/* Weak points group 8 (chapter 30). VW-013: the emphasised words in a dark lead are full strength, not muted grey. */
+.dark .lead strong { color: var(--text-on-dark); }
+/* VW-036: on phones the search is a field plus a button, not one tall empty box. */
+@media (max-width: 559px) {
+  .search { border: 0; padding: 0; background: none; border-radius: 12px; }
+  /* On navy the blue button needs its own 3:1 edge (WCAG 1.4.11): light blue, 10.2:1. */
+  .dark .search .btn-main { border: 2px solid var(--blue-on-dark); }
+  .search:focus-within { outline: none; }
+  .search input { border: 2px solid var(--border-control); border-radius: 12px; background: var(--surface-raised); padding: 0 var(--s-2); }
+  .search input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .dark .search input { border-color: var(--border-control-on-dark); }
+  .dark .search input:focus-visible { outline-color: var(--focus-on-dark); }
+  .search .btn { border-radius: 12px; }
+  .has-error .search input { border-color: var(--error); border-width: 3px; }
+  .dark .has-error .search input { border-color: var(--error-on-dark); }
+}

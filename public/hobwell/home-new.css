@@ -89,7 +89,7 @@
   --neutral-dark: #121A26;          /* the dark band */
   --neutral-dark-raised: #1E2836;   /* hover on the dark band */
   --neutral-on-dark: #F4F6F9;       /* text on the dark band: 16.1:1 */
-  --neutral-on-dark-muted: #B7C0CC; /* secondary text on the dark band: 9.5:1 */
+  --neutral-on-dark-muted: #B8C5D8; /* secondary text on the dark band, tinted to its hue (RUI): 10.0:1 */
   --neutral-on-dark-edge: #7D8796;  /* edges on the dark band: 4.8:1 */
 
   /* Blue scale: interaction only. */
