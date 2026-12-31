@@ -127,6 +127,10 @@
     .dark .answer-card .small { color: var(--muted); }
     .dark .answer-card :focus-visible { outline-color: var(--ink); }
     .answer-card h2 { outline: none; }
+    .dark .answer-card { color: var(--ink); }
+    [hidden] { display: none !important; }
+    .hero-result { display: flex; flex-direction: column; }
+    @media (min-width: 1024px) { .hero-result { align-self: center; } }
     .answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
     .plain { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
     .dark .answer-status { color: var(--on-dark-muted); }
@@ -215,8 +219,23 @@
             </div>
             <p class="small">Sole trader? <a class="link" href="/check">Check their website or VAT number</a> instead.</p>
           </form>
-          <div id="q-top-answer" class="answer" hidden></div>
           <p class="small">Read from <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a> records. Company records are never more than a day old.</p>
+        </div>
+        <!-- A real result beside the search (NN/g: show real content). A live answer replaces it when a builder is picked. -->
+        <div class="span-4 hero-result">
+          <div id="q-top-answer" class="answer" hidden></div>
+          <div class="answer-card" data-sample>
+            <p class="small">A real check, read on 30&nbsp;December 2026</p>
+            <div style="display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap"><p class="h3">Wickes Building Supplies Limited</p><span class="badge">In good standing</span></div>
+            <p>This company keeps up with its legal obligations.</p>
+            <dl class="rows">
+              <div><dt>Active on the register</dt><dd>Fine</dd></div>
+              <div><dt>Accounts filed on time</dt><dd>Fine</dd></div>
+              <div><dt>Directors not disqualified</dt><dd>Fine</dd></div>
+              <div><dt>Pays suppliers promptly</dt><dd>46 days on average</dd></div>
+            </dl>
+            <a class="link link-block" href="/check/01840419">Wickes’s full check</a>
+          </div>
         </div>
       </div>
     </section>
@@ -233,24 +252,6 @@
           <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">Check the company</h3><p>On the official register: status, accounts and directors.</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
           <li class="step stack gap-1"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p>Checked by Hobwell when the builder has joined. Their company check shows it.</p></li>
         </ol>
-        <div class="span-4 stack gap-2">
-          <h3 class="h3">What a company check reads</h3>
-          <p>Companies House for status, accounts and directors. HMRC for the VAT number. Ofcom for the phone number. All you need is what the builder gave you.</p>
-        </div>
-        <div class="span-8 stack gap-3">
-          <div class="card stack gap-2" style="background:var(--surface)">
-            <p class="small">A real check, read on 30&nbsp;December 2026</p>
-            <div style="display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap"><p class="h3">Wickes Building Supplies Limited</p><span class="badge">In good standing</span></div>
-            <dl class="rows">
-              <div><dt>Active on the register</dt><dd>Fine</dd></div>
-              <div><dt>Accounts filed on time</dt><dd>Fine</dd></div>
-              <div><dt>Directors not disqualified</dt><dd>Fine</dd></div>
-              <div><dt>Pays suppliers promptly</dt><dd>46 days on average</dd></div>
-            </dl>
-            <p>This company keeps up with its legal obligations.</p>
-          </div>
-          <a class="link link-block" href="/check/01840419">Wickes’s full check</a>
-        </div>
       </div>
     </section>
 
@@ -400,6 +401,8 @@
       const full = '/check/' + encodeURIComponent(item.number);
       if (!box) { location.href = full; return; }
       const name = titleCase(item.name);
+      const sample = box.parentElement.querySelector('[data-sample]');
+      if (sample) sample.hidden = true;
       box.hidden = false;
       box.replaceChildren(el('p', 'small answer-status', 'Checking ' + name + '…'));
       box.firstChild.setAttribute('role', 'status');
@@ -469,7 +472,7 @@
         how.href = '/rules#checks-title';
         const again = el('button', 'plain link link-block', 'Check another builder');
         again.type = 'button';
-        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; input.focus(); });
+        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); if (sample) sample.hidden = false; input.value = ''; input.focus(); });
         actions.append(link, how, again);
         card.append(actions);
         box.replaceChildren(card);
