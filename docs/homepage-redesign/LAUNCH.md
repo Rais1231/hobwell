@@ -8,9 +8,14 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
       tasks on the launch branch at phone size (runs/2026-12-31-launch-walkthrough.md). Weaker evidence: no real people.
 - [x] Baseline numbers recorded (MEASURES.md): from the database. page views from Vercel Web Analytics (on); custom events need Pro, see MEASURES.md
 - [x] Full rulebook run at all 7 sizes (chapters 1 to 14): 23 pages pass, 31 Dec 2026 (runs/2026-12-31-full-sweep.md)
-- [ ] Manual checks. Done 31 Dec 2026: keyboard only (skip link first, 3px focus ring), 400% zoom (320px wide, no
-      sideways scroll). Still need a real device: VoiceOver on iPhone, NVDA or Narrator, Windows high-contrast mode,
-      Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
+- [ ] Manual checks. Done 31 Dec 2026 on the #268 preview: keyboard only (skip link first, 3px focus ring); 400% zoom
+      (320px, no sideways scroll); Firefox at 390 and 1440 (homepage, quote check, menu, no errors); iPhone 14 size
+      in Chrome; Windows high-contrast (forced colours: every button, box and link still visible); what a screen
+      reader is given (skip link, landmarks, one h1, search box named, status region for the answer); Lighthouse
+      accessibility 100. Search suggestions and the inline answer: checked in a normal browser (the preview's bot
+      protection blocks automated browsers, by design). Edge is Chrome inside, so covered.
+      Can't be done from here: real Safari/iPhone (WebKit won't run on this machine), VoiceOver and NVDA by ear,
+      Windows font rendering. A 2-minute look on Rais's iPhone covers the riskiest of these.
 - [x] Speed, 31 Dec 2026: Lighthouse 12 (what PageSpeed Insights runs: mid-range phone, slow 4G) on the #268 preview.
       / perf 100, LCP 1.3 s, CLS 0, TBT 40 ms. /check, quote checker, a guide: perf 100, LCP 1.2 s, CLS 0.
       Accessibility 100 on all four. Old live homepage for comparison: perf 96, LCP 2.7 s (over budget).
