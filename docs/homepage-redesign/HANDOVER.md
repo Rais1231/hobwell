@@ -11,8 +11,8 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 1. Purpose and content: done
 2. Wireframe (structure, layout, words): done
 3. Type: done (Atkinson Hyperlegible Next, chosen from the sources)
-4. Colour: NEXT
-5. Photos and one signature element (the hero's right side on big screens is kept empty for this; not another card)
+4. Colour: done (racing green #0E2E20 bands, champagne gold #E3D3A2 for the main button and "Sorted." only, green-tinted neutrals, status colours only in results; role tokens in home-new.css, none raw in the page; record runs/2026-12-31-colour.md)
+5. Photos and one signature element: NEXT (the hero's right side on big screens is kept empty for this; not another card)
 6. Final tests (all 916 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
 
 ## How every step is done
@@ -20,7 +20,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 - Apply the sources' strongest positive recommendations, not only their failure rules. Record applied / not applied with reasons in `docs/design-rulebook/runs/`.
 - Every run has two lenses: problems (fix them) and ranked upgrades (offer them).
 - Verify every claim in code or data before writing it. Never invent numbers.
-- Checks: `docs/design-rulebook/runner/` (`rules.js`, `type.js`, `layout-audit.js`, run in the browser with agent-browser).
+- Checks: `docs/design-rulebook/runner/` (`rules.js`, `type.js`, `colour.js`, `layout-audit.js`, run in the browser with agent-browser).
   While editing: 2 sizes (390x844, 1440x900). End of a step: 7 sizes (360x640, 375x667, 390x844, 844x390, 768x1024, 1440x900, 2560x1462).
 - Work lean on credits: short replies, screenshots only for decisions.
 
@@ -36,7 +36,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 - No usage numbers on the page yet (too few checks to be persuasive).
 
 ## Records of every run
-`docs/design-rulebook/runs/`: wireframe, wireframe-rerun, upgrades, missed-upgrades, type, writing-pass.
+`docs/design-rulebook/runs/`: wireframe, wireframe-rerun, upgrades, missed-upgrades, type, writing-pass, colour.
 
 ## Open items
 - Founder quote wording (Rais).

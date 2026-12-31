@@ -7,13 +7,14 @@
   <title>Hobwell: check a UK builder before you pay (draft)</title>
   <meta name="description" content="In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Free, no sign-up, and they never know it was you.">
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step3-6">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step4-1">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
   <style>
-    /* Steps 2 and 3: real words in greys (colour is step 4), set in the brand type from home-new.css. Checked against
-       docs/design-rulebook (stages: chapters 1, 2, 3, 5, 7, 8 at this step). */
-    :root { --ink: #1E1E1E; --muted: #575757; --line: #D4D4D4; --edge: #6E6E6E; --surface: #F2F2F2; --dark: #3A3A3A; --on-dark: #FFFFFF; --on-dark-muted: #D6D6D6; }
-    body { font-family: var(--font); color: var(--ink); background: #FFFFFF; font-size: var(--step-body); line-height: 1.5; font-weight: var(--weight-regular); font-synthesis: none; font-kerning: normal; -webkit-font-smoothing: antialiased; }
+    /* Steps 2 to 4: real words, the brand type and the colour roles from home-new.css. No raw colour values below:
+       components only use role tokens (Material, Carbon). Checked against docs/design-rulebook (chapters 1-3, 5-8). */
+    :root { color-scheme: light; }
+    body { font-family: var(--font); color: var(--text); background: var(--surface-page); font-size: var(--step-body); line-height: 1.5; font-weight: var(--weight-regular); font-synthesis: none; font-kerning: normal; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--selection); color: var(--text); }
     h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
     a { color: inherit; }
     button, input, textarea { font-family: inherit; }
@@ -21,11 +22,13 @@
     /* Body 18px at 150%: WCAG 1.4.8 and Matej Latin win over Butterick's 145% cap and the 4px rhythm (recorded conflict).
        Headings tighten as they grow (Refactoring UI, Latin): line height 1.25 to 1.06, letter spacing -1% to -2.5%. */
     .h1 { font-size: var(--step-h1); line-height: 1.06; font-weight: var(--weight-strong); letter-spacing: -0.025em; text-wrap: balance; }
-    .h2 { font-size: var(--step-h2); line-height: 1.15; font-weight: var(--weight-strong); letter-spacing: -0.015em; text-wrap: balance; }
-    .h3 { font-size: var(--step-h3); line-height: 1.25; font-weight: var(--weight-strong); letter-spacing: -0.01em; }
-    .lead { font-size: var(--step-lead); line-height: 1.45; color: var(--muted); }
-    .small { font-size: var(--step-small); line-height: 1.45; color: var(--muted); }
+    .h2 { font-size: var(--step-h2); line-height: 1.15; font-weight: var(--weight-strong); letter-spacing: -0.015em; text-wrap: balance; color: var(--text-strong); }
+    .h3 { font-size: var(--step-h3); line-height: 1.25; font-weight: var(--weight-strong); letter-spacing: -0.01em; color: var(--text-strong); }
+    .lead { font-size: var(--step-lead); line-height: 1.45; color: var(--text-muted); }
+    .small { font-size: var(--step-small); line-height: 1.45; color: var(--text-muted); }
     .label { font-size: var(--step-small); font-weight: var(--weight-strong); }
+    /* The one hero word in gold (his "Sorted."): the only gold that isn't an action. */
+    .accent { color: var(--accent-on-dark); }
     .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
     /* Measure: about 70 characters, measured in Atkinson (34em gave 76). Not ch: 1ch is the wide zero, so it overcounts. */
     main p, main dd, main li { max-width: 31em; text-wrap: pretty; }
@@ -39,100 +42,128 @@
     /* Phones: the search button must sit on the first screen, even on a 667px-tall phone. */
     @media (max-width: 767px) { .section--hero { padding-top: var(--s-6); } .section--hero .gap-4 { gap: var(--s-3); } }
 
-    .skip { position: absolute; left: var(--s-2); top: -100px; z-index: 100; display: inline-flex; align-items: center; min-height: 48px; background: #FFFFFF; color: var(--ink); padding: 0 var(--s-2); border-radius: 8px; font-weight: var(--weight-strong); }
+    .skip { position: absolute; left: var(--s-2); top: -100px; z-index: 100; display: inline-flex; align-items: center; min-height: 48px; background: var(--surface-raised); color: var(--text); padding: 0 var(--s-2); border-radius: 8px; font-weight: var(--weight-strong); }
     .skip:focus { top: var(--s-2); }
 
     /* Visible keyboard focus everywhere, 3:1 or better on light and dark (WCAG 2.4.7, 2.4.11). */
-    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-    .dark :focus-visible { outline-color: #FFFFFF; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .dark :focus-visible { outline-color: var(--focus-on-dark); }
 
     /* Header: 64px on phones, 72px from tablets up; the dividing line is a shadow so it adds no height. */
-    .header { position: relative; box-shadow: inset 0 -1px 0 var(--line); }
+    .header { position: relative; background: var(--surface-page); box-shadow: inset 0 -1px 0 var(--border-subtle); }
     .header .container { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
     @media (min-width: 768px) { .header .container { height: 72px; } }
-    .logo { font-size: var(--step-lead); font-weight: var(--weight-strong); letter-spacing: -0.02em; text-decoration: none; }
+    .logo { font-size: var(--step-lead); font-weight: var(--weight-strong); letter-spacing: -0.02em; text-decoration: none; color: var(--text-strong); }
     .header-actions { display: flex; align-items: center; gap: var(--s-1); }
     @media (max-width: 559px) { .header-actions .btn { display: none; } }
     /* Under 1024px the links move into a menu opened by a button, so navigation is never missing (NN/g, Material). */
-    .menu-btn { min-height: 48px; padding: 0 var(--s-2); border: 2px solid var(--ink); border-radius: 12px; background: transparent; font: inherit; font-size: var(--step-small); font-weight: var(--weight-strong); color: var(--ink); cursor: pointer; }
+    .menu-btn { min-height: 48px; padding: 0 var(--s-2); border: 2px solid var(--outline); border-radius: 12px; background: transparent; font: inherit; font-size: var(--step-small); font-weight: var(--weight-strong); color: var(--outline); cursor: pointer; }
+    .menu-btn:hover { background: var(--outline-hover-bg); }
     .nav { display: none; gap: var(--s-4); font-size: var(--step-small); }
-    .nav a { text-decoration: none; color: var(--muted); }
-    .nav.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; z-index: 50; background: #FFFFFF; padding: var(--s-1) var(--margin) var(--s-2); box-shadow: 0 12px 24px rgba(0,0,0,0.12), inset 0 -1px 0 var(--line); }
-    .nav.open a { color: var(--ink); font-size: var(--step-body); min-height: 48px; border-bottom: 1px solid var(--line); }
+    .nav a { text-decoration: none; color: var(--text-muted); }
+    .nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+    .nav.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; z-index: 50; background: var(--surface-raised); padding: var(--s-1) var(--margin) var(--s-2); box-shadow: 0 12px 24px var(--shadow), inset 0 -1px 0 var(--border-subtle); }
+    .nav.open a { color: var(--text); font-size: var(--step-body); min-height: 48px; border-bottom: 1px solid var(--border-subtle); }
     .nav .nav-check { display: none; }
     @media (max-width: 559px) { .nav.open .nav-check { display: inline-flex; font-weight: var(--weight-strong); } }
-    @media (min-width: 1024px) { .nav, .nav.open { display: flex; flex-direction: row; gap: var(--s-4); position: static; padding: 0; box-shadow: none; background: none; } .nav.open a { color: var(--muted); font-size: var(--step-small); border: 0; } .menu-btn { display: none; } }
+    @media (min-width: 1024px) { .nav, .nav.open { display: flex; flex-direction: row; gap: var(--s-4); position: static; padding: 0; box-shadow: none; background: none; } .nav.open a { color: var(--text-muted); font-size: var(--step-small); border: 0; } .menu-btn { display: none; } }
     .nav a, .logo, .link-block, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
-    /* Button hierarchy: one filled main style (the builder check), outlined secondary, links for minor actions. */
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-3); border-radius: 12px; font: inherit; font-size: var(--step-body); font-weight: var(--weight-strong); text-decoration: none; cursor: pointer; white-space: nowrap; }
-    .btn-main { background: var(--ink); color: #FFFFFF; border: 0; }
-    .btn-secondary { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
-    .dark .btn-secondary { color: #FFFFFF; border-color: #FFFFFF; }
+    /* Button hierarchy: one gold main style (the builder check), green outline secondary, links for minor actions.
+       Hover one step darker, pressed a further step (Radix). The gold carries a darker edge so it keeps 3:1 on white. */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-3); border-radius: 12px; font: inherit; font-size: var(--step-body); font-weight: var(--weight-strong); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 150ms ease; }
+    .btn-main { background: var(--action); color: var(--on-action); border: 2px solid var(--action-edge); }
+    .btn-main:hover { background: var(--action-hover); }
+    .btn-main:active { background: var(--action-pressed); }
+    .btn-secondary { background: transparent; color: var(--outline); border: 2px solid var(--outline); }
+    .btn-secondary:hover { background: var(--outline-hover-bg); }
+    .dark .btn-secondary { color: var(--text-on-dark); border-color: var(--text-on-dark); }
+    .dark .btn-secondary:hover { background: var(--outline-hover-bg-on-dark); }
     .btn-sm { font-size: var(--step-small); padding: 0 var(--s-2); }
-    .link { font-weight: var(--weight-strong); text-decoration: underline; text-underline-offset: 4px; }
+    .link { font-weight: var(--weight-strong); color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .link:hover { text-decoration-thickness: 3px; }
+    .dark .link { color: var(--text-on-dark); }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 
     /* Fields: visible label and hint outside the box (GOV.UK, NN/g), edges 3:1 (WCAG 1.4.11). */
     .field { display: flex; flex-direction: column; gap: var(--s-1); width: 100%; }
     .field label { font-weight: var(--weight-strong); }
-    .hint { font-size: var(--step-small); line-height: 1.4; color: var(--muted); }
-    .dark .field label { color: #FFFFFF; }
-    .dark .hint { color: var(--on-dark-muted); }
-    .search { position: relative; display: flex; gap: var(--s-1); padding: var(--s-1); background: #FFFFFF; border: 2px solid var(--edge); border-radius: 16px; width: 100%; }
-    .dark .search { border-color: #FFFFFF; }
-    .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: var(--step-body); padding: 0 var(--s-2); min-height: 48px; color: var(--ink); background: transparent; }
-    .search:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
-    .dark .search:focus-within { outline-color: #FFFFFF; }
+    .hint { font-size: var(--step-small); line-height: 1.4; color: var(--text-muted); }
+    .dark .field label { color: var(--text-on-dark); }
+    .dark .hint { color: var(--text-on-dark-muted); }
+    .search { position: relative; display: flex; gap: var(--s-1); padding: var(--s-1); background: var(--surface-raised); border: 2px solid var(--border-control); border-radius: 16px; width: 100%; }
+    .dark .search { border-color: var(--border-control-on-dark); }
+    .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: var(--step-body); padding: 0 var(--s-2); min-height: 48px; color: var(--text); background: transparent; }
+    .search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .dark .search:focus-within { outline-color: var(--focus-on-dark); }
     .search input:focus-visible { outline: none; }
     .search .btn { border-radius: 8px; }
     @media (max-width: 559px) { .search { flex-direction: column; } .search input { padding: 0 var(--s-1); } .search .btn { width: 100%; } }
-    textarea { width: 100%; min-height: 144px; resize: vertical; font: inherit; font-size: var(--step-body); padding: var(--s-2); border: 2px solid var(--edge); border-radius: 12px; color: var(--ink); background: #FFFFFF; }
-    .error { display: none; font-weight: var(--weight-strong); padding-left: var(--s-2); border-left: 4px solid var(--ink); }
+    textarea { width: 100%; min-height: 144px; resize: vertical; font: inherit; font-size: var(--step-body); padding: var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; color: var(--text); background: var(--surface-raised); }
+    /* Errors: colour, an icon and the word "Error", plus a thicker field edge (GOV.UK error message). */
+    .error { display: none; font-weight: var(--weight-strong); color: var(--error); padding-left: var(--s-2); border-left: 4px solid var(--error); }
+    .error::before { content: '!'; display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; margin-right: var(--s-1); border-radius: 999px; background: var(--error); color: var(--surface-raised); font-size: 0.85em; vertical-align: 0.1em; }
     .has-error .error { display: block; }
-    .has-error textarea, .has-error .search { border-color: var(--ink); border-width: 3px; }
-    .dark .error { border-left-color: #FFFFFF; color: #FFFFFF; }
-    .dark .has-error .search { border-color: #FFFFFF; }
+    .has-error textarea, .has-error .search { border-color: var(--error); border-width: 3px; }
+    .dark .error { border-left-color: var(--error-on-dark); color: var(--error-on-dark); }
+    .dark .error::before { background: var(--error-on-dark); color: var(--surface-dark); }
+    .dark .has-error .search { border-color: var(--error-on-dark); }
     input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
     /* Short landscape screens (phone held sideways): tighten the hero so the search stays on the first screen. */
     @media (max-height: 500px) and (orientation: landscape) { .section--hero { min-height: 0; padding-block: var(--s-2) var(--s-3); } .section--hero .h1 { font-size: 2.5rem; } .section--hero .lead { font-size: var(--step-body); } .section--hero .gap-4 { gap: var(--s-2); } .section--hero .stack.gap-2 { gap: var(--s-1); } .section--hero .field { gap: 4px; } }
 
     /* Search suggestions (Baymard): up to 8 on laptops, 5 on phones, keyboard friendly. */
-    .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; list-style: none; padding: var(--s-1) 0; margin: 0; background: #FFFFFF; color: var(--ink); border: 2px solid var(--edge); border-radius: 12px; box-shadow: 0 12px 24px rgba(0,0,0,0.18); max-width: none; }
-    .suggest li { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: var(--s-1) var(--s-2); cursor: pointer; max-width: none; }
-    .suggest li[aria-selected="true"], .suggest li:hover { background: var(--surface); }
+    .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; list-style: none; padding: var(--s-1) 0; margin: 0; background: var(--surface-raised); color: var(--text); border: 2px solid var(--border-control); border-radius: 12px; box-shadow: 0 12px 24px var(--shadow); max-width: none; }
+    .suggest li { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: var(--s-1) var(--s-2); cursor: pointer; max-width: none; border-left: 4px solid transparent; }
+    .suggest li:hover { background: var(--surface-subtle); }
+    /* Selected: background step plus a green bar, not colour alone (Radix, WCAG). */
+    .suggest li[aria-selected="true"] { background: var(--outline-hover-bg); border-left-color: var(--outline); }
     .opt-name { font-weight: 400; }
     .opt-name strong { font-weight: var(--weight-strong); }
-    .opt-meta { font-size: var(--step-small); color: var(--muted); }
+    .opt-meta { font-size: var(--step-small); color: var(--text-muted); }
 
-    .dark { background: var(--dark); color: var(--on-dark); }
-    .dark .lead, .dark .small { color: var(--on-dark-muted); }
-    .tint { background: var(--surface); }
-    .card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: var(--s-3); }
-    .num { display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; border: 1px solid var(--edge); align-items: center; justify-content: center; font-size: var(--step-small); font-weight: var(--weight-strong); }
-    .step { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+    .dark { background: var(--surface-dark); color: var(--text-on-dark); }
+    .dark .h2, .dark .h3 { color: var(--text-on-dark); }
+    .dark .lead, .dark .small { color: var(--text-on-dark-muted); }
+    .tint { background: var(--surface-subtle); }
+    .card { background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 16px; padding: var(--s-3); }
+    /* On the stone band a white card separates by tone alone (Material: surface tones instead of borders). */
+    .tint .card { border-color: transparent; }
+    .num { display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; border: 2px solid var(--outline); color: var(--outline); align-items: center; justify-content: center; font-size: var(--step-small); font-weight: var(--weight-strong); }
+    .step { padding-top: var(--s-3); border-top: 1px solid var(--border-subtle); }
     .step-row { display: flex; gap: var(--s-2); align-items: flex-start; }
     .rows { display: flex; flex-direction: column; }
-    .rows div { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) 0; border-top: 1px solid var(--line); }
-    .rows dt { color: var(--muted); } .rows dd { font-weight: var(--weight-strong); text-align: right; }
-    /* A status, not a control: plain bold text with a dot, so it can't be mistaken for a button. */
-    .badge { display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--step-small); font-weight: var(--weight-strong); }
-    .badge::before { content: ''; width: 10px; height: 10px; border-radius: 999px; background: var(--ink); }
+    .rows div { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) 0; border-top: 1px solid var(--border-subtle); }
+    .rows dt { color: var(--text-muted); } .rows dd { font-weight: var(--weight-strong); text-align: right; }
+    .rows .is-clear { color: var(--ok-text); } .rows .is-ask { color: var(--ask-text); } .rows .is-serious { color: var(--serious-text); }
+    /* A status, not a control: a flat tinted tag with darker text of the same hue and a dot, so it can't be mistaken
+       for a button (GOV.UK tag). The words carry the meaning; colour only repeats it. */
+    .badge { display: inline-flex; align-items: center; gap: var(--s-1); padding: 4px var(--s-1); border-radius: 4px; font-size: var(--step-small); font-weight: var(--weight-strong); background: var(--info-bg); color: var(--info-text); }
+    .badge::before { content: ''; width: 10px; height: 10px; border-radius: 999px; background: var(--info-mark); }
+    .badge.is-clear { background: var(--ok-bg); color: var(--ok-text); } .badge.is-clear::before { background: var(--ok-mark); }
+    .badge.is-ask { background: var(--ask-bg); color: var(--ask-text); } .badge.is-ask::before { background: var(--ask-mark); }
+    .badge.is-serious { background: var(--serious-bg); color: var(--serious-text); } .badge.is-serious::before { background: var(--serious-mark); }
     .qa { display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
     @media (min-width: 768px) { .qa { grid-template-columns: 1fr 1fr; } }
     .ticks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
     .ticks li { padding-left: var(--s-3); position: relative; }
-    .ticks li::before { content: '?'; position: absolute; left: 0; top: 0; font-weight: var(--weight-strong); color: var(--muted); }
+    .ticks li::before { content: '?'; position: absolute; left: 0; top: 0; font-weight: var(--weight-strong); color: var(--outline); }
     /* The live answer shown under the search when a builder is picked (upgrade 2). */
-    .answer-card { background: #FFFFFF; color: var(--ink); border-radius: 16px; padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); }
-    .dark .answer-card .small { color: var(--muted); }
-    .dark .answer-card :focus-visible { outline-color: var(--ink); }
+    .answer-card { background: var(--surface-raised); color: var(--text); border-radius: 16px; padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); }
+    .dark .answer-card .small { color: var(--text-muted); }
+    .dark .answer-card .h3 { color: var(--text-strong); }
+    .dark .answer-card .link { color: var(--link); }
+    .dark .answer-card :focus-visible { outline-color: var(--focus); }
     .answer-card h2 { outline: none; }
-    .dark .answer-card { color: var(--ink); }
+    .dark .answer-card { color: var(--text); }
     [hidden] { display: none !important; }
 
     .answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
     .plain { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
-    .dark .answer-status { color: var(--on-dark-muted); }
+    .plain.link { color: var(--link); }
+    .dark .plain.link { color: var(--text-on-dark); }
+    .dark .answer-card .plain.link { color: var(--link); }
+    .dark .answer-status { color: var(--text-on-dark-muted); }
     /* The four checks before you pay (upgrade 3): one row on laptops, two on tablets, one column on phones. */
     .checks { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
     @media (min-width: 768px) { .checks { grid-template-columns: 1fr 1fr; } }
@@ -149,32 +180,38 @@
     .quote > p:first-child { text-indent: -0.42em; }
     @supports (hanging-punctuation: first) { .quote > p:first-child { text-indent: 0; hanging-punctuation: first; } }
     .journey { font-weight: var(--weight-strong); }
-    .watch { padding-top: var(--s-2); border-top: 1px solid var(--line); }
+    .watch { padding-top: var(--s-2); border-top: 1px solid var(--border-subtle); }
     .watch label { font-weight: var(--weight-strong); }
-    .dark .answer-card .hint { color: var(--muted); }
+    .dark .answer-card .hint { color: var(--text-muted); }
     .watch-row { display: flex; gap: var(--s-1); flex-wrap: wrap; }
-    .watch-row input { flex: 1 1 220px; min-width: 0; min-height: 48px; font: inherit; font-size: var(--step-body); padding: 0 var(--s-2); border: 2px solid var(--edge); border-radius: 12px; color: var(--ink); background: #FFFFFF; }
-    .answer-card .btn-secondary { color: var(--ink); border-color: var(--ink); }
+    .watch-row input { flex: 1 1 220px; min-width: 0; min-height: 48px; font: inherit; font-size: var(--step-body); padding: 0 var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; color: var(--text); background: var(--surface-raised); }
+    .answer-card .btn-secondary { color: var(--outline); border-color: var(--outline); }
+    .answer-card .btn-secondary:hover { background: var(--outline-hover-bg); }
     .watch-status:empty { display: none; }
     .none { margin-top: var(--s-1); }
+    .dark .none .link { color: var(--text-on-dark); }
     /* Phones: once both searches are off screen, a bar at the bottom brings the search back (thumb reach, Hoober). */
-    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom)); background: #FFFFFF; box-shadow: 0 -8px 24px rgba(0,0,0,0.12); }
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom)); background: var(--surface-raised); box-shadow: 0 -8px 24px var(--shadow); }
     .dock .btn { width: 100%; }
     @media (min-width: 768px) { .dock { display: none !important; } }
     @media (max-width: 767px) { html { scroll-padding-bottom: 96px; } }
     .end { justify-self: end; }
     @media (max-width: 1023px) { .end { justify-self: start; } }
 
-    .foot h2 { font-size: var(--step-small); font-weight: var(--weight-strong); margin-bottom: var(--s-1); }
+    .foot h2 { font-size: var(--step-small); font-weight: var(--weight-strong); margin-bottom: var(--s-1); color: var(--text-strong); }
     .foot ul { list-style: none; padding: 0; display: flex; flex-direction: column; font-size: var(--step-small); }
-    .foot a { text-decoration: none; color: var(--muted); }
-    .foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--s-3); font-size: var(--step-small); line-height: 1.5; color: var(--muted); max-width: 33em; }
+    .foot a { text-decoration: none; color: var(--text-muted); }
+    .foot a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+    .foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--border-subtle); padding-top: var(--s-3); font-size: var(--step-small); line-height: 1.5; color: var(--text-muted); max-width: 33em; }
     .foot .legal a { display: inline; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 1023px) { .foot nav { grid-column: span 6; } .foot .grid { row-gap: var(--s-4); } }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    .step-note { position: fixed; left: var(--s-2); bottom: var(--s-2); z-index: 60; background: var(--ink); color: #FFFFFF; border-radius: var(--s-1); padding: var(--s-1) var(--s-2); font-size: var(--step-small); display: flex; gap: var(--s-2); align-items: center; }
-    .step-note button { font: inherit; color: var(--ink); background: #FFFFFF; border: 0; border-radius: 6px; padding: 0 var(--s-1); min-height: 44px; cursor: pointer; }
+    /* Windows high contrast: buttons and tags keep visible edges when the system replaces colours (WCAG 1.4.11). */
+    @media (forced-colors: active) { .btn, .badge, .search { border: 2px solid CanvasText; } .badge::before { background: CanvasText; } }
+
+    .step-note { position: fixed; left: var(--s-2); bottom: var(--s-2); z-index: 60; background: var(--text); color: var(--surface-raised); border-radius: var(--s-1); padding: var(--s-1) var(--s-2); font-size: var(--step-small); display: flex; gap: var(--s-2); align-items: center; }
+    .step-note button { font: inherit; color: var(--text); background: var(--surface-raised); border: 0; border-radius: 6px; padding: 0 var(--s-1); min-height: 44px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -201,7 +238,7 @@
         <div class="span-8 stack gap-4">
           <div class="stack gap-2">
             <p class="label">Free builder check for homeowners</p>
-            <h1 id="hero-title" class="h1">The right builder.<br> The right price.<br> Sorted.</h1>
+            <h1 id="hero-title" class="h1">The right builder.<br> The right price.<br> <span class="accent">Sorted.</span></h1>
             <p class="lead">In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Before you pay a penny.</p>
           </div>
           <div class="stack gap-2">
@@ -339,7 +376,7 @@
 
   <div class="dock" hidden><button type="button" class="btn btn-main">Check a builder</button></div>
   <div class="grid-overlay" aria-hidden="true"><div class="container grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-  <div class="step-note">Step 2 of 6 · Wireframe <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
+  <div class="step-note">Step 4 of 6 · Colour <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
 
   <script>
     // The quote never goes in the address bar: it is handed to the quote checker through this tab's sessionStorage,
@@ -406,13 +443,13 @@
         head.style.cssText = 'display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap';
         const title = el('h2', 'h3', titleCase(r.name || item.name));
         title.tabIndex = -1;
-        head.append(title, el('span', 'badge', r.label));
+        head.append(title, el('span', 'badge is-' + (r.band || 'new'), r.label));
         card.append(head);
         if (r.summary) card.append(el('p', null, r.summary.split('. ')[0].replace(/\.?$/, '.')));
         const rows = el('dl', 'rows');
         (r.scan || []).filter(s => s.result !== 'none').sort((a, b) => RESULT_ORDER[a.result] - RESULT_ORDER[b.result]).slice(0, 4).forEach(s => {
           const row = el('div');
-          row.append(el('dt', null, s.label), el('dd', null, s.result === 'clear' ? RESULT_WORD.clear : RESULT_WORD[s.result] + ': ' + s.note));
+          row.append(el('dt', null, s.label), el('dd', 'is-' + s.result, s.result === 'clear' ? RESULT_WORD.clear : RESULT_WORD[s.result] + ': ' + s.note));
           rows.append(row);
         });
         card.append(rows);

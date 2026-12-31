@@ -68,6 +68,75 @@
   --weight-strong: 600;
 }
 
+/* Step 4, colour. Two hues plus tinted neutrals (Refactoring UI: few hues, many shades; Radix: every step has a job).
+   Racing green carries the brand (dark bands, headings, links); champagne gold is kept for the main action and the one
+   hero word (Laws of UX: Von Restorff; RUI: accent for actions). Greys lean green so the page reads as one material
+   (RUI: tint the greys; no pure black). Status colours appear only inside check results and mean the same everywhere
+   (GOV.UK, Carbon): green fine, amber ask, red serious, blue information, always with a word as well (WCAG 1.4.1).
+   Components use the role tokens at the bottom, never the scale steps or raw values (Material, Carbon).
+   Every pair is contrast-checked in docs/design-rulebook/runs/2026-12-31-colour.md. */
+:root {
+  /* Neutral scale, green-tinted. */
+  --neutral-1: #FFFFFF;  /* page */
+  --neutral-2: #F3F1EA;  /* subtle section and footer */
+  --neutral-6: #DEDAD0;  /* hairlines on non-interactive things */
+  --neutral-8: #7A7F76;  /* edges of fields and controls: 4.1:1 on white, 3.6:1 on stone */
+  --neutral-11: #545B55; /* secondary text: 7.0:1 on white, 6.2:1 on stone */
+  --neutral-12: #18211C; /* body text: 16.5:1 on white */
+
+  /* Green scale (brand). */
+  --green-3: #E6EEE8;    /* hover fill behind green outlines */
+  --green-7: #8FAA9B;    /* edges on the dark band: 5.9:1 */
+  --green-10: #1A3D2E;   /* hover on the dark band */
+  --green-11: #173F31;   /* links and outlines on light: 11.7:1 on white */
+  --green-12: #0E2E20;   /* dark band, headings */
+  --green-on-12: #F7F5EF;       /* text on the dark band: 13.5:1, softer than pure white */
+  --green-on-12-muted: #BFD0C5; /* secondary text on the dark band: 9.1:1 */
+
+  /* Gold scale (actions only). Pale and cool, so it never reads as orange. */
+  --gold-4: #EFE4C2;     /* text selection */
+  --gold-9: #E3D3A2;     /* main button fill */
+  --gold-10: #D7C48C;    /* hover */
+  --gold-11: #CBB677;    /* pressed */
+  --gold-edge: #8E7A42;  /* button edge, 4.2:1 on white, so the button holds its shape on light pages */
+  --gold-on-dark: #E6D6A6; /* the hero word and focus ring on the dark band: 10.2:1 */
+
+  /* Status (only inside check results): tinted background, darker text of the same hue (GOV.UK tags, Radix). */
+  --ok-bg: #E6F0E8;      --ok-text: #1E4D33;      --ok-mark: #2E7D4F;
+  --ask-bg: #FAF0DF;     --ask-text: #5C4A2E;     --ask-mark: #B7791F;
+  --serious-bg: #FBE9E7; --serious-text: #8A1F11; --serious-mark: #C0392B;
+  --info-bg: #E7EFF7;    --info-text: #1F4466;    --info-mark: #2F6DA3;
+  --error: #B42318;      --error-on-dark: #F4A79B;
+
+  /* Roles: what components use. */
+  --surface-page: var(--neutral-1);
+  --surface-subtle: var(--neutral-2);
+  --surface-raised: var(--neutral-1);
+  --surface-dark: var(--green-12);
+  --text: var(--neutral-12);
+  --text-strong: var(--green-12);
+  --text-muted: var(--neutral-11);
+  --text-on-dark: var(--green-on-12);
+  --text-on-dark-muted: var(--green-on-12-muted);
+  --border-subtle: var(--neutral-6);
+  --border-control: var(--neutral-8);
+  --border-control-on-dark: var(--green-7);
+  --link: var(--green-11);
+  --action: var(--gold-9);
+  --action-hover: var(--gold-10);
+  --action-pressed: var(--gold-11);
+  --action-edge: var(--gold-edge);
+  --on-action: var(--green-12);
+  --outline: var(--green-11);
+  --outline-hover-bg: var(--green-3);
+  --outline-hover-bg-on-dark: var(--green-10);
+  --accent-on-dark: var(--gold-on-dark);
+  --focus: var(--green-12);
+  --focus-on-dark: var(--gold-on-dark);
+  --selection: var(--gold-4);
+  --shadow: rgba(14, 46, 32, 0.14);
+}
+
 /* Phones: 16px side margins (Material compact windows), leaving more room to read and type. */
 @media (max-width: 599px) {
   :root { --margin: var(--s-2); }
