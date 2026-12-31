@@ -1,0 +1,45 @@
+# Hobwell homepage redesign: handover (31 December 2026)
+
+Start every new chat by reading this file. Branch: `v0/check-hero-green`. The live site (`main`) is untouched.
+Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, open a PR, let Rais merge.
+
+## The draft
+- Page: `public/hobwell/home-new.html` + `public/hobwell/home-new.css` (preview at `/hobwell/home-new.html`, noindex).
+- Grey on purpose: colour and photos come in later steps.
+
+## The plan (design recipe, one step at a time)
+1. Purpose and content: done
+2. Wireframe (structure, layout, words): done
+3. Type: done (Atkinson Hyperlegible Next, chosen from the sources)
+4. Colour: NEXT
+5. Photos and one signature element (the hero's right side on big screens is kept empty for this; not another card)
+6. Final tests (all 916 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
+
+## How every step is done
+- Read the rulebook chapter for the step first: `docs/design-rulebook/` (916 rules, 54 sources; `stages.md` says which chapters apply when).
+- Apply the sources' strongest positive recommendations, not only their failure rules. Record applied / not applied with reasons in `docs/design-rulebook/runs/`.
+- Every run has two lenses: problems (fix them) and ranked upgrades (offer them).
+- Verify every claim in code or data before writing it. Never invent numbers.
+- Checks: `docs/design-rulebook/runner/` (`rules.js`, `type.js`, `layout-audit.js`, run in the browser with agent-browser).
+  While editing: 2 sizes (390x844, 1440x900). End of a step: 7 sizes (360x640, 375x667, 390x844, 844x390, 768x1024, 1440x900, 2560x1462).
+- Work lean on credits: short replies, screenshots only for decisions.
+
+## Decisions so far (don't undo without asking)
+- Headline: "The right builder. The right price. Sorted." (his). Alternatives to test with homeowners: "Reviews can be bought. Official records can’t.", "Check a builder before you pay a penny.", "Is your builder who they say they are? Find out in seconds."
+- Hero is single-focus: headline, search, then the answer appears directly under the search. "See a real check: Wickes Building Supplies" runs a live check. No card beside the search (it copied the old homepage and broke one-focal-point).
+- Lead: "In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Before you pay a penny."
+- Proof line: "Reviews can be bought. Official records can’t." Records are cached for a day: never say "live".
+- Sections: hero, 4 checks before you pay, quote check, "What’s the catch?" (founder quote is a DRAFT awaiting his wording), no-builder band, final search, footer.
+- Font: Atkinson Hyperlegible Next, self-hosted; fluid modular scale (body 18 to 20px, ratio 1.2 to 1.25); body line spacing 1.5 (beats the 4px rhythm rule, recorded).
+- Phones/tablets have a Menu button; suggestions choose on release; own empty-search error.
+- The watch form sends real emails: never test it with a real address.
+- No usage numbers on the page yet (too few checks to be persuasive).
+
+## Records of every run
+`docs/design-rulebook/runs/`: wireframe, wireframe-rerun, upgrades, missed-upgrades, type, writing-pass.
+
+## Open items
+- Founder quote wording (Rais).
+- 5-homeowner test (script not written yet).
+- Check type rendering on a Windows PC.
+- Search Console words: too thin so far, recheck monthly.
