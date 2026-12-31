@@ -34,7 +34,8 @@ export function checkSearchPage() {
     <section class="section" aria-labelledby="see-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
-          <h2 id="see-title" class="h2">What you’ll see about a company</h2>
+          <h2 id="see-title" class="h2">Is the company registered and trading?</h2>
+          <p>A check answers that, and more:</p>
           <ul class="ticks ticks--done">
             <li>Whether it’s trading, or closing, dissolved or being struck off</li>
             <li>Whether its accounts and yearly statement are on time, year by year</li>
@@ -47,8 +48,8 @@ export function checkSearchPage() {
         </div>
         <aside class="span-4 card stack gap-2" aria-labelledby="limits-title">
           <h2 id="limits-title" class="h3">What a check can’t tell you</h2>
-          <p>The record shows how a company is run, not how good its work is. Always ask for written quotes and proof of insurance too.</p>
-          <a class="link link-block" href="/guides/questions-before-accepting-a-quote">What to ask a builder</a>
+          <p>The record shows how a company is run, not how good its work is. It doesn’t show insurance or qualifications.</p>
+          <p>Adding VAT to the quote? <a class="link" href="https://www.tax.service.gov.uk/check-vat-number/enter-vat-details" target="_blank" rel="noopener noreferrer">Check their VAT number with HMRC<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </aside>
       </div>
     </section>
@@ -67,36 +68,9 @@ export function checkSearchPage() {
           </ul>
         </div>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="route-title">
-      <div class="container grid top">
-        <div class="section-head stack gap-2">
-          <h2 id="route-title" class="h2">Check 4&nbsp;things before you pay a deposit</h2>
-          <p>All 4 are free. Checking the company is number 3.</p>
-        </div>
-        <ol class="checks">
-          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p class="done small" data-done="1"></p><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
-          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p class="done small" data-done="2"></p><p>See typical UK prices for 56 common jobs.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
-          <li class="step stack gap-1" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" data-done="3"></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q" data-focus="q">Check a company</a></li>
-          <li class="step stack gap-1" data-step="4"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID, insurance and registrations</h3><p class="done small" data-done="4"></p><p>Ask to see them before you pay.</p><a class="link link-block" href="/guides/questions-before-accepting-a-quote">What to ask a builder</a></li>
-        </ol>
-      </div>
     </section>`
 
-  // Marks finished checks from the site's one journey store (public/hobwell/journey.js).
-  const scripts = `<script src="/hobwell/suggest.js" defer></script>
-  <script>
-    (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem('hobwell:checks-done') || '{}');
-        Object.keys(saved).filter(n => Date.now() - Number(saved[n]) < 30 * 24 * 60 * 60 * 1000).forEach(n => {
-          const note = document.querySelector('[data-done="' + n + '"]');
-          if (note) { note.textContent = 'Done'; note.closest('.step').classList.add('is-done'); }
-        });
-      } catch {}
-    })();
-  </script>`
+  const scripts = `<script src="/hobwell/suggest.js" defer></script>`
 
   return shellPage({
     title: 'Check a builder before you pay | Hobwell',

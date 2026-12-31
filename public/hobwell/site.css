@@ -279,3 +279,6 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 /* A real sequence of steps, numbered (only for actual sequences). */
 .steps-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--s-1); }
 .steps-list li { padding-left: 4px; }
+/* What a flagged result means, under its row (full width). */
+.result-rows div { flex-wrap: wrap; }
+.result-rows .row-meaning { flex-basis: 100%; text-align: left; font-weight: var(--weight-regular); color: var(--text); max-width: 31em; padding-bottom: var(--s-1); }

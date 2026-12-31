@@ -15,11 +15,28 @@ const longDate = (iso: string | null | undefined) =>
 
 const e = escapeHtml
 
+const DISQ_SEARCH = 'https://find-and-update.company-information.service.gov.uk/search/disqualified-officers'
+// What a flagged result means, answering what people search after a check ("accounts overdue companies house
+// meaning", "confirmation statement overdue meaning", "company in liquidation owes me money", "disqualified director
+// search"; Google UK, 31 Dec 2026), in plain words from Companies House and Insolvency Service guidance (P-017, Y-008).
+const MEANING: Record<string, string> = {
+  'Active on the register': 'Not active usually means it’s dissolved, in liquidation or being closed. A dissolved company no longer exists, so ask which company you’d really be paying.',
+  'Accounts filed on time': 'Overdue accounts mean it’s late sending its yearly accounts to Companies House. That brings fines, and a company that keeps not filing can be struck off.',
+  'Yearly statement on time': 'An overdue confirmation statement means it hasn’t confirmed its details for the year. If it stays overdue, the company can be struck off.',
+  'No insolvency history': 'It has been through insolvency, such as liquidation. If a company in liquidation owes you money, you can claim as a creditor, but you may get little back.',
+  'Not facing strike-off': 'Companies House plans to remove it from the register. If that happens, the company is dissolved and can’t finish your job.',
+  'A working official address': 'Post to its official address is being returned, so official letters may not reach it.',
+  'Steady leadership': 'Several directors changed this year. Ask who you’ll be dealing with.',
+  'Directors not disqualified': `A director’s name matches someone banned from running companies. It may be someone else with the same name: <a class="link" href="${DISQ_SEARCH}" target="_blank" rel="noopener noreferrer">search the banned list<span class="sr-only"> (opens in a new tab)</span></a>.`,
+  'Trading for 2 years or more': 'A new company has no track record yet. That’s not a problem on its own, but keep any deposit small.',
+  'Pays suppliers promptly': 'Large companies must report how fast they pay suppliers. Slow payment can be a sign of cash trouble.',
+}
+
 function rowsHtml(r: PublicReport) {
   const rows = r.scan
     .filter(s => s.result !== 'none')
     .sort((a, b) => ORDER[a.result] - ORDER[b.result])
-    .map(s => `<div><dt>${e(s.label)}</dt><dd class="is-${s.result}">${e(WORD[s.result] ?? '')}<span class="row-note">${e(s.note)}</span></dd></div>`)
+    .map(s => `<div><dt>${e(s.label)}</dt><dd class="is-${s.result}">${e(WORD[s.result] ?? '')}<span class="row-note">${e(s.note)}</span></dd>${s.result !== 'clear' && MEANING[s.label] ? `<dd class="row-meaning">${MEANING[s.label]}</dd>` : ''}</div>`)
   // Hobwell's own check is a row too, so it reads as part of the same verdict (Y-013).
   rows.push(
     r.hobwellRecord
@@ -115,7 +132,7 @@ export function checkResultPage(r: PublicReport) {
           <h2 id="limits-title" class="h3">What this check can’t tell you</h2>
           <p>The record shows how the company is run, not how good its work is. It doesn’t show insurance or qualifications.</p>
           ${registrationsHtml(r)}
-          <a class="link link-block" href="/guides/questions-before-accepting-a-quote">What to ask a builder</a>
+          <p>Adding VAT to the quote? <a class="link" href="https://www.tax.service.gov.uk/check-vat-number/enter-vat-details" target="_blank" rel="noopener noreferrer">Check their VAT number with HMRC<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </aside>
       </div>
     </section>
@@ -123,7 +140,7 @@ export function checkResultPage(r: PublicReport) {
     <section class="section section--short tint" aria-labelledby="filing-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
-          <h2 id="filing-title" class="h2">Does it file its accounts on time?</h2>
+          <h2 id="filing-title" class="h2">Are its accounts filed on time?</h2>
           ${filingHtml(r)}
           <a class="link link-block" href="${e(r.officialUrl)}/filing-history" target="_blank" rel="noopener noreferrer">Full filing history on Companies House<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
@@ -132,21 +149,19 @@ export function checkResultPage(r: PublicReport) {
 
     ${questionsHtml(r)}
 
-    <section class="section" aria-labelledby="next-title">
-      <div class="container grid top">
-        <div class="section-head stack gap-2">
-          <h2 id="next-title" class="h2">Check 4&nbsp;things before you pay a deposit</h2>
-          <p>This was check 3. The others take a few minutes and are free.</p>
-        </div>
-        <ol class="checks">
-          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
-          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p>See typical UK prices for 56 common jobs.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
-          <li class="step stack gap-1 is-done" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small">Done: ${e(name)}</p><p>Is it trading, are its accounts on time and has a director been banned?</p></li>
-          <li class="step stack gap-1${r.hobwellRecord ? ' is-done' : ''}" data-step="4"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID, insurance and registrations</h3>${r.hobwellRecord ? '<p class="done small">Done: checked by Hobwell</p>' : ''}<p>Ask to see them before you pay.</p><a class="link link-block" href="/guides/questions-before-accepting-a-quote">What to ask a builder</a></li>
-        </ol>
-        <div class="route-after stack gap-1">
-          <p><strong>Paying by bank transfer?</strong> Check the account name matches ${e(name)} first. <a class="link" href="/guides/check-builder-bank-details-before-paying">How to check a builder’s bank details</a></p>
-          <p><strong>Paying more than £100?</strong> A credit card gives you extra protection under Section 75 if the job goes wrong.</p>
+    <section class="section" aria-labelledby="pay-title">
+      <div class="container grid">
+        <div class="span-8 stack gap-3">
+          <h2 id="pay-title" class="h2">The safest way to pay a deposit</h2>
+          <ul class="ticks ticks--done">
+            <li>Keep it small, for materials, and pay the rest in stages as the work is done.</li>
+            <li>Over £100 on a credit card? Section 75 can get your money back if the job goes wrong.</li>
+            <li>By bank transfer, your bank checks the account name. It should match ${e(name)}. If it doesn’t, stop and call the builder on a number you already have.</li>
+          </ul>
+          <p class="small">Source: <a class="link" href="https://www.citizensadvice.org.uk/consumer/" target="_blank" rel="noopener noreferrer">Citizens Advice<span class="sr-only"> (opens in a new tab)</span></a></p>
+          ${r.band === 'clear' || r.band === 'new'
+            ? '<p><strong>Next:</strong> <a class="link" href="/tools/quote-analyser">check the quote’s deposit and payment terms</a>.</p>'
+            : r.questions.length ? '<p><strong>Next:</strong> <a class="link" href="#ask-title">send them the questions above</a> before you pay anything.</p>' : ''}
         </div>
       </div>
     </section>
