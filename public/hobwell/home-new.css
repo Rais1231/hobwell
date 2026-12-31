@@ -24,6 +24,34 @@
   :root { --section: var(--s-12); }
 }
 
+/* Step 3, type. Plus Jakarta Sans (self-hosted variable font, /hobwell/vendor/fonts.css) with a size-matched fallback,
+   so text doesn't jump when the font arrives. One fluid scale from 360px to 1440px wide (Utopia), in rem so the reader's
+   own font setting scales it. Neighbouring sizes are at least 1.15x apart (Refactoring UI); two weights, 400 and 600. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 105.39%;
+  ascent-override: 98.49%;
+  descent-override: 21.06%;
+  line-gap-override: 0%;
+}
+:root {
+  --font: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+  --step-small: 0.9375rem;                                            /* 15px */
+  --step-body: 1.125rem;                                              /* 18px */
+  --step-lead: 1.125rem;                                              /* 18px, same as body, below 1024px wide */
+  --step-h3: clamp(1.3125rem, 1.2292rem + 0.3704vw, 1.5625rem);       /* 21 -> 25px */
+  --step-h2: clamp(1.75rem, 1.5833rem + 0.7407vw, 2.25rem);           /* 28 -> 36px */
+  --step-h1: clamp(2.625rem, 2.1667rem + 2.037vw, 4rem);              /* 42 -> 64px */
+  --weight-regular: 400;
+  --weight-strong: 600;
+}
+
+/* The lead jumps straight from 18 to 21px: a fluid lead would pass through sizes too close to the 18px body (1.15x rule). */
+@media (min-width: 1024px) {
+  :root { --step-lead: 1.3125rem; }
+}
+
 /* Phones: 16px side margins (Material compact windows), leaving more room to read and type. */
 @media (max-width: 599px) {
   :root { --margin: var(--s-2); }
@@ -79,7 +107,7 @@ html, body { margin: 0; }
   .section--hero { min-height: calc(100svh / var(--z) - 136px); display: grid; align-content: center; }
 }
 @media (min-width: 1024px) {
-  .section--hero { padding-block: var(--s-16); }
+  .section--hero { padding-block: var(--s-12); }
   .section--short { padding-block: var(--s-8); }
 }
 
