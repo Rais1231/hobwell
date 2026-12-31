@@ -6,9 +6,33 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Hobwell: check a UK builder before you pay (draft)</title>
   <meta name="description" content="Check your builder’s official record before you pay. In seconds, see if the company is trading, files on time and has no banned directors. Free.">
+  <!-- Chapter 14 (X-041 to X-047): built from Search Central, Open Graph, schema.org and the Front-End Checklist.
+       Ready for the swap to "/": the canonical points there and "noindex" above comes off then (X-068). -->
+  <link rel="canonical" href="https://hobwell.co.uk/">
+  <meta name="theme-color" content="#121A26">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" href="/hobwell/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hobwell.co.uk/">
+  <meta property="og:site_name" content="Hobwell">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Check your builder’s official record before you pay">
+  <meta property="og:description" content="In seconds, see if the company is trading, files on time and has no banned directors. Free, no sign-up.">
+  <meta property="og:image" content="https://hobwell.co.uk/hobwell/img/share/home-new.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hobwell: check your builder’s official record before you pay.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step4-2">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-1">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
+  <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
+  <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
+  <script src="/hobwell/site-core.js" defer></script>
   <style>
     /* Steps 2 to 4: real words, the brand type and the colour roles from home-new.css. No raw colour values below:
        components only use role tokens (Material, Carbon). Checked against docs/design-rulebook (chapters 1-3, 5-8). */
@@ -232,6 +256,8 @@
         <a href="/brief">Get checked quotes</a>
         <a href="/cost">Prices</a>
         <a href="/business">For trades</a>
+        <!-- Sign-in in the header on every page, at the end of the utility links (NN/g homepage guidelines; X-021). -->
+        <a href="/sign-in">Sign in</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-secondary btn-sm" href="/check">Check a builder</a>
@@ -384,10 +410,10 @@
 
   <footer class="section section--short tint foot" aria-label="Footer">
     <div class="container grid">
-      <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/cost">Job prices</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/cost">Job prices</a></li><li><a href="/guides">Guides</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
-      <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/business#fees">Fees</a></li></ul></nav>
-      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/jobs-waiting">Jobs waiting</a></li><li><a href="/business#fees">Fees</a></li><li><a href="/sign-in">Sign in</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
       <p class="legal">Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
     </div>
   </footer>

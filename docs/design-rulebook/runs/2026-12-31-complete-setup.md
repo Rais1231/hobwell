@@ -67,3 +67,30 @@ X-069, X-075, X-081, X-094, X-099, X-100.
 
 ## Not applicable (1)
 X-097 (telling existing users about the change: the homepage has no signed-in-only features that change).
+
+## Fixes built (31 December 2026), from the sources rather than by copying the old homepage
+Rais: "remember we are building from their recommendations, not our original design." So nothing was restored just
+because the old page had it; each item is in because a source asks for it.
+
+- **Links (X-020 to X-022, X-024; NN/g homepage guidelines).** Sign in is now in the header, last of the utility
+  links (NN/g), and in the trades footer. The footer carries the secondary routes the sources list: help, guides,
+  how we're open (/open, Stanford: openness builds credibility), jobs waiting for trades, privacy and cookies,
+  accessibility. Not brought back: /experiences (illustrative examples, F-073 / V-025), /new, /no-lead-fees and /join
+  (duplicates of /business), /check/companies, the Wickes link (the page already runs that check in place).
+  Homepage internal links: 18 before, 25 now.
+- **Head (X-041 to X-047; Search Central, Open Graph, schema.org, Front-End Checklist).** Canonical to "/",
+  theme-color from the new palette (#121A26, not the old green), favicons, manifest, Open Graph and Twitter tags
+  echoing the new headline (H-090), a new share image made from the new hero (img/share/home-new.jpg, 1200x630),
+  Organization data now with the legal name, company number, founder, address and email (CH, all verified on the
+  page), and WebSite search.
+- **Analytics (X-063, X-083).** Vercel's cookieless analytics and Speed Insights, live site only.
+- **Consent and shared behaviour (X-076; ICO/PECR).** New `site-core.js` carries only what the sources require or
+  recommend: the cookie choice and Meta Pixel (nothing loads before Accept; Reject equally easy; Global Privacy
+  Control respected), page prefetching (web.dev) and ad-tag attribution. The banner is rebuilt from the new tokens with
+  two equal buttons. The old menu panels, page-turn transitions and "next page" band are old-site design choices, not
+  source recommendations, so they are not carried over (Rais to confirm). At the swap, site-nav.js should load
+  site-core.js instead of keeping its own copy.
+
+Checks at 390 and 1440: rules, type and colour as before; no contrast fails, no small tap targets, no overflow.
+Open: on phones the cookie banner covers the search on a first visit (as on the live site today). NN/g advises a
+banner that doesn't block the main task; a slimmer one-line banner is an upgrade.
