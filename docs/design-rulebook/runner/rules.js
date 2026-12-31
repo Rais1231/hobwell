@@ -56,7 +56,8 @@
   // "size", "prize" and "seize" are UK spellings too, so only real -ize/-ization words count.
   put('W-076', !/\b(?!(?:size|prize|seize|capsize|resize|oversize|downsize)\b)\w+(?:ize|ization)\b|\b(?:color|center)\b/i.test(text), 'UK spelling');
   put('W-095', document.documentElement.lang === 'en-GB', document.documentElement.lang);
-  const ctas = [...document.querySelectorAll('.btn')].map(b => b.innerText.trim().split(/\s+/).length); put('W-091', ctas.every(n => n >= 2 && n <= 5), 'Button labels ' + ctas.join(',') + ' words');
+  // Screen-reader-only extras such as "(opens in a new tab)" aren't part of the visible label.
+  const ctas = [...document.querySelectorAll('.btn')].map(b => { const c = b.cloneNode(true); c.querySelectorAll('.sr-only').forEach(n => n.remove()); return c.textContent.trim().split(/\s+/).length; }); put('W-091', ctas.every(n => n >= 2 && n <= 5), 'Button labels ' + ctas.join(',') + ' words');
   put('L-034', document.querySelectorAll('.card .card').length === 0, document.querySelectorAll('.card .card').length + ' card(s) nested inside a card');
   const box = document.querySelector('.search');
   // Pages without a search box (for example the quote checker) pass L-080 trivially.

@@ -13,6 +13,7 @@ import { buildReport, type Report } from '@/lib/check/report'
 import { workRecordsHtml } from '@/lib/pages/work-records'
 import { pageLimited } from '@/lib/verified-crawler'
 import { checkResultPage } from '@/lib/pages/check-result'
+import { notFoundPage, unavailablePage } from '@/lib/pages/error-pages'
 import { workRecords } from '@/lib/signoffs'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
@@ -218,7 +219,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
   // Draft of the redesigned page (lib/pages/check-result.ts), not indexed, until it replaces this one at launch.
   if (new URL(req.url).searchParams.get('design') === 'new') {
     const draft = await reportPromise
-    if (!draft.ok) return new Response(noIndex(html), { status: draft.reason === 'not-found' ? 404 : 503, headers })
+    if (!draft.ok) {
+      const page = draft.reason === 'not-found' ? notFoundPage(number) : unavailablePage(number)
+      return new Response(page, { status: draft.reason === 'not-found' ? 404 : 503, headers: { ...headers, 'Cache-Control': 'no-store' } })
+    }
     return new Response(checkResultPage(await fullReport(number, draft.report)), { status: 200, headers: { ...headers, 'Cache-Control': 'private, no-store' } })
   }
 
