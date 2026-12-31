@@ -13,10 +13,10 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 3. Type: done (Atkinson Hyperlegible Next, chosen from the sources)
 4. Colour: done, version 2 built from the sources (v1 reused the old green/gold and looked like the old site). One meaning per colour: blue = press this (#1F5FBF button, #1B4F9C links), green = fine (results and "Sorted."), amber = ask, red = serious, cool neutrals for everything else, dark band #121A26. Role tokens in home-new.css; record runs/2026-12-31-colour.md. Awaiting Rais's verdict.
 5. Photos and signature element: done (31 Dec 2026). Hero photo rebuilt from chapter 13 (100 photo rules; scored 42/48 vs 33 for v1, runs/2026-12-31-photo.md): homeowner in her 50s at the kitchen table, quote in front of her, plain van outside, facing into the page, low-key, caption "Quote on the table, van outside: the moment to check." (generated interim, 1024px+ only) and the signature route through the 4 checks (step 3 turns green "Done" after a live check). Record runs/2026-12-31-photo-signature.md. Biggest upgrade: a REAL photo.
-6. Final tests (all 1216 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
+6. Final tests (all 1516 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
 
 ## How every step is done
-- Read the rulebook chapter for the step first: `docs/design-rulebook/` (1216 rules, 54 sources plus the headline specialists; `stages.md` says which chapters apply when).
+- Read the rulebook chapter for the step first: `docs/design-rulebook/` (1516 rules, 54 sources plus the headline specialists; `stages.md` says which chapters apply when).
 - Apply the sources' strongest positive recommendations, not only their failure rules. Record applied / not applied with reasons in `docs/design-rulebook/runs/`.
 - Every run has two lenses: problems (fix them) and ranked upgrades (offer them).
 - Verify every claim in code or data before writing it. Never invent numbers.
@@ -40,6 +40,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 `docs/design-rulebook/runs/`: wireframe, wireframe-rerun, upgrades, missed-upgrades, type, writing-pass, colour.
 
 ## Open items
+- Chapters 15 to 17 (enhance, commonly missed, strong additions) applied to sections 2 and 3 and the answer: runs/2026-12-31-enhance.md lists the ranked upgrades still open and 10 more angles worth their own 100 rules.
 - Read first for launch: MEASURES.md (success measures + baseline), TESTING.md (5-homeowner test), LAUNCH.md (checklist, rollback, after-launch).
 - Missed steps found by chapter 14 (runs/2026-12-31-complete-setup.md: 37 missed, 22 partly). Before the swap: restore dropped homepage links (sign-in/account and 17 more), copy the live head (canonical, Open Graph, favicons, manifest, theme-color, JSON-LD, Vercel Analytics and Speed Insights), decide how the draft loads site-nav.js (cookie consent, Meta Pixel, menu, page turns), define success measures and record a baseline, remove noindex, write a launch checklist and rollback plan.
 - Founder quote wording (Rais).

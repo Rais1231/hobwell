@@ -223,3 +223,6 @@ html.show-grid .grid-overlay { display: block; }
   a.link::after { content: " (" attr(href) ")"; font-size: 0.85em; }
   .section { padding-block: 12pt !important; }
 }
+
+/* After the 4 checks: the next problem (bank details) and the advice they follow. */
+.route-after { grid-column: 1 / -1; padding-top: var(--s-3); border-top: 1px solid var(--border-subtle); }

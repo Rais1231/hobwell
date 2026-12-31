@@ -28,7 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-3">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-4">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -41,6 +41,7 @@
     ::selection { background: var(--selection); color: var(--text); }
     h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
     a { color: inherit; }
+    strong, b { font-weight: var(--weight-strong); }
     button, input, textarea { font-family: inherit; }
 
     /* Body 18px at 150%: WCAG 1.4.8 and Matej Latin win over Butterick's 145% cap and the 4px rhythm (recorded conflict).
@@ -320,11 +321,18 @@
           <p>All 4 are free. Most people do them in this order.</p>
         </div>
         <ol class="checks">
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p>See typical UK prices for 56 common jobs, from a dripping tap to a new boiler.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" role="status" data-done-step></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p>Builders who join Hobwell show us ID and insurance, and we check both. You’ll see it on their company check.</p></li>
+          <!-- Each check ends with an action (no dead ends, M-052); progress is remembered for this visit (E-034, A-042). -->
+          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p class="done small" role="status" data-done="1"></p><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="#quote" data-focus="quote">Check a quote here</a></li>
+          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p class="done small" role="status" data-done="2"></p><p>See typical UK prices for 56 common jobs, from a dripping tap to a new boiler.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
+          <li class="step stack gap-1" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" role="status" data-done="3"></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
+          <li class="step stack gap-1" data-step="4"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p class="done small" role="status" data-done="4"></p><p>Builders who join Hobwell show us ID and insurance, and we check both. For anyone else, ask to see them before you pay.</p><a class="link link-block" href="/guides/questions-before-accepting-a-quote">What to ask a builder</a></li>
         </ol>
+        <!-- The next problem after the 4 checks (Hormozi: solve the next problem; invoice fraud is commonly missed), and
+             the authority the checks follow (Cialdini, Stanford: link the evidence). -->
+        <div class="route-after stack gap-1">
+          <p><strong>Paying by bank transfer?</strong> Check the account name matches the company first. <a class="link" href="/guides/check-builder-bank-details-before-paying">How to check a builder’s bank details</a></p>
+          <p class="small">The checks follow <a class="link" href="https://www.trustmark.org.uk/">TrustMark’s advice</a> for hiring: get it in writing, compare quotes and don’t pay large sums up front.</p>
+        </div>
       </div>
     </section>
 
@@ -356,6 +364,8 @@
             <li>Are you insured for this work, and can I see the certificate?</li>
             <li>Is there a deposit, how much, and what does it cover?</li>
           </ul>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-questions>Copy these questions</button>
+          <p class="hint" role="status" data-copy-status></p>
         </div>
       </div>
     </section>
@@ -435,6 +445,7 @@
       form.classList.remove('has-error');
       try { sessionStorage.setItem('hobwell:quote-text', text); } catch {}
       track('Quote check started');
+      markDone(1, 'Done: quote checked');
       location.href = '/tools/quote-analyser';
     });
 
@@ -472,6 +483,20 @@
     // Error monitoring (GOV.UK Service Manual, X-087): count script errors and failed checks, without personal data.
     addEventListener('error', e => track('Page error', { where: String(e.filename || '').split('/').pop().slice(0, 40), line: e.lineno || 0 }));
     addEventListener('unhandledrejection', () => track('Page error', { where: 'promise' }));
+    // The 4 checks remember what's done for this visit (Tognazzini: keep state; Laws of UX: goal gradient).
+    const ROUTE_KEY = 'hobwell:route';
+    const routeState = () => { try { return JSON.parse(sessionStorage.getItem(ROUTE_KEY) || '{}'); } catch { return {}; } };
+    function showDone(n, text) {
+      const note = document.querySelector('[data-done="' + n + '"]');
+      if (!note) return;
+      note.textContent = text;
+      note.closest('.step').classList.add('is-done');
+    }
+    function markDone(n, text) {
+      showDone(n, text);
+      try { sessionStorage.setItem(ROUTE_KEY, JSON.stringify({ ...routeState(), [n]: text })); } catch {}
+    }
+    Object.entries(routeState()).forEach(([n, text]) => showDone(n, text));
     const RESULT_WORD = { clear: 'Fine', ask: 'Ask first', serious: 'Serious' };
     const RESULT_ORDER = { serious: 0, ask: 1, clear: 2 };
     const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
@@ -577,17 +602,28 @@
         how.href = '/rules#checks-title';
         const again = el('button', 'plain link link-block', 'Check another builder');
         again.type = 'button';
-        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; input.focus(); });
+        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; history.replaceState(null, '', location.pathname + location.search); input.focus(); });
         // A way to request corrections (Stanford web credibility): records can be wrong, and we say how to tell us.
         const fix = el('a', 'link link-block', 'Spotted a mistake? Tell us');
         fix.href = '/contact';
-        actions.append(link, how, fix, again);
+        // Send the check to a partner or family member in one tap (PLG, Eyal: shareable results; JTBD: a joint decision).
+        const share = el('button', 'plain link link-block', 'Send this check to someone');
+        share.type = 'button';
+        share.addEventListener('click', async () => {
+          const url = location.origin + full;
+          const text = 'I checked ' + company + ' on Hobwell before paying:';
+          track('Check shared');
+          if (navigator.share) { try { await navigator.share({ title: company + ' on Hobwell', text, url }); return; } catch { return; } }
+          window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+        });
+        actions.append(link, share, how, fix, again);
         card.append(actions);
         box.replaceChildren(card);
         // The route below shows the same progress: check 3 done (goal gradient).
-        const doneNote = document.querySelector('[data-done-step]');
         track('Check answered');
-        if (doneNote) { doneNote.textContent = 'Done: ' + company; doneNote.closest('.step').classList.add('is-done'); }
+        markDone(3, 'Done: ' + company);
+        // A link that brings this answer back after a refresh or when shared (M-031 to M-033, E-098).
+        history.replaceState(null, '', '#check-' + r.number);
         title.focus();
       } catch (err) {
         track('Check failed', { reason: String(err && err.message || 'error').slice(0, 20) });
@@ -608,6 +644,14 @@
       const top = document.getElementById('q-top');
       top.scrollIntoView({ block: 'center' });
       top.focus({ preventScroll: true });
+    });
+
+    // Copy the questions to paste into a message to the builder (A-045: ready-to-send questions).
+    document.querySelector('[data-copy-questions]')?.addEventListener('click', async e => {
+      const items = [...e.currentTarget.parentElement.querySelectorAll('.ticks li')].map(li => '- ' + li.textContent.trim());
+      const status = document.querySelector('[data-copy-status]');
+      try { await navigator.clipboard.writeText(items.join('\n')); status.textContent = 'Copied. Paste them into your message to the builder.'; track('Questions copied'); }
+      catch { status.textContent = 'Couldn’t copy here. Select the questions and copy them instead.'; }
     });
 
     // "See a real check": one tap runs a real check in place (Fogg: make the first step easy).
@@ -720,6 +764,14 @@
         else if (e.key === 'Escape') { close(); }
       });
       input.addEventListener('blur', () => setTimeout(close, 150));
+    });
+    // Opening a shared or refreshed link (#check-01234567) shows that answer again under the search.
+    // Waits for DOMContentLoaded so the deferred bot-protection script is ready before the check is requested.
+    const linked = /^#check-([A-Z0-9]{8})$/i.exec(location.hash);
+    if (linked) addEventListener('DOMContentLoaded', () => {
+      const top = document.getElementById('q-top');
+      top.value = linked[1].toUpperCase();
+      showAnswer(top, { number: linked[1].toUpperCase(), name: linked[1].toUpperCase() });
     });
   </script>
 </body>
