@@ -18,6 +18,12 @@ export type ShellPage = {
   scripts?: string
   /** Share image, absolute URL. */
   image?: string
+  /** An explicit robots rule (for example "noindex, follow"), for pages whose indexing depends on their content. */
+  robots?: string
+  /** Share card title and type when they differ from the page's (company checks: "<Name>: <verdict>", article). */
+  ogTitle?: string
+  ogType?: string
+  imageAlt?: string
 }
 
 const ORIGIN = 'https://hobwell.co.uk'
@@ -31,7 +37,7 @@ export function shellHead(p: ShellPage) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${p.noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
+  ${p.robots ? `<meta name="robots" content="${escapeHtml(p.robots)}">` : p.noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
   <title>${escapeHtml(p.title)}</title>
   <meta name="description" content="${escapeHtml(p.description)}">
   <link rel="canonical" href="${escapeHtml(url)}">
@@ -40,18 +46,20 @@ export function shellHead(p: ShellPage) {
   <link rel="icon" href="/hobwell/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${escapeHtml(p.ogType ?? 'website')}">
   <meta property="og:url" content="${escapeHtml(url)}">
   <meta property="og:site_name" content="Hobwell">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="${escapeHtml(p.title)}">
+  <meta property="og:title" content="${escapeHtml(p.ogTitle ?? p.title)}">
   <meta property="og:description" content="${escapeHtml(p.description)}">
   <meta property="og:image" content="${escapeHtml(image)}">
+  ${p.imageAlt ? `<meta property="og:image:alt" content="${escapeHtml(p.imageAlt)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
+  ${p.ogTitle ? `<meta name="twitter:title" content="${escapeHtml(p.ogTitle)}">` : ''}
   ${(p.jsonLd ?? []).map(ld => `<script type="application/ld+json">${safeLd(ld)}</script>`).join('\n  ')}
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-8">
-  <link rel="stylesheet" href="/hobwell/site.css?v=27">
+  <link rel="stylesheet" href="/hobwell/site.css?v=28">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <script>(function(){var h=location.hostname;if(!/(^|\\.)hobwell\\.co\\.uk$|\\.vercel\\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
