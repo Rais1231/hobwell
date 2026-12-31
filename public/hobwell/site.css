@@ -475,3 +475,11 @@ article p { max-width: 30em; }
 .section--quiet p { max-width: 30em; }
 .hp-field input { height: 0; padding: 0; border: 0; }
 .code-box { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: var(--step-small); line-height: 1.5; background: var(--surface-subtle); }
+/* Tool pages (lib/pages/tool-shell.ts): option tiles for one choice, and short date fields. */
+.choice-grid { display: grid; gap: var(--s-1); }
+@media (min-width: 640px) { .choice-grid { grid-template-columns: 1fr 1fr; } }
+.choice { display: flex; align-items: center; gap: var(--s-1); min-height: 48px; padding: var(--s-1) var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; background: var(--surface-raised); cursor: pointer; }
+.choice input { width: 20px; height: 20px; margin: 0; flex: none; }
+.choice:has(input:checked) { border-color: var(--link); background: var(--surface-subtle); font-weight: var(--weight-strong); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.field input.input-short-date { width: 12rem; max-width: 100%; }
