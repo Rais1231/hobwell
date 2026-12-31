@@ -12,7 +12,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 2. Wireframe (structure, layout, words): done
 3. Type: done (Atkinson Hyperlegible Next, chosen from the sources)
 4. Colour: done, version 2 built from the sources (v1 reused the old green/gold and looked like the old site). One meaning per colour: blue = press this (#1F5FBF button, #1B4F9C links), green = fine (results and "Sorted."), amber = ask, red = serious, cool neutrals for everything else, dark band #121A26. Role tokens in home-new.css; record runs/2026-12-31-colour.md. Awaiting Rais's verdict.
-5. Photos and one signature element: NEXT (the hero's right side on big screens is kept empty for this; not another card)
+5. Photos and signature element: done (31 Dec 2026). Hero photo (generated interim: a homeowner checking on her phone at the kitchen table, gaze toward the search, graded cool, 1024px+ only) and the signature route through the 4 checks (step 3 turns green "Done" after a live check). Record runs/2026-12-31-photo-signature.md. Biggest upgrade: a REAL photo.
 6. Final tests (all 1016 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
 
 ## How every step is done

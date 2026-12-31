@@ -128,7 +128,16 @@
     /* On the subtle band a white card separates by tone alone (Material: surface tones instead of borders). */
     .tint .card { border-color: transparent; }
     .num { display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; border: 2px solid var(--border-control); color: var(--text-muted); align-items: center; justify-content: center; font-size: var(--step-small); font-weight: var(--weight-strong); }
-    .step { padding-top: var(--s-3); border-top: 1px solid var(--border-subtle); }
+    /* Signature element: the 4 checks as one connected route (Laws of UX: uniform connectedness, goal gradient).
+       Each number sits on the line; a finished check turns green and says "Done" (green = fine; colour plus word). */
+    .step { position: relative; padding-top: var(--s-4); border-top: 2px solid var(--border-subtle); }
+    .step .num { position: absolute; top: -17px; left: 0; background: var(--surface-page); }
+    .step.is-done { border-top-color: var(--ok-mark); }
+    .step.is-done .num { border-color: var(--ok-mark); background: var(--ok-mark); color: var(--surface-raised); }
+    .step .done { display: none; color: var(--ok-text); font-weight: var(--weight-strong); }
+    .step.is-done .done { display: block; }
+    .hero-photo { display: none; }
+    @media (min-width: 1024px) { .hero-photo { display: block; align-self: center; } .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; } }
     .step-row { display: flex; gap: var(--s-2); align-items: flex-start; }
     .rows { display: flex; flex-direction: column; }
     .rows div { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) 0; border-top: 1px solid var(--border-subtle); }
@@ -165,7 +174,7 @@
     /* The four checks before you pay (upgrade 3): one row on laptops, two on tablets, one column on phones. */
     .checks { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
     @media (min-width: 768px) { .checks { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1024px) { .checks { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1024px) { .checks { grid-template-columns: repeat(4, 1fr); column-gap: 0; } .checks .step { padding-right: var(--s-3); } }
     /* Short phones (667px tall): keep the search button on the first screen with the full modular scale. */
     @media (max-width: 767px) and (max-height: 700px) { .section--hero { padding-top: var(--s-3); } .section--hero .gap-4 { gap: var(--s-2); } .section--hero .stack.gap-2:first-child { gap: var(--s-1); } .section--hero .lead { font-size: var(--step-body); } }
     /* Phones held sideways: message on the left, search on the right, so the hierarchy holds and the search stays visible. */
@@ -263,6 +272,12 @@
           </div>
           <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old. The record shows how the company is run, not how good its work is.</p>
         </div>
+        <!-- Step 5 photo: the service happening (NN/g), her gaze toward the search (NN/g, CXL), graded cool to the palette.
+             Big screens only: on phones the search stays first and nothing is downloaded (1px placeholder). -->
+        <picture class="span-4 hero-photo">
+          <source media="(min-width: 1024px)" srcset="img/home-kitchen-check-448.webp 448w, img/home-kitchen-check-895.webp 895w" sizes="(min-width: 1440px) 420px, 30vw">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" alt="" decoding="async">
+        </picture>
       </div>
     </section>
 
@@ -275,7 +290,7 @@
         <ol class="checks">
           <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
           <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p>See typical UK prices for 56 common jobs, from a dripping tap to a new boiler.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" role="status" data-done-step></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
           <li class="step stack gap-1"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p>Builders who join Hobwell show us ID and insurance, and we check both. You’ll see it on their company check.</p></li>
         </ol>
       </div>
@@ -374,7 +389,7 @@
 
   <div class="dock" hidden><button type="button" class="btn btn-main">Check a builder</button></div>
   <div class="grid-overlay" aria-hidden="true"><div class="container grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-  <div class="step-note">Step 4 of 6 · Colour <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
+  <div class="step-note">Step 5 of 6 · Photo and signature <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
 
   <script>
     // The quote never goes in the address bar: it is handed to the quote checker through this tab's sessionStorage,
@@ -500,6 +515,9 @@
         actions.append(link, how, again);
         card.append(actions);
         box.replaceChildren(card);
+        // The route below shows the same progress: check 3 done (goal gradient).
+        const doneNote = document.querySelector('[data-done-step]');
+        if (doneNote) { doneNote.textContent = 'Done: ' + company; doneNote.closest('.step').classList.add('is-done'); }
         title.focus();
       } catch {
         location.href = full;
