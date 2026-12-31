@@ -39,12 +39,38 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 ## Records of every run
 `docs/design-rulebook/runs/`: wireframe, wireframe-rerun, upgrades, missed-upgrades, type, writing-pass, colour.
 
-## Open items
-- Building other pages: start with chapters 28 (page types) and 29 (our business); ranked next pages in runs/2026-12-31-ten-angles.md.
-- Chapters 15 to 17 (enhance, commonly missed, strong additions) applied to sections 2 and 3 and the answer: runs/2026-12-31-enhance.md lists the ranked upgrades still open and 10 more angles worth their own 100 rules.
-- Read first for launch: MEASURES.md (success measures + baseline), TESTING.md (5-homeowner test), LAUNCH.md (checklist, rollback, after-launch).
-- Missed steps found by chapter 14 (runs/2026-12-31-complete-setup.md: 37 missed, 22 partly). Before the swap: restore dropped homepage links (sign-in/account and 17 more), copy the live head (canonical, Open Graph, favicons, manifest, theme-color, JSON-LD, Vercel Analytics and Speed Insights), decide how the draft loads site-nav.js (cookie consent, Meta Pixel, menu, page turns), define success measures and record a baseline, remove noindex, write a launch checklist and rollback plan.
-- Founder quote wording (Rais).
-- 5-homeowner test (script not written yet).
-- Check type rendering on a Windows PC.
-- Search Console words: too thin so far, recheck monthly.
+## What's left: the whole plan (31 December 2026)
+Gathered from LAUNCH.md, MEASURES.md, SITE-MAP.md, runs/2026-12-31-legal-pages.md and runs/2026-12-31-enhance.md.
+Done and no longer open: the chapter 14 missed steps (links, head, site-core, measures, noindex, checklist, rollback),
+the 5-homeowner test (Rais skipped it; walkthrough instead), the swap itself (PR #268).
+
+### A. Before launch: only Rais can do these
+1. Founder quote: send your own words (the homepage "What's the catch?" quote is a draft).
+2. Real devices, about 15 minutes, on the #268 preview: iPhone (Safari, VoiceOver on), a Windows PC (Edge, Narrator,
+   high-contrast mode, how the type looks), Firefox anywhere.
+3. Speed on a real phone: PageSpeed Insights on the #268 preview, mobile. Pass = LCP under 2.5 s, CLS under 0.1.
+4. Merge #267, then #268. That is the launch.
+
+### B. Straight after launch (LAUNCH.md list): about 30 minutes
+v0 can do: phone and laptop look, one real check, quote hand-off, link check, cookie banner. Rais: a watch sign-up
+with a team address, share the link in WhatsApp, Search Console "request indexing" for `/`.
+
+### C. After launch: pages still on the old design, one chat each, in this order
+1. "Check a builder" search results (?q=), plus the website, VAT and gas lookups. Main path from the homepage.
+2. "For trades" (/business) with the paid support forms (Stripe) and the ?claim= page. Money.
+3. Company result pages (/check/<number>): carry over the index rule and FAQ data first. ~3,000 pages in Google.
+4. Town and trade-in-town pages: the "only index once enough businesses" rule first.
+5. Privacy, once A-legal below is answered.
+6. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
+   the 6 tool pages.
+7. Terms, after a solicitor.
+
+### D. Answers needed from Rais (no building)
+- Privacy: lawful basis for each use, ICO registration number, how long records are kept.
+- Terms: a solicitor's read.
+- Real photos: a real homeowner photo for the hero and a founder photo (the biggest trust gain).
+
+### E. Parked on purpose: don't start until the 2-week review
+The 2-week and 6-week reviews (MEASURES.md) decide these: compare builders, payment reminders, glossary, no-result
+search log, recommend/share, Google Business Profile, builders adding to their record, changelog, new favicon/logo.
+No new rule chapters unless Rais asks. Search Console words: recheck monthly.
