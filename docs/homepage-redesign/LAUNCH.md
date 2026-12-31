@@ -12,7 +12,8 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 - [ ] Real phone on 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms (performance budget below)
 - [ ] Founder quote wording approved by Rais
 - [ ] Decide: page turns and menu panels on other pages (old design) stay or go
-- [ ] Page list agreed and the merges in SITE-MAP.md added as 301 redirects (about 60 pages, down from 158)
+- [x] Page list agreed and the merges in SITE-MAP.md added as 301 redirects (158 to 83 now)
+- [ ] At the swap: add swapRedirects (old guides) in next.config.mjs
 - [ ] site-nav.js changed to load site-core.js, so consent and the Meta Pixel live in one place
 
 ## The swap

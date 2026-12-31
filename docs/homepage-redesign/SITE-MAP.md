@@ -65,3 +65,18 @@ Already right: /high-wycombe/electricians and the other town/trade pairs already
 /a, /i, /n, /p, /q, /r, /receipt, /pay, /sign, /slot, /lock, /pass, /verify, /pc, /d, /leaflet, /neighbour-notes,
 /no-post, /deposit-check, /home-pack, /embed, /mcp, /.well-known, /llms.txt, /openapi.json. All already not indexed
 or not HTML.
+
+## Done (31 December 2026, Rais: "do what the recommendations are")
+Live as soon as the branch is merged (next.config.mjs focusRedirects, app/sitemap.ts):
+- 301s: /quote-check, /quote-compare to the quote checker; /join, /no-lead-fees, /subcontractors and the 3
+  "alternative" pages to /business; the trade tools (late payment interest, CIS VAT, MTD) to /business; landlord,
+  home grants and /survey-check to /tools; /how-we-check to /about; /accountants, /web-developers and /new to /.
+- Cost pages: still there for people, hidden from search (X-Robots-Tag noindex, follow) and out of the sitemap.
+- Sitemap: 158 to 83 addresses. At the swap, the 26 old guides become the 4 new ones: about 61.
+- Main menu: "Prices" (the cost pages) replaced by "Check a quote"; "Job prices" taken out of the footer.
+Kept after checking: /rules (the marketplace rules and disputes, Y-085, linked from 34 files) and /open (open data,
+G-063), both linked from the new About page. /partners, the 2 Chrome extension pages and /developers stay.
+At the swap: next.config.mjs swapRedirects sends the 26 old guides to the closest new page.
+Gap found: nothing new answers "how do I check a builder's bank details". Payment fraud is core to "before you pay",
+so it's the next guide to build (evidence first, as in runs/2026-12-31-help-rebuild.md).
+Also next: the /tools hub (old design) still lists the tools that now redirect; it gets rebuilt with the 6 kept.

@@ -4,8 +4,6 @@ import { listedIn } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
 import { localGuideFor } from '@/lib/local-guides'
 import { openTrades, type OpenTrade } from '@/lib/open-standard'
-import { NATIONAL_SERVICES } from '@/lib/national-services'
-import { quoteJobs } from '@/lib/quote-check'
 import { pricesReady } from '@/lib/research/prices'
 import { TOWN_TRADES, TOWNS } from '@/lib/towns'
 
@@ -14,7 +12,8 @@ export const revalidate = 3600
 
 const origin = () => (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://hobwell.co.uk')
 
-// Only pages worth finding in search, and every one of them is indexable. Utility pages (contact, help,
+// Only pages worth finding in search, and every one of them is indexable. Cost pages are not indexed until their
+// ranges come from real prices (next.config.mjs, docs/homepage-redesign/SITE-MAP.md). Utility pages (contact, help,
 // privacy) are left to ordinary links, and /brief is noindex (it's a form, not content), so it isn't listed.
 const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
@@ -22,19 +21,9 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/doorstep', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/check/companies', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/tools', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/new', priority: 0.6, changeFrequency: 'weekly' },
-  { path: '/quote-check', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/survey-check', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/quote-compare', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/join', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/builder-contract', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/tools/cis-vat-calculator', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/building-regs', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/listed-building-check', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/tools/home-grants', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/tools/late-payment-interest', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/tools/mtd-check', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/tools/landlord-compliance', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/quote-analyser', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tools/complaint-letter', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tools/quote-widget', priority: 0.5, changeFrequency: 'monthly' },
@@ -42,16 +31,10 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/tools/company-watch', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/business', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/no-lead-fees', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/subcontractors', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/quote-links-extension', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/contractor-check-extension', priority: 0.5, changeFrequency: 'monthly' },
-  { path: '/checkatrade-alternative', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/bark-alternative', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/mybuilder-alternative', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/rules', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/how-we-check', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/open', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/jobs-waiting', priority: 0.6, changeFrequency: 'daily' },
   { path: '/research', priority: 0.6, changeFrequency: 'weekly' },
@@ -63,14 +46,13 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
 ]
 
 // Local pages, following the thin-page rule in lib/locations.ts so the sitemap never lists a noindex page:
-//   - /<trade> indexes and the UK-wide professional service pages, always
+//   - /<trade> indexes, always (the UK-wide accountant and web developer pages were removed: SITE-MAP.md)
 //   - /<trade>/<county>, always (regions rank first, before each town has businesses)
 //   - /<trade>/<town or city>, once INDEX_MIN_LISTED listed businesses offer that trade there
 //   - /<town> hubs, once INDEX_MIN_LISTED listed businesses of any trade cover the town
 function localPages(records: OpenTrade[]) {
   const always = [
     ...TOWN_TRADES.map(trade => ({ path: `/${trade.slug}`, priority: 0.8 })),
-    ...NATIONAL_SERVICES.map(s => ({ path: `/${s.slug}`, priority: 0.8 })),
   ]
   const tradePages = TOWN_TRADES.flatMap(trade =>
     LOCATIONS.filter(location => localGuideFor(trade.slug, location.slug) || isIndexable(location, listedIn(records, location, trade.service).length)).map(location => ({
@@ -89,19 +71,16 @@ function localPages(records: OpenTrade[]) {
 // ~150 are what Google reads first, and Search Console reports the two groups separately.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const [records, guides, pricesLive, jobs] = await Promise.all([
+  const [records, guides, pricesLive] = await Promise.all([
     openTrades().catch(() => []),
     publishedGuides().catch(() => []),
     pricesReady(),
-    quoteJobs().catch(() => []),
   ])
   // The price report only joins the sitemap once it publishes itself (lib/research/prices.ts).
   const research = pricesLive ? [{ path: '/research/home-repair-prices', priority: 0.7, changeFrequency: 'daily' as const }] : []
   return [
     ...[...PAGES, ...research, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
     ...guides.map(g => ({ url: `${base}/guides/${g.slug}`, lastModified: g.data.reviewed, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    { url: `${base}/cost`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    ...jobs.map(j => ({ url: `${base}/cost/${j.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
   ]
 }

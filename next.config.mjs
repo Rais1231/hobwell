@@ -46,6 +46,31 @@ const previousSiteRedirects = [
   { source: '/corrections', destination: '/contact', permanent: true },
 ]
 
+// Fewer, focused pages (docs/homepage-redesign/SITE-MAP.md): Google's helpful-content guidance asks for one primary
+// purpose, its spam policies treat near-identical pages as doorways and name "consolidating several pages into one"
+// as a proper redirect, and the rulebook wants one address per job (G-037). Pages that did the same job as another
+// go to that page; pages outside "check a builder before you pay" go to their nearest hub.
+const focusRedirects = [
+  { source: '/quote-check', destination: '/tools/quote-analyser', permanent: true },
+  { source: '/quote-compare', destination: '/tools/quote-analyser', permanent: true },
+  { source: '/:slug(join|no-lead-fees|subcontractors|checkatrade-alternative|bark-alternative|mybuilder-alternative)', destination: '/business', permanent: true },
+  { source: '/tools/:slug(late-payment-interest|cis-vat-calculator|mtd-check)', destination: '/business', permanent: true },
+  { source: '/tools/:slug(landlord-compliance|home-grants)', destination: '/tools', permanent: true },
+  { source: '/survey-check', destination: '/tools', permanent: true },
+  { source: '/how-we-check', destination: '/about', permanent: true },
+  { source: '/:slug(accountants|web-developers|new)', destination: '/', permanent: true },
+]
+
+// The old guides, for the swap (LAUNCH.md): add ...swapRedirects to redirects() in the same change that makes the new
+// guides live (lib/pages/guide-page.ts). Not before: until then these old pages are still the live ones.
+const quoteChecker = '/tools/quote-analyser'
+const reputable = '/guides/how-to-check-a-builder-is-reputable'
+export const swapRedirects = [
+  { source: '/guides/:slug(check-gas-safe-engineer|check-electrician-registered|check-builder-bank-details-before-paying)', destination: reputable, permanent: true },
+  { source: '/guides/:slug(questions-before-accepting-a-quote|.*-cost)', destination: quoteChecker, permanent: true },
+  { source: '/guides/:slug(paperwork-to-keep-for-home-work|bleed-a-radiator|find-and-turn-off-your-stopcock|fix-a-door-that-wont-latch|frozen-condensate-pipe|burst-pipe|hedge-cutting-nesting-season|boiler-pressure)', destination: '/guides', permanent: true },
+]
+
 /** @type {import('next').NextConfig} */
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
@@ -144,6 +169,7 @@ const nextConfig = {
       { source: '/tools.html', destination: '/tools', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
       { source: '/open.html', destination: '/open', permanent: true },
+      ...focusRedirects,
       ...previousSiteRedirects,
       ...townTradeRedirects,
     ]
@@ -189,6 +215,10 @@ const nextConfig = {
         ],
       },
       { source: '/embed/:path*', headers: [{ key: 'Content-Security-Policy', value: csp('*') }] },
+      // The cost pages stay for people (the quote checker links to them) but out of search until their ranges come
+      // from real prices with a source (SITE-MAP.md; never publish unsourced numbers).
+      { source: '/cost/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
+      { source: '/cost', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
       // The installable app: phones must always re-check these, or an old service worker could linger.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'text/javascript; charset=utf-8' }] },
       { source: '/manifest.webmanifest', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'application/manifest+json' }] },
