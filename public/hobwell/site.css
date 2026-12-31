@@ -493,3 +493,15 @@ article p { max-width: 30em; }
 .rows--long > div { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-1); }
 .rows--long dd { margin: 0; text-align: left; font-weight: normal; }
 .rows--long dt { font-weight: var(--weight-strong); color: var(--text); }
+/* Home work agreement (lib/pages/tools/agreement.ts). */
+.stage-row { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: var(--s-1) var(--s-2); align-items: end; }
+.stage-row .field { display: flex; flex-direction: column; gap: 4px; font-weight: var(--weight-strong); }
+.stage-row button { grid-column: 1 / -1; justify-self: start; }
+.agreement-doc { background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 16px; padding: var(--s-3); }
+.doc-clauses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.doc-clauses p { margin: 4px 0 0; }
+.doc-quote { display: block; margin-top: var(--s-1); padding: var(--s-1) var(--s-2); background: var(--surface-subtle); border-radius: 8px; }
+.doc-stages { display: flex; flex-direction: column; gap: 4px; }
+.doc-stage { display: flex; justify-content: space-between; gap: var(--s-2); }
+.doc-block { display: block; margin-top: var(--s-1); }
+@media (min-width: 1024px) { .agreement-preview { position: sticky; top: var(--s-3); align-self: start; } }
