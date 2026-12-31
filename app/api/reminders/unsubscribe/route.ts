@@ -1,3 +1,4 @@
+import { confirmPage } from '@/lib/pages/message'
 import { limited } from '@/lib/rate-limit'
 import { unsubscribeByToken } from '@/lib/reminders'
 
@@ -8,7 +9,8 @@ const page = (title: string, text: string) =>
   )
 
 // One-click unsubscribe from reminder emails. Works without signing in; the token is private to that person's emails.
-export async function GET(req: Request) {
+// The button on the page above, and mail apps' own one-click "Unsubscribe", both land here.
+export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   if (await limited(`unsubscribe:${ip}`, 30)) return page('Please try again shortly', 'Too many requests just now.')
   const token = new URL(req.url).searchParams.get('t') ?? ''
@@ -16,4 +18,11 @@ export async function GET(req: Request) {
   return done
     ? page('Reminder emails are off', 'You won’t get check-in emails from Hobwell any more. Your check-ins are still saved, and you can turn emails back on any time.')
     : page('That link didn’t work', 'It may be out of date. You can turn reminder emails off from your account instead.')
+}
+
+// Opening the link only asks for confirmation: mail scanners and link previews open every link in an email, so a plain
+// visit must never change anything (RFC 8058, OWASP). The button posts to this same address.
+export async function GET(req: Request) {
+  const url = new URL(req.url)
+  return confirmPage('Stop reminder emails?', 'Press the button to stop them. Nothing changes until you do.', url.pathname + url.search, 'Stop the emails', { href: '/', label: 'Back to Hobwell' })
 }

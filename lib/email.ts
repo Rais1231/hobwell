@@ -9,7 +9,11 @@ const sender = () => (domain() ? `Hobwell <hello@${domain()}>` : '')
 
 export const emailReady = () => Boolean(process.env.RESEND_API_KEY && sender())
 
-export async function sendEmail(email: { to: string; subject: string; text: string; html?: string }) {
+/**
+ * `unsubscribeUrl` adds the List-Unsubscribe and one-click headers (RFC 8058) that Gmail and Yahoo ask of senders,
+ * so mail apps can show their own "Unsubscribe" button. The URL must accept a POST that removes the subscription.
+ */
+export async function sendEmail(email: { to: string; subject: string; text: string; html?: string; unsubscribeUrl?: string }) {
   if (!emailReady()) {
     console.warn('[email] Not sent: RESEND_API_KEY or RESEND_EMAIL_DOMAIN is missing.')
     return false
@@ -25,6 +29,7 @@ export async function sendEmail(email: { to: string; subject: string; text: stri
       ...(email.html ? { html: email.html } : {}),
       ...(usesLogo ? { attachments: [{ filename: 'hobwell.png', content: EMAIL_LOGO_PNG_BASE64, contentType: 'image/png', contentId: LOGO_CID }] } : {}),
       replyTo: `hello@${domain()}`,
+      ...(email.unsubscribeUrl ? { headers: { 'List-Unsubscribe': `<${email.unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
     })
     if (error) {
       console.error('[email] Send failed:', error.name, error.message)

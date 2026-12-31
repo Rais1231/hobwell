@@ -17,3 +17,6 @@ Each result is one of: **Pass**, **Fail**, **Open** (needs real people or data t
 
 1. **Problems:** rules the page breaks, by severity, all fixed before moving on.
 2. **Upgrades:** the strongest positive recommendations from the sources that the page doesn't do yet, ranked by impact, with effort and the recipe step they belong to. Passing every rule only means nothing is wrong; upgrades are what make the page better.
+
+## Building other pages
+Start with chapter 28 (what each page type includes) and chapter 29 (our business), then follow the same stages. Use chapters 18 to 27 for their areas: search, email, brand, the trades side, data display, ethics and inclusion, experiments, support, landing pages, security.

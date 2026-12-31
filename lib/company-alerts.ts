@@ -17,7 +17,8 @@ import { latestPetition } from '@/lib/gazette'
 // better: insolvency, a strike-off proposal, dissolution, overdue accounts, or recovering from any of these. Also
 // director appointments and resignations, and a move of registered office.
 //
-// Nothing is sent until the address confirms. Each email links to a one-click unsubscribe that deletes the alert.
+// Nothing is sent until the address confirms. Each email links to an unsubscribe page (one press deletes the alert) and
+// carries a one-click List-Unsubscribe header for mail apps.
 
 const DAY = 86_400_000
 const CONFIRM_FOR_DAYS = 7
@@ -149,7 +150,8 @@ export async function checkCompanyAlerts(link: (path: string) => string) {
       if (newPetition && petition) changes.unshift(`A petition to wind up the company was published in The Gazette on ${petition.published}. A creditor has asked the court to close it. Hold off further payments and ask the company about it. The notice: ${petition.url}`)
       if (changes.length) {
         if (!changed.includes(number)) changed.push(number)
-        await sendEmail({ to: w.email, ...companyAlertChangeEmail({ name: w.name, number, changes, serious: Boolean(now.reason) || now.insolvency || newPetition }, link, `/api/company-alerts/unsubscribe?t=${w.unsubscribeToken}`) })
+        const unsubscribePath = `/api/company-alerts/unsubscribe?t=${w.unsubscribeToken}`
+        await sendEmail({ to: w.email, ...companyAlertChangeEmail({ name: w.name, number, changes, serious: Boolean(now.reason) || now.insolvency || newPetition }, link, unsubscribePath), unsubscribeUrl: link(unsubscribePath) })
         emailed++
       }
     }
