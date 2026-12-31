@@ -295,5 +295,5 @@ article p { max-width: 30em; }
 .choice:has(input:checked) { border-color: var(--action); }
 .choice input { width: 20px; height: 20px; accent-color: var(--action); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-#toggle-password { display: inline-flex; align-items: center; min-height: 44px; }
+#toggle-password, #toggle-new-password { display: inline-flex; align-items: center; min-height: 44px; }
 .kind legend { padding: 0; margin-bottom: var(--s-1); }

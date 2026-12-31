@@ -16,7 +16,9 @@
   const lens = sentences.map(s => s.split(/\s+/).length);
   const long = sentences.filter(s => s.split(/\s+/).length > 25);
   put('W-002', long.length === 0, 'Average ' + (lens.reduce((a, b) => a + b, 0) / lens.length).toFixed(1) + ' words, longest ' + Math.max(...lens) + (long.length ? ': "' + long[0].slice(0, 60) + '…"' : ''));
-  const h1s = document.querySelectorAll('h1'); put('I-004', h1s.length === 1, h1s.length + ' H1');
+  // Only what's shown counts: pages with steps keep the other steps' headings hidden.
+  const shown = el => !el.closest('[hidden]') && el.getClientRects().length > 0;
+  const h1s = [...document.querySelectorAll('h1')].filter(shown); put('I-004', h1s.length === 1, h1s.length + ' H1');
   const levels = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
   put('I-013', !levels.some((l, i) => i && l > levels[i - 1] + 1), 'Outline ' + levels.join(' '));
   put('I-022', document.querySelectorAll('header nav a').length <= 7, document.querySelectorAll('header nav a').length + ' main navigation items');
@@ -26,7 +28,7 @@
   put('I-025', !!logo && logo.getAttribute('href') === '/', 'Logo links to /');
   const t = document.title; put('I-036', /^Hobwell/.test(t), 'Title starts "' + t.slice(0, 30) + '…"'); put('W-048', t.length <= 65, 'Title is ' + t.length + ' characters');
   put('W-049', !!document.querySelector('meta[name="description"]'), document.querySelector('meta[name="description"]') ? 'Present' : 'No meta description');
-  const mains = [...document.querySelectorAll('main > section')].map(s => s.querySelectorAll('.btn-main').length); put('I-041', mains.every(n => n <= 1), 'Main buttons per section: ' + mains.join(','));
+  const mains = [...document.querySelectorAll('main > section')].map(s => [...s.querySelectorAll('.btn-main')].filter(shown).length); put('I-041', mains.every(n => n <= 1), 'Main buttons per section: ' + mains.join(','));
   // A data table has header cells (Few, WCAG); a table without any is being used for layout.
   put('I-076', ![...document.querySelectorAll('main table')].some(t => !t.querySelector('th')), 'No layout tables (data tables with headers allowed)');
   const searches = [...document.querySelectorAll('[role=search]')];
