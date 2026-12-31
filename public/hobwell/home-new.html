@@ -29,7 +29,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-3">
-  <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
+  <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
@@ -54,6 +54,7 @@
     .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
     /* Measure: about 70 characters, measured in Atkinson (34em gave 76). Not ch: 1ch is the wide zero, so it overcounts. */
     main p, main dd, main li { max-width: 31em; text-wrap: pretty; }
+    main .hint, main .small { max-width: 30em; }
     .h3 { text-wrap: balance; }
     main p.lead { text-wrap: balance; }
     .nowrap { white-space: nowrap; }
@@ -305,7 +306,7 @@
         <figure class="span-4 hero-photo">
           <picture>
             <source media="(min-width: 1024px)" srcset="img/home-kitchen-van-448.webp 448w, img/home-kitchen-van-895.webp 895w" sizes="(min-width: 1440px) 420px, 30vw">
-            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" alt="A homeowner reads her phone at the kitchen table, a builder’s quote in front of her and a van parked outside." decoding="async">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" fetchpriority="high" alt="A homeowner reads her phone at the kitchen table, a builder’s quote in front of her and a van parked outside." decoding="async">
           </picture>
           <figcaption class="small">Quote on the table, van outside: the moment to check.</figcaption>
         </figure>
@@ -336,7 +337,7 @@
           <h3 class="h3">Paste your quote</h3>
           <div class="field">
             <label for="quote">Your builder’s quote</label>
-            <p id="quote-hint" class="hint">Copy it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask.</p>
+            <p id="quote-hint" class="hint">Copy it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask. Pasted text is checked in your browser and isn’t sent to us.</p>
             <p id="quote-error" class="error" role="alert">Error: paste a bit more of the quote, at least a few lines.</p>
             <textarea id="quote" maxlength="30000" aria-describedby="quote-hint quote-error"></textarea>
           </div>
@@ -577,7 +578,10 @@
         const again = el('button', 'plain link link-block', 'Check another builder');
         again.type = 'button';
         again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; input.focus(); });
-        actions.append(link, how, again);
+        // A way to request corrections (Stanford web credibility): records can be wrong, and we say how to tell us.
+        const fix = el('a', 'link link-block', 'Spotted a mistake? Tell us');
+        fix.href = '/contact';
+        actions.append(link, how, fix, again);
         card.append(actions);
         box.replaceChildren(card);
         // The route below shows the same progress: check 3 done (goal gradient).
