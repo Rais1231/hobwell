@@ -59,7 +59,7 @@ export function shellHead(p: ShellPage) {
   ${(p.jsonLd ?? []).map(ld => `<script type="application/ld+json">${safeLd(ld)}</script>`).join('\n  ')}
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-8">
-  <link rel="stylesheet" href="/hobwell/site.css?v=28">
+  <link rel="stylesheet" href="/hobwell/site.css?v=29">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <script>(function(){var h=location.hostname;if(!/(^|\\.)hobwell\\.co\\.uk$|\\.vercel\\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
