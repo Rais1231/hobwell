@@ -13,10 +13,10 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 3. Type: done (Atkinson Hyperlegible Next, chosen from the sources)
 4. Colour: done, version 2 built from the sources (v1 reused the old green/gold and looked like the old site). One meaning per colour: blue = press this (#1F5FBF button, #1B4F9C links), green = fine (results and "Sorted."), amber = ask, red = serious, cool neutrals for everything else, dark band #121A26. Role tokens in home-new.css; record runs/2026-12-31-colour.md. Awaiting Rais's verdict.
 5. Photos and one signature element: NEXT (the hero's right side on big screens is kept empty for this; not another card)
-6. Final tests (all 916 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
+6. Final tests (all 1016 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
 
 ## How every step is done
-- Read the rulebook chapter for the step first: `docs/design-rulebook/` (916 rules, 54 sources; `stages.md` says which chapters apply when).
+- Read the rulebook chapter for the step first: `docs/design-rulebook/` (1016 rules, 54 sources plus the headline specialists; `stages.md` says which chapters apply when).
 - Apply the sources' strongest positive recommendations, not only their failure rules. Record applied / not applied with reasons in `docs/design-rulebook/runs/`.
 - Every run has two lenses: problems (fix them) and ranked upgrades (offer them).
 - Verify every claim in code or data before writing it. Never invent numbers.
@@ -25,7 +25,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 - Work lean on credits: short replies, screenshots only for decisions.
 
 ## Decisions so far (don't undo without asking)
-- Headline (his pick, 31 Dec 2026, from the wording rules): "Is your builder legit? Check before you pay." Replaced "The right builder. The right price. Sorted." (no more "Sorted." in green). Test with homeowners at step 6.
+- Headline: "Check your builder’s official record before you pay." Built from the new chapter 12 (100 headline rules: Ogilvy, Caples, Schwartz, Wiebe, CXL, NN/g, Dry…), scored 36/44 against 7 other candidates (runs/2026-12-31-headline.md). Test the top 3 with homeowners at step 6. "Sorted." is retired.
 - Hero is single-focus: headline, search, then the answer appears directly under the search. "See a real check: Wickes Building Supplies" runs a live check. No card beside the search (it copied the old homepage and broke one-focal-point).
 - Wording rebuilt from chapter 11 (runs/2026-12-31-wording-build.md), around the homeowner's word "deposit".
   Lead: "Type your builder’s name and see their company’s official record in seconds. Is it trading? Are its accounts late? Has a director been banned?" Button: "Check this builder". Sources' headline to test: "Is your builder legit? Check before you pay a deposit."

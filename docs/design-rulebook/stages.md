@@ -4,7 +4,7 @@ The rulebook is run in stages, matching the design recipe, so unfinished steps d
 
 | Recipe step | Chapters checked |
 | --- | --- |
-| 1–2 Structure and wireframe | 11 Wording (applied first, positive practice), then 1 Information, 2 Words, 3 Layout, 7 Actions and forms, 8 Accessibility |
+| 1–2 Structure and wireframe | 12 Headlines (builds every headline), 11 Wording (applied first, positive practice), then 1 Information, 2 Words, 3 Layout, 7 Actions and forms, 8 Accessibility |
 | 3 Type | adds 5 Type |
 | 4 Colour | adds 6 Colour |
 | 5 Photos and signature element | adds 4 Visual design |
