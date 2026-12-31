@@ -20,7 +20,7 @@ const choice = (name: string, value: string, label: string) =>
 const question = (n: number, name: string, legend: string, options: [string, string][], hint = '') => `
           <fieldset class="flex flex-col gap-3">
             <legend class="max-w-2xl text-lg font-normal leading-snug tracking-tight">${n}. ${legend}</legend>
-            ${hint ? `<p class="-mt-1 max-w-2xl text-sm leading-relaxed text-[#4E5B4C]">${hint}</p>` : ''}
+            ${hint ? `<p class="-mt-1 max-w-2xl text-sm leading-relaxed text-[#465245]">${hint}</p>` : ''}
             <div class="flex flex-wrap gap-2">${options.map(([value, label]) => choice(name, value, label)).join('')}</div>
           </fieldset>`
 
@@ -34,7 +34,7 @@ export function grantsCheckBody() {
           ${question(4, 'income', 'Is your household income £36,000 a year or less, or does anyone get means-tested benefits?', [['low', 'Yes'], ['high', 'No'], ['unsure', 'Not sure']], 'Means-tested benefits include Universal Credit, Pension Credit, Income Support and income-based Jobseeker’s Allowance.')}
           ${question(5, 'epc', 'What is the home’s energy rating (EPC)?', [['dg', 'D, E, F or G'], ['ac', 'A, B or C'], ['unknown', 'I don’t know']], `You can <a href="https://www.gov.uk/find-energy-certificate" target="_blank" rel="noopener noreferrer" class="${link}">look it up free on GOV.UK<span class="sr-only"> (opens in a new tab)</span></a> with your postcode.`)}
           ${question(6, 'disability', 'Does anyone living there need changes to the home because of a disability or age-related needs?', [['yes', 'Yes'], ['no', 'No']], 'For example a stairlift, ramp, level-access shower or downstairs bedroom.')}
-          <p id="grants-status" role="status" class="text-sm text-[#4E5B4C]">Answer all six to see your results.</p>
+          <p id="grants-status" role="status" class="text-sm text-[#465245]">Answer all six to see your results.</p>
         </form>
 
         <section id="grants-result" hidden="" aria-live="polite" aria-labelledby="grants-title" class="flex flex-col gap-5 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-7">
@@ -54,7 +54,7 @@ export function grantsCheckBody() {
           </div>
         </section>
 
-        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
+        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#465245] sm:p-6">
           <p><span class="text-[#263E34]">A guide to the official rules, checked against GOV.UK on ${GRANTS_CHECKED_ON}.</span> Each scheme makes the final decision, and some depend on your council having funding left. Schemes change, so check the official page before you commit to any work. The Energy Company Obligation (ECO4) closes on 31 December 2026 and isn’t included. Your answers stay in your browser: nothing is sent to Hobwell or anyone else.</p>
         </aside>
 
@@ -64,7 +64,7 @@ export function grantsCheckBody() {
             const form = $('grants-form');
             const LINK = '${link}';
             const ext = (url, label) => ' <a href="' + url + '" target="_blank" rel="noopener noreferrer" class="' + LINK + '">' + label + '<span class="sr-only"> (opens in a new tab)</span></a>';
-            const row = (iconName, title, body, tone) => '<div class="flex items-start gap-3 py-4"><span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full ' + tone + '"><i data-lucide="' + iconName + '" style="width:16px;height:16px"></i></span><div class="flex flex-col gap-1"><p class="text-[15px] text-[#263E34]">' + title + '</p><p class="text-[15px] leading-relaxed text-[#4E5B4C]">' + body + '</p></div></div>';
+            const row = (iconName, title, body, tone) => '<div class="flex items-start gap-3 py-4"><span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full ' + tone + '"><i data-lucide="' + iconName + '" style="width:16px;height:16px"></i></span><div class="flex flex-col gap-1"><p class="text-[15px] text-[#263E34]">' + title + '</p><p class="text-[15px] leading-relaxed text-[#465245]">' + body + '</p></div></div>';
             const YES = 'bg-[#244B3D] text-[#FFFFFF]', MAYBE = 'bg-[#FAF0DF] text-[#5C4A2E]', NO = 'bg-[#F0F3E9] text-[#244B3D]';
             const NAMES = ['nation', 'tenure', 'heating', 'income', 'epc', 'disability'];
             const BUS = 'https://www.gov.uk/apply-boiler-upgrade-scheme';

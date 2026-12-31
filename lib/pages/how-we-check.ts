@@ -51,7 +51,7 @@ export async function howWeCheckPage(origin: string) {
         <h1 class="mt-6 ${ui.h1}">How we check our prices and facts</h1>
         <p class="mt-6 ${ui.lead}">Where the prices, company checks and guidance on Hobwell come from, how often we review them, and how to tell us if something’s wrong.</p>
         <nav aria-label="On this page" class="mt-8 flex flex-wrap gap-2">${SECTIONS.map(s => `<a href="#${s.id}" class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">${s.title}</a>`).join('')}</nav>
-        ${SECTIONS.map(s => `<section id="${s.id}" aria-labelledby="${s.id}-title" class="mt-12 scroll-mt-6"><h2 id="${s.id}-title" class="${ui.h3}">${s.title}</h2><div class="mt-3 flex flex-col gap-3 text-[15px] leading-relaxed text-[#4E5B4C] [&_strong]:font-medium [&_strong]:text-[#263E34]">${s.body}</div></section>`).join('')}
+        ${SECTIONS.map(s => `<section id="${s.id}" aria-labelledby="${s.id}-title" class="mt-12 scroll-mt-6"><h2 id="${s.id}-title" class="${ui.h3}">${s.title}</h2><div class="mt-3 flex flex-col gap-3 text-[15px] leading-relaxed text-[#465245] [&_strong]:font-medium [&_strong]:text-[#263E34]">${s.body}</div></section>`).join('')}
       </article>`
   return homeScale(
     renderPage(

@@ -1,0 +1,231 @@
+/* The new homepage, built one recipe step at a time (see the design recipe).
+   Step 1, the canvas and grid: every size and gap on the page comes from these tokens. Nothing else is allowed. */
+
+:root {
+  /* The 8-point rule: spacing only ever uses these steps. */
+  --s-1: 8px;    /* related lines */
+  --s-2: 16px;   /* inside a group */
+  --s-3: 24px;   /* between cards, grid gutter */
+  --s-4: 32px;   /* card padding, proof bar */
+  --s-6: 48px;   /* section header to content */
+  --s-8: 64px;   /* between sections on phones */
+  --s-12: 96px;  /* between sections on laptops */
+  --s-16: 128px; /* hero on laptops: it owns the first screen */
+
+  /* The canvas: 1200px of content inside a 1440px frame, 12 columns. */
+  --content: 1200px;
+  --cols: 12;
+  --gutter: var(--s-3);
+  --margin: var(--s-3);
+  --section: var(--s-8);
+}
+
+@media (min-width: 1024px) {
+  :root { --section: var(--s-12); }
+}
+
+/* Step 3, type. Atkinson Hyperlegible Next (Braille Institute, SIL Open Font License), chosen against every
+   font-sensitive rule in docs/design-rulebook from the 11 fonts the sources recommend: clearest look-alike characters
+   (I l 1, O 0, B 8, rn m) at reading sizes, slashed zero, darkest small text. Self-hosted variable font, two subsets,
+   with a size-matched fallback so text doesn't jump when the font arrives. One fluid scale from 360px to 1440px wide
+   (Utopia), in rem so the reader's own font setting scales it. Neighbouring sizes at least 1.15x apart; two weights. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 99.1%;
+  ascent-override: 99.3%;
+  descent-override: 31.89%;
+  line-gap-override: 0%;
+}
+:root {
+  --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback', system-ui, sans-serif;
+  /* A true modular scale (Bringhurst, Latin, Every Layout), fluid between 360 and 1440px wide (Utopia): body 18 -> 20px
+     (GOV.UK body 19; Latin 18-21 on desktop), ratio 1.2 on phones -> 1.25 on desktop. Steps: -1 small, 0 body,
+     1 lead and card titles, 3 section headings, 5 the hero. Small text reaches USWDS's 16px minimum on desktop. */
+  --step-small: clamp(0.9375rem, 0.9167rem + 0.0926vw, 1rem);         /* step -1: 15 -> 16px */
+  --step-body: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);        /* step 0: 18 -> 20px */
+  --step-lead: clamp(1.35rem, 1.2792rem + 0.3148vw, 1.5625rem);       /* step 1: 21.6 -> 25px */
+  --step-h3: var(--step-lead);                                        /* step 1, set apart by weight */
+  --step-h2: clamp(1.944rem, 1.7782rem + 0.7369vw, 2.4414rem);        /* step 3: 31.1 -> 39.1px */
+  --step-h1: clamp(2.25rem, 1.7708rem + 2.1296vw, 3.8147rem);        /* 36px on the smallest phones (so the headline stays within 3 lines at 360px, T-078) -> step 5, 61px */
+  --weight-regular: 400;
+  --weight-strong: 600;
+}
+
+/* Step 4, colour, built from the sources' positive recommendations (not from the old site). Each decision cites the
+   rule that made it; the full chain is in docs/design-rulebook/runs/2026-12-31-colour.md.
+   1. Mostly neutral; colour only where it means something (RUI, NN/g: C-020, V-064, V-065).
+   2. Every colour has one meaning everywhere (Laws of UX, Carbon, GOV.UK: C-018, C-045, C-056):
+      blue = you can press this; green = fine; amber = ask first; red = serious; neutral = everything else.
+   3. Green is kept for "fine" only (C-026: green means safe in the UK), so the brand isn't green and the answer's
+      green reads at full strength.
+   4. Blue for actions and links: the most familiar link colour (NN/g, Jakob's law) and the trust/official family that
+      fits a public-records service (C-027, V-062). Solid step 9 for the main button (Radix: C-039).
+   5. Greys tinted cool to match the blue (RUI: C-009), never pure black (C-010), dark band low in saturation (C-028). */
+:root {
+  /* Neutral scale, cool-tinted. */
+  --neutral-1: #FFFFFF;  /* page */
+  --neutral-2: #F2F4F7;  /* subtle section and footer */
+  --neutral-6: #DCE1E8;  /* hairlines on non-interactive things */
+  --neutral-8: #737B87;  /* edges of fields and controls: 4.3:1 on white, 3.9:1 on subtle */
+  --neutral-11: #4F5866; /* secondary text: 7.2:1 on white, 6.5:1 on subtle */
+  --neutral-12: #161B24; /* body text and headings: 17.3:1 on white */
+  --neutral-dark: #121A26;          /* the dark band */
+  --neutral-dark-raised: #1E2836;   /* hover on the dark band */
+  --neutral-on-dark: #F4F6F9;       /* text on the dark band: 16.1:1 */
+  --neutral-on-dark-muted: #B7C0CC; /* secondary text on the dark band: 9.5:1 */
+  --neutral-on-dark-edge: #7D8796;  /* edges on the dark band: 4.8:1 */
+
+  /* Blue scale: interaction only. */
+  --blue-3: #E8F0FA;     /* hover and selected fills */
+  --blue-9: #1F5FBF;     /* main button: white text 6.1:1, and 6.1:1 against white, so it holds its shape */
+  --blue-10: #1A52A6;    /* hover */
+  --blue-11: #1B4F9C;    /* links, outlines, focus: 7.9:1 on white; pressed */
+  --blue-on-dark: #A9C8F2; /* links and focus on the dark band: 10.2:1 */
+
+  /* Status (inside check results, and "Sorted." as the promised outcome): tinted background, darker same-hue text. */
+  --ok-bg: #E6F0E8;      --ok-text: #1E4D33;      --ok-mark: #2E7D4F;  --ok-on-dark: #8FD3A6;
+  --ask-bg: #FAF0DF;     --ask-text: #5C4A2E;     --ask-mark: #B7791F;
+  --serious-bg: #FBE9E7; --serious-text: #8A1F11; --serious-mark: #C0392B;
+  --info-bg: #EEF0F3;    --info-text: #343C48;    --info-mark: #737B87;
+  --error: #B42318;      --error-on-dark: #F4A79B;
+
+  /* Roles: what components use. */
+  --surface-page: var(--neutral-1);
+  --surface-subtle: var(--neutral-2);
+  --surface-raised: var(--neutral-1);
+  --surface-dark: var(--neutral-dark);
+  --text: var(--neutral-12);
+  --text-strong: var(--neutral-12);
+  --text-muted: var(--neutral-11);
+  --text-on-dark: var(--neutral-on-dark);
+  --text-on-dark-muted: var(--neutral-on-dark-muted);
+  --border-subtle: var(--neutral-6);
+  --border-control: var(--neutral-8);
+  --border-control-on-dark: var(--neutral-on-dark-edge);
+  --link: var(--blue-11);
+  --link-on-dark: var(--blue-on-dark);
+  --action-on-dark: var(--blue-on-dark);   /* main button on the dark band: 10.2:1 against it, dark text 10:1 */
+  --action-on-dark-hover: #C2D7F5;
+  --surface-dark-raised: #1D2735;   /* a panel on the dark band; text-on-dark keeps over 12:1 */
+  --action: var(--blue-9);
+  --action-hover: var(--blue-10);
+  --action-pressed: var(--blue-11);
+  --action-edge: var(--blue-9);
+  --on-action: var(--neutral-1);
+  --outline: var(--blue-11);
+  --outline-hover-bg: var(--blue-3);
+  --outline-hover-bg-on-dark: var(--neutral-dark-raised);
+  --accent-on-dark: var(--ok-on-dark);
+  --focus: var(--blue-11);
+  --focus-on-dark: var(--blue-on-dark);
+  --selection: var(--blue-3);
+  --shadow: rgba(18, 26, 38, 0.14);
+}
+
+/* Phones: 16px side margins (Material compact windows), leaving more room to read and type. */
+@media (max-width: 599px) {
+  :root { --margin: var(--s-2); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--s-6);
+}
+
+/* Phones stack everything in one column; from 1024px the spans apply. */
+[class*='span-'] { grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  .span-3 { grid-column: span 3; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-12 { grid-column: 1 / -1; }
+  .span-5.start-8 { grid-column: 8 / span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-8 { grid-column: span 8; }
+  .span-8.start-3 { grid-column: 3 / span 8; }
+  .span-4.start-9 { grid-column: 9 / span 4; }
+}
+
+/* A section header always takes the full row, with its text kept to 7 columns. */
+.section-head { grid-column: 1 / -1; max-width: calc((var(--content) - 11 * var(--gutter)) / 12 * 7 + 6 * var(--gutter)); }
+
+.section { padding-block: var(--section); }
+.section--slim { padding-block: var(--s-4); }
+/* Big monitors: the whole page scales up, so the content keeps the same share of the screen as on a laptop
+   instead of becoming a narrow strip with small text. --z is the scale, used to size the hero to the screen. */
+:root { --z: 1; }
+@media (min-width: 1800px) { :root { --z: 1.25; } html { zoom: 1.25; } }
+@media (min-width: 2400px) { :root { --z: 1.5; } html { zoom: 1.5; } }
+
+/* Proportion: space follows importance. Hero biggest, main answers standard, short answers and closers compact. */
+.section--short { padding-block: var(--s-6); }
+/* The hero fills the first screen down to a 64px peek of the next section (72px header above it). */
+@media (min-width: 768px) {
+  .section--hero { min-height: calc(100svh / var(--z) - 136px); display: grid; align-content: center; }
+}
+@media (min-width: 1024px) {
+  .section--hero { padding-block: var(--s-12); }
+  .section--short { padding-block: var(--s-8); }
+}
+
+/* The 12-column overlay, to prove alignment while building. Toggled by the grid button. */
+.grid-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 50; display: none; }
+.grid-overlay .container, .grid-overlay .grid { height: 100%; }
+.grid-overlay .grid { row-gap: 0; }
+.grid-overlay span { background: rgba(255, 64, 129, 0.08); border-inline: 1px solid rgba(255, 64, 129, 0.35); }
+html.show-grid .grid-overlay { display: block; }
+
+/* Cookie choice (site-core.js): built from the page's own tokens. Equal buttons, so Reject is as easy as Accept (ICO). */
+/* Slim, so it never hides the search on a phone (NN/g: a banner must not block the main task). */
+.consent { position: fixed; z-index: 70; left: var(--s-1); right: var(--s-1); bottom: var(--s-1); max-width: 560px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); padding: var(--s-1) var(--s-2); background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: 0 12px 32px var(--shadow); font-size: var(--step-small); line-height: 1.5; }
+.consent p { flex: 1 1 260px; margin: 0; line-height: 1.4; }
+.consent-actions { display: flex; gap: var(--s-1); flex: 1 1 160px; }
+.consent-actions .btn { flex: 1 1 0; }
+
+/* "Was this check useful?" under each answer (MEASURES.md: happiness). */
+.useful { padding-top: var(--s-2); border-top: 1px solid var(--border-subtle); }
+.useful-q { font-weight: var(--weight-strong); }
+.useful-row { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+
+/* Print (Opquast, Front-End Checklist: X-051): people print a check to keep or show. Only the content prints. */
+@media print {
+  .header, .dock, .step-note, .grid-overlay, .hero-photo, .search, .watch, .useful, .consent, .skip, form[role="search"] .hint, .answer-actions { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .dark, .tint { background: #fff !important; color: #000 !important; }
+  .dark * { color: #000 !important; }
+  a.link::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  .section { padding-block: 12pt !important; }
+}
+
+/* After the 4 checks: the next problem (bank details) and the advice they follow. */
+.route-after { grid-column: 1 / -1; padding-top: var(--s-3); border-top: 1px solid var(--border-subtle); }

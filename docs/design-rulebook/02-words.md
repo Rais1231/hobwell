@@ -1,0 +1,102 @@
+# 2. Words and content
+
+- W-001 | Write for a reading age of about 9 | GOV | S
+- W-002 | Keep sentences to 25 words or fewer; aim for 15 to 20 on average | GOV | S
+- W-003 | Use common words ("buy", not "purchase") | GOV | R
+- W-004 | Use the active voice | GOV, MC | R
+- W-005 | Speak to the reader as "you" | GOV, MC | R
+- W-006 | Front-load sentences and headings with the key words | GOV, NN | R
+- W-007 | No happy talk or welcome text | KRUG | R
+- W-008 | Cut half the words, then half of what's left | KRUG | R
+- W-009 | Test each line: can I picture it? | DRY | R
+- W-010 | Test each line: can I prove it true or false? | DRY | R
+- W-011 | Test each line: could no competitor say it? | DRY | R
+- W-012 | Specific numbers beat adjectives ("46 days", not "fast") | DRY, NN | R
+- W-013 | No promotional language or superlatives without proof | NN, STAN | R
+- W-014 | Concise, scannable and objective writing together improve usability dramatically (NN: +124%) | NN | R
+- W-015 | Use bulleted lists for three or more parallel items | NN, GOV | R
+- W-016 | Keep list items grammatically parallel | MC | R
+- W-017 | Bold key words sparingly, never whole sentences | NN, BUT | S
+- W-018 | Link text describes the destination; no "click here" or "more" | NN, WCAG, WEBAIM | S
+- W-019 | Links start with the keyword | NN | S
+- W-020 | Different destinations never share the same link text | WCAG | S
+- W-021 | Button labels are a verb plus an object ("Check the quote") | GOV, MC | R
+- W-022 | Sentence case for headings and buttons | GOV, MC | S
+- W-023 | No sentences in capitals | GOV, BUT | S
+- W-024 | Avoid jargon; explain any term that must stay | GOV, NN | R
+- W-025 | Avoid idioms and metaphors that could confuse | GOV | R
+- W-026 | Use numerals for numbers ("3", not "three") | GOV | S
+- W-027 | Dates in words: "30 December 2026" | GOV | S
+- W-028 | Money as "£2,450", with no ".00" unless pence matter | GOV | S
+- W-029 | Times as "5:30pm" | GOV | S
+- W-030 | No ampersands in running text | GOV, BUT | S
+- W-031 | No exclamation marks | GOV, BUT | S
+- W-032 | Curly quotes and apostrophes | BUT | S
+- W-033 | Use "to" in ranges in text ("£900 to £1,200") | GOV | S
+- W-034 | No Latin abbreviations (e.g., i.e., etc.) | GOV | S
+- W-035 | Spell out acronyms on first use unless widely known (VAT is fine) | GOV | R
+- W-036 | Error messages say what went wrong and how to fix it, without blame | GOV, NN | R
+- W-037 | Error messages use the same wording in the summary and at the field | GOV | S
+- W-038 | Hint text is short and sits outside the field | GOV, NN | S
+- W-039 | Field labels are short nouns or questions | GOV | R
+- W-040 | Reassuring microcopy at decision points ("You can change this later") | NN | R
+- W-041 | Say what happens next after each action | GOV, NN | R
+- W-042 | State costs and conditions plainly, in full | NN, CMA | R
+- W-043 | Never claim more than the product does | RAMS, STAN | R
+- W-044 | Every factual claim is true today and verifiable | STAN | R
+- W-045 | Name the source of facts and numbers | STAN | R
+- W-046 | Date time-sensitive facts | STAN | R
+- W-047 | Keep headlines short: about 8 words where possible | NN, CXL | S
+- W-048 | Page titles 65 characters or fewer | GOV | S
+- W-049 | Meta descriptions 160 characters or fewer | GOV | S
+- W-050 | Short paragraphs: 2 to 4 sentences | NN, GOV | S
+- W-051 | One idea per paragraph | NN, REDISH | R
+- W-052 | Use the words people actually search for | GOV, NN | R
+- W-053 | Answer the question the visitor brought | REDISH | R
+- W-054 | Use questions as headings when they are the visitor's real questions | REDISH | R
+- W-055 | Lead with the outcome for the reader, then the feature | DRY, CXL | R
+- W-056 | The value proposition says what it is, who it's for and why it's better | CXL | R
+- W-057 | Voice: confident, clear and warm; never hype | MC | R
+- W-058 | Match tone to the reader's state: calm and precise when they're anxious | MC | R
+- W-059 | Avoid blaming or alarming words where they aren't needed | MC, NN | R
+- W-060 | One term per concept across the whole site | NN, WCAG | R
+- W-061 | Never put instructions in placeholder text | NN, GOV | S
+- W-062 | Instructions don't rely on colour, shape or position alone ("the green button") | WCAG | R
+- W-063 | Alt text describes the purpose of the image; decorative images get empty alt | WCAG | S
+- W-064 | Alt text is concise and never starts "image of" | WEBAIM | S
+- W-065 | Captions explain why an image matters | NN | R
+- W-066 | No walls of text: subheadings every 3 to 5 paragraphs | NN | S
+- W-067 | Remove instructions people won't read; make the interface explain itself | KRUG | R
+- W-068 | Put microcopy next to the action it explains | NN, LUKEW | R
+- W-069 | Empty states say what to do next | NN | R
+- W-070 | Confirmations name exactly what was done | GOV | R
+- W-071 | Use "you" and "we" consistently ("we" is always Hobwell) | GOV, MC | R
+- W-072 | No double negatives | GOV | R
+- W-073 | Use "must" for requirements, not "should" | GOV | R
+- W-074 | Round numbers for scanning only when the rounded claim stays true | NN, STAN | R
+- W-075 | Always show units with numbers (days, £, %) | GOV | S
+- W-076 | UK spelling and conventions for a UK audience | GOV | S
+- W-077 | Gender-neutral language | GOV, MC | R
+- W-078 | Don't rely on "above" or "below" to point to content | WCAG | R
+- W-079 | Device-neutral verbs: "select" or the action, not "click" | GOV | S
+- W-080 | Never "simply", "just" or "easy": they condescend | MC | S
+- W-081 | Social proof must be real and attributable | CIALDINI, STAN | R
+- W-082 | Testimonials carry a real name, context and specifics | NN | R
+- W-083 | No fake urgency or scarcity | CMA, CIALDINI | R
+- W-084 | No confirmshaming in decline options | NN, CMA | R
+- W-085 | No hidden or drip-fed fees | CMA, NN | R
+- W-086 | Legal text in plain English wherever possible | GOV | R
+- W-087 | Read copy aloud; rewrite anything that sounds unnatural | MC | R
+- W-088 | Test comprehension with real readers | GOV, NN | R
+- W-089 | Headline grabs; the line under it explains | CXL | R
+- W-090 | Call-to-action text states the value and matches the next page | CXL, NN | R
+- W-091 | Keep call-to-action labels to 2 to 5 words | CXL, GOV | S
+- W-092 | Say "free" only when it truly has no conditions | CMA | R
+- W-093 | Contact details as real text, never only in images | STAN, WCAG | S
+- W-094 | No text inside images, except logos | WCAG | S
+- W-095 | Page language set and correct (en-GB) | WCAG | S
+- W-096 | Zero typos: proofread everything | STAN, NN | S
+- W-097 | Zero broken links | STAN | S
+- W-098 | Remove or update outdated claims promptly | STAN, GOV | R
+- W-099 | Every page has an owner and a review date | GOV | R
+- W-100 | Headlines state the result for the reader, not the process | DRY, CXL | R

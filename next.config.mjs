@@ -43,32 +43,69 @@ const previousSiteRedirects = [
   { source: '/prices', destination: '/business#fees', permanent: true },
   { source: '/terms', destination: '/privacy', permanent: true },
   { source: '/cookies', destination: '/privacy', permanent: true },
-  { source: '/accessibility', destination: '/help', permanent: true },
   { source: '/corrections', destination: '/contact', permanent: true },
 ]
+
+// Fewer, focused pages (docs/homepage-redesign/SITE-MAP.md): Google's helpful-content guidance asks for one primary
+// purpose, its spam policies treat near-identical pages as doorways and name "consolidating several pages into one"
+// as a proper redirect, and the rulebook wants one address per job (G-037). Pages that did the same job as another
+// go to that page; pages outside "check a builder before you pay" go to their nearest hub.
+const focusRedirects = [
+  { source: '/quote-check', destination: '/tools/quote-analyser', permanent: true },
+  { source: '/quote-compare', destination: '/tools/quote-analyser', permanent: true },
+  { source: '/:slug(join|no-lead-fees|subcontractors|checkatrade-alternative|bark-alternative|mybuilder-alternative)', destination: '/business', permanent: true },
+  { source: '/tools/:slug(late-payment-interest|cis-vat-calculator|mtd-check)', destination: '/business', permanent: true },
+  { source: '/tools/:slug(landlord-compliance|home-grants)', destination: '/tools', permanent: true },
+  { source: '/survey-check', destination: '/tools', permanent: true },
+  { source: '/how-we-check', destination: '/about', permanent: true },
+  { source: '/:slug(accountants|web-developers|new)', destination: '/', permanent: true },
+]
+
+// The old guides, for the swap (LAUNCH.md): add ...swapRedirects to redirects() in the same change that makes the new
+// guides live (lib/pages/guide-page.ts). Not before: until then these old pages are still the live ones.
+const quoteChecker = '/tools/quote-analyser'
+const reputable = '/guides/how-to-check-a-builder-is-reputable'
+export const swapRedirects = [
+  { source: '/guides/check-builder-bank-details-before-paying', destination: `${reputable}#s4`, permanent: true },
+  { source: '/guides/:slug(check-gas-safe-engineer|check-electrician-registered)', destination: reputable, permanent: true },
+  { source: '/guides/:slug(questions-before-accepting-a-quote|.*-cost)', destination: quoteChecker, permanent: true },
+  { source: '/guides/:slug(paperwork-to-keep-for-home-work|bleed-a-radiator|find-and-turn-off-your-stopcock|fix-a-door-that-wont-latch|frozen-condensate-pipe|burst-pipe|hedge-cutting-nesting-season|boiler-pressure)', destination: '/guides', permanent: true },
+]
+
+// The swap (docs/homepage-redesign/LAUNCH.md): redesigned pages are served from their app/draft/* handlers at the real
+// addresses. Rollback: revert this change and these addresses go back to the old /hobwell/*.html files, still in place.
+// Not swapped yet: /privacy (open legal items), town and trade-in-town pages (their indexing rules are not on the new
+// template yet), and the pages still in the old design.
+const NEW_GUIDES = 'how-to-check-a-builder-is-reputable|what-insurance-should-a-builder-have|signs-of-a-cowboy-builder|how-to-get-money-back-from-a-builder'
 
 /** @type {import('next').NextConfig} */
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
   { source: '/brief', destination: '/hobwell/brief.html' },
-  { source: '/help', destination: '/hobwell/help.html' },
+  { source: '/help', destination: '/draft/help' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
+  { source: '/accessibility', destination: '/draft/accessibility' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
-  { source: '/about', destination: '/hobwell/about.html' },
+  { source: '/about', destination: '/draft/about' },
   { source: '/rules', destination: '/hobwell/rules.html' },
-  { source: '/sign-in', destination: '/hobwell/auth.html' },
-  { source: '/sign-up', destination: '/hobwell/auth.html' },
-  { source: '/account', destination: '/hobwell/account.html' },
+  { source: '/sign-in', destination: '/draft/sign-in' },
+  { source: '/sign-up', destination: '/draft/sign-up' },
+  { source: '/account', destination: '/draft/account' },
   { source: '/trade', destination: '/hobwell/trade.html' },
   { source: '/jobs', destination: '/hobwell/jobs.html' },
   { source: '/admin', destination: '/hobwell/admin.html' },
-  { source: '/forgot-password', destination: '/hobwell/reset.html' },
-  { source: '/reset-password', destination: '/hobwell/reset.html' },
-  { source: '/check', destination: '/hobwell/check.html' },
-  { source: '/doorstep', destination: '/hobwell/doorstep.html' },
+  { source: '/forgot-password', destination: '/draft/forgot-password' },
+  { source: '/reset-password', destination: '/draft/reset-password' },
+  { source: '/check', destination: '/draft/check' },
+  { source: '/doorstep', destination: '/draft/doorstep' },
+  // Not swapped: the new page doesn't have the paid support forms (Stripe checkout and its ?paid= return) or the
+  // ?claim= landing for companies customers asked about.
   { source: '/business', destination: '/hobwell/business.html' },
-  { source: '/tools', destination: '/hobwell/tools.html' },
-  { source: '/contact', destination: '/hobwell/contact.html' },
+  { source: '/tools', destination: '/draft/tools' },
+  { source: '/tools/quote-analyser', destination: '/draft/quote' },
+  { source: '/guides', destination: '/draft/guides' },
+  { source: `/guides/:slug(${NEW_GUIDES})`, destination: '/draft/guides/:slug' },
+  { source: '/contact', destination: '/draft/contact' },
   { source: '/open', destination: '/hobwell/open.html' },
 ]
 
@@ -90,6 +127,8 @@ const nextConfig = {
     ...Object.fromEntries(TOWN_SLUGS.map(slug => [`/${slug}`, ['./public/hobwell/town.html']])),
     // Trade pages also show common jobs (lib/standard-briefs.ts), priced from the quote checker's list.
     ...Object.fromEntries(TRADE_SLUGS.flatMap(slug => [[`/${slug}`, ['./public/hobwell/town.html', './public/hobwell/standard-briefs.js', './public/hobwell/quote-jobs.js']], [`/${slug}/[location]`, ['./public/hobwell/town.html', './public/hobwell/standard-briefs.js', './public/hobwell/quote-jobs.js']]])),
+    // What's new reads its entries from the CMS at request time.
+    '/new': ['./public/hobwell/town.html', './.v0-cms/**/*.md'],
     '/guides': ['./public/hobwell/guides.html', './.v0-cms/**/*.md'],
     '/guides/[slug]': ['./public/hobwell/town.html', './.v0-cms/**/*.md'],
     '/sitemap.xml': ['./.v0-cms/**/*.md'],
@@ -133,6 +172,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
+      { source: '/hobwell/home-new.html', destination: '/', permanent: true },
       { source: '/brief.html', destination: '/brief', permanent: true },
       { source: '/guides.html', destination: '/guides', permanent: true },
       { source: '/help.html', destination: '/help', permanent: true },
@@ -142,6 +182,12 @@ const nextConfig = {
       { source: '/tools.html', destination: '/tools', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
       { source: '/open.html', destination: '/open', permanent: true },
+      ...focusRedirects,
+      ...swapRedirects,
+      // The drafts' own addresses go to the real ones, so each page has one address.
+      { source: '/draft/:page(help|accessibility|about|sign-in|sign-up|account|forgot-password|reset-password|check|doorstep|tools|guides|contact)', destination: '/:page', permanent: true },
+      { source: `/draft/guides/:slug(${NEW_GUIDES})`, destination: '/guides/:slug', permanent: true },
+      { source: '/draft/quote', destination: '/tools/quote-analyser', permanent: true },
       ...previousSiteRedirects,
       ...townTradeRedirects,
     ]
@@ -187,6 +233,10 @@ const nextConfig = {
         ],
       },
       { source: '/embed/:path*', headers: [{ key: 'Content-Security-Policy', value: csp('*') }] },
+      // The cost pages stay for people (the quote checker links to them) but out of search until their ranges come
+      // from real prices with a source (SITE-MAP.md; never publish unsourced numbers).
+      { source: '/cost/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
+      { source: '/cost', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
       // The installable app: phones must always re-check these, or an old service worker could linger.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'text/javascript; charset=utf-8' }] },
       { source: '/manifest.webmanifest', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'application/manifest+json' }] },

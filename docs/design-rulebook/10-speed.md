@@ -1,0 +1,42 @@
+# 10. Speed
+
+- S-001 | Largest content shows within 2.5 seconds (LCP) | VITALS | S
+- S-002 | Every tap responds within 200 milliseconds (INP) | VITALS | S
+- S-003 | Layout shift stays at or below 0.1 (CLS) | VITALS | S
+- S-004 | Server responds within 0.8 seconds (TTFB) | VITALS | S
+- S-005 | First content appears within 1.8 seconds (FCP) | VITALS | S
+- S-006 | Judge at the 75th percentile of real visits, on phones and desktops separately | VITALS | S
+- S-007 | Feedback within 0.1s feels instant; under 1s keeps people's train of thought | NN, LAWS | S
+- S-008 | Aim under 400ms for any interaction (Doherty threshold) | LAWS | S
+- S-009 | Images in modern formats (AVIF or WebP) | VITALS | S
+- S-010 | Responsive images with srcset and sizes | VITALS | S
+- S-011 | Lazy-load images below the first screen | VITALS | S
+- S-012 | Never lazy-load the main (LCP) image | VITALS | S
+- S-013 | Give the main image fetchpriority high | VITALS | S
+- S-014 | Width and height on every image | VITALS | S
+- S-015 | Compress images to the smallest acceptable size | VITALS | S
+- S-016 | Preload the main font weight | VITALS | S
+- S-017 | Fonts use swap or optional display | VITALS | S
+- S-018 | Subset fonts | VITALS | S
+- S-019 | Ship as little JavaScript as possible on the first load | VITALS | S
+- S-020 | Defer non-critical scripts | VITALS | S
+- S-021 | No long tasks over 50ms on the main thread | VITALS | S
+- S-022 | Split code by page and route | VITALS | S
+- S-023 | Audit third-party scripts and remove any that don't pay their way | VITALS | S
+- S-024 | Load third-party scripts after the page is usable | VITALS | S
+- S-025 | Inline critical CSS; load the rest without blocking | VITALS | S
+- S-026 | Remove unused CSS | VITALS | S
+- S-027 | Cache static files for a long time with versioned names | VITALS | S
+- S-028 | Serve from a CDN close to the visitor | VITALS | S
+- S-029 | Compress text responses (Brotli or gzip) | VITALS | S
+- S-030 | Use HTTP/2 or HTTP/3 | VITALS | S
+- S-031 | Prefetch the likely next page (the check page from the homepage) | VITALS | S
+- S-032 | Banners that appear late (cookies, season alerts) reserve their space to avoid shifts | VITALS | S
+- S-033 | Skeleton placeholders match the final layout | VITALS, NN | S
+- S-034 | Show results progressively instead of waiting for everything | NN | R
+- S-035 | Set a performance budget and check it on every change | VITALS | S
+- S-036 | Test on a mid-range phone with a slow connection, not only a fast laptop | VITALS | S
+- S-037 | Measure real visitors' speed with field data, not just lab tests | VITALS | S
+- S-038 | Avoid layout-triggering animations; animate transform and opacity only | VITALS | S
+- S-039 | Debounce suggestion requests and cancel stale ones | BAY, VITALS | S
+- S-040 | Cache repeat lookups (search suggestions) at the edge | VITALS | S

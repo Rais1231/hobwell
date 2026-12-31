@@ -1,1384 +1,586 @@
-<!DOCTYPE html>
-<html lang="en" data-page="home"><head>
-    <meta charset="UTF-8">
-    <script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var n=window.navigation,a=n&&n.activation,b=false;try{b=sessionStorage.getItem('hb-turn')==='back';sessionStorage.removeItem('hb-turn')}catch(x){}if(b||(a&&a.navigationType==='traverse'&&a.from&&a.entry&&a.entry.index<a.from.index))e.viewTransition.types.add('back');document.documentElement.setAttribute('data-arrive','')})</script>
-    <meta name="robots" content="max-image-preview:large">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#244b3e">
-    <title>Hobwell — Check before you pay a deposit. Get the job done well.</title>
-    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" href="/hobwell/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="/hobwell/icons/favicon-96.png?v=3" type="image/png" sizes="96x96"><link rel="icon" href="/hobwell/icons/favicon-192.png?v=3" type="image/png" sizes="192x192">
-    <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png?v=3">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Hobwell">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://hobwell.co.uk/">
-    <meta property="og:site_name" content="Hobwell">
-    <meta property="og:locale" content="en_GB">
-    <meta property="og:title" content="Hobwell — Check before you pay a deposit. Get the job done well.">
-    <meta property="og:description" content="About to pay a deposit? Check the company and the quote first, free, from official records. Then get the job done well by checked local tradespeople.">
-    <meta property="og:image" content="https://hobwell.co.uk/hobwell/img/share/index.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Hobwell — Check before you pay a deposit. Get the job done well.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="About to pay a deposit? Check the company and the quote first, free, from official records. Then get the job done well by checked local tradespeople.">
-    <meta name="twitter:title" content="Hobwell — Check before you pay a deposit. Get the job done well.">
-    <meta name="description" content="About to pay a deposit? Check the company and the quote first, free, from official records. Then get the job done well by checked local tradespeople.">
-    <link rel="preload" href="/hobwell/vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/hobwell/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/hobwell/vendor/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=8666157c">
-    
-    <link rel="stylesheet" href="/hobwell/vendor/hobwell.css?v=ad7fd020">
-    <link rel="stylesheet" href="/hobwell/site-nav.css?v=1aea4d65">
-    <style>
-      .hb-docket {
-        background: #fffefb;
-        color: #263e34;
-        box-shadow: 0 1px 0 #e7e3d6, 0 28px 60px -28px rgba(35, 62, 50, 0.45);
-      }
-      .hb-docket::before {
-        content: '';
-        position: absolute;
-        top: 14px;
-        left: 14px;
-        right: 14px;
-        border-top: 3px dotted #d6dac9;
-      }
-      .hb-ruled > li + li { border-top: 1px dashed #d6dac9; }
-      .hb-stamp {
-        color: #244b3e;
-        border: 2px solid currentColor;
-        border-radius: 6px;
-        padding: 8px 12px 6px;
-        transform: rotate(-9deg);
-        opacity: 0.82;
-        mix-blend-mode: multiply;
-        box-shadow: inset 0 0 0 2px #fffefb, inset 0 0 0 3px rgba(36, 75, 62, 0.55);
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        [data-docket-photo] { animation: hb-drop 0.8s cubic-bezier(.22,1,.36,1) both; }
-        [data-docket] { animation: hb-rise 0.9s 0.15s cubic-bezier(.22,1,.36,1) both; }
-        [data-stamp] { animation: hb-stamp 0.45s 0.95s cubic-bezier(.3,1.6,.5,1) both; }
-      }
-      @keyframes hb-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
-      @keyframes hb-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-      @keyframes hb-stamp { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
-      [role="tabpanel"][hidden] { display: none !important; }
-      .hb-path { color: #4E5B4C; }
-      .hb-path:hover { color: #263E34; }
-      .hb-path[aria-selected="true"] { background: #FFFFFF; color: #263E34; box-shadow: 0 1px 2px rgba(35,62,50,0.08), 0 0 0 1px #DDE2D5; }
-      .hb-path:focus-visible { outline: 2px solid #929E73; outline-offset: 2px; }
-    </style>
-    <script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
-    <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-    <script src="/hobwell/vendor/iconify-icon.min.js?v=30f68f1a"></script>
-    <script src="/hobwell/vendor/hobwell-icons.js?v=c73fa47c"></script>
-    <script src="/hobwell/site-nav.js?v=0f2f54b0" defer></script>
-      <!-- Vercel Web Analytics and Speed Insights: page views and real-visitor speed, no cookies. Only on the deployed site. -->
-    <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
-    <link rel="canonical" href="https://hobwell.co.uk/">
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"About to pay a deposit? Check the company and the quote first, free, from official records. Then get the job done well by checked local tradespeople.","areaServed":"GB","address":{"@type":"PostalAddress","addressLocality":"High Wycombe","addressCountry":"GB"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-  </head>
-
-  <body class="bg-[#FAF9F6] font-['DM_Sans'] text-sm text-[#263E34] antialiased selection:bg-[#E2E8D4]">
-    <a href="#main-content" class="sr-only z-50 rounded-lg bg-[#1B3B30] p-4 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-      Skip to main content
-    </a>
-    <div data-site-banner="" class="flex items-center justify-center gap-3 bg-[#244B3D] px-5 py-2 text-center text-xs text-[#EEF1DF]">
-      <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#EEF1DF]"></span>
-      <p>Better standards start with what we make visible.</p>
-      <a href="#how-it-works" class="hidden items-center gap-1.5 border-b border-[#EEF1DF]/40 sm:inline-flex">See how it works <span aria-hidden="true">→</span></a>
-    </div>
-
-    <header class="relative z-30 border-b border-[#263E34]/10">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-1.5 sm:px-8 lg:px-12">
-        <a href="#" aria-label="Hobwell home" class="inline-flex items-center leading-none shrink-0 whitespace-nowrap font-['DM_Sans'] [font-variation-settings:'opsz'_14] text-[24px] font-[650] tracking-[-0.035em] text-[#1E4A3E]">
-          hobwell<span class="text-[#E9A23B]">.</span>
-        </a>
-        <nav aria-label="Main navigation" class="hidden items-center gap-1 text-[13px] text-[#4E5B4C] lg:flex">
-          <a href="/check" data-nav-check class="mr-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C9D2B8] bg-[#F0F3E9] px-3 py-1.5 font-medium text-[#244B3D] transition hover:border-[#244B3D] hover:bg-[#E4EADB]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g></svg>Check a builder</a>
-          <div class="relative" data-nav-group>
-            <button type="button" aria-expanded="false" aria-controls="nav-home" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Your home<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
-            <div id="nav-home" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
-              <a href="/account" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Your account</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Saved companies, job briefs and checks</span></a>
-              <a href="/tools#tool-home-card" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Home emergency card</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Where to turn things off, and who to call</span></a>
-              <a href="/tools#tool-year" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Your home year</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Every service and renewal, with reminders</span></a>
-              <a href="/tools#tool-costs" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Home costs log</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Repairs, who did them, and the receipts</span></a>
-              <a href="/tools#tool-health" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Home Health Score</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Ten quick questions and the fixes that matter</span></a>
-            </div>
-          </div>
-          <div class="relative" data-nav-group>
-            <button type="button" aria-expanded="false" aria-controls="nav-help" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Find help<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
-            <div id="nav-help" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
-              <a href="/brief" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Post a job</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Free, and nothing is booked until you choose</span></a>
-              <a href="/experiences" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Real experiences</span><span class="text-xs leading-relaxed text-[#4E5B4C]">How local work actually went</span></a>
-              <a href="/check/companies" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Local companies A–Z</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Every local company, checked against the record</span></a>
-              <a href="/help" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Help & questions</span><span class="text-xs leading-relaxed text-[#4E5B4C]">How things work, in plain English</span></a>
-            </div>
-          </div>
-          <div class="relative" data-nav-group>
-            <button type="button" aria-expanded="false" aria-controls="nav-checks" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Prices & checks<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
-            <div id="nav-checks" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
-              <a href="/tools#tool-quote" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Is this quote fair?</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Check a price against typical UK costs</span></a>
-              <a href="/cost" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">What jobs cost</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Typical prices for 56 common jobs</span></a>
-              <a href="/check" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Check a business</span><span class="text-xs leading-relaxed text-[#4E5B4C]">What Companies House says, in seconds</span></a>
-              <a href="/tools/quote-analyser" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Quote and contract checker</span><span class="text-xs leading-relaxed text-[#4E5B4C]">What’s missing before you sign</span></a>
-              <a href="/tools/building-regs" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Building Regulations checker</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Whether a job needs approval</span></a>
-            </div>
-          </div>
-          <div class="relative" data-nav-group>
-            <button type="button" aria-expanded="false" aria-controls="nav-know" class="nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">Guides &amp; checks<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="nav-chevron hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 9 6 6 6-6"/></svg></button>
-            <div id="nav-know" hidden class="nav-panel absolute left-1/2 top-full z-40 mt-2 w-80 -translate-x-1/2 rounded-2xl border border-[#DDE2D5] bg-[#FAF9F6] p-2 shadow-[0_24px_48px_-28px_#263E3466]">
-              <a href="/guides" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">Guides</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Costs and checklists for jobs at home</span></a>
-              <a href="/tools" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">All free tools</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Everything we’ve built to help, in one place</span></a>
-              <a href="/#how-it-works" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">How Hobwell works</span><span class="text-xs leading-relaxed text-[#4E5B4C]">From a clear brief to a job done well</span></a>
-              <a href="/about" class="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition hover:bg-[#F0F3E9]"><span class="text-sm font-semibold text-[#263E34]">About Hobwell</span><span class="text-xs leading-relaxed text-[#4E5B4C]">Who we are, and why records beat ratings</span></a>
-            </div>
-          </div>
-          <span aria-hidden="true" class="mx-1 h-4 w-px bg-[#DDE2D5] xl:mx-2"></span>
-          <a href="/business" class="nav-trade inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 xl:px-3 transition hover:bg-[#F0F3E9] hover:text-[#263E34]">For tradespeople<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false" class="hidden shrink-0 xl:block"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </nav>
-        <button data-contribute="" class="-mr-3 ml-auto flex h-8 w-8 shrink-0 items-center lg:mr-0 lg:ml-0 justify-center gap-2 rounded-full border border-[#263E34]/20 text-xs transition hover:border-[#244B3D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-3.5 sm:py-1.5 sm:text-xs">
-          <span class="sr-only sm:not-sr-only">Add your experience</span>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></svg>
-        </button>
-        <div data-account-group="" class="flex shrink-0 items-center gap-4">
-          <a href="/sign-in" data-account-link="" class="hidden shrink-0 whitespace-nowrap text-[13px] text-[#263E34] transition hover:text-[#244B3D] lg:inline">Sign in</a>
-          <button id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DDE2D5]">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 7L4 7"/><path d="M20 12L4 12"/><path d="M20 17L4 17"/></g></svg>
-          </button>
-        </div>
-      </div>
-      <nav id="mobile-menu" aria-label="Site menu" class="hidden flex flex-col gap-4 border-t border-[#DDE2D5] px-5 py-5 lg:absolute lg:right-[max(3rem,calc((100%_-_80rem)/2_+_3rem))] lg:top-full lg:z-40 lg:mt-2 lg:w-72 lg:rounded-2xl lg:border lg:border-[#DDE2D5] lg:bg-[#FAF9F6] lg:p-6 lg:shadow-[0_24px_48px_-28px_#263E3466]">
-        <a href="/check" data-nav-check class="inline-flex w-fit items-center gap-2 rounded-full border border-[#C9D2B8] bg-[#F0F3E9] px-4 py-2 font-medium text-[#244B3D] lg:hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" class="shrink-0"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g></svg>Check a builder before you pay</a>
-        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] lg:hidden">Your home</p>
-        <a href="/account" class="block lg:hidden">Your account</a>
-        <a href="/tools#tool-home-card" class="block lg:hidden">Home emergency card</a>
-        <a href="/tools#tool-year" class="block lg:hidden">Your home year</a>
-        <a href="/tools#tool-costs" class="block lg:hidden">Home costs log</a>
-        <a href="/tools#tool-health" class="block lg:hidden">Home Health Score</a>
-        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Find help</p>
-        <a href="/brief" class="block lg:hidden">Post a job</a>
-        <a href="/experiences" class="block lg:hidden">Real experiences</a>
-        <a href="/check/companies" class="block lg:hidden">Local companies A–Z</a>
-        <a href="/help" class="block lg:hidden">Help & questions</a>
-        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Prices & checks</p>
-        <a href="/tools#tool-quote" class="block lg:hidden">Is this quote fair?</a>
-        <a href="/cost" class="block lg:hidden">What jobs cost</a>
-        <a href="/check" class="block lg:hidden">Check a business</a>
-        <a href="/tools/quote-analyser" class="block lg:hidden">Quote and contract checker</a>
-        <a href="/tools/building-regs" class="block lg:hidden">Building Regulations checker</a>
-        <p class="pt-2 text-xs font-semibold uppercase tracking-widest text-[#6F7C53] first:pt-0 lg:hidden">Guides &amp; checks</p>
-        <a href="/guides" class="block lg:hidden">Guides</a>
-        <a href="/tools" class="block lg:hidden">All free tools</a>
-        <a href="/#how-it-works" class="block lg:hidden">How Hobwell works</a>
-        <a href="/about" class="block lg:hidden">About Hobwell</a>
-        <a href="/business" class="block font-semibold lg:hidden">For tradespeople</a>
-        <hr class="border-[#DDE2D5] lg:hidden">
-        <a href="/contact" class="block">Contact</a>
-        <a href="/privacy" class="block">Privacy</a>
-        <a href="/sign-in" data-account-link="" class="block">Sign in</a>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="max-image-preview:large">
+  <title>Hobwell: check a builder’s official record before you pay</title>
+  <meta name="description" content="Check your builder’s official record before you pay. In seconds, see if the company is trading, files on time and has no banned directors. Free.">
+  <!-- Chapter 14 (X-041 to X-047): built from Search Central, Open Graph, schema.org and the Front-End Checklist.
+       Live at "/" since the swap (X-068). -->
+  <link rel="canonical" href="https://hobwell.co.uk/">
+  <meta name="theme-color" content="#121A26">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" href="/hobwell/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hobwell.co.uk/">
+  <meta property="og:site_name" content="Hobwell">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Check your builder’s official record before you pay">
+  <meta property="og:description" content="In seconds, see if the company is trading, files on time and has no banned directors. Free, no sign-up.">
+  <meta property="og:image" content="https://hobwell.co.uk/hobwell/img/share/home-new.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hobwell: check your builder’s official record before you pay.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-8">
+  <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
+  <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
+  <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
+  <script src="/hobwell/site-core.js" defer></script>
+  <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
+  <script src="/hobwell/journey.js" defer></script>
+  <link rel="stylesheet" href="/hobwell/site.css?v=29">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="/"><img src="/hobwell/favicon.svg?v=3" width="28" height="28" alt="" class="logo-mark">hobwell</a>
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <a class="nav-check" href="/check">Check a builder</a>
+        <a href="/brief">Get checked quotes</a>
+        <a href="/tools/quote-analyser">Check a quote</a>
+        <a href="/business">For trades</a>
+        <!-- Sign-in in the header on every page, at the end of the utility links (NN/g homepage guidelines; X-021). -->
+        <a href="/sign-in">Sign in</a>
       </nav>
-    </header>
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="/check">Check a builder</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
 
-    <main id="main-content" tabindex="-1" class="overflow-x-clip outline-none">
-      <!-- Seasonal alert (/api/season, lib/season.ts): shown only when freezing nights or gales are forecast. -->
-      <aside id="season-banner" hidden aria-label="Weather alert" class="border-b border-[#DDE2D5] bg-[#F0F3E9]">
-        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 text-sm leading-relaxed text-[#263E34] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:px-8 lg:px-12">
-          <p id="season-text" class="flex items-center gap-2"></p>
-          <p id="season-links" class="flex flex-wrap gap-x-4 gap-y-1"></p>
-          <p class="text-xs text-[#4E5B4C] sm:ml-auto">Forecast: MET Norway</p>
-        </div>
-      </aside>
-      <script>
-        (async () => {
-          try {
-            const res = await fetch('/api/season');
-            const s = await res.json();
-            if (!s.mode) return;
-            const link = (href, text) => '<a href="' + href + '" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">' + text + '</a>';
-            const copy = s.mode === 'freeze'
-              ? ['snowflake', 'Freezing nights are forecast' + (s.low !== null ? ', down to ' + s.low + '°C' : '') + '. Protect your pipes and boiler.', [link('/guides/frozen-condensate-pipe', 'Boiler stopped in the cold?'), link('/guides/burst-pipe', 'What to do about a burst pipe'), link('/brief', 'Get urgent help')]]
-              : ['wind', 'Gales are forecast' + (s.wind ? ', with winds around ' + s.wind + ' mph' : '') + '. Check for loose tiles, fences and gutters once it’s safe.', [link('/guides/storm-damage-repair-cost', 'Storm damage: what to do and costs'), link('/guides/gutter-cleaning-cost', 'Gutters'), link('/brief', 'Get urgent help')]];
-            document.getElementById('season-text').innerHTML = '<iconify-icon icon="solar:' + copy[0] + '-linear" width="18" aria-hidden="true" class="shrink-0 text-[#244B3D]"></iconify-icon><span>' + copy[1] + '</span>';
-            document.getElementById('season-links').innerHTML = copy[2].join('');
-            document.getElementById('season-banner').hidden = false;
-            window.va?.('event', { name: 'Season banner shown', data: { mode: s.mode } });
-          } catch {}
-        })();
-      </script>
-      <section class="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20 lg:px-12 lg:py-8" data-hero>
-        <div class="flex min-w-0 flex-col items-start">
-          <!-- Three journeys, chosen up front. The check comes first: it works for every visitor today. /#get-quotes opens the brief, /#for-trades the tradesperson side. -->
-          <div role="tablist" aria-label="Choose what brings you here" class="mb-8 grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-[#DDE2D5] bg-[#F0F3E9] p-1 sm:grid-cols-[1.25fr_1fr_1fr] lg:mb-8 lg:max-w-lg lg:rounded-full">
-            <button type="button" role="tab" id="tab-check" aria-controls="path-check" aria-selected="true" data-path="check" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
-              <span class="text-[15px] leading-snug sm:whitespace-nowrap">Check a builder</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Before you pay, free</span>
-            </button>
-            <button type="button" role="tab" id="tab-home" aria-controls="path-home" aria-selected="false" tabindex="-1" data-path="home" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
-              <span class="text-[15px] leading-snug sm:whitespace-nowrap">Get checked quotes</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Post a job for free</span>
-            </button>
-            <button type="button" role="tab" id="tab-trade" aria-controls="path-trade" aria-selected="false" tabindex="-1" data-path="trade" class="hb-path flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 lg:items-center lg:rounded-full lg:py-1.5 lg:text-center">
-              <span class="text-[15px] leading-snug sm:whitespace-nowrap">I’m a tradesperson</span>
-              <span class="mt-0.5 hidden text-xs text-[#4E5B4C] sm:block lg:hidden">Win work, no lead fees</span>
-            </button>
+  <main id="main" tabindex="-1">
+    <section class="section section--hero dark" aria-labelledby="hero-title">
+      <div class="container grid">
+        <div class="span-8 stack gap-4">
+          <div class="stack gap-2">
+            <p class="label">Free for UK homeowners</p>
+            <h1 id="hero-title" class="h1">Check your&nbsp;builder’s official&nbsp;record<br> before you&nbsp;pay.</h1>
+            <p class="lead">Type their name. In seconds, see if the company is trading, if its accounts are late and if a director has been banned.</p>
           </div>
-
-          <div id="path-home" role="tabpanel" aria-labelledby="tab-home" hidden class="w-full">
-            <a href="/check" class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#F0F3E9] px-3.5 py-1.5 text-[13px] text-[#244B3D] transition hover:border-[#929E73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>About to pay a deposit? Check them first<span aria-hidden="true">→</span></a>
-            <h2 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] sm:text-6xl lg:text-[4rem]">
-              Get the job
-              <br>
-              done <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">well<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
-            </h2>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">
-              Small fixes. Big plans. A home that feels right. Start with what you know. We’ll help you turn it into a clear brief for a local tradesperson.
-            </p>
-
-            <div class="mt-9 flex w-full max-w-lg items-center justify-between gap-4 text-[13px] text-[#4E5B4C] lg:mt-8">
-              <span>Your next step starts here</span>
-              <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path stroke-linejoin="round" d="M12 7.5V12l2.5 2.5"/></g></svg>Takes a minute</span>
-            </div>
-            <form id="job-form" novalidate class="mt-3 w-full max-w-lg scroll-mt-24 overflow-hidden rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
-              <div class="flex items-center gap-3 px-5 py-4">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M14.36 4.08l.93-.93a3.93 3.93 0 0 1 5.56 5.56l-.93.93M14.36 4.08s.12 1.97 1.85 3.71c1.74 1.74 3.71 1.85 3.71 1.85M14.36 4.08 5.84 12.6c-.58.58-.87.87-1.11 1.18-.29.38-.54.78-.75 1.21-.17.37-.3.75-.56 1.53l-1.1 3.28-.26.8a.85.85 0 0 0 1.07 1.07l.8-.26 3.28-1.1c.78-.26 1.16-.39 1.53-.56.43-.2.83-.46 1.21-.75.31-.24.6-.53 1.18-1.11l8.52-8.52"/></svg>
-                <label for="quick-job" class="sr-only">What needs doing?</label>
-                <input id="quick-job" type="text" maxlength="500" placeholder="e.g. A kitchen tap that won’t stop dripping" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent text-[15px] text-[#263E34] outline-none placeholder:text-[#6A7566]" autocomplete="off">
+          <div class="stack gap-2">
+          <form class="stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder" novalidate data-search-form>
+            <div class="field">
+              <label for="q-top">Builder’s name, company number or phone number</label>
+              <p id="q-top-hint" class="hint">For example Smith Building Ltd, 01840419 or 01494&nbsp;123456.</p>
+              <p id="q-top-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
+              <div class="search">
+                <input id="q-top" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-top-list" aria-describedby="q-top-hint q-top-error" data-suggest data-answer="q-top-answer">
+                <button class="btn btn-main" type="submit">Check this builder</button>
+                <ul id="q-top-list" class="suggest" role="listbox" aria-label="Matching companies" hidden></ul>
               </div>
-              <div class="h-px bg-[#EEF0E9]" aria-hidden="true"></div>
-              <div class="flex items-center gap-3 py-2 pl-5 pr-2">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.46 21.67a3.47 3.47 0 0 1-2.92 0C6.55 19.81 4 14.6 4 10.14 4 5.65 7.58 2 12 2s8 3.65 8 8.14c0 4.46-2.55 9.67-6.54 11.53Z"/><circle cx="12" cy="10" r="3"/></g></svg>
-                <label for="postcode" class="sr-only">Postcode</label>
-                <input id="postcode" type="text" maxlength="8" autocomplete="postal-code" placeholder="Postcode" aria-describedby="form-error" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-[15px] uppercase text-[#263E34] outline-none placeholder:normal-case placeholder:text-[#6A7566]">
-                <button type="submit" class="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Create brief<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg></button>
-              </div>
-            </form>
-            <p id="form-error" role="alert" class="mt-3 hidden max-w-lg rounded-xl bg-[#FAF0DF] px-4 py-3 text-sm text-[#7A5A2B]"></p>
-            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-[#4E5B4C]">
-              <span>Try an example:</span>
-              <button type="button" data-example="Our kitchen tap keeps dripping, even when it’s turned off. Please check and repair it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Dripping tap</button>
-              <button type="button" data-example="A ceiling light in the hallway flickers on and off. Please find the cause and fix it." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Flickering light</button>
-              <button type="button" data-example="Put up three floating shelves in the living room. Shelves and brackets already bought." class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Shelves</button>
+              <p class="sr-only" role="status" data-suggest-status="q-top"></p>
             </div>
-            <p class="mt-3 max-w-lg text-[13px] leading-relaxed text-[#4E5B4C]">Free to create, with no account needed. Nothing is posted or booked.
-              Someone at the door offering work?
-              <a href="/check" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Check a business in seconds <span aria-hidden="true">→</span></a>
-              Got a quote on WhatsApp? Forward it to
-              <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:decoration-[#244B3D]">Hobwell on WhatsApp</a>
-              and we’ll check it.
-            </p>
-
-            <div class="mt-6 flex w-full max-w-lg items-center gap-4 border-t border-[#DDE2D5] pt-5">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F3E9] text-[#6F7C53]">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.07227 8.3509C4.43827 4.598 8.00557 2.1001 11.9994 2.1001C15.9932 2.1001 19.5605 4.598 20.9265 8.3509"/><path d="M5.75026 17.1001C5.60026 15.1001 5.75026 13.1001 5.75026 11.6001C5.75026 8.1483 8.54846 5.3501 12.0003 5.3501C15.4521 5.3501 18.2503 8.1483 18.2503 11.6001C18.2503 13.1001 18.3003 14.1001 18.1003 15.1001"/><path d="M9.40035 20.6001C8.90035 17.6001 9.00035 14.1001 9.00035 11.6001C9.00035 9.9432 10.3435 8.6001 12.0004 8.6001C13.6573 8.6001 15.0004 9.9432 15.0004 11.6001C15.0004 14.1001 15.2004 16.6001 15.9004 19.1001"/><path d="M12 11.6001C12 15.1001 12.1 18.6001 12.9 21.9001"/><path d="M21.4008 14.1001C21.3008 15.6001 21.1008 16.7001 20.8008 17.9001"/><path d="M18.5996 18.4001C18.7996 19.1001 18.9996 19.7001 19.2996 20.3001"/><path d="M2.59961 14.1001C2.59961 15.1001 2.69961 16.1001 2.89961 17.1001"/></g></svg>
-              </div>
-              <p class="text-sm leading-relaxed text-[#4E5B4C]">
-                Not a paid listing. Not a popularity contest.
-                <br>
-                <span class="text-[#263E34]">A record built from real experiences.</span>
-              </p>
-            </div>
-          </div>
-
-          <div id="path-check" role="tabpanel" aria-labelledby="tab-check" class="w-full">
-            <p class="inline-flex items-center gap-2 rounded-full border border-[#DDE2D5] bg-[#F0F3E9] px-3.5 py-1.5 text-[13px] text-[#244B3D]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Before you transfer a deposit · Free, no sign-up</p>
-            <h1 class="mt-6 max-w-xl font-['Manrope'] text-5xl font-medium leading-[1.02] tracking-[-0.03em] text-[#263E34] text-balance sm:text-6xl lg:text-[4rem]">
-              Check your builder and quote
-              <span class="relative isolate inline-block whitespace-nowrap text-[#6F7C53]">before you pay<span aria-hidden="true" class="absolute bottom-[0.07em] -left-[0.04em] -right-[0.04em] -z-10 h-[0.16em] -rotate-[0.6deg] rounded-full bg-[#D5DDC6]"></span></span>.
-            </h1>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4E5B4C] text-pretty">See whether the company is closing, has an insolvency history or overdue accounts, and whether the price is fair. Read straight from the official UK records, in seconds.</p>
-
-            <form action="/check" method="get" role="search" class="mt-6 w-full max-w-lg">
-              <label for="hero-check-company" class="mb-1.5 block text-sm text-[#263E34]">The company’s name, number or phone</label>
-              <div class="flex items-center gap-2 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] p-1.5 pl-3.5 shadow-[0_12px_32px_-16px_rgba(35,62,50,0.24)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
-                <input id="hero-check-company" name="q" type="text" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Building Ltd, or 01494 …" class="w-0 min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#4E5B4C]">
-                <button type="submit" class="flex h-9 shrink-0 items-center rounded-lg bg-[#1B3B30] px-4 text-sm text-[#FFFFFF] transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2"><span class="sm:hidden">Check</span><span class="hidden sm:inline">Check the company</span></button>
-              </div>
-            </form>
-            <a href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer" data-wa-pill class="mt-3 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#C9D2B8] bg-[#FFFFFF] py-2 pl-2 pr-4 text-sm text-[#263E34] transition hover:border-[#244B3D] hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]">
-              <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#244B3D] text-[#FFFFFF]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" focusable="false"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.96 9.96 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.89.9-2.98-.2-.31a8.13 8.13 0 1 1 6.8 3.71Zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.78.95-.14.16-.29.18-.53.06a6.65 6.65 0 0 1-3.3-2.88c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.04 4.78 4.78 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.44-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg></span>
-              <span>Quote on WhatsApp? <span class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Forward it to Hobwell</span></span>
-              <span class="sr-only">(opens WhatsApp)</span>
-            </a>
-            <ul class="mt-3 flex max-w-lg flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#4E5B4C]" aria-label="What the company check looks at">
-              <li>Closed or being struck off</li>
-              <li>Insolvency history</li>
-              <li>Overdue accounts</li>
-              <li>Directors’ past failed companies</li>
-              <li>Pays suppliers late</li>
-            </ul>
-
-            <form action="/quote-check#result" method="get" class="mt-7 grid w-full max-w-lg gap-3 border-t border-[#DDE2D5] pt-6 sm:grid-cols-[minmax(0,1fr)_8rem_auto] sm:items-end">
-              <div>
-                <label for="hero-quote-job" class="mb-1.5 block text-sm text-[#263E34]">Got a quote? The job</label>
-                <select id="hero-quote-job" name="job" data-quote-jobs class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#263E34] outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30"></select>
-              </div>
-              <div>
-                <label for="hero-quote-price" class="mb-1.5 block text-sm text-[#263E34]">They quoted (£)</label>
-                <input id="hero-quote-price" name="price" type="number" inputmode="decimal" required min="1" max="100000" step="1" placeholder="e.g. 140" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums text-[#263E34] outline-none placeholder:text-[#4E5B4C] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-              </div>
-              <button type="submit" class="inline-flex min-h-11 w-fit items-center rounded-full border border-[#244B3D] bg-[#FFFFFF] px-5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">Check the price</button>
-            </form>
-            <p class="mt-4 max-w-lg text-xs leading-relaxed text-[#4E5B4C]">Company facts come from Companies House. Hobwell only confirms ID and insurance for trades with a Hobwell record, so ask anyone else for proof. Sole traders aren’t on the register; <a href="/check#sole-traders" class="underline decoration-[#929E73] underline-offset-4">what to ask them instead</a>.</p>
-          </div>
-
-          <div id="path-trade" role="tabpanel" aria-labelledby="tab-trade" hidden class="w-full">
-            <h2 class="max-w-xl font-['Manrope'] text-3xl font-normal leading-[1.08] tracking-tight text-balance sm:text-4xl">Win work without paying for leads.</h2>
-            <p class="mt-5 max-w-md text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">No sign-up fee, no monthly fee, no per-lead fees. You quote on clear briefs from homeowners near you, and pay one fixed fee only when a customer agrees to your quote.</p>
-
-            <ol class="mt-6 max-w-md border-t border-[#DDE2D5]">
-              <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-b border-[#DDE2D5] py-3.5">
-                <span class="text-sm tabular-nums text-[#929E73]">1</span>
-                <div><p class="text-[15px] text-[#263E34]">Join free and get checked</p><p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">We check your ID and public liability insurance against the official source, plus registrations like Gas Safe or your electrical scheme where the work needs them.</p></div>
-              </li>
-              <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-b border-[#DDE2D5] py-3.5">
-                <span class="text-sm tabular-nums text-[#929E73]">2</span>
-                <div><p class="text-[15px] text-[#263E34]">Quote on briefs that fit</p><p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">Up to three checked professionals quote on each job. Customers compare price, checks and track record. Nobody can pay to rank higher.</p></div>
-              </li>
-              <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-b border-[#DDE2D5] py-3.5">
-                <span class="text-sm tabular-nums text-[#929E73]">3</span>
-                <div><p class="text-[15px] text-[#263E34]">Pay only when you’re chosen</p><p class="mt-1 text-sm leading-relaxed text-[#4E5B4C]">One fixed fee by job size, refunded if the customer never replies.</p></div>
-              </li>
-            </ol>
-
-            <dl class="mt-4 grid max-w-md grid-cols-4 gap-2 text-center">
-              <div class="rounded-lg bg-[#F0F3E9] px-1 py-2"><dt class="text-xs text-[#4E5B4C]">Under £300</dt><dd class="mt-0.5 text-base tabular-nums text-[#263E34]">£9</dd></div>
-              <div class="rounded-lg bg-[#F0F3E9] px-1 py-2"><dt class="text-xs text-[#4E5B4C]">Under £1.5k</dt><dd class="mt-0.5 text-base tabular-nums text-[#263E34]">£25</dd></div>
-              <div class="rounded-lg bg-[#F0F3E9] px-1 py-2"><dt class="text-xs text-[#4E5B4C]">Under £5k</dt><dd class="mt-0.5 text-base tabular-nums text-[#263E34]">£49</dd></div>
-              <div class="rounded-lg bg-[#F0F3E9] px-1 py-2"><dt class="text-xs text-[#4E5B4C]">£5k and over</dt><dd class="mt-0.5 text-base tabular-nums text-[#263E34]">£95</dd></div>
-            </dl>
-            <p class="mt-4 max-w-md text-sm leading-relaxed text-[#4E5B4C]"><span class="text-[#263E34]">Too busy for a job?</span> Pass it on to another checked local trade and get half their fee back as credit off your own fees. <a href="/join#join-pass" class="whitespace-nowrap text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How passing on works</a></p>
-
-            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href="/business#join-card" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1B3B30] px-5 text-sm text-white transition hover:bg-[#244B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
-                Join Hobwell free
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
-              </a>
-              <a href="/jobs-waiting" class="border-b border-[#929E73] pb-0.5 text-sm text-[#244B3D]">See jobs waiting near you</a>
-              <a href="/join" class="border-b border-[#929E73] pb-0.5 text-sm text-[#244B3D]">How it works for tradespeople</a>
-              <a href="/no-lead-fees" class="border-b border-[#929E73] pb-0.5 text-sm text-[#244B3D]">Compare with paying for leads</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative isolate mx-auto w-full min-w-0 max-w-[34rem] lg:mr-0 lg:max-w-[31rem]">
-          <figure data-docket-photo="" class="relative overflow-hidden rounded-[28px] bg-[#244B3D] shadow-[0_30px_60px_-34px_rgba(35,62,50,0.55)]">
-            <div class="relative">
-              <img src="/hobwell/img/oak-and-form.webp" alt="A finished living room with fitted oak shelving, cabinets and a panelled oak door" width="1344" height="756" class="aspect-[16/10] w-full object-cover lg:aspect-[16/9]" fetchpriority="high" decoding="async">
-              <span class="absolute left-4 top-4 rounded-xl bg-[#244B3D]/90 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-sm">Before you pay.</span>
-              <span class="absolute bottom-4 right-4 rounded-full bg-[#FAF9F6]/90 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#263E34] backdrop-blur-sm">Read from official records</span>
-            </div>
-            <figcaption class="flex items-center justify-between px-6 pb-14 pt-3 text-sm text-[#E7ECE2]">
-              <span>Sample company &amp; quote check</span>
-              <span>High Wycombe</span>
-            </figcaption>
-          </figure>
-
-          <!-- A sample of what the check on the left gives you. Pennway Heating is made up (no such company on the register). -->
-          <article data-docket="" aria-labelledby="docket-title" class="relative z-10 -mt-10 ml-5 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)] sm:ml-10 sm:px-7 sm:py-6">
-            <div class="flex items-center justify-between gap-3 border-b border-[#EEF0E9] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]">
-              <span>A sample check</span>
-              <span>Illustrative · HP13</span>
-            </div>
-            <div class="mt-4 flex items-start justify-between gap-4">
-              <div class="min-w-0">
-                <h2 id="docket-title" class="font-['Manrope'] text-2xl font-normal leading-tight tracking-tight text-[#263E34]">Pennway Heating Ltd</h2>
-                <p class="mt-1 text-sm text-[#4E5B4C]">Heating engineer · example business</p>
-              </div>
-              <div data-stamp="" class="shrink-0 rounded-xl bg-[#F0F3E9] px-4 py-2.5 text-center">
-                <span class="block text-[15px] text-[#244B3D]">Good standing</span>
-                <span class="mt-0.5 block text-xs text-[#4E5B4C]">4 of 4 clear</span>
-              </div>
-            </div>
-            <ul class="mt-3">
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Passed" focusable="false" class="mt-0.5 shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#4E5B4C]">Company:</span> Active at Companies House, trading 10 years, accounts filed on time.</span>
-              </li>
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Passed" focusable="false" class="mt-0.5 shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#4E5B4C]">Directors:</span> No failed companies, no strike-off notices.</span>
-              </li>
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Passed" focusable="false" class="mt-0.5 shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#4E5B4C]">ID &amp; cover:</span> ID and public liability insurance checked by Hobwell, valid to Nov 2027.</span>
-              </li>
-              <li class="flex items-start gap-3 border-b border-[#EEF0E9] py-2.5 last:border-b-0">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Passed" focusable="false" class="mt-0.5 shrink-0 text-[#6F7C53]"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9 7.14 16.5 15 7.5"/><path d="M20 7.56 11.43 16.56 11 16"/></g></svg>
-                <span class="text-[15px] leading-snug text-[#263E34]"><span class="text-[#4E5B4C]">Quote:</span> £2,450 for a combi boiler swap: within the typical £1,800 to £2,800.</span>
-              </li>
-            </ul>
-            <a href="#hero-check-company" data-try-check class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#244B3D] px-5 py-3.5 text-left text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">
-              Run it on your builder
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 12h16m-6 6 6-6-6-6"/></svg>
-            </a>
-          </article>
-
-          <p class="mt-5 text-center text-sm text-[#4E5B4C] sm:pl-10">Seconds to run. <span class="text-[#263E34]">Before any money moves.</span></p>
-          <p class="mt-2 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A7566] sm:pl-10"><span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span>Free, no sign-up<span aria-hidden="true" class="h-px w-8 bg-[#C9D2B8]"></span></p>
-        </div>
-      </section>
-
-      <section id="standards" class="border-y border-[#DDE2D5] bg-[#F0F3E9]">
-        <div class="mx-auto grid max-w-7xl gap-3 px-5 py-3.5 sm:grid-cols-3 sm:gap-8 sm:py-3 sm:px-8 lg:px-12">
-          <div class="flex items-center gap-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 4C7.81811 4 4.97196 6.49956 3.27489 8.70433C2.42496 9.80853 2 10.3606 2 12C2 13.6394 2.42496 14.1915 3.27489 15.2957C4.97196 17.5004 7.81811 20 12 20C16.1819 20 19.028 17.5004 20.7251 15.2957C21.575 14.1915 22 13.6394 22 12C22 10.3606 21.575 9.80853 20.7251 8.70433C19.028 6.49956 16.1819 4 12 4Z"/><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"/></g></svg>
-            <p class="text-[13px] text-[#4E5B4C]">
-              <span class="text-[#263E34]">Visible by default.</span>
-              Not by invitation.
-            </p>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.24502 2H16.755C17.9139 2 18.4933 2 18.9606 2.16261C19.8468 2.47096 20.5425 3.18719 20.842 4.09946C21 4.58055 21 5.17705 21 6.37006V20.3742C21 21.2324 20.015 21.6878 19.3919 21.1176C19.0258 20.7826 18.4742 20.7826 18.1081 21.1176L17.625 21.5597C16.9834 22.1468 16.0166 22.1468 15.375 21.5597C14.7334 20.9726 13.7666 20.9726 13.125 21.5597C12.4834 22.1468 11.5166 22.1468 10.875 21.5597C10.2334 20.9726 9.26659 20.9726 8.625 21.5597C7.98341 22.1468 7.01659 22.1468 6.375 21.5597L5.8919 21.1176C5.52583 20.7826 4.97417 20.7826 4.6081 21.1176C3.985 21.6878 3 21.2324 3 20.3742V6.37006C3 5.17705 3 4.58055 3.15795 4.09946C3.45748 3.18719 4.15322 2.47096 5.03939 2.16261C5.50671 2 6.08614 2 7.24502 2Z"/><path d="M10.5 11L17 11"/><path d="M7 11H7.5"/><path d="M7 7.5H7.5"/><path d="M7 14.5H7.5"/><path d="M10.5 7.5H17"/><path d="M10.5 14.5H17"/></g></svg>
-            <p class="text-[13px] text-[#4E5B4C]">
-              <span class="text-[#263E34]">Evidence over stars.</span>
-              Context over scores.
-            </p>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12C22 17.5228 17.5228 22 12 22C10.4003 22 8.88837 21.6244 7.54753 20.9565C7.19121 20.7791 6.78393 20.72 6.39939 20.8229L4.17335 21.4185C3.20701 21.677 2.32295 20.793 2.58151 19.8267L3.17712 17.6006C3.28001 17.2161 3.22094 16.8088 3.04346 16.4525C2.37562 15.1116 2 13.5997 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path stroke-linejoin="round" d="M8 12H8.009M11.991 12H12M15.991 12H16"/></g></svg>
-            <p class="text-[13px] text-[#4E5B4C]">
-              <span class="text-[#263E34]">Room to respond.</span>
-              And put it right.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="common-jobs" aria-labelledby="common-jobs-title" hidden="" class="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12 lg:pt-24">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-          <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Typical prices</p>
-            <h2 id="common-jobs-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Common jobs, typically priced</h2>
-          </div>
-          <p class="max-w-md text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">Tap a job and the job post is written for you. Checked local professionals then quote the real price.</p>
-        </div>
-        <div id="common-jobs-list" class="mt-10 grid gap-x-10 gap-y-8 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-2 sm:p-9 lg:grid-cols-4"></div>
-        <p class="mt-4 text-sm text-[#4E5B4C]"><a href="/cost" class="inline-flex items-center gap-1.5 text-[#244B3D] underline decoration-[#929E73] underline-offset-4 hover:text-[#1B3B30]">Prices for every job we cover<span aria-hidden="true">→</span></a></p>
-        <script>
-          (() => {
-            const jobs = window.HOBWELL_QUOTE_JOBS || [];
-            const items = (window.HOBWELL_STANDARD_BRIEFS || []).map(s => {
-              const priced = jobs.find(j => j[0] === s.job);
-              return { ...s, range: priced ? [priced[1], priced[2]] : s.range };
-            }).filter(s => Array.isArray(s.range));
-            if (!items.length) return;
-            const money = n => '£' + n.toLocaleString('en-GB');
-            const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-            // A short price list in four columns, grouped by trade. Each column shows its first few jobs (the most
-            // common come first in standard-briefs.js); every job and price is on /cost.
-            const GROUPS = [
-              { name: 'Heating & plumbing', services: ['Heating', 'Plumbing'] },
-              { name: 'Electrical', services: ['Electrical'] },
-              { name: 'Around the home', services: ['Handyman', 'Roof & driveway cleaning', 'Gardening & fencing', 'Roofing & driveways'] },
-              { name: 'Bigger projects & more', services: ['Building & extensions', 'Air conditioning / HVAC', 'Accounting & tax'] },
-            ];
-            const PER_GROUP = 5;
-            const placed = new Set();
-            const columns = GROUPS.map(group => {
-              const list = items.filter(s => group.services.includes(s.service));
-              list.forEach(s => placed.add(s.slug));
-              return { ...group, list };
-            });
-            // A job from a trade not listed above still appears, in the last column.
-            const rest = items.filter(s => !placed.has(s.slug));
-            if (rest.length) columns[columns.length - 1].list.push(...rest);
-            const row = s => `<li><a href="/brief?start=${encodeURIComponent(s.slug)}" class="group -mx-2 flex items-baseline justify-between gap-4 rounded-lg px-2 py-2.5 transition hover:bg-[#F0F3E9]"><span class="min-w-0 text-sm leading-snug text-[#263E34] transition group-hover:text-[#244B3D]">${esc(s.title)}</span><span class="shrink-0 whitespace-nowrap text-[13px] tabular-nums text-[#4E5B4C]">${money(s.range[0])}–${money(s.range[1])}</span></a></li>`;
-            document.getElementById('common-jobs-list').innerHTML = columns.filter(c => c.list.length).map(c => `
-              <div class="min-w-0">
-                <h3 class="border-b border-[#EEF0E9] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4E5B4C]">${esc(c.name)}</h3>
-                <ul class="mt-2 divide-y divide-[#EEF0E9]">${c.list.slice(0, PER_GROUP).map(row).join('')}</ul>
-              </div>`).join('');
-            document.getElementById('common-jobs').hidden = false;
-          })();
-        </script>
-      </section>
-
-      <section id="quote-check" aria-labelledby="quote-check-title" class="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
-        <div class="grid gap-6 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:p-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
-          <div>
-            <h2 id="quote-check-title" class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34] sm:text-[1.75rem]">Already got a quote?</h2>
-            <p class="mt-2 max-w-md text-[15px] leading-relaxed text-[#4E5B4C]">See if the price is fair against typical UK prices, and check the company on Companies House. Free, in a few seconds.</p>
-          </div>
-          <form action="/quote-check#result" method="get" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto] sm:items-end">
-            <div>
-              <label for="home-quote-job" class="mb-1.5 block text-sm text-[#4E5B4C]">The job</label>
-              <select id="home-quote-job" name="job" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30"></select>
-            </div>
-            <div>
-              <label for="home-quote-price" class="mb-1.5 block text-sm text-[#4E5B4C]">They quoted (£)</label>
-              <input id="home-quote-price" name="price" type="number" inputmode="decimal" min="1" max="100000" step="1" placeholder="e.g. 140" class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm tabular-nums outline-none placeholder:text-[#4E5B4C] focus:border-[#929E73] focus:ring-2 focus:ring-[#929E73]/30">
-            </div>
-            <button type="submit" class="inline-flex h-11 w-fit items-center gap-2 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#929E73] focus-visible:ring-offset-2">Check it</button>
           </form>
-        </div>
-        <script>
-          (() => {
-            // Same short code as the shareable /quote-check links (the slug in lib/quote-check.ts), for clean addresses.
-            const slug = name => name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-            for (const select of [document.getElementById('home-quote-job'), document.getElementById('hero-quote-job')]) {
-              if (select) for (const [name] of window.HOBWELL_QUOTE_JOBS || []) select.add(new Option(name, slug(name)));
-            }
-          })();
-        </script>
-      </section>
-
-      <section id="explore" class="mx-auto max-w-7xl scroll-mt-6 px-5 pb-16 pt-16 sm:px-8 lg:px-12 lg:pb-24 lg:pt-24">
-        <div class="flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>The local picture</p>
-            <h2 class="max-w-xl font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">
-              The right people for your next job.
-            </h2>
-            <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">
-              Choose who to hire with a clearer picture of their work—from clear
-              quotes and reliable updates to putting things right.
-            </p>
+          <!-- The answer appears right under the search box, where the visitor is looking (Norman: feedback; Gestalt:
+               proximity). Outside the search form because it contains its own "watch this company" form. -->
+          <div id="q-top-answer" class="answer" hidden></div>
+          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you. It works for the builder you’ve already found, listed with us or not.</p>
+          <p class="small">Sole trader? They’re not on the company register, so <a class="link" href="/check">check their phone number, website or VAT number</a>.</p>
+          <!-- Single focus (NN/g, Krug): no example card competing with the search. Real content on demand instead (Fogg). -->
+          <p class="small">Not sure what you’ll see? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">Try it on Wickes Building Supplies</button></p>
           </div>
-          <span class="rounded-full border border-[#DDE2D5] px-3 py-1.5 text-xs text-[#4E5B4C]">
-            Illustrative records · not real businesses
-          </span>
+          <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old. The record shows how the company is run, not how good its work is.</p>
+          <p class="small">Hobwell is an independent company, not part of Companies House or the government.</p>
         </div>
-
-        <div class="mb-6 mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDE2D5] pb-5">
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter work records">
-            <button data-filter="all" aria-pressed="true" class="rounded-full border border-[#244B3D] bg-[#1B3B30] px-4 py-1.5 text-sm text-white transition">
-              All experiences
-            </button>
-            <button data-filter="kept" aria-pressed="false" class="rounded-full border border-[#DDE2D5] bg-transparent px-4 py-1.5 text-sm text-[#4E5B4C] transition hover:border-[#929E73]">
-              Promises kept
-            </button>
-            <button data-filter="resolved" aria-pressed="false" class="rounded-full border border-[#DDE2D5] bg-transparent px-4 py-1.5 text-sm text-[#4E5B4C] transition hover:border-[#929E73]">
-              Put right
-            </button>
-            <button data-filter="open" aria-pressed="false" class="rounded-full border border-[#DDE2D5] bg-transparent px-4 py-1.5 text-sm text-[#4E5B4C] transition hover:border-[#929E73]">
-              Still open
-            </button>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <form id="search-form" role="search" class="flex items-center gap-2 rounded-lg border border-[#DDE2D5] bg-white px-3 focus-within:ring-2 focus-within:ring-[#929E73]">
-              <label for="search" class="sr-only">Search example records by business, trade or place</label>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" class="shrink-0 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>
-              <input id="search" type="search" placeholder="Search records" autocomplete="off" aria-controls="records empty-state" class="w-36 bg-transparent py-1.5 text-sm text-[#263E34] outline-none placeholder:text-[#4E5B4C]">
-            </form>
-            <div class="flex items-center gap-2">
-              <label for="record-sort" class="whitespace-nowrap text-xs text-[#4E5B4C]">
-                Sort by
-              </label>
-              <select id="record-sort" aria-controls="records" class="rounded-lg border border-[#DDE2D5] bg-white px-3 py-1.5 text-sm text-[#263E34] outline-none focus-visible:ring-2 focus-visible:ring-[#929E73]">
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="name">Business name</option>
-              </select>
-            </div>
-            <button id="clear-record-filters" type="button" hidden="" class="text-xs text-[#4E5B4C] underline underline-offset-4 hover:text-[#244B3D]">
-              Clear search &amp; filters
-            </button>
-          </div>
-          <p id="result-count" aria-live="polite" class="text-sm text-[#4E5B4C]">
-            3 example experiences
-          </p>
-        </div>
-
-        <div id="records" class="grid gap-6 md:grid-cols-3 md:gap-6 lg:gap-8" aria-label="Example business experiences"></div>
-        <div id="register-row" hidden class="mt-12 flex flex-col gap-5 border-t border-[#DDE2D5] pt-10">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h3 class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#263E34]">On the register near you</h3>
-              <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Real local companies, long-established with their filings up to date, from Companies House. Hobwell hasn’t checked their ID or insurance yet: that happens once a business claims its free page.</p>
-            </div>
-            <a href="/check/companies" class="text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4">See more local companies</a>
-          </div>
-          <ul id="register-list" class="grid gap-4 md:grid-cols-3"></ul>
-        </div>
-        <div id="empty-state" class="hidden rounded-2xl border border-dashed border-[#DDE2D5] p-10 text-center">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" class="mb-3 text-[#4E5B4C]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>
-          <h3>No matching example records</h3>
-          <p class="mt-2 text-sm text-[#4E5B4C]">
-            These examples cover Plumbing, Electrical, and Joinery around High Wycombe.
-            Try one of those, or clear your filters to see all three.
-          </p>
-          <button id="reset-search" class="mt-4 text-sm underline underline-offset-4">
-            Clear search and filters
-          </button>
-        </div>
-      </section>
-
-      <section id="how-it-works" aria-labelledby="how-title" class="mx-auto max-w-7xl scroll-mt-6 px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
-        <div class="grid gap-10 border-t border-[#DDE2D5] pt-16 lg:grid-cols-[0.8fr_1.7fr] lg:gap-16 lg:pt-24">
-          <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>How it works</p>
-            <h2 id="how-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">From a clear brief to a job well done.</h2>
-            <p class="mt-4 text-[15px] leading-relaxed text-[#4E5B4C]">Free to post, no booking fees. The professional you choose pays Hobwell one fixed match fee, never a share of your job. <a href="/rules#matching" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Exactly how jobs are shared</a></p>
-            <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="/brief" class="inline-flex h-11 items-center gap-3 rounded-xl bg-[#244B3D] px-5 text-[15px] text-[#FFFFFF] transition hover:bg-[#1B3B30]">
-                Start your brief
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
-              </a>
-              <a href="/business" class="inline-flex items-center gap-2 border-b border-[#929E73] pb-1 text-sm">Running a business? Join Hobwell</a>
-            </div>
-          </div>
-          <ol class="grid gap-x-10 gap-y-9 rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:grid-cols-2 sm:p-9 lg:grid-cols-3">
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] tabular-nums text-[#244B3D]">1</span>
-              <h3 class="mb-2 mt-4 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 1: </span>Submit your brief</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Describe the job in your own words. You get a reference number and a confirmation email.</p>
-            </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] tabular-nums text-[#244B3D]">2</span>
-              <h3 class="mb-2 mt-4 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 2: </span>Checked professionals only</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">It goes to up to three nearby professionals whose ID, insurance and registrations we’ve checked. Fixed rules decide who, never payment.</p>
-            </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] tabular-nums text-[#244B3D]">3</span>
-              <h3 class="mb-2 mt-4 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 3: </span>They see the job, not you</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Professionals see the job and the area only. Your name, number and address stay private until you choose.</p>
-            </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] tabular-nums text-[#244B3D]">4</span>
-              <h3 class="mb-2 mt-4 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 4: </span>Compare quotes</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Quotes arrive with price, checked credentials and track record but no names, so you choose on merit. Choose one, or none.</p>
-            </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] tabular-nums text-[#244B3D]">5</span>
-              <h3 class="mb-2 mt-4 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 5: </span>Pay them directly</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Agree payment with the professional and pay them directly. Hobwell never holds your money.</p>
-            </li>
-            <li>
-              <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F3E9] font-mono text-[11px] tabular-nums text-[#244B3D]">6</span>
-              <h3 class="mb-2 mt-4 text-[15px] font-medium text-[#263E34]"><span class="sr-only">Step 6: </span>Confirm and record</h3>
-              <p class="text-[15px] leading-relaxed text-[#4E5B4C]">Tell us how it went once the work is done, and it can go on their work record.</p>
-            </li>
-          </ol>
-        </div>
-        <p class="mt-6 text-sm text-[#4E5B4C]">If nobody suitable is available, you’ll hear within three working days, and you won’t pay anything.</p>
-        <div id="live-numbers" hidden class="mt-6 border-t border-[#DDE2D5] pt-5">
-          <p class="text-xs uppercase tracking-widest text-[#4E5B4C]">Live from Hobwell’s records</p>
-          <dl data-live-list class="mt-3 flex flex-wrap gap-x-10 gap-y-4"></dl>
-          <p class="mt-3 text-xs leading-relaxed text-[#4E5B4C]">Counted straight from the database, updated every few minutes. Hobwell’s own test accounts are left out. <a href="/open" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">How we stay honest</a></p>
-        </div>
-        <nav aria-label="Popular in High Wycombe" class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#DDE2D5] pt-5 text-sm">
-          <a href="/high-wycombe" class="text-[#263E34] underline decoration-[#929E73] underline-offset-4 hover:text-[#244B3D]">Popular in High Wycombe</a>
-          <a href="/plumbers/high-wycombe" class="text-[#4E5B4C] transition hover:text-[#244B3D]">Plumbers</a>
-          <a href="/heating-engineers/high-wycombe" class="text-[#4E5B4C] transition hover:text-[#244B3D]">Heating engineers</a>
-          <a href="/electricians/high-wycombe" class="text-[#4E5B4C] transition hover:text-[#244B3D]">Electricians</a>
-          <a href="/handymen/high-wycombe" class="text-[#4E5B4C] transition hover:text-[#244B3D]">Handymen</a>
-          <a href="/gardeners/high-wycombe" class="text-[#4E5B4C] transition hover:text-[#244B3D]">Gardeners and fencers</a>
-        </nav>
-      </section>
-
-      <section id="local-register" aria-labelledby="local-register-title" hidden class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
-        <div class="grid gap-8 border-t border-[#DDE2D5] pt-16 lg:grid-cols-[0.8fr_1.7fr] lg:gap-16 lg:pt-24">
-          <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Real local records</p>
-            <h2 id="local-register-title" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">Trade companies around <span data-register-town>High Wycombe</span>, from the public register.</h2>
-            <div role="group" aria-label="Choose a town" class="mt-5 flex flex-wrap gap-2">
-              <button type="button" data-register-choice="high-wycombe" aria-pressed="true" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4E5B4C] transition hover:border-[#929E73] aria-pressed:border-[#244B3D] aria-pressed:bg-[#244B3D] aria-pressed:text-[#FFFFFF]">High Wycombe</button>
-              <button type="button" data-register-choice="marlow" aria-pressed="false" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4E5B4C] transition hover:border-[#929E73] aria-pressed:border-[#244B3D] aria-pressed:bg-[#244B3D] aria-pressed:text-[#FFFFFF]">Marlow</button>
-              <button type="button" data-register-choice="beaconsfield" aria-pressed="false" class="rounded-full border border-[#DDE2D5] px-4 py-2 text-sm text-[#4E5B4C] transition hover:border-[#929E73] aria-pressed:border-[#244B3D] aria-pressed:bg-[#244B3D] aria-pressed:text-[#FFFFFF]">Beaconsfield</button>
-            </div>
-            <p aria-live="polite" class="mt-4 text-pretty text-[15px] leading-relaxed text-[#4E5B4C]"><span data-register-total></span> limited companies in the trades homeowners hire are registered here and have traded for two years or more. Six are shown, picked at random each day. Each page shows the company’s Companies House status, filing record and any warning signs.</p>
-            <ul data-register-trades class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"></ul>
-          </div>
-          <div>
-            <ul data-register-sample class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
-            <p class="mt-4 text-sm leading-relaxed text-[#4E5B4C]">From Companies House. Being shown here isn’t a recommendation, and Hobwell hasn’t checked a company unless it has a Hobwell record. Sole traders aren’t on the register. <a href="/check" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Check any company</a></p>
-          </div>
-        </div>
-      </section>
-
-      <section id="questions" aria-labelledby="questions-heading" class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
-        <div class="grid gap-8 border-t border-[#DDE2D5] pt-16 lg:grid-cols-[0.8fr_1.7fr] lg:gap-16 lg:pt-24">
-          <div>
-            <p class="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#4E5B4C]"><span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#929E73]"></span>Before you explore</p>
-            <h2 id="questions-heading" class="font-['Manrope'] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-balance text-[#263E34] sm:text-[2.5rem]">
-              Useful context.
-              <br>
-              No fine print.
-            </h2>
-            <p class="mt-4 max-w-sm text-[15px] leading-relaxed text-[#4E5B4C]">
-              Understand what a record can tell you—and what it can’t.
-            </p>
-          </div>
-          <div class="divide-y divide-[#EEF0E9] rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] px-6 py-2 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] sm:px-9">
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] [&amp;::-webkit-details-marker]:hidden">
-                Are these real businesses?
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 transition group-open:rotate-180" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></svg>
-              </summary>
-              <p class="mt-3 pr-6 text-[15px] leading-relaxed text-[#4E5B4C]">
-                The sample check at the top (Pennway Heating Ltd) and the work records are examples: Oak &amp; Form and the other example
-                businesses, their experiences and evidence are fictional, so you can
-                try search, filters, record previews and the experience form without
-                publishing anything. The trade companies in the “from the public
-                register” section, for High Wycombe, Marlow and Beaconsfield, are real,
-                read from Companies House.
-              </p>
-            </details>
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] [&amp;::-webkit-details-marker]:hidden">
-                Does supporting evidence prove every claim?
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 transition group-open:rotate-180" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></svg>
-              </summary>
-              <p class="mt-3 pr-6 text-[15px] leading-relaxed text-[#4E5B4C]">
-                No. An invoice might show that work took place, but not prove
-                every detail of an experience. Open a record to see what its
-                example evidence supports, what remains unverified, and whether
-                a business response is included.
-              </p>
-            </details>
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] [&amp;::-webkit-details-marker]:hidden">
-                What does “awaiting response” mean?
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 transition group-open:rotate-180" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></svg>
-              </summary>
-              <p class="mt-3 pr-6 text-[15px] leading-relaxed text-[#4E5B4C]">
-                It means the example contains a customer account without a
-                business reply. It is not a finding of fault. A fair record
-                should make room for a response, corrections, and later
-                resolution.
-              </p>
-            </details>
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] [&amp;::-webkit-details-marker]:hidden">
-                What happens if I add an experience?
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="shrink-0 transition group-open:rotate-180" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></svg>
-              </summary>
-              <p class="mt-3 pr-6 text-[15px] leading-relaxed text-[#4E5B4C]">
-                You choose the business, then write a private draft on its
-                work record. It stays in your browser tab only. Nothing is
-                sent, verified or published. Avoid including personal
-                information, addresses or contact details.
-              </p>
-              <button type="button" data-contribute-preview="" class="mt-4 inline-flex items-center gap-2 border-b border-[#929E73] pb-1 text-sm text-[#263E34]">
-                Try the experience preview
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg>
-              </button>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section class="mx-auto mb-20 max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div class="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-[#244B3D] px-6 py-9 sm:flex-row sm:items-center sm:px-10 sm:py-11">
-        <div class="flex items-start gap-4">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" class="mt-1 shrink-0 text-[#C9D2B8]" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g></svg>
-          <div>
-            <h2 class="font-['Manrope'] text-2xl font-medium tracking-[-0.02em] text-[#FFFFFF] sm:text-[1.75rem]">
-              Fair to the person. Fair to the business.
-            </h2>
-            <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#D5DDC6]">
-              First-hand experiences. Clear evidence labels. A right to reply,
-              correct, and appeal.
-              <br class="hidden sm:block">
-              Accountability works better when everyone gets a fair hearing.
-            </p>
-          </div>
-        </div>
-        <div class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3">
-          <button id="principles-button" class="inline-flex h-11 items-center gap-2 rounded-xl bg-[#FFFFFF] px-5 text-[15px] text-[#244B3D] transition hover:bg-[#F0F3E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D2B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#244B3D]">
-            Read our principles
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg>
-          </button>
-          <a href="/rules" class="border-b border-[#C9D2B8]/60 pb-1 text-sm text-[#FFFFFF] hover:border-[#FFFFFF]">Our rules in full</a>
-        </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="border-t border-[#DDE2D5]">
-      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-5 text-xs text-[#4E5B4C] sm:flex-row sm:items-center sm:px-8 lg:px-12">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1"><a href="/" aria-label="Hobwell home" class="inline-flex items-center leading-none whitespace-nowrap font-['DM_Sans'] [font-variation-settings:'opsz'_14] text-[24px] font-[650] tracking-[-0.035em] text-[#1E4A3E]">
-          hobwell<span class="text-[#E9A23B]">.</span>
-        </a><span class="text-xs text-[#4E5B4C]">This is how work moves forward.</span></div>
-        <p class="max-w-md leading-relaxed">© <span id="year">2026</span><script>document.getElementById('year').textContent = new Date().getFullYear();</script> Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305" class="underline decoration-[#929E73] underline-offset-2 hover:text-[#244B3D]">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. <a href="mailto:hello@hobwell.co.uk" class="underline decoration-[#929E73] underline-offset-2 hover:text-[#244B3D]">hello@hobwell.co.uk</a><br>The work records shown on this page are examples. Company checks use live Companies House data.</p>
-        <a href="#" class="inline-flex items-center gap-2 hover:text-[#244B3D]">
-          Back to top
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20L12 4M6 10L12 4L18 10"/></svg>
-        </a>
-        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <a href="/about" class="transition hover:text-[#244B3D]">About</a>
-          <a href="/open" class="transition hover:text-[#244B3D]">In the open</a>
-          <a href="/check/companies" class="transition hover:text-[#244B3D]">Companies A–Z</a>
-          <a href="/tools" class="transition hover:text-[#244B3D]">Free tools</a>
-          <a href="/contact" class="transition hover:text-[#244B3D]">Contact</a>
-          <a href="/help" class="transition hover:text-[#244B3D]">Help</a>
-          <a href="/rules" class="transition hover:text-[#244B3D]">Our rules</a>
-          <a href="/privacy" class="transition hover:text-[#244B3D]">Privacy</a>
-        </nav>
+        <!-- Photo built from chapter 13 (runs/2026-12-31-photo.md): story appeal with the quote and the van (Ogilvy),
+             gaze into the page (CXL), soft side light, low-key for the dark band (Albers). Interim until a real photo.
+             Big screens only: on phones the search stays first and nothing is downloaded (1px placeholder). -->
+        <figure class="span-4 hero-photo">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="/hobwell/img/home-kitchen-van-448.webp 448w, /hobwell/img/home-kitchen-van-895.webp 895w" sizes="(min-width: 1440px) 420px, 30vw">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" fetchpriority="high" alt="A homeowner reads her phone at the kitchen table, a builder’s quote in front of her and a van parked outside." decoding="async">
+          </picture>
+          <figcaption class="small">Quote on the table, van outside: the moment to check.</figcaption>
+        </figure>
       </div>
-    </footer>
+    </section>
 
-    <dialog id="modal" aria-labelledby="modal-label" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-[#DDE2D5] bg-[#FAF9F6] p-0 text-[#263E34] shadow-2xl backdrop:bg-[#1B3B30]/50 backdrop:backdrop-blur-sm">
-      <div class="flex items-center justify-between gap-4 border-b border-[#DDE2D5] px-6 py-5">
-        <p id="modal-label" class="text-xs uppercase tracking-widest text-[#4E5B4C]">
-          Work record
-        </p>
-        <button id="close-modal" aria-label="Close dialog" class="flex items-center justify-center rounded-full p-2 transition hover:bg-[#F0F3E9]">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.125em"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5"/></g></svg>
-        </button>
+    <section class="section" aria-labelledby="how-title">
+      <div class="container grid top">
+        <div class="section-head stack gap-2">
+          <h2 id="how-title" class="h2">Check 4&nbsp;things before you pay a deposit</h2>
+          <p>All 4 are free. Most people do them in this order.</p>
+        </div>
+        <ol class="checks">
+          <!-- Each check ends with an action (no dead ends, M-052); progress is remembered for this visit (E-034, A-042). -->
+          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p class="done small" role="status" data-done="1"></p><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="#quote" data-focus="quote">Check a quote here</a></li>
+          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p class="done small" role="status" data-done="2"></p><p>See typical UK prices for 56 common jobs, from a dripping tap to a new boiler.</p><a class="link link-block" href="/tools/quote-analyser">Compare a price</a></li>
+          <li class="step stack gap-1" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" role="status" data-done="3"></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
+          <li class="step stack gap-1" data-step="4"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID, insurance and registrations</h3><p class="done small" role="status" data-done="4"></p><p>Builders who join Hobwell show us ID and insurance, and we check both. For anyone else, ask to see them, plus Gas Safe or an electrical scheme for gas or electrical work.</p><a class="link link-block" href="/guides/what-insurance-should-a-builder-have">What insurance a builder should have</a></li>
+        </ol>
+        <!-- The next problem after the 4 checks (Hormozi: solve the next problem; invoice fraud is commonly missed), and
+             the authority the checks follow (Cialdini, Stanford: link the evidence). -->
+        <div class="route-after stack gap-1">
+          <p><strong>Paying by bank transfer?</strong> Check the account name matches the company first. <a class="link" href="/guides/how-to-check-a-builder-is-reputable#s4">How to pay a builder safely</a></p>
+          <p><strong>Paying more than £100?</strong> A credit card gives you extra protection under Section 75 if the job goes wrong.</p>
+          <p class="small">The checks follow <a class="link" href="https://www.trustmark.org.uk/">TrustMark’s advice</a> for hiring: get it in writing, compare quotes and don’t pay large sums up front.</p>
+        </div>
       </div>
-      <div id="modal-content" class="p-6 sm:p-8"></div>
-    </dialog>
+    </section>
 
-    <script>
-      (() => {
-        const tabs = [...document.querySelectorAll('[data-path]')];
-        const select = (path, focus) => {
-          tabs.forEach(tab => {
-            const on = tab.dataset.path === path;
-            tab.setAttribute('aria-selected', String(on));
-            tab.tabIndex = on ? 0 : -1;
-            document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
-            if (on && focus) tab.focus();
-          });
-        };
-        const choose = (path, focus) => {
-          select(path, focus);
-          history.replaceState(null, '', path === 'trade' ? '#for-trades' : path === 'home' ? '#get-quotes' : location.pathname + location.search);
-          if (window.va) window.va('event', { name: 'homepage_path', path });
-        };
-        tabs.forEach((tab, i) => {
-          tab.addEventListener('click', () => choose(tab.dataset.path));
-          tab.addEventListener('keydown', event => {
-            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-            event.preventDefault();
-            const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-            choose(tabs[next].dataset.path, true);
-          });
-        });
-        // The check is the default tab. Older links to /#check still land on it; /#get-quotes opens the brief.
-        const fromHash = () => {
-          if (location.hash === '#for-trades') select('trade');
-          else if (['#get-quotes', '#job-form', '#quick-job'].includes(location.hash)) select('home');
-          else if (location.hash === '#check') select('check');
-        };
-        fromHash();
-        window.addEventListener('hashchange', fromHash);
-        // "Run it on your builder" on the sample check card: back to the check tab, cursor in the search box.
-        document.querySelector('[data-try-check]')?.addEventListener('click', event => {
-          event.preventDefault();
-          choose('check');
-          const input = document.getElementById('hero-check-company');
-          input.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-          input.focus({ preventScroll: true });
-        });
-        document.querySelector('[data-wa-pill]')?.addEventListener('click', () => window.va?.('event', { name: 'homepage_whatsapp_pill' }));
-      })();
-    </script>
-    <script>
-      const icon = (name, size = 16) => `<iconify-icon icon="solar:${name}-linear" width="${size}" aria-hidden="true"></iconify-icon>`;
-      const records = [
-        {
-          name: 'Northline Plumbing', slug: 'northline-plumbing', category: 'kept', trade: 'Plumbing', date: '12 Jun',
-          badge: 'Promise kept', badgeIcon: 'check-read', icon: 'wrench',
-          badgeStyle: 'bg-[#F0F3E9] text-[#4E5B4C]', iconStyle: 'bg-[#F0F3E9] text-[#4E5B4C]',
-          quote: 'Explained the fix before picking up a tool.',
-          summary: 'A leaking tap, a clear price, and a repair completed on the first visit.',
-          attachment: 'Invoice & completion photo attached', attachmentIcon: 'paperclip',
-          title: 'A clear explanation. A price that held.',
-          body: 'The customer describes a first-visit tap repair. The proposed repair and price were explained before work began, and the final invoice matched the quote.',
-          status: 'Promise kept · supporting evidence attached',
-          evidence: 'Itemised invoice and a completion photo. These support the repair account, not a wider guarantee of service.',
-          response: 'No business response included in this example.'
-        },
-        {
-          name: 'Quillfield Electrical', slug: 'quillfield-electrical', image: 'bright-electrical', category: 'resolved', trade: 'Electrical', date: '10 Jun',
-          badge: 'Put right', badgeIcon: 'restart', icon: 'bolt',
-          badgeStyle: 'bg-[#F0F3E9] text-[#4E5B4C]', iconStyle: 'bg-[#F4EEDF] text-[#7E6C42]',
-          quote: 'It wasn’t right. They came back and made it right.',
-          summary: 'A flickering fitting after installation. A return visit arranged within two days.',
-          attachment: 'Customer & business confirmed resolution', attachmentIcon: 'chat-round-dots',
-          title: 'What happened after the problem mattered.',
-          body: 'A newly installed light began flickering. The customer reported the issue, and the electrician returned within two days to replace the fitting at no additional charge.',
-          status: 'Put right · both parties confirmed',
-          evidence: 'Original invoice, follow-up messages and confirmation of the return visit.',
-          response: '“We replaced the faulty fitting and checked the circuit. The follow-up visit was covered by the original job.”'
-        },
-        {
-          name: 'Common Ground', slug: 'common-ground', category: 'open', trade: 'Joinery', date: '09 Jun',
-          badge: 'Awaiting response', badgeIcon: 'clock-circle', icon: 'ruler-pen',
-          badgeStyle: 'bg-[#FAF0DF] text-[#866941]', iconStyle: 'bg-[#F0F3E9] text-[#4E5B4C]',
-          quote: 'Good shelves. Still waiting on the finishing touches.',
-          summary: 'The main work is done. A customer-reported snag is still awaiting a response.',
-          attachment: 'Customer account · not independently verified', attachmentIcon: 'info-circle',
-          title: 'The work is done. The snag is still open.',
-          body: 'The customer reports that shelving was installed but a finishing detail remains outstanding. This is one person’s account; the business has not supplied a response in this example.',
-          status: 'Open · customer account only',
-          evidence: 'Customer description only. The outstanding issue has not been independently verified.',
-          response: 'Awaiting a response. Absence of a response is not evidence of wrongdoing.'
-        }
-      ];
-
-      const oakRecord = {
-        name: 'Oak & Form',
-        slug: 'oak-and-form',
-        title: 'The small details are part of the job.',
-        body: 'The final invoice matched the agreed scope. When a material delivery slipped, the customer received an updated plan. A door needed adjusting after completion, and the team returned without an additional charge.',
-        status: 'Resolved · both parties confirmed',
-        evidence: 'Agreed quote, final invoice, customer messages and completion photos.',
-        response: '“A job isn’t finished until the finishing touches are right. Thanks for flagging the door.”'
-      };
-
-      document.getElementById('records').innerHTML = records.map(record => `
-        <article data-category="${record.category}" data-name="${record.name}" data-text="${`${record.name} ${record.trade} High Wycombe ${record.quote} ${record.summary}`.toLowerCase()}" class="flex flex-col overflow-hidden rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)] transition motion-safe:hover:-translate-y-1 hover:shadow-[0_34px_70px_-34px_rgba(35,62,50,0.5)]">
-          <a href="/experiences?business=${record.slug}" class="group -mx-5 -mt-5 mb-4 block overflow-hidden" aria-label="Open the ${record.name} work record">
-            <img src="/hobwell/img/${record.image || record.slug}.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 md:aspect-[2/1] group-hover:scale-[1.03] motion-reduce:transition-none">
-          </a>
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${record.badgeStyle}">${icon(record.badgeIcon, 12)}${record.badge}</span>
-            <span class="shrink-0 text-xs text-[#4E5B4C]">${record.date}</span>
+    <section class="section tint" aria-labelledby="next-title">
+      <div class="container grid">
+        <div class="section-head">
+          <h2 id="next-title" class="h2">Check your quote’s price, deposit and payment&nbsp;terms</h2>
+        </div>
+        <form id="quote-form" class="span-8 card stack gap-3" action="/tools/quote-analyser" method="get" novalidate>
+          <h3 class="h3">Paste your quote</h3>
+          <div class="field">
+            <label for="quote">Your builder’s quote</label>
+            <p id="quote-hint" class="hint">Copy it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask. Pasted text is checked in your browser and isn’t sent to us.</p>
+            <p id="quote-error" class="error" role="alert">Error: paste a bit more of the quote, at least a few lines.</p>
+            <textarea id="quote" maxlength="30000" aria-describedby="quote-hint quote-error"></textarea>
           </div>
-          <h3 class="mt-4 font-['Manrope'] text-[17px] font-medium leading-snug tracking-[-0.01em] text-[#263E34]">“${record.quote}”</h3>
-          <p class="mb-3 mt-1.5 text-sm leading-relaxed text-[#4E5B4C]">${record.summary}</p>
-          <div class="mb-3 flex items-center gap-1.5 text-xs ${record.category === 'open' ? 'text-[#4E5B4C]' : 'text-[#4E5B4C]'}">
-            <span class="flex shrink-0">${icon(record.attachmentIcon, 14)}</span>${record.attachment}
+          <div style="display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap">
+            <button class="btn btn-secondary" type="submit">Check the quote</button>
+            <a class="link link-block" href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer">Send it to us on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
           </div>
-          <div class="mt-auto flex items-center gap-2.5 border-t border-[#EEF0E9] pt-3.5">
-            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${record.iconStyle}">${icon(record.icon, 20)}</span>
-            <div class="min-w-0 flex-1">
-              <p class="text-sm">${record.name}</p>
-              <p class="mt-0.5 text-xs text-[#4E5B4C]">${record.trade} · High Wycombe</p>
+        </form>
+        <div class="span-4 card stack gap-3">
+          <div class="stack gap-1">
+            <h3 class="h3">Something flagged? Ask before you pay.</h3>
+            <p>Your check gives you questions that fit what it found. For example:</p>
+          </div>
+          <ul class="ticks">
+            <li>Can you put the full price in writing before you start?</li>
+            <li>Are you insured for this work, and can I see the certificate?</li>
+            <li>Is there a deposit, how much, and what does it cover?</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-questions>Copy these questions</button>
+          <p class="hint" role="status" data-copy-status></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--short" aria-labelledby="catch-title">
+      <div class="container grid">
+        <div class="span-4 stack gap-2">
+          <h2 id="catch-title" class="h2">Free for you. Here’s how we’re paid.</h2>
+          <blockquote class="quote stack gap-1">
+            <p>“I found getting work done slow and full of hassle. So checking a builder here takes seconds and costs you nothing. Builders pay only when you choose them.”</p>
+            <p class="small">Rais Latif, founder, High Wycombe. Hobwell Ltd is company&nbsp;17643305: <a class="link" href="/check/17643305">Hobwell’s own check</a>.</p>
+          </blockquote>
+        </div>
+        <dl class="span-8 qa">
+          <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd>Yes. Free for homeowners, with no account.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Will the builder know it was me?</dt><dd>No. Checks are anonymous, and we never tell a builder who looked.</dd></div>
+          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd>Builders pay one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Do you hold my money?</dt><dd>Never. You pay the builder directly.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--short dark" aria-labelledby="none-title">
+      <div class="container grid" style="align-items:center">
+        <div class="span-8 stack gap-2">
+          <h2 id="none-title" class="h2">Find a checked builder: up to 3&nbsp;quotes</h2>
+          <p>Describe the job once. Up to 3 local builders we’ve checked will quote. Your number stays hidden until you pick one.</p>
+          <p class="small">Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
+        </div>
+        <a class="span-4 end btn btn-secondary" href="/brief">Get checked quotes</a>
+      </div>
+    </section>
+
+    <section class="section section--short" aria-labelledby="last-title">
+      <div class="container grid">
+        <form class="span-8 stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder, end of page" novalidate data-search-form>
+          <h2 id="last-title" class="h2">Check your builder before you pay a&nbsp;deposit</h2>
+          <div class="field">
+            <label for="q-end">Builder’s name, company number or phone number</label>
+            <p id="q-end-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
+            <div class="search">
+              <input id="q-end" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-end-list" aria-describedby="q-end-error" data-suggest data-answer="q-end-answer">
+              <button class="btn btn-main" type="submit">Check this builder</button>
+              <ul id="q-end-list" class="suggest" role="listbox" aria-label="Matching companies" hidden></ul>
             </div>
-            <button data-record="${record.name}" aria-label="Read ${record.name} example record" class="flex shrink-0 rounded-full p-2 transition hover:bg-[#F0F3E9]">${icon('arrow-right-up', 20)}</button>
+            <p class="sr-only" role="status" data-suggest-status="q-end"></p>
           </div>
-        </article>
-      `).join('');
+        </form>
+        <div id="q-end-answer" class="answer span-8" hidden></div>
+      </div>
+    </section>
+  </main>
 
-      const modal = document.getElementById('modal');
-      const modalContent = document.getElementById('modal-content');
-      let lastFocus;
-      let previousOverflow;
+  <footer class="section section--short tint foot" aria-label="Footer">
+    <div class="container grid">
+      <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/guides">Guides</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/jobs-waiting">Jobs waiting</a></li><li><a href="/business#fees">Fees</a></li><li><a href="/sign-in">Sign in</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
+      <p class="legal">Hobwell is an independent company, not a government service. We read public records from Companies House, HMRC and Ofcom. Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
+    </div>
+  </footer>
 
-      function openModal(label, content) {
-        lastFocus = document.activeElement;
-        previousOverflow = document.body.style.overflow;
-        document.getElementById('modal-label').textContent = label;
-        modalContent.innerHTML = content;
-        modal.showModal();
-        modal.scrollTop = 0;
-        document.body.style.overflow = 'hidden';
-      }
+  <div class="dock" hidden><button type="button" class="btn btn-main">Check a builder</button></div>
 
-      function closeModal() { modal.close(); }
+  <script>
+    // The quote never goes in the address bar: it is handed to the quote checker through this tab's sessionStorage,
+    // which the checker reads once, fills in and checks (lib/pages/quote-analyser.ts).
+    document.getElementById('quote-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const quote = document.getElementById('quote');
+      const text = quote.value.trim();
+      if (text.length < 40) { form.classList.add('has-error'); quote.focus(); return; }
+      form.classList.remove('has-error');
+      try { sessionStorage.setItem('hobwell:quote-text', text); } catch {}
+      track('Quote check started');
+      location.href = '/tools/quote-analyser';
+    });
 
-      document.getElementById('close-modal').addEventListener('click', closeModal);
-      modal.addEventListener('close', () => {
-        document.body.style.overflow = previousOverflow || '';
-        lastFocus?.focus();
-      });
-      modal.addEventListener('click', event => {
-        const box = modal.getBoundingClientRect();
-        if (event.target === modal && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) closeModal();
-      });
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('site-nav');
+    const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu'; };
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
-      document.querySelectorAll('[data-record]').forEach(button => {
-        button.addEventListener('click', () => {
-          const record = [oakRecord, ...records].find(item => item.name === button.dataset.record);
-          openModal('Illustrative work record', `
-            <p class="mb-2 text-sm text-[#4E5B4C]">${record.name}</p>
-            <h2 class="font-['Manrope'] text-xl font-normal tracking-tight">${record.title}</h2>
-            <p class="mt-5 text-[15px] leading-relaxed text-[#4E5B4C]">${record.body}</p>
-            <div class="mt-5 rounded-xl border border-[#DDE2D5] bg-[#F0F3E9] p-4">
-              <p class="text-sm">${record.status}</p>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#4E5B4C]">${record.evidence}</p>
-            </div>
-            <h3 class="mb-2 mt-5 text-sm">The business response</h3>
-            <p class="border-l-2 border-[#DDE2D5] pl-4 text-[15px] leading-relaxed text-[#4E5B4C]">${record.response}</p>
-            <a href="/experiences${record.slug === 'oak-and-form' ? '' : `?business=${record.slug}`}" class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#1B3B30] px-5 py-3.5 text-sm text-white transition hover:bg-[#1B3B30]">
-              See the full work record ${icon('arrow-right')}
-            </a>
-            <p class="mt-5 border-t border-[#DDE2D5] pt-4 text-xs leading-relaxed text-[#4E5B4C]">Demo only. All names, events, dates and evidence descriptions in this record are fictional. No actual documents have been uploaded or verified.</p>
-          `);
-        });
-      });
-
-      let activeFilter = 'all';
-      let recordNoun = 'example experience';
-      const searchInput = document.getElementById('search');
-
-      // Real work records (lib/signoffs.ts workRecords): signed off by customers from their own inbox and published
-      // with their say-so, from businesses whose ID and insurance Hobwell has checked. They replace the examples
-      // once there are enough to be useful; until then the examples stay, clearly labelled as illustrative.
-      const REAL_OUTCOME = {
-        kept: ['Promise kept', 'check-read', 'kept'],
-        resolved: ['Put right', 'restart', 'resolved'],
-        open: ['Problem open', 'clock-circle', 'open'],
-        'not-as-agreed': ['Not as agreed', 'info-circle', 'open'],
-      };
-      const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
-      const monthLabel = ym => new Date(ym + '-15T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-      // Real local companies from the register, clearly not checked by Hobwell yet, each with its company check and a
-      // way for the business to claim its page (app/api/local-companies).
-      fetch('/api/local-companies', { headers: { Accept: 'application/json' } })
-        .then(res => (res.ok ? res.json() : { companies: [] }))
-        .then(({ companies }) => {
-          if (!Array.isArray(companies) || !companies.length) return;
-          document.getElementById('register-list').innerHTML = companies.map(c => `
-            <li class="flex flex-col gap-3 rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_24px_50px_-40px_rgba(35,62,50,0.4)]">
-              <div class="flex items-start justify-between gap-3">
-                <span class="flex flex-col"><span class="text-[15px] text-[#263E34]">${escapeText(c.name)}</span><span class="mt-0.5 text-xs text-[#4E5B4C]">${escapeText(c.trade)}${c.town ? ` · ${escapeText(c.town)}` : ''}</span></span>
-                <span class="shrink-0 rounded-full bg-[#F0F3E9] px-2.5 py-1 text-xs text-[#4E5B4C]">Since ${escapeText(c.since)}</span>
-              </div>
-              <p class="flex items-center gap-1.5 text-xs text-[#4E5B4C]">${icon('info-circle', 14)}Not checked on Hobwell yet</p>
-              <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#EEF0E9] pt-3 text-sm">
-                <a href="/check/${encodeURIComponent(c.number)}" class="text-[#244B3D] underline decoration-[#929E73] underline-offset-4">Company check</a>
-                <a href="/business?claim=${encodeURIComponent(c.number)}&utm_source=homepage&utm_medium=register" class="text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 hover:text-[#244B3D]">Your company? Claim it free</a>
-              </div>
-            </li>`).join('');
-          document.getElementById('register-row').hidden = false;
-        })
-        .catch(() => {});
-      fetch('/api/work-records', { headers: { Accept: 'application/json' } })
-        .then(res => (res.ok ? res.json() : { records: [] }))
-        .then(({ records: real }) => {
-          if (!Array.isArray(real) || real.length < 3) return;
-          recordNoun = 'signed-off record';
-          document.querySelector('#explore span.rounded-full').textContent = 'Real records · signed off by customers';
-          document.getElementById('records').setAttribute('aria-label', 'Work records signed off by customers');
-          document.querySelector('#empty-state h3').textContent = 'No matching records';
-          document.querySelector('#empty-state p').textContent = 'Try another trade or place, or clear your filters.';
-          document.getElementById('records').innerHTML = real.map(r => {
-            const [badge, badgeIcon, category] = REAL_OUTCOME[r.outcome] || REAL_OUTCOME.kept;
-            const detail = [r.priceKept === true ? 'Price stayed as agreed' : r.priceKept === false ? 'Price changed from the agreed price' : null, r.warrantyMonths ? `${r.warrantyMonths >= 12 ? r.warrantyMonths / 12 + '-year' : r.warrantyMonths + '-month'} warranty` : null].filter(Boolean).join(' · ');
-            const place = [r.trade, r.area].filter(Boolean).join(' · ');
-            const text = `${r.businessName} ${r.trade} ${r.area || ''} ${r.title}`.toLowerCase();
-            return `
-            <article data-category="${category}" data-name="${escapeText(r.businessName)}" data-text="${escapeText(text)}" class="flex flex-col rounded-[28px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_30px_60px_-40px_rgba(35,62,50,0.4)]">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${r.outcome === 'kept' || r.outcome === 'resolved' ? 'bg-[#F0F3E9] text-[#4E5B4C]' : 'bg-[#FAF0DF] text-[#866941]'}">${icon(badgeIcon, 12)}${badge}</span>
-                <span class="shrink-0 text-xs text-[#4E5B4C]">${escapeText(monthLabel(r.month))}</span>
-              </div>
-              <h3 class="mt-4 font-['Manrope'] text-[17px] font-medium leading-snug tracking-[-0.01em] text-[#263E34]">${escapeText(r.title)}</h3>
-              <p class="mb-3 mt-1.5 text-sm leading-relaxed text-[#4E5B4C]">${escapeText(detail || 'Signed off by the customer')}</p>
-              ${r.reply ? `<blockquote class="mb-3 border-l-2 border-[#DDE2D5] pl-3 text-sm leading-relaxed text-[#4E5B4C]"><span class="block text-xs">Business reply</span>${escapeText(r.reply.text.length > 160 ? r.reply.text.slice(0, 157) + '…' : r.reply.text)}</blockquote>` : ''}
-              <div class="mb-3 flex items-center gap-1.5 text-xs text-[#4E5B4C]"><span class="flex shrink-0">${icon('shield-check', 14)}</span>Signed off by the customer from their own inbox</div>
-              <div class="mt-auto flex items-center gap-2.5 border-t border-[#EEF0E9] pt-3.5">
-                <div class="min-w-0 flex-1">
-                  <p class="text-sm">${escapeText(r.businessName)}</p>
-                  <p class="mt-0.5 text-xs text-[#4E5B4C]">${escapeText(place)}</p>
-                </div>
-                <a href="/r/${encodeURIComponent(r.recordId)}" aria-label="See ${escapeText(r.businessName)}’s Hobwell record" class="flex shrink-0 rounded-full p-2 transition hover:bg-[#F0F3E9]">${icon('arrow-right-up', 20)}</a>
-              </div>
-            </article>`;
-          }).join('');
-          filterRecords();
-        })
-        .catch(() => {});
-      const filterButtons = [...document.querySelectorAll('[data-filter]')];
-
-      function filterRecords() {
-        const terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        let visible = 0;
-        document.querySelectorAll('#records article').forEach(card => {
-          const text = card.dataset.text || '';
-          const show = (activeFilter === 'all' || card.dataset.category === activeFilter) && terms.every(term => text.includes(term));
-          card.classList.toggle('hidden', !show);
-          if (show) visible++;
-        });
-        document.getElementById('result-count').textContent = `${visible} ${recordNoun}${visible === 1 ? '' : 's'}`;
-        document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
-        filterButtons.forEach(button => {
-          const active = button.dataset.filter === activeFilter;
-          button.setAttribute('aria-pressed', String(active));
-          button.className = active
-            ? 'rounded-full border border-[#244B3D] bg-[#1B3B30] px-4 py-1.5 text-sm text-white transition'
-            : 'rounded-full border border-[#DDE2D5] bg-transparent px-4 py-1.5 text-sm text-[#4E5B4C] transition hover:border-[#929E73]';
-        });
-      }
-
-      const scrollToRecords = () => document.getElementById('explore').scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-      });
-
-      filterButtons.forEach(button => button.addEventListener('click', () => {
-        activeFilter = button.dataset.filter;
-        filterRecords();
-      }));
-      document.getElementById('search-form').addEventListener('submit', event => {
+    // Our own error by the field instead of the browser's pop-up (GOV.UK error message pattern).
+    document.querySelectorAll('[data-search-form]').forEach(form => {
+      form.q.addEventListener('input', () => form.querySelector('.field').classList.remove('has-error'));
+      form.addEventListener('submit', event => {
+        const field = form.querySelector('.field');
+        if (form.q.value.trim()) { field.classList.remove('has-error'); track('Check started', { via: 'search' }); return; }
         event.preventDefault();
-        filterRecords();
-        scrollToRecords();
+        field.classList.add('has-error');
+        form.q.focus();
       });
-      searchInput.addEventListener('input', filterRecords);
-      document.querySelectorAll('[data-search]').forEach(button => button.addEventListener('click', () => {
-        searchInput.value = button.dataset.search;
-        activeFilter = 'all';
-        filterRecords();
-        scrollToRecords();
-      }));
-      document.getElementById('reset-search').addEventListener('click', () => {
-        searchInput.value = '';
-        activeFilter = 'all';
-        filterRecords();
-      });
+    });
 
-      document.querySelectorAll('[data-contribute]').forEach(button => button.addEventListener('click', () => {
-        const choices = [oakRecord, ...records].map(record => `
-          <li>
-            <a href="/experiences?${record.slug === 'oak-and-form' ? '' : `business=${record.slug}&`}write=1" class="flex items-center justify-between gap-3 rounded-xl border border-[#DDE2D5] bg-white px-4 py-3.5 text-sm transition hover:border-[#929E73] hover:bg-[#F0F3E9]">
-              <span>${record.name}</span>${icon('arrow-right')}
-            </a>
-          </li>`).join('');
-        openModal('Add to the picture', `
-          <h2 class="font-['Manrope'] text-xl font-normal tracking-tight">What happened matters.</h2>
-          <p class="mt-3 text-[15px] leading-relaxed text-[#4E5B4C]">Start with a first-hand experience. Choose the business you worked with, and we’ll open its experience form.</p>
-          <ul class="mt-5 space-y-2.5" aria-label="Example businesses">${choices}</ul>
-          <div class="mt-5 flex items-start gap-2.5 rounded-xl bg-[#F0F3E9] p-4 text-xs leading-relaxed text-[#4E5B4C]">
-            <span class="mt-0.5 flex shrink-0">${icon('lock-keyhole', 16)}</span>
-            These are example businesses in a concept preview. Nothing you write is sent, verified or published.
-          </div>
-        `);
-      }));
+    // "Check a company" in the four checks: jump to the search and put the cursor in it.
+    document.querySelectorAll('[data-focus]').forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.focus);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ block: 'center' });
+      target.focus({ preventScroll: true });
+    }));
 
-      const homeParams = new URLSearchParams(location.search);
-      if (homeParams.get('add') === '1') {
-        homeParams.delete('add');
-        history.replaceState(null, '', `${location.pathname}${homeParams.size ? `?${homeParams}` : ''}${location.hash}`);
-        document.querySelector('[data-contribute]').click();
-      }
-
-      document.getElementById('principles-button').addEventListener('click', () => {
-        const principles = [
-          ['First-hand, not hearsay.', 'Records should describe a specific working relationship and distinguish personal accounts from supported facts.'],
-          ['Evidence is not an endorsement.', 'An invoice can support that a job took place. It cannot prove every claim. Evidence labels must explain the difference.'],
-          ['A fair opportunity to respond.', 'Businesses should be notified, able to reply without paying, and able to dispute errors. Silence is not an admission.'],
-          ['Private details stay private.', 'Personal information and sensitive documents should not appear in public records. Publication requires privacy and abuse checks.'],
-          ['Progress stays visible.', 'Corrections, resolutions, and appeals belong alongside the original account. No payment should remove a legitimate record.']
-        ];
-        openModal('The standard', `
-          <h2 class="font-['Manrope'] text-xl font-normal tracking-tight">Visibility with responsibility.</h2>
-          <div class="mt-5 space-y-5 text-[15px] leading-relaxed text-[#4E5B4C]">
-            ${principles.map(([title, text]) => `<div><h3 class="mb-1 text-[#263E34]">${title}</h3><p>${text}</p></div>`).join('')}
-          </div>
-          <p class="mt-5 border-t border-[#DDE2D5] pt-4 text-xs text-[#4E5B4C]">These are proposed principles for this concept, not a claim that a live moderation service exists.</p>
-        `);
-      });
-    </script>
-    <!-- Ready to open in your browser. Contributions are preview-only; nothing is published. -->
-
-    <script>
-      (() => {
-        const search = document.getElementById('search');
-        const sort = document.getElementById('record-sort');
-        const clear = document.getElementById('clear-record-filters');
-        function updateClear() {
-          clear.hidden = !search.value.trim() && document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter === 'all';
+    // Upgrade 2: picking a builder shows the live answer right here (same data and rows as the full check page,
+    // /api/check/report). Anything unexpected falls back to opening the full check.
+    // Success measures (docs/homepage-redesign/MEASURES.md): Vercel Analytics custom events, cookieless, no personal data.
+    const track = (name, data) => { try { window.va && window.va('event', data ? { name, data } : { name }); } catch {} };
+    // Error monitoring (GOV.UK Service Manual, X-087): count script errors and failed checks, without personal data.
+    addEventListener('error', e => track('Page error', { where: String(e.filename || '').split('/').pop().slice(0, 40), line: e.lineno || 0 }));
+    addEventListener('unhandledrejection', () => track('Page error', { where: 'promise' }));
+    // The 4 checks remember what's done for this visit (Tognazzini: keep state; Laws of UX: goal gradient).
+    const ROUTE_KEY = 'hobwell:route';
+    const routeState = () => { try { return JSON.parse(sessionStorage.getItem(ROUTE_KEY) || '{}'); } catch { return {}; } };
+    function showDone(n, text) {
+      const note = document.querySelector('[data-done="' + n + '"]');
+      if (!note) return;
+      note.textContent = text;
+      note.closest('.step').classList.add('is-done');
+    }
+    // One source of truth (Front-End Checklist, chapter 16: no duplicate state): the site-wide journey store that the
+    // check, quote and price pages already write (public/hobwell/journey.js). This page only keeps the company's name.
+    const JOURNEY_KEY = 'hobwell:checks-done';
+    const journeyDone = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(JOURNEY_KEY) || '{}');
+        return Object.keys(saved).filter(n => Date.now() - Number(saved[n]) < 30 * 24 * 60 * 60 * 1000);
+      } catch { return []; }
+    };
+    function markDone(n, text) {
+      showDone(n, text);
+      try { sessionStorage.setItem(ROUTE_KEY, JSON.stringify({ ...routeState(), [n]: text })); } catch {}
+      (window.hbJourney = window.hbJourney || []).push(n);
+    }
+    const doneTexts = routeState();
+    journeyDone().forEach(n => showDone(n, doneTexts[n] || 'Done'));
+    const RESULT_WORD = { clear: 'Fine', ask: 'Ask first', serious: 'Serious' };
+    const RESULT_ORDER = { serious: 0, ask: 1, clear: 2 };
+    const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    async function showAnswer(input, item) {
+      const box = document.getElementById(input.dataset.answer);
+      const full = '/check/' + encodeURIComponent(item.number);
+      if (!box) { location.href = full; return; }
+      const name = titleCase(item.name);
+      box.hidden = false;
+      box.replaceChildren(el('p', 'small answer-status', 'Checking ' + name + '…'));
+      box.firstChild.setAttribute('role', 'status');
+      try {
+        const res = await fetch('/api/check/report?n=' + encodeURIComponent(item.number));
+        if (!res.ok) throw new Error(String(res.status));
+        const r = await res.json();
+        const card = el('div', 'answer-card');
+        const read = r.checkedAt ? new Date(r.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+        card.append(el('p', 'small', 'Your check' + (read ? ', read on ' + read : '')));
+        const head = el('div');
+        head.style.cssText = 'display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap';
+        const title = el('h2', 'h3', titleCase(r.name || item.name));
+        title.tabIndex = -1;
+        head.append(title, el('span', 'badge is-' + (r.band || 'new'), r.label));
+        card.append(head);
+        if (r.summary) card.append(el('p', null, r.summary.split('. ')[0].replace(/\.?$/, '.')));
+        const rows = el('dl', 'rows');
+        (r.scan || []).filter(s => s.result !== 'none').sort((a, b) => RESULT_ORDER[a.result] - RESULT_ORDER[b.result]).slice(0, 4).forEach(s => {
+          const row = el('div');
+          row.append(el('dt', null, s.label), el('dd', 'is-' + s.result, s.result === 'clear' ? RESULT_WORD.clear : RESULT_WORD[s.result] + ': ' + s.note));
+          rows.append(row);
+        });
+        card.append(rows);
+        const company = titleCase(r.name || item.name);
+        // Keep the journey going: the same "check 3 of 4" step the check page shows (goal-gradient).
+        // Counted from the same journey store as the route below, so it's true even when other checks are done too.
+        const next = el('p', 'journey');
+        const finished = new Set([...journeyDone(), '3', ...(typeof r.hobwellRecord === 'string' && r.hobwellRecord ? ['4'] : [])]);
+        const STEP_LINKS = { 1: ['check the quote', '#quote'], 2: ['compare the price', '/tools/quote-analyser'], 4: ['ask for ID and insurance', '/guides/what-insurance-should-a-builder-have'] };
+        const todo = ['1', '2', '4'].find(n => !finished.has(n));
+        if (todo) {
+          const nextLink = el('a', 'link', STEP_LINKS[todo][0]);
+          nextLink.href = STEP_LINKS[todo][1];
+          next.append(finished.size + '\u00a0of\u00a04 checks done. Next: ', nextLink, '.');
+        } else {
+          next.append('All 4\u00a0checks done. Keep the deposit small, and pay by card where you can.');
         }
-        sort.addEventListener('change', () => {
-          // Read the cards now: real records can replace the examples after the page loads.
-          const cards = [...document.querySelectorAll('#records article')];
-          const names = cards.map(card => card.dataset.name || '');
-          const alphabetical = [...names].sort((a, b) => a.localeCompare(b));
-          cards.forEach((card, index) => {
-            card.style.order = String(sort.value === 'oldest' ? cards.length - index : sort.value === 'name' ? alphabetical.indexOf(names[index]) : index);
-          });
-        });
-        search.addEventListener('input', updateClear);
-        document.querySelectorAll('[data-filter], [data-search]').forEach(button => button.addEventListener('click', updateClear));
-        document.getElementById('reset-search').addEventListener('click', updateClear);
-        clear.addEventListener('click', () => {
-          document.getElementById('reset-search').click();
-          search.focus({ preventScroll: true });
-        });
-        document.addEventListener('keydown', event => {
-          if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || document.getElementById('modal').open) return;
-          const editing = event.target instanceof Element && (event.target.matches('input, textarea, select') || event.target.isContentEditable);
-          if (event.key === '/' && !editing) {
-            event.preventDefault();
-            search.focus();
-          }
-          if (event.key === 'Escape' && document.activeElement === search) {
-            search.value = '';
-            search.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-        });
-        document.querySelector('[data-contribute-preview]').addEventListener('click', () => document.querySelector('[data-contribute]').click());
-        updateClear();
-      })();
-    </script>
-
-    <script>
-      (() => {
-        const form = document.getElementById('job-form');
-        const jobField = document.getElementById('quick-job');
-        const postcodeField = document.getElementById('postcode');
-        const formError = document.getElementById('form-error');
-        const postcodePattern = /^[A-Z]{1,2}\d[A-Z\d]?(?:\s?\d[A-Z]{2})?$/;
-        const ranges = { Heating: [180, 290], Plumbing: [95, 140], Electrical: [85, 135], Carpentry: [90, 160], Painting: [150, 250], Gardening: [80, 150] };
-        const guessTrade = text => {
-          const s = text.toLowerCase();
-          if (/boiler|radiator|heating/.test(s)) return 'Heating';
-          if (/tap|drip|leak|plumb|toilet|pipe|sink/.test(s)) return 'Plumbing';
-          if (/electri|socket|wiring|light|fuse/.test(s)) return 'Electrical';
-          if (/shelf|shelves|carpentr|door|wood/.test(s)) return 'Carpentry';
-          if (/paint|decorat/.test(s)) return 'Painting';
-          if (/garden|hedge|lawn/.test(s)) return 'Gardening';
-          return '';
-        };
-        // A typed job that names a common job ("boiler service") gets that job's price, the same one shown under
-        // "Common jobs, typically priced", instead of the broad trade guess above.
-        const words = text => ` ${String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
-        const commonJob = text => {
-          const typed = words(text);
-          let best = null;
-          for (const s of window.HOBWELL_STANDARD_BRIEFS || []) {
-            const priced = (window.HOBWELL_QUOTE_JOBS || []).find(j => j[0] === s.job);
-            const range = priced ? [priced[1], priced[2]] : Array.isArray(s.range) ? s.range : null;
-            if (!range) continue;
-            const phrases = [s.job, s.title, String(s.title).replace(/^(repair|fix|replace|fit|clear|build|convert|find out)( a| an| our| the)?\s+/i, '')].map(words);
-            for (const phrase of phrases) {
-              if (phrase.trim().length >= 6 && typed.includes(phrase) && (!best || phrase.length > best.length)) best = { length: phrase.length, service: s.service, range };
-            }
-          }
-          return best;
-        };
-        const showError = (message, field) => {
-          formError.textContent = message;
-          formError.classList.remove('hidden');
-          field.setAttribute('aria-invalid', 'true');
-          field.focus();
-        };
-        [jobField, postcodeField].forEach(field => field.addEventListener('input', () => {
-          field.removeAttribute('aria-invalid');
-          formError.classList.add('hidden');
-        }));
-        document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
-          jobField.value = button.dataset.example;
-          jobField.removeAttribute('aria-invalid');
-          formError.classList.add('hidden');
-          (postcodeField.value.trim() ? jobField : postcodeField).focus();
-        }));
-        form.addEventListener('submit', event => {
-          event.preventDefault();
-          const job = jobField.value.trim();
-          // "HP135AB" becomes "HP13 5AB": the inward part is always the last three characters.
-          const postcode = postcodeField.value.trim().toUpperCase().replace(/\s+/g, ' ').replace(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/, '$1 $2');
-          if (job.length < 10) return showError('Tell us a little more about the job, at least 10 characters.', jobField);
-          if (!postcodePattern.test(postcode)) return showError('Enter a UK postcode or the first part of one, for example HP13, SW1A or M1.', postcodeField);
-          const letters = postcode.match(/^[A-Z]{1,2}/)?.[0] || '';
-          const london = /^(EC|WC|E|N|NW|SE|SW|W)$/.test(letters);
-          const southEast = /^(HP|AL|BN|BR|CM|CR|CT|DA|EN|GU|HA|IG|KT|LU|ME|MK|OX|PO|RG|RH|RM|SG|SL|SM|SO|SS|TN|TW|UB|WD)$/.test(letters);
-          const known = commonJob(job);
-          const trade = known?.service || guessTrade(job);
+        card.append(next);
+        // Paid a deposit? The same company alerts the check page offers; a confirmation email comes first.
+        const watch = el('form', 'watch stack gap-1');
+        watch.noValidate = true;
+        const wid = input.id + '-watch-email';
+        const wLabel = el('label', null, 'Paid a deposit, or about to? Watch ' + company + '.');
+        wLabel.htmlFor = wid;
+        const wHint = el('p', 'hint', 'We’ll email you if its record changes, including any court petition to close it. ');
+        const wPrivacy = el('a', 'link', 'How we use your email');
+        wPrivacy.href = '/privacy';
+        wHint.append(wPrivacy, '.');
+        wHint.id = wid + '-hint';
+        const wRow = el('div', 'watch-row');
+        const wInput = el('input');
+        Object.assign(wInput, { id: wid, type: 'email', name: 'email', autocomplete: 'email', spellcheck: false, required: true });
+        wInput.setAttribute('aria-describedby', wHint.id);
+        const wBtn = el('button', 'btn btn-secondary', 'Watch this company');
+        wBtn.type = 'submit';
+        const wStatus = el('p', 'watch-status');
+        wStatus.setAttribute('role', 'status');
+        wRow.append(wInput, wBtn);
+        watch.append(wLabel, wHint, wRow, wStatus);
+        watch.addEventListener('submit', async e => {
+          e.preventDefault();
+          const email = wInput.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { wStatus.textContent = 'Error: enter an email address, like name@example.com.'; wInput.focus(); return; }
+          wBtn.disabled = true;
+          wStatus.textContent = 'Sending…';
           try {
-            sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({
-              job,
-              postcode,
-              trade: trade || 'Not specified',
-              range: known?.range || ranges[trade] || null,
-              area: london ? 'London' : southEast ? 'South East' : 'regional UK',
-              createdAt: Date.now()
-            }));
-            sessionStorage.removeItem('hobwell-brief-draft-v1');
-  sessionStorage.removeItem('hobwell-review-brief-v1');
-          } catch {}
-          window.location.href = '/brief';
+            const res = await fetch('/api/company-alerts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number: r.number, email }) });
+            if (res.ok) track('Watch requested');
+            wStatus.textContent = res.ok ? 'Check your email to confirm. We won’t send anything else until you do.' : res.status === 429 ? 'Too many tries from here. Please try again later.' : 'That didn’t work. Try again, or use the full check page.';
+          } catch { wStatus.textContent = 'That didn’t work. Try again, or use the full check page.'; }
+          wBtn.disabled = false;
         });
-      })();
-    </script>
-  
+        card.append(watch);
+        // One skippable question at the moment of the answer (GOV.UK, NN/g): the "happiness" measure. Anonymous.
+        const ask = el('div', 'useful stack gap-1');
+        const askId = input.id + '-useful';
+        const askLabel = el('p', 'useful-q', 'Was this check useful?');
+        askLabel.id = askId;
+        const askRow = el('div', 'useful-row');
+        askRow.setAttribute('role', 'group');
+        askRow.setAttribute('aria-labelledby', askId);
+        const askStatus = el('p', 'hint');
+        askStatus.setAttribute('role', 'status');
+        [['useful', 'Yes, it helped'], ['unclear', 'Not sure what it means'], ['missing', 'It didn’t answer my question']].forEach(([answer, label]) => {
+          const b = el('button', 'btn btn-secondary btn-sm', label);
+          b.type = 'button';
+          b.addEventListener('click', async () => {
+            askRow.querySelectorAll('button').forEach(x => { x.disabled = true; });
+            track('Check rated', { answer });
+            try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'check-useful', answer }) }); } catch {}
+            askStatus.textContent = 'Thank you. It helps us make the check clearer.';
+          });
+          askRow.append(b);
+        });
+        ask.append(askLabel, askRow, askStatus);
+        card.append(ask);
+        const actions = el('div', 'answer-actions');
+        const link = el('a', 'link link-block', 'Full check of ' + company);
+        link.href = full;
+        const how = el('a', 'link link-block', 'How Hobwell reads the record');
+        how.href = '/rules#checks-title';
+        const again = el('button', 'plain link link-block', 'Check another builder');
+        again.type = 'button';
+        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; history.replaceState(null, '', location.pathname + location.search); input.focus(); });
+        // A way to request corrections (Stanford web credibility): records can be wrong, and we say how to tell us.
+        const fix = el('a', 'link link-block', 'Spotted a mistake? Tell us');
+        fix.href = '/contact';
+        // Send the check to a partner or family member in one tap (PLG, Eyal: shareable results; JTBD: a joint decision).
+        const share = el('button', 'plain link link-block', 'Send this check to someone');
+        share.type = 'button';
+        share.addEventListener('click', async () => {
+          const url = location.origin + full;
+          const text = 'I checked ' + company + ' on Hobwell before paying:';
+          track('Check shared');
+          if (navigator.share) { try { await navigator.share({ title: company + ' on Hobwell', text, url }); return; } catch { return; } }
+          window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+        });
+        actions.append(link, share, how, fix, again);
+        card.append(actions);
+        box.replaceChildren(card);
+        // The route below shows the same progress: check 3 done (goal gradient).
+        track('Check answered');
+        markDone(3, 'Done: ' + company);
+        if (typeof r.hobwellRecord === 'string' && r.hobwellRecord) markDone(4, 'Done: checked by Hobwell');
+        // A link that brings this answer back after a refresh or when shared (M-031 to M-033, E-098).
+        history.replaceState(null, '', '#check-' + r.number);
+        title.focus();
+      } catch (err) {
+        track('Check failed', { reason: String(err && err.message || 'error').slice(0, 20) });
+        location.href = full;
+      }
+    }
 
-    <script>
-      (() => {
-        const button = document.getElementById('menu-button');
-        const menu = document.getElementById('mobile-menu');
-        const setOpen = open => {
-          menu.classList.toggle('hidden', !open);
-          button.setAttribute('aria-expanded', String(open));
-          button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        };
-        button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-        menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
-        });
-      })();
-    </script>
-    <script>
-      // Live numbers (app/api/live-numbers): only those that have reached the threshold come back, so usually none yet.
-      fetch('/api/live-numbers').then(res => (res.ok ? res.json() : null)).then(data => {
-        const numbers = Array.isArray(data?.numbers) ? data.numbers : [];
-        const box = document.getElementById('live-numbers');
-        if (!box || !numbers.length) return;
-        box.querySelector('[data-live-list]').replaceChildren(...numbers.map(n => {
-          const item = document.createElement('div');
-          const value = document.createElement('dd');
-          value.className = "font-['Manrope'] text-2xl tabular-nums tracking-tight text-[#263E34]";
-          value.textContent = Number(n.value).toLocaleString('en-GB');
-          const label = document.createElement('dt');
-          label.className = 'mt-0.5 text-sm text-[#4E5B4C]';
-          label.textContent = n.label;
-          // The term comes first in the markup, as a description list needs; flex-col-reverse shows the number on top.
-          item.className = 'flex flex-col-reverse';
-          item.append(label, value);
-          return item;
+    // Phones: show the bottom "Check a builder" bar only while neither search nor the footer is on screen.
+    const dock = document.querySelector('.dock');
+    const watched = [...document.querySelectorAll('[data-search-form], footer')];
+    const onScreen = new Set();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target));
+      dock.hidden = onScreen.size > 0;
+    });
+    watched.forEach(w => io.observe(w));
+    dock.querySelector('button').addEventListener('click', () => {
+      const top = document.getElementById('q-top');
+      top.scrollIntoView({ block: 'center' });
+      top.focus({ preventScroll: true });
+    });
+
+    // Copy the questions to paste into a message to the builder (A-045: ready-to-send questions).
+    document.querySelector('[data-copy-questions]')?.addEventListener('click', async e => {
+      const items = [...e.currentTarget.parentElement.querySelectorAll('.ticks li')].map(li => '- ' + li.textContent.trim());
+      const status = document.querySelector('[data-copy-status]');
+      try { await navigator.clipboard.writeText(items.join('\n')); status.textContent = 'Copied. Paste them into your message to the builder.'; track('Questions copied'); }
+      catch { status.textContent = 'Couldn’t copy here. Select the questions and copy them instead.'; }
+    });
+
+    // "See a real check": one tap runs a real check in place (Fogg: make the first step easy).
+    document.querySelectorAll('[data-try-number]').forEach(btn => btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.tryInput);
+      input.value = titleCase(btn.dataset.tryName);
+      input.closest('.field').classList.remove('has-error');
+      track('Check started', { via: 'example' });
+      showAnswer(input, { number: btn.dataset.tryNumber, name: btn.dataset.tryName });
+    }));
+
+    document.querySelectorAll('[data-suggest]').forEach(input => {
+      const list = document.getElementById(input.getAttribute('aria-controls'));
+      const status = document.querySelector('[data-suggest-status="' + input.id + '"]');
+      let items = [], active = -1, timer, controller;
+      const limit = () => (matchMedia('(max-width: 639px)').matches ? 5 : 8);
+      // Help when there's no company match (sole traders aren't on the register): say what to try instead.
+      const none = el('p', 'hint none');
+      none.hidden = true;
+      none.setAttribute('role', 'status');
+      input.closest('.search').after(none);
+      const showNone = q => {
+        const a = el('a', 'link', 'check their phone number, website or VAT number');
+        a.href = '/check';
+        none.replaceChildren('No company called “' + q + '” on the register. Sole traders aren’t listed there, so ', a, ' instead.');
+        none.hidden = false;
+      };
+      const go = item => {
+        const picked = item; items = []; active = -1; render();
+        track('Check started', { via: picked.kind || 'suggestion' });
+        if (picked.kind === 'phone') { location.href = '/check?q=' + encodeURIComponent(picked.query); return; }
+        if (picked.kind === 'sole') { location.href = '/check'; return; }
+        input.value = picked.kind === 'number' ? picked.number : titleCase(picked.name);
+        showAnswer(input, picked);
+      };
+      const render = () => {
+        list.replaceChildren(...items.map((item, i) => {
+          const li = document.createElement('li');
+          li.id = list.id + '-' + i;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(i === active));
+          const name = document.createElement('span');
+          name.className = 'opt-name';
+          const meta = document.createElement('span');
+          meta.className = 'opt-meta';
+          if (item.kind) {
+            name.append(el('strong', null, item.title));
+            meta.textContent = item.meta;
+          } else {
+            // Baymard: highlight the predicted part, not what was typed.
+            const typed = input.value.trim();
+            const at = item.name.toLowerCase().indexOf(typed.toLowerCase());
+            const bold = document.createElement('strong');
+            if (at === 0 && typed) { name.append(item.name.slice(0, typed.length)); bold.textContent = item.name.slice(typed.length); }
+            else bold.textContent = item.name;
+            name.append(bold);
+            meta.textContent = [item.status, item.since && 'since ' + item.since, item.place].filter(Boolean).join(' · ');
+          }
+          li.append(name, meta);
+          // Keep focus in the box on press; choose on release so a slip can be cancelled (WCAG 2.5.2).
+          li.addEventListener('mousedown', e => e.preventDefault());
+          li.addEventListener('click', () => go(item));
+          return li;
         }));
-        box.hidden = false;
-      }).catch(() => {});
-    </script>
-    <script>
-      // Real local companies from the public register (app/api/local-register). The section stays hidden if it can't load.
-      (() => {
-        const section = document.getElementById('local-register');
-        if (!section) return;
-        const loaded = new Map();
-        const load = town => {
-          if (!loaded.has(town)) loaded.set(town, fetch(`/api/local-register?town=${encodeURIComponent(town)}`)
-            .then(res => (res.ok ? res.json() : null))
-            .then(data => (data && data.total && Array.isArray(data.sample) && data.sample.length ? data : null))
-            .catch(() => null)
-            .then(data => { if (!data) loaded.delete(town); return data; }));
-          return loaded.get(town);
-        };
-        const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
-        const choices = [...section.querySelectorAll('[data-register-choice]')];
-        let wanted = 'high-wycombe';
-        let shown = null;
-        const press = town => choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.registerChoice === town)));
-        const render = data => {
-          section.querySelector('[data-register-town]').textContent = data.town;
-          section.querySelector('[data-register-total]').textContent = Number(data.total).toLocaleString('en-GB');
-          section.querySelector('[data-register-trades]').replaceChildren(...data.trades.map(t => {
-            const link = el('a', 'text-[#4E5B4C] underline decoration-[#DDE2D5] underline-offset-4 transition hover:text-[#244B3D] hover:decoration-[#929E73]', `${t.label} · ${Number(t.count).toLocaleString('en-GB')}`);
-            link.href = t.href;
-            const li = el('li');
-            li.append(link);
-            return li;
-          }));
-          section.querySelector('[data-register-sample]').replaceChildren(...data.sample.map(c => {
-            const link = el('a', 'flex h-full flex-col gap-1.5 rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-5 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:-translate-y-0.5 hover:border-[#DDE2D5]');
-            link.href = `/check/${encodeURIComponent(c.number)}`;
-            link.append(
-              el('span', 'font-mono text-[10px] uppercase tracking-[0.16em] text-[#6A7566]', c.trade),
-              el('span', 'font-[Manrope] text-base font-medium leading-snug tracking-[-0.01em] text-[#263E34]', c.name),
-              el('span', 'mt-auto pt-2 text-sm text-[#4E5B4C]', `${c.since ? `Trading since ${c.since} · ` : ''}Company ${c.number}`),
-            );
-            const li = el('li');
-            li.append(link);
-            return li;
-          }));
-        };
-        const show = async town => {
-          wanted = town;
-          press(town);
-          section.setAttribute('aria-busy', 'true');
-          const data = await load(town);
-          if (wanted !== town) return;
-          section.removeAttribute('aria-busy');
-          // If a town can't load, keep showing the one on screen rather than its companies under the wrong name.
-          if (!data) { press(shown); return null; }
-          render(data);
-          shown = town;
-          return data;
-        };
-        choices.forEach(button => button.addEventListener('click', () => show(button.dataset.registerChoice)));
-        // The section only appears once the first town has loaded; the others load when chosen.
-        show('high-wycombe').then(data => { if (data) section.hidden = false; });
-      })();
-    </script>
-  </body></html>
+        const open = items.length > 0;
+        list.hidden = !open;
+        input.setAttribute('aria-expanded', String(open));
+        if (active >= 0) input.setAttribute('aria-activedescendant', list.id + '-' + active);
+        else input.removeAttribute('aria-activedescendant');
+      };
+      const close = () => { items = []; active = -1; render(); };
+      // Same phone test as the check page; company numbers are 8 characters (digits, or 2 letters and 6 digits).
+      const looksLikePhone = q => /^(?:\+44|0044|0)[\d\s()-]{9,16}$/.test(q) && q.replace(/\D/g, '').length >= 10;
+      const companyNumber = q => { const s = q.toUpperCase().replace(/\s+/g, ''); return /^\d{6,8}$/.test(s) ? s.padStart(8, '0') : /^[A-Z]{2}\d{6}$/.test(s) ? s : null; };
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        none.hidden = true;
+        const q = input.value.trim();
+        if (looksLikePhone(q)) {
+          items = [{ kind: 'phone', query: q, title: 'Check phone number ' + q, meta: 'Who the number belongs to, and what kind of number it is' }];
+          active = -1; render(); return;
+        }
+        const number = companyNumber(q);
+        if (number) {
+          items = [{ kind: 'number', number, name: number, title: 'Check company number ' + number, meta: 'Shows the company’s record here' }];
+          active = -1; render(); return;
+        }
+        if (q.length < 2 || /^[\d\s+()-]+$/.test(q)) { close(); return; }
+        timer = setTimeout(async () => {
+          controller?.abort();
+          controller = new AbortController();
+          try {
+            const res = await fetch('/api/check/suggest?q=' + encodeURIComponent(q), { signal: controller.signal });
+            const data = await res.json();
+            items = (data.items || []).slice(0, limit() - 1);
+            // Register search is fuzzy, so a sole trader's name usually matches some company: always offer the way out.
+            if (items.length) items.push({ kind: 'sole', title: 'Not here? Sole traders aren’t on the register', meta: 'Check their phone number, website or VAT number instead' });
+            active = -1;
+            render();
+            if (status) status.textContent = items.length ? (items.length - 1) + ' matching companies, and a sole trader option. Use the up and down arrows to choose.' : '';
+            if (!items.length && res.ok && q.length >= 3) showNone(q);
+          } catch {}
+        }, 200);
+      });
+      input.addEventListener('keydown', e => {
+        if (e.isComposing || e.keyCode === 229 || list.hidden) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % items.length; render(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + items.length) % items.length; render(); }
+        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); go(items[active]); }
+        else if (e.key === 'Escape') { close(); }
+      });
+      input.addEventListener('blur', () => setTimeout(close, 150));
+    });
+    // Opening a shared or refreshed link (#check-01234567) shows that answer again under the search.
+    // Waits for DOMContentLoaded so the deferred bot-protection script is ready before the check is requested.
+    const linked = /^#check-([A-Z0-9]{8})$/i.exec(location.hash);
+    if (linked) addEventListener('DOMContentLoaded', () => {
+      const top = document.getElementById('q-top');
+      top.value = linked[1].toUpperCase();
+      showAnswer(top, { number: linked[1].toUpperCase(), name: linked[1].toUpperCase() });
+    });
+  </script>
+</body>
+</html>

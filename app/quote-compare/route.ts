@@ -12,32 +12,32 @@ export async function GET(req: Request) {
   const slot = (n: number, letter: string) => `
           <fieldset class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5" data-slot="${n}">
             <legend class="sr-only">Quote ${letter}</legend>
-            <p class="font-['Manrope'] text-lg font-medium tracking-tight text-[#1B3B30]">Quote ${letter}${n === 2 ? ' <span class="text-sm font-normal text-[#4E5B4C]">(optional)</span>' : ''}</p>
+            <p class="font-['Plus_Jakarta_Sans'] text-lg font-medium tracking-tight text-[#1B3B30]">Quote ${letter}${n === 2 ? ' <span class="text-sm font-normal text-[#465245]">(optional)</span>' : ''}</p>
             <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#929E73] bg-[#FAF9F6] px-4 py-3 text-sm text-[#263E34] transition hover:bg-[#F0F3E9]">
               <i data-lucide="file-up" class="h-4 w-4 text-[#244B3D]"></i>
               <span data-file-label>Add the PDF</span>
               <input type="file" accept="application/pdf,.pdf" class="sr-only" data-file>
             </label>
-            <label class="text-sm text-[#4E5B4C]" for="cq-text-${n}">Or paste the quote</label>
+            <label class="text-sm text-[#465245]" for="cq-text-${n}">Or paste the quote</label>
             <textarea id="cq-text-${n}" rows="6" data-text class="w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2 text-sm leading-relaxed text-[#263E34] outline-none focus:border-[#929E73]" placeholder="Paste the whole quote, from the email or WhatsApp"></textarea>
           </fieldset>`
   const body = `
       <section class="pb-10 pt-6">
-        <p class="text-xs uppercase tracking-widest text-[#4E5B4C]">Compare quotes</p>
+        <p class="text-xs uppercase tracking-widest text-[#465245]">Compare quotes</p>
         <h1 class="mt-3 max-w-3xl text-balance text-4xl font-normal leading-tight tracking-tight sm:text-5xl">Two or three quotes? See which one to trust.</h1>
-        <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-[#4E5B4C]">Add the quotes you’ve been given, from anywhere. Hobwell puts them side by side: whether each price is fair, what each one leaves out, and how each company stands on the official register.</p>
+        <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-[#465245]">Add the quotes you’ve been given, from anywhere. Hobwell puts them side by side: whether each price is fair, what each one leaves out, and how each company stands on the official register.</p>
       </section>
 
       <form id="cq-form" class="flex flex-col gap-5" novalidate>
         <div class="max-w-md">
-          <label for="cq-job" class="text-sm text-[#4E5B4C]">What’s the job? (optional, for a fairer price check)</label>
+          <label for="cq-job" class="text-sm text-[#465245]">What’s the job? (optional, for a fairer price check)</label>
           <select id="cq-job" class="mt-1.5 w-full rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3 py-2.5 text-[15px] text-[#263E34] outline-none focus:border-[#929E73]"><option value="">Work it out from the quotes</option>${options}</select>
         </div>
         <div class="grid gap-4 lg:grid-cols-3">${slot(0, 'A')}${slot(1, 'B')}${slot(2, 'C')}</div>
-        <p class="text-sm leading-relaxed text-[#4E5B4C]">PDFs are read on your device. Only the text is sent to check the companies and prices, and nothing is kept.</p>
+        <p class="text-sm leading-relaxed text-[#465245]">PDFs are read on your device. Only the text is sent to check the companies and prices, and nothing is kept.</p>
         <div class="flex flex-wrap items-center gap-4">
           <button id="cq-submit" type="submit" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244B3D] px-6 text-sm text-[#FFFFFF] transition hover:bg-[#1B3B30] disabled:opacity-60"><i data-lucide="columns-3" class="h-4 w-4"></i>Compare them</button>
-          <p id="cq-status" role="status" aria-live="polite" class="text-[15px] leading-relaxed text-[#4E5B4C]"></p>
+          <p id="cq-status" role="status" aria-live="polite" class="text-[15px] leading-relaxed text-[#465245]"></p>
         </div>
       </form>
 

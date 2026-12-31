@@ -24,9 +24,9 @@ const PROSE_CSS = `
   .hb-prose { color: #263E34; font-size: 16px; line-height: 1.7; }
   html[data-scale="home"] .hb-prose { font-size: 18px; }
   .hb-prose > * + * { margin-top: 1em; }
-  .hb-prose h2 { margin-top: 2.2em; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 1.6rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #263E34; }
-  .hb-prose h3 { margin-top: 1.8em; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; color: #263E34; }
-  .hb-prose p, .hb-prose li { color: #4E5B4C; }
+  .hb-prose h2 { margin-top: 2.2em; font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; font-size: 1.6rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #263E34; }
+  .hb-prose h3 { margin-top: 1.8em; font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; color: #263E34; }
+  .hb-prose p, .hb-prose li { color: #465245; }
   .hb-prose strong { color: #263E34; font-weight: 500; }
   .hb-prose ul, .hb-prose ol { padding-left: 1.25em; }
   .hb-prose ul { list-style: disc; }
@@ -39,7 +39,7 @@ const PROSE_CSS = `
     #guide-aside > div > section:first-child { margin-top: 0; }
     #guide-aside #town-brief button span { display: none; }
   }
- .hb-prose table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 15px; } .hb-prose th { text-align: left; font-weight: 500; color: #4E5B4C; font-size: 13px; padding: 0 12px 8px 0; border-bottom: 1px solid #DDE2D5; } .hb-prose td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid #EEF0E9; color: #263E34; } .hb-prose td:first-child { width: 42%; }`
+ .hb-prose table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 15px; } .hb-prose th { text-align: left; font-weight: 500; color: #465245; font-size: 13px; padding: 0 12px 8px 0; border-bottom: 1px solid #DDE2D5; } .hb-prose td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid #EEF0E9; color: #263E34; } .hb-prose td:first-child { width: 42%; }`
 
 // Same output as the CMS's <Content> component. The pages here are HTML strings, and react-dom/server isn't
 // allowed in route handlers, so the Markdown is rendered directly.
@@ -96,11 +96,11 @@ function priceTable(guide: Guide) {
           <h2 id="prices-title" class="mt-5 ${ui.h3}">Typical UK prices at a glance</h2>
           <table class="mt-3 w-full text-left text-[15px]">
             <caption class="sr-only">${escapeHtml(guide.data.title)}: typical prices</caption>
-            <thead><tr class="border-b border-[#EEF0E9] text-sm text-[#4E5B4C]"><th scope="col" class="py-3 pr-4 font-normal">Job</th><th scope="col" class="py-3 text-right font-normal">Typical price</th></tr></thead>
-            <tbody>${rows.map(r => `<tr class="border-b border-[#EEF0E9] last:border-0"><td class="py-3.5 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3.5 text-right font-['Manrope'] text-base font-medium text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#4E5B4C]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
+            <thead><tr class="border-b border-[#EEF0E9] text-sm text-[#465245]"><th scope="col" class="py-3 pr-4 font-normal">Job</th><th scope="col" class="py-3 text-right font-normal">Typical price</th></tr></thead>
+            <tbody>${rows.map(r => `<tr class="border-b border-[#EEF0E9] last:border-0"><td class="py-3.5 pr-4 text-[#263E34]">${escapeHtml(r.item)}</td><td class="whitespace-nowrap py-3.5 text-right font-['Plus_Jakarta_Sans'] text-base font-medium text-[#263E34]">${r.unit && /\bextra\b/i.test(r.unit) ? '+' : ''}${pounds(r.low)}–${pounds(r.high)}${r.unit ? ` <span class="text-sm text-[#465245]">${escapeHtml(r.unit)}</span>` : ''}</td></tr>`).join('')}</tbody>
           </table>
-          ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#4E5B4C]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
-          <p class="mt-3 text-[13px] text-[#4E5B4C]">Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
+          ${guide.data.priceNote ? `<p class="mt-3 text-sm leading-relaxed text-[#465245]">${escapeHtml(guide.data.priceNote)}</p>` : ''}
+          <p class="mt-3 text-[13px] text-[#465245]">Use the <a href="/tools#tool-quote" class="${link}">free quote checker</a> to compare a price you’ve been given.</p>
         </section>`
 }
 
@@ -111,7 +111,7 @@ function quoteBox(guide: Guide) {
         <section aria-labelledby="quotes-title" class="mt-8 ${ui.tint} p-6 sm:p-7">
           <div class="flex items-center justify-between gap-3 border-b border-[#DDE2D5] pb-4 ${ui.mono}"><span>Get quotes</span><span>Free to post</span></div>
           <h2 id="quotes-title" class="mt-5 ${ui.h3} text-balance">Get up to 3 free quotes from ${escapeHtml(who)}</h2>
-          <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#4E5B4C]">Every professional’s ID and insurance is checked before they see your brief. Free to post, no account needed to start, and nothing is booked until you choose.</p>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#465245]">Every professional’s ID and insurance is checked before they see your brief. Free to post, no account needed to start, and nothing is booked until you choose.</p>
           ${briefForm({ postcode: 'HP13', area: '' }, brief)}
         </section>`
 }
@@ -128,7 +128,7 @@ function regsCallout(guide: Guide) {
         <a href="${regsCheckerHref(job ?? undefined)}" class="group mt-4 flex items-center justify-between gap-4 rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] px-6 py-5 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:border-[#DDE2D5]">
           <span class="flex items-start gap-3">
             <i data-lucide="clipboard-check" class="mt-0.5 shrink-0 text-[#244B3D]" style="width:18px;height:18px"></i>
-            <span><span class="block text-[15px] text-[#263E34]">Does this job need Building Regulations approval?</span><span class="block text-sm text-[#4E5B4C]">Check in under a minute, and see who must or should do the work.</span></span>
+            <span><span class="block text-[15px] text-[#263E34]">Does this job need Building Regulations approval?</span><span class="block text-sm text-[#465245]">Check in under a minute, and see who must or should do the work.</span></span>
           </span>
           <i data-lucide="arrow-right" class="shrink-0 text-[#929E73] transition group-hover:translate-x-0.5 group-hover:text-[#244B3D]" style="width:16px;height:16px"></i>
         </a>`
@@ -137,7 +137,7 @@ function regsCallout(guide: Guide) {
 function faqSection(guide: Guide) {
   if (!guide.data.faqs.length) return ''
   const items = guide.data.faqs
-    .map(f => `<details class="group border-t border-[#EEF0E9] py-4 first:border-t-0"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(f.question)}<i data-lucide="plus" class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none" style="width:16px;height:16px"></i></summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">${escapeHtml(f.answer)}</p></details>`)
+    .map(f => `<details class="group border-t border-[#EEF0E9] py-4 first:border-t-0"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] text-[#263E34] [&amp;::-webkit-details-marker]:hidden">${escapeHtml(f.question)}<i data-lucide="plus" class="shrink-0 text-[#929E73] transition-transform group-open:rotate-45 motion-reduce:transition-none" style="width:16px;height:16px"></i></summary><p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#465245]">${escapeHtml(f.answer)}</p></details>`)
     .join('')
   return `
         <section aria-labelledby="faq-title" class="mt-14 ${ui.card} p-6 sm:p-8">
@@ -155,7 +155,7 @@ function nearYou(guide: Guide) {
   return `
         <section aria-labelledby="near-title" class="mt-12 ${ui.card} p-6 sm:p-8">
           <h2 id="near-title" class="${ui.h3}">Find checked ${escapeHtml(trade.plural.toLowerCase())} near you</h2>
-          <p class="mt-2 text-sm leading-relaxed text-[#4E5B4C]">Local prices, the longest-trading companies on the register, and quotes from ${escapeHtml(trade.plural.toLowerCase())} whose ID and insurance we’ve checked.</p>
+          <p class="mt-2 text-sm leading-relaxed text-[#465245]">Local prices, the longest-trading companies on the register, and quotes from ${escapeHtml(trade.plural.toLowerCase())} whose ID and insurance we’ve checked.</p>
           <ul class="mt-4 flex flex-wrap gap-2">${TOWNS.map(t => `<li><a href="/${trade.slug}/${t.slug}" class="inline-flex rounded-full border border-[#DDE2D5] px-3 py-1.5 text-sm text-[#244B3D] transition hover:bg-[#F0F3E9]">${escapeHtml(trade.plural)} in ${escapeHtml(t.name)}</a></li>`).join('')}</ul>
         </section>`
 }
@@ -171,7 +171,7 @@ function related(guide: Guide, all: Guide[]) {
       <nav aria-labelledby="related-title" class="mt-16 pb-6">
         ${label('Keep reading')}
         <h2 id="related-title" class="mt-4 ${ui.h2}">More guides</h2>
-        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:-translate-y-0.5 hover:border-[#DDE2D5]"><span class="${ui.mono}">${KIND_LABEL[g.data.kind]}</span><span class="mt-3 font-['Manrope'] text-base font-medium leading-snug tracking-[-0.01em] text-[#263E34]">${escapeHtml(g.data.title)}</span><span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm text-[#244B3D]">Read the guide<i data-lucide="arrow-right" class="transition group-hover:translate-x-0.5" style="width:14px;height:14px" aria-hidden="true"></i></span></a></li>`).join('')}</ul>
+        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${others.map(({ g }) => `<li><a href="/guides/${g.slug}" class="group flex h-full flex-col rounded-[22px] border border-[#EEF0E9] bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] transition hover:-translate-y-0.5 hover:border-[#DDE2D5]"><span class="${ui.mono}">${KIND_LABEL[g.data.kind]}</span><span class="mt-3 font-['Plus_Jakarta_Sans'] text-base font-medium leading-snug tracking-[-0.01em] text-[#263E34]">${escapeHtml(g.data.title)}</span><span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm text-[#244B3D]">Read the guide<i data-lucide="arrow-right" class="transition group-hover:translate-x-0.5" style="width:14px;height:14px" aria-hidden="true"></i></span></a></li>`).join('')}</ul>
       </nav>`
 }
 
@@ -212,7 +212,7 @@ export async function guidePage(slug: string, origin: string) {
           ${label(`${KIND_LABEL[d.kind]} · Updated ${formatDate(d.reviewed)}`)}
           <h1 class="mt-6 ${ui.h1}">${escapeHtml(d.title)}</h1>
           ${d.description ? `<p class="mt-6 ${ui.lead}">${escapeHtml(d.description)}</p>` : ''}
-          <p class="mt-3 text-[13px] text-[#4E5B4C]">Prices and facts checked ${formatDate(d.reviewed)}. <a href="/how-we-check" class="${link}">How we check</a></p>
+          <p class="mt-3 text-[13px] text-[#465245]">Prices and facts checked ${formatDate(d.reviewed)}. <a href="/how-we-check" class="${link}">How we check</a></p>
           ${short ? `<div class="mt-8 rounded-[22px] border-l-0 bg-[#FFFFFF] p-6 shadow-[0_24px_50px_-36px_rgba(35,62,50,0.4)] ring-1 ring-[#EEF0E9]"><p class="${ui.mono}">The short answer</p><p id="short-answer" class="mt-3 text-pretty text-[17px] leading-relaxed text-[#263E34]">${escapeHtml(short.answer)}</p></div>` : ''}
           ${priceTable(guide)}
         </div>
@@ -308,7 +308,7 @@ export async function guideListHtml() {
     const price = typicalPrice(g)
     // What the search matches: the job, its trade and its tags, so "plumber", "roof" or "landlord" all find it.
     const terms = [name, g.data.tradePlural ?? '', g.data.service ?? '', ...g.data.tags].join(' ').toLowerCase()
-    return `<li data-guide-terms="${escapeHtml(terms)}" class="border-t border-[#EEF0E9] first:border-t-0"><a href="/guides/${g.slug}" class="group flex items-baseline justify-between gap-4 py-3"><span class="text-[15px] leading-snug text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(name)}</span><span class="flex shrink-0 items-baseline gap-2">${price ? `<span class="text-sm tabular-nums text-[#4E5B4C]">${escapeHtml(price)}</span>` : ''}<i data-lucide="arrow-right" class="text-[#929E73] transition group-hover:translate-x-0.5" style="width:15px;height:15px" aria-hidden="true"></i></span></a></li>`
+    return `<li data-guide-terms="${escapeHtml(terms)}" class="border-t border-[#EEF0E9] first:border-t-0"><a href="/guides/${g.slug}" class="group flex items-baseline justify-between gap-4 py-3"><span class="text-[15px] leading-snug text-[#263E34] decoration-[#929E73] underline-offset-4 group-hover:underline">${escapeHtml(name)}</span><span class="flex shrink-0 items-baseline gap-2">${price ? `<span class="text-sm tabular-nums text-[#465245]">${escapeHtml(price)}</span>` : ''}<i data-lucide="arrow-right" class="text-[#929E73] transition group-hover:translate-x-0.5" style="width:15px;height:15px" aria-hidden="true"></i></span></a></li>`
   }
 
   const checklistRow = (g: Guide) =>
@@ -327,7 +327,7 @@ export async function guideListHtml() {
               <label for="cost-search" class="sr-only">Search the cost guides</label>
               <div class="flex items-center gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-3.5 shadow-[0_18px_40px_-24px_rgba(35,62,50,0.35)] transition focus-within:border-[#929E73] focus-within:ring-4 focus-within:ring-[#DDE2D5]/60">
                 <i data-lucide="search" class="shrink-0 text-[#929E73]" style="width:16px;height:16px" aria-hidden="true"></i>
-                <input id="cost-search" type="search" autocomplete="off" placeholder="Search, e.g. boiler, roof, landlord" class="w-full bg-transparent text-[15px] text-[#263E34] placeholder:text-[#4E5B4C]/70 focus:outline-none">
+                <input id="cost-search" type="search" autocomplete="off" placeholder="Search, e.g. boiler, roof, landlord" class="w-full bg-transparent text-[15px] text-[#263E34] placeholder:text-[#465245]/70 focus:outline-none">
               </div>
             </div>
           </div>
@@ -341,7 +341,7 @@ export async function guideListHtml() {
               )
               .join('\n            ')}
           </div>
-          <p id="cost-search-empty" hidden class="mt-8 text-[15px] leading-relaxed text-[#4E5B4C]">No cost guide for that yet. <a href="/brief" class="${link}">Describe the job</a> and checked local professionals will quote the real price.</p>
+          <p id="cost-search-empty" hidden class="mt-8 text-[15px] leading-relaxed text-[#465245]">No cost guide for that yet. <a href="/brief" class="${link}">Describe the job</a> and checked local professionals will quote the real price.</p>
           <p id="cost-search-status" class="sr-only" role="status" aria-live="polite"></p>
           ${
             checklists.length

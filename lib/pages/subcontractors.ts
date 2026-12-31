@@ -23,8 +23,8 @@ const CHECKS: [string, string][] = [
 
 export async function subcontractorsPage(origin: string) {
   const template = await loadTemplate('town')
-  const steps = STEPS.map(([t, d], i) => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm text-[#FFFFFF]">${i + 1}</span><span class="text-[15px] text-[#263E34]">${t}</span><span class="text-sm leading-relaxed text-[#4E5B4C]">${d}</span></li>`).join('')
-  const checks = CHECKS.map(([t, d]) => `<li class="flex items-start gap-3 border-t border-[#DDE2D5] py-3 first:border-t-0">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${t}</span><span class="block text-sm leading-relaxed text-[#4E5B4C]">${d}</span></span></li>`).join('')
+  const steps = STEPS.map(([t, d], i) => `<li class="flex flex-col gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#244B3D] text-sm text-[#FFFFFF]">${i + 1}</span><span class="text-[15px] text-[#263E34]">${t}</span><span class="text-sm leading-relaxed text-[#465245]">${d}</span></li>`).join('')
+  const checks = CHECKS.map(([t, d]) => `<li class="flex items-start gap-3 border-t border-[#DDE2D5] py-3 first:border-t-0">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${t}</span><span class="block text-sm leading-relaxed text-[#465245]">${d}</span></span></li>`).join('')
   const body = `
       <div class="flex flex-col gap-10 py-10">
         ${header('For builders, developers and insurance repair firms', 'A checked subcontractor for your next package.', 'Short of a bricklayer, groundworker, electrician or plumber this week? Post the work package and up to three local trades whose ID, insurance and registrations we’ve checked will quote. Free for you, with no contract.')}
@@ -42,7 +42,7 @@ export async function subcontractorsPage(origin: string) {
           <section aria-labelledby="sub-checks" class="flex flex-col gap-3 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
             <h2 id="sub-checks" class="text-lg font-normal tracking-tight">What we check before anyone quotes</h2>
             <ul class="flex flex-col">${checks}</ul>
-            <p class="text-sm text-[#4E5B4C]">The full rules are published: <a href="/rules#standard" class="${link}">the Hobwell standard</a>.</p>
+            <p class="text-sm text-[#465245]">The full rules are published: <a href="/rules#standard" class="${link}">the Hobwell standard</a>.</p>
           </section>
           <section aria-labelledby="sub-fair" class="flex flex-col gap-3 rounded-2xl bg-[#F0F3E9] p-5 sm:p-6">
             <h2 id="sub-fair" class="text-lg font-normal tracking-tight">What Hobwell is, and isn’t</h2>

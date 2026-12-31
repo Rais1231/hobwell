@@ -1,0 +1,75 @@
+# 4. Visual design and hierarchy
+
+- V-001 | The most important element is the biggest | NN | R
+- V-002 | No more than three sizes per view to build hierarchy | NN | S
+- V-003 | Build hierarchy with size, weight, colour, space and position, not size alone | RUI, NN | R
+- V-004 | De-emphasise secondary content instead of shouting louder about primary | RUI | R
+- V-005 | Labels are a last resort: present data so it explains itself ("46 days to pay") | RUI | R
+- V-006 | Visual hierarchy can differ from heading levels: style by importance, mark up by structure | RUI, MAT | R
+- V-007 | Balance weight against contrast: heavy icons and text get softer colour | RUI | R
+- V-008 | One focal point per screen | NN | R
+- V-009 | Same function looks the same; different functions look different | NN, LAWS | R
+- V-010 | Elements of the same type share one style (similarity) | LAWS | S
+- V-011 | Group by nearness (proximity) | LAWS | S
+- V-012 | Group by shared background or boundary (common region) | LAWS | R
+- V-013 | Connect sequential steps visually (uniform connectedness) | LAWS | R
+- V-014 | Prefer the simplest forms (Prägnanz) | LAWS | R
+- V-015 | Content stands clearly from its background (figure and ground) | NN | R
+- V-016 | Use closure and continuation deliberately, never by accident | NN | R
+- V-017 | The main action has a style used nowhere else (Von Restorff) | LAWS | S
+- V-018 | Polish raises perceived usability and trust (aesthetic-usability effect) | LAWS, STAN | R
+- V-019 | Visual appeal is judged in about 50 milliseconds: the first screen must look professional | LIND, STAN | R
+- V-020 | Low visual complexity and familiar layout are rated most attractive at first sight | TUCH | R
+- V-021 | Look like your category so visitors recognise what you are (prototypicality) | TUCH, LAWS | R
+- V-022 | One style per component type, everywhere | NN | S
+- V-023 | Keep the number of visual styles small: fonts, colours, radii, shadows | RUI, RAMS | S
+- V-024 | Every element has a purpose; remove decoration that has none | RAMS, NN | R
+- V-025 | Visuals never make the product look more than it is | RAMS | R
+- V-026 | Thorough to the last detail: alignment, spacing and every state | RAMS | R
+- V-027 | Long-lasting over fashionable | RAMS | R
+- V-028 | Real, relevant photos over stock images | NN | R
+- V-029 | Photos of real people connected to the subject, not models | NN | R
+- V-030 | Show the service happening, not only the end result | NN | R
+- V-031 | Images never look like adverts | NN | R
+- V-032 | Faces draw the eye: point their gaze toward the key content | NN, CXL | R
+- V-033 | Text over images keeps 4.5:1 contrast, using an overlay if needed | WCAG, RUI | S
+- V-034 | Use only universally recognised icons; label everything else | NN | R
+- V-035 | Icon with a text label beats an icon alone | NN | R
+- V-036 | One icon style: same stroke, corners and optical size | MAT, HIG | R
+- V-037 | Icons at 16, 20 or 24px | MAT | S
+- V-038 | Illustrations in one consistent style | MAT | R
+- V-039 | Elevation shows hierarchy: raised means more important or interactive | MAT, RUI | R
+- V-040 | Natural shadows use two parts: a soft ambient one and a tighter direct one | RUI | R
+- V-041 | Flat designs still need signifiers: buttons look pressable | NN | R
+- V-042 | Weak signifiers cost clicks and time: make clickable things obvious | NN | R
+- V-043 | Underline links in body text | NN, WCAG | S
+- V-044 | Every interactive element has hover, focus and pressed states | MAT, NN | S
+- V-045 | Avoid disabled controls where possible | GOV | S
+- V-046 | Selected states differ by more than colour alone | WCAG | S
+- V-047 | Button weight follows priority: main filled, secondary outlined, minor as links | RUI, GOV | S
+- V-048 | Destructive actions styled by their priority, not automatically red | RUI | R
+- V-049 | Small accent details (a coloured edge, an underline) add polish when used sparingly | RUI | R
+- V-050 | One memorable signature element per page | LAWS | R
+- V-051 | White space is active, not wasted | NN, MB | R
+- V-052 | Repeat section patterns predictably so the page feels like one system | NN, CARBON | R
+- V-053 | Cards in a group share an identical internal structure | MAT | S
+- V-054 | Charts maximise data and remove chart junk | TUFTE | R
+- V-055 | Numbers in tables use tabular figures and right alignment | BUT, CARBON | S
+- V-056 | Status shown with text and icon as well as colour | WCAG, CARBON | S
+- V-057 | Status colours are consistent: green fine, amber caution, red serious | CARBON, GOV | S
+- V-058 | Tags and badges are one or two words | GOV | S
+- V-059 | Tags are never used as buttons | GOV | S
+- V-060 | The logo has the same size and position on every page | NN | S
+- V-061 | The visual tone matches the purpose: a checking service looks calm and precise | STAN, NN | R
+- V-062 | The colour scheme signals the kind of business (corporate, budget, premium) | NN | R
+- V-063 | Avoid clutter: busy, dark designs read as untrustworthy for services | NN | R
+- V-064 | Design in greyscale first; hierarchy must work without colour | RUI | S
+- V-065 | Add colour last | RUI | R
+- V-066 | Remove one decorative element before calling any design finished | RAMS | R
+- V-067 | Placeholder images are never shipped | NN, STAN | S
+- V-068 | Images are sharp at 2x density | VITALS, HIG | S
+- V-069 | Image crops keep the subject's face and focal point visible at every size | NN | R
+- V-070 | Motion has a purpose (feedback, orientation), never pure decoration | MAT, NN | R
+- V-071 | Motion respects reduced-motion settings | WCAG | S
+- V-072 | Animations are short: about 100 to 300ms for interface changes | MAT, NN | S
+- V-073 | Nothing flashes more than three times per second | WCAG | S

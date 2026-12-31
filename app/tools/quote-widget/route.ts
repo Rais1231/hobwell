@@ -21,7 +21,7 @@ export async function GET(req: Request) {
           <h2 id="qw-preview-title" class="text-lg font-normal tracking-tight">How it looks</h2>
           ${snippet}
         </section>
-        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#4E5B4C] sm:p-6">
+        <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#465245] sm:p-6">
           <p>The prices are the same typical UK ranges as Hobwell’s <a href="/quote-check" class="${link}">quote checker</a>, and they’re updated for you. Want a different size or a version for your area? Email <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>.</p>
         </aside>
         <script>

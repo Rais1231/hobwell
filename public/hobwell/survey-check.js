@@ -6,7 +6,7 @@ const MAX_PAGES = 80;
 const URGENCY = {
   urgent: { label: 'Urgent', tone: 'bg-[#FBEFD9] text-[#6B4A12]' },
   soon: { label: 'Soon', tone: 'bg-[#F0F3E9] text-[#244B3D]' },
-  check: { label: 'Get it checked', tone: 'bg-[#FAF9F6] text-[#4E5B4C]' },
+  check: { label: 'Get it checked', tone: 'bg-[#FAF9F6] text-[#465245]' },
 };
 const pounds = n => '£' + Math.round(n).toLocaleString('en-GB');
 const say = text => { $('sc-status').textContent = text; };
@@ -53,12 +53,12 @@ function render(data) {
       const meta = el('div', 'flex flex-wrap items-center gap-2');
       const u = URGENCY[item.urgency] || URGENCY.check;
       meta.append(el('span', `rounded-full px-2.5 py-0.5 text-xs ${u.tone}`, u.label));
-      if (item.where) meta.append(el('span', 'text-sm text-[#4E5B4C]', item.where));
+      if (item.where) meta.append(el('span', 'text-sm text-[#465245]', item.where));
       left.append(meta, el('p', 'text-[16px] leading-snug text-[#263E34]', item.problem));
-      if (item.note) left.append(el('p', 'text-sm leading-relaxed text-[#4E5B4C]', item.note));
+      if (item.note) left.append(el('p', 'text-sm leading-relaxed text-[#465245]', item.note));
       const right = el('div', 'flex shrink-0 flex-col gap-2 sm:items-end');
       right.append(el('p', 'text-[15px] text-[#263E34]', item.job ? `${pounds(item.job.low)} to ${pounds(item.job.high)}` : 'Needs a quote'));
-      if (item.job) right.append(el('p', 'text-xs text-[#4E5B4C]', `Typical UK price: ${item.job.name.toLowerCase()}`));
+      if (item.job) right.append(el('p', 'text-xs text-[#465245]', `Typical UK price: ${item.job.name.toLowerCase()}`));
       const brief = el('a', 'text-sm text-[#244B3D] underline decoration-[#929E73] underline-offset-4', 'Get checked quotes');
       const job = `${item.problem}${item.where ? ` (${item.where})` : ''}. From my house survey: ${item.note}`.slice(0, 480);
       brief.href = `/brief?job=${encodeURIComponent(job)}&utm_source=survey-check`;

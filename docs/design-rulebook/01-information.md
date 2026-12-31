@@ -1,0 +1,102 @@
+# 1. Information and structure
+
+- I-001 | State the site's purpose in one plain sentence near the top of the homepage | NN | R
+- I-002 | Give clear starting points for the top 1 to 4 tasks visitors come to do | NN | R
+- I-003 | Put the most important task first and make it the most prominent | NN, LAWS | R
+- I-004 | One page, one main purpose, one H1 | GOV, MAT | S
+- I-005 | Order sections by the visitor's questions, in the order they arise | REDISH, GOV | R
+- I-006 | Start from user needs ("As a…, I need…, so that…"), not from the organisation's structure | GOV | R
+- I-007 | Every section answers a real visitor question; remove sections that don't | KRUG, GOV | R
+- I-008 | Inverted pyramid: the conclusion or answer first, supporting detail after | NN | R
+- I-009 | Put the most important points in the first two paragraphs of any page or section | NN | R
+- I-010 | Use headings and subheadings often enough to support layer-cake scanning | NN | R
+- I-011 | Start headings with the two words that carry the most information | NN | R
+- I-012 | Headings describe the content; no clever or vague headings | NN, WCAG | R
+- I-013 | Strict heading outline: one H1, no skipped levels | MAT, WEBAIM, WCAG | S
+- I-014 | Chunk content into small groups; keep groups of choices to about 7 or fewer | LAWS | S
+- I-015 | Group related items visually and in the markup (common region) | LAWS, WCAG | R
+- I-016 | Progressive disclosure: show the essentials, reveal detail on demand | NN | R
+- I-017 | Don't hide primary homepage content in tabs, carousels or accordions | NN | R
+- I-018 | No auto-rotating carousels | NN, WCAG | S
+- I-019 | Show real examples of what the product produces, not descriptions of it | NN | R
+- I-020 | Navigation labels use the visitor's words, not internal jargon | NN, ROS | R
+- I-021 | Navigation labels are specific and don't overlap in meaning | ROS, NN | R
+- I-022 | Keep the main navigation to about 5 to 7 items | NN, LAWS | S
+- I-023 | Navigation stays in the same place and order on every page | NN, WCAG | R
+- I-024 | The same thing always has the same name across the site | WCAG, NN | R
+- I-025 | Logo top left, linking to the homepage | NN, LAWS | S
+- I-026 | Search is a box at the top of the page, available site-wide on large sites | NN | S
+- I-027 | Every page passes the trunk test: site ID, page name, sections, local navigation, you-are-here, search | KRUG | R
+- I-028 | Show where the visitor is (current-page indicator in navigation) | KRUG, NN | S
+- I-029 | Strong information scent: link and button text predicts what's behind it | NN | R
+- I-030 | The destination matches the promise of the link that led there | NN | R
+- I-031 | No unlabelled icons in navigation | NN | S
+- I-032 | Choose organisation schemes that fit the task: task-based for services; audience-based only when audiences never overlap | ROS | R
+- I-033 | Don't force visitors to pick a category before they get any value | ROS, NN | R
+- I-034 | Use the footer for secondary navigation, contact and legal information | NN | R
+- I-035 | Group company information (about, contact) in one distinct place | NN | R
+- I-036 | Unique, descriptive page titles; on the homepage, company name first | NN, WCAG | S
+- I-037 | More than one way to reach pages: navigation, search, links | WCAG | R
+- I-038 | Breadcrumbs on deep pages, not on the homepage | NN | R
+- I-039 | No dead ends: every page offers a clear next step | NN | R
+- I-040 | End the page with a clear next action | LAWS, NN | R
+- I-041 | At most one main action per section | GOV, RUI | S
+- I-042 | Limit the choices at each decision point | LAWS | R
+- I-043 | Recognition over recall: show options instead of making visitors remember | NN | R
+- I-044 | Follow the real-world order of the task | NN | R
+- I-045 | Number steps only when they are a real sequence | GOV | R
+- I-046 | Keep the system's state visible: where am I, what just happened | NN | R
+- I-047 | Help sits in context, at the moment it's needed | NN | R
+- I-048 | Say what will happen after an action ("you'll get…") | GOV, NN | R
+- I-049 | Show value before asking for an account or sign-up | NN | R
+- I-050 | Ask for personal information only when needed, and say why | GOV, NN, UKLAW | R
+- I-051 | Design mobile first, starting with a single column | GOV, LUKEW | R
+- I-052 | On phones, put content before navigation chrome | LUKEW | R
+- I-053 | Keep the path to the first useful result as short as possible | NN | R
+- I-054 | Reduce interaction cost: reading, scrolling, clicking, waiting, remembering | NN | R
+- I-055 | Give control: easy ways back, out and undo | NN | R
+- I-056 | Prevent errors by design: constraints and sensible defaults | NN, NORMAN | R
+- I-057 | Cross-link related content where it helps the current task | NN | R
+- I-058 | Don't repeat the same content block under different labels | NN | R
+- I-059 | Show dates or freshness wherever relevance depends on time | STAN, NN | R
+- I-060 | Plain section names: no puns or brand-speak | GOV, NN | R
+- I-061 | Write real content before designing the layout around it | GOV, NN | R
+- I-062 | Test findability with tree testing before building navigation | NN, ROS | R
+- I-063 | Test labels and groupings with card sorting | NN, ROS | R
+- I-064 | Five-second test: visitors can say what the site does after seeing the first screen | NN | R
+- I-065 | Visitors leave within 10 to 20 seconds unless the value is clear: state it on the first screen | NN | R
+- I-066 | About 57% of viewing time is above the fold and 74% in the first two screens: put priorities there | NN | S
+- I-067 | Avoid false floors: nothing should look like the end of the page before it is | NN | R
+- I-068 | Let the next section peek above the fold to invite scrolling | NN | S
+- I-069 | Long pages are fine when every part is relevant and scannable | NN | R
+- I-070 | Put supporting information next to the action it supports | NN | R
+- I-071 | Give secondary audiences their own pages, clearly linked | ROS, NN | R
+- I-072 | Use the same template for the same kind of page | NN | R
+- I-073 | Every page is page one: each page makes sense when landed on directly | EPPO | R
+- I-074 | Explain abbreviations and jargon on first use, unless universally known | GOV, WCAG | R
+- I-075 | Lists for lists, tables for tabular data | WCAG, GOV | S
+- I-076 | Never use tables for layout | WCAG | S
+- I-077 | Reading order in the code matches the visual order | WCAG, MAT | S
+- I-078 | Landmarks for header, navigation, search, main and footer; label repeated ones | MAT, WCAG | S
+- I-079 | Show prices and costs upfront | NN, CMA | R
+- I-080 | Answer questions where they arise rather than in an FAQ dump | GOV | R
+- I-081 | One idea per section | REDISH | R
+- I-082 | Keep homepage sections few: each must earn its place | KRUG, NN | R
+- I-083 | Make clickable things look clickable | KRUG, NN | R
+- I-084 | Don't make non-clickable things look clickable | NN, NORMAN | R
+- I-085 | Visible signifiers show what can be done | NORMAN | R
+- I-086 | Natural mapping: controls sit with what they control | NORMAN | R
+- I-087 | Immediate feedback for every action | NORMAN, NN | R
+- I-088 | Constraints prevent impossible actions | NORMAN | R
+- I-089 | Show progress in multi-step tasks (goal-gradient) | GOV, LAWS | R
+- I-090 | People pick the first reasonable option: make the right one the most obvious | KRUG | R
+- I-091 | People muddle through: never rely on instructions | KRUG | R
+- I-092 | Design for use without reading first (paradox of the active user) | LAWS | R
+- I-093 | Match the visitor's mental model in names and grouping | LAWS, NN | R
+- I-094 | Absorb complexity in the system, not the visitor (Tesler's law) | LAWS | R
+- I-095 | Accept input in whatever form people have it (Postel's law) | LAWS | R
+- I-096 | Put the key items first and last in any list (serial position) | LAWS | R
+- I-097 | Make the one key action visually distinct (Von Restorff) | LAWS | R
+- I-098 | Make the result moment and the ending the best parts (peak-end) | LAWS | R
+- I-099 | Validate structure with real people before visual design | GOV, NN | R
+- I-100 | Keep information architecture simple enough to explain in one sentence | COVERT | R

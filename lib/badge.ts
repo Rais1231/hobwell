@@ -66,7 +66,7 @@ export function badgeSvg(f: BadgeFacts) {
   const { company, track } = f
   // Heading, name, then whichever facts exist, centred as a block so two to four lines all sit evenly.
   const rows = [
-    { size: 9, gap: 0, svg: (y: number) => `<circle cx="${TEXT_X + 3}" cy="${y - 3.2}" r="3" fill="#E9A23B"/><text x="${TEXT_X + 11}" y="${y}" ${sans} font-size="9" font-weight="700" letter-spacing="1.1" fill="#2E6A56">${xml(BADGE_HEADING)}</text>` },
+    { size: 9, gap: 0, svg: (y: number) => `<circle cx="${TEXT_X + 3}" cy="${y - 3.2}" r="3" fill="#C8A75A"/><text x="${TEXT_X + 11}" y="${y}" ${sans} font-size="9" font-weight="700" letter-spacing="1.1" fill="#2E6A56">${xml(BADGE_HEADING)}</text>` },
     { size: 17, gap: 7, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif" font-size="${nameSize(f.name)}" font-weight="800" letter-spacing="-0.2" fill="#1E4A3E">${xml(clip(f.name, 32))}</text>` },
     ...(company ? [{ size: 11.5, gap: 5, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" ${sans} font-size="11.5" fill="#1E4A3E">${xml(clip(company, 38))}</text>` }] : []),
     ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" ${sans} font-size="11" fill="#3F5C53">${xml(clip(track, 40))}</text>` }] : []),

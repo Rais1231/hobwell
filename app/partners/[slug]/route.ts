@@ -21,9 +21,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
 
   const body = `<div class="flex flex-col gap-10 py-10">
     <header class="flex max-w-2xl flex-col gap-4">
-      <p class="text-xs uppercase tracking-widest text-[#4E5B4C]">Shared with you by ${name}</p>
-      <h1 class="font-['Manrope'] text-3xl font-normal leading-tight tracking-tight text-balance text-[#263E34] sm:text-4xl">Check a builder before you hire them</h1>
-      <p class="text-[15px] leading-relaxed text-[#4E5B4C] text-pretty">Moving in, letting out or getting a property ready? Before you pay anyone a deposit, see what the official records say about the company, and whether the price you’ve been quoted is in line with typical UK prices. Free, with no sign-up.</p>
+      <p class="text-xs uppercase tracking-widest text-[#465245]">Shared with you by ${name}</p>
+      <h1 class="font-['Plus_Jakarta_Sans'] text-3xl font-normal leading-tight tracking-tight text-balance text-[#263E34] sm:text-4xl">Check a builder before you hire them</h1>
+      <p class="text-[15px] leading-relaxed text-[#465245] text-pretty">Moving in, letting out or getting a property ready? Before you pay anyone a deposit, see what the official records say about the company, and whether the price you’ve been quoted is in line with typical UK prices. Free, with no sign-up.</p>
     </header>
 
     <div class="grid gap-6 lg:grid-cols-2">
@@ -35,7 +35,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
           <input id="pc-q" name="q" required maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Smith Roofing Ltd" class="${field} mt-0">
           <button type="submit" class="${button}">Check the company</button>
         </form>
-        <p class="text-sm leading-relaxed text-[#4E5B4C]">Flags a company that’s closed or being struck off, has an insolvency history, is behind with its accounts, or whose directors ran companies that failed.</p>
+        <p class="text-sm leading-relaxed text-[#465245]">Flags a company that’s closed or being struck off, has an insolvency history, is behind with its accounts, or whose directors ran companies that failed.</p>
       </section>
 
       <section aria-labelledby="pc-quote" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
@@ -51,11 +51,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
 
     <section aria-labelledby="pc-need" class="flex flex-col items-start gap-3 rounded-2xl bg-[#F0F3E9] p-5 sm:p-6">
       <h2 id="pc-need" class="text-lg font-normal tracking-tight text-[#263E34]">Need someone for a job?</h2>
-      <p class="max-w-2xl text-[15px] leading-relaxed text-[#4E5B4C]">Describe it and get quotes from local professionals whose ID and insurance Hobwell has checked. Free, and you choose who to hire.</p>
+      <p class="max-w-2xl text-[15px] leading-relaxed text-[#465245]">Describe it and get quotes from local professionals whose ID and insurance Hobwell has checked. Free, and you choose who to hire.</p>
       <a href="${go}?to=brief" class="${quiet} bg-[#FFFFFF]">Post a job for free</a>
     </section>
 
-    <p class="max-w-3xl text-xs leading-relaxed text-[#4E5B4C]">${name} shares this page as a free tool. It isn’t a recommendation of any business by ${name} or by Hobwell, and it doesn’t replace anyone’s own checks or duties. Company facts come from Companies House. Hobwell confirms ID and insurance only for businesses with a Hobwell record, so ask anyone else for proof. Provided by Hobwell Ltd. <a href="/privacy" class="${link}">Privacy</a> · <a href="/partners" class="${link}">Want a page like this for your business?</a></p>
+    <p class="max-w-3xl text-xs leading-relaxed text-[#465245]">${name} shares this page as a free tool. It isn’t a recommendation of any business by ${name} or by Hobwell, and it doesn’t replace anyone’s own checks or duties. Company facts come from Companies House. Hobwell confirms ID and insurance only for businesses with a Hobwell record, so ask anyone else for proof. Provided by Hobwell Ltd. <a href="/privacy" class="${link}">Privacy</a> · <a href="/partners" class="${link}">Want a page like this for your business?</a></p>
   </div>`
 
   const html = renderPage(await loadTemplate('town'), { title: `Free builder and quote check from ${partner.name} — Hobwell`, description: `${partner.name} shares this free check: see a company’s official record and whether a quote is fair, before you pay a deposit.`, url: `${origin}/partners/${partner.slug}` }, body)

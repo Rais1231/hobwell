@@ -22,13 +22,13 @@ export type QuoteMode = { kind: 'view' } | { kind: 'accept'; token: string } | {
 
 function sampleChecks() {
   const rows = ['Photo ID', 'Public liability insurance', 'Gas Safe, NICEIC/NAPIT or your scheme, where the job needs it']
-    .map(label => `<li class="flex items-start gap-3 py-2.5">${icon('circle-dashed', 16, 'mt-1 text-[#929E73]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(label)}</span><span class="block text-sm text-[#4E5B4C]">Shown here once Hobwell has checked it</span></span></li>`)
+    .map(label => `<li class="flex items-start gap-3 py-2.5">${icon('circle-dashed', 16, 'mt-1 text-[#929E73]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(label)}</span><span class="block text-sm text-[#465245]">Shown here once Hobwell has checked it</span></span></li>`)
     .join('')
   return `
         <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-dashed border-[#929E73] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="checks-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 18, 'text-[#929E73]')}What Hobwell checks</h2>
           <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5]">${rows}</ul>
-          <p class="mt-4 text-xs leading-relaxed text-[#4E5B4C]">Nothing in this sample has been checked. Once you join and Hobwell checks your documents, each check shows here, with the date, on every quote you send.</p>
+          <p class="mt-4 text-xs leading-relaxed text-[#465245]">Nothing in this sample has been checked. Once you join and Hobwell checks your documents, each check shows here, with the date, on every quote you send.</p>
         </aside>`
 }
 
@@ -37,13 +37,13 @@ function checks(quote: QuoteView) {
   const rows = b.credentials
     .map(c => {
       const detail = [c.scheme ? escapeHtml(c.scheme) : null, c.checkedOn ? `checked ${escapeHtml(longDate(c.checkedOn) ?? '')}` : null, c.expiresOn ? `valid until ${escapeHtml(longDate(c.expiresOn) ?? '')}` : null].filter(Boolean).join(' · ')
-      return `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(c.label)}</span>${detail ? `<span class="block text-sm text-[#4E5B4C]">${detail}</span>` : ''}</span></li>`
+      return `<li class="flex items-start gap-3 py-2.5">${icon('check', 16, 'mt-1 text-[#244B3D]')}<span><span class="block text-[15px] text-[#263E34]">${escapeHtml(c.label)}</span>${detail ? `<span class="block text-sm text-[#465245]">${detail}</span>` : ''}</span></li>`
     })
     .join('')
   const company = b.companyNumber
     ? b.companyBlocked
       ? `<p class="mt-4 flex items-start gap-2 rounded-xl bg-[#FAF0DF] p-3 text-[15px] leading-relaxed text-[#5C4A2E]">${icon('info', 16, 'mt-1')}<span>Companies House shows company ${escapeHtml(b.companyNumber)} isn’t currently trading. <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">See the company check</a> before you pay anything.</span></p>`
-      : `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#4E5B4C]">${icon('building-2', 16, 'text-[#929E73]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
+      : `<p class="mt-4 flex items-center gap-2 text-[15px] text-[#465245]">${icon('building-2', 16, 'text-[#929E73]')}Limited company ${escapeHtml(b.companyNumber)} · <a href="/check/${encodeURIComponent(b.companyNumber)}" class="${link}">Companies House check</a></p>`
     : ''
   const record = b.recordId
     ? `<p class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]"><a href="/r/${encodeURIComponent(b.recordId)}" class="${link}">See their public Hobwell record</a><a href="/pay/${encodeURIComponent(b.recordId)}" class="${link}">Paying a deposit? Check their bank details first</a></p>`
@@ -51,9 +51,9 @@ function checks(quote: QuoteView) {
   return `
         <aside aria-labelledby="checks-title" class="self-start rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-5 sm:p-6">
           <h2 id="checks-title" class="flex items-center gap-2 text-lg font-normal tracking-tight">${icon('badge-check', 18, 'text-[#244B3D]')}Checked by Hobwell</h2>
-          <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5]">${rows || '<li class="py-2.5 text-[15px] text-[#4E5B4C]">No current checks.</li>'}</ul>
+          <ul class="mt-3 flex flex-col divide-y divide-[#DDE2D5]">${rows || '<li class="py-2.5 text-[15px] text-[#465245]">No current checks.</li>'}</ul>
           ${company}${record}
-          <p class="mt-4 text-xs leading-relaxed text-[#4E5B4C]">Hobwell checks these against the official registers and documents. We don’t take payment for this job: you pay the business directly.</p>
+          <p class="mt-4 text-xs leading-relaxed text-[#465245]">Hobwell checks these against the official registers and documents. We don’t take payment for this job: you pay the business directly.</p>
         </aside>`
 }
 
@@ -62,16 +62,16 @@ function actions(quote: QuoteView, mode: QuoteMode, origin: string) {
   if (mode.kind === 'sample') {
     return `
           <p class="text-[15px] leading-relaxed text-[#263E34]">On a real quote, your customer accepts here with their email. They confirm from their inbox, then you get their email to arrange the job. Afterwards they say whether it was done as quoted, and a yes goes on your public record.</p>
-          <p class="text-sm leading-relaxed text-[#4E5B4C]">Hobwell never adds a “get other quotes” prompt to your quote, and takes no fee for jobs you bring yourself.</p>`
+          <p class="text-sm leading-relaxed text-[#465245]">Hobwell never adds a “get other quotes” prompt to your quote, and takes no fee for jobs you bring yourself.</p>`
   }
   if (mode.kind === 'accept') {
-    if (quote.status !== 'pending_accept') return `<p class="text-[15px] text-[#4E5B4C]">This link has already been used or has expired.</p>`
+    if (quote.status !== 'pending_accept') return `<p class="text-[15px] text-[#465245]">This link has already been used or has expired.</p>`
     return `
           <p class="text-[15px] leading-relaxed text-[#263E34]">Confirm you accept this quote. We’ll tell ${name}, with the email you gave so they can get in touch.</p>
           <button type="button" data-step="confirm" class="${button}">${icon('check', 16)}Confirm I accept</button>`
   }
   if (mode.kind === 'outcome') {
-    if (quote.status !== 'done') return `<p class="text-[15px] text-[#4E5B4C]">Thanks, this has already been answered.</p>`
+    if (quote.status !== 'done') return `<p class="text-[15px] text-[#465245]">Thanks, this has already been answered.</p>`
     return `
           <p class="text-[15px] leading-relaxed text-[#263E34]">${name} says the job is finished. Was it done as quoted? Your answer goes on their record without your name or email.</p>
           <div class="flex flex-wrap gap-3">
@@ -90,12 +90,12 @@ function actions(quote: QuoteView, mode: QuoteMode, origin: string) {
   if (state[quote.status]) return `<p class="text-[15px] leading-relaxed text-[#263E34]">${state[quote.status]}</p>${shareBlock(quote, origin)}`
   return `
           <form id="accept-form" novalidate class="flex flex-col gap-3">
-            <label for="accept-email" class="text-sm text-[#4E5B4C]">Happy with it? Accept with your email</label>
+            <label for="accept-email" class="text-sm text-[#465245]">Happy with it? Accept with your email</label>
             <div class="flex flex-col gap-3 sm:flex-row">
               <input id="accept-email" type="email" required maxlength="254" autocomplete="email" class="min-w-0 flex-1 rounded-xl border border-[#DDE2D5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#929E73] focus:ring-4 focus:ring-[#DDE2D5]/60">
               <button type="submit" class="${button}">Accept quote</button>
             </div>
-            <p class="text-xs leading-relaxed text-[#4E5B4C]">We’ll email you a link to confirm. Then we share your email with ${name} so they can arrange the job, and ask you afterwards how it went. Nothing else. <a href="/privacy#quote-links" class="${link}">Privacy</a></p>
+            <p class="text-xs leading-relaxed text-[#465245]">We’ll email you a link to confirm. Then we share your email with ${name} so they can arrange the job, and ask you afterwards how it went. Nothing else. <a href="/privacy#quote-links" class="${link}">Privacy</a></p>
           </form>`
 }
 
@@ -144,9 +144,9 @@ export function quoteBody(quote: QuoteView, mode: QuoteMode, origin: string) {
       <div class="grid gap-8 py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
         <article aria-labelledby="quote-title" class="flex flex-col gap-6">
           <div>
-            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#4E5B4C]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>A quote from ${escapeHtml(b.name)}</p>
+            <p class="flex items-center gap-3 text-xs uppercase tracking-widest text-[#465245]"><span aria-hidden="true" class="h-px w-8 bg-[#929E73]"></span>A quote from ${escapeHtml(b.name)}</p>
             <h1 id="quote-title" class="mt-4 text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">${escapeHtml(quote.title)}</h1>
-            <p class="mt-2 text-sm text-[#4E5B4C]">${escapeHtml(b.trade)} · sent ${escapeHtml(longDate(quote.createdAt) ?? '')}</p>
+            <p class="mt-2 text-sm text-[#465245]">${escapeHtml(b.trade)} · sent ${escapeHtml(longDate(quote.createdAt) ?? '')}</p>
           </div>
           <div class="rounded-2xl bg-[#244B3D] p-5 text-[#EEF1DF] sm:p-6">
             <p class="text-sm">The price</p>
@@ -156,8 +156,8 @@ export function quoteBody(quote: QuoteView, mode: QuoteMode, origin: string) {
           ${sample ? '' : `<a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>`}
           ${details}
           <p id="clear-quote" hidden="" class="mt-4 flex items-start gap-2 rounded-xl bg-[#F0F3E9] px-3.5 py-2.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Covers Hobwell’s <a href="/tools/quote-analyser" class="underline decoration-[#929E73] underline-offset-4">clear quote checklist</a>: it says what’s included and how VAT and payment work. It checks the wording, not the work.</span></p>
-          <script src="/hobwell/quote-rules.js"></script>
-          <script src="/hobwell/clear-quote.js"></script>
+          <script src="/hobwell/quote-rules.js?v=1a2078f8"></script>
+          <script src="/hobwell/clear-quote.js?v=2bd8790a"></script>
           <script id="clear-quote-text" type="application/json">${safeJson([quote.title, quote.details ?? '', quote.includesVat ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid until a set date.'].join('\n'))}</script>
           <script>
             (() => {
@@ -166,7 +166,7 @@ export function quoteBody(quote: QuoteView, mode: QuoteMode, origin: string) {
             })();
           </script>
           <div id="quote-actions" class="flex flex-col gap-3 border-t border-[#DDE2D5] pt-6">${actions(quote, mode, origin)}
-            <p id="quote-status" role="status" class="text-sm text-[#4E5B4C]"></p>
+            <p id="quote-status" role="status" class="text-sm text-[#465245]"></p>
           </div>
         </article>
         ${sample ? sampleChecks() : checks(quote)}

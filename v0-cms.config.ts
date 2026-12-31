@@ -19,6 +19,18 @@ const SERVICES = [
 
 export default defineConfig({
   collections: {
+    // The "What’s new" page (/new). The title is the feature's name and the description says what changed.
+    updates: defineCollection({
+      label: 'What’s new',
+      body: false,
+      schema: defaultSchema.extend({
+        audience: z.enum(['Homeowners', 'Tradespeople', 'Landlords']).describe('Who it’s for. The page filters by this.'),
+        benefit: fields.textarea().describe('Why it helps you, in one or two plain sentences.'),
+        link: z.string().regex(/^\/[^\s]*$/, 'A path on hobwell.co.uk, starting with /').describe('Where to find it, e.g. /tools/building-regs'),
+        linkLabel: z.string().min(1).default('Try it').describe('The button text, e.g. "Try it" or "Set up an alert".'),
+        spotlight: z.boolean().default(false).describe('Pin it to the top of the page. Keep it to three at a time.'),
+      }),
+    }),
     guides: defineCollection({
       label: 'Guides',
       schema: defaultSchema.extend({

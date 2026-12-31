@@ -41,9 +41,9 @@ export async function GET(req: Request) {
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/hobwell/vendor/fonts.css">
 <style>
-  :root { --green: #244B3D; --deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #4E5B4C; --line: #DDE2D5; }
+  :root { --green: #244B3D; --deep: #1B3B30; --sage: #929E73; --wash: #F0F3E9; --paper: #FAF9F6; --ink: #263E34; --muted: #465245; --line: #DDE2D5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #E9ECE3; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 12px; line-height: 1.45; padding: 20px 12px; }
+  body { background: #E9ECE3; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; line-height: 1.45; padding: 20px 12px; }
   .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }
   .bar form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
   .bar label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
@@ -52,13 +52,13 @@ export async function GET(req: Request) {
   .bar button.quiet { background: #fff; color: var(--green); border-color: var(--line); }
   .sheet { max-width: 210mm; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; background: #fff; box-shadow: 0 6px 30px rgba(38, 62, 52, 0.12); }
   .note { height: 148.5mm; padding: 9mm 9mm; display: flex; flex-direction: column; gap: 7px; background: var(--paper); border-right: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
-  .brand { font-weight: 650; font-size: 17px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #E9A23B; }
-  h1 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; color: var(--deep); }
+  .brand { font-weight: 650; font-size: 17px; letter-spacing: -0.035em; color: var(--deep); } .brand span { color: #D8C796; }
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; color: var(--deep); }
   b { color: var(--deep); font-weight: 600; }
   .ask { margin-top: 2px; } .line { display: inline-block; width: 22mm; border-bottom: 1px solid var(--muted); height: 1em; vertical-align: baseline; }
   .cta { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--wash); }
   .qr svg { width: 22mm; height: 22mm; display: block; border-radius: 5px; }
-  .scan { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px; color: var(--deep); }
+  .scan { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: var(--deep); }
   .url { font-size: 12px; color: var(--green); } .small { font-size: 10px; color: var(--muted); }
   @page { size: A4; margin: 0; }
   @media print { body { background: none; padding: 0; } .bar { display: none; } .sheet { box-shadow: none; max-width: none; width: 210mm; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

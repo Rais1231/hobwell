@@ -45,13 +45,13 @@ async function choose(req: Request, numbers: string[], checkOf: (n: string) => s
   const profiles = await Promise.all(numbers.map(async n => ({ n, profile: await getProfile(n).catch(() => null) })))
   const items = profiles.map(({ n, profile }) => {
     const p = profile && 'ok' in profile && profile.ok ? profile.data : null
-    return `<li><a href="${escapeHtml(checkOf(n))}" class="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-4 transition hover:border-[#929E73]"><span class="text-[#263E34]">${escapeHtml(p?.company_name ?? `Company ${n}`)}</span><span class="text-sm text-[#4E5B4C]">${escapeHtml(n)}${p?.company_status ? ` · ${escapeHtml(p.company_status)}` : ''}</span></a></li>`
+    return `<li><a href="${escapeHtml(checkOf(n))}" class="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] px-5 py-4 transition hover:border-[#929E73]"><span class="text-[#263E34]">${escapeHtml(p?.company_name ?? `Company ${n}`)}</span><span class="text-sm text-[#465245]">${escapeHtml(n)}${p?.company_status ? ` · ${escapeHtml(p.company_status)}` : ''}</span></a></li>`
   })
   const body = `
       <section class="pb-16 pt-6">
-        <p class="text-xs uppercase tracking-widest text-[#4E5B4C]">From the page you were on</p>
+        <p class="text-xs uppercase tracking-widest text-[#465245]">From the page you were on</p>
         <h1 class="mt-3 max-w-2xl text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl">That page mentions more than one company. Which one are you hiring?</h1>
-        <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-[#4E5B4C]">It’s usually the one in the footer, next to “Registered in England and Wales”. A web designer’s or a supplier’s company can appear too.</p>
+        <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-[#465245]">It’s usually the one in the footer, next to “Registered in England and Wales”. A web designer’s or a supplier’s company can appear too.</p>
         <ul class="mt-8 flex max-w-2xl flex-col gap-3">${items.join('')}</ul>
       </section>`
   const template = await loadTemplate('town')

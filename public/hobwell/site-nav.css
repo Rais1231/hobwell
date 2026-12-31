@@ -1,6 +1,8 @@
 /* The page colour lives on the root too, so the canvas behind a page (shown during a page change, an overscroll
    bounce or a slow load) is the site's off-white, never bare white. */
 html { background-color: #FAF9F6; }
+/* Every figure on the site (prices, fees, company numbers, dates) uses even-width digits, so they line up like a record. */
+body { font-variant-numeric: tabular-nums; }
 
 /* Moving between pages turns a page, like a brochure: the green banner and the header hold perfectly still (their
    own layers, set further down), while the content beneath slides a little and fades, the old page out to
@@ -61,7 +63,7 @@ header.nav-is-open { border-bottom-color: transparent; }
 header [data-nav-group] .nav-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
 
 header .nav-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px; min-height: 46px; padding: 0 48px 0 var(--nav-links-start, 48px); }
-header .nav-panel a.nav-item { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0; border-radius: 4px; font-size: 13px; color: #4E5B4C; transition: color 150ms ease; }
+header .nav-panel a.nav-item { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0; border-radius: 4px; font-size: 13px; color: #465245; transition: color 150ms ease; }
 header .nav-icon { display: none; }
 header .nav-text { display: inline; }
 header .nav-text > span:first-child { font-size: 13px; font-weight: 400; line-height: 1.4; color: inherit; text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 150ms ease; }
@@ -98,27 +100,29 @@ header nav[aria-label="Main navigation"] > a.nav-trade:not([aria-current="page"]
 }
 @media (prefers-reduced-motion: reduce) { .nav-panel:not([hidden]) { animation: none; } .nav-chevron { transition: none; } }
 
-/* The homepage (and pages built to match it, marked data-scale="home") shows at 72% on laptop and desktop screens, like the browser zoomed out, so the whole hero fits in
+/* Pages marked data-scale="home" (the trade pages) show at 72% on laptop and desktop screens, like the browser zoomed out, so the whole hero fits in
    view with room to breathe. Shorter screens (or a browser with its toolbars showing) go to 64%. Phones and tablets
    stay at 100%. These sit before the 85% rule below but win, being more specific. */
 @media (min-width: 1024px) {
-  html:is([data-page="home"], [data-scale="home"]) { zoom: 0.72; }
-  html:is([data-page="home"], [data-scale="home"]) .min-h-screen { min-height: calc(100vh / 0.72); }
-  html:is([data-page="home"], [data-scale="home"]) .min-h-dvh { min-height: calc(100dvh / 0.72); }
+  html[data-scale="home"] { zoom: 0.72; }
+  html[data-scale="home"] .min-h-screen { min-height: calc(100vh / 0.72); }
+  html[data-scale="home"] .min-h-dvh { min-height: calc(100dvh / 0.72); }
   /* The hero fills the screen below the banner and header and centres its content, so a roomy screen gives the
      heading open space around it. (Screen-height units shrink with the zoom, hence the division.) */
-  html:is([data-page="home"], [data-scale="home"]) [data-hero] { min-height: calc(100dvh / 0.72 - 10rem); }
+  html[data-scale="home"] [data-hero] { min-height: calc(100dvh / 0.72 - 10rem); }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
-  html:is([data-page="home"], [data-scale="home"]) { zoom: 0.64; }
-  html:is([data-page="home"], [data-scale="home"]) .min-h-screen { min-height: calc(100vh / 0.64); }
-  html:is([data-page="home"], [data-scale="home"]) .min-h-dvh { min-height: calc(100dvh / 0.64); }
-  html:is([data-page="home"], [data-scale="home"]) [data-hero] { min-height: calc(100dvh / 0.64 - 10rem); }
+  html[data-scale="home"] { zoom: 0.64; }
+  html[data-scale="home"] .min-h-screen { min-height: calc(100vh / 0.64); }
+  html[data-scale="home"] .min-h-dvh { min-height: calc(100dvh / 0.64); }
+  html[data-scale="home"] [data-hero] { min-height: calc(100dvh / 0.64 - 10rem); }
 }
 
 /* The thin green strip at the very top: a touch more height and slightly larger, airier text, with a clean
    underline on the link. */
 body > [data-site-banner] { gap: 14px; padding-top: 10px; padding-bottom: 10px; font-size: 13px; letter-spacing: 0.01em; }
+/* Phones keep their screen for the page: the slogan strip is hidden there (the bottom "Check a builder" bar does the job). */
+@media (max-width: 639px) { body > [data-site-banner] { display: none; } }
 body > [data-site-banner] > span:first-child { width: 5px; height: 5px; }
 body > [data-site-banner] > a { border-bottom-color: rgba(238, 241, 223, 0.55); padding-bottom: 1px; transition: border-color 150ms ease; }
 body > [data-site-banner] > a:hover { border-bottom-color: #EEF1DF; }
@@ -127,28 +131,39 @@ body > [data-site-banner] > a:hover { border-bottom-color: #EEF1DF; }
    same line, and the hero's right side ends under the menu button. The page is zoomed out more than the header, so
    the content column is widened by the same factor the header is scaled up by (--hz, set below). */
 @media (min-width: 1024px) {
-  html:is([data-page="home"], [data-scale="home"]) { --hz: 1.3889; }
-  html:is([data-page="home"], [data-scale="home"]) main .max-w-7xl, html:is([data-page="home"], [data-scale="home"]) main.max-w-7xl, html:is([data-page="home"], [data-scale="home"]) body > footer .max-w-7xl { max-width: calc(80rem * var(--hz)); }
-  html:is([data-page="home"], [data-scale="home"]) main .max-w-7xl.lg\:px-12, html:is([data-page="home"], [data-scale="home"]) main.max-w-7xl.lg\:px-12, html:is([data-page="home"], [data-scale="home"]) body > footer .max-w-7xl.lg\:px-12 { padding-left: calc(3rem * var(--hz)); padding-right: calc(3rem * var(--hz)); }
+  html[data-scale="home"] { --hz: 1.3889; }
+  html[data-scale="home"] main .max-w-7xl, html[data-scale="home"] main.max-w-7xl, html[data-scale="home"] body > footer .max-w-7xl { max-width: calc(80rem * var(--hz)); }
+  html[data-scale="home"] main .max-w-7xl.lg\:px-12, html[data-scale="home"] main.max-w-7xl.lg\:px-12, html[data-scale="home"] body > footer .max-w-7xl.lg\:px-12 { padding-left: calc(3rem * var(--hz)); padding-right: calc(3rem * var(--hz)); }
 }
-@media (min-width: 1024px) and (max-width: 1679px) { html:is([data-page="home"], [data-scale="home"]) { --hz: 1.1806; } }
-@media (min-width: 1024px) and (max-height: 760px) { html:is([data-page="home"], [data-scale="home"]) { --hz: 1.5625; } }
-@media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) { html:is([data-page="home"], [data-scale="home"]) { --hz: 1.3281; } }
+@media (min-width: 1024px) and (max-width: 1679px) { html[data-scale="home"] { --hz: 1.1806; } }
+@media (min-width: 1024px) and (max-height: 760px) { html[data-scale="home"] { --hz: 1.5625; } }
+@media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) { html[data-scale="home"] { --hz: 1.3281; } }
 
 /* The homepage's banner and header are scaled back up so they're exactly the size they are on every other page
    (100% on big monitors, 85% on laptops). Only the content below them is smaller. Each value is the other pages'
    zoom divided by the homepage zoom for the same screen. */
 @media (min-width: 1024px) {
-  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.3889; }
+  html[data-scale="home"] body > header, html[data-scale="home"] body > [data-site-banner] { zoom: 1.3889; }
 }
 @media (min-width: 1024px) and (max-width: 1679px) {
-  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.1806; }
+  html[data-scale="home"] body > header, html[data-scale="home"] body > [data-site-banner] { zoom: 1.1806; }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
-  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.5625; }
+  html[data-scale="home"] body > header, html[data-scale="home"] body > [data-site-banner] { zoom: 1.5625; }
 }
 @media (min-width: 1024px) and (max-width: 1679px) and (max-height: 760px) {
-  html:is([data-page="home"], [data-scale="home"]) body > header, html:is([data-page="home"], [data-scale="home"]) body > [data-site-banner] { zoom: 1.3281; }
+  html[data-scale="home"] body > header, html[data-scale="home"] body > [data-site-banner] { zoom: 1.3281; }
+}
+
+/* Big, tall monitors have room for the hero at a larger size, so these pages show at 85% there instead of 72%: at 72%
+   the text and cards came out smaller than on a phone, with wide empty gaps. Laptops and short screens keep 72% (above)
+   so the whole hero still fits in view. --hz and the header zoom follow the same rule as above (100% / 85%). */
+@media (min-width: 1680px) and (min-height: 900px) {
+  html[data-scale="home"] { zoom: 0.85; --hz: 1.1765; }
+  html[data-scale="home"] .min-h-screen { min-height: calc(100vh / 0.85); }
+  html[data-scale="home"] .min-h-dvh { min-height: calc(100dvh / 0.85); }
+  html[data-scale="home"] [data-hero] { min-height: calc(100dvh / 0.85 - 10rem); }
+  html[data-scale="home"] body > header, html[data-scale="home"] body > [data-site-banner] { zoom: 1.1765; }
 }
 
 /* The header bar is white, the same as the job record card, so it stands a step apart from the off-white page.
@@ -175,8 +190,8 @@ body > header[class] { background-color: #FFFFFF; }
 [hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* Font stacks with size-matched stand-ins (defined in vendor/fonts.css), so text never jumps in size while the fonts load. */
-.font-\[\'DM_Sans\'\] { font-family: 'DM Sans', 'DM Sans Fallback', sans-serif; }
-.font-\[\'Manrope\'\] { font-family: 'Manrope', 'Manrope Fallback', sans-serif; }
+.font-\[\'DM_Sans\'\] { font-family: 'Plus Jakarta Sans', 'DM Sans Fallback', sans-serif; }
+.font-\[\'Manrope\'\] { font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; }
 
 /* Shared header menu: a second sage line grows under links on hover and stays under the current page. */
 header nav[aria-label="Main navigation"] > a { position: relative; white-space: nowrap; }
@@ -288,7 +303,7 @@ body > [data-site-banner] { view-transition-name: site-banner; }
   header a[aria-label="Hobwell home"],
   footer a,
   details > summary,
-  [data-example],
+  [data-example]:not(.rounded-full),
   ul.flex-col > li > a[href^="#"],
   #mobile-menu > a,
   #mobile-menu > button {
@@ -311,10 +326,10 @@ body > [data-site-banner] { view-transition-name: site-banner; }
    touches the pattern it names. (Attribute selectors outrank the single Tailwind classes they adjust.)
    =================================================================================================================== */
 
-/* Large headings: medium-weight Manrope with tight spacing, like "Get the job done well." Small label-style
+/* Large headings: medium-weight Plus Jakarta Sans with tight spacing, like "Get the job done well." Small label-style
    headings keep the body font. The colour is left alone, so white headings on green panels stay white. */
 main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"]) {
-  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
@@ -349,10 +364,10 @@ main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"
 .hb-next-link { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.75rem 0 0.5rem; color: #263E34; text-decoration: none; border-radius: 1rem; outline: none; }
 .hb-next-link:focus-visible { box-shadow: 0 0 0 2px #FAF9F6, 0 0 0 4px #929E73; }
 .hb-next-text { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-.hb-next-label { display: flex; align-items: center; gap: 0.625rem; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #4E5B4C; }
+.hb-next-label { display: flex; align-items: center; gap: 0.625rem; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #465245; }
 .hb-next-label > span { width: 6px; height: 6px; border-radius: 9999px; background: #929E73; }
-.hb-next-title { font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-weight: 500; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.18em; text-decoration-thickness: 2px; transition: text-decoration-color 200ms ease; }
-.hb-next-line { font-size: 15px; line-height: 1.6; color: #4E5B4C; max-width: 36rem; }
+.hb-next-title { font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; font-weight: 500; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.18em; text-decoration-thickness: 2px; transition: text-decoration-color 200ms ease; }
+.hb-next-line { font-size: 15px; line-height: 1.6; color: #465245; max-width: 36rem; }
 .hb-next-arrow { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 9999px; background: #244B3D; color: #FFFFFF; transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 200ms ease; }
 .hb-next-link:hover .hb-next-title, .hb-next-link:focus-visible .hb-next-title { text-decoration-color: #929E73; }
 .hb-next-link:hover .hb-next-arrow, .hb-next-link:focus-visible .hb-next-arrow { transform: translateX(6px); background: #1B3B30; }
@@ -369,8 +384,8 @@ main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"
 .hb-corner-fold::after { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, #FFFFFF 0%, #EEF1E8 40%, #DCE2D3 49.5%, transparent 50%); filter: drop-shadow(-4px 5px 6px rgba(35, 62, 50, 0.22)); }
 .hb-corner-fold > svg { position: absolute; top: 13%; right: 13%; transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .hb-corner-tip { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 1.1rem; padding: 0.55rem 0.95rem; border: 1px solid #EEF0E9; border-radius: 9999px; background: #FFFFFF; box-shadow: 0 16px 34px -22px rgba(35, 62, 50, 0.45); white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.hb-corner-kicker { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #4E5B4C; }
-.hb-corner-title { font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14px; font-weight: 500; color: #263E34; }
+.hb-corner-kicker { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #465245; }
+.hb-corner-title { font-family: 'Plus Jakarta Sans', 'Manrope Fallback', sans-serif; font-size: 14px; font-weight: 500; color: #263E34; }
 .hb-corner:hover .hb-corner-fold, .hb-corner:focus-visible .hb-corner-fold { width: 96px; height: 96px; }
 .hb-corner:hover .hb-corner-fold > svg, .hb-corner:focus-visible .hb-corner-fold > svg { transform: translateX(2px); }
 .hb-corner:hover .hb-corner-tip, .hb-corner:focus-visible .hb-corner-tip { opacity: 1; transform: none; }
@@ -379,7 +394,7 @@ main :is(h1, h2)[class~="font-normal"]:is([class*="text-xl"], [class*="text-2xl"
 @media (prefers-reduced-motion: reduce) { .hb-corner-fold, .hb-corner-fold > svg, .hb-corner-tip { transition: none; } }
 /* On pages shown at the homepage's scale the corner keeps its real size, like the header (--hz is that page's
    counter-zoom, set above for laptop and desktop screens). */
-html:is([data-page="home"], [data-scale="home"]) .hb-corner-holder { zoom: var(--hz); }
+html[data-scale="home"] .hb-corner-holder { zoom: var(--hz); }
 
 /* The back corner: the same fold mirrored at the top left. */
 .hb-corner-back { right: auto; left: 0; }
@@ -410,3 +425,36 @@ html[data-arrive] .hb-corner:not(.hb-corner-back) .hb-corner-fold { animation: h
   html[data-arrive] main :has(> h1) > *, html[data-arrive] .hb-spread figure, html[data-arrive] .hb-spread-card,
   html[data-arrive] .hb-corner .hb-corner-fold { animation: none; }
 }
+
+/* The top banner's message starts at the same left edge as the logo, not centred. */
+body > [data-site-banner] { justify-content: flex-start; text-align: left; padding-left: max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem)); padding-right: max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem)); }
+@media (min-width: 640px) { body > [data-site-banner] { padding-left: max(2rem, calc((100% - 80rem) / 2 + 2rem)); padding-right: max(2rem, calc((100% - 80rem) / 2 + 2rem)); } }
+@media (min-width: 1024px) { body > [data-site-banner] { padding-left: max(3rem, calc((100% - 80rem) / 2 + 3rem)); padding-right: max(3rem, calc((100% - 80rem) / 2 + 3rem)); } }
+body > [data-site-banner] > a { margin-left: auto; }
+
+/* The header logo carries the mark and "Checked before you pay". On laptops narrower than 1440px the menu tightens
+   and "Add your experience" shows as its round + button (label kept for screen readers), so the row still fits. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  header.z-30 > div { column-gap: 1rem; }
+  header.z-30 nav > a, header.z-30 nav > div > :is(a, button):first-child { padding-left: 0.4375rem; padding-right: 0.4375rem; }
+  header.z-30 a[aria-label="Hobwell home"] .font-mono { letter-spacing: 0.12em; }
+  header.z-30 [data-contribute] { width: 2rem; height: 2rem; padding: 0; gap: 0; }
+  header.z-30 [data-contribute] > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+}
+
+/* The homepage opens on the green check band; its folded "next page" corner competed with the search and the sample
+   check, so it's left off there. The next-page band at the foot of the page still leads on. Other pages keep theirs. */
+html[data-page="home"] .hb-corner { display: none; }
+
+/* A confident top bar and menu: deeper green, white medium-weight message, amber dot, and the link as a bright
+   amber button. Menu labels in the dark ink colour at medium weight instead of muted grey. */
+body > [data-site-banner] { background: #173F31; color: #FFFFFF; font-weight: 500; }
+body > [data-site-banner] > span:first-child { background: #D8C796; width: 7px; height: 7px; }
+body > [data-site-banner] > a { border: 0; padding: 4px 12px; border-radius: 999px; background: #C8A75A; color: #1B3B30; font-weight: 600; transition: background-color 150ms ease; }
+body > [data-site-banner] > a:hover { background: #B8964A; }
+body > [data-site-banner] > a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+header.z-30 nav > a:not([class*="rounded-full"]), header.z-30 nav > div > button:first-child { color: #263E34; font-weight: 500; }
+
+/* Champagne gold, after the Seiko Alpinist's markers: pale and cool so it reads as gold, not yellow, with a soft sheen. */
+.bg-\[\#C8A75A\], .aria-pressed\:bg-\[\#C8A75A\][aria-pressed="true"], body > [data-site-banner] > a { background-image: linear-gradient(180deg, #F6EED3 0%, #E3D3A2 45%, #CDB97E 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(90, 80, 40, 0.25); }
+.hover\:bg-\[\#B8964A\]:hover, body > [data-site-banner] > a:hover { background-image: linear-gradient(180deg, #EDE2BF 0%, #D6C48E 45%, #BFA96B 100%); }

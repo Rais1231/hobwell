@@ -26,8 +26,8 @@ window.HOBWELL_QUOTE_RULES = [
     title: 'Full payment up front', advice: 'Paying everything before the work is done is a big risk. Pay in stages as work is completed, and keep any deposit to what’s needed for materials.' },
   { id: 'deposit-large', kind: 'any', when: 'present', tone: 'warn', find: [/\b(?:[3-9]\d|100)\s*%\s*(?:deposit|up\s?front|in\s+advance|on\s+(?:booking|acceptance|order))/i, /\bdeposit\s+(?:of\s+)?(?:[3-9]\d|100)\s*%/i],
     title: 'A large deposit', advice: 'A deposit of 30% or more is a lot to risk before work starts. Ask to pay a smaller deposit, linked to materials, and the rest in stages as work is done. Pay deposits by credit card where you can.' },
-  { id: 'pay-cash', kind: 'any', when: 'present', tone: 'warn', find: [/\bcash\s+only\b/i, /\bcash\s+(?:price|discount)\b/i],
-    title: 'Cash only, or a cash discount', advice: 'Cash leaves you with little proof or protection. Pay by bank transfer or card, and by credit card for deposits where you can.' },
+  { id: 'pay-cash', kind: 'any', when: 'present', tone: 'warn', find: [/\bcash\s+only\b/i, /\bcash\s+(?:price|discount|preferred|please)\b/i, /\bprefer(?:s|red)?\s+(?:payment\s+(?:in|by)\s+)?cash\b/i],
+    title: 'Asks for cash', advice: 'Cash leaves you with little proof or protection. Pay by bank transfer or card, and by credit card for deposits where you can.' },
   { id: 'schedule-missing', kind: 'any', when: 'missing', tone: 'ask', find: [/\bstage\s+payment/i, /\bmilestone/i, /\binstal(?:l)?ments?\b/i, /\bon\s+completion\b/i, /\bbalance\b/i, /\binterim\b/i, /\bpayment\s+terms\b/i, /\bwithin\s+\d+\s+days\b/i, /\b\d{1,3}\s*%\s+(?:on|at|when|after)\b/i, /\bon\s+(?:launch|delivery|go[\s-]?live|sign[\s-]?off)\b/i],
     title: 'No payment schedule', advice: 'Agree in writing what you pay and when: for example a small deposit, a stage payment, and the balance on completion.' },
 

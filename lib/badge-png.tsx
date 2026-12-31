@@ -21,7 +21,7 @@ export function pngBadge(f: BadgeFacts) {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 * scale }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5 * scale, fontSize: 9 * scale, fontWeight: 700, letterSpacing: 1.1 * scale, color: '#2E6A56' }}>
-            <div style={{ width: 6 * scale, height: 6 * scale, borderRadius: 3 * scale, background: '#E9A23B' }} />
+            <div style={{ width: 6 * scale, height: 6 * scale, borderRadius: 3 * scale, background: '#C8A75A' }} />
             {BADGE_HEADING}
           </div>
           <div style={{ fontSize: nameSize(f.name) * scale, fontWeight: 800, color: '#1E4A3E' }}>{f.name.length > 32 ? `${f.name.slice(0, 31)}…` : f.name}</div>

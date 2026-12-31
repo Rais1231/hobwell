@@ -1,0 +1,87 @@
+# 5. Type
+
+- T-001 | Body text 15 to 25px on screens; GOV.UK uses 19px | BUT, GOV | S
+- T-002 | Body text never below 16px on phones; Apple's body size is 17pt | HIG, GOV | S
+- T-003 | Small supporting text no smaller than 14px, only for non-essential content | CARBON, MAT | S
+- T-004 | Body line spacing about 1.4 to 1.5; layouts must survive 1.5 | BUT, LATIN, WCAG | S
+- T-005 | Line spacing tightens as size grows: headings about 1.0 to 1.3 | RUI, LATIN | S
+- T-006 | Longer lines need more line spacing | RUI, BRING | R
+- T-007 | Line length 45 to 75 characters, 66 ideal | BRING, BUT | S
+- T-008 | Narrow columns: 30 to 50 characters is acceptable | BRING | S
+- T-009 | Sizes come from a modular scale (ratios about 1.2 to 1.333) | BRING, UTOPIA, LATIN | S
+- T-010 | Hand-pick the scale; no two sizes closer than about 1.15x | RUI | S
+- T-011 | About 5 to 8 text styles across the site | RUI, CARBON | S
+- T-012 | Two weights are usually enough: regular and bold | RUI | S
+- T-013 | No weights lighter than regular (400) for interface text | RUI | S
+- T-014 | One or two typefaces at most | RUI, LUPTON | S
+- T-015 | Pair typefaces by contrast, or use one family in several weights | LUPTON | R
+- T-016 | Use a professionally made typeface, not a generic system default, for the brand | BUT | R
+- T-017 | Prefer a large x-height and open letter shapes for screen reading | LATIN | R
+- T-018 | The font has every character needed: £, €, curly quotes, dashes | BUT | S
+- T-019 | Tabular figures for numbers in tables and prices that line up | BUT | S
+- T-020 | Lining figures in interface text | BUT, BRING | S
+- T-021 | Tighten large headings slightly (about -1% to -3% letter spacing) | RUI, LATIN | S
+- T-022 | Add 5 to 12% letter spacing to text in capitals | BUT | S
+- T-023 | Capitals only for labels shorter than one line | BUT | S
+- T-024 | Underline only links | BUT | S
+- T-025 | Bold and italic sparingly, never together | BUT | S
+- T-026 | Load real bold and italic weights; never let the browser fake them | BUT, LATIN | S
+- T-027 | Kerning always on | BUT | S
+- T-028 | Standard ligatures on for body text | BUT | S
+- T-029 | No hyphenation in headings | BUT, LATIN | S
+- T-030 | No justified text on the web | BUT, WCAG | S
+- T-031 | Left-align body text; centre only short headings | BUT, CARBON | S
+- T-032 | Space between paragraphs or first-line indents, never both | BUT | S
+- T-033 | More space above a heading than below it | BUT, RUI | S
+- T-034 | Balance multi-line headings so no line is a lonely word | LATIN, BUT | S
+- T-035 | No single word on the last line of a paragraph | LATIN | S
+- T-036 | Never break key compound words across lines ("sign-up") | BUT | S
+- T-037 | Headings are visibly larger or bolder than body text | NN | S
+- T-038 | Heading sizes descend with heading level | MAT | S
+- T-039 | Display sizes for the hero only, once per page | CARBON | S
+- T-040 | Type scales fluidly between screen sizes | UTOPIA, CARBON | S
+- T-041 | Sizes in rem so the reader's own font setting scales the page | EL, WCAG | S
+- T-042 | Never fix the root font size in pixels | EL | S
+- T-043 | Text resizes to 200% without loss | WCAG | S
+- T-044 | Text survives user spacing overrides | WCAG | S
+- T-045 | Text contrast 4.5:1; large text (24px, or 18.66px bold) 3:1 | WCAG | S
+- T-046 | Body text in a very dark grey or tinted black rather than pure black on white | RUI, LATIN | S
+- T-047 | No grey text on coloured backgrounds; tint toward the background instead | RUI | S
+- T-048 | De-emphasise with colour or size, not by stacking smaller, lighter and thinner | RUI | R
+- T-049 | Self-host web fonts and preload the main weight | VITALS | S
+- T-050 | Fonts use font-display swap or optional, so text is never invisible | VITALS | S
+- T-051 | Subset fonts to the characters actually used | VITALS | S
+- T-052 | Use variable fonts to cut the number of files | VITALS | S
+- T-053 | Match fallback font metrics to prevent layout shift when fonts load | VITALS | S
+- T-054 | No more than 2 or 3 font files on first load | VITALS | S
+- T-055 | Curly quotes and apostrophes that point the right way | BUT | S
+- T-056 | Real ellipses and proper dashes | BUT | S
+- T-057 | Keep numbers and their units on one line ("46 days") | BUT, GOV | S
+- T-058 | One space after a full stop | BUT | S
+- T-059 | Prices formatted the same way everywhere (£2,450) | GOV | S
+- T-060 | Phone numbers grouped for reading (01494 123 456) | GOV | S
+- T-061 | Dates written out (30 December 2026) | GOV | S
+- T-062 | Links underlined, with a readable thickness and offset that clears descenders | GOV, NN | S
+- T-063 | Links show a distinct visited state where it helps | GOV, NN | S
+- T-064 | Line heights in multiples of a shared base unit | GOV, CARBON | S
+- T-065 | No long headings in capitals | BUT | S
+- T-066 | Lead paragraphs about 1.2 times body size | GOV | S
+- T-067 | Numerals in headlines ("3 checked quotes") | GOV | S
+- T-068 | Avoid thin weights at small sizes on low-resolution screens | RUI | S
+- T-069 | Check type rendering on both Windows and Mac | LATIN | R
+- T-070 | Judge type at real size, on the real device, at reading distance | LATIN | R
+- T-071 | Monospace only for code or data that must align | BUT | S
+- T-072 | No decorative fonts for interface text | BUT | S
+- T-073 | The heading font may carry personality; the body font must above all be readable | LUPTON | R
+- T-074 | Use optical sizes when the typeface has them | LATIN | S
+- T-075 | A homepage rarely needs headings below H3 | GOV, MAT | S
+- T-076 | Pair each heading style with one body style | CARBON | R
+- T-077 | Break headline lines at natural phrases | LATIN, BUT | R
+- T-078 | Centred headlines no longer than 3 lines | BUT | S
+- T-079 | Small capitals labels 12 to 14px with extra letter spacing | MAT, BUT | S
+- T-080 | Tabular figures for counters and changing numbers | BUT | S
+- T-081 | Hanging punctuation for pull quotes where supported | BUT, BRING | R
+- T-082 | Heading line length roughly 20 to 35 characters for display sizes | LATIN, BRING | S
+- T-083 | The type scale keeps the same ratios at every screen size, only smaller | UTOPIA | S
+- T-084 | Text in buttons uses the body size or close to it, never tiny | MAT, GOV | S
+- T-085 | Form inputs use at least 16px text so phones don't zoom in | HIG | S
