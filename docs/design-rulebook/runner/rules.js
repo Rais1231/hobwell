@@ -56,9 +56,11 @@
   put('W-095', document.documentElement.lang === 'en-GB', document.documentElement.lang);
   const ctas = [...document.querySelectorAll('.btn')].map(b => b.innerText.trim().split(/\s+/).length); put('W-091', ctas.every(n => n >= 2 && n <= 5), 'Button labels ' + ctas.join(',') + ' words');
   put('L-034', document.querySelectorAll('.card .card').length === 0, document.querySelectorAll('.card .card').length + ' card(s) nested inside a card');
-  const box = document.querySelector('.search'); const sb = getComputedStyle(box), bb = getComputedStyle(box.querySelector('button'));
-  const expect = Math.max(0, parseFloat(sb.borderTopLeftRadius) - parseFloat(sb.paddingTop) - parseFloat(sb.borderTopWidth));
-  put('L-080', Math.abs(parseFloat(bb.borderTopLeftRadius) - expect) <= 2, 'Search box radius ' + sb.borderTopLeftRadius + ' with ' + sb.paddingTop + ' padding; inner button ' + bb.borderTopLeftRadius + ' (expected about ' + expect + 'px)');
+  const box = document.querySelector('.search');
+  // Pages without a search box (for example the quote checker) pass L-080 trivially.
+  const sb = box ? getComputedStyle(box) : null, bb = box ? getComputedStyle(box.querySelector('button')) : null;
+  const expect = box ? Math.max(0, parseFloat(sb.borderTopLeftRadius) - parseFloat(sb.paddingTop) - parseFloat(sb.borderTopWidth)) : 0;
+  if (!box) put('L-080', true, 'No search box on this page'); else put('L-080', Math.abs(parseFloat(bb.borderTopLeftRadius) - expect) <= 2, 'Search box radius ' + sb.borderTopLeftRadius + ' with ' + sb.paddingTop + ' padding; inner button ' + bb.borderTopLeftRadius + ' (expected about ' + expect + 'px)');
   const gaps = [...document.querySelectorAll('main section h2')].map(h => { const n = h.nextElementSibling || h.parentElement.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top - h.getBoundingClientRect().bottom) : null; }).filter(g => g !== null);
   put('L-075', new Set(gaps).size <= 2, 'Gap from section heading to what follows: ' + gaps.join(', ') + 'px');
   const lh = parseFloat(getComputedStyle(document.body).lineHeight); put('L-018', lh % 4 === 0, 'Body line height ' + lh + 'px');

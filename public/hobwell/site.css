@@ -244,3 +244,17 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .logo-mark { display: block; border-radius: 6px; }
 /* A list of things you get (not questions): a tick, in the neutral text colour (non-interactive, C-056). */
 .ticks--done li::before { content: '✓'; color: var(--text-muted); }
+
+/* Quote checker (lib/pages/quote-checker.ts). */
+.qc-actions { display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
+.qc-actions label.btn { cursor: pointer; }
+.qc-actions label.btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+#qc-progress { width: 100%; height: 8px; accent-color: var(--action); }
+/* Quote findings read top to bottom: the status word, the finding, then the advice (long advice needs the measure). */
+.qc-rows div { flex-direction: column; gap: 4px; }
+.qc-rows dt { color: var(--text); font-weight: var(--weight-strong); display: flex; flex-direction: column; gap: 2px; }
+.qc-rows dd { text-align: left; font-weight: var(--weight-regular); color: var(--text-muted); max-width: 31em; }
+.qc-word { font-size: var(--step-small); }
+.qc-word.is-clear { color: var(--ok-text); } .qc-word.is-ask { color: var(--ask-text); } .qc-word.is-serious { color: var(--serious-text); }
+/* Headings focused by script after an answer appears don't need the keyboard ring (GOV.UK pattern). */
+[tabindex="-1"]:focus { outline: none; }

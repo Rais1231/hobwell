@@ -14,7 +14,7 @@
   out.push('lonely last lines: ' + (widows.join('; ') || 'none'));
   const sizes = {}; texts.forEach(e => { const k = Math.round(parseFloat(getComputedStyle(e).fontSize)) + '/' + getComputedStyle(e).fontWeight; sizes[k] = 1; }); out.push('font size/weight combos: ' + Object.keys(sizes).sort().join(' '));
   out.push('button heights: ' + [...new Set([...document.querySelectorAll('.btn, .search button')].filter(vis).map(b => Math.round(b.getBoundingClientRect().height / z)))].join(','));
-  const taps = [...document.querySelectorAll('a, button, input, textarea')].filter(vis).filter(e => e.getBoundingClientRect().height / z < 44 && !e.closest('p') && !e.closest('.step-note')).map(e => (e.textContent.trim() || e.name || '').slice(0, 16));
+  const taps = [...document.querySelectorAll('a, button, input, textarea')].filter(vis).filter(e => e.getBoundingClientRect().height / z < 44 && !e.closest('p') && !e.closest('.step-note') && !e.classList.contains('sr-only') && !(e.closest('li') && e.closest('li').textContent.trim().length > e.textContent.trim().length + 3)) /* inline links in sentences: WCAG 2.5.8 inline exception */.map(e => (e.textContent.trim() || e.name || '').slice(0, 16));
   out.push('tap targets under 44px: ' + (taps.length ? taps.length + ' e.g. ' + taps.slice(0, 4).join('; ') : 'none'));
   const off = new Set(); document.querySelectorAll('main *, footer *').forEach(e => { const cs = getComputedStyle(e); ['paddingTop', 'paddingBottom', 'paddingLeft', 'marginTop', 'marginBottom', 'rowGap', 'columnGap'].forEach(p => { const v = parseFloat(cs[p]); if (v && v % 4) off.add(p + ' ' + v + ' on ' + (e.className || e.tagName).toString().slice(0, 18)); }); });
   out.push('spacing off the 4/8 scale: ' + ([...off].slice(0, 6).join('; ') || 'none'));
