@@ -331,3 +331,29 @@ article p { max-width: 30em; }
 .warn-list li { padding: var(--s-2); border-radius: 12px; background: var(--ask-bg); color: var(--ask-text); }
 .choice { padding-block: var(--s-1); line-height: 1.4; }
 .choice input { flex-shrink: 0; }
+
+/* Company check page: parts carried over from the old page (lib/pages/check-result.ts). */
+.card--warn { background: var(--ask-bg); color: var(--ask-text); border-color: transparent; }
+.card--warn .h2 { color: var(--neutral-12); }
+.facts { display: grid; gap: var(--s-2); margin: 0; }
+@media (min-width: 640px) { .facts { grid-template-columns: 1fr 1fr; } }
+.facts dt { font-size: var(--step-small); color: var(--text-muted); }
+.facts dd { margin: 0; }
+.details { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding-block: var(--s-2); }
+.details summary { cursor: pointer; color: var(--blue-11); font-weight: var(--weight-strong); min-height: 44px; display: flex; align-items: center; }
+.details[open] summary { margin-bottom: var(--s-2); }
+.signal-list { list-style: none; margin: 0 0 var(--s-2); padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.signal-list li { display: flex; flex-direction: column; gap: 4px; }
+.pre-line { white-space: pre-line; }
+.check-row { display: flex; gap: var(--s-1); align-items: center; min-height: 44px; }
+.check-row input { width: 20px; height: 20px; }
+/* "About this company" and work records are built on the server for the old page; shown here in the new type. */
+.legacy-context { display: flex; flex-direction: column; gap: var(--s-3); }
+.legacy-context section, .legacy-context > div { border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: var(--s-1); }
+.legacy-context h2 { font-size: var(--step-h2); font-weight: var(--weight-strong); line-height: 1.2; margin: 0; }
+.legacy-context h3 { font-size: var(--step-h3); font-weight: var(--weight-strong); margin: var(--s-2) 0 0; }
+.legacy-context p, .legacy-context li { font-size: var(--step-body); line-height: 1.5; color: var(--text); max-width: 65ch; }
+.legacy-context ul { padding-left: 1.2em; margin: 0; display: flex; flex-direction: column; gap: var(--s-1); }
+.legacy-context a { color: var(--blue-11); text-decoration: underline; text-underline-offset: 3px; }
+.legacy-context svg, .legacy-context i[data-lucide] { display: none; }
+@media print { .result-actions, .watch-form, #ask-section, [data-share-picture], .search { display: none !important; } }

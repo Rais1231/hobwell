@@ -12,7 +12,7 @@ import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } fro
 import { buildReport, type Report } from '@/lib/check/report'
 import { workRecordsHtml } from '@/lib/pages/work-records'
 import { pageLimited } from '@/lib/verified-crawler'
-import { checkResultPage } from '@/lib/pages/check-result'
+import { checkResultLoadingHead, checkResultPage, checkResultParts, type CheckResultSeo } from '@/lib/pages/check-result'
 import { notFoundPage, unavailablePage } from '@/lib/pages/error-pages'
 import { workRecords } from '@/lib/signoffs'
 
@@ -158,6 +158,76 @@ function render(html: string, origin: string, r: PublicReport) {
   return out.replace(/<body[^>]*>/, body => `${body}\n    <script id="report-data" type="application/json">${safeJson(r)}</script>`)
 }
 
+/** The same title, description, robots rule, breadcrumbs and structured data as render() above, for the new design. */
+function seoFor(origin: string, r: PublicReport): CheckResultSeo {
+  const name = niceName(r.name)
+  const url = `${origin}/check/${r.number}`
+  const place = placeForDistrict(r.outward)
+  const trade = tradesForSic(r.sic)[0]
+  const local = place && trade ? { name: `${trade.plural} in ${place.name}`, path: `/${trade.slug}/${place.slug}` } : place?.kind === 'town' ? { name: place.name, path: `/${place.slug}` } : null
+  const crumbs = [
+    { name: 'Home', item: `${origin}/` },
+    { name: 'Check a business', item: `${origin}/check` },
+    ...(local ? [{ name: local.name, item: `${origin}${local.path}` }] : []),
+    { name, item: url },
+  ]
+  const town = r.sheet.office?.split(',')[0]?.trim()
+  const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name,
+    legalName: r.name,
+    identifier: { '@type': 'PropertyValue', propertyID: 'Companies House company number', value: r.number },
+    ...(r.sheet.incorporated ? { foundingDate: r.sheet.incorporated } : {}),
+    ...(town || r.outward ? { address: { '@type': 'PostalAddress', ...(town ? { addressLocality: town } : {}), ...(r.outward ? { postalCode: r.outward } : {}), addressCountry: 'GB' } } : {}),
+    ...(r.officialUrl ? { sameAs: [r.officialUrl] } : {}),
+    url,
+  }
+  const faq = isIndexed(r) ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: companyFaq(r, (r as { petition?: { published: string; url: string } }).petition ?? null).map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) } : null
+  return {
+    title: pageTitle(r),
+    description: describe(r),
+    robots: isIndexed(r) ? 'index, follow' : 'noindex, follow',
+    ogTitle: `${name}: ${r.label}`,
+    image: `${origin}/check/${r.number}/og`,
+    crumbs: [{ label: 'Home', href: '/' }, { label: 'Check a builder', href: '/check' }, ...(local ? [{ label: local.name, href: local.path }] : []), { label: name }],
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })) }, organization, ...(faq ? [faq] : [])],
+  }
+}
+
+/** New design, streamed: the outline at once, then the check (and its title) when Companies House answers. */
+function streamNewPage(origin: string, number: string, reportPromise: ReturnType<typeof buildReport>) {
+  const { start, end } = checkResultLoadingHead(number)
+  const encoder = new TextEncoder()
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      controller.enqueue(encoder.encode(start))
+      let tail: string
+      try {
+        const result = await reportPromise
+        if (!result.ok) {
+          const msg = result.reason === 'not-found' ? `No company ${number} on the register. Check the number on their invoice or website, or search by name. Sole traders aren’t on Companies House at all.` : 'We couldn’t reach Companies House just now. Please try again in a minute.'
+          tail = `<section class="section"><div class="container grid"><div class="span-8 stack gap-2"><p>${escapeHtml(msg)}</p><p><a class="link" href="/check">Check a builder by name</a></p></div></div></section><script>document.querySelector('[data-result-loading] [role=status]').textContent=${safeJson(result.reason === 'not-found' ? 'Not found' : 'Not available right now')}</script>`
+        } else {
+          const r = await fullReport(number, result.report)
+          const { body: html, scripts } = checkResultParts(r)
+          const seo = seoFor(origin, r)
+          tail = `<template id="result-ready">${html}</template><script>(()=>{const t=document.getElementById('result-ready'),l=document.querySelector('[data-result-loading]');l.replaceWith(t.content);t.remove();document.title=${safeJson(seo.title)};})()</script>${scripts}`
+        }
+      } catch {
+        tail = '<p class="container">We couldn’t reach Companies House just now. Please try again in a minute.</p>'
+      }
+      controller.enqueue(encoder.encode(tail + end))
+      controller.close()
+    },
+  })
+  return new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Accel-Buffering': 'no' } })
+}
+
+// The redesigned page replaces the old one at the swap (docs/homepage-redesign/LAUNCH.md): true on the launch branch.
+// Until then, ?design=new shows it.
+const NEW_DESIGN = true
+
 const noIndex = (html: string) => setMeta(html, 'name', 'robots', 'noindex')
 
 // Search engines and link-preview bots, which need the finished page in one go.
@@ -216,14 +286,23 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
 
   const reportPromise = buildReport(number)
 
-  // Draft of the redesigned page (lib/pages/check-result.ts), not indexed, until it replaces this one at launch.
-  if (new URL(req.url).searchParams.get('design') === 'new') {
-    const draft = await reportPromise
-    if (!draft.ok) {
-      const page = draft.reason === 'not-found' ? notFoundPage(number) : unavailablePage(number)
-      return new Response(page, { status: draft.reason === 'not-found' ? 404 : 503, headers: { ...headers, 'Cache-Control': 'no-store' } })
+  // The redesigned page (lib/pages/check-result.ts): same data, same search settings, same streaming as the old one.
+  if (NEW_DESIGN || new URL(req.url).searchParams.get('design') === 'new') {
+    const origin = siteOrigin(req)
+    if (!CRAWLER.test(req.headers.get('user-agent') ?? '')) {
+      const quick = await Promise.race([reportPromise, new Promise<null>(resolve => setTimeout(() => resolve(null), FAST_MS))])
+      if (quick === null) return streamNewPage(origin, number, reportPromise)
     }
-    return new Response(checkResultPage(await fullReport(number, draft.report)), { status: 200, headers: { ...headers, 'Cache-Control': 'private, no-store' } })
+    const result = await reportPromise
+    if (!result.ok) {
+      const page = result.reason === 'not-found' ? notFoundPage(number) : unavailablePage(number)
+      return new Response(page, { status: result.reason === 'not-found' ? 404 : 503, headers: { ...headers, 'Cache-Control': result.reason === 'not-found' ? 'public, max-age=300' : 'no-store' } })
+    }
+    const report = await fullReport(number, result.report)
+    return new Response(checkResultPage(report, seoFor(origin, report)), {
+      status: 200,
+      headers: { ...headers, 'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400', ...(isIndexed(report) ? {} : { 'X-Robots-Tag': 'noindex, follow' }) },
+    })
   }
 
   // People get the page straight away if Companies House is slow; the report follows in the same response.
