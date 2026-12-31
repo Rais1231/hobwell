@@ -322,3 +322,12 @@ article p { max-width: 30em; }
 .tool-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .tool-list li { display: flex; flex-direction: column; gap: 4px; padding-block: var(--s-2); border-top: 1px solid var(--border-subtle); }
 .tool-list li:last-child { border-bottom: 1px solid var(--border-subtle); }
+
+/* Doorstep page (lib/pages/doorstep-page.ts). Red is kept for danger only: "call 999". */
+.notice.is-serious { background: var(--serious-bg); color: var(--serious-text); }
+.input-short { max-width: 10ch; }
+.field input.input-short { width: 10ch; }
+.warn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
+.warn-list li { padding: var(--s-2); border-radius: 12px; background: var(--ask-bg); color: var(--ask-text); }
+.choice { padding-block: var(--s-1); line-height: 1.4; }
+.choice input { flex-shrink: 0; }
