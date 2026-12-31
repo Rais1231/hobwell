@@ -15,8 +15,9 @@
   put('T-013', weights.every(w => +w >= 400), 'Lightest ' + Math.min(...weights.map(Number)));
   const body = parseFloat(getComputedStyle(document.body).fontSize); put('T-001', body >= 15 && body <= 25, 'Body ' + body + 'px');
   put('T-003', Math.min(...sizes) >= 14, 'Smallest ' + Math.min(...sizes) + 'px');
-  const h = ['h1', 'h2', 'h3'].map(s => document.querySelector('main ' + s)).map(e => [parseFloat(getComputedStyle(e).fontSize), parseFloat(getComputedStyle(e).lineHeight), getComputedStyle(e).letterSpacing]);
-  put('T-038', h[0][0] > h[1][0] && h[1][0] > h[2][0], 'H1 ' + h[0][0] + ', H2 ' + h[1][0] + ', H3 ' + h[2][0]);
+  // Pages may not use every level (a short page may have no h3): compare the levels that exist, in order.
+  const h = ['h1', 'h2', 'h3'].map(s => document.querySelector('main ' + s)).filter(Boolean).map(e => [parseFloat(getComputedStyle(e).fontSize), parseFloat(getComputedStyle(e).lineHeight), getComputedStyle(e).letterSpacing]);
+  put('T-038', h.every((x, i) => i === 0 || h[i - 1][0] > x[0]), 'Heading sizes ' + h.map(x => x[0]).join(' > '));
   put('T-005', h.every(x => x[1] / x[0] <= 1.3), 'Heading line heights ' + h.map(x => (x[1] / x[0]).toFixed(2)).join(', '));
   put('T-021', h.every(x => parseFloat(x[2]) < 0), 'Heading letter spacing ' + h.map(x => x[2]).join(', '));
   // Result rows may only exist after a check runs, so read the style rule rather than a rendered element.

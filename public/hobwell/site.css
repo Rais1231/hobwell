@@ -258,3 +258,11 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .qc-word.is-clear { color: var(--ok-text); } .qc-word.is-ask { color: var(--ask-text); } .qc-word.is-serious { color: var(--serious-text); }
 /* Headings focused by script after an answer appears don't need the keyboard ring (GOV.UK pattern). */
 [tabindex="-1"]:focus { outline: none; }
+
+/* Contact and help (lib/pages/company-pages.ts). */
+.contact-rows dd { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.urgent li { padding-block: var(--s-1); border-top: 1px solid var(--border-subtle); }
+.qa-item { border-top: 1px solid var(--border-subtle); }
+.qa-item summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: var(--weight-strong); }
+.qa-item summary:hover { color: var(--link); }
+.qa-item p { padding-bottom: var(--s-2); }

@@ -35,7 +35,8 @@
   const links = [...document.querySelectorAll('a')].filter(vis).map(a => ({ t: a.innerText.trim().replace(/\s+/g, ' '), h: a.getAttribute('href') }));
   put('W-018', !links.some(l => /^(click here|here|more|read more|learn more)$/i.test(l.t)), 'No vague link text');
   const weak = links.filter(l => /^(or|see|and|the|a)\b/i.test(l.t)); put('W-019', weak.length === 0, weak.length ? 'Starts with a weak word: ' + weak.map(l => '"' + l.t + '"').join(', ') : 'All start with keywords');
-  const byText = {}; links.forEach(l => { (byText[l.t] = byText[l.t] || new Set()).add(l.h); });
+  // Links hidden in closed sections have no visible text; they're not compared.
+  const byText = {}; links.filter(l => l.t).forEach(l => { (byText[l.t] = byText[l.t] || new Set()).add(l.h); });
   const clash = Object.entries(byText).filter(([, s]) => s.size > 1); put('W-020', clash.length === 0, clash.length ? clash.map(([k]) => k).join(', ') : 'Same text, same destination');
   const heads = [...document.querySelectorAll('main h1, main h2, main h3, .btn')].map(e => e.innerText.trim());
   const titleCase = heads.filter(h => h.split(' ').filter(w => w.length > 3).length > 1 && h.split(' ').filter(w => w.length > 3).every(w => /^[A-Z]/.test(w)));
