@@ -183,7 +183,7 @@ export async function tradesPage() {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="fee-title">
+    <section id="fees" class="section" aria-labelledby="fee-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
           <h2 id="fee-title" class="h2">What it costs</h2>

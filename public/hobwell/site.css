@@ -280,10 +280,13 @@ fieldset.stack { border: 0; padding: 0; margin: 0; min-width: 0; }
 .company-list li { display: flex; flex-direction: column; padding: var(--s-1) 0; border-top: 1px solid var(--border-subtle); }
 .company-list a { display: inline-flex; align-items: center; min-height: 44px; }
 .inline-links { flex-direction: row; flex-wrap: wrap; gap: 0 var(--s-3); }
+/* A note under a link in a list (town and trade pages: prices, counts). */
+.link-list li:has(> .row-note) { display: flex; flex-direction: column; padding-bottom: var(--s-1); }
 /* A real, limited offer on the dark band (only shown while places are left: R-029). */
 .offer { padding: var(--s-2); border-radius: 12px; background: var(--surface-dark-raised); color: var(--text-on-dark); }
 /* A real sequence of steps, numbered (only for actual sequences). */
-.steps-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--s-1); }
+.steps-list { margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: var(--s-1); }
+.data-table th .link { display: inline-flex; align-items: center; min-height: 44px; }
 .steps-list li { padding-left: 4px; }
 /* What a flagged result means, under its row (full width). */
 .result-rows div { flex-wrap: wrap; }
