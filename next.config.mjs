@@ -43,7 +43,6 @@ const previousSiteRedirects = [
   { source: '/prices', destination: '/business#fees', permanent: true },
   { source: '/terms', destination: '/privacy', permanent: true },
   { source: '/cookies', destination: '/privacy', permanent: true },
-  { source: '/accessibility', destination: '/help', permanent: true },
   { source: '/corrections', destination: '/contact', permanent: true },
 ]
 
@@ -53,6 +52,7 @@ const pages = [
   { source: '/brief', destination: '/hobwell/brief.html' },
   { source: '/help', destination: '/hobwell/help.html' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
+  { source: '/accessibility', destination: '/hobwell/accessibility.html' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
   { source: '/about', destination: '/hobwell/about.html' },
   { source: '/rules', destination: '/hobwell/rules.html' },

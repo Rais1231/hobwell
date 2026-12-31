@@ -131,6 +131,20 @@
     @media (min-width: 768px) { .checks { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1024px) { .checks { grid-template-columns: repeat(4, 1fr); } }
     .quote { margin: 0; }
+    .journey { font-weight: 700; }
+    .watch { padding-top: var(--s-2); border-top: 1px solid var(--line); }
+    .watch label { font-weight: 700; }
+    .dark .answer-card .hint { color: var(--muted); }
+    .watch-row { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+    .watch-row input { flex: 1 1 220px; min-width: 0; min-height: 48px; font: inherit; font-size: 18px; padding: 0 var(--s-2); border: 2px solid var(--edge); border-radius: 12px; color: var(--ink); background: #FFFFFF; }
+    .answer-card .btn-secondary { color: var(--ink); border-color: var(--ink); }
+    .watch-status:empty { display: none; }
+    .none { margin-top: var(--s-1); }
+    /* Phones: once both searches are off screen, a bar at the bottom brings the search back (thumb reach, Hoober). */
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom)); background: #FFFFFF; box-shadow: 0 -8px 24px rgba(0,0,0,0.12); }
+    .dock .btn { width: 100%; }
+    @media (min-width: 768px) { .dock { display: none !important; } }
+    @media (max-width: 767px) { html { scroll-padding-bottom: 96px; } }
     .end { justify-self: end; }
     @media (max-width: 1023px) { .end { justify-self: start; } }
 
@@ -270,7 +284,7 @@
         <dl class="span-8 qa">
           <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd>Yes. Checks are free for homeowners, with no account.</dd></div>
           <div class="stack gap-1"><dt class="h3">Will the builder know it was me?</dt><dd>No. Checks are anonymous, and we never tell a builder who looked.</dd></div>
-          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd>Builders pay one fixed fee, only when a customer chooses them. Never per lead.</dd></div>
+          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd>Builders pay one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.</dd></div>
           <div class="stack gap-1"><dt class="h3">Do you hold my money?</dt><dd>Never. You pay the builder directly.</dd></div>
         </dl>
       </div>
@@ -280,7 +294,8 @@
       <div class="container grid" style="align-items:center">
         <div class="span-8 stack gap-2">
           <h2 id="none-title" class="h2">No builder? Get up to 3 checked quotes.</h2>
-          <p class="lead">Describe the job once. Checked local builders quote, and your number stays hidden until you choose.</p>
+          <p class="lead">Describe the job once. Checked local builders quote, nobody can pay to be first, and your number stays hidden until you choose.</p>
+          <p class="small">Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
         </div>
         <a class="span-4 end btn btn-secondary" href="/brief">Get checked quotes</a>
       </div>
@@ -311,11 +326,12 @@
       <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/cost">Job prices</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/business#fees">Fees</a></li></ul></nav>
-      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
       <p class="legal">Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
     </div>
   </footer>
 
+  <div class="dock" hidden><button type="button" class="btn btn-main">Check a builder</button></div>
   <div class="grid-overlay" aria-hidden="true"><div class="container grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
   <div class="step-note">Step 2 of 6 · Wireframe <button type="button" onclick="document.documentElement.classList.toggle('show-grid')">Grid on/off</button></div>
 
@@ -394,13 +410,53 @@
           rows.append(row);
         });
         card.append(rows);
+        const company = titleCase(r.name || item.name);
+        // Keep the journey going: the same "check 3 of 4" step the check page shows (goal-gradient).
+        const next = el('p', 'journey');
+        const nextLink = el('a', 'link', 'read the quote');
+        nextLink.href = '/tools/quote-analyser';
+        next.append('Check 3 of 4 done. Next: ', nextLink, '.');
+        card.append(next);
+        // Paid a deposit? The same company alerts the check page offers; a confirmation email comes first.
+        const watch = el('form', 'watch stack gap-1');
+        watch.noValidate = true;
+        const wid = input.id + '-watch-email';
+        const wLabel = el('label', null, 'Paid a deposit, or about to? Watch ' + company + '.');
+        wLabel.htmlFor = wid;
+        const wHint = el('p', 'hint', 'We’ll email you if its record changes, including any court petition to close it.');
+        wHint.id = wid + '-hint';
+        const wRow = el('div', 'watch-row');
+        const wInput = el('input');
+        Object.assign(wInput, { id: wid, type: 'email', name: 'email', autocomplete: 'email', spellcheck: false, required: true });
+        wInput.setAttribute('aria-describedby', wHint.id);
+        const wBtn = el('button', 'btn btn-secondary', 'Watch this company');
+        wBtn.type = 'submit';
+        const wStatus = el('p', 'watch-status');
+        wStatus.setAttribute('role', 'status');
+        wRow.append(wInput, wBtn);
+        watch.append(wLabel, wHint, wRow, wStatus);
+        watch.addEventListener('submit', async e => {
+          e.preventDefault();
+          const email = wInput.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { wStatus.textContent = 'Error: enter an email address, like name@example.com.'; wInput.focus(); return; }
+          wBtn.disabled = true;
+          wStatus.textContent = 'Sending…';
+          try {
+            const res = await fetch('/api/company-alerts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number: r.number, email }) });
+            wStatus.textContent = res.ok ? 'Check your email to confirm. We won’t send anything else until you do.' : res.status === 429 ? 'Too many tries from here. Please try again later.' : 'That didn’t work. Try again, or use the full check page.';
+          } catch { wStatus.textContent = 'That didn’t work. Try again, or use the full check page.'; }
+          wBtn.disabled = false;
+        });
+        card.append(watch);
         const actions = el('div', 'answer-actions');
-        const link = el('a', 'link link-block', 'Full check of ' + titleCase(r.name || item.name));
+        const link = el('a', 'link link-block', 'Full check of ' + company);
         link.href = full;
+        const how = el('a', 'link link-block', 'How Hobwell reads the record');
+        how.href = '/rules#checks-title';
         const again = el('button', 'plain link link-block', 'Check another builder');
         again.type = 'button';
         again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; input.focus(); });
-        actions.append(link, again);
+        actions.append(link, how, again);
         card.append(actions);
         box.replaceChildren(card);
         title.focus();
@@ -409,30 +465,67 @@
       }
     }
 
+    // Phones: show the bottom "Check a builder" bar only while neither search nor the footer is on screen.
+    const dock = document.querySelector('.dock');
+    const watched = [...document.querySelectorAll('[data-search-form], footer')];
+    const onScreen = new Set();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target));
+      dock.hidden = onScreen.size > 0;
+    });
+    watched.forEach(w => io.observe(w));
+    dock.querySelector('button').addEventListener('click', () => {
+      const top = document.getElementById('q-top');
+      top.scrollIntoView({ block: 'center' });
+      top.focus({ preventScroll: true });
+    });
+
     document.querySelectorAll('[data-suggest]').forEach(input => {
       const list = document.getElementById(input.getAttribute('aria-controls'));
       const status = document.querySelector('[data-suggest-status="' + input.id + '"]');
       let items = [], active = -1, timer, controller;
       const limit = () => (matchMedia('(max-width: 639px)').matches ? 5 : 8);
-      const go = item => { const picked = item; items = []; active = -1; render(); input.value = titleCase(picked.name); showAnswer(input, picked); };
+      // Help when there's no company match (sole traders aren't on the register): say what to try instead.
+      const none = el('p', 'hint none');
+      none.hidden = true;
+      none.setAttribute('role', 'status');
+      input.closest('.search').after(none);
+      const showNone = q => {
+        const a = el('a', 'link', 'check their phone number, website or VAT number');
+        a.href = '/check';
+        none.replaceChildren('No company called “' + q + '” on the register. Sole traders aren’t listed there, so ', a, ' instead.');
+        none.hidden = false;
+      };
+      const go = item => {
+        const picked = item; items = []; active = -1; render();
+        if (picked.kind === 'phone') { location.href = '/check?q=' + encodeURIComponent(picked.query); return; }
+        if (picked.kind === 'sole') { location.href = '/check'; return; }
+        input.value = picked.kind === 'number' ? picked.number : titleCase(picked.name);
+        showAnswer(input, picked);
+      };
       const render = () => {
         list.replaceChildren(...items.map((item, i) => {
           const li = document.createElement('li');
           li.id = list.id + '-' + i;
           li.setAttribute('role', 'option');
           li.setAttribute('aria-selected', String(i === active));
-          // Baymard: highlight the predicted part, not what was typed.
           const name = document.createElement('span');
           name.className = 'opt-name';
-          const typed = input.value.trim();
-          const at = item.name.toLowerCase().indexOf(typed.toLowerCase());
-          const bold = document.createElement('strong');
-          if (at === 0 && typed) { name.append(item.name.slice(0, typed.length)); bold.textContent = item.name.slice(typed.length); }
-          else bold.textContent = item.name;
-          name.append(bold);
           const meta = document.createElement('span');
           meta.className = 'opt-meta';
-          meta.textContent = [item.status, item.since && 'since ' + item.since, item.place].filter(Boolean).join(' · ');
+          if (item.kind) {
+            name.append(el('strong', null, item.title));
+            meta.textContent = item.meta;
+          } else {
+            // Baymard: highlight the predicted part, not what was typed.
+            const typed = input.value.trim();
+            const at = item.name.toLowerCase().indexOf(typed.toLowerCase());
+            const bold = document.createElement('strong');
+            if (at === 0 && typed) { name.append(item.name.slice(0, typed.length)); bold.textContent = item.name.slice(typed.length); }
+            else bold.textContent = item.name;
+            name.append(bold);
+            meta.textContent = [item.status, item.since && 'since ' + item.since, item.place].filter(Boolean).join(' · ');
+          }
           li.append(name, meta);
           // Keep focus in the box on press; choose on release so a slip can be cancelled (WCAG 2.5.2).
           li.addEventListener('mousedown', e => e.preventDefault());
@@ -446,9 +539,22 @@
         else input.removeAttribute('aria-activedescendant');
       };
       const close = () => { items = []; active = -1; render(); };
+      // Same phone test as the check page; company numbers are 8 characters (digits, or 2 letters and 6 digits).
+      const looksLikePhone = q => /^(?:\+44|0044|0)[\d\s()-]{9,16}$/.test(q) && q.replace(/\D/g, '').length >= 10;
+      const companyNumber = q => { const s = q.toUpperCase().replace(/\s+/g, ''); return /^\d{6,8}$/.test(s) ? s.padStart(8, '0') : /^[A-Z]{2}\d{6}$/.test(s) ? s : null; };
       input.addEventListener('input', () => {
         clearTimeout(timer);
+        none.hidden = true;
         const q = input.value.trim();
+        if (looksLikePhone(q)) {
+          items = [{ kind: 'phone', query: q, title: 'Check phone number ' + q, meta: 'Who the number belongs to, and what kind of number it is' }];
+          active = -1; render(); return;
+        }
+        const number = companyNumber(q);
+        if (number) {
+          items = [{ kind: 'number', number, name: number, title: 'Check company number ' + number, meta: 'Shows the company’s record here' }];
+          active = -1; render(); return;
+        }
         if (q.length < 2 || /^[\d\s+()-]+$/.test(q)) { close(); return; }
         timer = setTimeout(async () => {
           controller?.abort();
@@ -456,10 +562,13 @@
           try {
             const res = await fetch('/api/check/suggest?q=' + encodeURIComponent(q), { signal: controller.signal });
             const data = await res.json();
-            items = (data.items || []).slice(0, limit());
+            items = (data.items || []).slice(0, limit() - 1);
+            // Register search is fuzzy, so a sole trader's name usually matches some company: always offer the way out.
+            if (items.length) items.push({ kind: 'sole', title: 'Not here? Sole traders aren’t on the register', meta: 'Check their phone number, website or VAT number instead' });
             active = -1;
             render();
-            if (status) status.textContent = items.length ? items.length + ' matching companies. Use the up and down arrows to choose.' : '';
+            if (status) status.textContent = items.length ? (items.length - 1) + ' matching companies, and a sole trader option. Use the up and down arrows to choose.' : '';
+            if (!items.length && res.ok && q.length >= 3) showNone(q);
           } catch {}
         }, 200);
       });
