@@ -6,9 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Hobwell: check a UK builder before you pay (draft)</title>
   <meta name="description" content="Check a builder against Companies House, HMRC and Ofcom records before you pay. Free, no sign-up, and the builder never knows it was you.">
-  <link rel="preload" href="/hobwell/vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/vendor/fonts.css?v=1171810d">
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step3-3">
+  <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step3-4">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
   <style>
     /* Steps 2 and 3: real words in greys (colour is step 4), set in the brand type from home-new.css. Checked against
@@ -28,8 +27,8 @@
     .small { font-size: var(--step-small); line-height: 1.45; color: var(--muted); }
     .label { font-size: var(--step-small); font-weight: var(--weight-strong); }
     .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
-    /* Measure: about 72 characters. Not 65ch: 1ch is Jakarta's wide zero, so 65ch let lines run to about 95 characters. */
-    main p, main dd, main li { max-width: 34em; text-wrap: pretty; }
+    /* Measure: about 70 characters, measured in Atkinson (34em gave 76). Not ch: 1ch is the wide zero, so it overcounts. */
+    main p, main dd, main li { max-width: 31em; text-wrap: pretty; }
     .h3 { text-wrap: balance; }
     main p.lead { text-wrap: balance; }
     .nowrap { white-space: nowrap; }
@@ -156,7 +155,7 @@
     .foot h2 { font-size: var(--step-small); font-weight: var(--weight-strong); margin-bottom: var(--s-1); }
     .foot ul { list-style: none; padding: 0; display: flex; flex-direction: column; font-size: var(--step-small); }
     .foot a { text-decoration: none; color: var(--muted); }
-    .foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--s-3); font-size: var(--step-small); line-height: 1.5; color: var(--muted); max-width: 36em; }
+    .foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--s-3); font-size: var(--step-small); line-height: 1.5; color: var(--muted); max-width: 33em; }
     .foot .legal a { display: inline; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 1023px) { .foot nav { grid-column: span 6; } .foot .grid { row-gap: var(--s-4); } }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
