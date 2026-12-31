@@ -15,7 +15,7 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 - [ ] Founder quote wording approved by Rais
 - [x] Decide: page turns and menu panels on other pages (old design) stay or go. Rais: they go; each page loses them when it is rebuilt
 - [x] Page list agreed and the merges in SITE-MAP.md added as 301 redirects (158 to 83 now)
-- [ ] At the swap: add swapRedirects (old guides) in next.config.mjs
+- [x] At the swap: add swapRedirects (old guides) in next.config.mjs (on #268)
 - [x] site-nav.js changed to load site-core.js, so consent and the Meta Pixel live in one place (31 Dec 2026)
 
 ## The swap
@@ -54,7 +54,7 @@ Vercel redeploys `main` in about a minute. Nothing in the database changes with 
 - [ ] Watch form: test with a team address only (never a real customer's)
 - [ ] Quote form opens the quote checker with the text filled in
 - [ ] All links answer 200 (the link check in the runner)
-- [ ] Vercel Analytics shows page views and the `Check started` event
+- [ ] Vercel Analytics shows page views for `/` (custom events like `Check started` need Pro; on Hobby, count checks in the database)
 - [ ] Cookie banner appears on a fresh visit; Reject works; nothing loads from Meta before Accept
 - [ ] Share the URL in WhatsApp: the new preview image shows
 - [ ] Search Console: request indexing of `/`, then check it after a week (X-069)
