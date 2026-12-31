@@ -7,6 +7,7 @@
   <title>Hobwell: check a UK builder before you pay (draft)</title>
   <meta name="description" content="Check a builder against Companies House, HMRC and Ofcom records before you pay. Free, no sign-up, and the builder never knows it was you.">
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step2-5">
+  <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
   <style>
     /* Step 2, the wireframe: real words in greys only. Checked against the sourced UI/UX checklist (NN/g, GOV.UK, WCAG 2.2,
        Butterick, Carbon, Material, Refactoring UI, Krug, Baymard, Stanford). Step 3 sets the brand type, step 4 the colour. */
@@ -117,6 +118,19 @@
     .ticks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
     .ticks li { padding-left: var(--s-3); position: relative; }
     .ticks li::before { content: '?'; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--muted); }
+    /* The live answer shown under the search when a builder is picked (upgrade 2). */
+    .answer-card { background: #FFFFFF; color: var(--ink); border-radius: 16px; padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); }
+    .dark .answer-card .small { color: var(--muted); }
+    .dark .answer-card :focus-visible { outline-color: var(--ink); }
+    .answer-card h2 { outline: none; }
+    .answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+    .plain { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+    .dark .answer-status { color: var(--on-dark-muted); }
+    /* The four checks before you pay (upgrade 3): one row on laptops, two on tablets, one column on phones. */
+    .checks { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .checks { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .checks { grid-template-columns: repeat(4, 1fr); } }
+    .quote { margin: 0; }
     .end { justify-self: end; }
     @media (max-width: 1023px) { .end { justify-self: start; } }
 
@@ -165,7 +179,7 @@
               <p id="q-top-hint" class="hint">For example Smith Building Ltd, 01840419 or 01494 123456.</p>
               <p id="q-top-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
               <div class="search">
-                <input id="q-top" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-top-list" aria-describedby="q-top-hint q-top-error" data-suggest>
+                <input id="q-top" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-top-list" aria-describedby="q-top-hint q-top-error" data-suggest data-answer="q-top-answer">
                 <button class="btn btn-main" type="submit">Check them</button>
                 <ul id="q-top-list" class="suggest" role="listbox" aria-label="Matching companies" hidden></ul>
               </div>
@@ -173,38 +187,29 @@
             </div>
             <p class="small">Sole trader? <a class="link" href="/check">Check their website or VAT number</a> instead.</p>
           </form>
-          <p class="small">Read from <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a> records.</p>
+          <div id="q-top-answer" class="answer" hidden></div>
+          <p class="small">Read from <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a> records. Company records are never more than a day old.</p>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="how-title">
       <div class="container grid top">
-        <div class="span-4 stack gap-4">
-          <div class="stack gap-2">
-            <h2 id="how-title" class="h2">How a check works</h2>
-            <p class="lead">It takes seconds, and all you need is what the builder gave you.</p>
-          </div>
-          <div class="step step-row">
-            <span class="num" aria-hidden="true">1</span>
-            <div class="stack gap-1">
-              <h3 class="h3">Type what you have</h3>
-              <p>A company name, company number or phone number. A website or VAT number works too.</p>
-            </div>
-          </div>
-          <div class="step step-row">
-            <span class="num" aria-hidden="true">2</span>
-            <div class="stack gap-1">
-              <h3 class="h3">We read the official records</h3>
-              <p>Companies House for status, accounts and directors. HMRC for the VAT number. Ofcom for the phone number.</p>
-            </div>
-          </div>
+        <div class="section-head stack gap-2">
+          <h2 id="how-title" class="h2">4 checks before you pay</h2>
+          <p class="lead">The same 4 checks, in the same order, for every builder you check. All free.</p>
         </div>
-        <div class="span-8 step stack gap-3">
-          <div class="step-row" style="align-items:center">
-            <span class="num" aria-hidden="true">3</span>
-            <h3 class="h3">You get a plain answer</h3>
-          </div>
+        <ol class="checks">
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">Read the quote</h3><p>What’s missing or risky in it.</p><a class="link link-block" href="/tools/quote-analyser">Read a quote</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">Check the price</h3><p>Against typical UK prices for the job.</p><a class="link link-block" href="/quote-check">Check a price</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">Check the company</h3><p>On the official register: status, accounts and directors.</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p>Checked by Hobwell when the builder has joined. Their company check shows it.</p></li>
+        </ol>
+        <div class="span-4 stack gap-2">
+          <h3 class="h3">What a company check reads</h3>
+          <p>Companies House for status, accounts and directors. HMRC for the VAT number. Ofcom for the phone number. All you need is what the builder gave you.</p>
+        </div>
+        <div class="span-8 stack gap-3">
           <div class="card stack gap-2" style="background:var(--surface)">
             <p class="small">A real check, read on 30 December 2026</p>
             <div style="display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap"><p class="h3">Wickes Building Supplies Limited</p><span class="badge">In good standing</span></div>
@@ -224,10 +229,10 @@
     <section class="section tint" aria-labelledby="next-title">
       <div class="container grid">
         <div class="section-head">
-          <h2 id="next-title" class="h2">Check the price, or ask the right questions</h2>
+          <h2 id="next-title" class="h2">Got a quote? Check it before you sign.</h2>
         </div>
         <form id="quote-form" class="span-8 card stack gap-3" action="/tools/quote-analyser" method="get" novalidate>
-          <h3 class="h3">If it looks good: check the quote</h3>
+          <h3 class="h3">Checks 1 and 2: the quote and its price</h3>
           <div class="field">
             <label for="quote">The quote</label>
             <p id="quote-hint" class="hint">Paste it from the email or PDF, or type the work, the price and the payment terms. You’ll see if the price is fair, what to fix and what to ask.</p>
@@ -241,7 +246,7 @@
         </form>
         <div class="span-4 card stack gap-3">
           <div class="stack gap-1">
-            <h3 class="h3">If something is flagged: ask before you pay</h3>
+            <h3 class="h3">If check 3 flags something: ask first</h3>
             <p>Your check lists the questions that fit what it found. For example:</p>
           </div>
           <ul class="ticks">
@@ -257,7 +262,10 @@
       <div class="container grid">
         <div class="span-4 stack gap-2">
           <h2 id="catch-title" class="h2">What’s the catch? There isn’t one.</h2>
-          <p class="small">Rais Latif, founder, High Wycombe. Hobwell Ltd is company 17643305: <a class="link" href="/check/17643305">Hobwell’s own check</a>.</p>
+          <blockquote class="quote stack gap-1">
+            <p>“I started Hobwell because matching homeowners with good builders, and builders with good customers, was far too messy.”</p>
+            <p class="small">Rais Latif, founder, High Wycombe. Hobwell Ltd is company 17643305: <a class="link" href="/check/17643305">Hobwell’s own check</a>.</p>
+          </blockquote>
         </div>
         <dl class="span-8 qa">
           <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd>Yes. Checks are free for homeowners, with no account.</dd></div>
@@ -286,13 +294,14 @@
             <label for="q-end">Builder’s name, company number or phone number</label>
             <p id="q-end-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
             <div class="search">
-              <input id="q-end" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-end-list" aria-describedby="q-end-error" data-suggest>
+              <input id="q-end" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-end-list" aria-describedby="q-end-error" data-suggest data-answer="q-end-answer">
               <button class="btn btn-main" type="submit">Check them</button>
               <ul id="q-end-list" class="suggest" role="listbox" aria-label="Matching companies" hidden></ul>
             </div>
             <p class="sr-only" role="status" data-suggest-status="q-end"></p>
           </div>
         </form>
+        <div id="q-end-answer" class="answer span-8" hidden></div>
       </div>
     </section>
   </main>
@@ -341,12 +350,71 @@
       });
     });
 
+    // "Check a company" in the four checks: jump to the search and put the cursor in it.
+    document.querySelectorAll('[data-focus]').forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.focus);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ block: 'center' });
+      target.focus({ preventScroll: true });
+    }));
+
+    // Upgrade 2: picking a builder shows the live answer right here (same data and rows as the full check page,
+    // /api/check/report). Anything unexpected falls back to opening the full check.
+    const RESULT_WORD = { clear: 'Fine', ask: 'Ask first', serious: 'Serious' };
+    const RESULT_ORDER = { serious: 0, ask: 1, clear: 2 };
+    const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    async function showAnswer(input, item) {
+      const box = document.getElementById(input.dataset.answer);
+      const full = '/check/' + encodeURIComponent(item.number);
+      if (!box) { location.href = full; return; }
+      const name = titleCase(item.name);
+      box.hidden = false;
+      box.replaceChildren(el('p', 'small answer-status', 'Checking ' + name + '…'));
+      box.firstChild.setAttribute('role', 'status');
+      try {
+        const res = await fetch('/api/check/report?n=' + encodeURIComponent(item.number));
+        if (!res.ok) throw new Error(String(res.status));
+        const r = await res.json();
+        const card = el('div', 'answer-card');
+        const read = r.checkedAt ? new Date(r.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+        card.append(el('p', 'small', 'Your check' + (read ? ', read on ' + read : '')));
+        const head = el('div');
+        head.style.cssText = 'display:flex;justify-content:space-between;gap:var(--s-2);align-items:center;flex-wrap:wrap';
+        const title = el('h2', 'h3', titleCase(r.name || item.name));
+        title.tabIndex = -1;
+        head.append(title, el('span', 'badge', r.label));
+        card.append(head);
+        if (r.summary) card.append(el('p', null, r.summary.split('. ')[0].replace(/\.?$/, '.')));
+        const rows = el('dl', 'rows');
+        (r.scan || []).filter(s => s.result !== 'none').sort((a, b) => RESULT_ORDER[a.result] - RESULT_ORDER[b.result]).slice(0, 4).forEach(s => {
+          const row = el('div');
+          row.append(el('dt', null, s.label), el('dd', null, s.result === 'clear' ? RESULT_WORD.clear : RESULT_WORD[s.result] + ': ' + s.note));
+          rows.append(row);
+        });
+        card.append(rows);
+        const actions = el('div', 'answer-actions');
+        const link = el('a', 'link link-block', 'Full check of ' + titleCase(r.name || item.name));
+        link.href = full;
+        const again = el('button', 'plain link link-block', 'Check another builder');
+        again.type = 'button';
+        again.addEventListener('click', () => { box.hidden = true; box.replaceChildren(); input.value = ''; input.focus(); });
+        actions.append(link, again);
+        card.append(actions);
+        box.replaceChildren(card);
+        title.focus();
+      } catch {
+        location.href = full;
+      }
+    }
+
     document.querySelectorAll('[data-suggest]').forEach(input => {
       const list = document.getElementById(input.getAttribute('aria-controls'));
       const status = document.querySelector('[data-suggest-status="' + input.id + '"]');
       let items = [], active = -1, timer, controller;
       const limit = () => (matchMedia('(max-width: 639px)').matches ? 5 : 8);
-      const go = item => { location.href = '/check/' + encodeURIComponent(item.number); };
+      const go = item => { const picked = item; items = []; active = -1; render(); input.value = titleCase(picked.name); showAnswer(input, picked); };
       const render = () => {
         list.replaceChildren(...items.map((item, i) => {
           const li = document.createElement('li');
