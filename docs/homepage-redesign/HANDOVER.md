@@ -72,6 +72,21 @@ open the old company page and old results list. So these two come before merging
    the 6 tool pages.
 5. Terms, after a solicitor.
 
+### C2. Then: every rule on every new-design page (Rais agreed 31 Dec)
+Rais asked for "everything the sources recommend". Agreed approach: rebuild the old-design pages first (list C), then
+run ALL 29 chapters (stages.md "Before going live", both lenses) on each new-design page, a few pages per chat:
+fix every Fail, record Open/Your call, then bring him each page's top upgrades ranked (impact, effort) so he picks
+which to build. Never build an upgrade that removes or changes a feature without asking. One runs/ file per batch.
+Batches, in traffic order:
+1. Homepage (/).
+2. Check a builder: /check, search results, /check/<number>, error pages.
+3. Quote checker, tools hub, /doorstep.
+4. For trades (/business).
+5. About, contact, help, accessibility.
+6. The 4 guides and /guides.
+7. Sign in/up, forgot/reset password, account (mock logged-in data with agent-browser network route).
+8. Each page rebuilt under C, once it is live.
+
 ### D. Answers needed from Rais (no building)
 - Privacy: lawful basis for each use, ICO registration number, how long records are kept.
 - Terms: a solicitor's read.
