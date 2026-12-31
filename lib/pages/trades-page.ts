@@ -1,98 +1,109 @@
+import { foundingStatus, FOUNDING_FREE_JOBS, FOUNDING_PLACES } from '@/lib/founding'
+import { liveMode, MATCH_FEE_BANDS } from '@/lib/match-fees'
 import { shellPage } from '@/lib/pages/shell'
 
-// "For trades" and fees on the new design (draft at /draft/business). Built from chapter 28 (Y-045 to Y-052),
-// chapter 21 (the trades side: fair fees up front, charge when value is delivered, explain ranking, show builders what
-// homeowners see), chapter 12 (headline), and CMA guidance on fees and rankings. The fees and promises are the ones
-// the live /business page already publishes.
+// For trades, built from scratch (runs/2026-12-31-trades-rebuild.md). Questions trades really search (Google UK,
+// 31 Dec 2026): "how to get more work as a plumber", "how do builders find work", "is Checkatrade worth it for
+// tradesmen", "MyBuilder cost per month", "how does MyBuilder make money". Structure from chapter 28 (Y-045 to Y-052);
+// every fact read from the code that runs it (lib/match-fees.ts, lib/matching.ts, lib/founding.ts,
+// lib/credentials.ts). Nothing carried over from the old /business page.
 
-const FEES: [string, string, string, string][] = [
-  ['Small job', 'A dripping tap, a few shelves, a fence panel', 'Under £300', '£9'],
-  ['Standard job', 'A boiler repair, rewiring a room, a garden tidy', '£300 to £1,500', '£25'],
-  ['Large job', 'A new boiler, a bathroom refit, a patio', '£1,500 to £5,000', '£49'],
-  ['Major job', 'A kitchen, an extension, a new roof', 'Over £5,000', '£95'],
-]
+const pounds = (pence: number) => '£' + pence / 100
 
-export function tradesPage() {
-  const rows = FEES.map(([size, eg, total, fee]) => `<tr><th scope="row">${size}<span class="row-note">${eg}</span></th><td>${total}</td><td class="num-cell">${fee}</td></tr>`).join('')
+export async function tradesPage() {
+  const founding = await foundingStatus(null, liveMode()).catch(() => null)
+  const bands = Object.values(MATCH_FEE_BANDS)
+  const feeRows = bands
+    .map((b, i) => {
+      const from = i === 0 ? null : bands[i - 1].upToPounds
+      const range = Number.isFinite(b.upToPounds)
+        ? from ? `£${from.toLocaleString('en-GB')} to £${b.upToPounds.toLocaleString('en-GB')}` : `Under £${b.upToPounds.toLocaleString('en-GB')}`
+        : `£${from!.toLocaleString('en-GB')} or more`
+      return `<tr><th scope="row">${range}</th><td class="num-cell">${pounds(b.pence)}</td></tr>`
+    })
+    .join('')
+  const offer =
+    founding && founding.placesLeft > 0
+      ? `<p class="offer"><strong>First ${FOUNDING_PLACES} businesses: no fee on your first ${FOUNDING_FREE_JOBS} jobs.</strong> ${founding.placesLeft} of ${FOUNDING_PLACES} places left.</p>`
+      : ''
+
   const body = `
     <section class="section section--short dark" aria-labelledby="page-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
-          <p class="label">For builders and trades</p>
-          <h1 id="page-title" class="h1 h1--result">Pay only when a customer chooses you</h1>
-          <p class="lead">Join free. Get your ID and insurance checked, quote on local jobs, and pay one fixed fee only when you win the job.</p>
-          <div class="result-actions">
-            <a class="btn btn-main" href="/sign-up?as=trade">Join free</a>
-            <a class="btn btn-secondary" href="/jobs-waiting">Browse jobs waiting</a>
-          </div>
-          <p class="small on-dark">£0 to join, £0 a month, £0 per lead.</p>
+          <h1 id="page-title" class="h1 h1--result">Get local jobs. Pay only when you’re chosen.</h1>
+          <p class="lead">No membership, and no paying for leads that go nowhere. Homeowners who check you first see you’re checked.</p>
+          ${offer}
+          <div class="result-actions"><a class="btn btn-main" href="/sign-up?as=trade">Join Hobwell</a></div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="get-title">
+    <section class="section" aria-labelledby="fee-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
-          <h2 id="get-title" class="h2">What you get</h2>
-          <ul class="ticks ticks--done">
-            <li><strong>Your ID and insurance checked, free.</strong> Homeowners who check your company see “ID and insurance checked by Hobwell”.</li>
-            <li><strong>One link for customers</strong> with your checks, instead of sending certificates around.</li>
-            <li><strong>Clear local job briefs</strong> from homeowners, to quote on if they suit you.</li>
-            <li><strong>A fair shot:</strong> nobody can pay to be shown first.</li>
-          </ul>
+          <h2 id="fee-title" class="h2">What it costs</h2>
+          <p>One fee, only when a homeowner chooses your quote. It’s set by your quote’s total:</p>
+          <div class="table-wrap"><table class="data-table">
+            <caption class="sr-only">Hobwell’s fee by quote total</caption>
+            <thead><tr><th scope="col">Your quote</th><th scope="col" class="num-cell">Fee</th></tr></thead>
+            <tbody>${feeRows}</tbody>
+          </table></div>
+          <p>For example, a £1,200 bathroom repair costs you £25. If the homeowner doesn’t get in touch within 7 days, tell us and we refund the fee in full.</p>
         </div>
-        <aside class="span-4 card stack gap-3" aria-labelledby="own-title">
-          <h2 id="own-title" class="h3">See what homeowners see</h2>
-          <p>Check your own company the way customers do, free.</p>
-          <a class="link link-block" href="/check">Check my company</a>
+        <aside class="span-4 card stack gap-2" aria-labelledby="never-title">
+          <h3 id="never-title" class="h3">You never pay for</h3>
+          <ul class="ticks ticks--done">
+            <li>Joining, or a monthly membership</li>
+            <li>Seeing jobs, or sending quotes</li>
+            <li>Jobs a homeowner doesn’t choose you for</li>
+            <li>Repeat work from customers you’ve already won</li>
+          </ul>
         </aside>
       </div>
     </section>
 
-    <section id="fees" class="section section--short tint" aria-labelledby="fees-title">
+    <section class="section section--short tint" aria-labelledby="how-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
-          <h2 id="fees-title" class="h2">Fees: a fixed fee only when you win</h2>
-          <div class="table-wrap"><table class="data-table">
-            <caption class="sr-only">Hobwell match fee by job size</caption>
-            <thead><tr><th scope="col">Job size</th><th scope="col">Job total</th><th scope="col" class="num-cell">Fee</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table></div>
-          <p>You never pay to join, by the month, per lead or to rank higher. If the customer doesn’t choose you, you pay nothing.</p>
+          <h2 id="how-title" class="h2">How jobs reach you</h2>
+          <ul class="ticks ticks--done">
+            <li>Each job goes to up to 3 checked trades that cover the area and the work.</li>
+            <li>The least busy go first, so work is shared fairly. Nobody can pay to be first.</li>
+            <li>You see the job and the postcode area. The homeowner’s details come once they choose you.</li>
+            <li>If a homeowner asks for you by name, you get the job to yourself for 2 days.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="join-title">
-      <div class="container grid top">
-        <div class="section-head stack gap-2">
-          <h2 id="join-title" class="h2">How to join</h2>
-        </div>
+      <div class="container stack gap-3">
+        <h2 id="join-title" class="h2">Joining takes 3 steps</h2>
         <ol class="checks">
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">Create a free account</h3><p>Sign up free with your email.</p><a class="link link-block" href="/sign-up?as=trade">Join free</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">Get checked</h3><p>Add your company number if you have one, and upload ID and insurance. We check both.</p></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">Quote on local jobs</h3><p>Pick the briefs that suit you. Pay the fee only if the customer chooses you.</p><a class="link link-block" href="/jobs-waiting">Browse jobs waiting</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">Tell us your work</h3><p>Your trades, the areas you cover and a phone number.</p></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">Show ID and insurance</h3><p>A person at Hobwell checks both before any job reaches you.</p></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">Add a card</h3><p>Nothing is charged until a homeowner chooses you.</p></li>
         </ol>
+        <div class="route-after"><a class="btn btn-main" href="/sign-up?as=trade">Join Hobwell</a></div>
       </div>
     </section>
 
     <section class="section section--short tint" aria-labelledby="faq-title">
       <div class="container grid">
-        <div class="span-8 stack gap-3">
-          <h2 id="faq-title" class="h2">Questions builders ask</h2>
-          <div>
-          <details class="qa-item"><summary>Do I pay if I don’t win the job?</summary><p>No. You pay the fixed fee only when a customer chooses you.</p></details>
-          <details class="qa-item"><summary>I’m a sole trader. Can I join?</summary><p>Yes. Sole traders get their ID and insurance checked the same way.</p></details>
-          <details class="qa-item"><summary>Something on my company check is wrong. What can I do?</summary><p>Tell us what’s wrong and we’ll compare it with the Companies House record and correct anything we got wrong. <a class="link" href="/contact">Contact us</a></p></details>
-          <details class="qa-item"><summary>Can I pay to appear higher?</summary><p>No. Nobody can pay to be shown first, or to hide anything on their check.</p></details>
-          </div>
+        <div class="span-8 stack gap-2">
+          <h2 id="faq-title" class="h2">Questions trades ask</h2>
+          <details class="qa-item"><summary>How is this different from paying for leads?</summary><p>Many sites charge a membership, or a fee for each lead or shortlist, whether you win the job or not. Hobwell charges only when the homeowner chooses your quote.</p></details>
+          <details class="qa-item"><summary>Is there a monthly cost?</summary><p>No. There’s no membership. You only pay the fee in the table above, per job you win.</p></details>
+          <details class="qa-item"><summary>Do I need to be a limited company?</summary><p>No. Sole traders can join with ID and insurance. If you are a company, homeowners can also check your official record.</p></details>
+          <details class="qa-item"><summary>What do homeowners see about me?</summary><p>That Hobwell has checked your ID and insurance, and, if you’re a company, what Companies House shows.</p></details>
         </div>
       </div>
     </section>`
 
   return shellPage({
-    title: 'For builders: pay only when a customer chooses you | Hobwell',
-    description: 'Join Hobwell free. Get your ID and insurance checked, quote on local jobs, and pay a fixed £9 to £95 only when you win the job. No lead fees.',
+    title: 'Get local jobs, pay only when chosen | Hobwell for trades',
+    description: `No membership and no paying for leads. Hobwell charges one fee, from ${pounds(bands[0].pence)} to ${pounds(bands[bands.length - 1].pence)}, only when a homeowner chooses your quote.`,
     path: '/business',
     noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'For trades' }],

@@ -45,7 +45,9 @@
   const reused = actionFill ? [...document.querySelectorAll('body *')].filter(e => vis(e) && getComputedStyle(e).backgroundColor === actionFill && !e.classList.contains('btn-main')) : [];
   put('C-019', reused.length === 0, reused.length ? reused.length + ' non-action elements use the action fill' : 'Action fill only on main buttons');
   // C-056: non-interactive text never uses the link colour.
-  const linkColour = getComputedStyle(document.querySelector('main .link')).color;
+  // A page may have no text links in main (only buttons); then nothing can look like one.
+  const firstLink = document.querySelector('main .link');
+  const linkColour = firstLink ? getComputedStyle(firstLink).color : 'none';
   const lookalike = [...seen].filter(e => !e.closest('a, button, label') && getComputedStyle(e).color === linkColour);
   put('C-056', lookalike.length === 0, lookalike.length ? lookalike.length + ' non-interactive elements in the link colour' : 'Link colour only on interactive things');
 
