@@ -474,3 +474,4 @@ article p { max-width: 30em; }
 .check-row input { padding: 0; }
 .section--quiet p { max-width: 30em; }
 .hp-field input { height: 0; padding: 0; border: 0; }
+.code-box { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: var(--step-small); line-height: 1.5; background: var(--surface-subtle); }
