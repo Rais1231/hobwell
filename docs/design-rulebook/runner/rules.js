@@ -53,7 +53,8 @@
   put('W-061', !document.querySelector('main [placeholder]'), 'No placeholder text');
   put('W-079', !/\bclick\b/i.test(text), 'No "click"');
   put('W-080', !/\b(simply|just|easy|easily)\b/i.test(text), (text.match(/\b(simply|just|easy|easily)\b/gi) || ['none']).join(', '));
-  put('W-076', !/(ize|ization|color|center)\b/.test(text), 'UK spelling');
+  // "size", "prize" and "seize" are UK spellings too, so only real -ize/-ization words count.
+  put('W-076', !/\b(?!(?:size|prize|seize|capsize|resize|oversize|downsize)\b)\w+(?:ize|ization)\b|\b(?:color|center)\b/i.test(text), 'UK spelling');
   put('W-095', document.documentElement.lang === 'en-GB', document.documentElement.lang);
   const ctas = [...document.querySelectorAll('.btn')].map(b => b.innerText.trim().split(/\s+/).length); put('W-091', ctas.every(n => n >= 2 && n <= 5), 'Button labels ' + ctas.join(',') + ' words');
   put('L-034', document.querySelectorAll('.card .card').length === 0, document.querySelectorAll('.card .card').length + ' card(s) nested inside a card');
