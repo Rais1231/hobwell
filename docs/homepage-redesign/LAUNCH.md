@@ -12,7 +12,7 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
       sideways scroll). Still need a real device: VoiceOver on iPhone, NVDA or Narrator, Windows high-contrast mode,
       Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
 - [ ] Real phone on 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms (performance budget below)
-- [ ] Founder quote wording approved by Rais
+- [x] Founder quote: Rais's idea, edited with the wording rules (runs/2026-12-31-founder-quote.md); he can still change it
 - [x] Decide: page turns and menu panels on other pages (old design) stay or go. Rais: they go; each page loses them when it is rebuilt
 - [x] Page list agreed and the merges in SITE-MAP.md added as 301 redirects (158 to 83 now)
 - [x] At the swap: add swapRedirects (old guides) in next.config.mjs (on #268)
