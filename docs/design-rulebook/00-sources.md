@@ -51,5 +51,13 @@ Every rule in this rulebook names its sources by these codes. "Read" = fetched a
 | BAY | Baymard Institute: search, autocomplete, form and checkout research | Read |
 | HOOBER | Steven Hoober: how people hold and touch phones | Ref |
 | VITALS | Google web.dev: Core Web Vitals and performance guidance | Read |
+| WIEBE | Joanna Wiebe, Copyhackers: clarity over persuasion, voice-of-customer message mining | Read |
+| OGILVY | David Ogilvy, Ogilvy on Advertising: headlines, specifics, facts | Ref |
+| HOPKINS | Claude Hopkins, Scientific Advertising: specificity, no superlatives | Ref |
+| SCHWARTZ | Eugene Schwartz, Breakthrough Advertising: levels of awareness | Ref |
+| PODMAJERSKY | Torrey Podmajersky, Strategic Writing for UX: purposeful, concise, conversational, clear | Ref |
+| YIFRAH | Kinneret Yifrah, Microcopy: The Complete Guide | Ref |
+| RICHARDS | Sarah Richards, Content Design (Content Design London) | Ref |
+| HANDLEY | Ann Handley, Everybody Writes | Ref |
 
 Check codes: **S** = checked by script in the browser. **R** = checked by review against the source.

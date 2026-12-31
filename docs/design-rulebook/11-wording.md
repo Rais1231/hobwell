@@ -1,0 +1,105 @@
+# 11. Wording: what good writing does (positive practice)
+
+Chapter 2 mostly says what to avoid. This chapter is what the top writing sources actively recommend, for writing and
+rewriting every line. Apply it first; chapter 2 then checks for mistakes.
+
+- P-001 | Know the single job of each piece of text before writing it | PODMAJERSKY | R
+- P-002 | Clarity beats persuasion: when a line is clear but plain, keep it clear | WIEBE | R
+- P-003 | Clarity beats cleverness: a visitor must know what is offered within five seconds | CXL, NN | R
+- P-004 | Start every section from the user need it serves | RICHARDS, GOV | R
+- P-005 | Write for the visitor's awareness: most know they should check a builder but have never heard of Hobwell, so lead with their problem and the answer, not the brand | SCHWARTZ | R
+- P-006 | Answer the question the visitor arrived with, first | REDISH, NN | R
+- P-007 | Conclusion first, details after (inverted pyramid) | NN | R
+- P-008 | One idea per paragraph, opening with its topic sentence | NN | R
+- P-009 | The first sentence of every block must work on its own, because many people read only that | NN | R
+- P-010 | Let the first draft be ugly, then edit hard | HANDLEY | R
+- P-011 | Use the visitor's own words, gathered from reviews, forums, searches and messages | WIEBE, RICHARDS | R
+- P-012 | Everyday words for a reading age of about 9 | GOV | S
+- P-013 | Short common words over long formal ones ("buy", not "purchase") | GOV | R
+- P-014 | Name things as the visitor does: builder, quote, deposit, price | NN, REDISH | R
+- P-015 | Spell words out rather than abbreviate where there is room | MAT | S
+- P-016 | Write "for example", never "e.g." | MAT, GOV | S
+- P-017 | Explain an official term the first time it appears | GOV | R
+- P-018 | Write as you would say it across a kitchen table | PODMAJERSKY, NN | R
+- P-019 | Use contractions (it's, you'll) for a natural voice | MC, GOV | R
+- P-020 | "You" for the reader, "we" for Hobwell, consistently | GOV, MC | R
+- P-021 | Use the fewest words that keep the full meaning | PODMAJERSKY, KRUG | R
+- P-022 | For promotional copy, cut half the words, then half again | KRUG | R
+- P-023 | Sentences of 25 words at most, 15 to 20 on average | GOV | S
+- P-024 | Paragraphs of one to three sentences on screen | NN, GOV | S
+- P-025 | Remove happy talk and welcome text entirely | KRUG | R
+- P-026 | Remove instructions the interface already makes obvious | KRUG | R
+- P-027 | Delete filler words: very, really, simply, just, actually | MC | S
+- P-028 | Delete hedges that weaken a true claim ("may help you to") | HANDLEY | R
+- P-029 | If removing a word changes nothing, remove it | PODMAJERSKY | R
+- P-030 | Be concise, scannable and objective together: combined they raised usability 124% | NN | R
+- P-031 | Front-load headings, sentences and list items with the key words | GOV, NN | R
+- P-032 | The first two words of a heading carry its meaning | NN | R
+- P-033 | Someone reading only the headings should get the whole story | NN, MAT | R
+- P-034 | Use a list for three or more parallel items | NN, GOV | R
+- P-035 | Bold only the one phrase that matters most in a block | NN | R
+- P-036 | Numbers as numerals, so they stand out when scanning | GOV, NN | S
+- P-037 | Link text says exactly where it goes | NN, WCAG | S
+- P-038 | Buttons are a verb plus an object, describing the outcome | GOV, MAT | R
+- P-039 | Buttons of two to four words | GOV, CXL | S
+- P-040 | Sentence case everywhere | MAT, GOV | S
+- P-041 | Facts over adjectives: "in seconds" not "fast", the source's name not "trusted" | HOPKINS, OGILVY, NN | R
+- P-042 | Specific figures carry authority; superlatives cost credibility | HOPKINS | R
+- P-043 | No marketese ("leading", "best", "revolutionary"): objective text tested 27% more usable | NN | S
+- P-044 | Every claim is provable today, with the evidence linked | STAN, DRY | R
+- P-045 | Can I picture it? Prefer concrete nouns: company number, deposit, court petition | DRY | R
+- P-046 | Can I prove it? Write claims that could be checked true or false | DRY | R
+- P-047 | Could nobody else say it? Prefer lines only Hobwell can truthfully say | DRY | R
+- P-048 | Name the real sources: Companies House, HMRC, Ofcom | STAN, NN | R
+- P-049 | State limits honestly ("the record can't show the quality of their work") | STAN, NN, RAMS | R
+- P-050 | Date anything that can go out of date | STAN | S
+- P-051 | Headlines are read about five times as often as body text: spend most effort there | OGILVY | R
+- P-052 | The headline promises a clear outcome for the reader | OGILVY, CXL | R
+- P-053 | The line under the headline says what it is, who it's for and why it's useful | CXL | R
+- P-054 | A complete value proposition: headline, subheadline, three benefits, one visual | CXL | R
+- P-055 | Headings as plain statements or as the questions readers ask | REDISH, OGILVY | R
+- P-056 | Headlines short enough to take in at a glance, about eight words | NN, CXL | S
+- P-057 | Test headline alternatives with real people instead of choosing by taste | OGILVY, NN | R
+- P-058 | No puns or wordplay in headings: they tested poorly | NN | R
+- P-059 | Humour only where it fits the reader's mood, never at an anxious moment | NN, MC | R
+- P-060 | Headings name the visitor's goal ("Check a builder"), not a feature name | NN, REDISH | R
+- P-061 | One consistent voice: calm, plain, confident | MC | R
+- P-062 | Match tone to the reader's feeling: anxious readers get reassurance and precision | MC | R
+- P-063 | Be direct, not bossy: say what to do and why | MC, GOV | R
+- P-064 | Never condescend ("simply", "obviously", "of course") | MC | S
+- P-065 | State risks neutrally, with what to do about them, never to frighten | MAT, MC | R
+- P-066 | Warm without being chummy; no exclamation marks | GOV, MC | S
+- P-067 | Let a real person speak in their own words somewhere on the page | STAN, CIALDINI | R
+- P-068 | Say what people can do, not only what they can't | MC, MAT | R
+- P-069 | Active voice | GOV | R
+- P-070 | Present tense for what the product does | MC | R
+- P-071 | Say what will happen when they act, before they act | MAT, GOV | R
+- P-072 | Say how long it takes or how many steps there are | NN, GOV | R
+- P-073 | Reassure at the moment of doubt, right next to the action | YIFRAH, NN | R
+- P-074 | Errors say what happened and exactly how to fix it, without blame | GOV, NN | R
+- P-075 | Hints show a real example of good input | GOV | R
+- P-076 | Labels name what is asked for; instructions go in the hint | GOV | R
+- P-077 | Empty and no-result messages say what to try next | NN, BAY, YIFRAH | R
+- P-078 | Confirmations name exactly what happened and what comes next | GOV | R
+- P-079 | Every answer ends with a clear next step | NN, LAWS | R
+- P-080 | Write microcopy with the whole journey in view, not screen by screen | YIFRAH | R
+- P-081 | Say plainly and early what it costs and how the business makes money | NN, CMA | R
+- P-082 | Say what you don't do as clearly as what you do | NN | R
+- P-083 | Use social proof only when it is real and large enough to persuade | CIALDINI | R
+- P-084 | No fake urgency, scarcity or pressure | CMA, CIALDINI | R
+- P-085 | Give real value first, ask for anything later | CIALDINI | R
+- P-086 | Ask for a small, easy first step ("type a name") | CIALDINI, FOGG | R
+- P-087 | Earn authority from checkable sources, never self-praise | CIALDINI, HOPKINS | R
+- P-088 | Answer the main objections in the reader's own words | WIEBE, CXL | R
+- P-089 | Answer "what's the catch?" honestly and specifically | CXL | R
+- P-090 | Follow the reader's path: their problem, the answer, the proof, the next step | WIEBE, CXL | R
+- P-091 | Write the content before designing around it | GOV, NN | R
+- P-092 | Base wording on evidence: search terms, messages, user tests | RICHARDS, WIEBE | R
+- P-093 | Read every line aloud; rewrite anything that sounds unnatural | MC, HANDLEY | R
+- P-094 | Edit in four passes: purposeful, concise, conversational, clear | PODMAJERSKY | R
+- P-095 | Have someone who knows the reader review the words | RICHARDS | R
+- P-096 | Keep a word list: one term per concept across the whole site | GOV, NN | R
+- P-097 | Test comprehension: readers can say back what a line means in their own words | GOV, NN | R
+- P-098 | Every link and label makes sense read aloud on its own | WCAG | S
+- P-099 | Zero typos | STAN | S
+- P-100 | Re-check every claim against the live product before each release | STAN, CMA | R
