@@ -12,6 +12,7 @@ import { niceName, publicReport, siteOrigin, withRecord, type PublicReport } fro
 import { buildReport, type Report } from '@/lib/check/report'
 import { workRecordsHtml } from '@/lib/pages/work-records'
 import { pageLimited } from '@/lib/verified-crawler'
+import { checkResultPage } from '@/lib/pages/check-result'
 import { workRecords } from '@/lib/signoffs'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
@@ -213,6 +214,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
   if (await pageLimited(req, 'page', 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
 
   const reportPromise = buildReport(number)
+
+  // Draft of the redesigned page (lib/pages/check-result.ts), not indexed, until it replaces this one at launch.
+  if (new URL(req.url).searchParams.get('design') === 'new') {
+    const draft = await reportPromise
+    if (!draft.ok) return new Response(noIndex(html), { status: draft.reason === 'not-found' ? 404 : 503, headers })
+    return new Response(checkResultPage(await fullReport(number, draft.report)), { status: 200, headers: { ...headers, 'Cache-Control': 'private, no-store' } })
+  }
 
   // People get the page straight away if Companies House is slow; the report follows in the same response.
   // Search engines and link previews always wait, so titles and share cards are complete.

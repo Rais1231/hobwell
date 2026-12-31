@@ -37,7 +37,8 @@
   let worst = 0, which = '';
   document.querySelectorAll('main p, main dd, main li, footer p').forEach(p => {
     if (!p.offsetWidth) return; const lines = {}; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
-    while ((n = w.nextNode())) for (let i = 0; i < n.length; i++) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const rc = r.getClientRects()[0]; if (rc) { const k = Math.round(rc.top); lines[k] = (lines[k] || 0) + 1; } }
+    // Screen-reader-only text (.sr-only) isn't seen, so it doesn't count toward line length.
+    while ((n = w.nextNode())) if (!n.parentElement.closest('.sr-only')) for (let i = 0; i < n.length; i++) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const rc = r.getClientRects()[0]; if (rc) { const k = Math.round(rc.top); lines[k] = (lines[k] || 0) + 1; } }
     Object.values(lines).forEach(c => { if (c > worst) { worst = c; which = p.textContent.trim().slice(0, 28); } });
   });
   put('T-007', worst <= 75, 'Longest real line ' + worst + ' characters (' + which + ')');

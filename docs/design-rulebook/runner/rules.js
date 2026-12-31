@@ -27,7 +27,8 @@
   const t = document.title; put('I-036', /^Hobwell/.test(t), 'Title starts "' + t.slice(0, 30) + '…"'); put('W-048', t.length <= 65, 'Title is ' + t.length + ' characters');
   put('W-049', !!document.querySelector('meta[name="description"]'), document.querySelector('meta[name="description"]') ? 'Present' : 'No meta description');
   const mains = [...document.querySelectorAll('main > section')].map(s => s.querySelectorAll('.btn-main').length); put('I-041', mains.every(n => n <= 1), 'Main buttons per section: ' + mains.join(','));
-  put('I-076', !document.querySelector('main table'), 'No layout tables');
+  // A data table has header cells (Few, WCAG); a table without any is being used for layout.
+  put('I-076', ![...document.querySelectorAll('main table')].some(t => !t.querySelector('th')), 'No layout tables (data tables with headers allowed)');
   const searches = [...document.querySelectorAll('[role=search]')];
   put('A-070', searches.length < 2 || searches.every(s => s.getAttribute('aria-label') || s.getAttribute('aria-labelledby')), searches.length + ' search landmarks, ' + searches.filter(s => s.getAttribute('aria-label') || s.getAttribute('aria-labelledby')).length + ' labelled');
   put('A-069', document.querySelectorAll('main').length === 1, 'One main');

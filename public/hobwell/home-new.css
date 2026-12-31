@@ -121,6 +121,8 @@
   --border-control-on-dark: var(--neutral-on-dark-edge);
   --link: var(--blue-11);
   --link-on-dark: var(--blue-on-dark);
+  --action-on-dark: var(--blue-on-dark);   /* main button on the dark band: 10.2:1 against it, dark text 10:1 */
+  --action-on-dark-hover: #C2D7F5;
   --action: var(--blue-9);
   --action-hover: var(--blue-10);
   --action-pressed: var(--blue-11);
