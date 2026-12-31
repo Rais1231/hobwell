@@ -1,0 +1,69 @@
+# Run: did the redesign miss any steps? (31 December 2026)
+
+Rais asked for 100 steps from sources on the whole process of making and launching a website, to find missed steps.
+Chapter: `14-complete-setup.md` (X-001 to X-100: ISO 9241-210, GOV.UK Service Standard and Service Manual, NN/g,
+Just Enough Research, Interviewing Users, Continuous Discovery Habits, Krug, Google HEART, Baymard, Opquast,
+Front-End Checklist, web.dev, Google Search Central, schema.org, Open Graph, WCAG, OWASP, ICO, CMA, Companies Act).
+Checked against the draft (`public/hobwell/home-new.html`), the live homepage (`index.html`), `next.config.mjs` and
+the step records.
+
+## Totals
+| Status | Count |
+| --- | --- |
+| Done | 33 |
+| Partly | 22 |
+| Missed | 37 |
+| Planned in step 6 | 7 |
+| Not applicable | 1 |
+
+## Missed or partly done, ranked by what breaks or is lost if we go live without them
+
+1. **Links and routes dropped from the homepage (X-020, X-021, X-024, X-065, X-066).** The live homepage links to 37
+   internal pages; the draft to 18. Missing: **sign-in and account** (builders and signed-in users lose their way
+   in), /join, /jobs-waiting, /open, /no-lead-fees, /new, /guides, /help, /experiences, /check/companies.
+   Fewer homepage links also weakens how Google finds and ranks those pages. Quick to fix.
+2. **The page head wasn't carried over (X-043 to X-047, X-063, X-083).** The draft has no canonical URL, no Open
+   Graph share tags or image, no favicons, manifest or theme-color, no structured data, and no Vercel Analytics or
+   Speed Insights. The live homepage has all of these. Quick to fix; must be done before the swap.
+3. **The site-wide script isn't loaded (X-076, X-019, X-037).** `site-nav.js` carries the cookie consent, the Meta
+   Pixel, the page-turn transitions and the site menu. Without it, the new homepage either loses consent and
+   tracking, or (if the pixel is added alone) tracks without consent. Decide how the draft joins the site's shared
+   nav and consent before the swap.
+4. **No success measures or baseline (X-012, X-013, X-014, X-084, X-085, X-098).** Nothing defines what "better"
+   means (for example: share of visitors who start a check, share who finish one, quote checks started), and no
+   baseline has been recorded from the current homepage. Without them we can't tell if the redesign worked.
+   Needs: 3 or 4 measures, events on the search and quote check, a 2-week baseline now.
+5. **No research with homeowners before designing (X-001, X-003, X-009, X-057), and no old-vs-new comparison
+   (X-091).** The 5-homeowner test is planned for step 6; the sources also say to run the same tasks on the old page
+   to compare, and to include at least one disabled participant.
+6. **Manual accessibility tests (X-053, X-054, X-055; X-052 partly).** The scripts cover contrast, targets and
+   structure, but nobody has used the page with VoiceOver or NVDA, keyboard only, 200%/400% zoom or Windows
+   high-contrast mode.
+7. **Browsers and devices (X-050, X-092).** Only tested in Chromium. Needs Safari on iPhone (most UK phones),
+   Firefox, Edge and Windows type rendering (already an open item).
+8. **Launch plan (X-093, X-095, X-096).** No launch checklist, rollback plan or after-launch check (links, forms,
+   watch emails, analytics) yet.
+9. **Competitor review (X-005).** No documented look at what homeowners already use (Checkatrade, MyBuilder,
+   Which? Trusted Traders, Companies House itself) and what the homepage must beat.
+10. **Feedback and error monitoring (X-086, X-087).** No "was this useful?" on the check answer and no error
+    monitoring for the live check calls.
+11. **Smaller gaps:** print styles for a check result (X-051); terms of use (X-081: `/terms` redirects to the privacy
+    page); a performance budget (X-059); documenting the new components for other pages (X-035); a site word list
+    (X-029); no link checker run (X-048); privacy link at the watch form (X-075); the quote form without JavaScript
+    (X-049); review by someone who knows homeowners (X-030); content and link inventory of the old page (X-007);
+    tree test of the menu (X-023).
+
+## Done (33)
+X-008, X-011, X-015, X-016, X-017, X-018, X-022, X-025, X-026, X-027, X-028, X-031, X-033, X-036, X-039, X-040,
+X-041, X-042, X-056, X-061, X-062, X-064, X-067, X-070, X-071, X-072, X-073, X-074, X-077, X-078, X-079, X-080, X-082.
+
+## Planned in step 6 (7)
+X-058 and X-060 (real-phone speed), X-068 (remove noindex at the swap: now written into the handover), X-088,
+X-089, X-090 (5-homeowner and five-second tests), X-092 (real devices).
+
+## Partly (22)
+X-002, X-004, X-006, X-007, X-010, X-019, X-024, X-029, X-032, X-034, X-037, X-038, X-048, X-049, X-052, X-065,
+X-069, X-075, X-081, X-094, X-099, X-100.
+
+## Not applicable (1)
+X-097 (telling existing users about the change: the homepage has no signed-in-only features that change).
