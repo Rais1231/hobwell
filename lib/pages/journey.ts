@@ -2,11 +2,11 @@
 // and ends its result with the next step. public/hobwell/check.html carries a static copy of the strip (step 3),
 // so keep the two in step.
 export const JOURNEY = [
-  { href: '/tools/quote-analyser', title: 'Read the quote', line: 'What’s missing or risky' },
+  { href: '/tools/quote-analyser', title: 'Check the quote', line: 'What’s missing or risky' },
   { href: '/quote-check', title: 'Check the price', line: 'Against typical UK prices' },
   { href: '/check', title: 'Check the company', line: 'On the official register' },
   // Not a tool: ticked only when the company has a Hobwell record (listed only once its ID and insurance are checked).
-  { href: '/how-we-check', title: 'ID and insurance', line: 'Checked by Hobwell' },
+  { href: '/how-we-check', title: 'Check ID and insurance', line: 'Checked by Hobwell' },
 ] as const
 
 export function checkJourney(current: 1 | 2 | 3) {

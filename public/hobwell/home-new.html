@@ -33,6 +33,8 @@
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
+  <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
+  <script src="/hobwell/journey.js" defer></script>
   <style>
     /* Steps 2 to 4: real words, the brand type and the colour roles from home-new.css. No raw colour values below:
        components only use role tokens (Material, Carbon). Checked against docs/design-rulebook (chapters 1-3, 5-8). */
@@ -446,7 +448,6 @@
       form.classList.remove('has-error');
       try { sessionStorage.setItem('hobwell:quote-text', text); } catch {}
       track('Quote check started');
-      markDone(1, 'Done: quote checked');
       location.href = '/tools/quote-analyser';
     });
 
@@ -493,11 +494,22 @@
       note.textContent = text;
       note.closest('.step').classList.add('is-done');
     }
+    // One source of truth (Front-End Checklist, chapter 16: no duplicate state): the site-wide journey store that the
+    // check, quote and price pages already write (public/hobwell/journey.js). This page only keeps the company's name.
+    const JOURNEY_KEY = 'hobwell:checks-done';
+    const journeyDone = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(JOURNEY_KEY) || '{}');
+        return Object.keys(saved).filter(n => Date.now() - Number(saved[n]) < 30 * 24 * 60 * 60 * 1000);
+      } catch { return []; }
+    };
     function markDone(n, text) {
       showDone(n, text);
       try { sessionStorage.setItem(ROUTE_KEY, JSON.stringify({ ...routeState(), [n]: text })); } catch {}
+      (window.hbJourney = window.hbJourney || []).push(n);
     }
-    Object.entries(routeState()).forEach(([n, text]) => showDone(n, text));
+    const doneTexts = routeState();
+    journeyDone().forEach(n => showDone(n, doneTexts[n] || 'Done'));
     const RESULT_WORD = { clear: 'Fine', ask: 'Ask first', serious: 'Serious' };
     const RESULT_ORDER = { serious: 0, ask: 1, clear: 2 };
     const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
@@ -533,10 +545,18 @@
         card.append(rows);
         const company = titleCase(r.name || item.name);
         // Keep the journey going: the same "check 3 of 4" step the check page shows (goal-gradient).
+        // Counted from the same journey store as the route below, so it's true even when other checks are done too.
         const next = el('p', 'journey');
-        const nextLink = el('a', 'link', 'read the quote');
-        nextLink.href = '/tools/quote-analyser';
-        next.append('Check 3\u00a0of\u00a04 done. Next: ', nextLink, '.');
+        const finished = new Set([...journeyDone(), '3', ...(typeof r.hobwellRecord === 'string' && r.hobwellRecord ? ['4'] : [])]);
+        const STEP_LINKS = { 1: ['check the quote', '#quote'], 2: ['compare the price', '/quote-check'], 4: ['ask for ID and insurance', '/guides/questions-before-accepting-a-quote'] };
+        const todo = ['1', '2', '4'].find(n => !finished.has(n));
+        if (todo) {
+          const nextLink = el('a', 'link', STEP_LINKS[todo][0]);
+          nextLink.href = STEP_LINKS[todo][1];
+          next.append(finished.size + '\u00a0of\u00a04 checks done. Next: ', nextLink, '.');
+        } else {
+          next.append('All 4\u00a0checks done. Keep the deposit small, and pay by card where you can.');
+        }
         card.append(next);
         // Paid a deposit? The same company alerts the check page offers; a confirmation email comes first.
         const watch = el('form', 'watch stack gap-1');
@@ -623,6 +643,7 @@
         // The route below shows the same progress: check 3 done (goal gradient).
         track('Check answered');
         markDone(3, 'Done: ' + company);
+        if (typeof r.hobwellRecord === 'string' && r.hobwellRecord) markDone(4, 'Done: checked by Hobwell');
         // A link that brings this answer back after a refresh or when shared (M-031 to M-033, E-098).
         history.replaceState(null, '', '#check-' + r.number);
         title.focus();

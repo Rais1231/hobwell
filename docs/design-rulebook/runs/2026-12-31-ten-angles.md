@@ -70,3 +70,19 @@ pressing anything (N-053, N-064, Z-034, Z-035, RFC 8058). Fixed in all 8 routes:
 8. **Terms of use** from a solicitor (Y-084).
 9. **A focused landing page for ads** (chapter 26).
 10. **SPF, DKIM, DMARC** confirmed on the sending domain (N-011, Z-091): check in Resend.
+
+## Next change built: one journey across the site (31 December 2026)
+Started on upgrade 1 (the check result page) by auditing the live page against chapter 28. It already has most of
+Y-007 to Y-016 (verdict first, sources, share, watch, claim, request a correction). The biggest gap was between pages:
+- **Duplicate progress state (chapter 16, Y-015, E-034):** the homepage draft had its own "done" memory, separate
+  from the site's existing journey store (`public/hobwell/journey.js`, used by the check, quote and price pages). The
+  homepage now reads and writes that same store, so a check done anywhere shows as done everywhere, and step 4 is
+  marked when the company has a Hobwell record (as on the check page). Step 1 is now marked by the quote checker when
+  a quote is actually checked, not when the form is sent (true, not assumed).
+- **The answer's progress line was hard-coded** ("Check 3 of 4 done") and could be wrong. It now counts from the store
+  and points to the first unfinished check; when all 4 are done it gives TrustMark's advice (small deposit, card).
+- **One word list across pages (P-096, Y-015):** the journey strip on the check, quote and price pages now says
+  "Check the quote" (was "Read the quote") and "Check ID and insurance".
+Tested: a homepage check marked step 3 in the shared store; a step done elsewhere shows "Done" on the homepage; the
+check page's strip shows the homepage's progress. Rules, type and colour at 390 and 1440: as before.
+Next for the check result page: rebuild its design on the new system (COMPONENTS.md), section by section.
