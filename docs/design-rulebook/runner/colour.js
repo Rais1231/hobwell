@@ -39,9 +39,15 @@
   });
   put('C-012', edgeFails.length === 0, edgeFails.length ? edgeFails.join(' | ') : 'All control edges 3:1 or better');
 
-  // C-019 / C-039: gold only on main buttons (and the one hero word).
-  const gold = [...document.querySelectorAll('body *')].filter(e => vis(e) && /rgb\(227, 211, 162\)/.test(getComputedStyle(e).backgroundColor) && !e.classList.contains('btn-main'));
-  put('C-019', gold.length === 0, gold.length ? gold.length + ' non-action elements use the action gold' : 'Gold fill only on main buttons');
+  // C-019 / C-039: the main button's fill appears nowhere else.
+  const mainBtn = document.querySelector('.btn-main');
+  const actionFill = mainBtn && getComputedStyle(mainBtn).backgroundColor;
+  const reused = actionFill ? [...document.querySelectorAll('body *')].filter(e => vis(e) && getComputedStyle(e).backgroundColor === actionFill && !e.classList.contains('btn-main')) : [];
+  put('C-019', reused.length === 0, reused.length ? reused.length + ' non-action elements use the action fill' : 'Action fill only on main buttons');
+  // C-056: non-interactive text never uses the link colour.
+  const linkColour = getComputedStyle(document.querySelector('main .link')).color;
+  const lookalike = [...seen].filter(e => !e.closest('a, button, label') && getComputedStyle(e).color === linkColour);
+  put('C-056', lookalike.length === 0, lookalike.length ? lookalike.length + ' non-interactive elements in the link colour' : 'Link colour only on interactive things');
 
   // C-047: no raw colour values inside the page's own styles (role tokens only).
   const inline = [...document.querySelectorAll('style')].map(s => s.textContent).join('');

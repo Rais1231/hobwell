@@ -7,7 +7,7 @@
   <title>Hobwell: check a UK builder before you pay (draft)</title>
   <meta name="description" content="In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Free, no sign-up, and they never know it was you.">
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step4-1">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step4-2">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
   <style>
     /* Steps 2 to 4: real words, the brand type and the colour roles from home-new.css. No raw colour values below:
@@ -27,7 +27,7 @@
     .lead { font-size: var(--step-lead); line-height: 1.45; color: var(--text-muted); }
     .small { font-size: var(--step-small); line-height: 1.45; color: var(--text-muted); }
     .label { font-size: var(--step-small); font-weight: var(--weight-strong); }
-    /* The one hero word in gold (his "Sorted."): the only gold that isn't an action. */
+    /* "Sorted." is the promised outcome, so it takes the "fine" green (C-045: one meaning per colour). */
     .accent { color: var(--accent-on-dark); }
     .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
     /* Measure: about 70 characters, measured in Atkinson (34em gave 76). Not ch: 1ch is the wide zero, so it overcounts. */
@@ -69,20 +69,20 @@
     @media (min-width: 1024px) { .nav, .nav.open { display: flex; flex-direction: row; gap: var(--s-4); position: static; padding: 0; box-shadow: none; background: none; } .nav.open a { color: var(--text-muted); font-size: var(--step-small); border: 0; } .menu-btn { display: none; } }
     .nav a, .logo, .link-block, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
-    /* Button hierarchy: one gold main style (the builder check), green outline secondary, links for minor actions.
-       Hover one step darker, pressed a further step (Radix). The gold carries a darker edge so it keeps 3:1 on white. */
+    /* Button hierarchy: one solid blue main style (the builder check), blue outline secondary, links for minor actions.
+       Hover one step darker, pressed a further step (Radix). Blue means "press this" everywhere on the page. */
     .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-3); border-radius: 12px; font: inherit; font-size: var(--step-body); font-weight: var(--weight-strong); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 150ms ease; }
     .btn-main { background: var(--action); color: var(--on-action); border: 2px solid var(--action-edge); }
     .btn-main:hover { background: var(--action-hover); }
     .btn-main:active { background: var(--action-pressed); }
     .btn-secondary { background: transparent; color: var(--outline); border: 2px solid var(--outline); }
     .btn-secondary:hover { background: var(--outline-hover-bg); }
-    .dark .btn-secondary { color: var(--text-on-dark); border-color: var(--text-on-dark); }
+    .dark .btn-secondary { color: var(--link-on-dark); border-color: var(--link-on-dark); }
     .dark .btn-secondary:hover { background: var(--outline-hover-bg-on-dark); }
     .btn-sm { font-size: var(--step-small); padding: 0 var(--s-2); }
     .link { font-weight: var(--weight-strong); color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .link:hover { text-decoration-thickness: 3px; }
-    .dark .link { color: var(--text-on-dark); }
+    .dark .link { color: var(--link-on-dark); }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 
     /* Fields: visible label and hint outside the box (GOV.UK, NN/g), edges 3:1 (WCAG 1.4.11). */
@@ -116,7 +116,7 @@
     .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; list-style: none; padding: var(--s-1) 0; margin: 0; background: var(--surface-raised); color: var(--text); border: 2px solid var(--border-control); border-radius: 12px; box-shadow: 0 12px 24px var(--shadow); max-width: none; }
     .suggest li { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: var(--s-1) var(--s-2); cursor: pointer; max-width: none; border-left: 4px solid transparent; }
     .suggest li:hover { background: var(--surface-subtle); }
-    /* Selected: background step plus a green bar, not colour alone (Radix, WCAG). */
+    /* Selected: background step plus a blue bar, not colour alone (Radix, WCAG). */
     .suggest li[aria-selected="true"] { background: var(--outline-hover-bg); border-left-color: var(--outline); }
     .opt-name { font-weight: 400; }
     .opt-name strong { font-weight: var(--weight-strong); }
@@ -127,9 +127,9 @@
     .dark .lead, .dark .small { color: var(--text-on-dark-muted); }
     .tint { background: var(--surface-subtle); }
     .card { background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 16px; padding: var(--s-3); }
-    /* On the stone band a white card separates by tone alone (Material: surface tones instead of borders). */
+    /* On the subtle band a white card separates by tone alone (Material: surface tones instead of borders). */
     .tint .card { border-color: transparent; }
-    .num { display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; border: 2px solid var(--outline); color: var(--outline); align-items: center; justify-content: center; font-size: var(--step-small); font-weight: var(--weight-strong); }
+    .num { display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; border: 2px solid var(--border-control); color: var(--text-muted); align-items: center; justify-content: center; font-size: var(--step-small); font-weight: var(--weight-strong); }
     .step { padding-top: var(--s-3); border-top: 1px solid var(--border-subtle); }
     .step-row { display: flex; gap: var(--s-2); align-items: flex-start; }
     .rows { display: flex; flex-direction: column; }
@@ -147,7 +147,7 @@
     @media (min-width: 768px) { .qa { grid-template-columns: 1fr 1fr; } }
     .ticks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
     .ticks li { padding-left: var(--s-3); position: relative; }
-    .ticks li::before { content: '?'; position: absolute; left: 0; top: 0; font-weight: var(--weight-strong); color: var(--outline); }
+    .ticks li::before { content: '?'; position: absolute; left: 0; top: 0; font-weight: var(--weight-strong); color: var(--text-muted); }
     /* The live answer shown under the search when a builder is picked (upgrade 2). */
     .answer-card { background: var(--surface-raised); color: var(--text); border-radius: 16px; padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); }
     .dark .answer-card .small { color: var(--text-muted); }
@@ -161,7 +161,7 @@
     .answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
     .plain { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
     .plain.link { color: var(--link); }
-    .dark .plain.link { color: var(--text-on-dark); }
+    .dark .plain.link { color: var(--link-on-dark); }
     .dark .answer-card .plain.link { color: var(--link); }
     .dark .answer-status { color: var(--text-on-dark-muted); }
     /* The four checks before you pay (upgrade 3): one row on laptops, two on tablets, one column on phones. */
@@ -189,7 +189,7 @@
     .answer-card .btn-secondary:hover { background: var(--outline-hover-bg); }
     .watch-status:empty { display: none; }
     .none { margin-top: var(--s-1); }
-    .dark .none .link { color: var(--text-on-dark); }
+    .dark .none .link { color: var(--link-on-dark); }
     /* Phones: once both searches are off screen, a bar at the bottom brings the search back (thumb reach, Hoober). */
     .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom)); background: var(--surface-raised); box-shadow: 0 -8px 24px var(--shadow); }
     .dock .btn { width: 100%; }

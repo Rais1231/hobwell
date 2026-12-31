@@ -11,7 +11,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 1. Purpose and content: done
 2. Wireframe (structure, layout, words): done
 3. Type: done (Atkinson Hyperlegible Next, chosen from the sources)
-4. Colour: done (racing green #0E2E20 bands, champagne gold #E3D3A2 for the main button and "Sorted." only, green-tinted neutrals, status colours only in results; role tokens in home-new.css, none raw in the page; record runs/2026-12-31-colour.md)
+4. Colour: done, version 2 built from the sources (v1 reused the old green/gold and looked like the old site). One meaning per colour: blue = press this (#1F5FBF button, #1B4F9C links), green = fine (results and "Sorted."), amber = ask, red = serious, cool neutrals for everything else, dark band #121A26. Role tokens in home-new.css; record runs/2026-12-31-colour.md. Awaiting Rais's verdict.
 5. Photos and one signature element: NEXT (the hero's right side on big screens is kept empty for this; not another card)
 6. Final tests (all 916 rules, real phone speed, 5-homeowner test), then swap it in as the live homepage and switch the whole site to Atkinson
 
