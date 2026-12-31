@@ -1,0 +1,102 @@
+# 7. Actions, forms and search
+
+- F-001 | Every input has a visible label | GOV, WCAG | S
+- F-002 | Labels go above inputs | LUKEW, GOV | S
+- F-003 | Placeholder text never replaces a label or a hint | NN, GOV | S
+- F-004 | Hints sit outside the field, between the label and the input | GOV | S
+- F-005 | Hints are linked to their field for screen readers (aria-describedby) | GOV, WCAG | S
+- F-006 | Input width matches the length of the expected answer | GOV, BAY | R
+- F-007 | Forms in one column | BAY, LUKEW | S
+- F-008 | Ask only for what's needed; every field must earn its place | BAY, GOV | R
+- F-009 | Mark optional fields "(optional)" rather than starring required ones | GOV | S
+- F-010 | The right input types and keyboards (tel, email, numeric) | GOV, HIG | S
+- F-011 | Autocomplete attributes on personal data fields | WCAG, GOV | S
+- F-012 | Never block pasting | GOV, NN | S
+- F-013 | Accept flexible formats (spaces and dashes in numbers) | LAWS, GOV | R
+- F-014 | Tidy input on the server: trim spaces, normalise case | GOV | R
+- F-015 | Validate when a field is finished or on submit, never while typing | LUKEW, GOV | R
+- F-016 | On submit, an error summary at the top links to each problem | GOV | S
+- F-017 | Each error message sits by its field, above the input | GOV | S
+- F-018 | Error messages say how to fix the problem | GOV, NN | R
+- F-019 | Errors are announced to screen readers | WCAG, GOV | S
+- F-020 | Never clear what someone typed because of an error | NN, BAY | S
+- F-021 | Never lose typed data on back, refresh or navigation | NN, BAY | S
+- F-022 | Keep form state when visitors leave and return | BAY | S
+- F-023 | Buttons say what they do, starting with a verb | GOV | R
+- F-024 | One main button per form | GOV | S
+- F-025 | The main button lines up on the left with the fields | LUKEW, GOV | S
+- F-026 | Secondary actions as links or outlined buttons | GOV, RUI | S
+- F-027 | No reset or clear-all buttons | NN, LUKEW | S
+- F-028 | Prevent double submission | GOV | S
+- F-029 | Show a loading state for anything that takes over about a second | NN | S
+- F-030 | Response times: 0.1s feels instant, 1s keeps the flow, 10s loses attention | NN, LAWS | S
+- F-031 | Progress indicator for waits over 2 seconds; percentage for waits over 10 | NN | S
+- F-032 | Confirm success clearly | GOV | R
+- F-033 | Don't disable submit buttons; let people submit and show what's wrong | GOV, SILVER | S
+- F-034 | Labels of checkboxes and radios are clickable too | GOV | S
+- F-035 | Radios rather than a dropdown for small sets of options | GOV | R
+- F-036 | Avoid dropdowns where any alternative works | GOV, LUKEW | R
+- F-037 | Checkbox and radio targets at least 44px | GOV, HIG | S
+- F-038 | Related inputs grouped with a fieldset and legend | WCAG, GOV | S
+- F-039 | Memorable dates as three separate fields | GOV | R
+- F-040 | Postcode in one field, any spacing accepted | GOV | R
+- F-041 | Phone number in one field, any format accepted | GOV | R
+- F-042 | Email fields have spellcheck off and suggest fixes for common typos | GOV, BAY | S
+- F-043 | Don't split names into parts unless it's truly needed | GOV | R
+- F-044 | Show a character count for fields with a limit | GOV | S
+- F-045 | Text areas sized to the expected content | GOV | R
+- F-046 | No CAPTCHA unless essential, and then with an accessible alternative | WCAG, NN | S
+- F-047 | Explain why personal data is needed | GOV, UKLAW | R
+- F-048 | Say what happens after submitting | GOV | R
+- F-049 | Every field reachable by keyboard, in a logical order | WCAG | S
+- F-050 | Enter submits single-line forms | NN | S
+- F-051 | Enter never submits while an input method is composing text | WCAG | S
+- F-052 | Never move focus to the next field automatically | GOV, NN | S
+- F-053 | Changing an input never changes the page context unexpectedly | WCAG | S
+- F-054 | Search is a box, not a link | NN | S
+- F-055 | The search box is at least 27 characters wide | NN | S
+- F-056 | Search sits at the top, in the same place on every page | NN | S
+- F-057 | The search button has a visible or accessible name | NN, WCAG | S
+- F-058 | Search copes with typos, partial input and synonyms | BAY, NN | R
+- F-059 | Search accepts whatever the visitor has (name, number, phone) | BAY, LAWS | R
+- F-060 | Suggestions: under 10 on desktop, 4 to 8 on phones | BAY | S
+- F-061 | Highlight the predicted part of a suggestion, not what was typed | BAY | S
+- F-062 | Suggestions work with arrow keys, Enter and Escape | BAY, APG | S
+- F-063 | Suggestions follow the WAI-ARIA combobox pattern | APG | S
+- F-064 | The number of suggestions is announced to screen readers | APG, WCAG | S
+- F-065 | Suggestions include details that tell similar names apart (status, place, year) | BAY | R
+- F-066 | Choosing a suggestion goes straight to the result | BAY | S
+- F-067 | The first results page must answer: most people never refine a search | NN | R
+- F-068 | A no-results page offers alternatives (spelling, other ways to search) | BAY, NN | R
+- F-069 | The search term stays visible and editable on the results page | BAY, NN | S
+- F-070 | Search the whole site by default; don't pre-scope it | NN | R
+- F-071 | Show an example of a good search next to the box | GOV, NN | S
+- F-072 | Buttons at least 48px tall on touch screens | MAT | S
+- F-073 | At least 16px of horizontal padding inside buttons | MAT, GOV | S
+- F-074 | One button height across the site | NN, CARBON | S
+- F-075 | Buttons look like buttons | NN | R
+- F-076 | Links look like links | NN, WCAG | S
+- F-077 | Links aren't dressed as buttons, except for a page's start action | GOV | R
+- F-078 | Buttons for actions, links for going somewhere | WCAG, GOV | S
+- F-079 | Every button has an accessible name | WEBAIM, WCAG | S
+- F-080 | Icon-only buttons have text labels or tooltips and accessible names | NN, WCAG | S
+- F-081 | Put each call to action next to the content that motivates it | CXL, NN | R
+- F-082 | Repeat the main action at natural decision points on long pages | CXL, NN | R
+- F-083 | Few calls to action per screen | LAWS, GOV | S
+- F-084 | The main action stands out through contrast and space | LAWS | R
+- F-085 | The first step asks for as little as possible | BAY, FOGG | R
+- F-086 | Make the action easy and prompt it at the right moment (motivation, ability, prompt) | FOGG | R
+- F-087 | Show value before asking for commitment | NN, FOGG | R
+- F-088 | One thing per page for complex forms | GOV | R
+- F-089 | A check-your-answers step before important submissions | GOV | R
+- F-090 | Answers can be changed from the check step | GOV | R
+- F-091 | Long forms save progress | GOV | R
+- F-092 | Time limits are warned about and can be extended | WCAG | S
+- F-093 | Never ask for the same information twice in one journey | WCAG | S
+- F-094 | Sign-in allows paste and password managers, with no memory or puzzle tests | WCAG | S
+- F-095 | Help appears in the same place on every page | WCAG | S
+- F-096 | Anything done by dragging can also be done without dragging | WCAG | S
+- F-097 | Actions fire when the pointer is released, so a slip can be cancelled | WCAG | S
+- F-098 | Accessible names include the visible label text | WCAG | S
+- F-099 | Measure form drop-off per field and fix the worst field first | BAY, GOV | R
+- F-100 | Test forms with real people before launch | GOV, NN | R

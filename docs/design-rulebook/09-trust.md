@@ -1,0 +1,62 @@
+# 9. Trust and persuasion
+
+- R-001 | Make claims easy to verify: link the evidence | STAN | R
+- R-002 | Show a real organisation is behind the site: address, company number | STAN | S
+- R-003 | Show the expertise behind the service and the data | STAN | R
+- R-004 | Show honest, real people behind the site | STAN | R
+- R-005 | Make contacting you easy: email, phone or WhatsApp, address | STAN | S
+- R-006 | Look professional and right for the purpose | STAN, LIND | R
+- R-007 | Be easy to use and useful | STAN | R
+- R-008 | Show the content is current (dates, live data) | STAN | R
+- R-009 | Restraint with promotional content; no adverts or pop-ups | STAN | S
+- R-010 | No errors of any kind: typos, broken links, downtime | STAN | S
+- R-011 | Design quality is the first trust signal | NN | R
+- R-012 | Up-front disclosure: costs, fees and what's included, before any commitment | NN, CMA | R
+- R-013 | Comprehensive, correct and current content shows expertise | NN | R
+- R-014 | Connected to the rest of the web: independent reviews, press, official records | NN | R
+- R-015 | Never gate content behind sign-up before showing value | NN | R
+- R-016 | Show the service as it really happens, not only the end result | NN | R
+- R-017 | Show you serve people like the visitor (homeowners, small jobs) | NN | R
+- R-018 | Navigation labels show you understand the visitor's needs | NN | R
+- R-019 | People trust independent review sites more than testimonials on your own site | NN | R
+- R-020 | Show independent reviews as soon as real ones exist; never invent any | NN, CMA | R
+- R-021 | A handful of reviews already lifts confidence sharply; the first five matter most | SPIEGEL | R
+- R-022 | Near-perfect averages look suspicious; a 4.2 to 4.5 average is trusted more than 5.0 | SPIEGEL | R
+- R-023 | Testimonials carry a real name, place and specific details | NN, CMA | R
+- R-024 | Social proof only when true and attributable | CIALDINI, CMA | R
+- R-025 | Authority shown through real credentials and official sources, never invented badges | CIALDINI, STAN | R
+- R-026 | Reciprocity: give real value first (a free check) before asking for anything | CIALDINI, FOGG | R
+- R-027 | Commitment: start with a small, easy step | CIALDINI, FOGG | R
+- R-028 | Liking: a human, consistent voice and visible people | CIALDINI | R
+- R-029 | Scarcity and urgency only when real | CIALDINI, CMA | R
+- R-030 | Unity: show shared identity (local, homeowners like you) honestly | CIALDINI | R
+- R-031 | No fake countdowns or "only 2 left" claims | CMA | S
+- R-032 | No drip pricing: the full price up front | CMA | R
+- R-033 | No pre-ticked boxes for extras or marketing | CMA, UKLAW | S
+- R-034 | No confirmshaming on decline options | CMA, NN | R
+- R-035 | No hidden subscriptions or hard-to-cancel flows | CMA | R
+- R-036 | Company name, number, registered office and place of registration on the website | UKLAW | S
+- R-037 | Cookie consent before non-essential cookies, with reject as easy as accept | UKLAW | S
+- R-038 | A privacy notice in plain English, linked from every page | UKLAW, GOV | S
+- R-039 | HTTPS everywhere, with no mixed content | VITALS, STAN | S
+- R-040 | Reassurance next to sensitive fields ("we never share your number") | BAY, NN | R
+- R-041 | Payment and security reassurance where money or data changes hands | BAY | R
+- R-042 | Say exactly how the business makes money | NN | R
+- R-043 | Make guarantees and policies easy to find | NN | R
+- R-044 | Correct mistakes publicly and quickly; provide a way to request corrections | STAN | R
+- R-045 | Link to official records rather than paraphrasing them | STAN | R
+- R-046 | Clearly label examples and samples, and say when they are real | STAN, CMA | S
+- R-047 | Date every example or statistic | STAN | S
+- R-048 | Numbers on the page match the live product exactly | STAN | S
+- R-049 | Consistent branding on every page and every channel | NN | R
+- R-050 | Explain where the data comes from and how often it updates | STAN | R
+- R-051 | Show what you don't do (e.g. never hold money) as clearly as what you do | NN | R
+- R-052 | Avoid anything that looks like an advert | NN, STAN | R
+- R-053 | First impression forms in about 50ms: no clutter or broken layout on the first screen | LIND | S
+- R-054 | Familiar layouts feel more trustworthy than novel ones | TUCH, LAWS | R
+- R-055 | Use the visitor's own words for their fears and needs | NN, REDISH | R
+- R-056 | Show the founder or team with a name and their reason for starting | STAN | R
+- R-057 | Make it easy to check you too (your own public record) | STAN | S
+- R-058 | Respond on every contact channel you list | STAN | R
+- R-059 | Never ask for more personal data than the task needs | UKLAW, GOV | R
+- R-060 | State plainly who sees the visitor's data and when | UKLAW, NN | R

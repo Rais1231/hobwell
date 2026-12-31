@@ -1,0 +1,102 @@
+# 3. Layout, grid and spacing
+
+- L-001 | Design mobile first, starting with a single column | GOV, LUKEW | R
+- L-002 | Design for ranges of screen sizes, never specific devices | GOV | R
+- L-003 | One column grid: 4 columns on phones, 8 on tablets, 12 on desktop | MAT, CARBON, MB | S
+- L-004 | Breakpoints by window class: under 600, 600 to 839, 840 to 1199, 1200 to 1599, 1600 and up | MAT | S
+- L-005 | Page margins: 16px on phones, 24px or more from tablets up | MAT | S
+- L-006 | One gutter width per breakpoint (16 to 32px) | MAT, CARBON | S
+- L-007 | Cap the content width (GOV.UK 1020px); never stretch text across the whole screen | GOV, RUI | S
+- L-008 | Main reading content in about two-thirds of the width | GOV | S
+- L-009 | Line length never more than 60 to 75 characters | EL, BRING, GOV | S
+- L-010 | Every space comes from one spacing scale; no arbitrary values | RUI, CARBON, MAT, GOV | S
+- L-011 | 8-point base for layout, 4-point for fine adjustments inside components | MAT | S
+- L-012 | Spacing steps grow non-linearly, no two steps closer than about 25% | RUI | S
+- L-013 | Start with too much white space, then remove it | RUI | R
+- L-014 | Space between groups is clearly larger than space inside groups | RUI, NN, LAWS | S
+- L-015 | A heading sits closer to its own content than to the block above | RUI, NN | S
+- L-016 | Sections of the same type have the same padding | GOV, CARBON | S
+- L-017 | More important elements get more space around them | NN, RUI | R
+- L-018 | Line heights and spacing sit on a shared baseline unit | GOV, CARBON, MB | S
+- L-019 | Components may use their own fixed widths; the grid is a guide, not a cage | RUI | R
+- L-020 | Elements that shouldn't grow (forms, cards of text) get sensible maximum widths | RUI, EL | S
+- L-021 | Input widths reflect the length of the expected answer | GOV, BAY | R
+- L-022 | Align elements to shared edges; keep distinct left edges to a minimum | MB, NN | S
+- L-023 | Left-align text; centre only short single lines | BUT, CARBON, GOV | S
+- L-024 | Never mix centred and left-aligned text in one block | BUT, RUI | S
+- L-025 | Balance visual weight either side of the page's centre line | NN | R
+- L-026 | Choose symmetry for calm and asymmetry for energy, deliberately | NN | R
+- L-027 | Section size follows importance; the hero is never smaller than a supporting section | NN | S
+- L-028 | The value and the main action are visible on the first screen at common sizes | NN | S
+- L-029 | No false floors; let the next section peek into view | NN | S
+- L-030 | Section headings sit on the same left edge down the page (layer cake) | NN | S
+- L-031 | Key content at the top left of each block, where scanning starts | NN | R
+- L-032 | Group by proximity before reaching for boxes and borders | RUI, NN | R
+- L-033 | Separate sections with background changes rather than lines | RUI | R
+- L-034 | Avoid cards inside cards unless the nesting means something | RUI | S
+- L-035 | Cards in a row share equal heights and line up their insides | CARBON, MAT | S
+- L-036 | Card rows: 2 to 4 across on desktop, 1 on phones | MAT, NN | S
+- L-037 | No horizontal scrolling at 320px wide (400% zoom) | WCAG | S
+- L-038 | Content reflows into one column; only tables and maps may scroll both ways | WCAG | S
+- L-039 | Layout survives user text spacing (line height 1.5, paragraphs 2x, letters 0.12em, words 0.16em) | WCAG | S
+- L-040 | Text resizes to 200% without anything being cut off | WCAG | S
+- L-041 | No fixed heights on anything containing text | EL, WCAG | S
+- L-042 | Use intrinsic sizing (min, max, clamp, ch) rather than fixed pixels | EL, UTOPIA | R
+- L-043 | Type and space scale fluidly between a minimum and maximum screen | UTOPIA, CARBON | S
+- L-044 | On very large screens, scale content up so it never becomes a narrow strip | UTOPIA, CARBON | S
+- L-045 | On phones, put main actions within easy thumb reach | HOOBER | R
+- L-046 | Touch targets at least 44pt (Apple) or 48dp (Material), with 8px between targets | HIG, MAT | S
+- L-047 | No target smaller than 24 by 24px | WCAG | S
+- L-048 | Sticky headers stay short and never hide focused content | NN, WCAG | S
+- L-049 | Sticky elements never cover the element with keyboard focus | WCAG | S
+- L-050 | Reserve space for images, embeds and banners so nothing jumps | VITALS | S
+- L-051 | Every image has an explicit aspect ratio or width and height | VITALS | S
+- L-052 | The order in the code matches the visual order | WCAG | S
+- L-053 | Never reorder content with CSS in a way that breaks reading or tab order | WCAG | S
+- L-054 | Pages of the same type share the same layout | NN, WCAG | R
+- L-055 | One focal point per view | NN, RUI | R
+- L-056 | Form actions line up on the left with the fields | LUKEW, GOV | S
+- L-057 | Group the main and secondary actions together, main first | GOV | S
+- L-058 | Labels above fields, so label and field are seen in one glance | LUKEW | S
+- L-059 | Forms in a single column | BAY, LUKEW | S
+- L-060 | Space between field groups is larger than between fields in a group | NN, LAWS | S
+- L-061 | White space around the main action makes it stand out | LAWS, NN | R
+- L-062 | Text and image splits use clear proportions (two-thirds and one-third, halves) | GOV, MB | S
+- L-063 | Main content in two-thirds, secondary in one-third | GOV | R
+- L-064 | A hero has one message, one action and at most one visual | NN, CXL | R
+- L-065 | People in photos look toward the content, not away from it | NN, CXL | R
+- L-066 | Important content never sits where ads usually go (banner blindness) | NN | R
+- L-067 | Important content never looks like an advert | NN | R
+- L-068 | Related elements line up on the same axis | MB | S
+- L-069 | Type sits on a baseline grid (multiples of the base line height) | MB, BRING | S
+- L-070 | On wide screens the margins grow and the content stays centred | MAT | S
+- L-071 | Footer link columns: 4 or 5 at most | NN | S
+- L-072 | Header about 64 to 80px tall on desktop, 56 to 64 on phones | MAT | S
+- L-073 | Show navigation openly on desktop; hidden menus cut discovery | NN | S
+- L-074 | Collapse navigation into a menu only when it no longer fits | NN | S
+- L-075 | The gap between a heading and its paragraph is the same everywhere | CARBON, GOV | S
+- L-076 | Generous white space signals quality and calm | NN, RUI | R
+- L-077 | Marketing pages use an expressive, airy scale; tools use a denser, productive one | CARBON | R
+- L-078 | Space between major sections uses the largest spacing steps | GOV, CARBON | S
+- L-079 | Corner radius comes from one small scale | MAT | S
+- L-080 | Nested corners: inner radius equals outer radius minus padding | MAT, RUI | S
+- L-081 | Shadows come from a few fixed elevation levels | MAT, RUI | S
+- L-082 | Shadows fall downward, as if lit from above | RUI | R
+- L-083 | Fewer borders: separate with space, background or shadow first | RUI | R
+- L-084 | No "container after container": box only what needs boxing | RUI, NN | R
+- L-085 | Section backgrounds alternate between two or three tones at most | RUI | S
+- L-086 | Icons keep their intended size (16 to 24px); enclose them if they must be larger | RUI, MAT | S
+- L-087 | Icons line up optically with the text beside them | RUI | R
+- L-088 | Each section has no more than three distinct left edges | MB | S
+- L-089 | Prefer equal column splits (halves, thirds, quarters) unless a split has a purpose | MB | R
+- L-090 | Padding inside a card is no larger than the gap between cards, so each card reads as one | LAWS, NN | S
+- L-091 | The visual order of importance matches the reading order | NN | R
+- L-092 | On wide screens keep primary content within the central two-thirds | GOV | S
+- L-093 | Never run text edge to edge on wide screens | GOV, RUI | S
+- L-094 | Test at 320, 375, 390, 768, 1024, 1440, 1920 and 2560px wide | GOV, WCAG | S
+- L-095 | Test at 200% and 400% zoom | WCAG | S
+- L-096 | Works in portrait and landscape; never lock orientation | WCAG | S
+- L-097 | Short screens (landscape phones) still show content; full-height heroes use min-height | WCAG, EL | S
+- L-098 | Full-screen sections use min-height with small-viewport units (svh), never fixed height | EL, VITALS | S
+- L-099 | Respect safe areas on notched phones | HIG | S
+- L-100 | Main actions appear in the same position on pages of the same type | NN, WCAG | R

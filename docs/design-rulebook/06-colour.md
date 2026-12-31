@@ -1,0 +1,60 @@
+# 6. Colour
+
+- C-001 | Few hues, many shades: each colour is a scale of 9 to 12 steps | RUI, RADIX | S
+- C-002 | Greys need 8 to 10 shades | RUI | S
+- C-003 | The brand colour needs 5 to 10 shades | RUI | S
+- C-004 | Each step has a job: backgrounds, component backgrounds, borders, solid fills, text | RADIX | R
+- C-005 | Text uses the darkest steps, which keep contrast on the lightest backgrounds | RADIX | S
+- C-006 | Build shades by adjusting saturation as well as lightness, not by tinting alone | RUI | R
+- C-007 | Increase saturation as shades move away from the middle | RUI | R
+- C-008 | Shift hue slightly when lightening or darkening so shades don't look washed out | RUI | R
+- C-009 | Tint the greys warm or cool to match the brand's temperature | RUI | R
+- C-010 | Avoid pure black; use a very dark tinted neutral | RUI | S
+- C-011 | Text contrast 4.5:1; large text 3:1 | WCAG | S
+- C-012 | Edges of inputs, buttons and controls 3:1 against what's around them | WCAG | S
+- C-013 | Focus indicators 3:1 against neighbouring colours | WCAG | S
+- C-014 | Colour is never the only way information is shown | WCAG | S
+- C-015 | Links in text differ by more than colour (underline) | WCAG | S
+- C-016 | Check the palette for the common colour-vision deficiencies | WCAG, MAT | S
+- C-017 | Red and green pairs always carry a second cue | WCAG | S
+- C-018 | Status colours mean the same everywhere: success green, warning amber, error red, information blue | CARBON, MAT, GOV | S
+- C-019 | The brand accent is kept for actions, so actions stand out | LAWS, RUI | S
+- C-020 | Most of the interface is neutral; colour is used sparingly for emphasis | RUI, NN | R
+- C-021 | Every background colour has a paired text colour defined for it | MAT | S
+- C-022 | Define colours by role (primary, surface, on-surface, outline), not by appearance | MAT, CARBON | S
+- C-023 | Use surface tones for layering instead of many borders | MAT | R
+- C-024 | Dark mode is designed, not inverted: lower saturation, raised surfaces lighter | MAT | R
+- C-025 | Dark mode avoids pure white text on pure black | MAT | S
+- C-026 | Colours follow familiar UK meanings: green for go or safe, red for stop or danger | NN | R
+- C-027 | The colour scheme matches the kind of service | NN | R
+- C-028 | No saturated colour on very large areas | MAT, ALBERS | R
+- C-029 | No strongly saturated complementary colours side by side (they vibrate) | ALBERS | R
+- C-030 | Judge colours in context on the page, never as swatches alone | ALBERS | R
+- C-031 | Adjust a colour for each background it sits on: the same colour looks different on each | ALBERS | R
+- C-032 | Check perceptual contrast too (APCA): about Lc 75 for body text, 60 for large | APCA, RADIX | S
+- C-033 | Never use low contrast as the way to de-emphasise text | NN | S
+- C-034 | Text on gradients or images keeps contrast across the whole area | WCAG, RUI | S
+- C-035 | Hover is one step darker or lighter on the scale | RADIX | S
+- C-036 | Pressed or active is a further step | RADIX | S
+- C-037 | Selected states change the background step and add a non-colour cue | RADIX, WCAG | S
+- C-038 | Subtle borders for non-interactive items; stronger borders for interactive ones | RADIX | S
+- C-039 | Solid fills (the purest step) for main buttons and brand moments | RADIX | R
+- C-040 | Button text 4.5:1 against its fill | WCAG | S
+- C-041 | Yellow, gold and amber fills take dark text; white text fails on them | RADIX, WCAG | S
+- C-042 | Status tags: a tinted background with darker text of the same hue | GOV, RADIX | S
+- C-043 | Charts stay readable without colour (labels or patterns) | WCAG, TUFTE | S
+- C-044 | Charts use no more than about 5 to 7 category colours | TUFTE, MAT | S
+- C-045 | Use colour to group related things consistently | LAWS | R
+- C-046 | Three hues at most, plus neutrals | RUI | S
+- C-047 | Colours live in named tokens; no raw colour values inside components | MAT, CARBON | S
+- C-048 | Token names describe the role (text-muted, surface-subtle), not the colour | CARBON | S
+- C-049 | Honour the system light or dark setting if both themes exist | MAT | S
+- C-050 | Work in Windows high-contrast mode: meaning never depends on background images | WCAG | S
+- C-051 | Hierarchy works in greyscale before any colour is added | RUI | S
+- C-052 | Error states: colour plus icon plus text, with a thicker field border | GOV | S
+- C-053 | Text selection colour keeps readable contrast | WCAG | S
+- C-054 | Section backgrounds use no more than two or three tones | RUI | S
+- C-055 | Photos are graded to sit comfortably with the palette | NN | R
+- C-056 | Interactive and non-interactive elements never share the same colour treatment | NN, LAWS | R
+- C-057 | Visited and unvisited links distinguishable where useful | GOV | S
+- C-058 | Each colour combination is tested at the size it's actually used | WCAG, APCA | S

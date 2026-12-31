@@ -1,0 +1,102 @@
+# 8. Accessibility (WCAG 2.2 A and AA in full, plus chosen AAA and practice)
+
+- A-001 | 1.1.1 Every non-text item has a text alternative serving the same purpose | WCAG | S
+- A-002 | 1.2.1 Recorded audio or video alone has a transcript or alternative | WCAG | R
+- A-003 | 1.2.2 Recorded video with sound has captions | WCAG | R
+- A-004 | 1.2.3 Recorded video has audio description or a full text alternative | WCAG | R
+- A-005 | 1.2.4 Live video has captions | WCAG | R
+- A-006 | 1.2.5 Recorded video has audio description | WCAG | R
+- A-007 | 1.3.1 Structure shown visually is also in the markup (headings, lists, labels, tables) | WCAG | S
+- A-008 | 1.3.2 The reading order in the code is meaningful | WCAG | S
+- A-009 | 1.3.3 Instructions don't rely on shape, size, position, colour or sound alone | WCAG | R
+- A-010 | 1.3.4 Works in both portrait and landscape | WCAG | S
+- A-011 | 1.3.5 Personal-data inputs declare their purpose (autocomplete) | WCAG | S
+- A-012 | 1.4.1 Colour is never the only signal | WCAG | S
+- A-013 | 1.4.2 Audio that plays automatically can be paused or stopped | WCAG | S
+- A-014 | 1.4.3 Text contrast 4.5:1, large text 3:1 | WCAG | S
+- A-015 | 1.4.4 Text resizes to 200% without loss | WCAG | S
+- A-016 | 1.4.5 Real text, not pictures of text | WCAG | S
+- A-017 | 1.4.10 Reflows at 320px wide with no sideways scrolling | WCAG | S
+- A-018 | 1.4.11 Controls, their states and meaningful graphics have 3:1 contrast | WCAG | S
+- A-019 | 1.4.12 Nothing breaks when users increase line, paragraph, letter and word spacing | WCAG | S
+- A-020 | 1.4.13 Content shown on hover or focus can be dismissed, hovered and stays visible | WCAG | S
+- A-021 | 2.1.1 Everything works with a keyboard | WCAG | S
+- A-022 | 2.1.2 No keyboard traps | WCAG | S
+- A-023 | 2.1.4 Single-key shortcuts can be turned off or remapped | WCAG | S
+- A-024 | 2.2.1 Time limits can be turned off, adjusted or extended | WCAG | S
+- A-025 | 2.2.2 Moving, scrolling or auto-updating content can be paused, stopped or hidden | WCAG | S
+- A-026 | 2.3.1 Nothing flashes more than three times a second | WCAG | S
+- A-027 | 2.4.1 A way to skip repeated blocks (skip link) | WCAG | S
+- A-028 | 2.4.2 Every page has a descriptive title | WCAG | S
+- A-029 | 2.4.3 Focus moves in a logical order | WCAG | S
+- A-030 | 2.4.4 Link purpose is clear from the link text and its context | WCAG | S
+- A-031 | 2.4.5 More than one way to find each page | WCAG | R
+- A-032 | 2.4.6 Headings and labels describe their topic or purpose | WCAG | R
+- A-033 | 2.4.7 Keyboard focus is always visible | WCAG | S
+- A-034 | 2.4.11 Focused elements are never entirely hidden by sticky content | WCAG | S
+- A-035 | 2.5.1 Multi-finger or path gestures have a single-pointer alternative | WCAG | S
+- A-036 | 2.5.2 Actions complete on release and can be cancelled | WCAG | S
+- A-037 | 2.5.3 Accessible names contain the visible label text | WCAG | S
+- A-038 | 2.5.4 Motion-triggered actions have an alternative and can be turned off | WCAG | S
+- A-039 | 2.5.7 Dragging has a single-pointer alternative | WCAG | S
+- A-040 | 2.5.8 Targets at least 24 by 24px, or spaced to match | WCAG | S
+- A-041 | 3.1.1 The page language is set (en-GB) | WCAG | S
+- A-042 | 3.1.2 Passages in another language are marked | WCAG | S
+- A-043 | 3.2.1 Focusing an element never changes context by itself | WCAG | S
+- A-044 | 3.2.2 Changing a setting never changes context unexpectedly | WCAG | S
+- A-045 | 3.2.3 Navigation repeated across pages stays in the same order | WCAG | R
+- A-046 | 3.2.4 Same function, same name, across pages | WCAG | R
+- A-047 | 3.2.6 Help and contact appear in the same place on every page | WCAG | R
+- A-048 | 3.3.1 Errors are identified and described in text | WCAG | S
+- A-049 | 3.3.2 Inputs have labels or instructions | WCAG | S
+- A-050 | 3.3.3 Error messages suggest a fix when one is known | WCAG | R
+- A-051 | 3.3.4 Legal, financial or data submissions can be checked, corrected or reversed | WCAG | R
+- A-052 | 3.3.7 Information already entered is never asked for again in the same process | WCAG | S
+- A-053 | 3.3.8 Sign-in needs no memory or puzzle test (paste and password managers allowed) | WCAG | S
+- A-054 | 4.1.2 Every control has a name, role and value assistive technology can read | WCAG | S
+- A-055 | 4.1.3 Status messages are announced without moving focus | WCAG | S
+- A-056 | AAA 2.5.5 Targets at least 44 by 44px (adopted for Hobwell) | WCAG, HIG | S
+- A-057 | AAA 2.4.13 Focus indicator at least 2px thick and 3:1 against its surroundings (adopted) | WCAG | S
+- A-058 | AAA 2.4.12 Focused elements never even partly hidden by sticky content (adopted) | WCAG | S
+- A-059 | AAA 2.4.10 Content is organised with section headings (adopted) | WCAG | S
+- A-060 | AAA 2.3.3 Motion from interactions can be turned off; respect reduced-motion settings (adopted) | WCAG | S
+- A-061 | AAA 1.4.8 Lines under 80 characters, no justified text, line spacing 1.5 (adopted) | WCAG | S
+- A-062 | AAA 3.1.5 Plain language; aim for a reading age of about 9 (adopted) | WCAG, GOV | S
+- A-063 | AAA 3.1.4 Abbreviations are expanded on first use where unclear (adopted) | WCAG | R
+- A-064 | AAA 2.4.9 Link text alone explains the link (adopted where practical) | WCAG | S
+- A-065 | AAA 2.2.4 No interruptions except emergencies (no pop-ups) | WCAG | S
+- A-066 | AAA 3.3.5 Help is available in context | WCAG | R
+- A-067 | AAA 1.4.6 Body text aims for 7:1 contrast where the palette allows | WCAG | S
+- A-068 | The skip link becomes visible when focused | A11Y, GOV | S
+- A-069 | Exactly one main landmark | A11Y, WEBAIM | S
+- A-070 | Repeated landmarks (two navigations) have distinct labels | MAT, A11Y | S
+- A-071 | First rule of ARIA: use native HTML elements before adding ARIA | APG, WEBAIM | S
+- A-072 | No positive tabindex values | A11Y | S
+- A-073 | Never put aria-hidden on anything focusable | A11Y | S
+- A-074 | No empty links and no empty buttons | WEBAIM | S
+- A-075 | No missing form labels | WEBAIM | S
+- A-076 | No missing alt text | WEBAIM | S
+- A-077 | No low-contrast text (the commonest failure, on 84% of homepages) | WEBAIM | S
+- A-078 | Decorative images have empty alt text | WCAG, A11Y | S
+- A-079 | Meaningful inline SVGs have a title or label; decorative ones are hidden | A11Y | S
+- A-080 | Dialogs trap focus while open and return it to the trigger when closed | APG | S
+- A-081 | Accordions use buttons with aria-expanded | APG | S
+- A-082 | Tabs follow the WAI-ARIA tabs pattern (arrow keys, roles) | APG | S
+- A-083 | Carousels avoided; if used, they have pause and keyboard controls | APG, NN | S
+- A-084 | Moving to a new view moves focus sensibly and announces the change | APG | S
+- A-085 | Honour high-contrast and forced-colour modes | WCAG | S
+- A-086 | Videos carry captions and a transcript | WCAG | R
+- A-087 | Documents (PDFs) are accessible or have an HTML alternative | GOV, WCAG | R
+- A-088 | Test every journey with a keyboard alone | A11Y, GOV | S
+- A-089 | Test with a screen reader (VoiceOver and NVDA) | A11Y, GOV | R
+- A-090 | Test at 200% and 400% zoom | WCAG | S
+- A-091 | Automated tools catch only part of the problems: always add manual checks | WEBAIM, GOV | R
+- A-092 | Publish an accessibility statement | GOV | R
+- A-093 | Inclusive principle: provide a comparable experience for everyone | IDP | R
+- A-094 | Inclusive principle: consider the situation (bright sun, one hand, noise) | IDP | R
+- A-095 | Inclusive principle: be consistent | IDP | R
+- A-096 | Inclusive principle: give people control | IDP | R
+- A-097 | Inclusive principle: offer choice in how to complete tasks | IDP | R
+- A-098 | Inclusive principle: prioritise the main content | IDP | R
+- A-099 | Inclusive principle: add value with features that help everyone | IDP | R
+- A-100 | Fewer elements and less ARIA: complexity correlates with more errors | WEBAIM | R
