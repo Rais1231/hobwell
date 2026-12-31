@@ -69,67 +69,6 @@ export function contactPage() {
   return draft('/contact', 'Contact Hobwell | Hobwell', 'Message Hobwell on WhatsApp or email. Monday to Saturday, 8am to 6pm, replies within 2 working hours.', 'Contact', body)
 }
 
-const QA: { group: string; items: [string, string][] }[] = [
-  {
-    group: 'Checking a builder',
-    items: [
-      ['Is it free?', 'Yes. Checks are free for homeowners, with no account.'],
-      ['Will the builder know it was me?', 'No. Checks are anonymous, and we never tell a builder who looked.'],
-      ['Where does the information come from?', 'Companies House, HMRC and Ofcom. Company records are never more than a day old. <a class="link" href="/rules#checks-title">How Hobwell reads the record</a>'],
-      ['What can’t a check tell me?', 'How good their work is, or whether they’re insured. Always get written quotes and ask to see insurance and registrations.'],
-      ['My builder isn’t on the list. What now?', 'Sole traders and partnerships aren’t on the company register. <a class="link" href="/check#not-a-company">See the other checks you can do</a>.'],
-    ],
-  },
-  {
-    group: 'Quotes and paying',
-    items: [
-      ['Do you see my quote?', 'No. The quote checker reads it in your browser and nothing is sent to us.'],
-      ['How much deposit should I pay?', 'As little as possible, linked to materials, with the rest in stages as work is done. Pay by credit card where you can. <a class="link" href="/tools/quote-analyser">Check your quote</a>'],
-      ['Does Hobwell ever hold my money?', 'Never. You pay the builder directly.'],
-    ],
-  },
-  {
-    group: 'Watching a company',
-    items: [
-      ['What emails will I get?', 'Only an email if the company’s record changes, such as insolvency, a strike-off proposal or overdue accounts. Nothing else.'],
-      ['How do I stop them?', 'Every email has a link to stop watching. One press of the button and we delete the alert.'],
-    ],
-  },
-  {
-    group: 'Hobwell',
-    items: [
-      ['How does Hobwell make money?', 'Builders pay one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.'],
-      ['Is Hobwell part of the government?', 'No. Hobwell is an independent company that reads public records.'],
-      ['How does Hobwell check builders who join?', 'They show us ID and insurance, and we check both. You’ll see it on their company check.'],
-    ],
-  },
-]
-
-export function helpPage() {
-  const groups = QA.map(
-    (g, gi) => `
-          <section class="stack gap-1" aria-labelledby="g${gi}">
-            <h2 id="g${gi}" class="h3">${g.group}</h2>
-            ${g.items.map(([q, a]) => `<details class="qa-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}
-          </section>`,
-  ).join('')
-  const body = `
-    <section class="section section--short" aria-labelledby="page-title">
-      <div class="container grid top">
-        <div class="span-8 stack gap-4">
-          <div class="stack gap-2">
-            <h1 id="page-title" class="h1 h1--result">Help</h1>
-            <p class="lead">Short answers to what people ask most. Can’t find yours? <a class="link" href="/contact">Message us</a>.</p>
-          </div>
-          ${groups}
-        </div>
-        ${emergencies}
-      </div>
-    </section>`
-  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QA.flatMap(g => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } }))) }
-  return shellPage({ title: 'Help | Hobwell', description: 'Answers about checking a builder, quotes and deposits, watching a company, and how Hobwell works.', path: '/help', noindex: true, crumbs: [{ label: 'Home', href: '/' }, { label: 'Help' }], body, jsonLd: [faq] })
-}
-
 export function aboutPage() {
   const body = `
     <section class="section section--short" aria-labelledby="page-title">
