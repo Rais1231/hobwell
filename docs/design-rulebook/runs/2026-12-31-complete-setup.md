@@ -77,7 +77,7 @@ because the old page had it; each item is in because a source asks for it.
   how we're open (/open, Stanford: openness builds credibility), jobs waiting for trades, privacy and cookies,
   accessibility. Not brought back: /experiences (illustrative examples, F-073 / V-025), /new, /no-lead-fees and /join
   (duplicates of /business), /check/companies, the Wickes link (the page already runs that check in place).
-  Homepage internal links: 18 before, 25 now.
+  Homepage links to site pages: 16 before, 21 now (the live homepage has 27).
 - **Head (X-041 to X-047; Search Central, Open Graph, schema.org, Front-End Checklist).** Canonical to "/",
   theme-color from the new palette (#121A26, not the old green), favicons, manifest, Open Graph and Twitter tags
   echoing the new headline (H-090), a new share image made from the new hero (img/share/home-new.jpg, 1200x630),
