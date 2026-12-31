@@ -312,3 +312,8 @@ article p { max-width: 30em; }
 .notice.is-ask { background: var(--ask-bg); color: var(--ask-text); }
 .btn-danger { background: var(--error); color: var(--on-action); border: 2px solid var(--error); }
 .gap-6 { gap: var(--s-6); }
+
+/* Privacy summary (lib/pages/privacy-page.ts): label above its sentence. */
+.summary-rows div { flex-direction: column; align-items: flex-start; gap: 4px; }
+.summary-rows dt { font-weight: var(--weight-strong); color: var(--text); }
+.summary-rows dd { text-align: left; font-weight: var(--weight-regular); color: var(--text); max-width: 31em; }

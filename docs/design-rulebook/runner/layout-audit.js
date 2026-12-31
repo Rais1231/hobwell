@@ -21,7 +21,7 @@
   const pairs = []; document.querySelectorAll('main .grid').forEach(g => { const cards = [...g.children].filter(c => c.classList.contains('card') && vis(c)); if (cards.length === 2) { const [a, b] = cards.map(c => c.getBoundingClientRect()); if (Math.abs(a.top - b.top) < 4 && Math.abs(a.bottom - b.bottom) > 8) pairs.push(Math.round(a.height) + ' vs ' + Math.round(b.height)); } });
   out.push('side-by-side cards with uneven bottoms: ' + (pairs.join('; ') || 'none'));
   const secs = [...document.querySelectorAll('main > section')].map(s => Math.round(s.getBoundingClientRect().height / z));
-  const hero = document.querySelector('main > section').getBoundingClientRect();
+  const hero = document.querySelector('main > section, main > article > section').getBoundingClientRect();
   out.push('sections (CSS px): ' + secs.join(',') + ' | hero ends ' + Math.round(hero.bottom) + ' of ' + H + ' screen px (' + Math.round(hero.bottom / H * 100) + '%)');
   out.push('overflow ' + (document.documentElement.scrollWidth > W));
   return out.join('\n');
