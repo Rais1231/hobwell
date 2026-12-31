@@ -35,3 +35,19 @@ Tested with fetch intercepted (no real account): empty email error, "Check your 
 expired state, a rejected token goes to the expired state, the token is removed from the address.
 Runner: H1 and main-button counts only include what's shown (pages with steps keep other steps hidden).
 Checks at 390 and 1440: pass except I-036, L-018.
+
+## Account home (draft: /draft/account)
+Order from Y-073: the person's own things first, settings last. Nothing from the old page (no time-of-day greeting,
+no "Handy for your home" or check-in blocks, no example cards).
+| Part | Rule or fact |
+| --- | --- |
+| Confirm-your-email notice at the top until confirmed | R-058; unchanged behaviour |
+| Saved companies with their result in the site colour code, a one-line summary, Remove | Y-073, C-018 |
+| Empty state: one line and "Check a builder" | Y-093 |
+| Your latest job and where it stands, linking to jobs and quotes | Y-073; unchanged status wording logic |
+| Family helpers: what they can and can't do, up to 3, invites last 14 days | Facts from lib/family-helpers.ts and the API errors |
+| Settings: signed-in email, Sign out visible, Delete in a disclosure with password | Y-074, Y-075 |
+| "This deletes your account, saved companies, jobs and helpers" | Checked: lib/auth.ts deleteUser.afterDelete removes them |
+Tested with made-up data through the browser's network mocking (no real account): name in the heading, summary,
+both saved rows with the right colours, job status, confirm-email notice.
+Checks at 390 and 1440: pass (only I-036, L-018 excluded as before).
