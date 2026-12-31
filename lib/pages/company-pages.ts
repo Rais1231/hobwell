@@ -96,7 +96,7 @@ export function aboutPage() {
 
           <div class="stack gap-2">
             <h2 class="h2">Who runs it</h2>
-            <p>Rais Latif, in High Wycombe. He started Hobwell because hiring a builder was messy, and so was being one.</p>
+            <p>Rais Latif, in High Wycombe. He started Hobwell because getting work done was slow and full of hassle.</p>
           </div>
 
           <div class="stack gap-2">
