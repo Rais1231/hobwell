@@ -98,9 +98,9 @@ const pages = [
   { source: '/reset-password', destination: '/draft/reset-password' },
   { source: '/check', destination: '/draft/check' },
   { source: '/doorstep', destination: '/draft/doorstep' },
-  // Not swapped: the new page doesn't have the paid support forms (Stripe checkout and its ?paid= return) or the
-  // ?claim= landing for companies customers asked about.
-  { source: '/business', destination: '/hobwell/business.html' },
+  // Swapped 31 Dec, with the paid support forms (Stripe checkout, ?paid= and ?cancelled= returns) and the ?claim=,
+  // ?invite= and ?quoted= arrivals carried over (runs/2026-12-31-trades-rebuild.md).
+  { source: '/business', destination: '/draft/business' },
   { source: '/tools', destination: '/draft/tools' },
   { source: '/tools/quote-analyser', destination: '/draft/quote' },
   { source: '/guides', destination: '/draft/guides' },

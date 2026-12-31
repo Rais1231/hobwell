@@ -36,3 +36,16 @@ none yet, so none shown. Open: how long the ID and insurance check takes (Y-049 
 
 Runner fixes: type.js handles pages without every heading level; colour.js handles pages with no text links.
 Checks at 390 and 1440: pass except W-022 on "Join Hobwell" (a name), I-036, L-018.
+
+## 31 Dec: old features carried over, then swapped live (/business now serves this page)
+Every feature of the old /business page kept, with new words and facts from code:
+- Paid business support: the 4 card packages with names, prices and contents read from lib/support-orders.ts (the
+  list the server charges from), admin support by email, the booking form to Stripe Checkout, "start now" consent,
+  the ?paid= thank-you and ?cancelled= note (Stripe returns to /business#forms), 14-day cancellation, not-regulated-
+  advice note, Google listing promise (3 working days, lib/google-promise.ts).
+- Arrivals: ?claim= (stored as hobwell-claim for the profile page, join link carries the claim, ask count from
+  /api/check/ask), ?invite= with service and district (only Hobwell's own SERVICES), ?quoted=.
+- Fee calculator (same bands and "<" rule as lib/match-fees.ts), the Checked badge and share link, sign in, jobs
+  waiting near you, and FAQ answers for registrations, getting paid and who owns the customer.
+- Now indexable (the old page was). Tested: booking form with a mocked checkout (no real payment), claim arrival,
+  calculator, at 390 and 1440.
