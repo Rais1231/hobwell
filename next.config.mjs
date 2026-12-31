@@ -83,7 +83,8 @@ const NEW_GUIDES = 'how-to-check-a-builder-is-reputable|what-insurance-should-a-
 /** @type {import('next').NextConfig} */
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
-  { source: '/brief', destination: '/hobwell/brief.html' },
+  // /brief on the new design (lib/pages/brief-page.ts, 31 Dec 2026). Rollback: destination '/hobwell/brief.html'.
+  { source: '/brief', destination: '/draft/brief' },
   { source: '/help', destination: '/draft/help' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/accessibility', destination: '/draft/accessibility' },
@@ -190,6 +191,7 @@ const nextConfig = {
       { source: '/draft/:page(help|accessibility|about|sign-in|sign-up|account|forgot-password|reset-password|check|doorstep|tools|guides|contact)', destination: '/:page', permanent: true },
       { source: `/draft/guides/:slug(${NEW_GUIDES})`, destination: '/guides/:slug', permanent: true },
       { source: '/draft/quote', destination: '/tools/quote-analyser', permanent: true },
+      { source: '/draft/brief', destination: '/brief', permanent: true },
       ...previousSiteRedirects,
       ...townTradeRedirects,
     ]

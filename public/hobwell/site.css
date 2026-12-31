@@ -434,3 +434,43 @@ article p { max-width: 30em; }
   .has-error .search input { border-color: var(--error); border-width: 3px; }
   .dark .has-error .search input { border-color: var(--error-on-dark); }
 }
+/* /brief (lib/pages/brief-page.ts, public/hobwell/brief.js). The script shows and hides a few parts with a
+   "hidden" class, so those parts honour it here. */
+.option-panel.hidden, #questions-content.hidden, .toast.hidden, #brief-view.hidden { display: none; }
+.pre-line { white-space: pre-line; }
+.brief-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); color: var(--text-muted); font-size: var(--step-small); }
+.brief-steps [aria-current="step"], .brief-steps .is-done { color: var(--text); font-weight: var(--weight-strong); }
+.brief-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; }
+.brief-paper { background: var(--surface-subtle); border-radius: 16px; padding: var(--s-3); }
+.send-panel { align-self: start; }
+@media (min-width: 1024px) { .send-panel { position: sticky; top: var(--s-3); } }
+.review-track { height: 6px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+.review-track > div { height: 100%; width: 0; background: var(--ok-mark); transition: width .3s ease; }
+@media (prefers-reduced-motion: reduce) { .review-track > div { transition: none; } }
+.chip-row, .chip-grid { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.chip-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.chip { min-height: 44px; padding: 0 var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; background: var(--surface-raised); color: var(--link); font: inherit; font-size: var(--step-small); text-align: left; cursor: pointer; }
+.chip:hover { background: var(--surface-subtle); }
+.menu-field { position: relative; }
+.field-label { font-weight: var(--weight-strong); }
+.select-btn { width: 100%; min-height: 48px; padding: 0 var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; background: var(--surface-raised); font: inherit; font-size: var(--step-body); color: var(--text); text-align: left; cursor: pointer; }
+.option-panel { position: absolute; inset-inline: 0; top: calc(100% + 4px); z-index: 30; max-height: 15rem; overflow-y: auto; background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 4px; box-shadow: 0 8px 24px rgba(18, 26, 38, .12); }
+.option { display: block; width: 100%; min-height: 44px; padding: 0 var(--s-2); border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--step-body); color: var(--text); text-align: left; cursor: pointer; }
+.option:hover, .option:focus-visible, .option.is-selected { background: var(--surface-subtle); }
+.password-row { display: flex; gap: var(--s-1); align-items: center; }
+.password-row input { flex: 1; min-width: 0; }
+.brief-dialog { width: min(40rem, calc(100% - 2rem)); max-height: 90dvh; overflow-y: auto; border: 0; border-radius: 16px; padding: var(--s-3); color: var(--text); background: var(--surface-raised); }
+.brief-dialog::backdrop { background: rgba(18, 26, 38, .55); }
+.brief-dialog textarea, .brief-dialog input:not([type="file"]) { width: 100%; }
+.photo-pick { cursor: pointer; display: inline-flex; min-height: 44px; align-items: center; }
+.quote-box { background: var(--surface-subtle); border-radius: 12px; padding: var(--s-2); }
+.toast { position: fixed; inset-inline: var(--s-2); bottom: var(--s-3); z-index: 50; margin-inline: auto; max-width: 32rem; background: var(--surface-raised); border-radius: 12px; padding: var(--s-2); box-shadow: 0 12px 32px rgba(18, 26, 38, .18); }
+.toast.flex { display: block; }
+.visitor-card { position: fixed; inset-inline: var(--s-1); bottom: var(--s-1); z-index: 40; background: var(--surface-raised); border-radius: 16px; padding: var(--s-2); box-shadow: 0 12px 32px rgba(18, 26, 38, .18); }
+@media (min-width: 640px) { .visitor-card { inset-inline: auto var(--s-3); bottom: var(--s-3); width: 24rem; } }
+.visitor-card-head { display: flex; justify-content: space-between; gap: var(--s-1); align-items: start; }
+.icon-btn { min-width: 44px; min-height: 44px; border: 0; background: none; border-radius: 999px; color: var(--text-muted); cursor: pointer; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.check-row input { padding: 0; }
+.section--quiet p { max-width: 30em; }
+.hp-field input { height: 0; padding: 0; border: 0; }
