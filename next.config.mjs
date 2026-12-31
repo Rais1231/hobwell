@@ -74,8 +74,8 @@ export const swapRedirects = [
 
 // The swap (docs/homepage-redesign/LAUNCH.md): redesigned pages are served from their app/draft/* handlers at the real
 // addresses. Rollback: revert this change and these addresses go back to the old /hobwell/*.html files, still in place.
-// Not swapped yet: /privacy (open legal items), town and trade-in-town pages (their indexing rules are not on the new
-// template yet), and the pages still in the old design.
+// Not swapped yet: /privacy (open legal items) and the pages still in the old design. Town, trade hub and
+// trade-in-place pages moved to the new design in their own route handlers (lib/town-routes.ts), 31 Dec 2026.
 const NEW_GUIDES = 'how-to-check-a-builder-is-reputable|what-insurance-should-a-builder-have|signs-of-a-cowboy-builder|how-to-get-money-back-from-a-builder'
 
 /** @type {import('next').NextConfig} */
