@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Hobwell: check a UK builder before you pay (draft)</title>
-  <meta name="description" content="In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Free, no sign-up, and they never know it was you.">
+  <meta name="description" content="Type your builder’s name and see their company’s official record in seconds: trading, accounts on time, no banned directors. Free, no sign-up.">
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step4-2">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
@@ -237,9 +237,9 @@
       <div class="container grid">
         <div class="span-8 stack gap-4">
           <div class="stack gap-2">
-            <p class="label">Free builder check for homeowners</p>
+            <p class="label">Free for UK homeowners</p>
             <h1 id="hero-title" class="h1">The right builder.<br> The right price.<br> <span class="accent">Sorted.</span></h1>
-            <p class="lead">In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Before you pay a penny.</p>
+            <p class="lead">Type your builder’s name and see their company’s official record in seconds. Is it trading? Are its accounts late? Has a director been banned?</p>
           </div>
           <div class="stack gap-2">
           <form class="stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder" novalidate data-search-form>
@@ -249,7 +249,7 @@
               <p id="q-top-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
               <div class="search">
                 <input id="q-top" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-top-list" aria-describedby="q-top-hint q-top-error" data-suggest data-answer="q-top-answer">
-                <button class="btn btn-main" type="submit">Check them</button>
+                <button class="btn btn-main" type="submit">Check this builder</button>
                 <ul id="q-top-list" class="suggest" role="listbox" aria-label="Matching companies" hidden></ul>
               </div>
               <p class="sr-only" role="status" data-suggest-status="q-top"></p>
@@ -258,12 +258,12 @@
           <!-- The answer appears right under the search box, where the visitor is looking (Norman: feedback; Gestalt:
                proximity). Outside the search form because it contains its own "watch this company" form. -->
           <div id="q-top-answer" class="answer" hidden></div>
-          <p class="small">Free, <span class="nowrap">no sign-up</span>, and the builder never knows it was you.</p>
-          <p class="small">Sole trader? <a class="link" href="/check">Check their website or VAT number</a> instead.</p>
+          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you.</p>
+          <p class="small">Sole trader? They’re not on the company register, so <a class="link" href="/check">check their phone number, website or VAT number</a>.</p>
           <!-- Single focus (NN/g, Krug): no example card competing with the search. Real content on demand instead (Fogg). -->
-          <p class="small">Not sure what you get? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">See a real check: Wickes Building Supplies</button></p>
+          <p class="small">Not sure what you’ll see? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">Try it on Wickes Building Supplies</button></p>
           </div>
-          <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old.</p>
+          <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old. The record shows how the company is run, not how good its work is.</p>
         </div>
       </div>
     </section>
@@ -271,14 +271,14 @@
     <section class="section" aria-labelledby="how-title">
       <div class="container grid top">
         <div class="section-head stack gap-2">
-          <h2 id="how-title" class="h2">4&nbsp;checks before you pay a builder</h2>
-          <p>Do them in this order. All 4 are free.</p>
+          <h2 id="how-title" class="h2">Check 4&nbsp;things before you pay a deposit</h2>
+          <p>All 4 are free. Most people do them in this order.</p>
         </div>
         <ol class="checks">
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">Read the quote</h3><p>Spots a big deposit, a request for cash, no VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">Check the price</h3><p>Compare it with typical UK prices for 56 common jobs.</p><a class="link link-block" href="/quote-check">Check a price</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">Check the company</h3><p>Is it active? Are its accounts on time? Are any directors banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
-          <li class="step stack gap-1"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p>Builders who join Hobwell show ID and insurance we’ve checked. You’ll see it on their company check.</p></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p>See typical UK prices for 56 common jobs, from a dripping tap to a new boiler.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
+          <li class="step stack gap-1"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID and insurance</h3><p>Builders who join Hobwell show us ID and insurance, and we check both. You’ll see it on their company check.</p></li>
         </ol>
       </div>
     </section>
@@ -289,22 +289,22 @@
           <h2 id="next-title" class="h2">Got a quote? Check it before you sign.</h2>
         </div>
         <form id="quote-form" class="span-8 card stack gap-3" action="/tools/quote-analyser" method="get" novalidate>
-          <h3 class="h3">Checks 1 and 2: the quote and its price</h3>
+          <h3 class="h3">Paste your quote</h3>
           <div class="field">
-            <label for="quote">The quote</label>
-            <p id="quote-hint" class="hint">Paste it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask.</p>
+            <label for="quote">Your builder’s quote</label>
+            <p id="quote-hint" class="hint">Copy it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask.</p>
             <p id="quote-error" class="error" role="alert">Error: paste a bit more of the quote, at least a few lines.</p>
             <textarea id="quote" name="quote" maxlength="30000" aria-describedby="quote-hint quote-error"></textarea>
           </div>
           <div style="display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap">
             <button class="btn btn-secondary" type="submit">Check the quote</button>
-            <a class="link link-block" href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer">WhatsApp us the quote<span class="sr-only"> (opens WhatsApp)</span></a>
+            <a class="link link-block" href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer">Send it to us on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
           </div>
         </form>
         <div class="span-4 card stack gap-3">
           <div class="stack gap-1">
-            <h3 class="h3">If check 3 flags something: ask first</h3>
-            <p>Your check lists the questions that fit what it found. For example:</p>
+            <h3 class="h3">Something flagged? Ask before you pay.</h3>
+            <p>Your check gives you questions that fit what it found. For example:</p>
           </div>
           <ul class="ticks">
             <li>Can you put the full price in writing before you start?</li>
@@ -318,7 +318,7 @@
     <section class="section section--short" aria-labelledby="catch-title">
       <div class="container grid">
         <div class="span-4 stack gap-2">
-          <h2 id="catch-title" class="h2">What’s the catch? There isn’t one.</h2>
+          <h2 id="catch-title" class="h2">Free for you. Here’s how we’re paid.</h2>
           <blockquote class="quote stack gap-1">
             <p>“I started Hobwell because matching homeowners with good builders, and builders with good customers, was far too messy.”</p>
             <p class="small">Rais Latif, founder, High Wycombe. Hobwell Ltd is company&nbsp;17643305: <a class="link" href="/check/17643305">Hobwell’s own check</a>.</p>
@@ -336,8 +336,8 @@
     <section class="section section--short dark" aria-labelledby="none-title">
       <div class="container grid" style="align-items:center">
         <div class="span-8 stack gap-2">
-          <h2 id="none-title" class="h2">No builder? Get up to 3&nbsp;checked quotes.</h2>
-          <p>Describe the job once. Checked local builders quote, nobody can pay to be first, and your number stays hidden until you choose.</p>
+          <h2 id="none-title" class="h2">Need a builder? Up to 3&nbsp;checked quotes.</h2>
+          <p>Describe the job once. Up to 3 local builders we’ve checked will quote. Your number stays hidden until you pick one.</p>
           <p class="small">Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
         </div>
         <a class="span-4 end btn btn-secondary" href="/brief">Get checked quotes</a>
@@ -347,13 +347,13 @@
     <section class="section section--short" aria-labelledby="last-title">
       <div class="container grid">
         <form class="span-8 stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder, end of page" novalidate data-search-form>
-          <h2 id="last-title" class="h2">About to pay a builder? Check them first.</h2>
+          <h2 id="last-title" class="h2">Paying a deposit? Check the builder first.</h2>
           <div class="field">
             <label for="q-end">Builder’s name, company number or phone number</label>
             <p id="q-end-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
             <div class="search">
               <input id="q-end" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-end-list" aria-describedby="q-end-error" data-suggest data-answer="q-end-answer">
-              <button class="btn btn-main" type="submit">Check them</button>
+              <button class="btn btn-main" type="submit">Check this builder</button>
               <ul id="q-end-list" class="suggest" role="listbox" aria-label="Matching companies" hidden></ul>
             </div>
             <p class="sr-only" role="status" data-suggest-status="q-end"></p>

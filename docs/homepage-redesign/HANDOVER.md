@@ -27,7 +27,8 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 ## Decisions so far (don't undo without asking)
 - Headline: "The right builder. The right price. Sorted." (his). Alternatives to test with homeowners: "Reviews can be bought. Official records can’t.", "Check a builder before you pay a penny.", "Is your builder who they say they are? Find out in seconds."
 - Hero is single-focus: headline, search, then the answer appears directly under the search. "See a real check: Wickes Building Supplies" runs a live check. No card beside the search (it copied the old homepage and broke one-focal-point).
-- Lead: "In seconds, see if a builder’s company is active, files its accounts on time and has no banned directors. Before you pay a penny."
+- Wording rebuilt from chapter 11 (runs/2026-12-31-wording-build.md), around the homeowner's word "deposit".
+  Lead: "Type your builder’s name and see their company’s official record in seconds. Is it trading? Are its accounts late? Has a director been banned?" Button: "Check this builder". Sources' headline to test: "Is your builder legit? Check before you pay a deposit."
 - Proof line: "Reviews can be bought. Official records can’t." Records are cached for a day: never say "live".
 - Sections: hero, 4 checks before you pay, quote check, "What’s the catch?" (founder quote is a DRAFT awaiting his wording), no-builder band, final search, footer.
 - Font: Atkinson Hyperlegible Next, self-hosted; fluid modular scale (body 18 to 20px, ratio 1.2 to 1.25); body line spacing 1.5 (beats the 4px rhythm rule, recorded).
