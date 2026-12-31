@@ -35,7 +35,7 @@
   <script src="/hobwell/site-core.js" defer></script>
   <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
   <script src="/hobwell/journey.js" defer></script>
-  <link rel="stylesheet" href="/hobwell/site.css?v=38">
+  <link rel="stylesheet" href="/hobwell/site.css?v=42">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -83,13 +83,10 @@
           <!-- The answer appears right under the search box, where the visitor is looking (Norman: feedback; Gestalt:
                proximity). Outside the search form because it contains its own "watch this company" form. -->
           <div id="q-top-answer" class="answer" hidden></div>
-          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you. It works for the builder you’ve already found, listed with us or not.</p>
-          <p class="small">Sole trader? They’re not on the company register, so <a class="link" href="/check">check their phone number, website or VAT number</a>.</p>
-          <!-- Single focus (NN/g, Krug): no example card competing with the search. Real content on demand instead (Fogg). -->
-          <p class="small">Not sure what you’ll see? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">Try it on Wickes Building Supplies</button></p>
+          <!-- Design review (runs/2026-12-31-design-review.md): one reassurance line under the search, the rest moved
+               to the trust strip below at normal size (RUI T-048, Krug). Single focus: real content on demand (Fogg). -->
+          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you. <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">See an example: Wickes Building Supplies</button></p>
           </div>
-          <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old. The record shows how the company is run, not how good its work is.</p>
-          <p class="small">Hobwell is an independent company, not part of Companies House or the government.</p>
         </div>
         <!-- Photo built from chapter 13 (runs/2026-12-31-photo.md): story appeal with the quote and the van (Ogilvy),
              gaze into the page (CXL), soft side light, low-key for the dark band (Albers). Interim until a real photo.
@@ -101,6 +98,16 @@
           </picture>
           <figcaption class="small">Quote on the table, van outside: the moment to check.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section section--slim trust-strip" aria-label="Why you can trust the check">
+      <div class="container grid">
+        <ul class="span-12 trust-list">
+          <li><strong>Reviews can be bought. Official records can’t.</strong> We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>. Records are never more than a day old.</li>
+          <li><strong>Works for any builder</strong>, listed with us or not. Sole trader? <a class="link" href="/check">Check their phone number, website or VAT number</a>.</li>
+          <li><strong>Independent.</strong> Not part of Companies House or the government. The record shows how a company is run, not how good its work is.</li>
+        </ul>
       </div>
     </section>
 

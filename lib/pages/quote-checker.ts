@@ -122,11 +122,17 @@ function messageButtons(message: string, kind: 'ask' | 'price') {
   return `
             <div class="qc-actions">
               <a class="btn btn-secondary" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" data-${kind}="whatsapp">Send on WhatsApp<span class="sr-only">: ${what} (opens WhatsApp)</span></a>
-              <a class="btn btn-secondary" href="sms:?&amp;body=${encodeURIComponent(message)}" data-${kind}="text">Send as a text<span class="sr-only">: ${what}</span></a>
-              <a class="btn btn-secondary" href="mailto:?subject=${encodeURIComponent('About your quote')}&amp;body=${encodeURIComponent(message)}" data-${kind}="email">Send by email<span class="sr-only">: ${what}</span></a>
-              <button type="button" class="btn btn-secondary" data-copy="${e(message)}" data-${kind}="copy">Copy the message</button>
             </div>
-            <details class="qa-item"><summary>See the message</summary><p>${e(message)}</p></details>`
+            <details class="qa-item"><summary>Other ways to send it<span class="sr-only">: ${what}</span></summary>
+              <div class="stack gap-1">
+                <p>${e(message)}</p>
+                <ul class="link-list inline-links">
+                  <li><a class="link" href="sms:?&amp;body=${encodeURIComponent(message)}" data-${kind}="text">Send as a text<span class="sr-only">: ${what}</span></a></li>
+                  <li><a class="link" href="mailto:?subject=${encodeURIComponent('About your quote')}&amp;body=${encodeURIComponent(message)}" data-${kind}="email">Send by email<span class="sr-only">: ${what}</span></a></li>
+                  <li><button type="button" class="plain link" data-copy="${e(message)}" data-${kind}="copy">Copy the message<span class="sr-only">: ${what}</span></button></li>
+                </ul>
+              </div>
+            </details>`
 }
 
 function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
@@ -153,7 +159,7 @@ function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
 
   const priceAsk = c.price > c.high
     ? `
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">Ask them about the price</h3>
             <p>A polite question often gets you a breakdown or a better price. There may be a good reason it costs more, so ask before you decide.</p>
             ${messageButtons(priceMessage, 'price')}
@@ -161,12 +167,12 @@ function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
     : ''
   const nextCard = c.company?.checked
     ? `
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">This company is checked on Hobwell</h3>
             <p>Before you pay, ask them for their Hobwell record link. It shows their ID and insurance checks, and lets you check the bank details on the quote are really theirs. Keep the deposit small.</p>
           </div>`
     : `
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">Ask them to get checked before you pay</h3>
             <p>Send one message from your own phone or email. Once they add their ID and insurance and Hobwell checks them, you’ll see it on their company page. Hobwell doesn’t contact them, and it’s free for them.</p>
             ${messageButtons(askMessage, 'ask')}
@@ -175,19 +181,21 @@ function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
   const keep = o.example
     ? ''
     : `
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">Share or keep this result</h3>
             <p>The card shows the job, the price and the range${c.area ? ', your area' : ''}${c.company ? ' and the company’s status' : ''}. It never names the business that quoted.</p>
             <img src="${e(image)}" alt="Share card: ${e(c.headline)}, typical UK range ${money(c.low)} to ${money(c.high)}." width="1200" height="630" loading="lazy" class="share-card-img">
             <div class="qc-actions">
               <button type="button" class="btn btn-secondary" id="pc-share-image">Share the card</button>
-              <a class="btn btn-secondary" href="https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
-              <button type="button" class="btn btn-secondary" data-copy="${e(url)}">Copy the link</button>
-              <button type="button" class="btn btn-secondary" id="pc-share" hidden>More ways to share</button>
             </div>
+            <ul class="link-list inline-links">
+              <li><a class="link" href="https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}" target="_blank" rel="noopener noreferrer">Send the link on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a></li>
+              <li><button type="button" class="plain link" data-copy="${e(url)}">Copy the link</button></li>
+              <li><button type="button" class="plain link" id="pc-share" hidden>More ways to share</button></li>
+            </ul>
             <p id="pc-share-status" class="hint" role="status"></p>
           </div>
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">Help other homeowners</h3>
             <p>Is this a real quote you were given? Add it to the Hobwell Price Index. We save only the job${c.area ? ', the price and your district' : ' and the price'}, never your name or the business. </p>
             <p>Once ${MIN_PEOPLE} people have added prices for a job, everyone sees what it really costs. <a class="link" href="/privacy#price-index">How we use it</a></p>
@@ -197,7 +205,7 @@ function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
 
   const confidence = c.price >= 2500
     ? `
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">What would make you more confident about this job?</h3>
             <p>We’re looking at 2 kinds of protection, both through regulated partners. <strong>We don’t offer either yet.</strong> Which would you use for a job like this?</p>
             <dl class="rows">
@@ -236,12 +244,12 @@ function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
         <div class="span-8 stack gap-3">
           <h2 id="pc-next-title" class="h2">What to do next</h2>
           ${priceAsk}
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">Questions to ask before you agree</h3>
             <ul class="ticks">${c.questions.map(q => `<li>${e(q)}</li>`).join('')}</ul>
           </div>
           ${nextCard}
-          <div class="card stack gap-3">
+          <div class="stack gap-3 tier-block">
             <h3 class="h3">Check the company before you pay</h3>
             <p>How long it’s traded, whether its accounts are up to date, and any warning signs, from the official register.</p>
             <form action="/check" method="get" role="search" aria-label="Check a company">

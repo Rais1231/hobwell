@@ -361,7 +361,7 @@ article p { max-width: 30em; }
 .legacy-context section, .legacy-context > div { border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: var(--s-1); }
 .legacy-context h2 { font-size: var(--step-h2); font-weight: var(--weight-strong); line-height: 1.2; margin: 0; }
 .legacy-context h3 { font-size: var(--step-h3); font-weight: var(--weight-strong); margin: var(--s-2) 0 0; }
-.legacy-context p, .legacy-context li { font-size: var(--step-body); line-height: 1.5; color: var(--text); max-width: 65ch; }
+.legacy-context p, .legacy-context li { font-size: var(--step-body); line-height: 1.5; color: var(--text); max-width: 31em; }
 .legacy-context ul { padding-left: 1.2em; margin: 0; display: flex; flex-direction: column; gap: var(--s-1); }
 .legacy-context a { color: var(--blue-11); text-decoration: underline; text-underline-offset: 3px; }
 .legacy-context svg, .legacy-context i[data-lucide] { display: none; }
@@ -389,3 +389,26 @@ article p { max-width: 30em; }
 .measure { max-width: 46rem; }
 .field textarea { width: 100%; font: inherit; font-size: var(--step-body); padding: var(--s-1) var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; color: var(--text); background: var(--surface-raised); line-height: 1.5; }
 .field textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+
+/* Design review fixes, 31 Dec 2026 (runs/2026-12-31-design-review.md). */
+/* 1: three tiers on result pages. Blocks inside one section are spaced, not boxed; the last tier is quieter. */
+.h4 { font-size: var(--step-body); line-height: 1.35; font-weight: var(--weight-strong); color: var(--text); margin: 0; }
+.tier-block + .tier-block { border-top: 1px solid var(--border-subtle); padding-top: var(--s-3); margin-top: var(--s-3); }
+.section--quiet { padding-block: var(--s-6); }
+.section--quiet .h3 { color: var(--text-muted); }
+.dark .plain.link { color: var(--link-on-dark); }
+.result-actions .plain.link { min-height: 44px; }
+/* 5: fewer boxes. Cards are a soft surface with no outline; a card inside a card is just its content. */
+.card { border-color: transparent; }
+.section:not(.tint):not(.dark) .card:not(.card--warn) { background: var(--surface-subtle); }
+.card .card { background: none; padding: 0; border-radius: 0; }
+/* 6: key and value close together, as in the GOV.UK summary list. */
+.rows { max-width: 36rem; }
+/* 2: the homepage trust strip: what used to be small print under the search, at normal size. */
+.trust-strip { border-bottom: 1px solid var(--border-subtle); }
+.trust-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+@media (min-width: 900px) { .trust-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
+.link-tap { min-height: 44px; display: inline-flex; align-items: center; }
+.result-rows dd { margin-left: auto; }
+.details p, .pre-line { overflow-wrap: anywhere; }
+.hero-photo { margin-block: 0; }

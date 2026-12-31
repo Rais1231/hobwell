@@ -76,11 +76,9 @@ function questionsHtml(r: PublicReport) {
     ? `If it’s easier than sending certificates over, you can add your insurance and trade details to your free Hobwell page, and I’ll see they’ve been checked: ${claimLink(r.number)}&utm_campaign=company_check`
     : ''
   const message = `Hi,\n\nBefore we go ahead, could you help me with a few questions?\n\n${r.questions.map(q => `• ${q.text}`).join('\n')}${invite ? `\n\n${invite}` : ''}\n\nThanks very much.`
-  return `<section class="section section--short tint" aria-labelledby="ask-title">
-      <div class="container grid">
-        <div class="span-8 stack gap-3">
-          <h2 id="ask-title" class="h2">Questions to ask ${e(niceName(r.name))}</h2>
-          <p>These fit what the record shows. Send them before you pay anything.</p>
+  return `<div class="stack gap-3 tier-block">
+          <h3 id="ask-title" class="h3">Send them these questions</h3>
+          <p>They fit what the record shows.</p>
           <ul class="ticks">${items}</ul>
           <div class="field stack gap-1">
             <label for="questions-message">Your message, ready to send</label>
@@ -88,12 +86,10 @@ function questionsHtml(r: PublicReport) {
           </div>
           ${invite ? `<label class="check-row"><input type="checkbox" id="questions-invite" checked> Invite them to show their insurance on Hobwell</label>` : ''}
           <div class="result-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-copy-message>Copy the message</button>
+            <button type="button" class="btn btn-secondary" data-copy-message>Copy the message</button>
           </div>
           <p class="hint" role="status" data-copy-status></p>
-        </div>
-      </div>
-    </section>`
+        </div>`
 }
 
 /** The company has stopped trading: help its customers first (old page's "rescue" box). */
@@ -152,7 +148,7 @@ function signalsHtml(r: PublicReport) {
 function statementHtml(r: PublicReport) {
   if (!r.statement) return ''
   return `<aside class="card stack gap-1" aria-labelledby="statement-title">
-      <h3 id="statement-title" class="h3">The company says · received ${e(longDate(r.statement.received) ?? r.statement.received)}</h3>
+      <h3 id="statement-title" class="h4">The company says · received ${e(longDate(r.statement.received) ?? r.statement.received)}</h3>
       <p class="pre-line">${e(r.statement.text)}</p>
     </aside>`
 }
@@ -161,7 +157,7 @@ function paymentHtml(r: PublicReport) {
   const p = r.payment
   if (!p) return ''
   return `<div class="stack gap-1">
-      <h3 class="h3">How it pays its suppliers</h3>
+      <h3 class="h4">How it pays its suppliers</h3>
       <p><strong>${p.avgDays ?? '—'}</strong> days on average${p.pctWithin30 !== null ? `. ${p.pctWithin30}% of invoices paid within 30 days` : ''}${p.pctLate !== null ? `. ${p.pctLate}% not paid within agreed terms` : ''}.</p>
       <a class="link small" href="${e(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">GOV.UK report for the period ending ${e(longDate(p.periodEnd) ?? p.periodEnd)}<span class="sr-only"> (opens in a new tab)</span></a>
     </div>`
@@ -172,18 +168,22 @@ function askToCheckHtml(r: PublicReport) {
   if (r.hobwellRecord || !r.trading) return ''
   const who = niceName(r.name)
   const message = `Hi, I’m ready to book you in. Once you’ve confirmed your insurance and company details on your free Hobwell page, I’ll send the deposit over. It only takes a few minutes: ${claimLink(r.number)}&utm_campaign=ask_to_verify`
-  return `<section id="ask-section" class="section section--short" aria-labelledby="get-checked-title" data-number="${e(r.number)}">
-      <div class="container grid">
-        <div class="span-8 card stack gap-3">
-          <h2 id="get-checked-title" class="h2">Ask ${e(who)} to get checked before you pay</h2>
-          <p>Send them one message. Once they add their ID and insurance and Hobwell checks them, this page shows it.</p>
+  return `<div id="ask-section" class="stack gap-3 tier-block" data-number="${e(r.number)}">
+          <h3 id="get-checked-title" class="h3">Ask them to get checked by Hobwell</h3>
+          <p>One message from you. Once they add their ID and insurance and Hobwell checks them, this page shows it.</p>
           <div class="result-actions">
-            <a class="btn btn-secondary btn-sm" data-ask="whatsapp" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
-            <a class="btn btn-secondary btn-sm" data-ask="sms" href="sms:?&body=${encodeURIComponent(message)}">Text message</a>
-            <a class="btn btn-secondary btn-sm" data-ask="email" href="mailto:?subject=${encodeURIComponent('Before I pay the deposit')}&body=${encodeURIComponent(message)}">Email</a>
-            <button type="button" class="btn btn-secondary btn-sm" data-ask="copy" data-message="${e(message)}">Copy</button>
+            <a class="btn btn-secondary" data-ask="whatsapp" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
           </div>
-          <details class="details"><summary>See the message</summary><p class="pre-line">${e(message)}</p></details>
+          <details class="details"><summary>Other ways to send it</summary>
+            <div class="stack gap-1">
+              <p class="pre-line">${e(message)}</p>
+              <ul class="link-list inline-links">
+                <li><a class="link" data-ask="sms" href="sms:?&body=${encodeURIComponent(message)}">Send as a text</a></li>
+                <li><a class="link" data-ask="email" href="mailto:?subject=${encodeURIComponent('Before I pay the deposit')}&body=${encodeURIComponent(message)}">Send by email</a></li>
+                <li><button type="button" class="plain link" data-ask="copy" data-message="${e(message)}">Copy the message</button></li>
+              </ul>
+            </div>
+          </details>
           <form class="stack gap-1" data-ask-alert novalidate>
             <label for="ask-alert-email">Tell me when they’re checked</label>
             <div class="watch-row">
@@ -192,9 +192,7 @@ function askToCheckHtml(r: PublicReport) {
             </div>
             <p class="hint" role="status" data-ask-status></p>
           </form>
-        </div>
-      </div>
-    </section>`
+        </div>`
 }
 
 /** Someone checking a trade company is usually weighing up a quote (old page's "compare" box), unless the
@@ -204,11 +202,7 @@ function compareHtml(r: PublicReport) {
   const service = ([[/^4322/, 'Plumbing'], [/^4321/, 'Electrical'], [/^4391/, 'Roofing & driveways'], [/^41|^43/, 'Building & extensions'], [/^8130/, 'Gardening & fencing']] as [RegExp, string][])
     .find(([re]) => r.sic.some(code => re.test(code)))?.[1]
   const href = `/brief?${new URLSearchParams({ ...(service ? { service } : {}), utm_source: 'hobwell', utm_medium: 'check', utm_campaign: 'compare' })}`
-  return `<div class="card stack gap-1">
-      <h3 class="h3">Comparing quotes for this job?</h3>
-      <p>Get up to three blind quotes from local professionals whose ID and insurance Hobwell has checked. Free, and nobody can pay to be first.</p>
-      <p><a class="btn btn-main" href="${e(href)}">Get 3 blind quotes</a></p>
-    </div>`
+  return `<p><strong>Comparing quotes for this job?</strong> <a class="link" href="${e(href)}">Get up to 3 quotes from checked local trades</a>, free. Nobody can pay to be first.</p>`
 }
 
 /** Registrations that apply to the trade, from the register's activity codes (O-051, O-052, Y-039). */
@@ -261,9 +255,9 @@ export function checkResultParts(r: PublicReport) {
           </div>
           <p class="small on-dark" data-checked-count hidden></p>
           <div class="result-actions">
-            <a class="btn btn-main" href="#watch">Watch this company</a>
-            <button type="button" class="btn btn-secondary" data-share data-share-url="/check/${e(r.number)}" data-share-text="${e(shareText)}">Send to someone</button>
-            <button type="button" class="btn btn-secondary" data-save aria-pressed="false">Save to your account</button>
+            <a class="btn btn-main" href="#before-pay-title">What to do next</a>
+            <button type="button" class="plain link" data-share data-share-url="/check/${e(r.number)}" data-share-text="${e(shareText)}">Send to someone</button>
+            <button type="button" class="plain link" data-save aria-pressed="false">Save to your account</button>
           </div>
           <p class="small on-dark" role="status" data-save-status></p>
         </div>
@@ -271,6 +265,24 @@ export function checkResultParts(r: PublicReport) {
     </section>
 
     ${rescueHtml(r)}
+
+
+    <section class="section" aria-labelledby="record-title">
+      <div class="container grid top">
+        <div class="span-8 stack gap-3">
+          <h2 id="record-title" class="h2">What the official record shows</h2>
+          ${rowsHtml(r)}
+          ${signalsHtml(r)}
+          <p class="small">Source: <a class="link" href="${e(safeUrl(r.officialUrl))}" target="_blank" rel="noopener noreferrer">Companies House record<span class="sr-only"> (opens in a new tab)</span></a>, read on ${e(read ?? 'today')}. Hobwell is independent, not part of Companies House.</p>
+        </div>
+        <aside class="span-4 card stack gap-3" aria-labelledby="limits-title">
+          <h2 id="limits-title" class="h3">What this check can’t tell you</h2>
+          <p>The record shows how the company is run, not how good its work is. It doesn’t show insurance or qualifications.</p>
+          ${registrationsHtml(r)}
+          <p>Adding VAT to the quote? <a class="link" href="https://www.tax.service.gov.uk/check-vat-number/enter-vat-details" target="_blank" rel="noopener noreferrer">Check their VAT number with HMRC<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        </aside>
+      </div>
+    </section>
 
     <section id="from-page" class="section section--short" aria-labelledby="from-page-title" hidden>
       <div class="container grid">
@@ -281,47 +293,14 @@ export function checkResultParts(r: PublicReport) {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="record-title">
+    <section class="section tint" aria-labelledby="before-pay-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
-          <h2 id="record-title" class="h2">What the official record shows</h2>
-          ${rowsHtml(r)}
-          ${signalsHtml(r)}
-          <p class="small">Source: <a class="link" href="${e(safeUrl(r.officialUrl))}" target="_blank" rel="noopener noreferrer">Companies House record<span class="sr-only"> (opens in a new tab)</span></a>, read on ${e(read ?? 'today')}. Hobwell is independent, not part of Companies House.</p>
-          ${statementHtml(r)}
-          <h3 class="h3">Key facts</h3>
-          ${sheetHtml(r)}
-        </div>
-        <aside class="span-4 card stack gap-2" aria-labelledby="limits-title">
-          <h2 id="limits-title" class="h3">What this check can’t tell you</h2>
-          <p>The record shows how the company is run, not how good its work is. It doesn’t show insurance or qualifications.</p>
-          ${registrationsHtml(r)}
-          <p>Adding VAT to the quote? <a class="link" href="https://www.tax.service.gov.uk/check-vat-number/enter-vat-details" target="_blank" rel="noopener noreferrer">Check their VAT number with HMRC<span class="sr-only"> (opens in a new tab)</span></a>.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section--short tint" aria-labelledby="filing-title">
-      <div class="container grid">
-        <div class="span-8 stack gap-3">
-          <h2 id="filing-title" class="h2">Are its accounts filed on time?</h2>
-          ${filingHtml(r)}
-          <a class="link link-block" href="${e(safeUrl(r.officialUrl))}/filing-history" target="_blank" rel="noopener noreferrer">Full filing history on Companies House<span class="sr-only"> (opens in a new tab)</span></a>
-          ${paymentHtml(r)}
-        </div>
-      </div>
-    </section>
-
-    ${r.contextHtml ? `<section class="section section--short" aria-label="About this company"><div class="container grid"><div class="span-8 legacy-context">${r.contextHtml}</div></div></section>` : ''}
-
-    ${askToCheckHtml(r)}
-
-    ${questionsHtml(r)}
-
-    <section class="section" aria-labelledby="pay-title">
-      <div class="container grid top">
-        <div class="span-8 stack gap-3">
-          <h2 id="pay-title" class="h2">The safest way to pay a deposit</h2>
+          <h2 id="before-pay-title" class="h2">Before you pay ${e(name)}</h2>
+          ${questionsHtml(r)}
+          ${askToCheckHtml(r)}
+          <div class="stack gap-3 tier-block">
+          <h3 id="pay-title" class="h3">The safest way to pay a deposit</h3>
           <ul class="ticks ticks--done">
             <li>Keep it small, for materials, and pay the rest in stages as the work is done.</li>
             <li>Over £100 on a credit card? Section 75 can get your money back if the job goes wrong.</li>
@@ -334,30 +313,40 @@ export function checkResultParts(r: PublicReport) {
             : r.band === 'clear' || r.band === 'new'
               ? '<p><strong>Next:</strong> got a quote from them? <a class="link" href="/tools/quote-analyser">Check its deposit, price and payment terms</a>.</p>'
               : r.questions.length ? '<p><strong>Next:</strong> <a class="link" href="#ask-title">send them the questions above</a> before you pay anything.</p>' : ''}
-        </div>
-        <div class="span-4">${compareHtml(r)}</div>
-      </div>
-    </section>
-
-    <section id="watch" class="section section--short tint" aria-labelledby="watch-title">
-      <div class="container grid">
-        <form class="span-8 card stack gap-2 watch-form" data-number="${e(r.number)}" novalidate>
-          <h2 id="watch-title" class="h3">Paid a deposit? Watch this company.</h2>
-          <label for="watch-email">Your email address</label>
-          <p id="watch-hint" class="hint">We’ll email you if its record changes, including any court petition to close it. Nothing else. <a class="link" href="/privacy">How we use your email</a>.</p>
-          <div class="watch-row">
-            <input id="watch-email" type="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="watch-hint" required>
-            <button class="btn btn-secondary" type="submit">Watch this company</button>
+          ${compareHtml(r)}
           </div>
-          <p class="watch-status" role="status"></p>
-        </form>
+          <form id="watch" class="stack gap-2 watch-form tier-block" data-number="${e(r.number)}" novalidate>
+            <h3 id="watch-title" class="h3">Paid a deposit? Watch this company.</h3>
+            <label for="watch-email">Your email address</label>
+            <p id="watch-hint" class="hint">We’ll email you if its record changes, including any court petition to close it. Nothing else. <a class="link" href="/privacy">How we use your email</a>.</p>
+            <div class="watch-row">
+              <input id="watch-email" type="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="watch-hint" required>
+              <button class="btn btn-secondary" type="submit">Watch this company</button>
+            </div>
+            <p class="watch-status" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section class="section section--short" aria-labelledby="more-title">
+    <section class="section section--quiet" aria-labelledby="detail-title">
       <div class="container grid">
-        <div class="span-8 stack gap-2">
-          <h2 id="more-title" class="h3">Share it, or put it right</h2>
+        <div class="span-8 stack gap-3">
+          <h2 id="detail-title" class="h3">More about ${e(name)}</h2>
+          <div class="stack gap-3 tier-block">
+            <h3 id="filing-title" class="h4">Are its accounts filed on time?</h3>
+            ${filingHtml(r)}
+            <a class="link link-block" href="${e(safeUrl(r.officialUrl))}/filing-history" target="_blank" rel="noopener noreferrer">Full filing history on Companies House<span class="sr-only"> (opens in a new tab)</span></a>
+            ${paymentHtml(r)}
+          </div>
+          <div class="stack gap-3 tier-block">
+            <h3 class="h4">Key facts</h3>
+            ${sheetHtml(r)}
+            ${statementHtml(r)}
+          </div>
+          ${r.contextHtml ? `<div class="legacy-context" aria-label="About this company">${r.contextHtml}</div>` : ''}
+          <div class="stack gap-3 tier-block">
+          <h3 id="more-title" class="h4">Share it, or put it right</h3>
           <ul class="link-list">
             <li><button type="button" class="plain link" data-share-picture>Share as a picture</button> <span class="small" role="status" data-picture-status></span></li>
             <li><a class="link" href="/verify/${e(encodeURIComponent(r.number))}">A signed check to show before you pay</a></li>
@@ -366,9 +355,10 @@ export function checkResultParts(r: PublicReport) {
             <li><a class="link" href="/rules#checks-title">How Hobwell reads the record</a></li>
             <li><button type="button" class="plain link" data-print>Print this check</button></li>
           </ul>
+          </div>
         </div>
         <form class="span-8 stack gap-2" action="/check" method="get" role="search" aria-label="Check another builder">
-          <h2 class="h3"><label for="q-more">Check another builder</label></h2>
+          <h3 class="h4"><label for="q-more">Check another builder</label></h3>
           <div class="search">
             <input id="q-more" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false">
             <button class="btn btn-main" type="submit">Check this builder</button>

@@ -208,10 +208,11 @@ function hero(label: string, title: string, lead: string, form: string, aside = 
     </section>`
 }
 
+// Design review (runs/2026-12-31-design-review.md): no alternating bands; space and headings separate sections.
 function section(id: string, heading: string, inner: string, opts: { tint?: boolean; intro?: string; level?: 'h2' | 'h3' } = {}) {
   const level = opts.level ?? 'h2'
   return `
-    <section class="section section--short${opts.tint ? ' tint' : ''}" aria-labelledby="${id}">
+    <section class="section section--short" aria-labelledby="${id}">
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <${level} id="${id}" class="${level}">${heading}</${level}>

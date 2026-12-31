@@ -23,8 +23,8 @@ const ADMIN = { name: 'Admin support', price: 'from £150 a month', summary: 'Up
 function supportHtml() {
   const pkgs = Object.entries(SUPPORT_PACKAGES) as [string, { name: string; pence: number; summary: string }][]
   const cards = [
-    ...pkgs.map(([key, p]) => `<li class="card stack gap-1"><h3 class="h3">${escapeHtml(p.name)}</h3><p class="price">${pounds(p.pence)} <span class="small">one-off, paid when you book</span></p><p>${escapeHtml(p.summary)}.</p><p><button type="button" class="btn btn-secondary btn-sm" data-package="${key}">Book this</button></p></li>`),
-    `<li class="card stack gap-1"><h3 class="h3">${ADMIN.name}</h3><p class="price">${ADMIN.price}</p><p>${ADMIN.summary}</p><p><button type="button" class="btn btn-secondary btn-sm" data-package="admin">Ask about it</button></p></li>`,
+    ...pkgs.map(([key, p]) => `<li class="card stack gap-1"><h3 class="h3">${escapeHtml(p.name)}</h3><p class="price">${pounds(p.pence)} <span class="small">one-off, paid when you book</span></p><p>${escapeHtml(p.summary)}.</p><p><button type="button" class="plain link link-tap" data-package="${key}">Book this<span class="sr-only">: ${escapeHtml(p.name)}</span></button></p></li>`),
+    `<li class="card stack gap-1"><h3 class="h3">${ADMIN.name}</h3><p class="price">${ADMIN.price}</p><p>${ADMIN.summary}</p><p><button type="button" class="plain link link-tap" data-package="admin">Ask about it</button></p></li>`,
   ].join('')
   const options = [...pkgs.map(([key, p]) => `<option value="${key}" data-price="${pounds(p.pence)}">${escapeHtml(p.name)} · ${pounds(p.pence)}</option>`), `<option value="admin" data-price="${ADMIN.price}">${ADMIN.name} · ${ADMIN.price} (ask first)</option>`].join('')
   return `<section id="support" class="section" aria-labelledby="support-title">
