@@ -265,9 +265,12 @@ Visual (A): Pass 65, Weak 29, Fail 6. Hierarchy, structure, trust and offer (B):
    company checks in the last 30 days (lib/check/demand.ts siteLookupCount); the homepage shows "N builders checked
    on Hobwell in the last 30 days" only from 100. Today it is 28, so the line is hidden. Never invented.
 2. Phones: the example card is the phone's first picture of the product, straight after the hero. Founder photo: needs Rais.
-3. Framing: "Reviews can be bought. Official records can't." now opens the hero's lead. The stakes figure (Citizens
-   Advice, about 5,200 suspected rogue-trader cases in 2025) is NOT used: the primary page couldn't be reached to link,
-   and facts need a linked official source.
+3. Framing: "Reviews can be bought. Official records can't." now opens the hero's lead. Stakes (added after the
+   primary source was found and read): "1 in 7 home improvement complaints involves a scam or rogue trader. That's
+   5,230 of 36,534 complaints to the Citizens Advice Consumer Service, July 2024 to June 2025", linked to Citizens
+   Advice's press release of 11 August 2025 (citizensadvice.org.uk/about-us/media-centre/press-releases/
+   shoddy-tradeswork-is-sparking-more-than-700-complaints-a-week-says-citizens/). Figures checked against its notes to
+   editors. A "38,356 in 2025" figure seen in search summaries is NOT on that page and is not used.
 4. One job per page: the homepage quote form section is gone (the quote checker has the same paste box, upload and
    questions); route step 1 links to it. "Get checked quotes" is one closing line.
 5. Navigation: "Check a quote" before "Get checked quotes" (homepage and every new-design page); the "Check a builder"
