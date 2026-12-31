@@ -24,7 +24,15 @@ From the database, all pages, read 31 December 2026:
   5 visitors. Week of 28 Dec (part week): 13 checks, 9 visitors.
 - Watch sign-ups (`company_alert`): 0. Feedback answers: 0.
 
-Still to record before the swap (Rais, in the Vercel dashboard, Analytics, last 30 days): visits to `/`, visits to
+Checked 31 Dec 2026: still 26 checks, 13 visitors, 0 watch sign-ups, 0 feedback answers.
+
+**Vercel Web Analytics is not switched on for this project** (the API says so), so the `Check started` and other
+events above are not being counted, and there are no page-visit numbers for the old homepage. The project is on the
+Hobby plan: Web Analytics can be switched on free there (Project, Analytics, Enable) and counts page views; custom
+events such as `Check started` need Pro. Until then the database counts (checks, watch sign-ups, feedback) are the
+measure. Switch it on before launch so there is at least a week of page views to compare.
+
+Originally planned (Rais, in the Vercel dashboard, Analytics, last 30 days): visits to `/`, visits to
 `/check` and `/check/*` with `hobwell.co.uk/` as the referrer. That ratio is the old homepage's check-start rate, the
 number the new page has to beat. The old homepage has no events, so this page-to-page ratio is the fair comparison.
 

@@ -96,9 +96,14 @@ const pages = [
   { source: '/admin', destination: '/hobwell/admin.html' },
   { source: '/forgot-password', destination: '/draft/forgot-password' },
   { source: '/reset-password', destination: '/draft/reset-password' },
+  // Searches (?q= name or phone, ?site=, ?vat=/?gas= from the browser extension, ?save=) still need the old page's
+  // results list, phone and website lookups, which the new page doesn't have yet. Only plain /check is new.
+  ...['q', 'site', 'vat', 'gas', 'save'].map(key => ({ source: '/check', has: [{ type: 'query', key }], destination: '/hobwell/check.html' })),
   { source: '/check', destination: '/draft/check' },
   { source: '/doorstep', destination: '/draft/doorstep' },
-  { source: '/business', destination: '/draft/business' },
+  // Not swapped: the new page doesn't have the paid support forms (Stripe checkout and its ?paid= return) or the
+  // ?claim= landing for companies customers asked about.
+  { source: '/business', destination: '/hobwell/business.html' },
   { source: '/tools', destination: '/draft/tools' },
   { source: '/tools/quote-analyser', destination: '/draft/quote' },
   { source: '/guides', destination: '/draft/guides' },
@@ -183,7 +188,7 @@ const nextConfig = {
       ...focusRedirects,
       ...swapRedirects,
       // The drafts' own addresses go to the real ones, so each page has one address.
-      { source: '/draft/:page(help|accessibility|about|sign-in|sign-up|account|forgot-password|reset-password|check|doorstep|business|tools|guides|contact)', destination: '/:page', permanent: true },
+      { source: '/draft/:page(help|accessibility|about|sign-in|sign-up|account|forgot-password|reset-password|check|doorstep|tools|guides|contact)', destination: '/:page', permanent: true },
       { source: `/draft/guides/:slug(${NEW_GUIDES})`, destination: '/guides/:slug', permanent: true },
       { source: '/draft/quote', destination: '/tools/quote-analyser', permanent: true },
       ...previousSiteRedirects,

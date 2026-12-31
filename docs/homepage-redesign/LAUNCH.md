@@ -4,11 +4,13 @@ From the GOV.UK Service Manual, the Front-End Checklist, Opquast and Google Sear
 X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 
 ## Before the swap (all must be ticked)
-- [ ] 5-homeowner test done and its findings fixed (TESTING.md)
-- [ ] Baseline numbers recorded (MEASURES.md)
+- [x] 5-homeowner test: Rais chose to skip real sessions (31 Dec 2026). Replaced by a scripted walkthrough of the 4 test
+      tasks on the launch branch at phone size (runs/2026-12-31-launch-walkthrough.md). Weaker evidence: no real people.
+- [x] Baseline numbers recorded (MEASURES.md): from the database. Vercel Web Analytics is OFF for the project, see MEASURES.md
 - [x] Full rulebook run at all 7 sizes (chapters 1 to 14): 23 pages pass, 31 Dec 2026 (runs/2026-12-31-full-sweep.md)
-- [ ] Manual checks: VoiceOver on iPhone, NVDA or Narrator on Windows, keyboard only, 200% and 400% zoom, Windows
-      high-contrast mode, Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
+- [ ] Manual checks. Done 31 Dec 2026: keyboard only (skip link first, 3px focus ring), 400% zoom (320px wide, no
+      sideways scroll). Still need a real device: VoiceOver on iPhone, NVDA or Narrator, Windows high-contrast mode,
+      Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
 - [ ] Real phone on 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms (performance budget below)
 - [ ] Founder quote wording approved by Rais
 - [x] Decide: page turns and menu panels on other pages (old design) stay or go. Rais: they go; each page loses them when it is rebuilt
@@ -26,6 +28,8 @@ Prepared on branch `v0/launch-swap` (31 Dec 2026), as one pull request on top of
 - Not swapped, on purpose: `/privacy` (3 legal items open); company result pages `/check/<number>` (the old page
   carries the index rule, local context and FAQ data that Google sees; the new one doesn't yet); town and
   trade-in-town pages (their "only index once enough businesses are listed" rule isn't on the new template yet).
+- /check with a search (?q=, ?site=, ?vat=, ?gas=, ?save=) still uses the old page: the new one has no results list.
+- /business is not swapped: the new page has no paid support forms (Stripe ?paid= return) or ?claim= landing.
 - Tested on the branch: every swapped address answers 200 with the right canonical and robots; all 33 internal links
   on them answer 200; old guide addresses redirect. Fixed: the homepage photo used a relative path that broke at `/`.
 Original steps, for reference:
