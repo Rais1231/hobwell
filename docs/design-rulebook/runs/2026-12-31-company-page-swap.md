@@ -21,7 +21,7 @@ Checked on 3 companies (indexed, not indexed, not found): same title, descriptio
 canonical, share title and image, BreadcrumbList (with the local trade/town crumb), Organization and FAQPage data.
 Crawlers get the full page; people get the outline at once when Companies House is slow, then the check.
 
-## Changed, to confirm with Rais
+## Changed, approved by Rais (31 Dec 2026)
 1. The "Serious / Ask first / Good standing" slider is replaced by the coloured status word, as on the homepage (Y-015).
 2. The 4 big numbers under the verdict (years trading, months to file, days to pay suppliers, things to ask) now sit in
    "Key facts" and the payment report (chapter 15: no decorative stats; the facts themselves are kept).
