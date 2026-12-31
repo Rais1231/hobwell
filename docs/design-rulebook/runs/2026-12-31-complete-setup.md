@@ -94,3 +94,30 @@ because the old page had it; each item is in because a source asks for it.
 Checks at 390 and 1440: rules, type and colour as before; no contrast fails, no small tap targets, no overflow.
 Open: on phones the cookie banner covers the search on a first visit (as on the live site today). NN/g advises a
 banner that doesn't block the main task; a slimmer one-line banner is an upgrade.
+
+## Next steps built (31 December 2026, second pass)
+- **Success measures and baseline (X-012 to X-014, X-084, X-085, X-098):** `docs/homepage-redesign/MEASURES.md`
+  (HEART). Cookieless Vercel Analytics events on the draft: Check started (with how), Check answered, Check rated,
+  Quote check started, Watch requested. Baseline from the database: 26 checks by 13 visitors since 20 Dec; 0 watch
+  sign-ups. Rais still to read homepage visits from the Vercel dashboard.
+- **Feedback (X-086):** "Was this check useful?" under every answer, three answers, anonymous, saved through the
+  existing `/api/feedback` (new question `check-useful` in `lib/visitor-feedback.ts`, server-side allowlist). Tested
+  with the request intercepted, so no test row reached the database.
+- **Launch checklist, rollback plan, after-launch check, performance budget (X-059, X-093, X-095, X-096):**
+  `docs/homepage-redesign/LAUNCH.md`.
+- **Research and testing plan (X-001, X-003, X-057, X-088 to X-092):** `docs/homepage-redesign/TESTING.md`
+  (interview first, five-second test, tasks, old vs new, at least one disabled participant).
+- **Privacy at the point of collection (X-075):** "How we use your email" link in the watch form.
+- **Quote form without JavaScript (X-049):** the quote no longer has a form name, so it can never end up in an
+  address; without JavaScript the button simply opens the quote checker.
+- **Print (X-051):** print styles keep the content and the answer, drop the search, forms and photo, and print link
+  addresses.
+- **Link check (X-048):** every link on the draft answers 200.
+- **Keyboard (X-053, part):** tab order runs skip link, logo, menu links, sign in, header button, search, button,
+  sole-trader link; every stop has a visible 3px outline (the search box shows it on its frame).
+- **400% zoom (X-054, part):** at 320px wide there is no sideways scrolling; rules and colour checks pass.
+- **Speed (X-058, local):** LCP is the headline text, CLS 0. Real-phone 4G test stays in step 6.
+
+Still open: competitor review (X-005), screen-reader and Windows high-contrast tests (X-053, X-055), Safari and
+Windows (X-050), error monitoring (X-087), terms of use (X-081), documenting components (X-035), word list (X-029),
+tree test (X-023), and everything that needs real homeowners (TESTING.md).

@@ -28,7 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-1">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-2">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681"></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -338,7 +338,7 @@
             <label for="quote">Your builder’s quote</label>
             <p id="quote-hint" class="hint">Copy it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask.</p>
             <p id="quote-error" class="error" role="alert">Error: paste a bit more of the quote, at least a few lines.</p>
-            <textarea id="quote" name="quote" maxlength="30000" aria-describedby="quote-hint quote-error"></textarea>
+            <textarea id="quote" maxlength="30000" aria-describedby="quote-hint quote-error"></textarea>
           </div>
           <div style="display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap">
             <button class="btn btn-secondary" type="submit">Check the quote</button>
@@ -428,10 +428,12 @@
     document.getElementById('quote-form').addEventListener('submit', event => {
       event.preventDefault();
       const form = event.currentTarget;
-      const text = form.quote.value.trim();
-      if (text.length < 40) { form.classList.add('has-error'); form.quote.focus(); return; }
+      const quote = document.getElementById('quote');
+      const text = quote.value.trim();
+      if (text.length < 40) { form.classList.add('has-error'); quote.focus(); return; }
       form.classList.remove('has-error');
       try { sessionStorage.setItem('hobwell:quote-text', text); } catch {}
+      track('Quote check started');
       location.href = '/tools/quote-analyser';
     });
 
@@ -446,7 +448,7 @@
       form.q.addEventListener('input', () => form.querySelector('.field').classList.remove('has-error'));
       form.addEventListener('submit', event => {
         const field = form.querySelector('.field');
-        if (form.q.value.trim()) { field.classList.remove('has-error'); return; }
+        if (form.q.value.trim()) { field.classList.remove('has-error'); track('Check started', { via: 'search' }); return; }
         event.preventDefault();
         field.classList.add('has-error');
         form.q.focus();
@@ -464,6 +466,8 @@
 
     // Upgrade 2: picking a builder shows the live answer right here (same data and rows as the full check page,
     // /api/check/report). Anything unexpected falls back to opening the full check.
+    // Success measures (docs/homepage-redesign/MEASURES.md): Vercel Analytics custom events, cookieless, no personal data.
+    const track = (name, data) => { try { window.va && window.va('event', data ? { name, data } : { name }); } catch {} };
     const RESULT_WORD = { clear: 'Fine', ask: 'Ask first', serious: 'Serious' };
     const RESULT_ORDER = { serious: 0, ask: 1, clear: 2 };
     const titleCase = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
@@ -510,7 +514,10 @@
         const wid = input.id + '-watch-email';
         const wLabel = el('label', null, 'Paid a deposit, or about to? Watch ' + company + '.');
         wLabel.htmlFor = wid;
-        const wHint = el('p', 'hint', 'We’ll email you if its record changes, including any court petition to close it.');
+        const wHint = el('p', 'hint', 'We’ll email you if its record changes, including any court petition to close it. ');
+        const wPrivacy = el('a', 'link', 'How we use your email');
+        wPrivacy.href = '/privacy';
+        wHint.append(wPrivacy, '.');
         wHint.id = wid + '-hint';
         const wRow = el('div', 'watch-row');
         const wInput = el('input');
@@ -530,11 +537,35 @@
           wStatus.textContent = 'Sending…';
           try {
             const res = await fetch('/api/company-alerts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number: r.number, email }) });
+            if (res.ok) track('Watch requested');
             wStatus.textContent = res.ok ? 'Check your email to confirm. We won’t send anything else until you do.' : res.status === 429 ? 'Too many tries from here. Please try again later.' : 'That didn’t work. Try again, or use the full check page.';
           } catch { wStatus.textContent = 'That didn’t work. Try again, or use the full check page.'; }
           wBtn.disabled = false;
         });
         card.append(watch);
+        // One skippable question at the moment of the answer (GOV.UK, NN/g): the "happiness" measure. Anonymous.
+        const ask = el('div', 'useful stack gap-1');
+        const askId = input.id + '-useful';
+        const askLabel = el('p', 'useful-q', 'Was this check useful?');
+        askLabel.id = askId;
+        const askRow = el('div', 'useful-row');
+        askRow.setAttribute('role', 'group');
+        askRow.setAttribute('aria-labelledby', askId);
+        const askStatus = el('p', 'hint');
+        askStatus.setAttribute('role', 'status');
+        [['useful', 'Yes, it helped'], ['unclear', 'Not sure what it means'], ['missing', 'It didn’t answer my question']].forEach(([answer, label]) => {
+          const b = el('button', 'btn btn-secondary btn-sm', label);
+          b.type = 'button';
+          b.addEventListener('click', async () => {
+            askRow.querySelectorAll('button').forEach(x => { x.disabled = true; });
+            track('Check rated', { answer });
+            try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'check-useful', answer }) }); } catch {}
+            askStatus.textContent = 'Thank you. It helps us make the check clearer.';
+          });
+          askRow.append(b);
+        });
+        ask.append(askLabel, askRow, askStatus);
+        card.append(ask);
         const actions = el('div', 'answer-actions');
         const link = el('a', 'link link-block', 'Full check of ' + company);
         link.href = full;
@@ -548,6 +579,7 @@
         box.replaceChildren(card);
         // The route below shows the same progress: check 3 done (goal gradient).
         const doneNote = document.querySelector('[data-done-step]');
+        track('Check answered');
         if (doneNote) { doneNote.textContent = 'Done: ' + company; doneNote.closest('.step').classList.add('is-done'); }
         title.focus();
       } catch {
@@ -575,6 +607,7 @@
       const input = document.getElementById(btn.dataset.tryInput);
       input.value = titleCase(btn.dataset.tryName);
       input.closest('.field').classList.remove('has-error');
+      track('Check started', { via: 'example' });
       showAnswer(input, { number: btn.dataset.tryNumber, name: btn.dataset.tryName });
     }));
 
@@ -596,6 +629,7 @@
       };
       const go = item => {
         const picked = item; items = []; active = -1; render();
+        track('Check started', { via: picked.kind || 'suggestion' });
         if (picked.kind === 'phone') { location.href = '/check?q=' + encodeURIComponent(picked.query); return; }
         if (picked.kind === 'sole') { location.href = '/check'; return; }
         input.value = picked.kind === 'number' ? picked.number : titleCase(picked.name);

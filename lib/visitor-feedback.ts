@@ -21,6 +21,17 @@ export const QUESTIONS = {
       other: 'Something else',
     },
   },
+  // Asked under every company check on the redesigned homepage (public/hobwell/home-new.html): the "happiness" signal
+  // in docs/homepage-redesign/MEASURES.md. Keep the labels in step with the buttons there.
+  'check-useful': {
+    page: '/',
+    text: 'Was this check useful?',
+    answers: {
+      useful: 'Yes, it helped',
+      unclear: 'Not sure what it means',
+      missing: 'It didn’t answer my question',
+    },
+  },
 } as const
 
 type QuestionKey = keyof typeof QUESTIONS

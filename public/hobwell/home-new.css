@@ -207,3 +207,18 @@ html.show-grid .grid-overlay { display: block; }
 .consent p { flex: 1 1 260px; margin: 0; }
 .consent-actions { display: flex; gap: var(--s-1); flex: 1 1 200px; }
 .consent-actions .btn { flex: 1 1 0; }
+
+/* "Was this check useful?" under each answer (MEASURES.md: happiness). */
+.useful { padding-top: var(--s-2); border-top: 1px solid var(--border-subtle); }
+.useful-q { font-weight: var(--weight-strong); }
+.useful-row { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+
+/* Print (Opquast, Front-End Checklist: X-051): people print a check to keep or show. Only the content prints. */
+@media print {
+  .header, .dock, .step-note, .grid-overlay, .hero-photo, .search, .watch, .useful, .consent, .skip, form[role="search"] .hint, .answer-actions { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .dark, .tint { background: #fff !important; color: #000 !important; }
+  .dark * { color: #000 !important; }
+  a.link::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  .section { padding-block: 12pt !important; }
+}

@@ -40,6 +40,7 @@ Never merge to `main` yourself: it auto-deploys to hobwell.co.uk. Branch, push, 
 `docs/design-rulebook/runs/`: wireframe, wireframe-rerun, upgrades, missed-upgrades, type, writing-pass, colour.
 
 ## Open items
+- Read first for launch: MEASURES.md (success measures + baseline), TESTING.md (5-homeowner test), LAUNCH.md (checklist, rollback, after-launch).
 - Missed steps found by chapter 14 (runs/2026-12-31-complete-setup.md: 37 missed, 22 partly). Before the swap: restore dropped homepage links (sign-in/account and 17 more), copy the live head (canonical, Open Graph, favicons, manifest, theme-color, JSON-LD, Vercel Analytics and Speed Insights), decide how the draft loads site-nav.js (cookie consent, Meta Pixel, menu, page turns), define success measures and record a baseline, remove noindex, write a launch checklist and rollback plan.
 - Founder quote wording (Rais).
 - 5-homeowner test (script not written yet).

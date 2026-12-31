@@ -1,0 +1,42 @@
+# Launch checklist, rollback plan and after-launch check (31 December 2026)
+
+From the GOV.UK Service Manual, the Front-End Checklist, Opquast and Google Search Central (chapter 14: X-059,
+X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
+
+## Before the swap (all must be ticked)
+- [ ] 5-homeowner test done and its findings fixed (TESTING.md)
+- [ ] Baseline numbers recorded (MEASURES.md)
+- [ ] Full rulebook run at all 7 sizes (chapters 1 to 14)
+- [ ] Manual checks: VoiceOver on iPhone, NVDA or Narrator on Windows, keyboard only, 200% and 400% zoom, Windows
+      high-contrast mode, Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
+- [ ] Real phone on 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms (performance budget below)
+- [ ] Founder quote wording approved by Rais
+- [ ] Decide: page turns and menu panels on other pages (old design) stay or go
+- [ ] site-nav.js changed to load site-core.js, so consent and the Meta Pixel live in one place
+
+## The swap
+1. Copy `home-new.html` to `index.html` (same URL, `/`, so no redirects are needed: X-094).
+2. Remove `<meta name="robots" content="noindex, nofollow">` (X-068); remove the "Step x of 6" note and grid overlay.
+3. Check the canonical, Open Graph image and JSON-LD point at `https://hobwell.co.uk/`.
+4. Keep the old page as `public/hobwell/home-old.html` (noindex) for the rollback.
+5. Run `node scripts/stamp-hobwell-assets.mjs` if the site's asset stamps need it; open a PR; Rais reviews and merges.
+
+## Performance budget (X-059)
+On a mid-range phone over 4G: LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms. Measured locally on 31 Dec 2026 at 390px: LCP is
+the headline (text, not an image), CLS 0. Phones download no photo.
+
+## Rollback plan (X-095)
+If checks stop working, the page breaks on a common device, or "Check started" falls well below the baseline for
+3 days: revert the merge commit in GitHub (one click, "Revert" on the PR), which restores the old `index.html`.
+Vercel redeploys `main` in about a minute. Nothing in the database changes with the homepage, so a revert is safe.
+
+## Straight after launch (X-096)
+- [ ] Open hobwell.co.uk on a phone and a laptop: headline, photo (laptop), search suggestions, Wickes example
+- [ ] Run one real check; the answer, "Done" on step 3 and "Was this check useful?" appear
+- [ ] Watch form: test with a team address only (never a real customer's)
+- [ ] Quote form opens the quote checker with the text filled in
+- [ ] All links answer 200 (the link check in the runner)
+- [ ] Vercel Analytics shows page views and the `Check started` event
+- [ ] Cookie banner appears on a fresh visit; Reject works; nothing loads from Meta before Accept
+- [ ] Share the URL in WhatsApp: the new preview image shows
+- [ ] Search Console: request indexing of `/`, then check it after a week (X-069)
