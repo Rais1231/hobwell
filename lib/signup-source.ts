@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { jobBrief, tradeAccount } from '@/lib/db/schema'
 
 // Which ad or tagged link a business signed up from. The browser keeps the ad tags from the address it arrived on,
-// for that tab only (public/hobwell/site-nav.js, window.hobwellSource), and the sign-up sends them with the new trade
+// for that tab only (public/hobwell/site-core.js, window.hobwellSource), and the sign-up sends them with the new trade
 // account. They're checked here, never trusted as-is, and saved once.
 
 export type SignupSource = NonNullable<typeof tradeAccount.$inferSelect['signupSource']>

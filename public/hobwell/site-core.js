@@ -2,7 +2,7 @@
 // Copied unchanged from site-nav.js, except the cookie banner, which now uses the new design's tokens:
 //   1. cookie consent and the Meta Pixel (ICO, PECR: X-076)  2. prefetching pages (web.dev)  3. ad-tag attribution.
 // The old menu, page turns and "next page" band are design choices from the old site and are not carried over.
-// At the swap, site-nav.js should load this file instead of keeping its own copies (one source of truth).
+// Old-design pages get this file through site-nav.js, so there is one copy of each (one source of truth).
 
 // Meta Pixel, only with consent. UK rules (PECR and UK GDPR) need a clear yes before advertising cookies are set, so:
 //   - nothing loads from Meta until the visitor presses Accept, and Reject is just as easy (and deletes Meta's cookies)
