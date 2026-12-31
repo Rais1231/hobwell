@@ -55,7 +55,7 @@ the 5-homeowner test (Rais skipped it; walkthrough instead), the swap itself (PR
 v0 can do: phone and laptop look, one real check, quote hand-off, link check, cookie banner. Rais: a watch sign-up
 with a team address, share the link in WhatsApp, Search Console "request indexing" for `/`.
 
-### B2. Moved before launch (Rais tested the preview, 31 Dec): the main path still ends on the old design
+### B2. DONE 31 Dec: company pages and search results on the new design (runs/2026-12-31-company-page-swap.md, runs/2026-12-31-check-search.md)
 Search "Wickes" on the new homepage: the answer shows in the new design, but "full check" and "Check this builder"
 open the old company page and old results list. So these two come before merging #268, one chat each:
 1. Company result pages (/check/<number>) on the new design (lib/pages/check-result.ts exists, behind
