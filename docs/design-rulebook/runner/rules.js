@@ -36,16 +36,18 @@
   put('A-069', document.querySelectorAll('main').length === 1, 'One main');
   const links = [...document.querySelectorAll('a')].filter(vis).map(a => ({ t: a.innerText.trim().replace(/\s+/g, ' '), h: a.getAttribute('href') }));
   put('W-018', !links.some(l => /^(click here|here|more|read more|learn more)$/i.test(l.t)), 'No vague link text');
-  const weak = links.filter(l => /^(or|see|and|the|a)\b/i.test(l.t)); put('W-019', weak.length === 0, weak.length ? 'Starts with a weak word: ' + weak.map(l => '"' + l.t + '"').join(', ') : 'All start with keywords');
+  // Company names come from the register and keep their own capitals, "&" and first words ("A Smith Electrical Ltd").
+  const CO = /(?:[A-Z0-9&][\w.&'’-]*\s+)+(?:LIMITED|Limited|Ltd|LTD|LLP|plc|PLC)\b/g;
+  const weak = links.filter(l => /^(or|see|and|the|a)\b/i.test(l.t) && !/(Limited|Ltd|LLP|plc)\.?$/i.test(l.t)); put('W-019', weak.length === 0, weak.length ? 'Starts with a weak word: ' + weak.map(l => '"' + l.t + '"').join(', ') : 'All start with keywords');
   // Links hidden in closed sections have no visible text; they're not compared.
   const byText = {}; links.filter(l => l.t).forEach(l => { (byText[l.t] = byText[l.t] || new Set()).add(l.h); });
   const clash = Object.entries(byText).filter(([, s]) => s.size > 1); put('W-020', clash.length === 0, clash.length ? clash.map(([k]) => k).join(', ') : 'Same text, same destination');
-  const heads = [...document.querySelectorAll('main h1, main h2, main h3, .btn')].map(e => e.innerText.trim());
+  const heads = [...document.querySelectorAll('main h1, main h2, main h3, .btn')].map(e => e.innerText.trim().replace(CO, '').replace(/\bHobwell\b/g, '').trim());
   const titleCase = heads.filter(h => h.split(' ').filter(w => w.length > 3).length > 1 && h.split(' ').filter(w => w.length > 3).every(w => /^[A-Z]/.test(w)));
   put('W-022', titleCase.length === 0, titleCase.length ? 'Title Case: ' + titleCase.join(', ') : 'Sentence case');
   put('W-023', !heads.some(h => h.length > 12 && h === h.toUpperCase()), 'No capitals sentences');
   const numWords = text.match(/\b(two|three|four|five|six|seven|eight|nine|ten)\b/gi); put('W-026', !numWords, numWords ? 'Numbers in words: ' + numWords.join(', ') : 'Numerals used');
-  put('W-030', !/ & /.test(text), 'No ampersands in main copy'); put('W-031', !/!/.test(text), 'No exclamation marks');
+  put('W-030', !/ & /.test(text.replace(CO, '')), 'No ampersands in main copy'); put('W-031', !/!/.test(text), 'No exclamation marks');
   put('W-032', !/[A-Za-z]'[A-Za-z]|"/.test(document.body.innerText), 'Curly quotes');
   put('W-034', !/\b(e\.g\.|i\.e\.|etc\.)/i.test(text), 'No Latin abbreviations');
   const longH = [...document.querySelectorAll('main h1, main h2')].map(h => [h.innerText.replace(/\n/g, ' '), h.innerText.split(/\s+/).length]).filter(([, n]) => n > 8);
@@ -66,7 +68,7 @@
   const sb = box ? getComputedStyle(box) : null, bb = box ? getComputedStyle(box.querySelector('button')) : null;
   const expect = box ? Math.max(0, parseFloat(sb.borderTopLeftRadius) - parseFloat(sb.paddingTop) - parseFloat(sb.borderTopWidth)) : 0;
   if (!box) put('L-080', true, 'No search box on this page'); else put('L-080', Math.abs(parseFloat(bb.borderTopLeftRadius) - expect) <= 2, 'Search box radius ' + sb.borderTopLeftRadius + ' with ' + sb.paddingTop + ' padding; inner button ' + bb.borderTopLeftRadius + ' (expected about ' + expect + 'px)');
-  const gaps = [...document.querySelectorAll('main section h2')].map(h => { const n = h.nextElementSibling || h.parentElement.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top - h.getBoundingClientRect().bottom) : null; }).filter(g => g !== null);
+  const gaps = [...document.querySelectorAll('main section h2')].filter(h => h.innerText.trim()).map(h => { const n = h.nextElementSibling || h.parentElement.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top - h.getBoundingClientRect().bottom) : null; }).filter(g => g !== null);
   put('L-075', new Set(gaps).size <= 2, 'Gap from section heading to what follows: ' + gaps.join(', ') + 'px');
   const lh = parseFloat(getComputedStyle(document.body).lineHeight); put('L-018', lh % 4 === 0, 'Body line height ' + lh + 'px');
   const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;

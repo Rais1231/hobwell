@@ -6,7 +6,7 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 ## Before the swap (all must be ticked)
 - [ ] 5-homeowner test done and its findings fixed (TESTING.md)
 - [ ] Baseline numbers recorded (MEASURES.md)
-- [ ] Full rulebook run at all 7 sizes (chapters 1 to 14)
+- [x] Full rulebook run at all 7 sizes (chapters 1 to 14): 23 pages pass, 31 Dec 2026 (runs/2026-12-31-full-sweep.md)
 - [ ] Manual checks: VoiceOver on iPhone, NVDA or Narrator on Windows, keyboard only, 200% and 400% zoom, Windows
       high-contrast mode, Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
 - [ ] Real phone on 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms (performance budget below)

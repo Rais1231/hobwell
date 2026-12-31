@@ -63,7 +63,7 @@
   --step-lead: clamp(1.35rem, 1.2792rem + 0.3148vw, 1.5625rem);       /* step 1: 21.6 -> 25px */
   --step-h3: var(--step-lead);                                        /* step 1, set apart by weight */
   --step-h2: clamp(1.944rem, 1.7782rem + 0.7369vw, 2.4414rem);        /* step 3: 31.1 -> 39.1px */
-  --step-h1: clamp(2.375rem, 1.8958rem + 2.1296vw, 3.8147rem);        /* 38px on the smallest phones (so "The right builder." fits one line at 360px) -> step 5, 61px */
+  --step-h1: clamp(2.25rem, 1.7708rem + 2.1296vw, 3.8147rem);        /* 36px on the smallest phones (so the headline stays within 3 lines at 360px, T-078) -> step 5, 61px */
   --weight-regular: 400;
   --weight-strong: 600;
 }
