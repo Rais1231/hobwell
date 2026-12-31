@@ -52,7 +52,7 @@ function electricians(t: TownFacts): LocalGuide {
   return {
     heading: `Hiring an electrician in ${t.name}`,
     intro: `Which jobs need sign-off, how to check an electrician is registered, and what landlords must do, for homes in ${t.districts}.`,
-    description: `Electricians in ${t.name} (${t.districts}): which jobs need building regulations sign-off, how to check registration, landlord electrical checks, typical prices and checked quotes.`,
+    description: `Electricians in ${t.name} (${t.districts}): building regulations sign-off, checking registration, landlord checks, prices and checked quotes.`,
     sections: [
       {
         heading: 'Does the job need building regulations sign-off?',
@@ -86,7 +86,7 @@ function plumbers(t: TownFacts): LocalGuide {
   return {
     heading: `Hiring a plumber in ${t.name}`,
     intro: `Who fixes which pipe, how hard your water is, and how to check a plumber, for homes in ${t.districts}.`,
-    description: `Plumbers in ${t.name} (${t.districts}): who is responsible for which water pipe, checking your water hardness, approved plumbers, typical prices and checked quotes.`,
+    description: `Plumbers in ${t.name} (${t.districts}): who fixes which pipe, your water hardness, approved plumbers, prices and checked quotes.`,
     sections: [
       {
         heading: 'Who fixes which water pipe?',
@@ -97,7 +97,7 @@ function plumbers(t: TownFacts): LocalGuide {
       },
       {
         heading: 'How hard is your water?',
-        paragraphs: [`Your water bill names your supplier. Each supplier’s website shows the hardness for your postcode, which helps you decide whether a softener or a scale reducer is worth asking a plumber about.`],
+        paragraphs: [`Your water bill names your supplier, and its website shows the hardness for your postcode. That helps you decide whether to ask a plumber about a softener or a scale reducer.`],
         links: [SRC.affinity, SRC.thames],
       },
       {
@@ -121,7 +121,7 @@ function heatingEngineers(t: TownFacts): LocalGuide {
   return {
     heading: `Boiler service, repair or replacement in ${t.name}`,
     intro: `How to check the engineer, what a new boiler needs, and what landlords must do each year, for homes in ${t.districts}.`,
-    description: `Heating engineers in ${t.name} (${t.districts}): checking Gas Safe registration, new boiler sign-off, oil boilers, landlord gas checks, heat pump grants and checked quotes.`,
+    description: `Boiler service, repair or replacement in ${t.name} (${t.districts}): Gas Safe checks, new boiler sign-off, landlord checks and checked quotes.`,
     sections: [
       {
         heading: 'Check the engineer is Gas Safe registered',
@@ -159,7 +159,7 @@ function handymen(t: TownFacts): LocalGuide {
   return {
     heading: `Hiring a handyman in ${t.name}`,
     intro: `What a handyman can and can’t do, and the one check people miss, for homes in ${t.districts}.`,
-    description: `Handymen in ${t.name} (${t.districts}): what to check, jobs that need a registered trade, waste removal rules, typical prices and checked quotes.`,
+    description: `Handymen in ${t.name} (${t.districts}): what to check, jobs that need a registered trade, waste removal, prices and checked quotes.`,
     sections: [
       {
         heading: 'There’s no licence for handymen',

@@ -147,7 +147,7 @@ function jobForm(place: BriefPlace, trade: BriefTrade | null) {
           <form id="town-brief" class="stack gap-3" novalidate aria-label="Get checked quotes">
             <div class="field" id="town-job-field">
               <label for="town-job">${e(label)}</label>
-              <p class="hint" id="town-job-hint">A sentence or two in your own words.${trade ? ` <button type="button" id="town-example" class="plain link">Use an example</button>` : ''}</p>
+              <p class="hint" id="town-job-hint">Say what needs doing, in your own words.${trade ? ` <button type="button" id="town-example" class="plain link">Use an example</button>` : ''}</p>
               <p class="error" id="town-job-error" role="alert"></p>
               <textarea id="town-job" maxlength="500" rows="3" aria-describedby="town-job-hint town-job-error"></textarea>
             </div>
@@ -203,7 +203,7 @@ function hero(label: string, title: string, lead: string, form: string, aside = 
           </div>
           ${form}
         </div>
-        ${aside ? `<div class="span-4 start-9 stack gap-3">${aside}</div>` : ''}
+        ${aside ? `<aside class="span-4 start-9 stack gap-3" aria-label="Before you start">${aside}</aside>` : ''}
       </div>
     </section>`
 }
@@ -262,7 +262,7 @@ function joinBand(who: string, placeName: string | null) {
     <section class="section section--short tint" aria-labelledby="join-title">
       <div class="container grid">
         <div class="span-8 stack gap-2">
-          <h2 id="join-title" class="h3">Are you ${e(withArticle(who))}${placeName ? ` in ${e(placeName)}` : ''}?</h2>
+          <h2 id="join-title" class="h2">Are you ${e(withArticle(who))}${placeName ? ` in ${e(placeName)}` : ''}?</h2>
           <p>Joining is free, with no monthly fee. You pay one fixed fee only when a homeowner chooses your quote, refunded if they don’t get in touch within 7 days.</p>
           <ul class="link-list inline-links"><li><a class="link" href="/business">Join for free</a></li><li><a class="link" href="/jobs-waiting#alerts">Get job alerts instead</a></li></ul>
         </div>
@@ -312,7 +312,7 @@ function planningPart(placeName: string, s: PlanningSummary | null) {
   return section('planning-title', `Planning approved in ${e(placeName)}`, `
           <p>${count(s.total, 'home project', 'home projects')} in ${e(placeName)} got planning permission in the last 90 days, most in ${busiest}. Counted from council planning registers through UK PlanIt. Addresses are never shown.</p>
           <div class="table-wrap"><table class="data-table"><caption class="sr-only">Home projects approved in the last 90 days, by kind</caption><thead><tr><th scope="col">Project</th><th scope="col" class="num-cell">Approved</th></tr></thead><tbody>${rows}</tbody></table></div>
-          <p>Got yours approved? Get at least 3 written, itemised quotes for the approved plans, check each company, agree stage payments rather than a large deposit, and make sure building regulations sign-off is included.</p>
+          <p>Got yours approved? Get at least 3 written, itemised quotes for the approved plans, and check each company. Agree stage payments rather than a large deposit, and make sure building regulations sign-off is included.</p>
           <div><a class="btn btn-secondary" href="/brief?service=${encodeURIComponent('Building & extensions')}&amp;utm_source=town-planning">Get quotes for your project</a></div>`)
 }
 
@@ -351,8 +351,8 @@ export async function townPage(town: Town) {
   const nearby = town.nearby.map(slug => townBySlug(slug)).filter((t): t is Town => Boolean(t))
 
   const body = `
-    ${hero(`${name}, ${e(town.county)}`, `Find a trusted builder or trade in ${name}`, `Describe the job and get up to 3 quotes from local trades whose ID and insurance Hobwell has checked. Or check any company’s official record before you pay.`, jobForm(place, null),
-      `<div class="card stack gap-2"><h2 class="h3" id="areas-title">Areas covered</h2><dl class="rows" aria-labelledby="areas-title">${areaRows}</dl></div>`)}
+    ${hero(`${name}, ${e(town.county)}`, `Builders and trades in ${name}`, `Describe the job and get up to 3 quotes from local trades whose ID and insurance Hobwell has checked. Or check any company’s official record before you pay.`, jobForm(place, null),
+      `<div class="card stack gap-2"><p class="h3" id="areas-title">Areas covered</p><dl class="rows" aria-labelledby="areas-title">${areaRows}</dl></div>`)}
     ${checkSection(town.name)}
     ${section('trades-title', `Trades in ${name}`, `<ul class="link-list">${tradeRows}</ul>`, { tint: true })}
     ${section('local-title', `Building and trade companies in ${name}`, `${companyPart}${doorstepPart(town.name, districts, warnings)}`)}
@@ -372,7 +372,7 @@ export async function townPage(town: Town) {
 
   return shellPage({
     title: `Find and check a builder in ${town.name} | Hobwell`,
-    description: `Get up to 3 quotes from checked ${town.name} trades, free, or check any local company’s official record before you pay. Plumbers, electricians, heating engineers and more.`,
+    description: `Get up to 3 free quotes from checked ${town.name} trades, or check any local company’s official record before you pay.`,
     path,
     // Unchanged rule: a town hub is indexed once enough checked businesses cover it (lib/locations.ts).
     robots: listedHere.length < INDEX_MIN_LISTED ? 'noindex' : undefined,
@@ -474,11 +474,11 @@ export async function tradePlacePage(location: Location, trade: TownTrade) {
 
   const checksAside = `
           <div class="card stack gap-2">
-            <h2 class="h3">Hobwell checks every ${e(trade.singular)} before they quote</h2>
+            <p class="h3">Hobwell checks every ${e(trade.singular)} before they quote</p>
             <ul class="ticks ticks--done">${[CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])].map(l => `<li>${e(l)}</li>`).join('')}</ul>
             <a class="link link-block" href="${regsCheckerHref(REGS_JOB[trade.slug])}">Does your job need building regulations approval?</a>
           </div>
-          ${starters.length ? `<div class="stack gap-2"><h2 class="h3">Or start from a common job</h2><ul class="link-list">${starters.map(s => `<li><a class="link" href="/brief?start=${encodeURIComponent(s.slug)}">${e(s.title)}</a><span class="row-note">${pounds(s.range[0])} to ${pounds(s.range[1])}</span></li>`).join('')}</ul></div>` : ''}`
+          ${starters.length ? `<div class="stack gap-2"><p class="h3">Or start from a common job</p><ul class="link-list">${starters.map(s => `<li><a class="link" href="/brief?start=${encodeURIComponent(s.slug)}">${e(s.title)}</a><span class="row-note">${pounds(s.range[0])} to ${pounds(s.range[1])}</span></li>`).join('')}</ul></div>` : ''}`
 
   const pricesPart = prices.length
     ? section('prices-title', `What ${e(trade.singular)} jobs typically cost`, `
@@ -567,7 +567,7 @@ export async function tradePlacePage(location: Location, trade: TownTrade) {
   ]
   return shellPage({
     title: `${trade.plural} in ${location.name}: checked local quotes | Hobwell`,
-    description: guide?.description ?? `${trade.plural} in ${location.name}: up to 3 quotes from ${tradeWord} with ID and insurance checked, free. How to check them, typical prices, and what to do if it can’t wait.`,
+    description: guide?.description ?? `${trade.plural} in ${location.name}: up to 3 free quotes, ID and insurance checked. How to check them, typical prices and urgent help.`,
     path,
     // Unchanged rule (lib/locations.ts): counties always; towns and cities once enough checked businesses are listed;
     // a page with a local guide always.
@@ -618,14 +618,14 @@ export async function tradeHubPage(trade: TownTrade) {
 
   const aside = `
           <div class="card stack gap-2">
-            <h2 class="h3">Hobwell checks every ${e(trade.singular)} before they quote</h2>
+            <p class="h3">Hobwell checks every ${e(trade.singular)} before they quote</p>
             <ul class="ticks ticks--done">${[CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])].map(l => `<li>${e(l)}</li>`).join('')}</ul>
           </div>
-          ${starters.length ? `<div class="stack gap-2"><h2 class="h3">Or start from a common job</h2><ul class="link-list">${starters.map(s => `<li><a class="link" href="/brief?start=${encodeURIComponent(s.slug)}">${e(s.title)}</a><span class="row-note">${pounds(s.range[0])} to ${pounds(s.range[1])}</span></li>`).join('')}</ul></div>` : ''}`
+          ${starters.length ? `<div class="stack gap-2"><p class="h3">Or start from a common job</p><ul class="link-list">${starters.map(s => `<li><a class="link" href="/brief?start=${encodeURIComponent(s.slug)}">${e(s.title)}</a><span class="row-note">${pounds(s.range[0])} to ${pounds(s.range[1])}</span></li>`).join('')}</ul></div>` : ''}`
 
   const countyBlocks = counties.map(c => {
     const towns = c.children.map(slug => locationBySlug(slug)).filter((l): l is Location => Boolean(l))
-    return `<div class="stack gap-1"><h3 class="h3"><a class="link" href="${path}/${c.slug}">${e(trade.plural)} in ${e(c.name)}</a></h3>${note(c)}<ul class="link-list">${towns.map(row).join('')}</ul></div>`
+    return `<div class="stack gap-1"><h3 class="h3"><a class="link link-block" href="${path}/${c.slug}">${e(trade.plural)} in ${e(c.name)}</a></h3>${note(c)}<ul class="link-list">${towns.map(row).join('')}</ul></div>`
   }).join('')
 
   const body = `
