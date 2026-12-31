@@ -17,6 +17,18 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 - [x] site-nav.js changed to load site-core.js, so consent and the Meta Pixel live in one place (31 Dec 2026)
 
 ## The swap
+Prepared on branch `v0/launch-swap` (31 Dec 2026), as one pull request on top of PR #267. Merging it is the launch.
+- `/` is the new homepage (`index.html`); the old one is `home-old.html`, noindex, for the rollback.
+- Served from the new pages at their real addresses (next.config.mjs `pages`): help, about, contact, accessibility,
+  check, doorstep, business, tools, quote checker, guides (hub + 4), sign-in, sign-up, account, forgot and reset
+  password. noindex removed from the public ones; account pages stay noindex. `/draft/*` addresses 301 to the real ones.
+- swapRedirects added (old guides); the sitemap lists the 4 new guides.
+- Not swapped, on purpose: `/privacy` (3 legal items open); company result pages `/check/<number>` (the old page
+  carries the index rule, local context and FAQ data that Google sees; the new one doesn't yet); town and
+  trade-in-town pages (their "only index once enough businesses are listed" rule isn't on the new template yet).
+- Tested on the branch: every swapped address answers 200 with the right canonical and robots; all 33 internal links
+  on them answer 200; old guide addresses redirect. Fixed: the homepage photo used a relative path that broke at `/`.
+Original steps, for reference:
 1. Copy `home-new.html` to `index.html` (same URL, `/`, so no redirects are needed: X-094).
 2. Remove `<meta name="robots" content="noindex, nofollow">` (X-068); remove the "Step x of 6" note and grid overlay.
 3. Check the canonical, Open Graph image and JSON-LD point at `https://hobwell.co.uk/`.

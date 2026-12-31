@@ -48,7 +48,6 @@ export function toolsHubPage() {
     title: 'Free tools for hiring a builder | Hobwell',
     description: 'Free tools for each step of hiring a builder: check the company, check the quote, put it in writing, and what to do if it goes wrong.',
     path: '/tools',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Free tools' }],
     body,
   })

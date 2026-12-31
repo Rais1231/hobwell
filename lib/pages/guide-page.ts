@@ -214,7 +214,6 @@ export function guidePage(g: Guide) {
     title: `${g.seoTitle ?? g.title} | Hobwell`,
     description: g.description,
     path: `/guides/${g.slug}`,
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: g.title }],
     jsonLd: [article],
     body,
@@ -227,26 +226,26 @@ const HUB: { title: string; links: [string, string][] }[] = [
   {
     title: 'Choosing a builder',
     links: [
-      ['How to check a builder is reputable', '/draft/guides/how-to-check-a-builder-is-reputable'],
-      ['What insurance should a builder have?', '/draft/guides/what-insurance-should-a-builder-have'],
-      ['Signs of a cowboy builder', '/draft/guides/signs-of-a-cowboy-builder'],
-      ['How to check a gas engineer', '/draft/trade/heating-engineers/high-wycombe#check-title'],
-      ['How to check an electrician is qualified', '/draft/trade/electricians/high-wycombe#check-title'],
-      ['Does a gardener need a waste carrier licence?', '/draft/trade/gardeners/high-wycombe#check-title'],
+      ['How to check a builder is reputable', '/guides/how-to-check-a-builder-is-reputable'],
+      ['What insurance should a builder have?', '/guides/what-insurance-should-a-builder-have'],
+      ['Signs of a cowboy builder', '/guides/signs-of-a-cowboy-builder'],
+      ['How to check a gas engineer', '/heating-engineers/high-wycombe'],
+      ['How to check an electrician is qualified', '/electricians/high-wycombe'],
+      ['Does a gardener need a waste carrier licence?', '/gardeners/high-wycombe'],
     ],
   },
   {
     title: 'Quotes and deposits',
     links: [
-      ['What should a builder’s quote include?', '/draft/quote#qa-title'],
-      ['Is a quote legally binding in the UK?', '/draft/quote#qa-title'],
-      ['How much deposit can a builder ask for?', '/draft/quote#qa-title'],
+      ['What should a builder’s quote include?', '/tools/quote-analyser#qa-title'],
+      ['Is a quote legally binding in the UK?', '/tools/quote-analyser#qa-title'],
+      ['How much deposit can a builder ask for?', '/tools/quote-analyser#qa-title'],
     ],
   },
   {
     title: 'When something goes wrong',
     links: [
-      ['How to get money back from a builder', '/draft/guides/how-to-get-money-back-from-a-builder'],
+      ['How to get money back from a builder', '/guides/how-to-get-money-back-from-a-builder'],
       ['Can I get my deposit back from a builder?', '/help#g0'],
       ['My builder hasn’t finished the work', '/help#g1'],
       ['How do I report a builder?', '/help#g2'],
@@ -272,7 +271,6 @@ export function guidesHubPage() {
     title: 'Guides to hiring a builder | Hobwell',
     description: 'How to check a builder, what a quote should include, deposits, and what to do when work goes wrong. Short answers from official advice.',
     path: '/guides',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides' }],
     body,
   })

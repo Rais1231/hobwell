@@ -21,7 +21,7 @@ export const QUESTIONS = {
       other: 'Something else',
     },
   },
-  // Asked under every company check on the redesigned homepage (public/hobwell/home-new.html): the "happiness" signal
+  // Asked under every company check on the redesigned homepage (public/hobwell/index.html): the "happiness" signal
   // in docs/homepage-redesign/MEASURES.md. Keep the labels in step with the buttons there.
   'check-useful': {
     page: '/',

@@ -123,7 +123,6 @@ export function helpPage() {
     title: 'Help with builders, deposits and company records | Hobwell',
     description: 'Can I get my deposit back from a builder? What if the work isn’t finished? What does strike off mean? Short answers from official advice.',
     path: '/help',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Help' }],
     body,
     jsonLd: [faq],

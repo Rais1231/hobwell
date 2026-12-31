@@ -76,7 +76,6 @@ export function checkSearchPage() {
     title: 'Check a builder before you pay | Hobwell',
     description: 'Check a builder’s company record in seconds: trading, accounts on time, insolvency and banned directors. Free, no sign-up, and the builder never knows.',
     path: '/check',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Check a builder' }],
     body,
     scripts,

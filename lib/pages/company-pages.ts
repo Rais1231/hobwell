@@ -10,7 +10,7 @@ const EMAIL = 'hello@hobwell.co.uk'
 const mail = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`
 const ext = (href: string, label: string) => `<a class="link" href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (opens in a new tab)</span></a>`
 const page = (path: string, title: string, description: string, crumb: string, body: string) =>
-  shellPage({ title, description, path, noindex: true, crumbs: [{ label: 'Home', href: '/' }, { label: crumb }], body })
+  shellPage({ title, description, path, crumbs: [{ label: 'Home', href: '/' }, { label: crumb }], body })
 
 export function contactPage() {
   const body = `

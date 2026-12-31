@@ -105,7 +105,6 @@ export async function tradesPage() {
     title: 'Get local jobs, pay only when chosen | Hobwell for trades',
     description: `No membership and no paying for leads. Hobwell charges one fee, from ${pounds(bands[0].pence)} to ${pounds(bands[bands.length - 1].pence)}, only when a homeowner chooses your quote.`,
     path: '/business',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'For trades' }],
     body,
   })

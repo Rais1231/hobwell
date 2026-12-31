@@ -195,7 +195,6 @@ export function doorstepPage() {
     title: 'Someone at your door offering work? | Hobwell',
     description: 'What to do about a doorstep caller offering building or garden work, how to cancel, and an anonymous report that warns your neighbours.',
     path: '/doorstep',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Free tools', href: '/tools' }, { label: 'Doorstep callers' }],
     body,
     scripts: script,

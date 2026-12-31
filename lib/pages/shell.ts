@@ -1,7 +1,7 @@
 import { escapeHtml } from '@/lib/page-template'
 
 // The one page shell for every page built on the new design (chapter 28, Y-001 to Y-006): same head, header, footer,
-// type, colours and components as the homepage (public/hobwell/home-new.html), so pages only supply their content.
+// type, colours and components as the homepage (public/hobwell/index.html), so pages only supply their content.
 
 export type ShellPage = {
   title: string

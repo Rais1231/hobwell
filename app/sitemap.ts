@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { publishedGuides } from '@/lib/cms'
+import { GUIDES } from '@/lib/pages/guide-page'
 import { listedIn } from '@/lib/local-data'
 import { INDEX_MIN_LISTED, LOCATIONS, isIndexable, locationBySlug } from '@/lib/locations'
 import { localGuideFor } from '@/lib/local-guides'
@@ -71,16 +71,13 @@ function localPages(records: OpenTrade[]) {
 // ~150 are what Google reads first, and Search Console reports the two groups separately.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = origin()
-  const [records, guides, pricesLive] = await Promise.all([
-    openTrades().catch(() => []),
-    publishedGuides().catch(() => []),
-    pricesReady(),
-  ])
+  const [records, pricesLive] = await Promise.all([openTrades().catch(() => []), pricesReady()])
   // The price report only joins the sitemap once it publishes itself (lib/research/prices.ts).
   const research = pricesLive ? [{ path: '/research/home-repair-prices', priority: 0.7, changeFrequency: 'daily' as const }] : []
   return [
     ...[...PAGES, ...research, ...localPages(records)].map(page => ({ url: `${base}${page.path}`, changeFrequency: page.changeFrequency, priority: page.priority })),
-    ...guides.map(g => ({ url: `${base}/guides/${g.slug}`, lastModified: g.data.reviewed, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    // The guides rewritten for the redesign (lib/pages/guide-page.ts); the old CMS guides now redirect to them.
+    ...GUIDES.map(g => ({ url: `${base}/guides/${g.slug}`, lastModified: g.updated, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...records.map(trade => ({ url: `${base}/r/${trade.id}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
   ]
 }

@@ -64,7 +64,6 @@ export function accessibilityPage() {
     title: 'Accessibility statement | Hobwell',
     description: 'How accessible Hobwell is, what we know doesn’t work yet, and how to get help.',
     path: '/accessibility',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Accessibility statement' }],
     body,
   })

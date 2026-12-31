@@ -96,7 +96,6 @@ export function quoteCheckerPage() {
     title: 'Check a builder’s quote before you sign | Hobwell',
     description: 'Paste a builder’s quote or upload a photo or PDF. See what’s missing or risky in seconds, with questions to send back. Free, and your quote isn’t sent to us.',
     path: '/tools/quote-analyser',
-    noindex: true,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Check a quote' }],
     body,
     scripts,
