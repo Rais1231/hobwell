@@ -55,15 +55,22 @@ the 5-homeowner test (Rais skipped it; walkthrough instead), the swap itself (PR
 v0 can do: phone and laptop look, one real check, quote hand-off, link check, cookie banner. Rais: a watch sign-up
 with a team address, share the link in WhatsApp, Search Console "request indexing" for `/`.
 
+### B2. Moved before launch (Rais tested the preview, 31 Dec): the main path still ends on the old design
+Search "Wickes" on the new homepage: the answer shows in the new design, but "full check" and "Check this builder"
+open the old company page and old results list. So these two come before merging #268, one chat each:
+1. Company result pages (/check/<number>) on the new design (lib/pages/check-result.ts exists, behind
+   ?design=new). Carry over everything the old route adds: the index rule (isIndexed, robots + X-Robots-Tag),
+   company context, local links, FAQ data, work records, petition, the slow-Companies-House streaming. ~3,000 pages
+   in Google, so check titles, descriptions, canonical and robots match the old ones before swapping.
+2. "Check a builder" search results (?q= names and phones), plus the website, VAT and gas lookups.
+
 ### C. After launch: pages still on the old design, one chat each, in this order
-1. "Check a builder" search results (?q=), plus the website, VAT and gas lookups. Main path from the homepage.
-2. "For trades" (/business) with the paid support forms (Stripe) and the ?claim= page. Money.
-3. Company result pages (/check/<number>): carry over the index rule and FAQ data first. ~3,000 pages in Google.
-4. Town and trade-in-town pages: the "only index once enough businesses" rule first.
-5. Privacy, once A-legal below is answered.
-6. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
+1. "For trades" (/business) with the paid support forms (Stripe) and the ?claim= page. Money.
+2. Town and trade-in-town pages: the "only index once enough businesses" rule first.
+3. Privacy, once A-legal below is answered.
+4. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
    the 6 tool pages.
-7. Terms, after a solicitor.
+5. Terms, after a solicitor.
 
 ### D. Answers needed from Rais (no building)
 - Privacy: lawful basis for each use, ICO registration number, how long records are kept.
