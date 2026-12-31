@@ -137,7 +137,8 @@
     .step .done { display: none; color: var(--ok-text); font-weight: var(--weight-strong); }
     .step.is-done .done { display: block; }
     .hero-photo { display: none; }
-    @media (min-width: 1024px) { .hero-photo { display: block; align-self: center; } .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; } }
+    .hero-photo figcaption { margin-top: var(--s-1); color: var(--text-on-dark-muted); }
+    @media (min-width: 1024px) { .hero-photo { display: block; align-self: center; margin: 0; } .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; } }
     .step-row { display: flex; gap: var(--s-2); align-items: flex-start; }
     .rows { display: flex; flex-direction: column; }
     .rows div { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) 0; border-top: 1px solid var(--border-subtle); }
@@ -272,12 +273,16 @@
           </div>
           <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old. The record shows how the company is run, not how good its work is.</p>
         </div>
-        <!-- Step 5 photo: the service happening (NN/g), her gaze toward the search (NN/g, CXL), graded cool to the palette.
+        <!-- Photo built from chapter 13 (runs/2026-12-31-photo.md): story appeal with the quote and the van (Ogilvy),
+             gaze into the page (CXL), soft side light, low-key for the dark band (Albers). Interim until a real photo.
              Big screens only: on phones the search stays first and nothing is downloaded (1px placeholder). -->
-        <picture class="span-4 hero-photo">
-          <source media="(min-width: 1024px)" srcset="img/home-kitchen-check-448.webp 448w, img/home-kitchen-check-895.webp 895w" sizes="(min-width: 1440px) 420px, 30vw">
-          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" alt="" decoding="async">
-        </picture>
+        <figure class="span-4 hero-photo">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="img/home-kitchen-van-448.webp 448w, img/home-kitchen-van-895.webp 895w" sizes="(min-width: 1440px) 420px, 30vw">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" alt="A homeowner reads her phone at the kitchen table, a builder’s quote in front of her and a van parked outside." decoding="async">
+          </picture>
+          <figcaption class="small">Quote on the table, van outside: the moment to check.</figcaption>
+        </figure>
       </div>
     </section>
 
