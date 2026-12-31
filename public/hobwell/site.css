@@ -488,3 +488,8 @@ article p { max-width: 30em; }
 .listed-list { list-style: none; margin: 0; padding: 0; }
 .listed-list li { display: flex; flex-direction: column; padding-block: var(--s-1); border-top: 1px solid var(--border-subtle); }
 .listed-list li.is-mine { font-weight: var(--weight-strong); }
+.badge-row { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0; }
+/* Rows whose answers are sentences: label above, answer below, both left-aligned. */
+.rows--long > div { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-1); }
+.rows--long dd { margin: 0; text-align: left; font-weight: normal; }
+.rows--long dt { font-weight: var(--weight-strong); color: var(--text); }
