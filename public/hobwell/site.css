@@ -276,3 +276,6 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .inline-links { flex-direction: row; flex-wrap: wrap; gap: 0 var(--s-3); }
 /* A real, limited offer on the dark band (only shown while places are left: R-029). */
 .offer { padding: var(--s-2); border-radius: 12px; background: var(--surface-dark-raised); color: var(--text-on-dark); }
+/* A real sequence of steps, numbered (only for actual sequences). */
+.steps-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--s-1); }
+.steps-list li { padding-left: 4px; }
