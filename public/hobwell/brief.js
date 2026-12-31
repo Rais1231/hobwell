@@ -19,20 +19,20 @@
             const file = input.files && input.files[0];
             input.value = '';
             if (!file) return;
-            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { status.textContent = 'Please choose a JPEG, PNG or WebP photo. (iPhone photos: share them as “Most compatible”, or take a screenshot.)'; return; }
-            if (file.size > 8 * 1024 * 1024) { status.textContent = 'That photo is over 8 MB. Please choose a smaller one.'; return; }
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { status.textContent = 'Choose a JPEG, PNG or WebP photo. On an iPhone, share it as “Most compatible” or take a screenshot.'; return; }
+            if (file.size > 8 * 1024 * 1024) { status.textContent = 'That photo is over 8 MB. Choose a smaller one.'; return; }
             status.textContent = 'Looking at your photo…';
             const body = new FormData(); body.append('photo', file);
             try {
               const res = await fetch('/api/brief-photo', { method: 'POST', body });
               const data = await res.json().catch(() => ({}));
-              if (res.status === 429) { status.textContent = 'Lots of photos just now. Please describe the job in your own words, or try again later.'; return; }
+              if (res.status === 429) { status.textContent = 'Too many photos are being read right now. Describe the job in your own words, or try again later.'; return; }
               if (data.result === 'not-a-job') { status.textContent = 'I couldn’t see a job to describe in that photo. Try a closer photo of the problem, or describe it in your own words.'; return; }
-              if (data.result !== 'ok') { status.textContent = 'That didn’t work. Please describe the job in your own words.'; return; }
+              if (data.result !== 'ok') { status.textContent = 'That didn’t work. Describe the job in your own words instead.'; return; }
               fill('field-job', data.job); fill('field-scope', data.details);
-              status.textContent = 'Draft written from your photo. Please check it and change anything that’s wrong: you know the job best. The photo isn’t kept; add it under Photos if you’d like professionals to see it.';
+              status.textContent = 'Written from your photo. Check it and change anything that’s wrong: you know the job best. The photo isn’t kept. To show it to professionals, add it under Photos.';
               document.getElementById('field-job').focus();
-            } catch { status.textContent = 'That didn’t work. Please describe the job in your own words.'; }
+            } catch { status.textContent = 'That didn’t work. Describe the job in your own words instead.'; }
           });
         })();
 
@@ -104,8 +104,8 @@
       }
       function save() {
         try { sessionStorage.setItem(key, JSON.stringify(brief)); } catch { stored = false; }
-        $('save-indicator').textContent = stored ? 'Private draft · saved in this tab' : 'Private draft · on this page only';
-        $('storage-note').textContent = stored ? 'Saved in this tab for this session. Download a copy to keep it for later.' : 'Your draft stays on this page while it is open. Copy or download it before leaving.';
+        $('save-indicator').textContent = stored ? 'Private draft, saved in this tab' : 'Private draft, on this page only';
+        $('storage-note').textContent = stored ? 'Saved in this tab only. Download a copy to keep it.' : 'Your draft stays on this page while it’s open. Copy or download it before you leave.';
       }
       try {
         const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
@@ -256,16 +256,16 @@
         event.currentTarget.textContent = show ? 'Hide password' : 'Show password';
         event.currentTarget.setAttribute('aria-pressed', String(show));
       });
-      const ACCOUNT_ERRORS = { PASSWORD_COMPROMISED: 'That password has appeared in a data breach elsewhere, so it isn’t safe to use. Please choose a different one.' };
+      const ACCOUNT_ERRORS = { PASSWORD_COMPROMISED: 'That password has appeared in a data breach elsewhere, so it isn’t safe. Choose a different one.' };
       /** Makes the account from the fields on this page. True once signed in; otherwise it says what to fix. */
       async function createAccountHere() {
         const name = $('account-name').value.trim();
         const email = $('account-email').value.trim();
         const password = $('account-password').value;
         const fail = (message, field) => { $('submit-status').textContent = message; field?.focus(); return false; };
-        if (!name) return fail('Please add your name.', $('account-name'));
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.', $('account-email'));
-        if (password.length < 8) return fail('Your password needs at least 8 characters.', $('account-password'));
+        if (!name) return fail('Enter your name.', $('account-name'));
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Enter an email address, like name@example.com.', $('account-email'));
+        if (password.length < 8) return fail('Make your password at least 8 characters.', $('account-password'));
         $('submit-label').textContent = 'Creating your account…';
         const res = await fetch('/api/auth/sign-up/email', {
           method: 'POST',
@@ -277,8 +277,8 @@
         if (!res.ok) {
           const problem = await res.json().catch(() => null);
           if (problem && ACCOUNT_ERRORS[problem.code]) return fail(ACCOUNT_ERRORS[problem.code], $('account-password'));
-          if (res.status === 403) return fail('We couldn’t confirm you’re a person. Please refresh the page and try again.');
-          if (res.status === 429) return fail('Too many attempts. Please wait a minute and try again.');
+          if (res.status === 403) return fail('We couldn’t confirm you’re a person. Refresh the page and try again.');
+          if (res.status === 429) return fail('Too many tries. Wait a minute, then try again.');
           return fail('We couldn’t create an account with that email. If you already have one, use “I already have an account” above. Your job stays saved.', $('account-email'));
         }
         const conversionId = 'reg-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -289,12 +289,12 @@
         return true;
       }
       const SUBMIT_ERRORS = {
-        'bad-phone': ['Please add a UK phone number.', 'contact-phone'],
-        'bad-location': ['Please add your postcode to the location, using Edit details, so we can find people nearby.', null],
-        'bad-title': ['Please give the job a short title, using Edit details.', null],
-        'bad-job': ['Please describe the job in a little more detail, using Edit details.', null],
-        'bad-service': ['Please choose a service, using Edit details.', null],
-        'rate-limited': ['You’ve sent a few briefs today. Please try again tomorrow, or contact us.', null],
+        'bad-phone': ['Enter a UK phone number, like 07700 900123.', 'contact-phone'],
+        'bad-location': ['Add your postcode with Edit the job, so we can find people nearby.', null],
+        'bad-title': ['Add a short title with Edit the job.', null],
+        'bad-job': ['Say a bit more about the job with Edit the job.', null],
+        'bad-service': ['Choose the type of work with Edit the job.', null],
+        'rate-limited': ['You’ve sent several briefs today. Try again tomorrow, or contact us.', null],
       };
       // Photos and videos: checked here for a quick answer, and again on the server, which has the final say.
       const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'video/mp4', 'video/quicktime', 'video/webm'];
@@ -305,7 +305,7 @@
         const files = chosenMedia();
         const bad = files.filter(f => !MEDIA_TYPES.includes(f.type) || f.size > MEDIA_BYTES);
         $('media-status').textContent = files.length > MEDIA_MAX
-          ? `Please choose up to ${MEDIA_MAX} files.`
+          ? `Choose up to ${MEDIA_MAX} files.`
           : bad.length
             ? `${bad.map(f => f.name).join(', ')}: use a photo or MP4/MOV/WebM video under 50 MB.`
             : files.length ? `${files.length} file${files.length === 1 ? '' : 's'} ready to add.` : '';
@@ -344,7 +344,7 @@
         const checks = [...document.querySelectorAll('[data-review]')];
         const unchecked = checks.find(checkbox => !checkbox.checked);
         if (unchecked) {
-          $('submit-status').textContent = 'Please tick the quick check below before submitting.';
+          $('submit-status').textContent = 'Tick the 3 quick checks before you send.';
           unchecked.focus();
           return;
         }
@@ -376,7 +376,7 @@
           const askedFor = requestedTrade?.name || 'The business you asked for';
           if (res.ok) { referral = null; requestedTrade = null; try { sessionStorage.removeItem(REFERRAL_KEY); sessionStorage.removeItem(REQUEST_KEY); } catch {} }
           if (!res.ok) {
-            const [message, field] = SUBMIT_ERRORS[data.error] || ['That didn’t send. Please try again.', null];
+            const [message, field] = SUBMIT_ERRORS[data.error] || ['That didn’t send. Try again.', null];
             $('submit-status').textContent = message;
             if (field) $(field).focus();
             return;
@@ -411,7 +411,7 @@
             };
             const job = String(brief.service || 'home').toLowerCase();
             const groupLink = `${location.origin}/business?invite=1&service=${encodeURIComponent(brief.service || '')}${area ? `&area=${encodeURIComponent(area)}` : ''}&utm_source=local-group&utm_medium=social#join`;
-            const post = `Looking for quotes for a ${job} job${area ? ` in ${area}` : ''}.\nI’ve put it on Hobwell, so only trades with checked ID and insurance can quote, please don’t DM. If you’re a local trade, get checked (free, no lead fees) and it comes to you: ${groupLink}`;
+            const post = `Looking for quotes for a ${job} job${area ? ` in ${area}` : ''}.\nI’ve put it on Hobwell, so only trades with checked ID and insurance can quote. No DMs, thanks. If you’re a local trade, get checked (free, no lead fees) and it comes to you: ${groupLink}`;
             $('group-post').textContent = post;
             $('group-copy').onclick = async () => {
               await navigator.clipboard?.writeText(post).catch(() => {});
@@ -430,14 +430,14 @@
             const work = { roof: 'roof', chimney: 'chimney', gutter: 'gutter', fascia: 'fascia and soffit', soffit: 'fascia and soffit', render: 'rendering', repoint: 'repointing', scaffold: 'outside' }[scaffoldWork] || 'roof';
             $('scaffold-notes').href = `/neighbour-notes?work=${encodeURIComponent(work)}${district ? `&area=${encodeURIComponent(district)}` : ''}`;
             const streetLink = `${location.origin}/brief?job=${encodeURIComponent(`I’d like to share scaffolding going up nearby${district ? ` in ${district}` : ''}. The work I need while it’s up: `)}${district ? `&postcode=${encodeURIComponent(district)}` : ''}&utm_source=neighbour-note&utm_medium=message`;
-            const streetMessage = `Hi neighbours, I’m having ${work} work done soon and there’ll be scaffolding up. If your roof, chimney or gutters need anything, it could save you a lot to have it done while it’s there. Message me, or post your job free (checked trades only): ${streetLink}`;
+            const streetMessage = `Hi neighbours, I’m having ${work} work done soon and there’ll be scaffolding up. If your roof, chimney or gutters need anything, you could have it done while it’s up and share the cost. Message me, or post your job free (checked trades only): ${streetLink}`;
             $('scaffold-copy').onclick = async () => {
               await navigator.clipboard?.writeText(streetMessage).catch(() => {});
               $('scaffold-copy').lastChild.textContent = 'Copied';
               setTimeout(() => { $('scaffold-copy').lastChild.textContent = 'Copy a message for your street'; }, 1500);
             };
           }
-          $('submitted-unmatched').textContent = 'No one verified for this kind of work covers your area just yet. Your brief is saved, the Hobwell team has been told, and we’ll email you as soon as someone suitable can quote.';
+          $('submitted-unmatched').textContent = 'No checked professional for this work covers your area yet. Your brief is saved, the Hobwell team knows, and we’ll email you when someone can quote.';
           $('submitted-support').hidden = !$('support-optin').checked;
           $('submit-status').textContent = ['You’ll see quotes before anything is booked.', mediaNote].filter(Boolean).join(' ');
           showSubmitted(true);
@@ -450,7 +450,7 @@
           $('submit-status').textContent = 'That didn’t send. Check your connection and try again.';
         } finally {
           $('submit-button').disabled = false;
-          $('submit-label').textContent = 'Submit to Hobwell';
+          $('submit-label').textContent = 'Send to Hobwell';
         }
       });
       $('back-to-brief').addEventListener('click', () => showSubmitted(false));
@@ -565,12 +565,12 @@
       $('edit-form').addEventListener('submit', event => {
         event.preventDefault();
         if (!$('field-title').value.trim()) {
-          $('field-title').setCustomValidity('Please add a title for your job.');
+          $('field-title').setCustomValidity('Add a short title for the job.');
           $('field-title').reportValidity();
           return;
         }
         if ($('field-job').value.trim().length < 10) {
-          $('field-job').setCustomValidity('Please add at least 10 characters about your job.');
+          $('field-job').setCustomValidity('Say a bit more about the job: at least 10 characters.');
           $('field-job').reportValidity();
           return;
         }
@@ -583,7 +583,7 @@
         save();
         $('editor').close();
         animate($('brief-paper'), [{ opacity: .45, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 500 });
-        notify('Changes saved. Give your updated brief a quick check before sharing.');
+        notify('Saved. Give it a quick check before you send.');
       });
 
       function preparedText() {
@@ -605,7 +605,7 @@
           await navigator.clipboard.writeText(preparedText());
           clearTimeout(copyTimer);
           $('copy-label').textContent = 'Copied to clipboard';
-          notify('Brief copied. Paste it into a message to someone you choose.');
+          notify('Copied. Paste it into a message to anyone you like.');
           copyTimer = setTimeout(() => $('copy-label').textContent = 'Copy my brief', 3000);
         } catch {
           $('copy-text').value = preparedText();
@@ -618,11 +618,11 @@
       $('email-button').addEventListener('click', () => {
         const url = 'mailto:?subject=' + encodeURIComponent('Job enquiry — ' + brief.title) + '&body=' + encodeURIComponent(preparedText());
         if (url.length > 1900) {
-          notify('Your brief is too long for a reliable email link. Copy it and paste it into your email instead.');
+          notify('Your brief is too long for an email link. Copy it and paste it into an email instead.');
           return;
         }
         window.location.href = url;
-        notify('Opening your email app. Choose a recipient and review before sending. If nothing opens, copy your brief instead.');
+        notify('Opening your email app. Add who it’s for and check it before sending. If nothing opens, copy your brief instead.');
       });
       $('download-button').addEventListener('click', () => {
         closeExport(true);
@@ -634,12 +634,12 @@
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        notify('Your download has started. Keep a copy for your next conversation.');
+        notify('Downloading. Keep it for when you talk to a professional.');
       });
       $('print-button').addEventListener('click', () => {
         closeExport(true);
         const popup = window.open('', '_blank', 'width=850,height=950');
-        if (!popup) { notify('The print window was blocked. Allow pop-ups or download your brief instead.'); return; }
+        if (!popup) { notify('The print window was blocked. Allow pop-ups, or download your brief instead.'); return; }
         const doc = popup.document;
         doc.title = 'Hobwell — Job brief';
         doc.documentElement.lang = 'en';
@@ -653,7 +653,7 @@
             try { popup.print(); } catch { notify('Printing is unavailable. Download your brief instead.'); }
           }
         }, 300);
-        notify('Choose a printer or Save as PDF in the print window. Nothing is sent.');
+        notify('Choose a printer, or Save as PDF. Nothing is sent.');
       });
 
       let questionAnimation;
@@ -742,7 +742,7 @@
         fetch('/api/pass/' + encodeURIComponent(requestedTrade.id)).then(r => (r.ok ? r.json() : null)).then(who => {
           if (!who) { requestedTrade = null; try { sessionStorage.removeItem(REQUEST_KEY); } catch {} return; }
           requestedTrade.name = who.name;
-          $('referral-note').querySelector('span').textContent = `This job goes to ${who.name} first. If they can’t quote within two days, Hobwell asks up to two other checked professionals nearby. Your contact details stay private until you choose a quote.`;
+          $('referral-note').querySelector('span').textContent = `This job goes to ${who.name} first. If they can’t quote within 2 days, Hobwell asks up to 2 other checked professionals nearby. Your contact details stay private until you choose.`;
           $('referral-note').hidden = false;
           icons();
         }).catch(() => {});
@@ -751,7 +751,7 @@
       if (referral && !requestedTrade) {
         fetch('/api/pass/' + encodeURIComponent(referral.id)).then(r => (r.ok ? r.json() : null)).then(who => {
           if (!who) { referral = null; try { sessionStorage.removeItem(REFERRAL_KEY); } catch {} return; }
-          $('referral-note').querySelector('span').textContent = `${who.name} couldn’t take this job on, so they’ve passed it to Hobwell. Describe what you need and we’ll find checked local professionals who can.`;
+          $('referral-note').querySelector('span').textContent = `${who.name} couldn’t take this job, so they passed it to Hobwell. Describe what you need and we’ll find checked local professionals who can.`;
           $('referral-note').hidden = false;
           icons();
         }).catch(() => {});
@@ -784,11 +784,11 @@
         const choose = slug => {
           const s = STARTERS.find(x => x.slug === slug);
           if (!s) return;
-          if (userEdited && !confirm('Replace what you’ve written so far with this job? You can edit everything afterwards.')) return;
+          if (userEdited && !confirm('Replace what you’ve written with this job? You can change everything afterwards.')) return;
           applyStarter(s);
           render();
           save();
-          notify('Filled in. Add your postcode, then check the details and send.');
+          notify('Filled in. Add your postcode, check it, then send.');
           $('brief-view').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
         };
         $('starters-list').addEventListener('click', event => {
@@ -814,7 +814,7 @@
       save();
       icons();
       if (startFresh) setTimeout(() => openEditor(document.querySelector('[data-edit]')), 300);
-      if (starterApplied && !startFresh) notify('Filled in. Add your postcode, then check the details and send.');
+      if (starterApplied && !startFresh) notify('Filled in. Add your postcode, check it, then send.');
 
       if ('IntersectionObserver' in window) {
         let order = 0;
@@ -911,7 +911,7 @@
             <div data-step="choose" class="chip-grid">${ANSWERS.map(([key, label]) => `<button type="button" data-answer="${key}" class="${chip}">${label}</button>`).join('')}</div>
             <form data-step="note" hidden class="field stack gap-1">
               <label for="visitor-question-note">Anything you’d like to add? <span class="hint">(optional)</span></label>
-              <p class="hint" id="visitor-question-hint">Please don’t include your name or contact details.</p><textarea id="visitor-question-note" maxlength="300" rows="2" aria-describedby="visitor-question-hint"></textarea>
+              <p class="hint" id="visitor-question-hint">Leave out your name and contact details.</p><textarea id="visitor-question-note" maxlength="300" rows="2" aria-describedby="visitor-question-hint"></textarea>
               <div class="qc-actions">
                 <button type="submit" class="btn btn-secondary btn-sm">Send</button>
                 <button type="button" data-skip class="plain link link-tap">Skip</button>

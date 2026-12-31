@@ -44,5 +44,11 @@ toggle; copy fallback dialog and toast; signed-in send (reference, unmatched: in
 All 4 runner scripts at 7 sizes on /brief and the homepage: no fails.
 
 ## Open
-- Messages written by the script still use the old wording (errors, toasts, the copied text): one pass to rewrite.
+- DONE same day: the script's own messages rewritten (40 strings: photo reading, account and send errors, toasts,
+  referral notes, the group and street posts, the review prompt). GOV.UK error pattern (say what to do, no "please"),
+  chapter 11 plain words, numerals. They now name the new page's labels ("Edit the job", "Send to Hobwell"; the old ones
+  said "Edit details", "Submit", and "the quick check below", which is no longer below). Kept: analytics event names
+  (so figures stay comparable), the example job text and the brief's own wording to tradespeople (the homeowner's
+  polite voice), service and timing names (data). Tested: review prompt and Send label; error strings are plain swaps
+  (the mocking tool can't return an error status).
 - The 2 claims removed above: if Rais wants a scaffolding cost, it needs a linkable source.

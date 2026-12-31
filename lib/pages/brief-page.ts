@@ -310,6 +310,6 @@ export function briefPage() {
     body,
     scripts: `<script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
   <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-  <script src="/hobwell/brief.js?v=3"></script>`,
+  <script src="/hobwell/brief.js?v=4"></script>`,
   })
 }
