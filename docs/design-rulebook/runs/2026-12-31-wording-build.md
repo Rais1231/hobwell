@@ -43,6 +43,15 @@ So "deposit" now carries the page (P-014): it is the moment of doubt and money a
   three "ask first" questions (ready to send, P-011); answer card "Check 3 of 4 done. Next: read the quote." (P-079).
 - Founder quote: still a draft awaiting Rais's own words (P-067).
 
+## Headline switched (Rais, 31 December 2026)
+"Is your builder legit? Check before you pay." replaces "The right builder. The right price. Sorted."
+The question in the visitor's own word (P-011, P-055), a clear next step (P-052), 8 words (P-056). "…pay a deposit"
+made it 9 words and pushed the search off a 360x640 screen, so "deposit" stays in section 2 and the closing heading.
+"Sorted." in green is gone with it. On phones under about 400px it runs to 4 lines, each a sense break
+("Is your builder / legit? / Check before / you pay."); T-078 (3 lines) is for centred headlines and ours is
+left-aligned, so recorded as Your call. Small phones tighten the hero header gaps so the search button stays on the
+first screen (634 of 640px at 360x640).
+
 ## Checks (360, 390, 1440)
 rules.js: all pass except L-018 (recorded). Reading age about 8, average sentence 7 words, longest 18. Headings all
 8 words or fewer. colour.js and type.js pass. Search button stays on the first screen at 360x640.

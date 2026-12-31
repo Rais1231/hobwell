@@ -27,8 +27,6 @@
     .lead { font-size: var(--step-lead); line-height: 1.45; color: var(--text-muted); }
     .small { font-size: var(--step-small); line-height: 1.45; color: var(--text-muted); }
     .label { font-size: var(--step-small); font-weight: var(--weight-strong); }
-    /* "Sorted." is the promised outcome, so it takes the "fine" green (C-045: one meaning per colour). */
-    .accent { color: var(--accent-on-dark); }
     .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
     /* Measure: about 70 characters, measured in Atkinson (34em gave 76). Not ch: 1ch is the wide zero, so it overcounts. */
     main p, main dd, main li { max-width: 31em; text-wrap: pretty; }
@@ -169,7 +167,7 @@
     @media (min-width: 768px) { .checks { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1024px) { .checks { grid-template-columns: repeat(4, 1fr); } }
     /* Short phones (667px tall): keep the search button on the first screen with the full modular scale. */
-    @media (max-width: 767px) and (max-height: 700px) { .section--hero { padding-top: var(--s-3); } .section--hero .gap-4 { gap: var(--s-2); } .section--hero .lead { font-size: var(--step-body); } }
+    @media (max-width: 767px) and (max-height: 700px) { .section--hero { padding-top: var(--s-3); } .section--hero .gap-4 { gap: var(--s-2); } .section--hero .stack.gap-2:first-child { gap: var(--s-1); } .section--hero .lead { font-size: var(--step-body); } }
     /* Phones held sideways: message on the left, search on the right, so the hierarchy holds and the search stays visible. */
     @media (max-height: 500px) and (orientation: landscape) and (min-width: 640px) {
       .section--hero .span-8 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-4); align-items: start; }
@@ -238,7 +236,7 @@
         <div class="span-8 stack gap-4">
           <div class="stack gap-2">
             <p class="label">Free for UK homeowners</p>
-            <h1 id="hero-title" class="h1">The right builder.<br> The right price.<br> <span class="accent">Sorted.</span></h1>
+            <h1 id="hero-title" class="h1">Is your builder legit?<br> Check before you&nbsp;pay.</h1>
             <p class="lead">Type your builder’s name and see their company’s official record in seconds. Is it trading? Are its accounts late? Has a director been banned?</p>
           </div>
           <div class="stack gap-2">
