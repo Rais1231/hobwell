@@ -26,11 +26,12 @@ From the database, all pages, read 31 December 2026:
 
 Checked 31 Dec 2026: still 26 checks, 13 visitors, 0 watch sign-ups, 0 feedback answers.
 
-**Vercel Web Analytics is not switched on for this project** (the API says so), so the `Check started` and other
-events above are not being counted, and there are no page-visit numbers for the old homepage. The project is on the
-Hobby plan: Web Analytics can be switched on free there (Project, Analytics, Enable) and counts page views; custom
-events such as `Check started` need Pro. Until then the database counts (checks, watch sign-ups, feedback) are the
-measure. Switch it on before launch so there is at least a week of page views to compare.
+**Corrected 31 Dec 2026:** Vercel Web Analytics IS on (project setting enabled; the live site loads its script), so
+page views are counted. But the team is on the Hobby plan, and custom events (`Check started`, `Check answered`,
+`Quote check started`, `Watch requested`, `Check rated`) only count on Pro. So on Hobby the funnel is read as:
+homepage visits (Analytics page views) -> checks (`company_lookup`) -> watch requests (`company_alert`) -> "useful"
+answers (`visitor_feedback`). The quote checker runs in the browser and sends nothing, so it can't be counted without
+Pro. The events stay in the code: they start counting if the plan changes.
 
 Originally planned (Rais, in the Vercel dashboard, Analytics, last 30 days): visits to `/`, visits to
 `/check` and `/check/*` with `hobwell.co.uk/` as the referrer. That ratio is the old homepage's check-start rate, the

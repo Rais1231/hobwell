@@ -6,7 +6,7 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 ## Before the swap (all must be ticked)
 - [x] 5-homeowner test: Rais chose to skip real sessions (31 Dec 2026). Replaced by a scripted walkthrough of the 4 test
       tasks on the launch branch at phone size (runs/2026-12-31-launch-walkthrough.md). Weaker evidence: no real people.
-- [x] Baseline numbers recorded (MEASURES.md): from the database. Vercel Web Analytics is OFF for the project, see MEASURES.md
+- [x] Baseline numbers recorded (MEASURES.md): from the database. page views from Vercel Web Analytics (on); custom events need Pro, see MEASURES.md
 - [x] Full rulebook run at all 7 sizes (chapters 1 to 14): 23 pages pass, 31 Dec 2026 (runs/2026-12-31-full-sweep.md)
 - [ ] Manual checks. Done 31 Dec 2026: keyboard only (skip link first, 3px focus ring), 400% zoom (320px wide, no
       sideways scroll). Still need a real device: VoiceOver on iPhone, NVDA or Narrator, Windows high-contrast mode,
