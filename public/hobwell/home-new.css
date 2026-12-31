@@ -24,6 +24,11 @@
   :root { --section: var(--s-12); }
 }
 
+/* Phones: 16px side margins (Material compact windows), leaving more room to read and type. */
+@media (max-width: 599px) {
+  :root { --margin: var(--s-2); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 

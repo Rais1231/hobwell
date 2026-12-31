@@ -12,3 +12,8 @@ The rulebook is run in stages, matching the design recipe, so unfinished steps d
 
 Each result is one of: **Pass**, **Fail**, **Open** (needs real people or data to check), **Later** (belongs to a later step),
 **N/A** (nothing on the page it applies to), or **Your call** (a deliberate decision that differs from the rule).
+
+## Every run has two lenses
+
+1. **Problems:** rules the page breaks, by severity, all fixed before moving on.
+2. **Upgrades:** the strongest positive recommendations from the sources that the page doesn't do yet, ranked by impact, with effort and the recipe step they belong to. Passing every rule only means nothing is wrong; upgrades are what make the page better.
