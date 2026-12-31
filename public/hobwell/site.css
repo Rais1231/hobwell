@@ -284,3 +284,5 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .result-rows .row-meaning { flex-basis: 100%; text-align: left; font-weight: var(--weight-regular); color: var(--text); max-width: 31em; padding-bottom: var(--s-1); }
 /* Breadcrumb items line up whether they're links (44px targets) or the current page's plain text. */
 .crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
+/* Guide text keeps to about 70 characters a line (T-007), whatever its words. */
+article p { max-width: 30em; }
