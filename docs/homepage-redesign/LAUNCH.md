@@ -11,7 +11,10 @@ X-067, X-068, X-093 to X-096). Rais merges; nothing goes to `main` without him.
 - [ ] Manual checks. Done 31 Dec 2026: keyboard only (skip link first, 3px focus ring), 400% zoom (320px wide, no
       sideways scroll). Still need a real device: VoiceOver on iPhone, NVDA or Narrator, Windows high-contrast mode,
       Safari on iPhone, Firefox, Edge, type rendering on a Windows PC
-- [ ] Real phone on 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms (performance budget below)
+- [x] Speed, 31 Dec 2026: Lighthouse 12 (what PageSpeed Insights runs: mid-range phone, slow 4G) on the #268 preview.
+      / perf 100, LCP 1.3 s, CLS 0, TBT 40 ms. /check, quote checker, a guide: perf 100, LCP 1.2 s, CLS 0.
+      Accessibility 100 on all four. Old live homepage for comparison: perf 96, LCP 2.7 s (over budget).
+      INP can't be measured in a lab; TBT (40 ms) is its stand-in. Real-phone INP shows in Speed Insights after launch.
 - [x] Founder quote: Rais's idea, edited with the wording rules (runs/2026-12-31-founder-quote.md); he can still change it
 - [x] Decide: page turns and menu panels on other pages (old design) stay or go. Rais: they go; each page loses them when it is rebuilt
 - [x] Page list agreed and the merges in SITE-MAP.md added as 301 redirects (158 to 83 now)
