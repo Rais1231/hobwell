@@ -72,7 +72,7 @@ export function complaintLetterPage() {
       <div class="container grid">
         <div class="span-8 stack gap-2">
           <h2 id="cl-rights-title" class="h3">Your rights, briefly</h2>
-          <p>Under the Consumer Rights Act 2015, a business must do the work with reasonable care and skill, in a reasonable time if no date was agreed, and for a reasonable price if no price was agreed.</p>
+          <p>Under the Consumer Rights Act 2015, a business must do the work with reasonable care and skill. If no date was agreed, it must be done in a reasonable time. If no price was agreed, the price must be reasonable.</p>
           <p>If the work isn’t up to standard, you can ask them to put it right at their cost. If they can’t or won’t, you can ask for a price reduction. If you agreed the job at home rather than at their premises, you usually have 14 days to cancel.</p>
           <p class="small">These rights are for customers who aren’t businesses, in England, Wales and Scotland. Northern Ireland is similar. This isn’t legal advice: for help, call the <a class="link" href="https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/" target="_blank" rel="noopener noreferrer">Citizens Advice consumer helpline<span class="sr-only"> (opens in a new tab)</span></a> on 0808 223 1133.</p>
           <p>Before the next job, <a class="link" href="/check">check the company</a> and <a class="link" href="/tools/quote-analyser">check the quote</a>.</p>
@@ -84,7 +84,7 @@ export function complaintLetterPage() {
     {
       slug: 'complaint-letter',
       name: 'Complaint letter',
-      title: 'Complaint letter to a builder: free template under the Consumer Rights Act | Hobwell',
+      title: 'Complaint letter to a builder: free template | Hobwell',
       description: 'Write a firm complaint letter to a builder or tradesperson about poor work, unfinished work, an unfair bill or getting a deposit back, using your Consumer Rights Act rights. Free.',
     },
     body,

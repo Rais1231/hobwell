@@ -10,7 +10,7 @@ export function GET() {
       {
         slug: 'building-regs',
         name: 'Building regulations checker',
-        title: 'Do I need Building Regulations approval? Free checker for England | Hobwell',
+        title: 'Do I need Building Regulations approval? Free checker | Hobwell',
         description: 'Check whether a home job needs Building Regulations approval, a Gas Safe engineer or a registered electrician, and any planning catch. Boilers, electrics, windows, extensions, lofts and more. Free.',
       },
       hero + buildingRegsNewBody(),

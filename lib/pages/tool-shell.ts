@@ -29,7 +29,7 @@ function moreTools(current: string) {
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <h2 id="more-tools" class="h3">More free tools</h2>
-          <ul class="link-list">${items}<li><a class="link" href="/tools">All free tools</a></li></ul>
+          <ul class="link-list tool-list">${items}<li><a class="link" href="/tools">All free tools</a></li></ul>
         </div>
       </div>
     </nav>`

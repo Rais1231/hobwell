@@ -21,7 +21,7 @@ const WATCHED = [
 
 export function companyWatchPage(prefill: string) {
   const body = `
-    ${toolHero('Free company alerts', 'Get an email if a company’s record changes', 'Paid a builder a deposit? Enter their company number and we check the official register every day. You get an email if something changes, such as insolvency or the company being closed.')}
+    ${toolHero('Free company alerts', 'Get an email if a company’s record changes', 'Paid a builder a deposit? Enter their company number. We check the official register every day and email you if it changes, such as if the firm goes bust or is shut down.')}
     <section class="section section--short" aria-labelledby="watch-title">
       <div class="container grid top">
         <form id="watch-form" class="span-7 card stack gap-3" novalidate>
@@ -78,7 +78,7 @@ export function companyWatchPage(prefill: string) {
     {
       slug: 'company-watch',
       name: 'Company alerts',
-      title: 'Free UK company alerts: insolvency, closure and director changes | Hobwell',
+      title: 'Free company alerts: insolvency and closure emails | Hobwell',
       description: 'Get an email if a UK company you’ve paid goes into insolvency, faces closure, falls behind with its accounts or changes its directors. Free, checked daily.',
     },
     body,

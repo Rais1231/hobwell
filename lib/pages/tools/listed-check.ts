@@ -8,7 +8,7 @@ import { newToolPage, toolHero } from '@/lib/pages/tool-shell'
 
 export function listedCheckPage() {
   const body = `
-    ${toolHero('Free tool · England', 'What planning restrictions apply to my home?', 'Enter your postcode to check 8 official registers at once: listed buildings, conservation and Article 4 areas, green belt, National Landscapes, flood zones, protected trees and scheduled monuments. See what each means for work on your home. Free, no account needed.')}
+    ${toolHero('Free tool · England', 'What planning restrictions apply to my home?', 'Enter your postcode to check 8 official registers at once. They cover listed buildings, conservation and Article 4 areas, green belt, National Landscapes, flood zones, protected trees and scheduled monuments. See what each means for work on your home. Free, no account needed.')}
     <section class="section section--short" aria-label="Check your postcode">
       <div class="container grid">
         <form id="heritage-form" class="span-8 card stack gap-3" novalidate>
@@ -48,8 +48,10 @@ export function listedCheckPage() {
       <div class="container grid">
         <div class="span-8 stack gap-2">
           <h2 id="heritage-about" class="h3">Where this comes from</h2>
-          <p>Official registers, not legal advice. Listed buildings and scheduled monuments come from Historic England. Flood zones come from the Environment Agency’s Flood Map for Planning. National Landscapes and National Parks come from Natural England. Conservation areas, Article 4 areas, green belt and tree preservation orders come from councils. All through <a class="link" href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener noreferrer">planning.data.gov.uk<span class="sr-only"> (opens in a new tab)</span></a>.</p>
-          <p>Areas are checked at the centre of your postcode, so a boundary can run through a street. Not every council has published all its data yet: if nothing shows, check your council’s website before you rely on it. Flood zones cover rivers and the sea, not surface water. A listing can also cover outbuildings and walls in the grounds. If in doubt, ask your council’s planning team before work starts.</p>
+          <p>Official registers, not legal advice. Listed buildings and scheduled monuments come from Historic England. Flood zones come from the Environment Agency’s Flood Map for Planning.</p>
+          <p>National Landscapes and National Parks come from Natural England. Conservation areas, Article 4 areas, green belt and tree preservation orders come from councils. All through <a class="link" href="https://www.planning.data.gov.uk/" target="_blank" rel="noopener noreferrer">planning.data.gov.uk<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          <p>Areas are checked at the centre of your postcode, so a boundary can run through a street. Not every council has published all its data yet: if nothing shows, check your council’s website before you rely on it.</p>
+          <p>Flood zones cover rivers and the sea, not surface water. A listing can also cover outbuildings and walls in the grounds. If in doubt, ask your council’s planning team before work starts.</p>
         </div>
       </div>
     </section>`
@@ -58,7 +60,7 @@ export function listedCheckPage() {
     {
       slug: 'listed-building-check',
       name: 'Planning restrictions checker',
-      title: 'Is my house listed or in a conservation area? Free postcode check | Hobwell',
+      title: 'Is my house listed or in a conservation area? | Hobwell',
       description: 'Check your postcode against 8 official registers: listed buildings, conservation and Article 4 areas, green belt, National Landscapes, flood zones and protected trees. Free.',
     },
     body,

@@ -93,7 +93,7 @@ export function agreementPage() {
     {
       slug: 'builder-contract',
       name: 'Home work agreement',
-      title: 'Free builder’s contract template (UK): a plain-English home work agreement | Hobwell',
+      title: 'Free builder’s contract template (UK) | Hobwell',
       description: 'Write a plain-English agreement for a home job in 60 seconds: the work, price, deposit, payment and dates. Print it, or log it on Hobwell for both sides to confirm. Free.',
     },
     body,
