@@ -66,7 +66,8 @@ const focusRedirects = [
 const quoteChecker = '/tools/quote-analyser'
 const reputable = '/guides/how-to-check-a-builder-is-reputable'
 export const swapRedirects = [
-  { source: '/guides/:slug(check-gas-safe-engineer|check-electrician-registered|check-builder-bank-details-before-paying)', destination: reputable, permanent: true },
+  { source: '/guides/check-builder-bank-details-before-paying', destination: `${reputable}#s4`, permanent: true },
+  { source: '/guides/:slug(check-gas-safe-engineer|check-electrician-registered)', destination: reputable, permanent: true },
   { source: '/guides/:slug(questions-before-accepting-a-quote|.*-cost)', destination: quoteChecker, permanent: true },
   { source: '/guides/:slug(paperwork-to-keep-for-home-work|bleed-a-radiator|find-and-turn-off-your-stopcock|fix-a-door-that-wont-latch|frozen-condensate-pipe|burst-pipe|hedge-cutting-nesting-season|boiler-pressure)', destination: '/guides', permanent: true },
 ]

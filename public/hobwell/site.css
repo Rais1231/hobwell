@@ -317,3 +317,8 @@ article p { max-width: 30em; }
 .summary-rows div { flex-direction: column; align-items: flex-start; gap: 4px; }
 .summary-rows dt { font-weight: var(--weight-strong); color: var(--text); }
 .summary-rows dd { text-align: left; font-weight: var(--weight-regular); color: var(--text); max-width: 31em; }
+
+/* Tools hub (lib/pages/tools-page.ts): name as the link, what you get underneath. */
+.tool-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tool-list li { display: flex; flex-direction: column; gap: 4px; padding-block: var(--s-2); border-top: 1px solid var(--border-subtle); }
+.tool-list li:last-child { border-bottom: 1px solid var(--border-subtle); }

@@ -59,6 +59,14 @@ export const GUIDES: Guide[] = [
           </ul><p>Any one of these is a reason to stop and check. <a class="link" href="/tools/quote-analyser">Check their quote</a> for the warning signs.</p>`,
       },
       {
+        q: 'Is paying by bank transfer safe?',
+        body: `<p>Yes, if you check who you’re paying first:</p><ul class="ticks">
+            <li>When you add them as a payee, your bank checks the account name. If it says the name doesn’t match the company, stop and call the builder.</li>
+            <li>If their bank details change by email or text, call them on a number you already have. Emails and invoices can be faked.</li>
+            <li>Send a small amount first, and keep the deposit small.</li>
+          </ul><p>If you’re tricked into paying a scammer, tell your bank straight away. Most people are refunded within 5 working days. If your bank says no, you can go to the ${ext('https://www.financial-ombudsman.org.uk/', 'Financial Ombudsman Service')}.</p>`,
+      },
+      {
         q: 'What if I’ve already paid a cowboy builder?',
         body: '<p>Act quickly. Call your bank if you paid by card or transfer. <a class="link" href="/help#g0">How to get a deposit back</a> and <a class="link" href="/help#g2">how to report a builder</a>.</p>',
       },
@@ -67,6 +75,7 @@ export const GUIDES: Guide[] = [
       ['Citizens Advice: getting work done on your home', 'https://www.citizensadvice.org.uk/consumer/'],
       ['TrustMark', 'https://www.trustmark.org.uk/'],
       ['Companies House', 'https://www.gov.uk/government/organisations/companies-house'],
+      ['Payment Systems Regulator: bank transfer scams', 'https://www.psr.org.uk/our-work/app-scams/'],
     ],
     updated: '2026-12-31',
   },
