@@ -55,19 +55,17 @@
 }
 :root {
   --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback', system-ui, sans-serif;
-  --step-small: 0.9375rem;                                            /* 15px */
-  --step-body: 1.125rem;                                              /* 18px */
-  --step-lead: 1.125rem;                                              /* 18px, same as body, below 1024px wide */
-  --step-h3: clamp(1.3125rem, 1.2292rem + 0.3704vw, 1.5625rem);       /* 21 -> 25px */
-  --step-h2: clamp(1.75rem, 1.5833rem + 0.7407vw, 2.25rem);           /* 28 -> 36px */
-  --step-h1: clamp(2.625rem, 2.1667rem + 2.037vw, 4rem);              /* 42 -> 64px */
+  /* A true modular scale (Bringhurst, Latin, Every Layout), fluid between 360 and 1440px wide (Utopia): body 18 -> 20px
+     (GOV.UK body 19; Latin 18-21 on desktop), ratio 1.2 on phones -> 1.25 on desktop. Steps: -1 small, 0 body,
+     1 lead and card titles, 3 section headings, 5 the hero. Small text reaches USWDS's 16px minimum on desktop. */
+  --step-small: clamp(0.9375rem, 0.9167rem + 0.0926vw, 1rem);         /* step -1: 15 -> 16px */
+  --step-body: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);        /* step 0: 18 -> 20px */
+  --step-lead: clamp(1.35rem, 1.2792rem + 0.3148vw, 1.5625rem);       /* step 1: 21.6 -> 25px */
+  --step-h3: var(--step-lead);                                        /* step 1, set apart by weight */
+  --step-h2: clamp(1.944rem, 1.7782rem + 0.7369vw, 2.4414rem);        /* step 3: 31.1 -> 39.1px */
+  --step-h1: clamp(2.375rem, 1.8958rem + 2.1296vw, 3.8147rem);        /* 38px on the smallest phones (so "The right builder." fits one line at 360px) -> step 5, 61px */
   --weight-regular: 400;
   --weight-strong: 600;
-}
-
-/* The lead jumps straight from 18 to 21px: a fluid lead would pass through sizes too close to the 18px body (1.15x rule). */
-@media (min-width: 1024px) {
-  :root { --step-lead: 1.3125rem; }
 }
 
 /* Phones: 16px side margins (Material compact windows), leaving more room to read and type. */

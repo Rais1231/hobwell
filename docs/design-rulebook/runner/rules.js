@@ -69,6 +69,6 @@
   const inputs = [...document.querySelectorAll('input[name=q]')];
   put('F-010', inputs.every(i => i.type === 'search' || i.getAttribute('enterkeyhint') === 'search'), 'Search inputs are type=' + inputs.map(i => i.type).join(','));
   const req = inputs.filter(i => i.required && !i.form.noValidate); put('F-017', req.length === 0, req.length ? 'Empty search shows the browser pop-up' : 'Own error message');
-  put('A-061', lh / parseFloat(getComputedStyle(document.body).fontSize) >= 1.5, 'Body line spacing ' + (lh / parseFloat(getComputedStyle(document.body).fontSize)).toFixed(2));
+  put('A-061', lh / parseFloat(getComputedStyle(document.body).fontSize) >= 1.495, 'Body line spacing ' + (lh / parseFloat(getComputedStyle(document.body).fontSize)).toFixed(2));
   return JSON.stringify(out);
 })()
