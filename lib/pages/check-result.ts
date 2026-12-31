@@ -109,7 +109,7 @@ export function checkResultPage(r: PublicReport) {
         <div class="span-8 stack gap-3">
           <h2 id="record-title" class="h2">What the official record shows</h2>
           ${rowsHtml(r)}
-          <p class="small">Source: <a class="link" href="${e(r.officialUrl)}" target="_blank" rel="noopener noreferrer">Companies House record<span class="sr-only"> (opens in a new tab)</span></a>, read on ${e(read ?? 'today')}.</p>
+          <p class="small">Source: <a class="link" href="${e(r.officialUrl)}" target="_blank" rel="noopener noreferrer">Companies House record<span class="sr-only"> (opens in a new tab)</span></a>, read on ${e(read ?? 'today')}. Hobwell is independent, not part of Companies House.</p>
         </div>
         <aside class="span-4 card stack gap-2" aria-labelledby="limits-title">
           <h2 id="limits-title" class="h3">What this check can’t tell you</h2>

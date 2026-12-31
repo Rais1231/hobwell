@@ -239,3 +239,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .crumbs a, .link-list a, .link-list .plain { display: inline-flex; align-items: center; min-height: 44px; }
 /* On phones the current page is the h1 just below, so the trail shows only the way back (GOV.UK breadcrumbs). */
 @media (max-width: 639px) { .crumbs li:last-child { display: none; } }
+/* The brand's distinctive mark beside the name, the same way every time (Romaniuk; B-014, B-029). */
+.logo { gap: var(--s-1); }
+.logo-mark { display: block; border-radius: 6px; }
+/* A list of things you get (not questions): a tick, in the neutral text colour (non-interactive, C-056). */
+.ticks--done li::before { content: '✓'; color: var(--text-muted); }

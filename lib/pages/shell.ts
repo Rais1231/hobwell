@@ -51,7 +51,7 @@ export function shellHead(p: ShellPage) {
   ${(p.jsonLd ?? []).map(ld => `<script type="application/ld+json">${safeLd(ld)}</script>`).join('\n  ')}
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-5">
-  <link rel="stylesheet" href="/hobwell/site.css?v=3">
+  <link rel="stylesheet" href="/hobwell/site.css?v=5">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <script>(function(){var h=location.hostname;if(!/(^|\\.)hobwell\\.co\\.uk$|\\.vercel\\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
@@ -63,7 +63,7 @@ export function shellHead(p: ShellPage) {
 export const SITE_HEADER = `<a class="skip" href="#main">Skip to main content</a>
   <header class="header">
     <div class="container">
-      <a class="logo" href="/">hobwell</a>
+      <a class="logo" href="/"><img src="/hobwell/favicon.svg?v=3" width="28" height="28" alt="" class="logo-mark">hobwell</a>
       <nav id="site-nav" class="nav" aria-label="Main">
         <a class="nav-check" href="/check">Check a builder</a>
         <a href="/brief">Get checked quotes</a>
@@ -84,7 +84,7 @@ export const SITE_FOOTER = `<footer class="section section--short tint foot" ari
       <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/jobs-waiting">Jobs waiting</a></li><li><a href="/business#fees">Fees</a></li><li><a href="/sign-in">Sign in</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
-      <p class="legal">Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
+      <p class="legal">Hobwell is an independent company, not a government service. We read public records from Companies House, HMRC and Ofcom. Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
     </div>
   </footer>`
 
