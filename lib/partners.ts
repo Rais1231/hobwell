@@ -87,7 +87,7 @@ export function partnerDestination(origin: string, slug: string, action: Partner
     return url
   }
   if (action === 'quote') {
-    const url = new URL('/quote-check', origin)
+    const url = new URL('/tools/quote-analyser', origin)
     const job = (params.get('job') ?? '').slice(0, 80)
     const price = (params.get('price') ?? '').replace(/[^\d.]/g, '').slice(0, 9)
     url.search = new URLSearchParams({ ...(job ? { job } : {}), ...(price ? { price } : {}), ...tags }).toString()

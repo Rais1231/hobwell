@@ -51,22 +51,9 @@ const previousSiteRedirects = [
 // as a proper redirect, and the rulebook wants one address per job (G-037). Pages that did the same job as another
 // go to that page; pages outside "check a builder before you pay" go to their nearest hub.
 const focusRedirects = [
-  // Only the bare page moves. A price check (job, price, company, example, or the WhatsApp link that carries the price
-  // after #) still opens the old "Is this quote fair?" page until it is rebuilt into the quote checker: emails, the
-  // WhatsApp bot, MCP, partner pages and the widget all link to it.
-  {
-    source: '/quote-check',
-    missing: [
-      { type: 'query', key: 'job' },
-      { type: 'query', key: 'price' },
-      { type: 'query', key: 'company' },
-      { type: 'query', key: 'co' },
-      { type: 'query', key: 'example' },
-      { type: 'query', key: 'utm_medium', value: 'quote-check' },
-    ],
-    destination: '/tools/quote-analyser',
-    permanent: true,
-  },
+  // The price check now lives in the quote checker (lib/pages/quote-checker.ts): old links keep their job, price and
+  // company (the query carries over, and anything after # stays in the browser).
+  { source: '/quote-check', destination: '/tools/quote-analyser', permanent: true },
   { source: '/quote-compare', destination: '/tools/quote-analyser', permanent: true },
   { source: '/:slug(join|no-lead-fees|subcontractors|checkatrade-alternative|bark-alternative|mybuilder-alternative)', destination: '/business', permanent: true },
   { source: '/tools/:slug(late-payment-interest|cis-vat-calculator|mtd-check)', destination: '/business', permanent: true },

@@ -85,7 +85,14 @@
       if (prices[0] <= 100000) carry.set('price', String(Math.round(prices[0])));
       if (co) carry.set('company', co);
       const a = el('a', 'link', 'Compare it with typical prices');
-      a.href = '/quote-check' + (carry.toString() ? '#' + carry.toString() : '');
+      // The price check is further down this page: fill it in place (the price and number stay in the browser).
+      a.href = '#' + carry.toString();
+      a.addEventListener('click', event => {
+        if (!window.hbFillPriceCheck) return;
+        event.preventDefault();
+        history.replaceState(null, '', '#' + carry.toString());
+        window.hbFillPriceCheck();
+      });
       p.append('The largest price mentioned is £' + prices[0].toLocaleString('en-GB') + '. ', a, '.');
       extras.push(p);
     }

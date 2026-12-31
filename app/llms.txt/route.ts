@@ -52,7 +52,7 @@ Key facts:
 
 ## Free tools
 
-- [Is this quote fair?](${o}/quote-check): Compare a quote with typical UK prices for that job.
+- [Is this quote fair?](${o}/tools/quote-analyser): Compare a quote with typical UK prices for that job.
 - [Building Regulations checker](${o}/tools/building-regs): Whether a home job in England needs Building Regulations approval, a Gas Safe engineer or a registered electrician.
 - [Home improvement grants checker](${o}/tools/home-grants): Six questions showing which UK home grants someone may qualify for, from the GOV.UK rules: the Boiler Upgrade Scheme (£7,500 heat pump, £9,000 for oil or LPG homes until March 2027), the Warm Homes: Local Grant, Disabled Facilities Grants, and 0% VAT on energy-saving materials until March 2027.
 - [Planning restrictions checker](${o}/tools/listed-building-check): Checks a postcode in England against eight official registers via planning.data.gov.uk: Historic England's listed buildings and scheduled monuments, councils' conservation areas, Article 4 areas, green belt and tree preservation orders, Natural England's National Landscapes and National Parks, and the Environment Agency's flood zones, with what each means for home improvements.

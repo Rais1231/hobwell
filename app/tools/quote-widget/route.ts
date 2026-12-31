@@ -8,7 +8,7 @@ export async function GET(req: Request) {
   const origin = siteOrigin(req)
   // The plain link under the iframe is the credit search engines see; links inside an iframe count for little.
  const snippet = `<iframe src="${origin}/embed/quote-check" title="Is this quote fair? Free UK price check by Hobwell" width="100%" height="460" style="border:1px solid #DDE2D5;border-radius:16px;max-width:420px" loading="lazy"></iframe>
-<p style="font-size:13px;margin:6px 0 0"><a href="${origin}/quote-check">Free quote checker</a> by Hobwell</p>`
+<p style="font-size:13px;margin:6px 0 0"><a href="${origin}/tools/quote-analyser">Free quote checker</a> by Hobwell</p>`
   const body = `
         ${header('Free for your website', 'Add a free “Is this quote fair?” checker to your site', 'For estate and letting agents, local news, community and residents’ sites. Visitors pick a job, enter the price they were quoted and see whether it’s fair against typical UK prices. Free, no sign-up, no tracking, nothing stored.')}
         <section class="flex flex-col gap-3" aria-labelledby="qw-code-title">
@@ -22,7 +22,7 @@ export async function GET(req: Request) {
           ${snippet}
         </section>
         <aside class="rounded-2xl bg-[#F0F3E9] p-5 text-sm leading-relaxed text-[#465245] sm:p-6">
-          <p>The prices are the same typical UK ranges as Hobwell’s <a href="/quote-check" class="${link}">quote checker</a>, and they’re updated for you. Want a different size or a version for your area? Email <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>.</p>
+          <p>The prices are the same typical UK ranges as Hobwell’s <a href="/tools/quote-analyser" class="${link}">quote checker</a>, and they’re updated for you. Want a different size or a version for your area? Email <a href="mailto:hello@hobwell.co.uk" class="${link}">hello@hobwell.co.uk</a>.</p>
         </aside>
         <script>
           document.getElementById('qw-copy').addEventListener('click', async event => {

@@ -247,6 +247,12 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 
 /* Quote checker (lib/pages/quote-checker.ts). */
 .qc-actions { display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
+.answer-card .h2, .answer-card .h3 { color: var(--text); }
+fieldset.stack { border: 0; padding: 0; margin: 0; min-width: 0; }
+.qa-item p, .qa-item li, .card p, .hint { max-width: 30em; }
+.qa-item p { overflow-wrap: anywhere; }
+.check-row input { margin: 0; }
+.share-card-img { width: 100%; max-width: 36rem; height: auto; border-radius: 12px; border: 1px solid var(--border-subtle); }
 .qc-actions label.btn { cursor: pointer; }
 .qc-actions label.btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 #qc-progress { width: 100%; height: 8px; accent-color: var(--action); }
