@@ -257,3 +257,25 @@ Visual (A): Pass 65, Weak 29, Fail 6. Hierarchy, structure, trust and offer (B):
 8. Smaller visual polish (VW-005, VW-013, VW-015, VW-017, VW-035, VW-036, VW-047, VW-048, VW-068, VW-075, VW-076,
    VW-085, VW-097): fewer greys on navy, one radius family, a clearer empty search field on phones, headed paying tips.
 
+
+## Applied 31 Dec 2026 (Rais: "do what you recommend and those sources")
+1. Proof and a picture of the result: new "What you'll see in seconds" section right under the hero: an example check
+   of a made-up company, labelled as one (rows and badge as on real checks), "See a real one: Wickes Building
+   Supplies" runs a real check in place, and the trust points beside it. Real usage number: /api/check/count counts
+   company checks in the last 30 days (lib/check/demand.ts siteLookupCount); the homepage shows "N builders checked
+   on Hobwell in the last 30 days" only from 100. Today it is 28, so the line is hidden. Never invented.
+2. Phones: the example card is the phone's first picture of the product, straight after the hero. Founder photo: needs Rais.
+3. Framing: "Reviews can be bought. Official records can't." now opens the hero's lead. The stakes figure (Citizens
+   Advice, about 5,200 suspected rogue-trader cases in 2025) is NOT used: the primary page couldn't be reached to link,
+   and facts need a linked official source.
+4. One job per page: the homepage quote form section is gone (the quote checker has the same paste box, upload and
+   questions); route step 1 links to it. "Get checked quotes" is one closing line.
+5. Navigation: "Check a quote" before "Get checked quotes" (homepage and every new-design page); the "Check a builder"
+   button stays visible next to Menu on phones.
+6. Ending: "Free for you. Here's how we're paid." moved up, straight after the route; the dark "Find a checked
+   builder" band and the repeated ending are now one closing section: "Check them before you pay a deposit." with the
+   quotes and local-register lines under it. Paying tips got a heading ("When you pay").
+7. Not done: the comparison pages (Checkatrade, MyBuilder, Bark alternatives) were merged into For trades at launch,
+   so there is no homeowner comparison page to link (site map: no new pages). Independent reviews: only once real.
+Checks: types pass; all 4 runner scripts at 7 sizes on the homepage: no fails. Example button tested (real Wickes
+check shown in place). No console errors. Page 4,499px to about 4,100px tall at 1440.

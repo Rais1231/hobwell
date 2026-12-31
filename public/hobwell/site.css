@@ -45,7 +45,8 @@ main p.lead { text-wrap: balance; }
 @media (min-width: 768px) { .header .container { height: 72px; } }
 .logo { font-size: var(--step-lead); font-weight: var(--weight-strong); letter-spacing: -0.02em; text-decoration: none; color: var(--text-strong); }
 .header-actions { display: flex; align-items: center; gap: var(--s-1); }
-@media (max-width: 559px) { .header-actions .btn { display: none; } }
+/* Weak point HW-028: the main action stays visible next to Menu on phones. */
+@media (max-width: 559px) { .header-actions .btn { padding: 0 var(--s-1); } }
 /* Under 1024px the links move into a menu opened by a button, so navigation is never missing (NN/g, Material). */
 .menu-btn { min-height: 48px; padding: 0 var(--s-2); border: 2px solid var(--outline); border-radius: 12px; background: transparent; font: inherit; font-size: var(--step-small); font-weight: var(--weight-strong); color: var(--outline); cursor: pointer; }
 .menu-btn:hover { background: var(--outline-hover-bg); }
@@ -412,3 +413,8 @@ article p { max-width: 30em; }
 .result-rows dd { margin-left: auto; }
 .details p, .pre-line { overflow-wrap: anywhere; }
 .hero-photo { margin-block: 0; }
+/* Homepage weak points groups 1 and 2 (chapter 30): the example result and the real usage number. */
+.preview-card { background: var(--surface-subtle); border-radius: 16px; padding: var(--s-3); margin: 0; max-width: 36rem; }
+.preview-tag { font-size: var(--step-small); font-weight: var(--weight-strong); color: var(--text-muted); text-transform: none; }
+.preview .trust-list { display: flex; flex-direction: column; }
+.proof-count { font-weight: var(--weight-strong); }

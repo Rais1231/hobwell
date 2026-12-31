@@ -59,7 +59,7 @@ export function shellHead(p: ShellPage) {
   ${(p.jsonLd ?? []).map(ld => `<script type="application/ld+json">${safeLd(ld)}</script>`).join('\n  ')}
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-8">
-  <link rel="stylesheet" href="/hobwell/site.css?v=42">
+  <link rel="stylesheet" href="/hobwell/site.css?v=43">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <script>(function(){var h=location.hostname;if(!/(^|\\.)hobwell\\.co\\.uk$|\\.vercel\\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
@@ -74,8 +74,8 @@ export const SITE_HEADER = `<a class="skip" href="#main">Skip to main content</a
       <a class="logo" href="/"><img src="/hobwell/favicon.svg?v=3" width="28" height="28" alt="" class="logo-mark">hobwell</a>
       <nav id="site-nav" class="nav" aria-label="Main">
         <a class="nav-check" href="/check">Check a builder</a>
-        <a href="/brief">Get checked quotes</a>
         <a href="/tools/quote-analyser">Check a quote</a>
+        <a href="/brief">Get checked quotes</a>
         <a href="/business">For trades</a>
         <a href="/sign-in">Sign in</a>
       </nav>
