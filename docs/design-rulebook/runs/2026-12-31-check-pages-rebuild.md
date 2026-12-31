@@ -30,3 +30,16 @@ The copied 4-checks block is gone. "Is the company registered and trading?" head
 the VAT check moved into "What a check can't tell you" for every visitor, not only sole traders.
 
 Checks at 390 and 1440: pass except W-022 (company names) on the result page, I-036 and L-018.
+
+## Quote checker
+Evidence (Google UK, 31 Dec 2026): "what should a builders quote include", "does a builders quote include vat", "is a
+quote legally binding uk", "quote vs estimate legal uk", "how much deposit can a builder ask for", "builder asking for
+50 deposit", "builder wants cash", "is it illegal to pay a builder in cash".
+- Removed: the copied 4-checks block and its script, "Before you pay anything", and my earlier "What a good quote
+  includes" list (its sources weren't checked item by item).
+- Added: "Questions people ask about builders’ quotes", five answers in their words, from Citizens Advice consumer
+  guidance (quote vs estimate, VAT with the HMRC check, deposits, cash) (Y-067, P-011, R-001).
+- The "Try a risky example" quote is new, built from those searches (50% deposit, cash, VAT "if applicable",
+  "estimated" total, extras as we go). It still finds 4 to fix and 8 to ask about.
+Kept: the checker itself (product engine and rules), privacy line, verdict-first results, the ready-to-send message.
+Checks at 390 and 1440: pass except W-002 (one long sentence inside the engine's rule text), W-022 ("WhatsApp").

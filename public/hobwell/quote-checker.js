@@ -10,7 +10,8 @@
   // Same colour code as the rest of the site: red = fix first, amber = ask first, green = fine (C-018, C-045).
   const TONE = { warn: ['is-serious', 'Fix first'], ask: ['is-ask', 'Ask first'], good: ['is-clear', 'Fine'] };
   const KIND_LABEL = { home: 'Read as a quote for home or building work.', web: 'Read as a website or software proposal.', accounting: 'Read as an accountant’s quote or engagement letter.' };
-  const EXAMPLE = 'Quote for replacing a combi boiler and two radiators.\nTotal price £4,800.\n50% deposit required before we start, cash preferred.\nStart date to be confirmed.\nAny extra work found will be charged as needed.\nPrice valid for 7 days.';
+  // A made-up quote with the traps people search about ("builder asking for 50 deposit", "builder wants cash", "does a builder's quote include VAT").
+  const EXAMPLE = 'Quote for a single-storey kitchen extension.\nEstimated total £18,500, VAT if applicable.\n50% deposit before we start. Cash preferred.\nStart date to be confirmed.\nAny extras charged as we go.';
   const text = $('qc-text');
   const form = $('qc-form');
   const status = $('qc-status');

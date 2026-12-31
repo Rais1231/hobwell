@@ -67,58 +67,30 @@ export function quoteCheckerPage() {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="good-title">
-      <div class="container grid top">
-        <div class="span-8 stack gap-3">
-          <h2 id="good-title" class="h2">What a good quote includes</h2>
-          <p>This is the advice from TrustMark, Citizens Advice and the Federation of Master Builders, in one list.</p>
-          <ul class="ticks ticks--done">
-            <li>A written, fixed price for the work, not an estimate</li>
-            <li>What’s included and what isn’t, in enough detail to compare quotes</li>
-            <li>Payment in stages as work is done, and a small deposit, if any, for materials</li>
-            <li>How changes to the job are agreed and priced, in writing</li>
-            <li>Start date, how long it will take, and the guarantee</li>
-            <li>The company’s name, number and address, and a VAT number if VAT is added</li>
-          </ul>
-          <p class="small">Got 3 quotes? Compare them on the same points. Agreed at home or online? You usually have 14 days to cancel.</p>
+    <section class="section" aria-labelledby="qa-title">
+      <div class="container grid">
+        <div class="span-8 stack gap-2">
+          <h2 id="qa-title" class="h2">Questions people ask about builders’ quotes</h2>
+          <details class="qa-item"><summary>What should a builder’s quote include?</summary>
+            <ul class="ticks ticks--done">
+              <li>A fixed price, in writing, and whether it includes VAT</li>
+              <li>What work is included, and what isn’t</li>
+              <li>When payments are due, in stages as work is done</li>
+              <li>Start and finish dates, and any guarantee</li>
+              <li>The company’s name, address and company number</li>
+            </ul></details>
+          <details class="qa-item"><summary>Is a quote legally binding in the UK?</summary><p>A quote is a fixed price: once you accept it, the builder can’t charge more for the same work. An estimate is only a guide, so the final bill can be higher.</p></details>
+          <details class="qa-item"><summary>Does a builder’s quote include VAT?</summary><p>Not always, so ask. A VAT-registered builder must charge it, and 20% added at the end is a big surprise. <a class="link" href="https://www.tax.service.gov.uk/check-vat-number/enter-vat-details" target="_blank" rel="noopener noreferrer">Check their VAT number with HMRC<span class="sr-only"> (opens in a new tab)</span></a>.</p></details>
+          <details class="qa-item"><summary>How much deposit can a builder ask for?</summary><p>There’s no legal limit. Keep it small and for materials, and pay the rest in stages as work is done. Half up front puts a lot of your money at risk.</p></details>
+          <details class="qa-item"><summary>My builder wants cash. Is that illegal?</summary><p>No, but you lose proof of payment and the protection a card gives. Ask for a written invoice and pay by card or bank transfer.</p></details>
+          <p class="small">Answers from <a class="link" href="https://www.citizensadvice.org.uk/consumer/" target="_blank" rel="noopener noreferrer">Citizens Advice<span class="sr-only"> (opens in a new tab)</span></a> consumer guidance.</p>
         </div>
-        <aside class="span-4 card stack gap-2" aria-labelledby="pay-title">
-          <h3 id="pay-title" class="h3">Before you pay anything</h3>
-          <p>Avoid cash. Paying more than £100 by credit card gives you extra protection under Section 75.</p>
-          <a class="link link-block" href="/guides/check-builder-bank-details-before-paying">How to check a builder’s bank details</a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section--short tint" aria-labelledby="route-title">
-      <div class="container grid top">
-        <div class="section-head stack gap-2">
-          <h2 id="route-title" class="h2">Check 4&nbsp;things before you pay a deposit</h2>
-          <p>Checking the quote is number 1.</p>
-        </div>
-        <ol class="checks">
-          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p class="done small" data-done="1"></p><p>You’re here.</p></li>
-          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p class="done small" data-done="2"></p><p>See typical UK prices for 56 common jobs.</p><a class="link link-block" href="/quote-check">Compare a price</a></li>
-          <li class="step stack gap-1" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" data-done="3"></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="/check">Check a company</a></li>
-          <li class="step stack gap-1" data-step="4"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID, insurance and registrations</h3><p class="done small" data-done="4"></p><p>Ask to see them before you pay.</p><a class="link link-block" href="/guides/questions-before-accepting-a-quote">What to ask a builder</a></li>
-        </ol>
       </div>
     </section>`
 
   const scripts = `<script src="/hobwell/quote-rules.js?v=1a2078f8" defer></script>
   <script src="/hobwell/quote-engine.js?v=b111e157" defer></script>
-  <script src="/hobwell/quote-checker.js?v=2" defer></script>
-  <script>
-    (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem('hobwell:checks-done') || '{}');
-        Object.keys(saved).filter(n => Date.now() - Number(saved[n]) < 30 * 24 * 60 * 60 * 1000).forEach(n => {
-          const note = document.querySelector('[data-done="' + n + '"]');
-          if (note) { note.textContent = 'Done'; note.closest('.step').classList.add('is-done'); }
-        });
-      } catch {}
-    })();
-  </script>`
+  <script src="/hobwell/quote-checker.js?v=3" defer></script>`
 
   return shellPage({
     title: 'Check a builder’s quote before you sign | Hobwell',
