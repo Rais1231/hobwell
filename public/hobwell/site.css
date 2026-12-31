@@ -483,3 +483,8 @@ article p { max-width: 30em; }
 .choice:has(input:checked) { border-color: var(--link); background: var(--surface-subtle); font-weight: var(--weight-strong); }
 .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .field input.input-short-date { width: 12rem; max-width: 100%; }
+.heritage-rows > * { padding-block: var(--s-2); border-top: 1px solid var(--border-subtle); }
+.heritage-rows > *:first-child { border-top: 0; padding-top: 0; }
+.listed-list { list-style: none; margin: 0; padding: 0; }
+.listed-list li { display: flex; flex-direction: column; padding-block: var(--s-1); border-top: 1px solid var(--border-subtle); }
+.listed-list li.is-mine { font-weight: var(--weight-strong); }
