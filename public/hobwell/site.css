@@ -564,3 +564,6 @@ main p.lead.lead--long { text-wrap: pretty; }
 .slider-row input[type="range"] { margin: 0; }
 /* A plain bulleted list, for facts rather than questions (.ticks) or steps. */
 .bullets { list-style: disc; margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: var(--s-1); }
+/* Town photos (lib/pages/local-pages.ts townPhoto): real, credited, 3:2. */
+.town-photo { margin: 0; }
+.town-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }

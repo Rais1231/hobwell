@@ -1,4 +1,5 @@
 import 'server-only'
+import { TOWN_PHOTOS } from '@/lib/town-photos'
 import { closuresReport, type ClosuresReport } from '@/lib/research/closures'
 import { AREA_TOWNS } from '@/lib/research/local-trades'
 import { escapeHtml, safeJson } from '@/lib/page-template'
@@ -193,6 +194,17 @@ function jobForm(place: BriefPlace, trade: BriefTrade | null) {
           </script>`
 }
 
+/** A real photo of the town (chapter 13): informative local detail, credited as its licence requires (F-066, F-067). */
+function townPhoto(slug: string) {
+  const p = TOWN_PHOTOS[slug]
+  if (!p) return ''
+  const base = `/hobwell/img/towns/${slug}`
+  return `<figure class="town-photo stack gap-1">
+            <img src="${base}-560.webp" srcset="${base}-560.webp 560w, ${base}-1120.webp 1120w" sizes="(min-width: 64rem) 24rem, calc(100vw - 2rem)" width="560" height="373" alt="${e(p.alt)}" decoding="async">
+            <figcaption><p class="small">${e(p.place)}. Photo: ${ext(p.source, p.author)}, ${e(p.year)}, ${ext(p.licenceUrl, p.licence)}, cropped.</p></figcaption>
+          </figure>`
+}
+
 function hero(label: string, title: string, lead: string, form: string, aside = '') {
   return `
     <section class="section section--short" aria-labelledby="page-title">
@@ -377,7 +389,7 @@ export async function townPage(town: Town) {
 
   const body = `
     ${hero(`${name}, ${e(town.county)}`, `Builders and trades in ${name}`, `Describe the job and get up to 3 quotes from local trades whose ID and insurance Hobwell has checked. Or check any company’s official record before you pay.`, jobForm(place, null),
-      `<div class="card stack gap-2"><p class="h3" id="areas-title">Areas covered</p><dl class="rows" aria-labelledby="areas-title">${areaRows}</dl></div>`)}
+      `${townPhoto(town.slug)}<div class="card stack gap-2"><p class="h3" id="areas-title">Areas covered</p><dl class="rows" aria-labelledby="areas-title">${areaRows}</dl></div>`)}
     ${checkSection(town.name)}
     ${section('trades-title', `Trades in ${name}`, `<ul class="link-list">${tradeRows}</ul>`, { tint: true })}
     ${section('local-title', `Building and trade companies in ${name}`, `${companyPart}${researchPart(town.slug, town.name, closures)}${doorstepPart(town.name, districts, warnings)}`)}
