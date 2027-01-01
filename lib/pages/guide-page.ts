@@ -270,12 +270,12 @@ export function guidesHubPage() {
   const body = `
     <section class="section section--short" aria-labelledby="page-title">
       <div class="container grid">
-        <div class="span-8 stack gap-4">
+        <div class="span-12 stack gap-4">
           <div class="stack gap-2">
             <h1 id="page-title" class="h1 h1--result">Guides to hiring a builder</h1>
             <p class="lead">Short answers to what homeowners search, from official advice.</p>
           </div>
-          ${HUB.map((g, i) => `<section class="stack gap-1" aria-labelledby="h${i}"><h2 id="h${i}" class="h3">${g.title}</h2><ul class="link-list">${g.links.map(([label, href]) => `<li><a class="link" href="${href}">${label}</a></li>`).join('')}</ul></section>`).join('')}
+          <div class="help-groups">${HUB.map((g, i) => `<section class="stack gap-1" aria-labelledby="h${i}"><h2 id="h${i}" class="h3">${g.title}</h2><ul class="link-list">${g.links.map(([label, href]) => `<li><a class="link" href="${href}">${label}</a></li>`).join('')}</ul></section>`).join('')}</div>
         </div>
       </div>
     </section>`

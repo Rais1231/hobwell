@@ -282,6 +282,10 @@ export function checkResultParts(r: PublicReport) {
           </div>
           <p class="small on-dark" role="status" data-save-status></p>
         </div>
+        <aside class="span-4 offer stack gap-2 side facts-panel" aria-labelledby="facts-title">
+          <h2 id="facts-title" class="h3">Key facts</h2>
+          ${sheetHtml(r)}
+        </aside>
       </div>
     </section>
 
@@ -337,28 +341,6 @@ export function checkResultParts(r: PublicReport) {
           ${compareHtml(r)}
           </div>
           ${alreadyPaidHtml(r)}
-          <form id="watch" class="stack gap-2 watch-form tier-block" data-number="${e(r.number)}" novalidate>
-            <h3 id="watch-title" class="h3">Paid a deposit? Watch this company.</h3>
-            <label for="watch-email">Your email address</label>
-            <p id="watch-hint" class="hint">We’ll email you if its record changes, including any court petition to close it. Nothing else. <a class="link" href="/privacy">How we use your email</a>.</p>
-            <div class="watch-row">
-              <input id="watch-email" type="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="watch-hint" required>
-              <button class="btn btn-secondary" type="submit">Watch this company</button>
-            </div>
-            <p class="watch-status" role="status"></p>
-          </form>
-          <div class="stack gap-2 tier-block" data-remind data-number="${e(r.number)}" data-name="${e(niceName(r.name))}">
-            <h3 id="remind-title" class="h3">Paying in stages? Add a reminder to check again.</h3>
-            <p>It goes in your own calendar, with a link back to this check. Nothing is sent to us.</p>
-            <div class="field stack gap-1">
-              <label for="remind-date">Date of your next payment</label>
-              <input id="remind-date" type="date" class="input-short-date">
-            </div>
-            <div class="result-actions">
-              <a class="btn btn-secondary" data-remind-ics href="#remind-title">Add to my calendar</a>
-              <a class="link link-tap" data-remind-google href="#remind-title" target="_blank" rel="noopener noreferrer">Google Calendar<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </div>
           <div class="stack gap-2 tier-block">
             <h3 id="useful-title" class="h4">Was this check useful?</h3>
             <div class="useful-row" role="group" aria-labelledby="useful-title">
@@ -384,11 +366,35 @@ export function checkResultParts(r: PublicReport) {
             <p class="hint" role="status" data-pmf-status></p>
           </form>
         </div>
+        <aside class="span-4 card stack gap-2 side" aria-label="Keep an eye on this company">
+          <form id="watch" class="stack gap-2 watch-form tier-block" data-number="${e(r.number)}" novalidate>
+            <h3 id="watch-title" class="h3">Paid a deposit? Watch this company.</h3>
+            <label for="watch-email">Your email address</label>
+            <p id="watch-hint" class="hint">We’ll email you if its record changes, including any court petition to close it. Nothing else. <a class="link" href="/privacy">How we use your email</a>.</p>
+            <div class="watch-row">
+              <input id="watch-email" type="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="watch-hint" required>
+              <button class="btn btn-secondary" type="submit">Watch this company</button>
+            </div>
+            <p class="watch-status" role="status"></p>
+          </form>
+          <div class="stack gap-2 tier-block" data-remind data-number="${e(r.number)}" data-name="${e(niceName(r.name))}">
+            <h3 id="remind-title" class="h3">Paying in stages? Add a reminder to check again.</h3>
+            <p>It goes in your own calendar, with a link back to this check. Nothing is sent to us.</p>
+            <div class="field stack gap-1">
+              <label for="remind-date">Date of your next payment</label>
+              <input id="remind-date" type="date" class="input-short-date">
+            </div>
+            <div class="result-actions">
+              <a class="btn btn-secondary" data-remind-ics href="#remind-title">Add to my calendar</a>
+              <a class="link link-tap" data-remind-google href="#remind-title" target="_blank" rel="noopener noreferrer">Google Calendar<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section class="section section--quiet" aria-labelledby="detail-title">
-      <div class="container grid">
+      <div class="container grid top">
         <div class="span-8 stack gap-3">
           <h2 id="detail-title" class="h3">More about ${e(name)}</h2>
           <div class="stack gap-3 tier-block">
@@ -397,13 +403,10 @@ export function checkResultParts(r: PublicReport) {
             <a class="link link-block" href="${e(safeUrl(r.officialUrl))}/filing-history" target="_blank" rel="noopener noreferrer">Full filing history on Companies House<span class="sr-only"> (opens in a new tab)</span></a>
             ${paymentHtml(r)}
           </div>
-          <div class="stack gap-3 tier-block">
-            <h3 class="h4">Key facts</h3>
-            ${sheetHtml(r)}
-            ${statementHtml(r)}
-          </div>
+          ${statementHtml(r)}
           ${r.contextHtml ? `<div class="legacy-context" aria-label="About this company">${r.contextHtml}</div>` : ''}
-          <div class="stack gap-3 tier-block">
+        </div>
+        <aside class="span-4 card stack gap-2 side" aria-labelledby="more-title">
           <h3 id="more-title" class="h4">Share it, or put it right</h3>
           <ul class="link-list">
             <li><button type="button" class="plain link" data-share-picture>Share as a picture</button> <span class="small" role="status" data-picture-status></span></li>
@@ -413,8 +416,7 @@ export function checkResultParts(r: PublicReport) {
             <li><a class="link" href="/rules#checks-title">How Hobwell reads the record</a></li>
             <li><button type="button" class="plain link" data-print>Print this check</button></li>
           </ul>
-          </div>
-        </div>
+        </aside>
         <form class="span-8 stack gap-2" action="/check" method="get" role="search" aria-label="Check another builder">
           <h3 class="h4"><label for="q-more">Check another builder</label></h3>
           <div class="search">

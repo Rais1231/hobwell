@@ -45,7 +45,7 @@ Earlier general layout rules still apply (chapter 3: L-003, L-004, L-009, L-036,
 - DK-026 | Use a 12-column grid on desktop (Carbon 16); columns stack below tablet width | CARBON, USWDS | S
 - DK-027 | Put main content in the two-thirds column on desktop | GOV | S
 - DK-028 | Use the one-third column for secondary content that helps with the main task | GOV | S
-- DK-029 | If a page has nothing for the third column, centre the two-thirds column rather than leave a lopsided gap | GOV, RUI | S
+- DK-029 | Main content stays in two-thirds even with nothing beside it (GOV); but a tall section with an empty third should use it for related content or lay related items side by side | GOV, NNDISP | S
 - DK-030 | The third column holds related help, a summary, next steps or a preview, never ads or unrelated links | GOV, NN | S
 - DK-031 | On phones the third column moves below the main content, in a sensible reading order | GOV, WCAG | S
 - DK-032 | The reading and tab order follows the main content first, then the side column | WCAG | S
@@ -126,7 +126,7 @@ Earlier general layout rules still apply (chapter 3: L-003, L-004, L-009, L-036,
 ## Part 9. Checking and keeping it right
 
 - DK-091 | Measure each page at 1366, 1440 and 1920 wide: how much of the width the content uses and how many screens tall it is | NNDISP | S
-- DK-092 | Flag any section with more than about 300px of empty space on one side and nothing beside it | GOV, NNDISP | S
+- DK-092 | Flag any tall section (over about 500px) with more than about 300px empty on one side and nothing beside it | GOV, NNDISP | S
 - DK-093 | Flag pages over 6 desktop screens tall and look for dispersion | NNDISP | S
 - DK-094 | Flag lines over 75 characters at 1920 | BRING, BUT | S
 - DK-095 | Flag headings over about 48px on desktop | GOV | S

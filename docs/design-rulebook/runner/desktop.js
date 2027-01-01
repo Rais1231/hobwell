@@ -23,7 +23,7 @@
     });
     if (!r) return;
     const use = (r - l) / cr.width, emptyRight = cr.right - r;
-    if (emptyRight > 300 && s.getBoundingClientRect().height > 200) {
+    if (emptyRight > 300 && s.getBoundingClientRect().height > 500) {
       const h = s.querySelector('h1,h2,h3');
       lopsided.push('"' + (h ? h.textContent.trim().slice(0, 32) : s.className) + '" uses ' + Math.round(use * 100) + '%, ' + Math.round(emptyRight) + 'px empty on the right');
     }

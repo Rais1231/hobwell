@@ -660,3 +660,56 @@ main p.lead.lead--long { text-wrap: pretty; }
 /* The list's top rule matches its rows (rows max 36rem, design review fix 6): found on the computer walk, 1 Jan 2027. */
 .result-list { max-width: 36rem; }
 .has-error .select-btn { border-color: var(--error); border-width: 3px; }
+
+/* ---- Chapter 37, desktop fit (1 Jan 2027) ---- */
+/* Side column beside a form or main block (GOV.UK two-thirds and one-third, DK-027/028). Phones: it follows the main
+   content in reading order (DK-031). Sits at the top, not stretched to the form's height. */
+.side { align-self: start; }
+.side p, .side li { max-width: none; }
+/* Inputs sized to the answer (DK-037). */
+.field select.input-medium { width: 100%; max-width: 28rem; }
+/* Compare quotes: the 2 or 3 quote boxes side by side on desktop (DK-063), stacked on phones. */
+.compare-slots { display: grid; gap: var(--s-3); }
+@media (min-width: 1024px) {
+  .compare-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .compare-slots .tier-block + .tier-block { border-top: 0; padding-top: 0; margin-top: 0; }
+}
+/* Lists of short items flow into 2 or 3 columns on desktop (DK-062); one column on phones. */
+@media (min-width: 1024px) {
+  .cols-2, .cols-3 { display: grid; column-gap: var(--s-4); row-gap: var(--s-2); align-items: start; }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-2 > li, .cols-3 > li { max-width: none; }
+}
+/* A form in a narrow side panel: field above the button (DK-081: the button still fits its label). */
+.side-form { padding: var(--s-3); }
+.side-form .search { flex-direction: column; align-items: flex-start; gap: var(--s-2); padding: 0; background: none; border: 0; border-radius: 0; }
+.side-form .search:focus-within { outline: 0; }
+.side-form .search input { width: 100%; flex: none; border: 2px solid var(--border-control); border-radius: 12px; background: var(--surface-raised); }
+.dark .side-form .search input { border-color: var(--border-control-on-dark); }
+.side-form .search input:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 2px; }
+/* Company check: the register's key facts beside the verdict, in the first screen (DK-005, DK-057). */
+.facts-panel { padding: var(--s-3); }
+.dark .facts-panel .facts dt { color: var(--text-on-dark-muted); }
+.dark .facts-panel .facts dd { color: var(--text-on-dark); }
+.dark .facts-panel .facts > div { border-color: var(--border-control-on-dark); }
+.dark .facts-panel .link { color: var(--link-on-dark); }
+/* Narrow side column: field above its button. */
+.side .watch-row { flex-direction: column; align-items: flex-start; }
+.side .watch-row input { width: 100%; }
+/* Questions shown open in two columns on desktop (site.js adds .faq-open from 1024px; DK-010, DK-062). */
+@media (min-width: 1024px) {
+  .grid > .faq-open { grid-column: 1 / -1; }
+  .faq-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); row-gap: 0; align-items: start; }
+  .faq-open > :not(details) { grid-column: 1 / -1; }
+  .faq-open > details.qa-item { padding-bottom: var(--s-2); }
+  .faq-open > :not(details) + details.qa-item, .faq-open > :not(details) + details.qa-item + details.qa-item { margin-top: var(--s-2); }
+}
+/* Help page: topic groups in two columns on desktop, answers open (site.js, data-faq). */
+.help-groups { display: grid; gap: var(--s-4); }
+@media (min-width: 1024px) { .help-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; } }
+/* Top headings keep a readable line on wide rows (DK-044: about 20 to 35 characters at display sizes). */
+main .h1 { max-width: 17.5em; }
+/* Text beside its table on desktop (town planning figures). */
+.split-2 { display: grid; gap: var(--s-3); }
+@media (min-width: 1024px) { .split-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; } }

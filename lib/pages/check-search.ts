@@ -35,6 +35,20 @@ const ANSWERS: [string, string, string][] = [
 
 const ext = (href: string, text: string) => `<a class="link" href="${href}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only"> (opens in a new tab)</span></a>`
 
+// "Or paste their website": the other way in to the same check, so on desktop it sits in the top band's right-hand
+// third beside the main search (GOV.UK two-thirds and one-third, DK-028); on phones it follows the search.
+const siteForm = () => `
+        <form class="span-4 stack gap-2 side offer side-form" novalidate data-site-form>
+          <h2 id="site-title" class="h3"><label for="site-input">Or paste their website</label></h2>
+          <p id="site-hint" class="hint">For example oakandform.co.uk. UK companies must show their company number on their website. We’ll find it and open the check.</p>
+          <div class="search">
+            <input id="site-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="site-hint">
+            <button class="btn btn-secondary" type="submit">Find the company</button>
+          </div>
+          <div role="status" data-site-status></div>
+          <p class="small desktop-only">On a computer? Drag <a class="link" href="${BOOKMARKLET_HREF}">Check with Hobwell</a> to your bookmarks bar, then click it on any builder’s website or directory listing. It finds their company, VAT and Gas Safe numbers on the page and opens the check.</p>
+        </form>`
+
 export function checkSearchPage(q = '') {
   const query = q.trim().slice(0, 80)
   // A phone number gets its answer under the box, not a list of companies.
@@ -65,6 +79,7 @@ export function checkSearchPage(q = '') {
           <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you.</p>
           <p class="small">Not sure what you’ll see? <a class="link" href="/check/01840419">Try it on Wickes Building Supplies</a></p>
         </div>
+        ${siteForm()}
       </div>
     </section>
 
@@ -96,21 +111,6 @@ export function checkSearchPage(q = '') {
       </div>
     </section>
 
-    <section class="section section--short tint" aria-labelledby="site-title">
-      <div class="container grid">
-        <form class="span-8 stack gap-2" novalidate data-site-form>
-          <h2 id="site-title" class="h3"><label for="site-input">Or paste their website</label></h2>
-          <p id="site-hint" class="hint">For example oakandform.co.uk. UK companies must show their company number on their website. We’ll find it and open the check.</p>
-          <div class="search">
-            <input id="site-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="site-hint">
-            <button class="btn btn-secondary" type="submit">Find the company</button>
-          </div>
-          <div role="status" data-site-status></div>
-          <p class="small desktop-only">On a computer? Drag <a class="link" href="${BOOKMARKLET_HREF}">Check with Hobwell</a> to your bookmarks bar, then click it on any builder’s website or directory listing. It finds their company, VAT and Gas Safe numbers on the page and opens the check.</p>
-        </form>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="see-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
@@ -135,10 +135,10 @@ export function checkSearchPage(q = '') {
 
     <section id="not-a-company" class="section section--short tint" aria-labelledby="sole-title">
       <div class="container grid">
-        <div class="span-8 stack gap-3">
+        <div class="span-12 stack gap-3">
           <h2 id="sole-title" class="h2">Not a limited company?</h2>
           <p>Sole traders and partnerships aren’t on the company register. Ask for their full name and trading address, then check whichever of these fits the job:</p>
-          <ul class="ticks">
+          <ul class="ticks cols-2">
             <li><strong>Their phone number:</strong> type it in the box above to see what kind of number it is.</li>
             <li><strong>Their VAT number</strong>, if the quote adds VAT: ${ext('https://www.tax.service.gov.uk/check-vat-number/enter-vat-details', 'check it with HMRC')}.</li>
             <li><strong>Gas work:</strong> anyone working on gas must be on the ${ext('https://www.gassaferegister.co.uk/find-an-engineer-or-check-the-register/', 'Gas Safe Register')}, by law.</li>
