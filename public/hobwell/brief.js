@@ -161,7 +161,7 @@
         const priced = (window.HOBWELL_QUOTE_JOBS || []).find(j => j[0] === s.job);
         return { ...s, range: priced ? [priced[1], priced[2]] : Array.isArray(s.range) ? s.range : null };
       }).filter(s => services.includes(s.service) && s.range);
-      const POPULAR = ['boiler-service', 'eicr', 'dripping-tap', 'gas-safety-check', 'consumer-unit', 'gutters-cleared', 'lock-repair', 'self-assessment'];
+      const POPULAR = ['boiler-service', 'eicr', 'dripping-tap', 'gas-safety-check', 'consumer-unit', 'gutters-cleared', 'lock-repair'];
       let starterApplied = false;
       // Whether there's writing of the visitor's own to protect: anything other than the example brief, until a
       // common job replaces it, and any edit made since.
@@ -211,29 +211,31 @@
       const matchFeeFor = value => (MATCH_FEES.find(band => value < band.upTo) || MATCH_FEES[MATCH_FEES.length - 1]).fee;
       function renderFee() {
         const range = Array.isArray(brief.range) && brief.range.every(n => Number.isFinite(n) && n > 0) ? brief.range : null;
-        let estimate = 'from £9 for a small job to £95 for a major one';
+        // Only what Hobwell controls (runs/2027-01-01-brief-review.md, P-044): it never charges the homeowner and takes
+        // no share of the job. It can't promise a trade won't build the fee into a quote, so the page doesn't.
+        let sentence = 'The professional you choose pays Hobwell one fixed fee, from £9 for a small job to £95 for a major one.';
         if (range) {
           const [low, high] = range.map(matchFeeFor);
           const amount = low === high ? `£${low}` : `£${low} to £${high}`;
-          estimate = `for a job like this (£${range[0]} – £${range[1]} in our price guide), ${amount}`;
+          sentence = `For a job like this (£${range[0]} to £${range[1]} in our price guide), the professional you choose pays Hobwell a fixed ${amount} fee.`;
         }
-        $('fee-estimate').textContent = `The professional you choose pays Hobwell one fixed match fee, ${estimate}. It’s never added to your price or taken out of your job, and you pay nothing.`;
+        $('fee-estimate').textContent = `${sentence} Hobwell never charges you, and takes no share of the job.`;
       }
 
       function render() {
         document.querySelectorAll('[data-view]').forEach(element => {
           element.textContent = brief[element.dataset.view] || 'To be discussed';
         });
-        document.querySelectorAll('[data-review]').forEach((checkbox, index) => checkbox.checked = brief.checks[index]);
         const empty = !brief.title && !brief.job;
         $('brief-start').hidden = !empty;
         $('brief-view').hidden = empty;
         $('example-note').hidden = brief.job !== EXAMPLE_JOB;
         $('brief-author').textContent = brief.job === EXAMPLE_JOB ? 'example' : 'written by you';
         if ($('submitted').hidden) {
-          $('next-steps').hidden = empty;
+          // How it works shows from the first visit (GJ-002, GJ-003: purpose and expectations at the start).
+          $('next-steps').hidden = false;
           $('draft-line').hidden = empty;
-          $('brief-title').textContent = empty ? 'Describe your job' : 'Your brief, ready to send';
+          $('brief-title').textContent = empty ? 'Describe your job' : 'Check your brief, then send it';
           $('brief-lead').textContent = empty
             ? 'Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.'
             : 'Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.';
@@ -242,7 +244,8 @@
           $('step-review').toggleAttribute('aria-current', !empty);
           if (!empty) $('step-review').setAttribute('aria-current', 'step');
         }
-        progress();
+        // Postcode missing? Ask for it here, in the Send step, not in the whole job editor (F-008, CJ-071).
+        $('send-postcode-field').hidden = hasOutward(brief.location);
         renderFee();
       }
 
@@ -257,7 +260,7 @@
         $('step-submit').classList.toggle('is-done', submitted);
         // The intro and the job picker belong to writing the brief, not to the sent screen (new page, 31 Dec 2026).
         document.querySelectorAll('[data-hide-when-sent]').forEach(el => { el.hidden = submitted; });
-        $('brief-title').textContent = submitted ? 'Your brief is with Hobwell' : 'Your brief, ready to send';
+        $('brief-title').textContent = submitted ? 'Your brief is with Hobwell' : 'Check your brief, then send it';
         const target = submitted ? $('submitted') : $('submit-button');
         target.focus({ preventScroll: true });
         target.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'center' });
@@ -370,23 +373,23 @@
           document.querySelector('[data-edit]')?.focus();
           return;
         }
-        // The same test the server uses (outwardCode in lib/credentials.ts): ask before an account is made, not after.
-        if (!/\b([A-Z]{1,2}\d[A-Z\d]?)(?:\s*\d[A-Z]{2})?\b/.test(String(brief.location || '').toUpperCase())) {
-          $('submit-status').textContent = 'Add your postcode district, like HP13, so we can find professionals nearby.';
-          openEditor(document.querySelector('[data-edit]'));
-          const where = $('field-location');
-          where.closest('.field').classList.add('has-error');
-          where.setAttribute('aria-invalid', 'true');
-          where.addEventListener('input', () => { where.closest('.field').classList.remove('has-error'); where.removeAttribute('aria-invalid'); }, { once: true });
-          setTimeout(() => where.focus(), 60);
-          return;
-        }
-        const checks = [...document.querySelectorAll('[data-review]')];
-        const unchecked = checks.find(checkbox => !checkbox.checked);
-        if (unchecked) {
-          $('submit-status').textContent = 'Tick the 3 quick checks before you send.';
-          unchecked.focus();
-          return;
+        // Asked before an account is made, not after, in the Send step itself (F-008, CJ-071). The Send-step answer
+        // becomes the brief's place; the same test the server uses (outwardCode in lib/credentials.ts).
+        if (!hasOutward(brief.location)) {
+          const typed = $('send-postcode').value.trim().toUpperCase();
+          const field = $('send-postcode-field');
+          if (!hasOutward(typed)) {
+            $('submit-status').textContent = 'Add your postcode district, like HP13, so we can find professionals nearby.';
+            field.classList.add('has-error');
+            $('send-postcode').setAttribute('aria-invalid', 'true');
+            $('send-postcode').addEventListener('input', () => { field.classList.remove('has-error'); $('send-postcode').removeAttribute('aria-invalid'); }, { once: true });
+            $('send-postcode').focus();
+            return;
+          }
+          brief.location = typed;
+          $('field-location').value = typed;
+          render();
+          save();
         }
         const phone = $('contact-phone').value.trim();
         if (!/^(?:\+44|0)\d{9,10}$/.test(phone.replace(/[\s()-]/g, ''))) {
@@ -478,7 +481,6 @@
             };
           }
           $('submitted-unmatched').textContent = 'No checked professional for this work covers your area yet. Your brief is saved, the Hobwell team knows, and we’ll email you when someone can quote.';
-          $('submitted-support').hidden = !$('support-optin').checked;
           $('submit-status').textContent = ['You’ll see quotes before anything is booked.', mediaNote].filter(Boolean).join(' ');
           // Say "sent" only when someone received it; otherwise it's saved until a checked professional covers the area.
           const reached = data.direct === 'sent' || data.matched > 0;
@@ -501,20 +503,11 @@
         }
       });
       $('back-to-brief').addEventListener('click', () => showSubmitted(false));
-      function progress() {
-        const count = brief.checks.filter(Boolean).length;
-        $('check-count').textContent = `${count} / 3`;
-        $('review-progress').style.width = `${count / 3 * 100}%`;
-        $('review-status').textContent = count === 3 ? 'All checked. Ready when you are.' : 'A little care. A better conversation.';
+      // The 3 quick checks are one "Before you send" line now, not tick-boxes that block Send (F-008, CJ-071).
+      function hasOutward(value) {
+        return /\b([A-Z]{1,2}\d[A-Z\d]?)(?:\s*\d[A-Z]{2})?\b/.test(String(value || '').toUpperCase());
       }
-      document.querySelectorAll('[data-review]').forEach((checkbox, index) => {
-        checkbox.addEventListener('change', () => {
-          brief.checks[index] = checkbox.checked;
-          progress();
-          save();
-          if (checkbox.checked) animate(checkbox.nextElementSibling, [{ transform: 'scale(1)' }, { transform: 'scale(1.15)', offset: .5 }, { transform: 'scale(1)' }], { duration: 250 });
-        });
-      });
+
 
       const closers = [];
       function dropdown(buttonId, panelId, values, onSelect, getValue) {
@@ -842,6 +835,7 @@
           applyStarter(s);
           render();
           save();
+          shrinkStarters();
           notify('Filled in. Add your postcode, check it, then send.');
           $('brief-view').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
         };
@@ -861,7 +855,8 @@
           $('starters-list').hidden = true;
           $('starters-more-label').textContent = 'Not quite right? Start from a common job instead';
         };
-        if (userEdited && !starterApplied) shrinkStarters();
+        // After a common job is chosen, or on return with a brief, the visitor's own job comes first (Q-050, CJ-071).
+        if ((userEdited && !starterApplied) || ((brief.title || brief.job) && brief.job !== EXAMPLE_JOB)) shrinkStarters();
         // Once a job is written here too, it comes first (chapter 28, Y-073; walked on a computer, 1 Jan 2027).
         document.addEventListener('hobwell:brief-saved', () => { if (userEdited) shrinkStarters(); });
         $('starters').hidden = false;
@@ -966,8 +961,16 @@
         const remember = value => { try { sessionStorage.setItem(KEY, value); } catch {} };
         const chip = 'chip';
 
-        setTimeout(() => {
-          if (window.hobwellBriefSent || document.hidden) return;
+        // Asked only after a minute with no typing or tapping, and never over the job editor (A-065, CJ-048, Q-008).
+        let lastActivity = Date.now();
+        ['keydown', 'pointerdown', 'input'].forEach(type => document.addEventListener(type, () => { lastActivity = Date.now(); }, { capture: true, passive: true }));
+        const waiting = setInterval(() => {
+          if (window.hobwellBriefSent) { clearInterval(waiting); return; }
+          if (document.hidden || document.getElementById('editor')?.open || Date.now() - lastActivity < 60_000) return;
+          clearInterval(waiting);
+          ask();
+        }, 5_000);
+        function ask() {
           const card = document.createElement('section');
           card.id = 'visitor-question';
           card.setAttribute('aria-labelledby', 'visitor-question-title');
@@ -1016,5 +1019,5 @@
             event.submitter && (event.submitter.disabled = true);
             send(card.querySelector('textarea').value.trim());
           });
-        }, 60_000);
+        }
       })();

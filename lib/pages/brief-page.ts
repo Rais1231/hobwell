@@ -7,9 +7,6 @@ import { shellPage } from '@/lib/pages/shell'
 // Corrected on the way: the old page said Hobwell can hold money until a job is done. It can't and doesn't
 // (lib/bank-check.ts, lib/pages/pay.ts), so that line is gone; the bank-details check it sat next to stays.
 
-const reviewItem = (text: string) =>
-  `<label class="check-row"><input type="checkbox" data-review> <span>${text}</span></label>`
-
 export function briefPage() {
   const body = `
     <section class="section section--short" aria-labelledby="brief-title">
@@ -20,7 +17,7 @@ export function briefPage() {
             <li id="step-review" aria-current="step">2. Check it</li>
             <li id="step-submit">3. Send</li>
           </ol>
-          <h1 id="brief-title" class="h1 h1--result">Your brief, ready to send</h1>
+          <h1 id="brief-title" class="h1 h1--result">Check your brief, then send it</h1>
           <p id="brief-lead" class="lead" data-hide-when-sent>Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.</p>
           <p id="referral-note" class="notice is-clear" hidden><span></span></p>
           <p id="draft-line" class="small" data-hide-when-sent><span id="save-indicator">Private draft, saved in this tab</span>. <a class="link" href="#send">Go to Send</a></p>
@@ -29,10 +26,9 @@ export function briefPage() {
     </section>
 
     <div data-hide-when-sent>
-    <section id="brief-start" class="section section--short" aria-labelledby="start-title" hidden>
+    <section id="brief-start" class="section section--short" aria-labelledby="brief-title" hidden>
       <div class="container grid">
         <div class="span-8 stack gap-3">
-          <h2 id="start-title" class="h2">Your job, in your words</h2>
           <p>A short title, your postcode district and what needs doing. It’s fine not to know everything: the professionals ask if they need more.</p>
           <div class="result-actions">
             <button type="button" class="btn btn-main" data-edit>Describe your job</button>
@@ -66,7 +62,7 @@ export function briefPage() {
             <div><button type="button" class="btn btn-secondary btn-sm" data-edit>Edit the job</button></div>
             <p id="example-note" class="notice is-ask" hidden>This is an example brief. Use Edit the job to describe yours, or start from a common job above.</p>
             <article id="brief-paper" class="brief-paper stack gap-3">
-              <p class="small"><span data-view="service">Plumbing</span> · Brief 001 · <span id="brief-author">written by you</span></p>
+              <p class="small"><span data-view="service">Plumbing</span> · <span id="brief-author">written by you</span></p>
               <h3 data-view="title" class="h3">Repair a dripping kitchen tap</h3>
               <dl class="rows">
                 <div><dt>Where</dt><dd data-view="location">HP13 · High Wycombe</dd></div>
@@ -80,14 +76,9 @@ export function briefPage() {
             </article>
             <p class="small">Nothing is sent until you press Send.</p>
 
-            <div class="tier-block stack gap-3">
-              <h3 class="h3">A quick check before you send</h3>
-              <p id="check-count" class="small">0 / 3</p>
-              <div class="review-track" aria-hidden="true"><div id="review-progress"></div></div>
-              ${reviewItem('It describes the job accurately.')}
-              ${reviewItem('The place and timing are right.')}
-              ${reviewItem('There are no door codes or private details in it.')}
-              <p id="review-status" class="hint" role="status">Takes a few seconds, and saves questions later.</p>
+            <div class="tier-block stack gap-2">
+              <h3 class="h3">Before you send</h3>
+              <p>Check it describes the job, the place and timing are right, and there are no door codes or private details in it.</p>
             </div>
             <p id="storage-note" class="small">Saved in this tab only. Download a copy to keep it.</p>
           </div>
@@ -99,8 +90,6 @@ export function briefPage() {
               <li>Each match shows the company’s official record, so you know who you’re dealing with.</li>
               <li>Only the professional you choose gets your number and address.</li>
               <li>Afterwards we ask how it went, so problems get put right.</li>
-              <li>When it’s done, you sign it off and keep any certificates in your <a class="link" href="/guides/paperwork-to-keep-for-home-work">Home Work Pack</a>.</li>
-              <li>Before you pay, you can check an invoice’s bank details against the account Hobwell has checked, if the business has added one. <a class="link" href="/guides/check-builder-bank-details-before-paying">Why it matters</a></li>
             </ul>
             <p class="small"><strong>Hobwell never holds your money.</strong> You pay the professional directly.</p>
 
@@ -118,9 +107,14 @@ export function briefPage() {
             </div>
 
             <label class="check-row"><input id="remedial" type="checkbox"> <span>This is putting right someone else’s work. Professionals see that before they quote.</span></label>
-            <label class="check-row"><input id="support-optin" type="checkbox"> <span>I’m self-employed or starting a business: tell me about Hobwell business support.</span></label>
 
             <div id="contact-fields" class="stack gap-3 tier-block">
+              <div id="send-postcode-field" class="field" hidden>
+                <label for="send-postcode">Your postcode district</label>
+                <p id="send-postcode-hint" class="hint">The first part of your postcode, like HP13. It’s how we find professionals nearby.</p>
+                <p id="send-postcode-error" class="error" role="alert">Error: add your postcode district, like HP13, to send the job</p>
+                <input id="send-postcode" class="input-short" maxlength="8" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" aria-describedby="send-postcode-hint send-postcode-error">
+              </div>
               <p class="small">Only the professional you choose sees these.</p>
               <div class="field">
                 <label for="contact-phone">Your phone number</label>
@@ -182,6 +176,8 @@ export function briefPage() {
             <li><strong>Compare quotes.</strong> They arrive on your jobs page, each with the company’s record beside it. Choose one, or none.</li>
             <li><strong>Get in touch.</strong> When you choose, you both get each other’s details. You pay Hobwell nothing.</li>
             <li><strong>Tell us how it went.</strong> A few days later we ask if the job went ahead, so problems get put right.</li>
+            <li><strong>Before you pay.</strong> You can check an invoice’s bank details against the account Hobwell has checked, if the business has added one. <a class="link" href="/guides/check-builder-bank-details-before-paying">Why it matters</a></li>
+            <li><strong>Keep the paperwork.</strong> When it’s done, you sign it off and keep any certificates in your <a class="link" href="/guides/paperwork-to-keep-for-home-work">Home Work Pack</a>.</li>
           </ol>
           <p id="submitted-unmatched" class="notice is-ask" hidden></p>
           <div class="stack gap-3">
@@ -214,10 +210,7 @@ export function briefPage() {
             </ul>
           </div>
 
-          <div id="submitted-support" class="stack gap-1 tier-block" hidden>
-            <h3 class="h4">Business support</h3>
-            <p>You asked to hear about it. <a class="link" href="/business#grow">See the packages</a></p>
-          </div>
+          <p id="submitted-support" class="small tier-block">Self-employed or starting a business? <a class="link" href="/business#grow">See how Hobwell can help</a></p>
 
           <ul class="link-list inline-links tier-block">
             <li><button id="back-to-brief" type="button" class="plain link link-tap">Back to my brief</button></li>
@@ -236,7 +229,7 @@ export function briefPage() {
             <li><strong>Compare up to 3 quotes.</strong> Only nearby professionals with ID, insurance and registrations checked can quote, chosen by fixed rules, never payment.</li>
             <li><strong>Pay them directly.</strong> Hobwell never holds your money. Afterwards, say how it went.</li>
           </ol>
-          <p>Free for you. The professional you choose pays Hobwell one fixed fee, never a share of your job. If nobody suitable is free, you’ll hear within 3 working days. <a class="link" href="/rules#matching">Exactly how jobs are shared</a></p>
+          <p>Free for you. The professional you choose pays Hobwell one fixed fee, never a share of your job. If no checked professional covers your area yet, you’ll see that as soon as you send, and we keep looking for 2 weeks. <a class="link" href="/rules#matching">Exactly how jobs are shared</a></p>
           <button id="questions-button" type="button" class="plain link link-tap" aria-expanded="false" aria-controls="questions-content">What should I ask before agreeing to the work?</button>
           <div id="questions-content" class="hidden">
             <ul class="ticks">
@@ -299,7 +292,7 @@ export function briefPage() {
           <p id="field-access-hint" class="hint">Parking, stairs, the best times to visit.</p>
           <textarea id="field-access" rows="3" aria-describedby="field-access-hint"></textarea>
         </div>
-        <div class="field"><label for="field-agreement">Still to be agreed</label><textarea id="field-agreement" rows="3"></textarea></div>
+        <div class="field"><label for="field-agreement">Still to be agreed (optional)</label><textarea id="field-agreement" rows="3"></textarea></div>
         <div class="qc-actions">
           <button type="submit" class="btn btn-main">Save changes</button>
           <button type="button" class="plain link link-tap" data-close>Cancel</button>
@@ -325,6 +318,6 @@ export function briefPage() {
     body,
     scripts: `<script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
   <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-  <script src="/hobwell/brief.js?v=64f12450"></script>`,
+  <script src="/hobwell/brief.js?v=87961ed5"></script>`,
   })
 }
