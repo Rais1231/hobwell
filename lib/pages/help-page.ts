@@ -14,7 +14,7 @@ const GROUPS: { title: string; items: QA[] }[] = [
     items: [
       {
         q: 'My builder took a deposit but hasn’t started. Can I get it back?',
-        a: 'Often, yes. Write to them asking them to start by a date or refund you. Paid over £100 by credit card? Your card company may refund you under Section 75. Paid by debit card? Ask your bank about a chargeback. If the company has closed, you can claim as a creditor.',
+        a: 'Often, yes. Write to them asking them to start by a date or refund you.</p><p>Paid by credit card for a job over £100? Your card company may refund you under Section 75. Paid by debit card? Ask your bank about a chargeback.</p><p>If the company has closed, you can claim as a creditor.',
         source: ['Citizens Advice', CA],
       },
       {
@@ -44,7 +44,7 @@ const GROUPS: { title: string; items: QA[] }[] = [
     items: [
       {
         q: 'How do I complain about a builder in the UK?',
-        a: 'Complain to the builder in writing first. If that fails, use their trade scheme’s dispute service if they have one, then get advice from Citizens Advice, who can also tell you about the small claims court.',
+        a: 'Complain to the builder in writing first. If that fails, use their trade scheme’s dispute service if they have one. Then get advice from Citizens Advice, who can also tell you about the small claims court.',
         source: ['Citizens Advice', CA],
       },
       {
@@ -85,6 +85,21 @@ const GROUPS: { title: string; items: QA[] }[] = [
 ]
 
 const strip = (html: string) => html.replace(/<[^>]+>/g, '')
+const slug = (text: string) => strip(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
+
+// "Did this answer your question?" on each answer (H2-018): anonymous, stored as question 'help-useful' with the
+// question's title as the note (lib/visitor-feedback.ts), so the team can see which answers don't help.
+const SCRIPT = `<script>
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-help-useful]'); if (!b) return;
+    const item = b.closest('details'), row = b.parentElement;
+    row.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    const question = item.querySelector('summary').textContent.trim();
+    try { window.va && window.va('event', { name: 'Help rated', data: { answer: b.dataset.helpUseful } }); } catch {}
+    try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'help-useful', answer: b.dataset.helpUseful, note: question }) }); } catch {}
+    item.querySelector('[data-help-status]').textContent = b.dataset.helpUseful === 'yes' ? 'Thank you.' : 'Thank you. Ask us on the contact page and we’ll answer, and improve this one.';
+  });
+</script>`
 
 export function helpPage() {
   const groups = GROUPS.map(
@@ -95,7 +110,7 @@ export function helpPage() {
               .map(
                 it => `<details class="qa-item"><summary>${it.q}</summary><p>${it.a}</p>${
                   it.source ? `<p class="small">Source: <a class="link" href="${it.source[1]}" target="_blank" rel="noopener noreferrer">${it.source[0]}<span class="sr-only"> (opens in a new tab)</span></a></p>` : ''
-                }</details>`,
+                }<div class="useful-row" role="group" aria-labelledby="hq${slug(it.q)}"><span class="small" id="hq${slug(it.q)}">Did this answer your question?</span><button type="button" class="plain link link-tap" data-help-useful="yes">Yes</button><button type="button" class="plain link link-tap" data-help-useful="no">No</button></div><p class="hint" role="status" data-help-status></p></details>`,
               )
               .join('')}
           </section>`,
@@ -126,5 +141,6 @@ export function helpPage() {
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Help' }],
     body,
     jsonLd: [faq],
+    scripts: SCRIPT,
   })
 }

@@ -36,7 +36,7 @@ export async function GET(req: Request) {
       licence: 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit "Hobwell (hobwell.co.uk)" with a link.',
       method:
         'Typical UK ranges, including VAT and labour. Everyday jobs are single visits with standard parts, from published trade price guides; bigger jobs are supply and fit, from the cited 2026 UK cost guide. Local prices vary, and London and the South East are usually higher.',
-      checkAQuote: `${OPEN_ORIGIN}/quote-check`,
+      checkAQuote: `${OPEN_ORIGIN}/tools/quote-analyser`,
       jobs: jobs.map(j => ({
         job: j.name,
         id: j.slug,

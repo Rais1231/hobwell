@@ -28,14 +28,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-8">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-10">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
   <script src="/hobwell/site-core.js" defer></script>
   <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
   <script src="/hobwell/journey.js" defer></script>
-  <link rel="stylesheet" href="/hobwell/site.css?v=30">
+  <link rel="stylesheet" href="/hobwell/site.css?v=71">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -44,8 +44,8 @@
       <a class="logo" href="/"><img src="/hobwell/favicon.svg?v=3" width="28" height="28" alt="" class="logo-mark">hobwell</a>
       <nav id="site-nav" class="nav" aria-label="Main">
         <a class="nav-check" href="/check">Check a builder</a>
-        <a href="/brief">Get checked quotes</a>
         <a href="/tools/quote-analyser">Check a quote</a>
+        <a href="/brief">Get checked quotes</a>
         <a href="/business">For trades</a>
         <!-- Sign-in in the header on every page, at the end of the utility links (NN/g homepage guidelines; X-021). -->
         <a href="/sign-in">Sign in</a>
@@ -64,7 +64,9 @@
           <div class="stack gap-2">
             <p class="label">Free for UK homeowners</p>
             <h1 id="hero-title" class="h1">Check your&nbsp;builder’s official&nbsp;record<br> before you&nbsp;pay.</h1>
-            <p class="lead">Type their name. In seconds, see if the company is trading, if its accounts are late and if a director has been banned.</p>
+            <!-- Weak points HW-003, HW-007, HW-095 (chapter 30; Shapiro: hook by answering the objection; Dunford: name the
+                 alternative): the contrast with reviews leads, then what you'll see. -->
+            <p class="lead"><strong>Reviews can be bought. Official records can’t.</strong> Type their name to see, in seconds, if the company is trading, if its accounts are late and if a director has been banned.</p>
           </div>
           <div class="stack gap-2">
           <form class="stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder" novalidate data-search-form>
@@ -83,13 +85,10 @@
           <!-- The answer appears right under the search box, where the visitor is looking (Norman: feedback; Gestalt:
                proximity). Outside the search form because it contains its own "watch this company" form. -->
           <div id="q-top-answer" class="answer" hidden></div>
-          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you. It works for the builder you’ve already found, listed with us or not.</p>
-          <p class="small">Sole trader? They’re not on the company register, so <a class="link" href="/check">check their phone number, website or VAT number</a>.</p>
-          <!-- Single focus (NN/g, Krug): no example card competing with the search. Real content on demand instead (Fogg). -->
-          <p class="small">Not sure what you’ll see? <button type="button" class="plain link" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">Try it on Wickes Building Supplies</button></p>
+          <!-- Design review (runs/2026-12-31-design-review.md): one reassurance line under the search, the rest moved
+               to the trust strip below at normal size (RUI T-048, Krug). Single focus: real content on demand (Fogg). -->
+          <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you.</p>
           </div>
-          <p class="small">Reviews can be bought. Official records can’t. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>, and company records are never more than a day old. The record shows how the company is run, not how good its work is.</p>
-          <p class="small">Hobwell is an independent company, not part of Companies House or the government.</p>
         </div>
         <!-- Photo built from chapter 13 (runs/2026-12-31-photo.md): story appeal with the quote and the van (Ogilvy),
              gaze into the page (CXL), soft side light, low-key for the dark band (Albers). Interim until a real photo.
@@ -104,6 +103,39 @@
       </div>
     </section>
 
+    <!-- Weak points group 1 and 2 (chapter 30): show the product and prove it (Shapiro: show it in action; CXL: proof in
+         or right under the hero). A made-up company, labelled as one (R-046); the usage number is real
+         (/api/check/count) and stays hidden until there's enough to say. Also the phone's first picture of the product. -->
+    <section class="section section--short preview" aria-labelledby="preview-title">
+      <div class="container grid top">
+        <div class="span-7 stack gap-3">
+          <h2 id="preview-title" class="h2">What you’ll see in seconds</h2>
+          <figure class="preview-card stack gap-2" aria-label="Example check of a made-up company">
+            <p class="preview-tag">Example: a made-up company</p>
+            <p class="h3">Example Building Ltd</p>
+            <p><span class="badge is-clear">In good standing</span></p>
+            <dl class="rows result-rows">
+              <div><dt>Active on the register</dt><dd class="is-clear">Fine</dd></div>
+              <div><dt>Accounts filed on time</dt><dd class="is-clear">Fine</dd></div>
+              <div><dt>Directors not disqualified</dt><dd class="is-clear">Fine</dd></div>
+              <div><dt>Trading for 2 years or more</dt><dd class="is-clear">Fine</dd></div>
+              <div><dt>ID and insurance checked by Hobwell</dt><dd class="is-ask">Ask first</dd></div>
+            </dl>
+            <figcaption class="small">Then the questions to send them before you pay. <button type="button" class="plain link link-tap" data-try-input="q-top" data-try-number="01840419" data-try-name="WICKES BUILDING SUPPLIES LIMITED">See a real one: Wickes Building Supplies</button></figcaption>
+          </figure>
+          <p class="proof-count" data-site-count hidden></p>
+        </div>
+        <ul class="span-5 trust-list stack gap-3" aria-label="Why you can trust the check">
+          <!-- Weak points HW-017, HW-018 (Tversky and Kahneman: losses weigh more; an anchor for what's at stake). Exact
+               figures from the linked page, dated (R-047). -->
+          <li><strong>1 in 7 home improvement complaints involves a scam or rogue trader.</strong> That’s 5,230 of 36,534 complaints to the Citizens Advice Consumer Service, July 2024 to June 2025. <a class="link" href="https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/shoddy-tradeswork-is-sparking-more-than-700-complaints-a-week-says-citizens/">Citizens Advice, August 2025</a></li>
+          <li><strong>From official records.</strong> We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>. Records are never more than a day old.</li>
+          <li><strong>Works for any builder</strong>, listed with us or not. Sole trader? <a class="link" href="/check">Check their phone number, website or VAT number</a>.</li>
+          <li><strong>Independent.</strong> Not part of Companies House or the government. The record shows how a company is run, not how good its work is.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="how-title">
       <div class="container grid top">
         <div class="section-head stack gap-2">
@@ -112,56 +144,37 @@
         </div>
         <ol class="checks">
           <!-- Each check ends with an action (no dead ends, M-052); progress is remembered for this visit (E-034, A-042). -->
-          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p class="done small" role="status" data-done="1"></p><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="#quote" data-focus="quote">Check a quote here</a></li>
-          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p class="done small" role="status" data-done="2"></p><p>See typical UK prices for 56 common jobs, from a dripping tap to a new boiler.</p><a class="link link-block" href="/tools/quote-analyser">Compare a price</a></li>
-          <li class="step stack gap-1" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" role="status" data-done="3"></p><p>Is it trading, are its accounts on time and has a director been banned?</p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
+          <li class="step stack gap-1" data-step="1"><span class="num" aria-hidden="true">1</span><h3 class="h3">The quote’s terms</h3><p class="done small" role="status" data-done="1"></p><p>We flag a big deposit, a request for cash, missing VAT or no guarantee.</p><a class="link link-block" href="/tools/quote-analyser">Check a quote</a></li>
+          <li class="step stack gap-1" data-step="2"><span class="num" aria-hidden="true">2</span><h3 class="h3">The price</h3><p class="done small" role="status" data-done="2"></p><p>See typical UK prices for <strong data-job-count>56 common jobs</strong>, from a dripping tap to a new boiler.</p><a class="link link-block" href="/tools/quote-analyser">Compare a price</a></li>
+          <li class="step stack gap-1" data-step="3"><span class="num" aria-hidden="true">3</span><h3 class="h3">The company</h3><p class="done small" role="status" data-done="3"></p><p>Is it trading, are its accounts on time and has a director been banned?</p><p class="small" data-survival><a class="link" href="/research/new-company-survival">How many building start-ups close within 2 years</a></p><a class="link link-block" href="#q-top" data-focus="q-top">Check a company</a></li>
           <li class="step stack gap-1" data-step="4"><span class="num" aria-hidden="true">4</span><h3 class="h3">ID, insurance and registrations</h3><p class="done small" role="status" data-done="4"></p><p>Builders who join Hobwell show us ID and insurance, and we check both. For anyone else, ask to see them, plus Gas Safe or an electrical scheme for gas or electrical work.</p><a class="link link-block" href="/guides/what-insurance-should-a-builder-have">What insurance a builder should have</a></li>
         </ol>
+        <!-- Pass the checks on (O-063, O-064: older people are targeted, so make it easy for family to help; A-062,
+             E-075) and keep them with the quote (A-043, E-055, O-012). -->
+        <div class="route-share stack gap-1">
+          <p><strong>Helping a parent or friend?</strong> Send them the 4 checks, or print them to keep with the quote.</p>
+          <div class="qc-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-share-checks>Send the 4 checks</button>
+            <button type="button" class="plain link link-tap" data-print-checks>Print the 4 checks</button>
+          </div>
+          <p class="hint" role="status" data-share-status></p>
+        </div>
+        <p class="print-only small">From hobwell.co.uk, free for UK homeowners.</p>
         <!-- The next problem after the 4 checks (Hormozi: solve the next problem; invoice fraud is commonly missed), and
              the authority the checks follow (Cialdini, Stanford: link the evidence). -->
         <div class="route-after stack gap-1">
+          <h3 class="h4">When you pay</h3>
           <p><strong>Paying by bank transfer?</strong> Check the account name matches the company first. <a class="link" href="/guides/how-to-check-a-builder-is-reputable#s4">How to pay a builder safely</a></p>
-          <p><strong>Paying more than £100?</strong> A credit card gives you extra protection under Section 75 if the job goes wrong.</p>
+          <p><strong>Job over £100?</strong> Put at least the deposit on a credit card. Under Section 75, the card company shares responsibility if the job goes wrong, up to £30,000. <a class="link" href="https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/">Citizens Advice on paying by card</a></p>
           <p class="small">The checks follow <a class="link" href="https://www.trustmark.org.uk/">TrustMark’s advice</a> for hiring: get it in writing, compare quotes and don’t pay large sums up front.</p>
         </div>
       </div>
     </section>
 
-    <section class="section tint" aria-labelledby="next-title">
-      <div class="container grid">
-        <div class="section-head">
-          <h2 id="next-title" class="h2">Check your quote’s price, deposit and payment&nbsp;terms</h2>
-        </div>
-        <form id="quote-form" class="span-8 card stack gap-3" action="/tools/quote-analyser" method="get" novalidate>
-          <h3 class="h3">Paste your quote</h3>
-          <div class="field">
-            <label for="quote">Your builder’s quote</label>
-            <p id="quote-hint" class="hint">Copy it from the email or PDF, or type the work, price and payment terms. You’ll see if the price is fair, what to fix and what to ask. Pasted text is checked in your browser and isn’t sent to us.</p>
-            <p id="quote-error" class="error" role="alert">Error: paste a bit more of the quote, at least a few lines.</p>
-            <textarea id="quote" maxlength="30000" aria-describedby="quote-hint quote-error"></textarea>
-          </div>
-          <div style="display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap">
-            <button class="btn btn-secondary" type="submit">Check the quote</button>
-            <a class="link link-block" href="https://wa.me/447561453337?text=Hi%20Hobwell%2C%20can%20you%20check%20this%20quote%20for%20me%3F" target="_blank" rel="noopener noreferrer">Send it to us on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
-          </div>
-        </form>
-        <div class="span-4 card stack gap-3">
-          <div class="stack gap-1">
-            <h3 class="h3">Something flagged? Ask before you pay.</h3>
-            <p>Your check gives you questions that fit what it found. For example:</p>
-          </div>
-          <ul class="ticks">
-            <li>Can you put the full price in writing before you start?</li>
-            <li>Are you insured for this work, and can I see the certificate?</li>
-            <li>Is there a deposit, how much, and what does it cover?</li>
-          </ul>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-questions>Copy these questions</button>
-          <p class="hint" role="status" data-copy-status></p>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section--short" aria-labelledby="catch-title">
+
+
+    <section class="section tint" aria-labelledby="catch-title">
       <div class="container grid">
         <div class="span-4 stack gap-2">
           <h2 id="catch-title" class="h2">Free for you. Here’s how we’re paid.</h2>
@@ -171,29 +184,18 @@
           </blockquote>
         </div>
         <dl class="span-8 qa">
-          <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd>Yes. Free for homeowners, with no account.</dd></div>
-          <div class="stack gap-1"><dt class="h3">Will the builder know it was me?</dt><dd>No. Checks are anonymous, and we never tell a builder who looked.</dd></div>
-          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd>Builders pay one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.</dd></div>
-          <div class="stack gap-1"><dt class="h3">Do you hold my money?</dt><dd>Never. You pay the builder directly.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd><strong>Yes.</strong> Free for homeowners, with no account.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Will the builder know it was me?</dt><dd><strong>No.</strong> Checks are anonymous, and we never tell a builder who looked.</dd></div>
+          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd><strong>Builders pay</strong> one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.</dd></div>
+          <div class="stack gap-1"><dt class="h3">Do you hold my money?</dt><dd><strong>Never.</strong> You pay the builder directly.</dd></div>
         </dl>
-      </div>
-    </section>
-
-    <section class="section section--short dark" aria-labelledby="none-title">
-      <div class="container grid" style="align-items:center">
-        <div class="span-8 stack gap-2">
-          <h2 id="none-title" class="h2">Find a checked builder: up to 3&nbsp;quotes</h2>
-          <p>Describe the job once. Up to 3 local builders we’ve checked will quote. Your number stays hidden until you pick one.</p>
-          <p class="small">Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
-        </div>
-        <a class="span-4 end btn btn-secondary" href="/brief">Get checked quotes</a>
       </div>
     </section>
 
     <section class="section section--short" aria-labelledby="last-title">
       <div class="container grid">
         <form class="span-8 stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder, end of page" novalidate data-search-form>
-          <h2 id="last-title" class="h2">Check your builder before you pay a&nbsp;deposit</h2>
+          <h2 id="last-title" class="h2">Check them before you pay a&nbsp;deposit.</h2>
           <div class="field">
             <label for="q-end">Builder’s name, company number or phone number</label>
             <p id="q-end-error" class="error" role="alert">Error: enter the builder’s name, company number or phone number.</p>
@@ -206,6 +208,9 @@
           </div>
         </form>
         <div id="q-end-answer" class="answer span-8" hidden></div>
+        <!-- Group 4 (chapter 30): the second offer as one line, not a competing section (Gardner: attention ratio). -->
+        <p class="span-8">No builder yet? <a class="link" href="/brief">Get up to 3 quotes from local builders we’ve checked</a>. Your number stays hidden until you pick one.</p>
+        <p class="span-8">Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
       </div>
     </section>
   </main>
@@ -215,7 +220,7 @@
       <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/guides">Guides</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/jobs-waiting">Jobs waiting</a></li><li><a href="/business#fees">Fees</a></li><li><a href="/sign-in">Sign in</a></li></ul></nav>
-      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/research">Research</a></li><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
       <p class="legal">Hobwell is an independent company, not a government service. We read public records from Companies House, HMRC and Ofcom. Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
     </div>
   </footer>
@@ -225,7 +230,7 @@
   <script>
     // The quote never goes in the address bar: it is handed to the quote checker through this tab's sessionStorage,
     // which the checker reads once, fills in and checks (lib/pages/quote-analyser.ts).
-    document.getElementById('quote-form').addEventListener('submit', event => {
+    document.getElementById('quote-form')?.addEventListener('submit', event => {
       event.preventDefault();
       const form = event.currentTarget;
       const quote = document.getElementById('quote');
@@ -242,6 +247,16 @@
     const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu'; };
     menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+    // The real usage number under the example result (/api/check/count): shown only when the server says there's
+    // enough to be worth saying. Never invented, never a placeholder.
+    fetch('/api/check/count').then(r => (r.ok ? r.json() : null)).then(d => {
+      const n = Number(d && d.checks);
+      if (!Number.isInteger(n) || n < 100) return;
+      const el = document.querySelector('[data-site-count]');
+      el.textContent = n.toLocaleString('en-GB') + ' builders checked on Hobwell in the last 30 days.';
+      el.hidden = false;
+    }).catch(() => {});
 
     // Our own error by the field instead of the browser's pop-up (GOV.UK error message pattern).
     document.querySelectorAll('[data-search-form]').forEach(form => {
@@ -334,7 +349,7 @@
         // Counted from the same journey store as the route below, so it's true even when other checks are done too.
         const next = el('p', 'journey');
         const finished = new Set([...journeyDone(), '3', ...(typeof r.hobwellRecord === 'string' && r.hobwellRecord ? ['4'] : [])]);
-        const STEP_LINKS = { 1: ['check the quote', '#quote'], 2: ['compare the price', '/tools/quote-analyser'], 4: ['ask for ID and insurance', '/guides/what-insurance-should-a-builder-have'] };
+        const STEP_LINKS = { 1: ['check the quote', '/tools/quote-analyser'], 2: ['compare the price', '/tools/quote-analyser'], 4: ['ask for ID and insurance', '/guides/what-insurance-should-a-builder-have'] };
         const todo = ['1', '2', '4'].find(n => !finished.has(n));
         if (todo) {
           const nextLink = el('a', 'link', STEP_LINKS[todo][0]);
@@ -581,6 +596,40 @@
       top.value = linked[1].toUpperCase();
       showAnswer(top, { number: linked[1].toUpperCase(), name: linked[1].toUpperCase() });
     });
+
+    // Send the 4 checks to someone (the phone's share sheet, or WhatsApp), or print just that section.
+    const CHECKS_TEXT = 'Before you pay a builder a deposit, check 4 things: the quote’s terms, the price, the company, and their ID, insurance and registrations. All free at Hobwell:';
+    const CHECKS_URL = location.origin + '/?utm_source=share-checks#how-title';
+    document.querySelector('[data-share-checks]')?.addEventListener('click', async () => {
+      track('Checks shared');
+      if (navigator.share) { try { await navigator.share({ title: 'Check 4 things before you pay a deposit', text: CHECKS_TEXT, url: CHECKS_URL }); } catch {} return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(CHECKS_TEXT + ' ' + CHECKS_URL), '_blank', 'noopener');
+      document.querySelector('[data-share-status]').textContent = 'WhatsApp opened in a new tab with the 4 checks ready to send.';
+    });
+    document.querySelector('[data-print-checks]')?.addEventListener('click', () => {
+      track('Checks printed');
+      document.body.classList.add('print-checks');
+      addEventListener('afterprint', () => document.body.classList.remove('print-checks'), { once: true });
+      print();
+    });
+
+    // Hobwell's own research figure on the company step, from the same data as /research/new-company-survival.
+    // The link is there from the start; the figure only replaces its words once it has loaded, so nothing jumps.
+    const survival = document.querySelector('[data-survival]');
+    if (survival) fetch('/research/new-company-survival.json')
+      .then(res => (res.ok ? res.json() : null))
+      .then(d => {
+        const t = d && d.totals, towns = d && Array.isArray(d.towns) ? d.towns.length : 0;
+        if (!t || !t.formed || !t.closedWithin2Years || !towns) return;
+        const ratio = '1 in ' + Math.max(1, Math.round(t.formed / t.closedWithin2Years));
+        const since = String(d.incorporatedFrom || '').slice(0, 4);
+        survival.innerHTML = '';
+        survival.append('Hobwell research: ' + ratio + ' building start-ups in ' + towns + ' towns including High Wycombe' + (since ? ' since ' + since : '') + ' closed within 2 years. ');
+        const a = document.createElement('a');
+        a.className = 'link'; a.href = '/research/new-company-survival'; a.textContent = 'Figures by town';
+        survival.append(a);
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>

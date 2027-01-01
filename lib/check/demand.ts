@@ -59,6 +59,20 @@ export async function recordLookup(number: string, req: Request) {
   }
 }
 
+/**
+ * Company checks across the whole site in the last WINDOW_DAYS days: one per person per company, from real browsers
+ * (the homepage's proof line, runs/2026-12-31-weak-points.md). Fails soft to 0, which hides the line.
+ */
+export async function siteLookupCount() {
+  try {
+    const since = new Date(Date.now() - WINDOW_DAYS * 86_400_000)
+    const [row] = await db.select({ n: sql<number>`count(*)::int` }).from(companyLookup).where(gte(companyLookup.createdAt, since))
+    return row?.n ?? 0
+  } catch {
+    return 0
+  }
+}
+
 /** How many different people checked a company in the last WINDOW_DAYS days, before this visit. Fails soft to 0. */
 export async function lookupCount(number: string) {
   try {

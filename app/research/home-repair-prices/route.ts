@@ -1,7 +1,7 @@
 import { getUserId } from '@/lib/auth'
 import { siteOrigin } from '@/lib/check/public-report'
 import { isStaff } from '@/lib/matching'
-import { notFoundPage, pricesPage } from '@/lib/pages/research'
+import { notFoundPage, pricesPage } from '@/lib/pages/research-pages'
 import { pricesReport } from '@/lib/research/prices'
 
 const html = (body: string, status: number, cache: string) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': cache } })

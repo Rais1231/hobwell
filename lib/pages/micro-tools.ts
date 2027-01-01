@@ -98,8 +98,15 @@ export type AgreementDoc = {
   stages?: { label: string; pence: number }[] | null
 }
 
-const stageList = (stages: { label: string; pence: number }[], e: (s: string) => string) =>
-  `<span class="mt-2 flex flex-col gap-1 rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">${stages.map((s, i) => `<span class="flex justify-between gap-4"><span>${i + 1}. ${e(s.label)}</span><span>${gbp(s.pence)}</span></span>`).join('')}</span>`
+// Two looks for the same clauses: 'old' (the old tool pages) and 'new' (the new design: tool page preview and the
+// private record page /a/<id>). Only class names differ, so every copy of an agreement says the same thing.
+type DocLook = 'old' | 'new'
+const DOC_CLASS = {
+  old: { quote: 'mt-2 block whitespace-pre-line rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]', stages: 'mt-2 flex flex-col gap-1 rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]', stage: 'flex justify-between gap-4', block: 'mt-2 block', strong: ' class="font-medium"' },
+  new: { quote: 'doc-quote pre-line', stages: 'doc-quote doc-stages', stage: 'doc-stage', block: 'doc-block', strong: '' },
+}
+const stageList = (stages: { label: string; pence: number }[], e: (s: string) => string, look: DocLook = 'old') =>
+  `<span class="${DOC_CLASS[look].stages}">${stages.map((s, i) => `<span class="${DOC_CLASS[look].stage}"><span>${look === 'new' ? '' : `${i + 1}. `}${e(s.label)}</span><span>${gbp(s.pence)}</span></span>`).join('')}</span>`
 const STAGE_RULE = 'Each stage is paid once the business says it’s ready to be paid and the customer agrees the work for it is done.'
 
 const gbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -109,16 +116,17 @@ const longDate = (iso: string | null) => (iso ? new Date(`${iso}T12:00:00Z`).toL
  * The agreement in plain English. The same clauses are built in the browser for the live preview
  * (AGREEMENT_SCRIPT below), so what people print and what's logged always match.
  */
-export function agreementDocHtml(d: AgreementDoc) {
+export function agreementDocHtml(d: AgreementDoc, look: DocLook = 'old') {
   const e = escapeHtml
+  const k = DOC_CLASS[look]
   const months = d.guaranteeMonths
   const clauses = [
-    ['The work', `${e(d.businessName)} will carry out the following work for ${e(d.customerName)}${d.address ? ` at ${e(d.address)}` : ''}:<span class="mt-2 block whitespace-pre-line rounded-lg bg-[#FAF9F6] p-3 text-[#263E34]">${e(d.scope)}</span>`],
-    ['Price', `The total price is <strong class="font-medium">${gbp(d.pricePence)}</strong> ${d.includesVat ? 'including any VAT' : 'plus VAT'}, and ${d.materialsIncluded ? 'includes all materials' : 'does not include materials, which the customer will pay for separately'}. Nothing else will be charged unless agreed under “Changes” below.`],
+    ['The work', `${e(d.businessName)} will carry out the following work for ${e(d.customerName)}${d.address ? ` at ${e(d.address)}` : ''}:<span class="${k.quote}">${e(d.scope)}</span>`],
+    ['Price', `The total price is <strong${k.strong}>${gbp(d.pricePence)}</strong> ${d.includesVat ? 'including any VAT' : 'plus VAT'}, and ${d.materialsIncluded ? 'includes all materials' : 'does not include materials, which the customer will pay for separately'}. Nothing else will be charged unless agreed under “Changes” below.`],
     [
       'Payment',
       d.stages?.length
-        ? `The price is paid in ${d.stages.length} stages. ${STAGE_RULE}${stageList(d.stages, e)}${d.paymentTerms ? `<span class="mt-2 block">${e(d.paymentTerms)}</span>` : ''}`
+        ? `The price is paid in ${d.stages.length} stages. ${STAGE_RULE}${stageList(d.stages, e, look)}${d.paymentTerms ? `<span class="${k.block}">${e(d.paymentTerms)}</span>` : ''}`
         : `${d.depositPence ? `A deposit of ${gbp(d.depositPence)} is due before work starts. ` : ''}${d.paymentTerms ? e(d.paymentTerms) : `The ${d.depositPence ? 'balance' : 'price'} is due when the work is finished.`}`,
     ],
     ['Dates', d.startOn || d.finishBy ? [d.startOn ? `Work starts on ${longDate(d.startOn)}.` : '', d.finishBy ? `It will be finished by ${longDate(d.finishBy)}, unless something outside the business’s control gets in the way, in which case they’ll say so promptly.` : ''].filter(Boolean).join(' ') : 'Start and finish dates will be agreed in writing.'],
@@ -128,6 +136,16 @@ export function agreementDocHtml(d: AgreementDoc) {
     ['Cancelling', 'If this agreement is made at the customer’s home or away from the business’s premises, the customer has 14 days to cancel. If they ask for work to start within those 14 days and then cancel, they pay for the work done so far.'],
     ['Problems', 'Either side raises any problem in writing. The business gets a fair chance to put things right before anyone goes elsewhere.'],
   ]
+  if (look === 'new')
+    return `
+          <article id="agreement-doc" class="agreement-doc stack gap-3" aria-labelledby="doc-title">
+            <div class="stack gap-1">
+              <h2 id="doc-title" class="h3">Home work agreement</h2>
+              <p class="small">Between ${e(d.customerName)} (customer) and ${e(d.businessName)} (business)</p>
+            </div>
+            <ol class="doc-clauses">${clauses.map(([title, text], i) => `<li><h3 class="h4">${i + 1}. ${title}</h3><p>${text}</p></li>`).join('')}</ol>
+            <p class="small">A plain-English template from Hobwell, not legal advice. For large or unusual jobs, consider having it checked.</p>
+          </article>`
   return `
           <article id="agreement-doc" aria-labelledby="doc-title" class="flex flex-col gap-4 rounded-2xl border border-[#DDE2D5] bg-[#FFFFFF] p-6 text-[15px] leading-relaxed text-[#263E34] sm:p-8">
             <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DDE2D5] pb-4">
@@ -436,7 +454,7 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
               const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', taken: 'This side is already waiting for another email to confirm. Use that address, or ask the person who made the agreement.', 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many requests just now. Please try again later.' };
               const res = await fetch('/api/agreements/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, role: document.getElementById('rec-role').value, email }) }).catch(() => null);
               const body = res ? await res.json().catch(() => ({})) : {};
-              status.textContent = res && res.ok ? 'Check your inbox for a link to confirm.' : (ERRORS[body.error] || 'That didn’t work. Please try again.');
+              status.textContent = res && res.ok ? 'If that email can confirm for this side, a link is on its way. Check your inbox.' : (ERRORS[body.error] || 'That didn’t work. Please try again.');
             });
           })();
         </script>`

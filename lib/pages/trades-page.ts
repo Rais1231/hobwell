@@ -4,6 +4,7 @@ import { SERVICES } from '@/lib/credentials'
 import { escapeHtml } from '@/lib/page-template'
 import { shellPage } from '@/lib/pages/shell'
 import { SUPPORT_PACKAGES } from '@/lib/support-orders'
+import { unmatchedDemand } from '@/lib/recruitment'
 
 const GOOGLE_DAYS = 3 // lib/google-promise.ts WORKING_DAYS
 
@@ -23,13 +24,13 @@ const ADMIN = { name: 'Admin support', price: 'from £150 a month', summary: 'Up
 function supportHtml() {
   const pkgs = Object.entries(SUPPORT_PACKAGES) as [string, { name: string; pence: number; summary: string }][]
   const cards = [
-    ...pkgs.map(([key, p]) => `<li class="card stack gap-1"><h3 class="h3">${escapeHtml(p.name)}</h3><p class="price">${pounds(p.pence)} <span class="small">one-off, paid when you book</span></p><p>${escapeHtml(p.summary)}.</p><p><button type="button" class="btn btn-secondary btn-sm" data-package="${key}">Book this</button></p></li>`),
-    `<li class="card stack gap-1"><h3 class="h3">${ADMIN.name}</h3><p class="price">${ADMIN.price}</p><p>${ADMIN.summary}</p><p><button type="button" class="btn btn-secondary btn-sm" data-package="admin">Ask about it</button></p></li>`,
+    ...pkgs.map(([key, p]) => `<li class="card stack gap-1"><h3 class="h3">${escapeHtml(p.name)}</h3><p class="price">${pounds(p.pence)} <span class="small">one-off, paid when you book</span></p><p>${escapeHtml(p.summary)}.</p><p><button type="button" class="plain link link-tap" data-package="${key}">Book this<span class="sr-only">: ${escapeHtml(p.name)}</span></button></p></li>`),
+    `<li class="card stack gap-1"><h3 class="h3">${ADMIN.name}</h3><p class="price">${ADMIN.price}</p><p>${ADMIN.summary}</p><p><button type="button" class="plain link link-tap" data-package="admin">Ask about it</button></p></li>`,
   ].join('')
   const options = [...pkgs.map(([key, p]) => `<option value="${key}" data-price="${pounds(p.pence)}">${escapeHtml(p.name)} · ${pounds(p.pence)}</option>`), `<option value="admin" data-price="${ADMIN.price}">${ADMIN.name} · ${ADMIN.price} (ask first)</option>`].join('')
   return `<section id="support" class="section" aria-labelledby="support-title">
       <div class="container stack gap-3">
-        <div class="stack gap-1 measure">
+        <div class="stack gap-3 measure">
           <h2 id="support-title" class="h2">Help with the business side</h2>
           <p>Fixed-price help from the Hobwell team, on WhatsApp by text so everything is written down. Paid by card before work starts.</p>
         </div>
@@ -65,14 +66,14 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
     const track = (name, data) => { try { window.va && window.va('event', data ? { name, data } : { name }); } catch {} };
     const p = new URLSearchParams(location.search);
     const BANDS = ${JSON.stringify(bands)};
-    const money = v => v.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 2 });
+    const money = v => v.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
     const calc = $('#calc-total'), out = $('#calc-result');
     const work = () => {
       const total = Math.min(100000, Math.max(0, Number(calc.value) || 0));
       if (!total) { out.textContent = 'Enter a quote total to see the fee.'; return; }
       const band = BANDS.find(b => b.upTo === null || total < b.upTo) || BANDS[BANDS.length - 1];
-      out.innerHTML = 'Fee <strong>' + money(band.fee) + '</strong>, so you keep <strong>' + money(Math.max(0, total - band.fee)) + '</strong>. Charged once, when the homeowner chooses you, and refunded if they don’t get in touch within 7 days.';
+      out.innerHTML = 'Fee <strong>' + money(band.fee) + '</strong>, so you keep <strong>' + money(Math.max(0, total - band.fee)) + '</strong>. Charged once, when the homeowner chooses you. If they never get in touch, tell us between 7 and 30 days later and we refund it.';
     };
     calc.addEventListener('input', work);
     $('[data-fee-calc]').addEventListener('submit', e => e.preventDefault());
@@ -154,6 +155,8 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
 
 export async function tradesPage() {
   const founding = await foundingStatus(null, liveMode()).catch(() => null)
+  // Real demand before asking anyone to join (K-011): the same live count as /jobs-waiting, shown only when above 0.
+  const waiting = (await unmatchedDemand().catch(() => [])).reduce((sum, d) => sum + d.count, 0)
   const bands = Object.values(MATCH_FEE_BANDS)
   const feeRows = bands
     .map((b, i) => {
@@ -178,12 +181,12 @@ export async function tradesPage() {
           <p class="lead">No membership, and no paying for leads that go nowhere. Homeowners who check you first see you’re checked.</p>
           ${offer}
           <div class="result-actions"><a class="btn btn-main" href="/sign-up?as=trade" data-join>Join Hobwell</a></div>
-          <p class="small">Already joined? <a class="link" href="/sign-in?next=%2Ftrade">Sign in</a> · <a class="link" href="/jobs-waiting">See jobs waiting near you</a></p>
+          <p class="small">Already joined? <a class="link" href="/sign-in?next=%2Ftrade">Sign in to your trade account</a> · <a class="link" href="/jobs-waiting">${waiting ? `${waiting} ${waiting === 1 ? 'job' : 'jobs'} waiting for a checked business` : 'Jobs waiting for a checked business'}</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="fee-title">
+    <section id="fees" class="section" aria-labelledby="fee-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
           <h2 id="fee-title" class="h2">What it costs</h2>
@@ -193,11 +196,12 @@ export async function tradesPage() {
             <thead><tr><th scope="col">Your quote</th><th scope="col" class="num-cell">Fee</th></tr></thead>
             <tbody>${feeRows}</tbody>
           </table></div>
-          <p>For example, a £1,200 bathroom repair costs you £25. If the homeowner doesn’t get in touch within 7 days, tell us and we refund the fee in full.</p>
+          <p>For example, a £1,200 bathroom repair costs you £25. If the homeowner never gets in touch, tell us between 7 and 30 days after they choose you. We refund the fee in full, unless they tell us you’re in touch.</p>
           <form class="card stack gap-2" data-fee-calc novalidate>
             <div class="field">
               <label for="calc-total">Work out your fee: your quote’s total</label>
-              <div class="money-input"><span aria-hidden="true">£</span><input id="calc-total" type="number" inputmode="decimal" min="0" max="100000" step="1" placeholder="1200" aria-describedby="calc-result"></div>
+              <p id="calc-hint" class="hint">For example 1200 for a £1,200 quote.</p>
+              <div class="money-input"><span aria-hidden="true">£</span><input id="calc-total" type="number" inputmode="decimal" min="0" max="100000" step="1" aria-describedby="calc-hint calc-result"></div>
             </div>
             <p id="calc-result" role="status" aria-live="polite">Enter a quote total to see the fee.</p>
           </form>
@@ -240,7 +244,12 @@ export async function tradesPage() {
         <div class="grid top">
           <div class="span-8 stack gap-1">
             <h3 class="h3">Once you’re checked</h3>
-            <p>You get a “Checked by Hobwell” badge for your website, quotes and email signature, and one link to send any customer instead of emailing certificates each time. The facts on it can’t be edited by anyone: years trading comes from Companies House, and the checks are Hobwell’s own.</p>
+            <p>You get a “Checked by Hobwell” badge for your website, quotes and email signature. You also get one link to send any customer, instead of emailing certificates each time. The facts on it can’t be edited by anyone: years trading comes from Companies House, and the checks are Hobwell’s own.</p>
+            <form class="stack gap-2 tier-block" action="/check" method="get" role="search" aria-label="See your company check">
+              <label for="own-check" class="h4">See what homeowners see about your company</label>
+              <p id="own-check-hint" class="hint">Your company name or number, for example 01840419. Sole trader? Search your business phone number.</p>
+              <div class="search"><input id="own-check" name="q" type="search" enterkeyhint="search" maxlength="80" autocomplete="organization" spellcheck="false" aria-describedby="own-check-hint"><button class="btn btn-secondary" type="submit">See your check</button></div>
+            </form>
           </div>
         </div>
       </div>
@@ -250,7 +259,7 @@ export async function tradesPage() {
 
     <section class="section section--short tint" aria-labelledby="faq-title">
       <div class="container grid">
-        <div class="span-8 stack gap-2">
+        <div class="span-8 stack gap-3">
           <h2 id="faq-title" class="h2">Questions trades ask</h2>
           <details class="qa-item"><summary>How is this different from paying for leads?</summary><p>Many sites charge a membership, or a fee for each lead or shortlist, whether you win the job or not. Hobwell charges only when the homeowner chooses your quote.</p></details>
           <details class="qa-item"><summary>Is there a monthly cost?</summary><p>No. There’s no membership. You only pay the fee in the table above, per job you win.</p></details>

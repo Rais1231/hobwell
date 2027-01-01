@@ -38,7 +38,10 @@ export function scan(r: Report): ScanItem[] {
     has('disq')
       ? { label: 'Directors not disqualified', result: 'ask', note: 'A name matches the banned list' }
       : { label: 'Directors not disqualified', result: 'clear', note: 'No match on the banned list' },
-    years === null
+    // A closed company isn't trading, whatever its age; the row above already says so, so this one is left out.
+    p.company_status !== 'active'
+      ? { label: 'Trading for 2 years or more', result: 'none', note: 'Not trading now' }
+      : years === null
       ? { label: 'Trading for 2 years or more', result: 'none', note: 'Start date unknown' }
       : years >= 2
         ? { label: 'Trading for 2 years or more', result: 'clear', note: `${years} years so far` }

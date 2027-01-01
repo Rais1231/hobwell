@@ -28,8 +28,13 @@
 
   // C-012: edges of buttons, fields and the search box against what's around them.
   const edgeFails = [];
-  document.querySelectorAll('.btn, .search, textarea, .watch-row input, .menu-btn').forEach(el => {
-    if (!vis(el)) return;
+  document.querySelectorAll('.btn, .search, textarea, .watch-row input, .menu-btn').forEach(box => {
+    if (!vis(box)) return;
+    // A search box that draws no edge or fill of its own (phones, chapter 30 VW-036) hands the job to its field:
+    // measure the input, which is then the visible control.
+    const own = getComputedStyle(box);
+    const bare = box.classList.contains('search') && !parseFloat(own.borderTopWidth) && rgb(own.backgroundColor)[3] === 0;
+    const el = bare ? box.querySelector('input') || box : box;
     const cs = getComputedStyle(el);
     const around = bgOf(el.parentElement);
     const fill = rgb(cs.backgroundColor);
@@ -65,7 +70,8 @@
   put('C-010', black === 0, black ? black + ' elements in pure black' : 'No pure black');
 
   // C-015: links in running text are underlined.
-  const bare = [...document.querySelectorAll('main p a, main li a, main dd a')].filter(a => vis(a) && !getComputedStyle(a).textDecorationLine.includes('underline'));
+  // A link counts as underlined when it, or the text inside it (a result card's company name), is underlined.
+  const bare = [...document.querySelectorAll('main p a, main li a, main dd a')].filter(a => vis(a) && ![a, ...a.querySelectorAll('*')].some(x => getComputedStyle(x).textDecorationLine.includes('underline')));
   put('C-015', bare.length === 0, bare.length ? bare.length + ' links without underline' : 'All in-text links underlined');
   return JSON.stringify(out);
 })();

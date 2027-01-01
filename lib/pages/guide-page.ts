@@ -27,7 +27,7 @@ export const GUIDES: Guide[] = [
     seoTitle: 'How to check a builder is reputable in the UK',
     description: 'There’s no licence for builders in the UK. Here’s how to check their company, insurance and registrations, and spot a cowboy builder, before you pay.',
     answer:
-      'There’s no licence for builders in the UK, so you check them yourself. Look at 4 things: the company record, their insurance, any registration the work needs, and past work. Then get a written quote and keep any deposit small.',
+      'There’s no licence for builders in the UK, so you check them yourself. Look at 4 things: the company record, their insurance, any registration the work needs, and past work. Then get the quote in writing and keep any deposit small.',
     checklist: [
       'Company record checked: trading, accounts on time',
       'Insurance certificate seen, in the same business name',
@@ -85,7 +85,7 @@ export const GUIDES: Guide[] = [
     seoTitle: 'What insurance should a builder have in the UK?',
     description: 'Public liability, employers’ liability, contract works and guarantees: what each covers, which are required by law, and how to check a builder’s certificate.',
     answer:
-      'At least public liability insurance, which pays if their work damages your home or injures someone. If they employ anyone, employers’ liability is a legal must. For bigger jobs, ask about contract works cover and an insurance-backed guarantee too.',
+      'At least public liability insurance, which pays if their work damages your home or injures someone. If they employ anyone, employers’ liability is required by law. For bigger jobs, ask about contract works cover and an insurance-backed guarantee too.',
     checklist: [
       'Public liability certificate seen',
       'Business name on it matches the quote',
@@ -125,7 +125,7 @@ export const GUIDES: Guide[] = [
     ],
     sections: [
       { q: 'What is a cowboy builder?', body: '<p>Someone who takes on building work they don’t do properly or honestly: poor work, unfinished jobs, surprise extra costs, or disappearing with a deposit.</p>' },
-      { q: 'What are the warning signs?', body: '<ul class="ticks"><li>They knock on your door saying you need urgent repairs</li><li>They push you to decide or pay today</li><li>They ask for cash, or a large payment before starting</li><li>They won’t give a written quote, a full address or a landline</li><li>Their price is far lower than everyone else’s</li><li>They won’t let you see past work or speak to past customers</li></ul>' },
+      { q: 'What are the warning signs?', body: '<ul class="ticks"><li>They knock on your door saying you need urgent repairs</li><li>They push you to decide or pay today</li><li>They ask for cash, or a large payment before starting</li><li>They won’t give a written quote, a full address or a landline</li><li>Their price is far lower than everyone else’s</li><li>They won’t let you see past work or speak to past customers</li></ul><p>Someone at your door now? <a class="link" href="/doorstep">What to do about a doorstep offer</a>.</p>' },
       { q: 'How do I check before I hire?', body: '<p><a class="link" href="/check">Check the company’s official record</a>, ask for their insurance certificate, and <a class="link" href="/tools/quote-analyser">check the quote</a> for the warning signs. <a class="link" href="/guides/how-to-check-a-builder-is-reputable">How to check a builder is reputable</a>.</p>' },
       { q: 'Agreed at your door? You can usually cancel', body: '<p>Usually yes. If you agreed the contract at home or away from their business premises, you normally have 14 days to cancel. They should tell you this in writing.</p>' },
       { q: 'How do I report a cowboy builder?', body: `<p>Through the ${ext('https://www.citizensadvice.org.uk/consumer/', 'Citizens Advice consumer helpline')} on 0808 223 1133, who pass reports to Trading Standards. If it’s fraud, also report it to Action Fraud.</p>` },
@@ -149,8 +149,8 @@ export const GUIDES: Guide[] = [
       'Small claims started if all else fails',
     ],
     sections: [
-      { q: 'What should I do first?', body: '<p>Gather the quote, invoices, messages and dated photos. Then write to the builder. Say what went wrong and what you want: the work put right, or money back. Give a date to reply by, usually 14 days.</p>' },
-      { q: 'Can my bank get my money back?', body: '<p>If you paid between £100 and £30,000 on a credit card, the card company is equally responsible under Section 75. If you paid by debit card, ask your bank about a chargeback, and do it quickly, as there are time limits.</p>' },
+      { q: 'What should I do first?', body: '<p>Gather the quote, invoices, messages and dated photos. Then write to the builder.</p><p>Say what went wrong and what you want: the work put right, or money back. Give a date to reply by, usually 14 days. <a class="link" href="/tools/complaint-letter">Write the letter with our free tool</a>.</p>' },
+      { q: 'Can my bank get my money back?', body: '<p>Did the job cost between £100 and £30,000? If you paid any of it by credit card, even the deposit, the card company is equally responsible under Section 75.</p><p>If you paid by debit card, ask your bank about a chargeback, and do it quickly, as there are time limits.</p>' },
       { q: 'What if they’re in a trade scheme?', body: '<p>Schemes such as TrustMark have a dispute service. Use it before going to court: it’s free or cheap and usually quicker.</p>' },
       { q: 'Can I take a builder to small claims?', body: `<p>Yes, for claims up to £10,000 in England and Wales. You can start online, and there’s a fee based on the amount. ${ext('https://www.gov.uk/make-court-claim-for-money', 'GOV.UK: make a court claim for money')}.</p>` },
       { q: 'What if the company has closed?', body: '<p><a class="link" href="/check">Check its record</a>. If it’s in liquidation, you can claim from the liquidator as a creditor, but you may get little back. If it’s dissolved, the company no longer exists.</p>' },
@@ -158,8 +158,9 @@ export const GUIDES: Guide[] = [
     sources: [
       ['GOV.UK: make a court claim for money', 'https://www.gov.uk/make-court-claim-for-money'],
       ['Citizens Advice: getting work done on your home', 'https://www.citizensadvice.org.uk/consumer/'],
+      ['Citizens Advice: getting your money back if you paid by card', 'https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/'],
     ],
-    updated: '2026-12-31',
+    updated: '2027-01-01',
   },
 ]
 
@@ -179,8 +180,12 @@ export function guidePage(g: Guide) {
               <h1 id="page-title" class="h1 h1--result">${g.title}</h1>
               <p class="small">By Hobwell · Updated ${longDate(g.updated)} · ${minutes} minute read</p>
             </header>
-            <p class="lead">${g.answer}</p>
+            <p class="lead lead--long">${g.answer}</p>
             ${g.sections.map((s, i) => `<section class="stack gap-2" aria-labelledby="s${i}"><h2 id="s${i}" class="h2">${s.q}</h2>${s.body}</section>`).join('')}
+            <div class="stack gap-1 tier-block">
+              <div class="useful-row" role="group" aria-labelledby="guide-useful-q"><span class="small" id="guide-useful-q">Did this guide answer your question?</span><button type="button" class="plain link link-tap" data-guide-useful="yes">Yes</button><button type="button" class="plain link link-tap" data-guide-useful="no">No</button></div>
+              <p class="hint" role="status" data-guide-status></p>
+            </div>
             <section class="stack gap-1" aria-labelledby="sources-title">
               <h2 id="sources-title" class="h3">Sources</h2>
               <ul class="link-list">${g.sources.map(([label, href]) => `<li>${ext(href, label)}</li>`).join('')}</ul>
@@ -217,7 +222,14 @@ export function guidePage(g: Guide) {
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: g.title }],
     jsonLd: [article],
     body,
-    scripts: `<script>document.querySelector('[data-print]')?.addEventListener('click', () => print());</script>`,
+    // "Did this guide answer your question?" (H2-018): anonymous, question 'guide-useful', the guide's title as the note.
+    scripts: `<script>document.querySelector('[data-print]')?.addEventListener('click', () => print());
+  document.querySelectorAll('[data-guide-useful]').forEach(b => b.addEventListener('click', async () => {
+    document.querySelectorAll('[data-guide-useful]').forEach(x => { x.disabled = true; });
+    try { window.va && window.va('event', { name: 'Guide rated', data: { answer: b.dataset.guideUseful } }); } catch {}
+    try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'guide-useful', answer: b.dataset.guideUseful, note: document.getElementById('page-title').textContent.trim() }) }); } catch {}
+    document.querySelector('[data-guide-status]').textContent = b.dataset.guideUseful === 'yes' ? 'Thank you.' : 'Thank you. Ask us on the contact page and we’ll answer, and improve this guide.';
+  }));</script>`,
   })
 }
 

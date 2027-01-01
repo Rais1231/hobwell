@@ -51,8 +51,10 @@ const previousSiteRedirects = [
 // as a proper redirect, and the rulebook wants one address per job (G-037). Pages that did the same job as another
 // go to that page; pages outside "check a builder before you pay" go to their nearest hub.
 const focusRedirects = [
+  // The price check now lives in the quote checker (lib/pages/quote-checker.ts): old links keep their job, price and
+  // company (the query carries over, and anything after # stays in the browser).
   { source: '/quote-check', destination: '/tools/quote-analyser', permanent: true },
-  { source: '/quote-compare', destination: '/tools/quote-analyser', permanent: true },
+  { source: '/quote-compare', destination: '/tools/quote-analyser#compare', permanent: true },
   { source: '/:slug(join|no-lead-fees|subcontractors|checkatrade-alternative|bark-alternative|mybuilder-alternative)', destination: '/business', permanent: true },
   { source: '/tools/:slug(late-payment-interest|cis-vat-calculator|mtd-check)', destination: '/business', permanent: true },
   { source: '/tools/:slug(landlord-compliance|home-grants)', destination: '/tools', permanent: true },
@@ -74,20 +76,21 @@ export const swapRedirects = [
 
 // The swap (docs/homepage-redesign/LAUNCH.md): redesigned pages are served from their app/draft/* handlers at the real
 // addresses. Rollback: revert this change and these addresses go back to the old /hobwell/*.html files, still in place.
-// Not swapped yet: /privacy (open legal items), town and trade-in-town pages (their indexing rules are not on the new
-// template yet), and the pages still in the old design.
+// Not swapped yet: /privacy (open legal items) and the pages still in the old design. Town, trade hub and
+// trade-in-place pages moved to the new design in their own route handlers (lib/town-routes.ts), 31 Dec 2026.
 const NEW_GUIDES = 'how-to-check-a-builder-is-reputable|what-insurance-should-a-builder-have|signs-of-a-cowboy-builder|how-to-get-money-back-from-a-builder'
 
 /** @type {import('next').NextConfig} */
 const pages = [
   { source: '/', destination: '/hobwell/index.html' },
-  { source: '/brief', destination: '/hobwell/brief.html' },
+  // /brief on the new design (lib/pages/brief-page.ts, 31 Dec 2026). Rollback: destination '/hobwell/brief.html'.
+  { source: '/brief', destination: '/draft/brief' },
   { source: '/help', destination: '/draft/help' },
   { source: '/privacy', destination: '/hobwell/privacy.html' },
   { source: '/accessibility', destination: '/draft/accessibility' },
   { source: '/experiences', destination: '/hobwell/experiences.html' },
   { source: '/about', destination: '/draft/about' },
-  { source: '/rules', destination: '/hobwell/rules.html' },
+  { source: '/rules', destination: '/draft/rules' },
   { source: '/sign-in', destination: '/draft/sign-in' },
   { source: '/sign-up', destination: '/draft/sign-up' },
   { source: '/account', destination: '/draft/account' },
@@ -106,7 +109,7 @@ const pages = [
   { source: '/guides', destination: '/draft/guides' },
   { source: `/guides/:slug(${NEW_GUIDES})`, destination: '/draft/guides/:slug' },
   { source: '/contact', destination: '/draft/contact' },
-  { source: '/open', destination: '/hobwell/open.html' },
+  { source: '/open', destination: '/draft/open' },
 ]
 
 const nextConfig = {
@@ -188,6 +191,9 @@ const nextConfig = {
       { source: '/draft/:page(help|accessibility|about|sign-in|sign-up|account|forgot-password|reset-password|check|doorstep|tools|guides|contact)', destination: '/:page', permanent: true },
       { source: `/draft/guides/:slug(${NEW_GUIDES})`, destination: '/guides/:slug', permanent: true },
       { source: '/draft/quote', destination: '/tools/quote-analyser', permanent: true },
+      { source: '/draft/rules', destination: '/rules', permanent: true },
+      { source: '/draft/open', destination: '/open', permanent: true },
+      { source: '/draft/brief', destination: '/brief', permanent: true },
       ...previousSiteRedirects,
       ...townTradeRedirects,
     ]

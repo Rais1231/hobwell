@@ -10,7 +10,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ district
   const ok = DISTRICT.test(district)
   const purpose = `${req.headers.get('sec-purpose') ?? ''} ${req.headers.get('purpose') ?? ''}`
   if (ok && !/prefetch|prerender/i.test(purpose) && !NOT_A_PERSON.test(req.headers.get('user-agent') ?? '')) await countDaily(`leaflet:${district.toLowerCase()}`)
-  const to = new URL('/quote-check', req.url)
+  const to = new URL('/tools/quote-analyser', req.url)
   to.search = new URLSearchParams({ utm_source: 'leaflet', utm_medium: 'door', utm_campaign: ok ? district.toLowerCase() : 'unknown' }).toString()
   return new Response(null, { status: 302, headers: { Location: to.pathname + to.search, 'Cache-Control': 'no-store' } })
 }

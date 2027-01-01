@@ -41,6 +41,7 @@
         </div>
         <div class="saved-actions">
           ${item.verdict ? `<span class="badge ${VERDICT[item.verdict] || 'is-ask'}">${esc(item.verdict)}</span>` : ''}
+          <a class="link" href="/check/${encodeURIComponent(item.number)}#watch">Watch<span class="sr-only"> ${esc(niceName(item.name))} for changes</span></a>
           <button type="button" class="plain link" data-remove="${esc(item.number)}">Remove<span class="sr-only"> ${esc(niceName(item.name))}</span></button>
         </div>
       </li>`).join('');

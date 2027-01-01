@@ -644,7 +644,7 @@ export function agreementConfirmEmail(
   recordUrl: string,
   link: (path: string) => string,
 ): RenderedEmail {
-  const price = `£${(a.pricePence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const price = `£${(a.pricePence / 100).toLocaleString('en-GB', { minimumFractionDigits: a.pricePence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
   const scope = a.scope.length > 160 ? `${a.scope.slice(0, 157).trimEnd()}…` : a.scope
   const you = a.role === 'customer' ? `the customer, ${a.customerName}` : `the business, ${a.businessName}`
   return layout({
@@ -666,7 +666,7 @@ export function agreementConfirmEmail(
   })
 }
 
-const stageGbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const stageGbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
 
 export function agreementStageLinkEmail(a: { role: 'customer' | 'business'; customerName: string; businessName: string }, url: string, link: (path: string) => string): RenderedEmail {
   const what = a.role === 'business' ? 'mark a stage as ready to be paid' : 'mark a stage as paid'
@@ -1458,10 +1458,10 @@ export function quoteInboxReplyEmail(a: QuoteAnalysis, inbox: string, link: (pat
   if (a.check) {
     const c = a.check
     blocks.push({ type: 'p', text: `${c.headline}. The typical UK range for “${c.job.name}” is £${c.low}–£${c.high}. ${c.detail}` })
-    blocks.push({ type: 'button', label: 'See the price check', href: link(`/quote-check?job=${encodeURIComponent(c.job.slug)}&price=${c.price}&${tag}`) })
+    blocks.push({ type: 'button', label: 'See the price check', href: link(`/tools/quote-analyser?job=${encodeURIComponent(c.job.slug)}&price=${c.price}&${tag}`) })
   } else if (a.price) {
     blocks.push({ type: 'p', text: `We found a total of £${a.price.toLocaleString('en-GB')}, but couldn’t match the job to one of our UK price ranges. Pick the job yourself to see how it compares.` })
-    blocks.push({ type: 'button', label: 'Check the price', href: link(`/quote-check?price=${a.price}&${tag}`) })
+    blocks.push({ type: 'button', label: 'Check the price', href: link(`/tools/quote-analyser?price=${a.price}&${tag}`) })
   }
   if (a.claims.length) blocks.push({ type: 'note', text: `The quote mentions ${a.claims.join(' and ')}. Look the business up on that official register before the work starts: being registered is a legal requirement for some work, like gas.` })
   blocks.push({ type: 'p', text: `Paying a deposit? Keep it to what’s needed for materials, and pay by credit card where you can: for £100 to £30,000, Section 75 means the card company shares responsibility. Getting other quotes? Forward each one to ${inbox}, or get up to three from checked professionals.` })

@@ -399,3 +399,161 @@ export function buildingRegsBody() {
           })();
         </script>`
 }
+
+// New design (31 Dec 2026, runs/2026-12-31-tool-pages.md): same jobs, questions and answers; visible radio choices
+// instead of hidden-radio pills; status badges in the site's three colours. buildingRegsBody above stays for rollback.
+const newChoice = (name: string, value: string, label: string) =>
+  `<label class="choice"><input type="radio" name="${name}" value="${value}"> <span>${label}</span></label>`
+
+export function buildingRegsNewBody() {
+  const tiles = JOBS.map(j => newChoice('regs-job', j.id, escapeHtml(j.label))).join('')
+  const yesNo = (name: string) => `<div class="choice-grid">${newChoice(name, 'yes', 'Yes')}${newChoice(name, 'no', 'No')}${newChoice(name, 'unsure', 'Not sure')}</div>`
+  return `
+    <section class="section section--short" aria-label="Your job">
+      <div class="container grid">
+        <form id="regs-form" class="span-8 stack gap-6" novalidate>
+          <fieldset class="stack gap-2">
+            <legend class="h3">1. What’s the job?</legend>
+            <div class="choice-grid">${tiles}</div>
+          </fieldset>
+          <fieldset id="regs-detail" class="stack gap-2" hidden>
+            <legend id="regs-detail-text" class="h3"></legend>
+            ${yesNo('regs-detail')}
+          </fieldset>
+          <fieldset id="regs-listed" class="stack gap-2" hidden>
+            <legend class="h3"><span id="regs-listed-step">3</span>. Is your home listed, or in a conservation area?</legend>
+            ${yesNo('regs-listed')}
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section id="regs-result" class="section section--short tint" aria-live="polite" aria-labelledby="regs-result-title" hidden>
+      <div class="container grid">
+        <div class="span-8 stack gap-3">
+          <h2 id="regs-result-title" class="h2"></h2>
+          <p class="badge-row"><span id="regs-badge" class="badge"></span> <span id="regs-planning-badge" class="badge is-ask" hidden>Planning permission needed</span></p>
+          <dl class="rows rows--long">
+            <div><dt>Building Regulations</dt><dd id="regs-regs"></dd></div>
+            <div><dt>Who should do it</dt><dd><span id="regs-legal" class="badge is-ask" hidden>Legal requirement</span> <span id="regs-who"></span></dd></div>
+            <div id="regs-planning-row"><dt>Planning</dt><dd id="regs-planning"></dd></div>
+          </dl>
+          <p id="regs-listed-note" class="notice is-ask" hidden><span></span></p>
+          <div class="stack gap-2 tier-block">
+            <h3 class="h3">Get it done by the right person</h3>
+            <p>Your job goes to up to 3 nearby professionals whose ID and insurance we’ve checked, plus registrations like Gas Safe where the work needs them. Free, and nothing is booked until you choose.</p>
+            <div><button id="regs-post" type="button" class="btn btn-main">Get quotes for this job</button></div>
+            <p><button id="regs-reset" type="button" class="plain link link-tap">Check another job</button></p>
+          </div>
+          <p>When it’s done, keep the certificate: buyers’ conveyancers ask for it when you sell. <a class="link" href="/guides/paperwork-to-keep-for-home-work">What paperwork to keep</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--short" aria-labelledby="regs-about">
+      <div class="container grid">
+        <div class="span-8 stack gap-2">
+          <h2 id="regs-about" class="h3">Where this applies</h2>
+          <p>Guidance for England, not legal advice. Wales is similar but differs for some electrical and energy work. Scotland needs a building warrant for most of this work, and Northern Ireland has its own rules.</p>
+          <p>If you’re unsure, ask your council’s building control team before work starts. Going ahead without approval can mean putting the work right later, and problems when you sell. The <a class="link" href="https://www.planningportal.co.uk/" target="_blank" rel="noopener noreferrer">Planning Portal<span class="sr-only"> (opens in a new tab)</span></a> has more on planning permission.</p>
+        </div>
+      </div>
+    </section>`
+}
+
+export const buildingRegsNewScript = () => `<script>
+          (() => {
+            const JOBS = ${safeJson(JOBS)};
+            const $ = id => document.getElementById(id);
+            const form = $('regs-form');
+            const badge = { yes: ['Building Regulations approval needed', 'is-ask'], no: ['Building Regulations: usually not needed', 'is-clear'], depends: ['Building Regulations: it depends', 'is-ask'] };
+            const LISTED = 'Listed buildings need listed building consent for most changes, inside and out, and conservation areas take away some permitted development rights. Check with your council before any work starts.';
+            const LISTED_UNSURE = 'You can check whether your home is listed on the National Heritage List for England, and your council’s website shows its conservation areas. Either can mean extra permission is needed.';
+            const value = name => (form.querySelector('input[name="' + name + '"]:checked') || {}).value;
+            const clear = name => form.querySelectorAll('input[name="' + name + '"]').forEach(i => { i.checked = false; });
+            const reveal = el => { if (el.hidden) { el.hidden = false; el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } };
+            let current = null;
+
+            function outcome(job) {
+              if (job.outcome) return job.outcome;
+              const answer = value('regs-detail');
+              if (!answer) return null;
+              const resolved = answer === 'unsure' ? (job.question.unsure || 'yes') : answer;
+              return job.question[resolved];
+            }
+
+            function render() {
+              const job = JOBS.find(j => j.id === value('regs-job'));
+              if (!job) return;
+              if (job !== current) {
+                current = job;
+                clear('regs-detail');
+                $('regs-detail').hidden = !job.question;
+                if (job.question) $('regs-detail-text').textContent = '2. ' + job.question.text;
+                $('regs-listed-step').textContent = job.question ? '3' : '2';
+                $('regs-listed').hidden = true;
+                $('regs-result').hidden = true;
+                if (job.question) { reveal($('regs-detail')); return; }
+              }
+              const o = outcome(job);
+              if (!o) { $('regs-result').hidden = true; return; }
+              reveal($('regs-listed'));
+              const listed = value('regs-listed');
+              $('regs-result-title').textContent = job.label;
+              const [text, tone] = badge[o.regs];
+              $('regs-badge').textContent = text;
+              $('regs-badge').className = 'badge ' + tone;
+              $('regs-regs').textContent = o.regsText;
+              $('regs-who').textContent = o.who;
+              $('regs-legal').hidden = !o.legal;
+              $('regs-planning-badge').hidden = !o.planningNeeded;
+              $('regs-planning-row').hidden = !o.planning;
+              $('regs-planning').textContent = o.planning || '';
+              const note = listed === 'yes' ? LISTED : listed === 'unsure' ? LISTED_UNSURE : '';
+              $('regs-listed-note').hidden = !note;
+              $('regs-listed-note').querySelector('span').textContent = note;
+              if (listed === 'unsure') $('regs-listed-note').querySelector('span').insertAdjacentHTML('beforeend', ' <a href="/tools/listed-building-check" class="link">Check your postcode now</a>.');
+              $('regs-post').dataset.job = job.id;
+              const wasHidden = $('regs-result').hidden;
+              $('regs-result').hidden = false;
+              if (wasHidden && window.va) window.va('event', { name: 'regs_checked', job: job.id, regs: o.regs });
+              if (wasHidden) reveal($('regs-result'));
+            }
+
+            form.addEventListener('change', render);
+            // /tools/building-regs#boiler opens on that job, so guides and trade pages can link straight to the answer.
+            const openFromHash = () => {
+              // site-nav.js takes the #fragment off links to other pages and keeps it in sessionStorage until load
+              // (so the page can glide to it), so a link from a guide arrives here without the hash.
+              let id = location.hash.slice(1);
+              if (!id) { try { id = sessionStorage.getItem('hobwell:scroll-to') || ''; } catch {} }
+              const linked = JOBS.find(j => j.id === id);
+              if (!linked) return;
+              if (location.hash !== '#' + linked.id) history.replaceState(null, '', location.pathname + location.search + '#' + linked.id);
+              form.querySelector('input[name="regs-job"][value="' + linked.id + '"]').checked = true;
+              render();
+              const next = linked.question ? $('regs-detail') : $('regs-listed');
+              next.querySelector('input').focus({ preventScroll: true });
+            };
+            openFromHash();
+            window.addEventListener('hashchange', openFromHash);
+            $('regs-reset').addEventListener('click', () => {
+              form.reset();
+              current = null;
+              ['regs-detail', 'regs-listed', 'regs-result'].forEach(id => { $(id).hidden = true; });
+              form.querySelector('input[name="regs-job"]').focus();
+            });
+            // Hands the job to the brief page the same way the homepage does; nothing is posted until they send it.
+            $('regs-post').addEventListener('click', () => {
+              const job = JOBS.find(j => j.id === $('regs-post').dataset.job);
+              if (!job) return;
+              try {
+                sessionStorage.setItem('hobwell-homepage-job-v1', JSON.stringify({ job: job.example, postcode: '', trade: job.trade, range: null, area: '', createdAt: Date.now() }));
+                sessionStorage.removeItem('hobwell-brief-draft-v1');
+                // The brief page's current draft key: without clearing it, an earlier draft in this tab would win.
+                sessionStorage.removeItem('hobwell-review-brief-v1');
+              } catch {}
+              location.href = '/brief';
+            });
+          })();
+</script>`

@@ -40,10 +40,16 @@ function fillText(html: string, id: string, text: string) {
 }
 
 /** Name first, since people search by business name; the number tells apart companies with similar names. */
+// Titles over 65 characters get cut off in search results (W-048), so a long one drops the year first, then the
+// town. Titles that already fit are unchanged (Rais, 1 Jan 2027: runs/2027-01-01-check-pages.md).
+const TITLE_MAX = 65
 const pageTitle = (r: Pick<PublicReport, 'name' | 'number' | 'sheet'>) => {
+  const name = niceName(r.name)
   const town = r.sheet.office?.split(',')[0]?.trim()
   const year = r.sheet.incorporated?.slice(0, 4)
-  return `${niceName(r.name)}${town ? `, ${town}` : ''}: company check${year ? ` (est. ${year})` : ''} | Hobwell`
+  const build = (withTown: boolean, withYear: boolean) =>
+    `${name}${withTown && town ? `, ${town}` : ''}: company check${withYear && year ? ` (est. ${year})` : ''} | Hobwell`
+  return [build(true, true), build(true, false), build(false, false)].find(t => t.length <= TITLE_MAX) ?? build(false, false)
 }
 
 /** Status, incorporation year, area and Hobwell verification, in the order a searcher scans for them. */

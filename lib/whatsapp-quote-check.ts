@@ -200,10 +200,10 @@ export function formatReply(a: QuoteAnalysis, evidence: { pdf?: PdfFacts | null;
   if (a.check) {
     const c = a.check
     out.push(`*${c.headline}.* The typical UK range for “${c.job.name}” is £${c.low.toLocaleString('en-GB')}–£${c.high.toLocaleString('en-GB')}. ${c.detail}`)
-    out.push(`${SITE}/quote-check?job=${encodeURIComponent(c.job.slug)}&price=${c.price}&${TAG}`)
+    out.push(`${SITE}/tools/quote-analyser?job=${encodeURIComponent(c.job.slug)}&price=${c.price}&${TAG}`)
   } else if (a.price) {
     out.push(`I found a total of £${a.price.toLocaleString('en-GB')}, but couldn’t match the job to one of our UK price ranges. Pick the job here to see how it compares:`)
-    out.push(`${SITE}/quote-check?${TAG}#price=${a.price}`)
+    out.push(`${SITE}/tools/quote-analyser?${TAG}#price=${a.price}`)
   }
   if (a.claims.length) out.push(`The quote mentions ${a.claims.join(' and ')}. Look them up on that official register before work starts: for some work, like gas, it’s a legal requirement.`)
   out.push('Paying a deposit? Keep it to what’s needed for materials, and pay by credit card where you can: for £100 to £30,000, Section 75 means the card company shares responsibility.')

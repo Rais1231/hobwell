@@ -65,12 +65,38 @@ open the old company page and old results list. So these two come before merging
 2. "Check a builder" search results (?q= names and phones), plus the website, VAT and gas lookups.
 
 ### C. After launch: pages still on the old design, one chat each, in this order
-1. "For trades" (/business) with the paid support forms (Stripe) and the ?claim= page. Money.
-2. Town and trade-in-town pages: the "only index once enough businesses" rule first.
+1. DONE 31 Dec: "For trades" (/business) live on the new design with the paid forms (PR #269, merge 3748d5c). /prices now lands on the fee section (id="fees", branch v0/trades-fees-anchor).
+2. DONE 31 Dec (branch v0/town-pages, on top of v0/trades-fees-anchor): town pages, the 5 trade hubs and every
+   trade-in-place page on the new design, index rule unchanged, guides rewritten from sources
+   (runs/2026-12-31-town-pages.md). Note: the trade hubs (/plumbers etc.) are done too, so drop them from item 4.
+   Before-going-live check DONE (all chapters, 7 sizes, links, speed): PR #270 is ready for Rais to merge.
 3. Privacy, once A-legal below is answered.
-4. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
-   the 6 tool pages.
+4. DONE 1 Jan 2027, as stacked PRs (each includes the ones before it; merging #281 alone brings them all):
+   #273 design fixes (includes #270-#272), #274 /brief, #275 the 6 tool pages + agreement record page,
+   #277 quote compare back inside the quote checker, #278 /rules, #279 /open (repository made public first),
+   #280 research hub + 4 studies, #281 /check/companies + /jobs-waiting. Records in runs/ for each.
+   After #281 merges, close #270-#280. New work branches from main.
+C2 full check DONE 1 Jan 2027: 9 batches, PRs #282 to #293 (each includes the ones before it), records in
+   docs/design-rulebook/runs/2027-01-01-*.md. Every page: fails fixed, then the sources' positive recommendations
+   scored and the strong ones built.
+5. DONE 1 Jan 2027 (PR #294, runs/2027-01-01-cost-pages.md). Was: the job price pages were still old design: /cost and all 56 /cost/<job> pages
+   (noindex, linked from town pages). Rebuild them like the others (own chat). Only /privacy is meant to stay old.
 5. Terms, after a solicitor.
+
+### C2. Then: every rule on every new-design page (Rais agreed 31 Dec)
+Rais asked for "everything the sources recommend". Agreed approach: rebuild the old-design pages first (list C), then
+run ALL 29 chapters (stages.md "Before going live", both lenses) on each new-design page, a few pages per chat:
+fix every Fail, record Open/Your call, then bring him each page's top upgrades ranked (impact, effort) so he picks
+which to build. Never build an upgrade that removes or changes a feature without asking. One runs/ file per batch.
+Batches, in traffic order:
+1. Homepage (/).
+2. Check a builder: /check, search results, /check/<number>, error pages.
+3. Quote checker, tools hub, /doorstep.
+4. For trades (/business).
+5. About, contact, help, accessibility.
+6. The 4 guides and /guides.
+7. Sign in/up, forgot/reset password, account (mock logged-in data with agent-browser network route).
+8. Each page rebuilt under C, once it is live.
 
 ### D. Answers needed from Rais (no building)
 - Privacy: lawful basis for each use, ICO registration number, how long records are kept.

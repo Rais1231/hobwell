@@ -39,7 +39,8 @@ export function checkSearchPage(q = '') {
   const query = q.trim().slice(0, 80)
   // A phone number gets its answer under the box, not a list of companies.
   const isPhone = /^(?:\+44|0044|0)[\d\s()-]{9,16}$/.test(query) && query.replace(/\D/g, '').length >= 10
-  const listing = Boolean(query) && !isPhone
+  // A name search needs at least 2 characters, the same limit the script below enforces.
+  const listing = query.trim().length >= 2 && !isPhone
   const body = `
     <section class="section section--short dark" aria-labelledby="page-title">
       <div class="container grid">
@@ -69,7 +70,7 @@ export function checkSearchPage(q = '') {
 
     <section id="results" class="section section--short" aria-labelledby="results-title" ${listing ? '' : 'hidden'}>
       <div class="container grid">
-        <div class="span-8 stack gap-2">
+        <div class="span-8 stack gap-3">
           <h2 id="results-title" class="h2">Companies matching “<span data-results-query>${e(query)}</span>”</h2>
           <p role="status" data-results-count>${listing ? 'Searching Companies House…' : ''}</p>
           <ul class="result-list" data-results-list></ul>
@@ -99,9 +100,9 @@ export function checkSearchPage(q = '') {
       <div class="container grid">
         <form class="span-8 stack gap-2" novalidate data-site-form>
           <h2 id="site-title" class="h3"><label for="site-input">Or paste their website</label></h2>
-          <p id="site-hint" class="hint">UK companies must show their company number on their website. We’ll find it and open the check.</p>
+          <p id="site-hint" class="hint">For example oakandform.co.uk. UK companies must show their company number on their website. We’ll find it and open the check.</p>
           <div class="search">
-            <input id="site-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="oakandform.co.uk" aria-describedby="site-hint">
+            <input id="site-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="site-hint">
             <button class="btn btn-secondary" type="submit">Find the company</button>
           </div>
           <div role="status" data-site-status></div>
@@ -217,7 +218,7 @@ export function checkSearchPage(q = '') {
       const n = companyNumber(q);
       if (n) { location.href = '/check/' + n; return; }
       if (looksLikePhone(q)) return checkPhone(q);
-      if (q.length < 2) { status.textContent = 'Type at least two letters of the company name, or its number.'; input.focus(); return; }
+      if (q.length < 2) { results.hidden = true; status.textContent = 'Type at least 2 letters of the company name, or its number.'; input.focus(); return; }
       track('Check started', { via: 'search' });
       search(q);
     }

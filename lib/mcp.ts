@@ -176,14 +176,14 @@ async function checkQuotePrice(args: Json): Promise<ToolResult> {
     const ranked = [...jobs].sort((a, b) => score(b.name) - score(a.name))
     const close = ranked.filter(j => score(j.name) > 0).slice(0, 10).map(j => j.name)
     const list = close.length ? `Closest jobs: ${close.join('; ')}` : `Some common jobs: ${jobs.slice(0, 10).map(j => j.name).join('; ')}`
-    return err(`Not a job Hobwell has a UK price range for. ${list}. Full list at ${ISSUER}/quote-check`)
+    return err(`Not a job Hobwell has a UK price range for. ${list}. Full list at ${ISSUER}/tools/quote-analyser`)
   }
   const params = new URLSearchParams({ job: best.slug, price: String(Number(args.price)) })
   if (args.london === true) params.set('london', '1')
   if (args.urgent === true) params.set('urgent', '1')
   const c = await checkFromParams(params)
   if (!c) return err('Give the quoted price in pounds, between £1 and £100,000.')
-  const link = `${ISSUER}/quote-check?${params}`
+  const link = `${ISSUER}/tools/quote-analyser?${params}`
   const costGuide = `${ISSUER}/cost/${c.job.slug}`
   const data = { job: c.job.name, price: c.price, typicalRange: { low: c.low, high: c.high, currency: 'GBP' }, verdict: c.verdict, detail: c.detail, gap: c.gap, questionsToAsk: c.questions, adjustments: { london: c.london, urgent: c.urgent }, source: c.job.source, result: link, costGuide }
   return ok(`${c.headline}. Typical UK range £${c.low}–£${c.high}. ${c.detail} Shareable result: ${link} What's included, paperwork to expect and what pushes the price up: ${costGuide}`, data)
