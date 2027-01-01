@@ -107,3 +107,35 @@ Legislation (legislation.gov.uk) and the official guidance UK solicitors work fr
 | UCTA | Unfair Contract Terms Act 1977 (business-to-business terms: reasonableness) | Ref |
 | ADR | Alternative Dispute Resolution for Consumer Disputes Regulations 2015 | Ref |
 | BCOMP | Chartered Trading Standards Institute, Business Companion guides (the unfair contract terms guide read in full; distance selling and services cited) | Ref |
+
+## Added 1 Jan 2027 for chapters 33 (privacy) and 34 (header, footer, logo)
+
+"Read" = fetched and read in full on 1 Jan 2027; "Ref" = cited from its published content.
+
+| Code | Source | |
+| --- | --- | --- |
+| UKGDPR | UK General Data Protection Regulation and Data Protection Act 2018, as amended by the Data (Use and Access) Act 2025 | Ref |
+| PECR | Privacy and Electronic Communications Regulations 2003, as amended (cookies, electronic marketing) | Ref |
+| DUAA | ICO, "The Data (Use and Access) Act 2025: what does it mean for organisations?" (updated 19 June 2026: all provisions in force) | Read |
+| ICOINFO | ICO, "What privacy information should we provide?" (the right to be informed) | Read |
+| ICOBASIS | ICO, "A guide to lawful basis" (updated 2 April 2026 for DUAA) | Read |
+| ICOSAT | ICO, guidance on storage and access technologies: "What are the exceptions?" (cookies, statistics and appearance exceptions) | Read |
+| ICOCOMPLAIN | ICO, data protection complaints guidance (DUAA duty: acknowledge within 30 days) | Ref |
+| ICOAI | ICO, guidance on AI and data protection | Ref |
+| HMRC | HMRC record-keeping rules for companies (keep records 6 years from the end of the accounting period) | Ref |
+| NNFOOT | Nielsen Norman Group, "Footers 101: Design Patterns and When to Use Each" | Read |
+| NNLOGO | Nielsen Norman Group, "Website Logo Placement for Maximum Brand Recall" (study: 89% more recall top left) | Read |
+| GOVHEAD | GOV.UK Design System, header component and "Help users navigate a service" guidance | Read |
+| FAVICON | Evil Martians (Andrey Sitnik), "How to Favicon in 2026" | Read |
+| WHEELER | Alina Wheeler, Designing Brand Identity (logo principles, brand guidelines) | Ref |
+
+### Codes defined in earlier chapters' introductions, listed here too
+
+| Code | Source | |
+| --- | --- | --- |
+| NCSC | UK National Cyber Security Centre guidance (see chapter 27) | Ref |
+| CHEAT | OWASP Cheat Sheet Series (see chapter 27) | Ref |
+| NOTIFY | GOV.UK Notify guidance on service emails and texts (see chapter 19) | Ref |
+| OG | The Open Graph protocol (see chapter 14) | Ref |
+| SCHEMA | schema.org structured data (see chapter 14) | Ref |
+

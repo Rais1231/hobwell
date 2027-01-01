@@ -567,3 +567,8 @@ main p.lead.lead--long { text-wrap: pretty; }
 /* Town photos (lib/pages/local-pages.ts townPhoto): real, credited, 3:2. */
 .town-photo { margin: 0; }
 .town-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+/* Header and footer (rulebook chapter 34): "you are here", and the footer's cookie settings button. */
+.nav a[aria-current="page"] { color: var(--text-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.foot a[aria-current="page"] { color: var(--text-strong); font-weight: var(--weight-strong); }
+.foot-button { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--text-muted); min-height: 44px; cursor: pointer; text-align: left; }
+.foot-button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
