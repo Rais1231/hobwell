@@ -45,7 +45,9 @@ function supportHtml() {
           <h2 id="book-title" class="h2">Book business support</h2>
           <div class="notice stack gap-1" role="status" data-book-return hidden></div>
           <div data-book-again hidden><button type="button" class="btn btn-secondary" data-book-show>Book something else</button></div>
-          <div class="stack gap-2" data-book-fields>
+          <!-- The form opens when a package is chosen (Q-050, F-008; runs/2027-01-01-trades-review.md). -->
+          <p data-book-intro>Choose <strong>Book this</strong> on a package above, or <button type="button" class="plain link link-tap" data-book-show>book something else</button>.</p>
+          <div class="stack gap-2" data-book-fields hidden>
           <div class="field"><label for="book-package">Package</label><select id="book-package" name="package">${options}</select></div>
           <div class="field"><label for="book-name">Your name</label><p class="error" id="book-name-error"></p><input id="book-name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="book-name-error"></div>
           <div class="field"><label for="book-email">Email</label><p class="error" id="book-email-error"></p><input id="book-email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="200" aria-describedby="book-email-error"></div>
@@ -108,19 +110,23 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
     }
 
     const form = $('#book-form'), pkg = $('#book-package'), status = form.querySelector('[data-form-status]'), submit = $('#book-submit');
-    const back = $('[data-book-return]'), fields = $('[data-book-fields]'), again = $('[data-book-again]');
+    const back = $('[data-book-return]'), fields = $('[data-book-fields]'), again = $('[data-book-again]'), intro = $('[data-book-intro]');
+    const openForm = () => { fields.hidden = false; intro.hidden = true; again.hidden = true; };
     const ref = (p.get('paid') || '').toUpperCase();
     // After paying: a clear confirmation, and the form put away so it doesn't invite paying twice (GJ-045, CJ-017).
     if (/^HS-[0-9A-F]{12}$/.test(ref)) {
       back.classList.add('is-clear');
       const title = document.createElement('p'); title.className = 'h4'; title.textContent = 'Booked and paid';
-      const text = document.createElement('p'); text.textContent = 'Your booking reference is ' + ref + '. You’ll get a confirmation email shortly, and we’ll be in touch on WhatsApp within one working day.';
-      back.replaceChildren(title, text); back.hidden = false; fields.hidden = true; again.hidden = false;
+      const text = document.createElement('p'); text.textContent = 'Your booking reference is ' + ref + '. You’ll get a confirmation email shortly. Reply to it with your WhatsApp number and a few times that suit you, and we’ll confirm within one working day.';
+      back.replaceChildren(title, text); back.hidden = false; fields.hidden = true; intro.hidden = true; again.hidden = false;
       track('Support package paid');
     } else if (p.has('cancelled')) {
       back.classList.add('is-ask'); back.textContent = 'Payment cancelled, and nothing was charged. You can try again below whenever you’re ready.'; back.hidden = false;
+      openForm();
+    } else if (location.hash === '#forms' || location.hash === '#book-form') {
+      openForm();
     }
-    $('[data-book-show]').addEventListener('click', () => { fields.hidden = false; again.hidden = true; $('#book-name').focus(); });
+    document.querySelectorAll('[data-book-show]').forEach(b => b.addEventListener('click', () => { openForm(); $('#book-name').focus(); }));
     const byEmail = () => pkg.value === 'admin';
     const update = () => {
       const price = pkg.selectedOptions[0].dataset.price;
@@ -131,7 +137,7 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
     pkg.addEventListener('change', update);
     form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('has-error') && e.target.checkValidity()) { f.classList.remove('has-error'); e.target.removeAttribute('aria-invalid'); } });
     document.querySelectorAll('[data-package]').forEach(b => b.addEventListener('click', () => {
-      pkg.value = b.dataset.package; update();
+      pkg.value = b.dataset.package; update(); openForm();
       form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       $('#book-name').focus({ preventScroll: true });
     }));
@@ -186,7 +192,8 @@ export async function tradesPage() {
     .join('')
   const offer =
     founding && founding.placesLeft > 0
-      ? `<p class="offer"><strong>First ${FOUNDING_PLACES} businesses: no fee on your first ${FOUNDING_FREE_JOBS} jobs.</strong> ${founding.placesLeft} of ${FOUNDING_PLACES} places left.</p>`
+      ? // The count shows once a place is taken: "20 of 20 left" only says nobody has joined (R-024, R-029, Q-001).
+        `<p class="offer"><strong>First ${FOUNDING_PLACES} businesses: no fee on your first ${FOUNDING_FREE_JOBS} jobs.</strong>${founding.placesLeft < FOUNDING_PLACES ? ` ${founding.placesLeft} of ${FOUNDING_PLACES} places left.` : ''}</p>`
       : ''
 
   const body = `
@@ -195,7 +202,7 @@ export async function tradesPage() {
         <div class="span-8 stack gap-3">
           <p class="arrival" role="status" data-arrival hidden></p>
           <h1 id="page-title" class="h1 h1--result">Get local jobs. Pay only when you’re chosen.</h1>
-          <p class="lead">No membership, and no paying for leads that go nowhere. Homeowners who check you first see you’re checked.</p>
+          <p class="lead">No membership, and no paying for leads that go nowhere. Homeowners who check you on Hobwell see your ID and insurance are checked.</p>
           ${offer}
           <div class="result-actions"><a class="btn btn-main" href="/sign-up?as=trade" data-join>Join Hobwell</a></div>
           <p class="small">Already joined? <a class="link" href="/sign-in?next=%2Ftrade">Sign in to your trade account</a> · <a class="link" href="/jobs-waiting">${waiting ? `${waiting} ${waiting === 1 ? 'job' : 'jobs'} waiting for a checked business` : 'Jobs waiting for a checked business'}</a></p>
@@ -229,7 +236,7 @@ export async function tradesPage() {
             <li>Joining, or a monthly membership</li>
             <li>Seeing jobs, or sending quotes</li>
             <li>Jobs a homeowner doesn’t choose you for</li>
-            <li>Repeat work from customers you’ve already won</li>
+            <li>Repeat work you book directly with customers you’ve already won</li>
           </ul>
         </aside>
       </div>
@@ -252,7 +259,7 @@ export async function tradesPage() {
     <section class="section" aria-labelledby="join-title">
       <div class="container stack gap-3">
         <h2 id="join-title" class="h2">Joining takes 3 steps</h2>
-        <ol class="checks">
+        <ol class="checks checks--three">
           <li class="step stack gap-1"><span class="num" aria-hidden="true">1</span><h3 class="h3">Tell us your work</h3><p>Your trades, the areas you cover and a phone number.</p></li>
           <li class="step stack gap-1"><span class="num" aria-hidden="true">2</span><h3 class="h3">Show ID and insurance</h3><p>A person at Hobwell checks both before any job reaches you.</p></li>
           <li class="step stack gap-1"><span class="num" aria-hidden="true">3</span><h3 class="h3">Add a card</h3><p>Nothing is charged until a homeowner chooses you.</p></li>
@@ -261,7 +268,7 @@ export async function tradesPage() {
         <div class="grid top">
           <div class="span-8 stack gap-1">
             <h3 class="h3">Once you’re checked</h3>
-            <p>You get a “Checked by Hobwell” badge for your website, quotes and email signature. You also get one link to send any customer, instead of emailing certificates each time. The facts on it can’t be edited by anyone: years trading comes from Companies House, and the checks are Hobwell’s own.</p>
+            <p>You get a “Checked by Hobwell” badge for your website, quotes and email signature. You also get one link to send any customer, instead of emailing certificates each time. You can’t edit the facts on it: years trading comes from Companies House, and the checks are Hobwell’s own.</p>
             <form class="stack gap-2 tier-block" action="/check" method="get" role="search" aria-label="See your company check">
               <label for="own-check" class="h4">See what homeowners see about your company</label>
               <p id="own-check-hint" class="hint">Your company name or number, for example 01840419. Sole trader? Search your business phone number.</p>
@@ -272,12 +279,13 @@ export async function tradesPage() {
       </div>
     </section>
 
-    ${supportHtml()}
-
+    <!-- Questions before the paid business support: a trade deciding whether to join reads these first (P-090,
+         R-009; runs/2027-01-01-trades-review.md). -->
     <section class="section section--short tint" aria-labelledby="faq-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <h2 id="faq-title" class="h2">Questions trades ask</h2>
+          <details class="qa-item"><summary>How many jobs will I get?</summary><p>It depends on your trades and the areas you cover. Each job goes to up to 3 checked trades, least busy first, so nobody can buy their way ahead. <a class="link" href="/jobs-waiting">See the jobs waiting for a checked business right now</a>.</p></details>
           <details class="qa-item"><summary>How is this different from paying for leads?</summary><p>Many sites charge a membership, or a fee for each lead or shortlist, whether you win the job or not. Hobwell charges only when the homeowner chooses your quote.</p></details>
           <details class="qa-item"><summary>Is there a monthly cost?</summary><p>No. There’s no membership. You only pay the fee in the table above, per job you win.</p></details>
           <details class="qa-item"><summary>Do I need to be a limited company?</summary><p>No. Sole traders can join with ID and insurance. If you are a company, homeowners can also check your official record.</p></details>
@@ -287,7 +295,9 @@ export async function tradesPage() {
           <details class="qa-item"><summary>Who owns the customer?</summary><p>You do. Once a homeowner has chosen you, rebook them directly whenever you like, with no fee.</p></details>
         </div>
       </div>
-    </section>`
+    </section>
+
+    ${supportHtml()}`
 
   return shellPage({
     title: 'Get local jobs, pay only when chosen | Hobwell for trades',

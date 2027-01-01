@@ -812,3 +812,6 @@ body:not(:has(.dash)) main section:not(.dark) :is(.card, .offer):not(form):not(.
 .home .small .link, .home .preview-tag { font-weight: 400; }
 .preview-card .h3 { font-size: var(--step-body); }
 .home .checks .step p { max-width: none; }
+
+/* "Joining takes 3 steps": one row of three on computers, not 2 + 1 (V-052; runs/2027-01-01-trades-review.md). */
+@media (min-width: 1024px) { .checks.checks--three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); } }
