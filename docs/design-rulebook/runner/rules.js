@@ -68,7 +68,8 @@
   const sb = box ? getComputedStyle(box) : null, bb = box ? getComputedStyle(box.querySelector('button')) : null;
   const expect = box ? Math.max(0, parseFloat(sb.borderTopLeftRadius) - parseFloat(sb.paddingTop) - parseFloat(sb.borderTopWidth)) : 0;
   if (!box) put('L-080', true, 'No search box on this page'); else put('L-080', Math.abs(parseFloat(bb.borderTopLeftRadius) - expect) <= 2, 'Search box radius ' + sb.borderTopLeftRadius + ' with ' + sb.paddingTop + ' padding; inner button ' + bb.borderTopLeftRadius + ' (expected about ' + expect + 'px)');
-  const gaps = [...document.querySelectorAll('main section h2')].filter(h => h.getBoundingClientRect().height > 0 && h.innerText.trim()).map(h => { const n = h.nextElementSibling || h.parentElement.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top - h.getBoundingClientRect().bottom) : null; }).filter(g => g !== null);
+  const gaps = [...document.querySelectorAll('main section h2')].filter(h => h.getBoundingClientRect().height > 0 && h.innerText.trim()).map(h => { // The next visible element: hidden messages (arrival notes, empty results) aren't what the reader sees next.
+    let n = h.nextElementSibling; while (n && n.getBoundingClientRect().height === 0) n = n.nextElementSibling; n = n || h.parentElement.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top - h.getBoundingClientRect().bottom) : null; }).filter(g => g !== null);
   put('L-075', new Set(gaps).size <= 2, 'Gap from section heading to what follows: ' + gaps.join(', ') + 'px');
   const lh = parseFloat(getComputedStyle(document.body).lineHeight); put('L-018', lh % 4 === 0, 'Body line height ' + lh + 'px');
   const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
