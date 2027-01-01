@@ -15,7 +15,7 @@ button, input, textarea { font-family: inherit; }
 .h1 { font-size: var(--step-h1); line-height: 1.06; font-weight: var(--weight-strong); letter-spacing: -0.025em; text-wrap: balance; }
 .h2 { font-size: var(--step-h2); line-height: 1.15; font-weight: var(--weight-strong); letter-spacing: -0.015em; text-wrap: balance; color: var(--text-strong); }
 .h3 { font-size: var(--step-h3); line-height: 1.25; font-weight: var(--weight-strong); letter-spacing: -0.01em; color: var(--text-strong); }
-.lead { font-size: var(--step-lead); line-height: 1.45; color: var(--text-muted); }
+.lead { font-size: var(--step-body); color: var(--text); } /* Intro lines at body size and colour: fewer sizes per view (V-002), no low contrast to de-emphasise (C-033). Rais, 1 Jan 2027. */
 .small { font-size: var(--step-small); line-height: 1.5; color: var(--text-muted); }
 .label { font-size: var(--step-small); font-weight: var(--weight-strong); }
 .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
@@ -115,7 +115,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 
 .dark { background: var(--surface-dark); color: var(--text-on-dark); }
 .dark .h2, .dark .h3 { color: var(--text-on-dark); }
-.dark .lead, .dark .small { color: var(--text-on-dark-muted); }
+.dark .lead { color: var(--text-on-dark); }
+.dark .small { color: var(--text-on-dark-muted); }
 .tint { background: var(--surface-subtle); }
 .card { background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 16px; padding: var(--s-3); }
 /* On the subtle band a white card separates by tone alone (Material: surface tones instead of borders). */
@@ -745,7 +746,6 @@ main .stack > .h3:not(:first-child), main .stack > .h4:not(:first-child) { margi
    with GOV.UK on 1 Jan 2027 as "cleaner". Meets WCAG AA; users can still increase spacing (1.4.12). Phones keep 1.5. */
 @media (min-width: 1024px) {
   body { line-height: 1.32; }
-  .lead { line-height: 1.25; }
 }
 
 /* Desktop review, homepage (runs/2027-01-01-desktop-review-home.md). */
@@ -770,4 +770,25 @@ main .stack > .h3:not(:first-child), main .stack > .h4:not(:first-child) { margi
 @media (min-width: 1024px) {
   .grid:has(> dl.qa) > .span-4:not(.start-9) { grid-column: 1 / -1; }
   .grid:has(> dl.qa) > dl.qa.span-8 { grid-column: 1 / -1; }
+}
+
+/* Reading flow (desktop review, runs/2027-01-01-reading-flow.md; Rais: "build all 5", tested live first).
+   1 The header's "Check a builder" button hides when the page opens with its own check (HF-006: never compete with
+     the page's own main action). */
+body:has(main section:first-of-type [role="search"]) .header-actions .btn { display: none; }
+/* 3 One reading column: outside the top bands, reading content sits in the two-thirds column and side panels follow
+   underneath (L-008, L-063, DK-027, DK-032). Full-width rows (span-12), collections of short items (link lists,
+   the 4 checks, cards, facts) and the town photo panel keep their layout (DK-061, DK-062, DK-064). */
+@media (min-width: 1024px) {
+  main section:not(.section--hero):not(.dark) .grid > [class*='span-']:not(.span-12):not(.start-9) { grid-column: 1 / span 8; }
+  main .grid > .checks ~ .route-share, main .grid > .checks ~ .route-after { grid-column: 1 / span 8; }
+  main #compare .grid > form { grid-column: 1 / -1; }
+}
+/* Questions and answers read down one column at every width (reading content, not a collection). */
+main .faq-open, main .help-groups, main .split-2, main .qa { grid-template-columns: minmax(0, 1fr); }
+main .help-groups .faq-open { display: grid; }
+/* 4 Fewer boxes: information is grouped by space, not boxed; forms, results and the example result keep their box
+   (DK-059, L-084, L-032). The trade dashboard keeps its cards. */
+body:not(:has(.dash)) main section:not(.dark) :is(.card, .offer):not(form):not(.answer-card):not(.preview-card):not(:has(form)) {
+  background: none; padding: 0; border: 0; box-shadow: none; border-radius: 0;
 }

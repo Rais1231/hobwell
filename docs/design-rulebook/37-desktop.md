@@ -45,7 +45,7 @@ Earlier general layout rules still apply (chapter 3: L-003, L-004, L-009, L-036,
 - DK-026 | Use a 12-column grid on desktop (Carbon 16); columns stack below tablet width | CARBON, USWDS | S
 - DK-027 | Put main content in the two-thirds column on desktop | GOV | S
 - DK-028 | Use the one-third column for secondary content that helps with the main task | GOV | S
-- DK-029 | Main content stays in two-thirds even with nothing beside it (GOV); but a tall section with an empty third should use it for related content or lay related items side by side | GOV, NNDISP | S
+- DK-029 | Main content stays in the two-thirds column even with nothing beside it; never fill the empty third by laying reading content (paragraphs, answers, steps) side by side. Only short collections (links, cards, facts) may run in columns (corrected 1 Jan 2027: the old wording caused competing columns; L-008, L-055, DK-061, DK-062) | GOV, NN, RUI | S
 - DK-030 | The third column holds related help, a summary, next steps or a preview, never ads or unrelated links | GOV, NN | S
 - DK-031 | On phones the third column moves below the main content, in a sensible reading order | GOV, WCAG | S
 - DK-032 | The reading and tab order follows the main content first, then the side column | WCAG | S
