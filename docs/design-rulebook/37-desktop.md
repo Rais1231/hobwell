@@ -126,7 +126,7 @@ Earlier general layout rules still apply (chapter 3: L-003, L-004, L-009, L-036,
 ## Part 9. Checking and keeping it right
 
 - DK-091 | Measure each page at 1366, 1440 and 1920 wide: how much of the width the content uses and how many screens tall it is | NNDISP | S
-- DK-092 | Flag any section that uses under about 60% of the container with nothing beside it | GOV, NNDISP | S
+- DK-092 | Flag any section with more than about 300px of empty space on one side and nothing beside it | GOV, NNDISP | S
 - DK-093 | Flag pages over 6 desktop screens tall and look for dispersion | NNDISP | S
 - DK-094 | Flag lines over 75 characters at 1920 | BRING, BUT | S
 - DK-095 | Flag headings over about 48px on desktop | GOV | S
