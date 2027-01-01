@@ -42,6 +42,7 @@ export function rulesPage() {
         <div class="span-8 stack gap-4">
           <div class="stack gap-2">
             <h1 id="page-title" class="h1 h1--result">How Hobwell works</h1>
+            <p class="small">Updated 1 January 2027</p>
             <p class="lead">The rules the site follows: how businesses are checked, who gets your job, what it costs, and what happens if something goes wrong.</p>
             <nav aria-label="On this page" class="stack gap-1">
               <p class="label" aria-hidden="true">On this page</p>

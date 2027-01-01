@@ -39,6 +39,7 @@ export function openPage() {
         <div class="span-8 stack gap-4">
           <div class="stack gap-2">
             <h1 id="page-title" class="h1 h1--result">Hobwell in the open</h1>
+            <p class="small">Updated 1 January 2027</p>
             <p class="lead">How we make money, the rules we follow, and how you can check each one yourself.</p>
             <nav aria-label="On this page" class="stack gap-1">
               <p class="label" aria-hidden="true">On this page</p>

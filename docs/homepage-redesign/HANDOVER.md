@@ -76,6 +76,9 @@ open the old company page and old results list. So these two come before merging
    #277 quote compare back inside the quote checker, #278 /rules, #279 /open (repository made public first),
    #280 research hub + 4 studies, #281 /check/companies + /jobs-waiting. Records in runs/ for each.
    After #281 merges, close #270-#280. New work branches from main.
+C2 full check DONE 1 Jan 2027: 9 batches, PRs #282 to #293 (each includes the ones before it), records in
+   docs/design-rulebook/runs/2027-01-01-*.md. Every page: fails fixed, then the sources' positive recommendations
+   scored and the strong ones built.
 5. FOUND 1 Jan 2027 (batch 6 of C2): the job price pages are still old design: /cost and all 56 /cost/<job> pages
    (noindex, linked from town pages). Rebuild them like the others (own chat). Only /privacy is meant to stay old.
 5. Terms, after a solicitor.
