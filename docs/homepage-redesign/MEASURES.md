@@ -12,6 +12,7 @@ More homeowners who arrive on the homepage check a builder before they pay, and 
 | Adoption | A visitor starts a check | **Check started** ÷ homepage visits | Vercel Analytics event `Check started` (via: search, suggestion, number, phone, example) |
 | Task success | The answer appears | **Check answered** ÷ Check started | event `Check answered`; server table `company_lookup` |
 | Happiness | "Was this check useful?" | share answering "Yes, it helped" | `visitor_feedback` (question `check-useful`), event `Check rated` |
+| Product-market fit (added 1 Jan 2027) | "How would you feel if you could no longer use Hobwell?" (Sean Ellis) | share answering "Very disappointed"; 40% or more is the sign people really want it. Read it only once there are at least 40 answers. Read the "main thing" notes of the "very" group to learn who Hobwell is for. | `visitor_feedback` (question `pmf`), event `Fit question answered` |
 | Engagement | Goes on to check the quote | **Quote check started** ÷ Check answered | event `Quote check started` |
 | Retention | Asks to watch the company | **Watch requested** ÷ Check answered | event `Watch requested`; table `company_alert` |
 

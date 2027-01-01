@@ -46,6 +46,18 @@ export const QUESTIONS = {
   },
   // The same question at the end of "Before you pay" on every company check page (lib/pages/check-result.ts), kept
   // apart from the homepage's so the two can be compared. Keep the labels in step with the buttons there.
+  // The product-market fit question (Sean Ellis; runs/2027-01-01-growth-basics.md): asked once, only to people who said a
+  // check helped and have done at least 2 of the 4 checks. 40% or more "very" is the sign people really want Hobwell.
+  // The note is the optional "main thing Hobwell does for you".
+  pmf: {
+    page: '/check/<number>',
+    text: 'How would you feel if you could no longer use Hobwell?',
+    answers: {
+      very: 'Very disappointed',
+      somewhat: 'Somewhat disappointed',
+      not: 'Not disappointed',
+    },
+  },
   'result-useful': {
     page: '/check/<number>',
     text: 'Was this check useful?',
