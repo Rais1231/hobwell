@@ -26,3 +26,11 @@ company details, full icon set and manifest). Built (additions only):
 Not changed: the logo itself (HF-081: recognition builds slowly; the current one passes). Open: a one-page brand
 guide (HF-083); the ICO number and a Terms link in the footer when they exist.
 Checks: types pass; runner scripts at 390 and 1440 on / and /help: no fails; no console errors.
+
+## Added later: user journeys (chapters 35 and 36) and two privacy facts from the code
+Rais asked for 100 rules for spotting confusing journeys and 100 for making journeys really good. Read: Lou Downe's
+15 principles (Good Services), GOV.UK "Structuring forms", Microsoft Clarity's behaviour signals, NN/g "Journey
+Mapping 101" (Nov 2026). Chapter 35 (CJ-) lists Hobwell's 5 main journeys to walk next.
+Privacy answers updated from the code: the database is in the US (Neon, AWS us-east-1), so it's a transfer to name;
+the site stores no ID or insurance document copies (only the last 4 characters of the ID number and the insurer
+and policy number).

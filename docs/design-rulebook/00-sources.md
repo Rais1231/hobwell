@@ -139,3 +139,13 @@ Legislation (legislation.gov.uk) and the official guidance UK solicitors work fr
 | OG | The Open Graph protocol (see chapter 14) | Ref |
 | SCHEMA | schema.org structured data (see chapter 14) | Ref |
 
+## Added 1 Jan 2027 for chapters 35 (confusing journeys) and 36 (great journeys)
+
+| Code | Source | |
+| --- | --- | --- |
+| DOWNE | Lou Downe, Good Services: the 15 principles of good service design (good.services) | Read |
+| GOVFORM | GOV.UK Service Manual, "Structuring forms" (question protocol, one thing per page, eligibility first) | Read |
+| CLARITY | Microsoft Clarity, semantic metrics: rage clicks, dead clicks, quick backs, excessive scrolling, click errors | Read |
+| NNJOURNEY | Nielsen Norman Group, "Journey Mapping 101" (November 2026, including AI agents) | Read |
+| HEART | Google's HEART framework (Rodden, Hutchinson and Fu, 2010): measuring user experience | Ref |
+

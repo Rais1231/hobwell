@@ -16,7 +16,7 @@ Latif, Director, hello@hobwell.co.uk. No Data Protection Officer needed (no larg
 | --- | --- | --- | --- | --- |
 | 1 | Homeowner accounts | Name, email, password (hashed), saved companies | Contract | Proposed: while used; deleted 2 years after the last sign-in, with a warning email first |
 | 2 | Trade accounts | Business name, phone, trades, areas, settings | Contract | Proposed: while used; deleted 2 years after the last sign-in (payment records kept as row 6) |
-| 3 | Checking a trade's ID and insurance | ID and insurance details, check result and date | Contract, and legitimate interests (homeowners' safety) | Proposed: keep the result and date while the account exists; delete copies of documents once checked |
+| 3 | Checking a trade's ID and insurance | Last 4 characters of the ID number, insurer and policy number, check result and date (checked in code 1 Jan: no document copies are stored by the site) | Contract, and legitimate interests (homeowners' safety) | Proposed: keep while the account exists. If photo ID is seen outside the site (video call, WhatsApp, email), delete any copy once checked |
 | 4 | Sending a job and matching it | Job text, postcode, address, phone | Contract (the homeowner asked for quotes) | Proposed: 2 years after the job (for disputes), then deleted |
 | 5 | Job photos and videos | Images the homeowner added | Contract | In code: deleted 120 days after the job |
 | 6 | Fees, packages and payments | Stripe customer ID, card brand and last 4 digits (never the full card), fees, orders | Contract; legal obligation (tax) | Proposed: 6 years after the end of the financial year (HMRC) |
@@ -38,7 +38,7 @@ Latif, Director, hello@hobwell.co.uk. No Data Protection Officer needed (no larg
 | Processor | What for | Where | Safeguard to name |
 | --- | --- | --- | --- |
 | Vercel | Hosting, file storage (photos), statistics, AI Gateway | US and EU | UK extension to the EU-US Data Privacy Framework, or the IDTA / UK addendum in Vercel's terms |
-| Neon | Database | Check region in the Neon dashboard | As above, if outside the UK |
+| Neon | Database (all accounts, jobs, trades) | US: AWS us-east-1, Virginia (checked in the connection settings 1 Jan) | Neon's data processing terms with the UK addendum or IDTA; must be named in the notice. Option: move to a UK or EU region later |
 | Stripe | Payments | US, EU | Stripe's data processing terms (UK addendum) |
 | Resend | Sending email | US | Resend's data processing terms |
 | Anthropic (through Vercel AI Gateway) | Reading quote and job photos | US | Provider terms; confirm no training or retention |
@@ -50,7 +50,7 @@ Latif, Director, hello@hobwell.co.uk. No Data Protection Officer needed (no larg
 - Site statistics without consent are allowed, with a simple way to object (the cookie settings).
 
 ## 5. What to check yourself
-1. Row 3: does Hobwell keep copies of ID or insurance documents after checking? If yes, agree to delete them.
+1. Row 3: how is the photo ID check done (video call, WhatsApp, email)? If you keep a copy anywhere, agree to delete it once checked.
 2. Rows 1, 2, 4, 15, 18: are the 2-year periods right for you?
-3. Neon's region (Neon dashboard, project settings).
-4. AI settings: that inputs aren't used for training or kept.
+3. Answered 1 Jan: the database is in the US (Neon, AWS us-east-1); the notice will say so.
+4. AI settings: that inputs aren't used for training or kept (Vercel AI Gateway and Anthropic's API terms).
