@@ -63,7 +63,7 @@ export function accountPage() {
               <p>Signed in as <strong id="settings-email"></strong></p>
               <div class="qc-actions">
                 <button id="sign-out" type="button" class="btn btn-secondary">Sign out</button>
-                <a id="staff-link" class="link" href="/admin" hidden>Staff dashboard</a>
+                <a id="staff-link" class="link link-block" href="/admin" hidden>Staff dashboard</a>
               </div>
               <details class="qa-item">
                 <summary>Delete your account</summary>
@@ -85,6 +85,6 @@ export function accountPage() {
     path: '/account',
     noindex: true,
     body,
-    scripts: `<script src="/hobwell/account-new.js?v=1" defer></script>`,
+    scripts: `<script src="/hobwell/account-new.js?v=2" defer></script>`,
   })
 }
