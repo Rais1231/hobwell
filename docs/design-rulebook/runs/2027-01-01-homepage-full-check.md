@@ -81,3 +81,24 @@ on 31 Dec; group 7 waits for real reviews.
 - Also fixed on the company page: the Section 75 line had the same slip as the homepage ("Over £100 on a credit
   card?"): now "Job over £100? Put at least the deposit on a credit card."
 - Company page flags W-048 (title 66 characters), W-019 and one tap target were there before; they stay for batch 2.
+
+## Positive recommendations built (1 January 2027, Rais: pass/fail alone isn't enough; build from the sources'
+## positive recommendations). Branch v0/homepage-positive, stacked on v0/homepage-upgrades (#283)
+Candidates: the sources' positive recommendations the homepage didn't do yet (checked against the page first: it
+already shared a check answer and copied questions, but couldn't pass on the 4 checks, print them, or show any of
+Hobwell's own data). Score = impact (1-5) x confidence the sources back it (1-3) / effort (1-3).
+| # | Candidate | Sources | I | C | E | Score |
+|---|---|---|---|---|---|---|
+| 1 | "Helping a parent or friend?" send the 4 checks in one tap | O-063, O-064, A-062, E-054, E-075 | 4 | 3 | 1 | 12 |
+| 2 | Hobwell's own figure on the company step, linked to the research | G-063, A-055, H-041, P-047, R-014, A-036 | 4 | 3 | 2 | 6 |
+| 3 | Print the 4 checks to keep with the quote | A-043, E-055, A-078, O-012 | 3 | 2 | 1 | 6 |
+| 4 | Seasonal prompt (winter boilers) | A-056, O-081 | 2 | 1 | 2 | 1 (not built: no data to make it true) |
+Built 1 to 3, as additions inside the existing 4-checks section (no new section, nothing removed):
+1. "Send the 4 checks": the phone's share sheet, or WhatsApp with the text ready (utm_source=share-checks).
+2. Company step: a link to the survival study from the start; once /research/new-company-survival.json loads, the
+   same line reads "Hobwell research: 1 in 3 building start-ups in 9 towns including High Wycombe since 2023 closed
+   within 2 years. Figures by town" (ratio worked out as on the study: 710 of 2,016 today). No layout shift (CLS 0).
+3. "Print the 4 checks": prints only that section (the 4 checks, "When you pay", "From hobwell.co.uk"); header,
+   footer, buttons and links are hidden.
+Checks: tested in the browser (share intercepted, nothing sent; print rules applied and inspected); 4 runner scripts
+at 7 sizes: no fails; no console errors.
