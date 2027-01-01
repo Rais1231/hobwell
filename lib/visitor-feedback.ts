@@ -32,6 +32,12 @@ export const QUESTIONS = {
       missing: 'It didn’t answer my question',
     },
   },
+  // "Did this guide answer your question?" at the end of each guide (lib/pages/guide-page.ts); the note is the guide.
+  'guide-useful': {
+    page: '/guides',
+    text: 'Did this guide answer your question?',
+    answers: { yes: 'Yes', no: 'No' },
+  },
   // "Did this answer your question?" under each answer on /help (lib/pages/help-page.ts); the note is the question.
   'help-useful': {
     page: '/help',
