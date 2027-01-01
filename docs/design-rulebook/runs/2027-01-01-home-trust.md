@@ -19,3 +19,5 @@ Flagged, not changed (his words): founder quote's second half repeats the FAQ be
 Kept: "Reviews can be bought. Official records can't." (provable contrast, once).
 Measured: page 4,483 -> 4,531px at 1440, 6,398 -> 6,319px on a phone; no script errors.
 Rais: "Build all 5". BUILT on v0/home-trust; live vs built matches the test exactly (same heights, all 5 present).
+Founder quote (his words, 1 Jan): "less friction, and people rewarded for their work" -> "I found getting work done slow
+and full of hassle. I started Hobwell to take out that friction, and so builders are rewarded for their work." (R-056).
