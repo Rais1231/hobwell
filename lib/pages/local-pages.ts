@@ -223,12 +223,13 @@ function hero(label: string, title: string, lead: string, form: string, aside = 
 }
 
 // Design review (runs/2026-12-31-design-review.md): no alternating bands; space and headings separate sections.
-function section(id: string, heading: string, inner: string, opts: { tint?: boolean; intro?: string; level?: 'h2' | 'h3' } = {}) {
+// wide: the section uses the full row on desktop, for lists laid out 2 or 3 across (DK-062); text keeps its measure.
+function section(id: string, heading: string, inner: string, opts: { tint?: boolean; intro?: string; level?: 'h2' | 'h3'; wide?: boolean } = {}) {
   const level = opts.level ?? 'h2'
   return `
     <section class="section section--short" aria-labelledby="${id}">
       <div class="container grid">
-        <div class="span-8 stack gap-3">
+        <div class="${opts.wide ? 'span-12' : 'span-8'} stack gap-3">
           <${level} id="${id}" class="${level}">${heading}</${level}>
           ${opts.intro ? `<p>${opts.intro}</p>` : ''}
           ${inner}
@@ -344,10 +345,11 @@ function planningPart(placeName: string, s: PlanningSummary | null) {
   const busiest = s.byDistrict.slice(0, 3).map(d => `${e(d.district)} (${d.count})`).join(', ')
   const rows = s.byKind.slice(0, 6).map(k => `<tr><th scope="row">${e(k.kind)}</th><td class="num-cell">${k.count}</td></tr>`).join('')
   return section('planning-title', `Planning approved in ${e(placeName)}`, `
-          <p>${count(s.total, 'home project', 'home projects')} in ${e(placeName)} got planning permission in the last 90 days, most in ${busiest}. Counted from council planning registers through UK PlanIt. Addresses are never shown.</p>
-          <div class="table-wrap"><table class="data-table"><caption class="sr-only">Home projects approved in the last 90 days, by kind</caption><thead><tr><th scope="col">Project</th><th scope="col" class="num-cell">Approved</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <div class="split-2"><div class="stack gap-3"><p>${count(s.total, 'home project', 'home projects')} in ${e(placeName)} got planning permission in the last 90 days, most in ${busiest}. Counted from council planning registers through UK PlanIt. Addresses are never shown.</p>
+          </div>
+          <div class="table-wrap"><table class="data-table"><caption class="sr-only">Home projects approved in the last 90 days, by kind</caption><thead><tr><th scope="col">Project</th><th scope="col" class="num-cell">Approved</th></tr></thead><tbody>${rows}</tbody></table></div></div>
           <p>Got yours approved? Get at least 3 written, itemised quotes for the approved plans, and check each company. Agree stage payments rather than a large deposit, and make sure building regulations sign-off is included.</p>
-          <div><a class="btn btn-secondary" href="/brief?service=${encodeURIComponent('Building & extensions')}&amp;utm_source=town-planning">Get quotes for your project</a></div>`)
+          <div><a class="btn btn-secondary" href="/brief?service=${encodeURIComponent('Building & extensions')}&amp;utm_source=town-planning">Get quotes for your project</a></div>`, { wide: true })
 }
 
 // ---- /<town> ----
@@ -380,7 +382,7 @@ export async function townPage(town: Town) {
   const sorted = [...companies].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12)
   const companyPart = sorted.length
     ? `<p>${count(companies.length, 'building or trade company is', 'building and trade companies are')} registered in ${name} and have traded for at least 2 years. The first 12, A to Z: open any to see its check.</p>
-          <ul class="company-list">${sorted.map(c => `<li><a class="link" href="/check/${encodeURIComponent(c.number)}">${e(niceName(c.name))}</a><span class="row-note">${e(c.district)}${c.incorporated ? ` · since ${e(c.incorporated.slice(0, 4))}` : ''}</span></li>`).join('')}</ul>
+          <ul class="company-list cols-3">${sorted.map(c => `<li><a class="link" href="/check/${encodeURIComponent(c.number)}">${e(niceName(c.name))}</a><span class="row-note">${e(c.district)}${c.incorporated ? ` · since ${e(c.incorporated.slice(0, 4))}` : ''}</span></li>`).join('')}</ul>
           <p class="small">From Companies House. Being listed here isn’t a recommendation, and nobody pays to appear.</p>`
     : `<p>Check any company before you hire: whether it’s trading, files on time, and any warning signs.</p>`
 
@@ -391,8 +393,8 @@ export async function townPage(town: Town) {
     ${hero(`${name}, ${e(town.county)}`, `Builders and trades in ${name}`, `Describe the job and get up to 3 quotes from local trades whose ID and insurance Hobwell has checked. Or check any company’s official record before you pay.`, jobForm(place, null),
       `${townPhoto(town.slug)}<div class="card stack gap-2"><p class="h3" id="areas-title">Areas covered</p><dl class="rows" aria-labelledby="areas-title">${areaRows}</dl></div>`)}
     ${checkSection(town.name)}
-    ${section('trades-title', `Trades in ${name}`, `<ul class="link-list">${tradeRows}</ul>`, { tint: true })}
-    ${section('local-title', `Building and trade companies in ${name}`, `${companyPart}${researchPart(town.slug, town.name, closures)}${doorstepPart(town.name, districts, warnings)}`)}
+    ${section('trades-title', `Trades in ${name}`, `<ul class="link-list cols-2">${tradeRows}</ul>`, { tint: true, wide: true })}
+    ${section('local-title', `Building and trade companies in ${name}`, `${companyPart}${researchPart(town.slug, town.name, closures)}${doorstepPart(town.name, districts, warnings)}`, { wide: true })}
     ${planningPart(town.name, planning)}
     ${section('find-title', `Finding a good builder in ${name}`, `
           <ol class="steps-list">

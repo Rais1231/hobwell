@@ -119,12 +119,12 @@ export function helpPage() {
   const body = `
     <section class="section section--short" aria-labelledby="page-title">
       <div class="container grid top">
-        <div class="span-8 stack gap-4">
+        <div class="span-12 stack gap-4">
           <div class="stack gap-2">
             <h1 id="page-title" class="h1 h1--result">Help with builders, deposits and company records</h1>
             <p class="lead">Answers to what homeowners ask most, from official advice. Not found yours? <a class="link" href="/contact">Ask us</a>.</p>
           </div>
-          ${groups}
+          <div class="help-groups" data-faq>${groups}</div>
         </div>
       </div>
     </section>`

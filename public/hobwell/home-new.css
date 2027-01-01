@@ -20,8 +20,10 @@
   --section: var(--s-8);
 }
 
+/* Laptops and desktops: 48px above and below, so 96px between sections (DK-051). Was 96px each (192px between),
+   which NN/g's desktop study calls content dispersion: long pages, related things split across screens (DK-003). */
 @media (min-width: 1024px) {
-  :root { --section: var(--s-12); }
+  :root { --section: var(--s-6); }
 }
 
 /* Step 3, type. Atkinson Hyperlegible Next (Braille Institute, SIL Open Font License), chosen against every
@@ -58,12 +60,15 @@
   /* A true modular scale (Bringhurst, Latin, Every Layout), fluid between 360 and 1440px wide (Utopia): body 18 -> 20px
      (GOV.UK body 19; Latin 18-21 on desktop), ratio 1.2 on phones -> 1.25 on desktop. Steps: -1 small, 0 body,
      1 lead and card titles, 3 section headings, 5 the hero. Small text reaches USWDS's 16px minimum on desktop. */
-  --step-small: clamp(0.9375rem, 0.9167rem + 0.0926vw, 1rem);         /* step -1: 15 -> 16px */
-  --step-body: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);        /* step 0: 18 -> 20px */
-  --step-lead: clamp(1.35rem, 1.2792rem + 0.3148vw, 1.5625rem);       /* step 1: 21.6 -> 25px */
+  /* Chapter 37 (1 Jan 2027): every step now levels off at 1200px wide instead of 1440 (DK-047), and the top heading
+     stops at 48px, GOV.UK's largest (DK-045): enlarged text is a cause of content dispersion on desktop (DK-046).
+     Phone sizes are unchanged (same values at 360px). */
+  --step-small: clamp(0.9375rem, 0.9107rem + 0.119vw, 1rem);          /* step -1: 15 -> 16px */
+  --step-body: clamp(1.125rem, 1.0714rem + 0.2381vw, 1.25rem);        /* step 0: 18 -> 20px */
+  --step-lead: clamp(1.35rem, 1.2589rem + 0.4048vw, 1.5625rem);       /* step 1: 21.6 -> 25px */
   --step-h3: var(--step-lead);                                        /* step 1, set apart by weight */
-  --step-h2: clamp(1.944rem, 1.7782rem + 0.7369vw, 2.4414rem);        /* step 3: 31.1 -> 39.1px */
-  --step-h1: clamp(2.25rem, 1.7708rem + 2.1296vw, 3.8147rem);        /* 36px on the smallest phones (so the headline stays within 3 lines at 360px, T-078) -> step 5, 61px */
+  --step-h2: clamp(1.944rem, 1.7306rem + 0.9476vw, 2.4414rem);        /* step 3: 31.1 -> 39.1px */
+  --step-h1: clamp(2.25rem, 1.9286rem + 1.4286vw, 3rem);             /* 36px on the smallest phones (so the headline stays within 3 lines at 360px, T-078) -> 48px from 1200px */
   --weight-regular: 400;
   --weight-strong: 600;
 }
@@ -181,10 +186,10 @@ html, body { margin: 0; }
 
 .section { padding-block: var(--section); }
 .section--slim { padding-block: var(--s-4); }
-/* Big monitors: the whole page scales up, so the content keeps the same share of the screen as on a laptop
-   instead of becoming a narrow strip with small text. --z is the scale, used to size the hero to the screen. */
+/* Very big monitors only (2400px and up): the whole page scales up so it never becomes a narrow strip (L-044).
+   Ordinary desktops (1920) no longer zoom: the page stops growing and the margins grow instead (DK-018, DK-023).
+   --z is the scale, used to size the hero to the screen. */
 :root { --z: 1; }
-@media (min-width: 1800px) { :root { --z: 1.25; } html { zoom: 1.25; } }
 @media (min-width: 2400px) { :root { --z: 1.5; } html { zoom: 1.5; } }
 
 /* Proportion: space follows importance. Hero biggest, main answers standard, short answers and closers compact. */
@@ -195,7 +200,7 @@ html, body { margin: 0; }
 }
 @media (min-width: 1024px) {
   .section--hero { padding-block: var(--s-12); }
-  .section--short { padding-block: var(--s-8); }
+  .section--short { padding-block: var(--s-4); }
 }
 
 /* The 12-column overlay, to prove alignment while building. Toggled by the grid button. */

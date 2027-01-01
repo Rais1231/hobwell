@@ -224,20 +224,15 @@ export async function costIndexPage() {
             <div><button type="submit" class="btn btn-main">Check the price</button></div>
           </form>
         </div>
-      </div>
-    </section>
-
-    <section id="method" class="section section--short" aria-labelledby="method-title">
-      <div class="container grid">
-        <div class="span-8 stack gap-3">
-          <h2 id="method-title" class="h2">Where the numbers come from</h2>
-          <dl class="rows rows--long">
+        <aside id="method" class="span-4 card stack gap-2 side" aria-labelledby="method-title">
+          <h2 id="method-title" class="h3">Where the numbers come from</h2>
+          <dl class="rows rows--long rows--side">
             <div><dt>From published guides</dt><dd>Each range comes from UK trade price guides and surveys. A job’s page names its source where there is one.</dd></div>
             <div><dt>A normal daytime visit</dt><dd>Prices include VAT, for a standard job in working hours, outside London.</dd></div>
             <div><dt>London and emergencies</dt><dd>London usually runs about ${Math.round((LONDON - 1) * 100)}% higher, and out-of-hours call-outs about ${Math.round((URGENT - 1) * 100)}% more.</dd></div>
             <div><dt>Real quotes</dt><dd>Once enough people have checked a real quote for a job, its page also shows what they were quoted.</dd></div>
           </dl>
-        </div>
+        </aside>
       </div>
     </section>`
 

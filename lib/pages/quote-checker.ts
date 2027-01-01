@@ -80,6 +80,17 @@ function priceForm(jobs: QuoteJob[], c: QuoteCheck | null, prefill: number | nul
           <div class="qc-actions"><button class="btn btn-main" type="submit">Check the price</button></div>
           <p class="small">Nothing is saved unless you choose to add your price afterwards. Not sure what a result looks like? <a class="link" href="${PATH}?job=boiler-service&amp;price=200&amp;example=1#price-result">Try an overpriced example</a></p>
         </form>
+        <aside class="span-4 card stack gap-2 side" aria-labelledby="includes-title">
+          <h3 id="includes-title" class="h3">A good quote includes</h3>
+          <ul class="ticks ticks--done">
+            <li>A fixed price, in writing, and whether it includes VAT</li>
+            <li>What work is included, and what isn’t</li>
+            <li>When payments are due, in stages as work is done</li>
+            <li>Start and finish dates, and any guarantee</li>
+            <li>The company’s name, address and company number</li>
+          </ul>
+          <p class="small">From ${ext('https://www.citizensadvice.org.uk/consumer/', 'Citizens Advice')} consumer guidance.</p>
+        </aside>
       </div>
     </section>
     <script>
@@ -363,15 +374,15 @@ function compareSection(jobs: QuoteJob[]) {
   return `
     <section id="compare" class="section section--short" aria-labelledby="compare-title">
       <div class="container grid">
-        <form id="cq-form" class="span-8 card stack gap-3" novalidate>
+        <form id="cq-form" class="span-12 card stack gap-3" novalidate>
           <h2 id="compare-title" class="h2">Got 2 or 3 quotes? Compare them</h2>
           <p>Add the quotes for the same job. You’ll see them side by side: whether each price is fair, what each one leaves out, and how each company stands on the official register.</p>
           <div class="field">
             <label for="cq-job">The job (optional)</label>
             <p id="cq-job-hint" class="hint">Choose it for a fairer price check. Otherwise we work it out from the quotes.</p>
-            <select id="cq-job" aria-describedby="cq-job-hint"><option value="">Work it out from the quotes</option>${options}</select>
+            <select id="cq-job" class="input-medium" aria-describedby="cq-job-hint"><option value="">Work it out from the quotes</option>${options}</select>
           </div>
-          ${slot(0, 'A')}${slot(1, 'B')}${slot(2, 'C')}
+          <div class="compare-slots">${slot(0, 'A')}${slot(1, 'B')}${slot(2, 'C')}</div>
           <p class="small">PDFs are read on your device. Only the text is sent, to check the companies and prices, and nothing is kept.</p>
           <div><button id="cq-submit" type="submit" class="btn btn-main">Compare the quotes</button></div>
           <p id="cq-status" class="hint" role="status"></p>
@@ -395,20 +406,17 @@ function compareSection(jobs: QuoteJob[]) {
 
 // ---- Other ways in: forward the quote by email or WhatsApp ----
 
-function forwardSection(inboxReady: boolean) {
+// Sits beside the paste form on desktop (GOV.UK two-thirds and one-third, DK-028): the other way to do the same task.
+function forwardAside(inboxReady: boolean) {
   const inbox = QUOTE_INBOX()
   return `
-    <section class="section section--short" aria-labelledby="forward-title">
-      <div class="container grid">
-        <div class="span-8 stack gap-3">
-          <h2 id="forward-title" class="h3">Or forward the quote to us</h2>
+        <aside class="span-4 card stack gap-2 side" aria-labelledby="forward-title">
+          <h3 id="forward-title" class="h3">Or forward the quote to us</h3>
           <p>On WhatsApp: send the quote, a photo of it, the PDF, or the company’s name to <a class="link" href="${e(QUOTE_WHATSAPP.link)}" target="_blank" rel="noopener noreferrer">${e(QUOTE_WHATSAPP.display)}<span class="sr-only"> (opens WhatsApp)</span></a>. We reply in a minute with the company check and how the price compares.</p>
           ${inboxReady ? `<p>By email: forward it, with any PDF, to <a class="link" href="mailto:${e(inbox)}">${e(inbox)}</a>. We reply within minutes.</p>
-          <p>Forward it <strong>as an attachment</strong> if you can. In Gmail, open the menu (⋮) and choose Forward as attachment. In Outlook, choose More, then Forward as attachment. Then we can confirm it really came from them and wasn’t changed, and check any bank details in it.</p>` : ''}
+          <p>Forward it <strong>as an attachment</strong> if you can. In Gmail, open the menu (the three dots) and choose Forward as attachment. In Outlook, choose More, then Forward as attachment. Then we can confirm it really came from them and wasn’t changed, and check any bank details in it.</p>` : ''}
           <p class="small">We don’t keep the quote.</p>
-        </div>
-      </div>
-    </section>`
+        </aside>`
 }
 
 // ---- The page ----
@@ -447,6 +455,7 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
           <p class="small">No quote to hand? <button type="button" id="qc-example" class="plain link">Try a risky example</button></p>
           <p id="qc-example-note" class="small" hidden>This is a made-up example with common traps.</p>
         </form>
+        ${forwardAside(o.inboxReady)}
       </div>
     </section>
 
@@ -480,21 +489,12 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
 
     ${priceForm(o.jobs, c, o.prefillPrice)}
     ${compareSection(o.jobs)}
-    ${forwardSection(o.inboxReady)}
 
     <section class="section" aria-labelledby="qa-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <h2 id="qa-title" class="h2">Questions people ask about builders’ quotes</h2>
           <details class="qa-item"><summary>How do I know if a quote is fair?</summary><p>Compare it with the typical UK range for the same job, and get at least 2 more written quotes for the same work. A price well above the range isn’t always wrong: ask what’s included before you decide.</p></details>
-          <details class="qa-item"><summary>What should a builder’s quote include?</summary>
-            <ul class="ticks ticks--done">
-              <li>A fixed price, in writing, and whether it includes VAT</li>
-              <li>What work is included, and what isn’t</li>
-              <li>When payments are due, in stages as work is done</li>
-              <li>Start and finish dates, and any guarantee</li>
-              <li>The company’s name, address and company number</li>
-            </ul></details>
           <details class="qa-item"><summary>Is a quote legally binding in the UK?</summary><p>A quote is a fixed price: once you accept it, the builder can’t charge more for the same work. An estimate is only a guide, so the final bill can be higher.</p></details>
           <details class="qa-item"><summary>Does a builder’s quote include VAT?</summary><p>Not always, so ask. A VAT-registered builder must charge it, and 20% added at the end is a big surprise. ${ext('https://www.tax.service.gov.uk/check-vat-number/enter-vat-details', 'Check their VAT number with HMRC')}.</p></details>
           <details class="qa-item"><summary>How much deposit can a builder ask for?</summary><p>There’s no legal limit. Keep it small and for materials, and pay the rest in stages as work is done. Half up front puts a lot of your money at risk.</p></details>
