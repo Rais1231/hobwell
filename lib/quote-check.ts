@@ -87,7 +87,12 @@ export async function checkFromParams(params: URLSearchParams): Promise<QuoteChe
             ? ['On the high side', 'Above the usual range. It may be justified by access, parts or timing, so ask what’s driving the price.', 'high']
             : ['High: ask why', 'Well above the usual range. Ask for an itemised quote, and get a second one before you agree.', 'high']
   const headline = verdict === 'Fair' ? `${money(p)} looks fair` : verdict === 'High: ask why' ? `${money(p)} is high. Ask why` : `${money(p)} is ${verdict.toLowerCase()}`
-  const gap = p > high ? `${Math.round(((p - high) / high) * 100)}% above the top of the typical UK range` : p < low ? `${Math.round(((low - p) / low) * 100)}% below the bottom of the typical UK range` : null
+  // From twice the top of the range, "about 23 times" reads better than "2233% above" (D-026, D-059).
+  const times = p / high
+  const timesText = times < 10 ? (Math.round(times * 10) / 10).toString() : Math.round(times).toString()
+  const gap = p > high
+    ? times >= 2 ? `about ${timesText} times the top of the typical UK range` : `${Math.round((times - 1) * 100)}% above the top of the typical UK range`
+    : p < low ? `${Math.round(((low - p) / low) * 100)}% below the bottom of the typical UK range` : null
 
   const questions = ['Does the price include parts, labour and VAT?', 'Is there a call-out, minimum or disposal charge?', 'How long is the work guaranteed for, and is that in writing?', 'When can you start, and how long will it take?']
   if (job.trade === 'heating') questions.push('Can I see your Gas Safe ID card? (Required for any work on a gas boiler.)')

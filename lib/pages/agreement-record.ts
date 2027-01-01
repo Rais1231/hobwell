@@ -12,7 +12,7 @@ import { shellPage } from '@/lib/pages/shell'
 
 const e = escapeHtml
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : null)
-const gbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const gbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
 
 const PRINT_STYLE = `<style>@media print { body * { visibility: hidden !important; } #agreement-doc, #agreement-doc * { visibility: visible !important; } #agreement-doc { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; } }</style>`
 

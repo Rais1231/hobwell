@@ -166,6 +166,7 @@ export function complaintLetterPage() {
                 if (method === 'debit') next.push('You paid by debit card, so ask your bank about a chargeback. There are time limits, usually within 120 days.');
                 next.push('If they belong to a trade association or scheme, such as Gas Safe, NICEIC, TrustMark or the Federation of Master Builders, use its complaints process.');
                 next.push('Get free advice from the ' + A('https://www.citizensadvice.org.uk/consumer/', 'Citizens Advice consumer service') + ' on 0808 223 1133.');
+                next.push('Builder gone quiet? ' + A('/tools/company-watch', 'Get an email if their company closes') + ', so you can act before it’s too late to claim.');
                 next.push('As a last resort, claim through the small claims court for up to £10,000 in England and Wales with ' + A('https://www.gov.uk/make-court-claim-for-money', 'Money Claim Online') + '. Keep photos, messages, quotes and receipts.');
                 next.push('Need someone to put it right? ' + A('/brief', 'Post the job for free') + ' and get quotes from checked businesses, and ' + A('/check', 'check any company') + ' before you pay.');
               } else {

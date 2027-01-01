@@ -57,9 +57,14 @@ export function agreementPage() {
             <select id="ag-guarantee">${guarantee}</select>
           </div>
           <p id="ag-problems" class="notice is-ask" role="status" hidden></p>
+          <div class="stack gap-1 tier-block">
+            <h2 id="ag-before-title" class="h3">Before you sign</h2>
+            <p><a class="link link-tap" id="ag-check-link" href="/check">Check the business on Companies House</a></p>
+            <p>Paying a deposit? <a class="link" href="/tools/company-watch">Get an email if the company’s record changes</a>.</p>
+          </div>
           <div class="stack gap-2 tier-block">
             <div><button type="button" id="ag-print" class="btn btn-main">Print or save as PDF</button></div>
-            <p><button type="button" id="ag-copy" class="plain link link-tap">Copy text</button></p>
+            <p><button type="button" id="ag-copy" class="plain link link-tap">Copy text</button><span class="sr-only" role="status" id="ag-copy-status"></span></p>
           </div>
           <section class="stack gap-2 tier-block" aria-labelledby="ag-log-title">
             <h2 id="ag-log-title" class="h3">Log it on Hobwell (optional)</h2>
@@ -101,7 +106,7 @@ export function agreementPage() {
   (() => {
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-    const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 });
     const longDate = iso => iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : null;
     const pence = id => { const n = Number($(id).value); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0; };
     const amount = input => { const n = Number(input.value); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0; };
@@ -189,7 +194,8 @@ export function agreementPage() {
     $('ag-copy').addEventListener('click', async () => {
       await navigator.clipboard?.writeText(document.getElementById('agreement-doc').innerText).catch(() => {});
       $('ag-copy').lastChild.textContent = 'Copied';
-      setTimeout(() => { $('ag-copy').lastChild.textContent = 'Copy text'; }, 1500);
+      $('ag-copy-status').textContent = 'Agreement copied.';
+      setTimeout(() => { $('ag-copy').lastChild.textContent = 'Copy text'; $('ag-copy-status').textContent = ''; }, 1500);
     });
     const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Refresh the page and try again.', 'bad-names': 'Add both the customer’s name and the business name.', 'bad-scope': 'Describe the work in a sentence or more.', 'bad-price': 'Enter the total price.', 'bad-deposit': 'The deposit can’t be more than the price.', 'bad-stages': 'Use 2 to 5 stages, each with a name and at least £1, adding up to the price.', 'bad-dates': 'The finish date is before the start date.', 'bad-email': 'Enter an email address, like name@example.com.', 'rate-limited': 'Too many tries right now. Try again later.' };
     $('ag-log').addEventListener('click', async () => {
@@ -218,6 +224,9 @@ export function agreementPage() {
     <script>
       (() => {
         const p = new URLSearchParams(location.search);
+        // "Check the business" opens the check with the business name already typed in.
+        const business = document.getElementById('ag-business'), checkLink = document.getElementById('ag-check-link');
+        business.addEventListener('input', () => { const b = business.value.trim(); checkLink.href = b ? '/check?q=' + encodeURIComponent(b) : '/check'; });
         const set = (id, value) => {
           const input = document.getElementById(id);
           if (!input || !value) return;

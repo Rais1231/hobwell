@@ -644,7 +644,7 @@ export function agreementConfirmEmail(
   recordUrl: string,
   link: (path: string) => string,
 ): RenderedEmail {
-  const price = `£${(a.pricePence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const price = `£${(a.pricePence / 100).toLocaleString('en-GB', { minimumFractionDigits: a.pricePence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
   const scope = a.scope.length > 160 ? `${a.scope.slice(0, 157).trimEnd()}…` : a.scope
   const you = a.role === 'customer' ? `the customer, ${a.customerName}` : `the business, ${a.businessName}`
   return layout({
@@ -666,7 +666,7 @@ export function agreementConfirmEmail(
   })
 }
 
-const stageGbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const stageGbp = (pence: number) => `£${(pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
 
 export function agreementStageLinkEmail(a: { role: 'customer' | 'business'; customerName: string; businessName: string }, url: string, link: (path: string) => string): RenderedEmail {
   const what = a.role === 'business' ? 'mark a stage as ready to be paid' : 'mark a stage as paid'
