@@ -33,6 +33,7 @@ export function publicReport(number: string, r: Report) {
     questions: active ? questionsFor(r.signals) : [],
     sheet: {
       incorporated: p.date_of_creation ?? null,
+      closed: p.date_of_cessation ?? null,
       office: area,
       nextAccountsDue: p.accounts?.next_due ?? null,
       nextStatementDue: p.confirmation_statement?.next_due ?? null,

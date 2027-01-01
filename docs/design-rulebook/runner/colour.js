@@ -70,7 +70,8 @@
   put('C-010', black === 0, black ? black + ' elements in pure black' : 'No pure black');
 
   // C-015: links in running text are underlined.
-  const bare = [...document.querySelectorAll('main p a, main li a, main dd a')].filter(a => vis(a) && !getComputedStyle(a).textDecorationLine.includes('underline'));
+  // A link counts as underlined when it, or the text inside it (a result card's company name), is underlined.
+  const bare = [...document.querySelectorAll('main p a, main li a, main dd a')].filter(a => vis(a) && ![a, ...a.querySelectorAll('*')].some(x => getComputedStyle(x).textDecorationLine.includes('underline')));
   put('C-015', bare.length === 0, bare.length ? bare.length + ' links without underline' : 'All in-text links underlined');
   return JSON.stringify(out);
 })();

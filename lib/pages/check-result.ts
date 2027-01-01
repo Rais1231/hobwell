@@ -62,7 +62,7 @@ function filingHtml(r: PublicReport) {
       <thead><tr><th scope="col">Accounts up to</th><th scope="col">Filed on</th><th scope="col" class="num-cell">Days after year end</th></tr></thead>
       <tbody>${body}</tbody>
     </table></div>
-    <p class="small">${limit ? `Private companies usually have ${limit} days to file. ` : ''}${due ? `Next accounts due by ${e(due)}. ` : ''}Earlier deadlines can be extended, so a long gap isn’t always late.</p>`
+    <p class="small">${limit ? `${limit === 182 ? 'Public companies (plc)' : 'Private companies'} usually have ${limit} days to file. ` : ''}${due ? `Next accounts due by ${e(due)}. ` : ''}Earlier deadlines can be extended, so a long gap isn’t always late.</p>`
 }
 
 const claimLink = (n: string) => `https://hobwell.co.uk/business?claim=${encodeURIComponent(n)}&asked=1&utm_source=homeowner&utm_medium=message`
@@ -93,6 +93,23 @@ function questionsHtml(r: PublicReport) {
 }
 
 /** The company has stopped trading: help its customers first (old page's "rescue" box). */
+/** Calm next steps for someone who may already have paid a company with serious warning signs (Q-062, Q-063,
+ *  O-018, O-046). Closed trade companies get rescueHtml instead. Facts: Action Fraud's contact page; the Payment
+ *  Systems Regulator's APP scams page (banks first; most victims refunded within 5 business days); Citizens Advice. */
+function alreadyPaidHtml(r: PublicReport) {
+  if (r.band !== 'serious' || r.ceased) return ''
+  const ext = (href: string, label: string) => `<a class="link" href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (opens in a new tab)</span></a>`
+  return `<div class="stack gap-3 tier-block">
+            <h3 id="paid-title" class="h3">Already paid them?</h3>
+            <ul class="ticks">
+              <li>Paid by credit card for a job costing £100 to £30,000? Ask your card provider about a Section 75 claim. Paid by debit card? Ask about a chargeback.</li>
+              <li>Paid by bank transfer and think it’s a scam? Tell your bank straight away. Most people tricked into a bank transfer now get their money back. ${ext('https://www.psr.org.uk/our-work/app-scams/', 'Payment Systems Regulator on bank transfer scams')}</li>
+              <li>Report a scam to Action Fraud on <a class="link" href="tel:03001232040">0300 123 2040</a>, or ${ext('https://www.actionfraud.police.uk/', 'report it online')}.</li>
+              <li>Free advice: Citizens Advice consumer helpline, <a class="link" href="tel:08082231133">0808 223 1133</a>.</li>
+            </ul>
+          </div>`
+}
+
 function rescueHtml(r: PublicReport) {
   if (!r.ceased) return ''
   return `<section class="section section--short" aria-labelledby="rescue-title">
@@ -116,16 +133,20 @@ function rescueHtml(r: PublicReport) {
 /** Key facts from the register (old "record sheet" and verdict facts, kept as one list). */
 function sheetHtml(r: PublicReport) {
   const created = r.sheet.incorporated ? Date.parse(`${r.sheet.incorporated}T00:00:00Z`) : null
-  const years = created ? Math.floor((Date.now() - created) / (365.25 * 86400000)) : null
+  // A closed company's age stops at its closing date, and it isn't "trading" any more.
+  const closed = !r.trading && r.sheet.closed ? Date.parse(`${r.sheet.closed}T00:00:00Z`) : null
+  const years = created ? Math.floor(((closed ?? Date.now()) - created) / (365.25 * 86400000)) : null
+  const span = years === null ? '' : years < 1 ? 'under 1 year' : `${years} year${years === 1 ? '' : 's'}`
   const months = (d: number) => Math.round(d / 30.4)
   const rows: [string, string][] = [
-    ['Incorporated', `${longDate(r.sheet.incorporated) ?? '—'}${years !== null ? ` (${years < 1 ? 'under 1 year' : `${years} year${years === 1 ? '' : 's'}`} trading)` : ''}`],
+    ['Incorporated', `${longDate(r.sheet.incorporated) ?? '—'}${span ? (closed ? ` (closed after ${span})` : r.trading ? ` (${span} trading)` : '') : ''}`],
+    ...(closed ? [['Closed', longDate(r.sheet.closed) ?? '—'] as [string, string]] : []),
     ['Registered office area', r.sheet.office || '—'],
     ['Next accounts due', longDate(r.sheet.nextAccountsDue) ?? '—'],
     ['Next yearly statement due', longDate(r.sheet.nextStatementDue) ?? '—'],
   ]
-  if (r.record?.typicalDays != null) rows.push(['Usually files its accounts', `about ${months(r.record.typicalDays)} months after its year end`])
-  const directors = `<div><dt>Current directors</dt><dd>${r.sheet.directors ? e(String(r.sheet.directors)) : 'None listed'} · <a class="link" href="${e(safeUrl(r.officialUrl))}/officers" target="_blank" rel="noopener noreferrer">see who<span class="sr-only"> on Companies House (opens in a new tab)</span></a></dd></div>`
+  if (r.record?.typicalDays != null) rows.push(['Usually files its accounts', months(r.record.typicalDays) < 1 ? 'within a month of its year end' : `about ${months(r.record.typicalDays)} month${months(r.record.typicalDays) === 1 ? '' : 's'} after its year end`])
+  const directors = `<div><dt>Current directors</dt><dd>${r.sheet.directors ? e(String(r.sheet.directors)) : 'None listed'}<a class="link link-block" href="${e(safeUrl(r.officialUrl))}/officers" target="_blank" rel="noopener noreferrer">Directors on Companies House<span class="sr-only"> (opens in a new tab)</span></a></dd></div>`
   return `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}${directors}</dl>`
 }
 
@@ -296,7 +317,7 @@ export function checkResultParts(r: PublicReport) {
     <section class="section tint" aria-labelledby="before-pay-title">
       <div class="container grid top">
         <div class="span-8 stack gap-3">
-          <h2 id="before-pay-title" class="h2">Before you pay ${e(name)}</h2>
+          <h2 id="before-pay-title" class="h2">Before you pay ${e(name.split(/\s+/).length > 4 ? 'this company' : name)}</h2>
           ${questionsHtml(r)}
           ${askToCheckHtml(r)}
           <div class="stack gap-3 tier-block">
@@ -315,6 +336,7 @@ export function checkResultParts(r: PublicReport) {
               : r.questions.length ? '<p><strong>Next:</strong> <a class="link" href="#ask-title">send them the questions above</a> before you pay anything.</p>' : ''}
           ${compareHtml(r)}
           </div>
+          ${alreadyPaidHtml(r)}
           <form id="watch" class="stack gap-2 watch-form tier-block" data-number="${e(r.number)}" novalidate>
             <h3 id="watch-title" class="h3">Paid a deposit? Watch this company.</h3>
             <label for="watch-email">Your email address</label>
@@ -358,7 +380,7 @@ export function checkResultParts(r: PublicReport) {
           <h3 id="more-title" class="h4">Share it, or put it right</h3>
           <ul class="link-list">
             <li><button type="button" class="plain link" data-share-picture>Share as a picture</button> <span class="small" role="status" data-picture-status></span></li>
-            <li><a class="link" href="/verify/${e(encodeURIComponent(r.number))}">A signed check to show before you pay</a></li>
+            <li><a class="link" href="/verify/${e(encodeURIComponent(r.number))}">Signed check to show before you pay</a></li>
             <li><a class="link" href="${e(correction)}">Spotted a mistake? Tell us</a></li>
             ${!record && r.ceased ? '' : `<li><a class="link" href="${e(claimHref)}">${record ? 'See its Hobwell record' : 'This is my company: get it checked free'}</a></li>`}
             <li><a class="link" href="/rules#checks-title">How Hobwell reads the record</a></li>
