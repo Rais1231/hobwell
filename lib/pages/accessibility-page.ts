@@ -2,10 +2,10 @@ import { shellPage } from '@/lib/pages/shell'
 
 // Accessibility statement, built from scratch in the GOV.UK statement format (Y-083), adapted for a private company:
 // no public-sector enforcement paragraph; the Equality Act route instead. It says only what has been tested
-// (runs/2026-12-31-legal-pages.md): automated checks on every redesigned page at phone and laptop sizes, and keyboard
+// (runs/2026-12-31-legal-pages.md): automated checks on every redesigned page at 7 sizes (360 to 2560px), and keyboard
 // checks. No screen reader or disabled-user testing yet, and the statement says so.
 
-const TESTED = '31 December 2026'
+const TESTED = '1 January 2027'
 const ext = (href: string, label: string) => `<a class="link" href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (opens in a new tab)</span></a>`
 
 export function accessibilityPage() {
@@ -36,7 +36,7 @@ export function accessibilityPage() {
               <ul class="ticks">
                 <li>We haven’t tested with screen readers or with disabled people yet, so there may be problems we don’t know about.</li>
                 <li>Reading a photo or PDF of a quote can misread words. Check the text it reads, or type the quote instead.</li>
-                <li>Some older pages haven’t been redesigned yet.</li>
+                <li>The privacy page and the job price pages haven’t been redesigned yet.</li>
                 <li>Links to other websites, such as Companies House or the Gas Safe Register, are outside our control.</li>
               </ul>
             </section>
@@ -50,7 +50,7 @@ export function accessibilityPage() {
             <section class="stack gap-2" aria-labelledby="a4">
               <h2 id="a4" class="h2">How we tested</h2>
               <ul class="ticks">
-                <li>Every redesigned page, at phone and laptop sizes, by automated checks: contrast, tap target size, headings, labels and text size</li>
+                <li>Automated checks on every redesigned page at 7 screen sizes: contrast, tap target size, headings, labels and text size</li>
                 <li>Moving through pages with a keyboard</li>
                 <li>Nothing scrolls sideways at 320 pixels wide, the same as 400% zoom</li>
               </ul>

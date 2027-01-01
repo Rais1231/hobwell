@@ -32,6 +32,12 @@ export const QUESTIONS = {
       missing: 'It didn’t answer my question',
     },
   },
+  // "Did this answer your question?" under each answer on /help (lib/pages/help-page.ts); the note is the question.
+  'help-useful': {
+    page: '/help',
+    text: 'Did this answer your question?',
+    answers: { yes: 'Yes', no: 'No' },
+  },
   // The same question at the end of "Before you pay" on every company check page (lib/pages/check-result.ts), kept
   // apart from the homepage's so the two can be compared. Keep the labels in step with the buttons there.
   'result-useful': {
