@@ -17,4 +17,5 @@ Proposed and tested in the browser (nothing saved), shown before/after at 1440 a
 5 "What you'll see in seconds" -> "What a check shows" (P-043, P-055).
 Flagged, not changed (his words): founder quote's second half repeats the FAQ benefits (R-056 wants his reason).
 Kept: "Reviews can be bought. Official records can't." (provable contrast, once).
-Measured: page 4,483 -> 4,531px at 1440, 6,398 -> 6,319px on a phone; no script errors. Awaiting Rais's choice.
+Measured: page 4,483 -> 4,531px at 1440, 6,398 -> 6,319px on a phone; no script errors.
+Rais: "Build all 5". BUILT on v0/home-trust; live vs built matches the test exactly (same heights, all 5 present).
