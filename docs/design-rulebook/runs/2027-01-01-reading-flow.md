@@ -34,3 +34,17 @@ touch screens keep 48px); homepage top band padding 96 -> 64px. Result at 1440 x
 heading visible at 735px. The rest of the band is the text column (3-line heading + form); changing that would be a
 content change, not done. Note: headless browsers report pointer "none", so the rule targets "not coarse" rather than
 "fine".
+
+## Homepage text (after #323)
+Rais: "font sizing unbalanced, too many sizes?" Measured: 5 sizes (48/36/24/19/16, GOV.UK's scale, fine as a set) but
+5 per view on screen 1 and 4 on screen 4 (V-002), 7 size-and-weight styles, small-and-grey text stacked around the
+headline (T-048, C-033, H-092), 12 bold lead-ins (TX-091), a 24px card title under a 36px heading, 4 paragraphs at
+42-43 cpl, FAQ questions styled as headings but not headings (Y-027), tightened small headings (TX-026). Passed:
+contrast, heading order, sentence and paragraph length, link underlines, no caps or italics. Tested live side by side;
+Rais: "build it" and "we should do these side-by-side comparisons for future edits".
+Built (branch v0/home-text): photo caption and "Free for UK homeowners" label removed; on the homepage (main.home)
+hints and notes at body size, notes in the text colour (light on dark bands), small links and the example tag normal
+weight; example card title body size; bold removed from the facts list and "When you pay"; check descriptions full
+column; the 4 questions are h3 headings in a div (was dl/dt); .h3 and .h4 normal letter spacing site-wide.
+Live vs built at 1440: sizes screen 1 5 -> 3 read (+ card tag peeking), screen 4 4 -> 3, small grey chars 353 -> 30,
+bold 12 -> 6; phones fine; other pages' hints unchanged.

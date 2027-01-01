@@ -28,7 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-16">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-17">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -36,7 +36,7 @@
   <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
   <script src="/hobwell/journey.js" defer></script>
   <script src="/hobwell/keep-together.js?v=3" defer></script>
-  <link rel="stylesheet" href="/hobwell/site.css?v=99">
+  <link rel="stylesheet" href="/hobwell/site.css?v=100">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -58,12 +58,11 @@
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="main" class="home" tabindex="-1">
     <section class="section section--hero dark" aria-labelledby="hero-title">
       <div class="container grid">
         <div class="span-8 stack gap-4">
           <div class="stack gap-2">
-            <p class="label">Free for UK homeowners</p>
             <h1 id="hero-title" class="h1">Check your&nbsp;builder’s official&nbsp;record<br> before you&nbsp;pay.</h1>
             <!-- Weak points HW-003, HW-007, HW-095 (chapter 30; Shapiro: hook by answering the objection; Dunford: name the
                  alternative): the contrast with reviews leads, then what you'll see. -->
@@ -99,7 +98,6 @@
             <source media="(min-width: 1024px)" srcset="/hobwell/img/home-kitchen-van-448.webp 448w, /hobwell/img/home-kitchen-van-895.webp 895w" sizes="(min-width: 1440px) 420px, 30vw">
             <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="448" height="560" fetchpriority="high" alt="A homeowner reads her phone at the kitchen table, a builder’s quote in front of her and a van parked outside." decoding="async">
           </picture>
-          <figcaption class="small">Quote on the table, van outside: the moment to check.</figcaption>
         </figure>
       </div>
     </section>
@@ -129,10 +127,10 @@
         <ul class="span-6 trust-list stack gap-4" aria-label="Why you can trust the check">
           <!-- Weak points HW-017, HW-018 (Tversky and Kahneman: losses weigh more; an anchor for what's at stake). Exact
                figures from the linked page, dated (R-047). -->
-          <li><strong>1 in 7 home improvement complaints involves a scam or rogue trader.</strong> That’s 5,230 of 36,534 complaints to the Citizens Advice Consumer Service, July 2024 to June 2025. <a class="link" href="https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/shoddy-tradeswork-is-sparking-more-than-700-complaints-a-week-says-citizens/">Citizens Advice, August 2025</a></li>
-          <li><strong>From official records.</strong> We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>. Records are never more than a day old.</li>
-          <li><strong>Works for any builder</strong>, listed with us or not. Sole trader? <a class="link" href="/check">Check their phone number, website or VAT number</a>.</li>
-          <li><strong>Independent.</strong> Not part of Companies House or the government. The record shows how a company is run, not how good its work is.</li>
+          <li>1 in 7 home improvement complaints involves a scam or rogue trader. That’s 5,230 of 36,534 complaints to the Citizens Advice Consumer Service, July 2024 to June 2025. <a class="link" href="https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/shoddy-tradeswork-is-sparking-more-than-700-complaints-a-week-says-citizens/">Citizens Advice, August 2025</a></li>
+          <li>From official records. We read <a class="link" href="https://find-and-update.company-information.service.gov.uk/">Companies House</a>, <a class="link" href="https://www.gov.uk/check-uk-vat-number">HMRC</a> and <a class="link" href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering">Ofcom</a>. Records are never more than a day old.</li>
+          <li>Works for any builder, listed with us or not. Sole trader? <a class="link" href="/check">Check their phone number, website or VAT number</a>.</li>
+          <li>Independent. Not part of Companies House or the government. The record shows how a company is run, not how good its work is.</li>
         </ul>
       </div>
     </section>
@@ -166,8 +164,8 @@
              the authority the checks follow (Cialdini, Stanford: link the evidence). -->
         <div class="route-after stack gap-1">
           <h3 class="h4">When you pay</h3>
-          <p><strong>Paying by bank transfer?</strong> Check the account name matches the company first. <a class="link" href="/guides/how-to-check-a-builder-is-reputable#s4">How to pay a builder safely</a></p>
-          <p><strong>Job over £100?</strong> Put at least the deposit on a credit card. Under Section 75, the card company shares responsibility if the job goes wrong, up to £30,000. <a class="link" href="https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/">Citizens Advice on paying by card</a></p>
+          <p>Paying by bank transfer? Check the account name matches the company first. <a class="link" href="/guides/how-to-check-a-builder-is-reputable#s4">How to pay a builder safely</a></p>
+          <p>Job over £100? Put at least the deposit on a credit card. Under Section 75, the card company shares responsibility if the job goes wrong, up to £30,000. <a class="link" href="https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/">Citizens Advice on paying by card</a></p>
           <p class="small">The checks follow <a class="link" href="https://www.trustmark.org.uk/">TrustMark’s advice</a> for hiring: get it in writing, compare quotes and don’t pay large sums up front.</p>
         </div>
       </div>
@@ -185,12 +183,13 @@
             <p class="small">Rais Latif, founder, High Wycombe. Hobwell Ltd is company&nbsp;17643305: <a class="link" href="/check/17643305">Hobwell’s own check</a>.</p>
           </blockquote>
         </div>
-        <dl class="span-8 qa">
-          <div class="stack gap-1"><dt class="h3">Is it really free?</dt><dd><strong>Yes.</strong> Free for homeowners, with no account.</dd></div>
-          <div class="stack gap-1"><dt class="h3">Will the builder know it was me?</dt><dd><strong>No.</strong> Checks are anonymous, and we never tell a builder who looked.</dd></div>
-          <div class="stack gap-1"><dt class="h3">How do you make money?</dt><dd><strong>Builders pay</strong> one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.</dd></div>
-          <div class="stack gap-1"><dt class="h3">Do you hold my money?</dt><dd><strong>Never.</strong> You pay the builder directly.</dd></div>
-        </dl>
+        <!-- Questions as real headings so screen readers can jump between them (Y-027). -->
+        <div class="span-8 qa">
+          <div class="stack gap-1"><h3 class="h3">Is it really free?</h3><p><strong>Yes.</strong> Free for homeowners, with no account.</p></div>
+          <div class="stack gap-1"><h3 class="h3">Will the builder know it was me?</h3><p><strong>No.</strong> Checks are anonymous, and we never tell a builder who looked.</p></div>
+          <div class="stack gap-1"><h3 class="h3">How do you make money?</h3><p><strong>Builders pay</strong> one fixed fee, only when a customer chooses them. Never per lead, and nobody can pay to be first.</p></div>
+          <div class="stack gap-1"><h3 class="h3">Do you hold my money?</h3><p><strong>Never.</strong> You pay the builder directly.</p></div>
+        </div>
       </div>
     </section>
 
