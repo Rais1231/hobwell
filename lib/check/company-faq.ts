@@ -51,14 +51,15 @@ export function companyFaq(r: PublicReport, petition: Petition = null) {
 
 const esc = (value: string) => value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] as string)
 
-export function companyExtrasHtml(r: PublicReport, opts: { indexed: boolean; lookups: number; petition?: Petition }) {
+export function companyExtrasHtml(r: PublicReport, opts: { indexed: boolean; lookups: number; petition?: Petition; watchLink?: boolean }) {
   const name = esc(niceName(r.name))
   const parts: string[] = []
   const link = 'text-[#244B3D] underline decoration-[#929E73] underline-offset-4'
   // The Gazette's own words: a creditor's petition is a court application, not a closure, and is often settled.
   if (opts.petition && r.active)
     parts.push(`<section aria-label="Gazette notice" class="mt-6 rounded-2xl border border-[#C8A75A] bg-[#FFFFFF] p-5"><p class="text-[15px] font-medium text-[#7A2E22]">A petition to wind up ${name} was published in The Gazette on ${esc(day(opts.petition.published))}.</p><p class="mt-2 text-sm leading-relaxed text-[#465245]">A creditor has asked the court to close the company. Petitions are sometimes paid off or dismissed, but don’t pay a deposit until you’ve asked the company about it. <a href="${esc(opts.petition.url)}" rel="noopener" class="${link}">Read the notice</a></p></section>`)
-  if (r.trading)
+  // The new page has its own watch form, so it leaves out this repeat (runs/2027-01-01-company-review.md).
+  if (r.trading && opts.watchLink !== false)
     parts.push(`<p class="mt-4 text-sm text-[#465245]">Paid a deposit, or about to? <a href="/tools/company-watch?number=${encodeURIComponent(r.number)}" class="${link}">Watch ${name}</a> and we’ll email you if its record changes, including any court petition to close it.</p>`)
   if (r.trading && opts.lookups >= MIN_SHOWN) {
     const claim = r.hobwellRecord

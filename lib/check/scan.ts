@@ -47,9 +47,9 @@ export function scan(r: Report): ScanItem[] {
         ? { label: 'Trading for 2 years or more', result: 'clear', note: `${years} years so far` }
         : { label: 'Trading for 2 years or more', result: 'ask', note: years < 1 ? 'Less than a year old' : '1 year so far' },
     r.payment?.avgDays == null
-      ? { label: 'Pays suppliers promptly', result: 'none', note: 'Only large firms have to report' }
+      ? { label: 'Pays suppliers within 60 days', result: 'none', note: 'Only large firms have to report' }
       : has('pays-late')
-        ? { label: 'Pays suppliers promptly', result: 'ask', note: `${r.payment.avgDays} days on average` }
-        : { label: 'Pays suppliers promptly', result: 'clear', note: `${r.payment.avgDays} days on average` },
+        ? { label: 'Pays suppliers within 60 days', result: 'ask', note: `${r.payment.avgDays} days on average` }
+        : { label: 'Pays suppliers within 60 days', result: 'clear', note: `${r.payment.avgDays} days on average` },
   ]
 }

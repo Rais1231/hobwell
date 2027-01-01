@@ -18,4 +18,4 @@ Found and tested in the browser (nothing saved), before/after shown at 1440 and 
 4 Before you pay order: questions, safest way to pay, watch, reminder, ask them to get checked, useful? (P-090).
 5 Duplicate watch paragraph in "More about" removed (P-022).
 Measured 1440: 6,882 -> 6,600px; before-you-pay 2,877 -> 2,680. Phone 10.9 -> 10.6 screens. No errors.
-Awaiting Rais's choice.
+Rais: "Build all 6". BUILT on v0/company-review. Live vs built: all 6 present; 6,882 -> 6,576px at 1440, 9,181 -> 8,895 phone; no errors. Duplicate watch link kept on the old (rollback) page via companyExtrasHtml watchLink option.

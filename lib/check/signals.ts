@@ -25,7 +25,7 @@ export const BAND: Record<Band, { label: string; summary: string }> = {
   },
   clear: {
     label: 'In good standing',
-    summary: 'This company keeps up with its legal obligations. The record can’t show the quality of its work — but it’s a good sign of a business that does things properly.',
+    summary: 'This company keeps up with its legal obligations. The record can’t show the quality of its work, so ask for their insurance and get the price in writing.',
   },
 }
 

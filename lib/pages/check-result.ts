@@ -29,7 +29,7 @@ const MEANING: Record<string, string> = {
   'Steady leadership': 'Several directors changed this year. Ask who you’ll be dealing with.',
   'Directors not disqualified': `A director’s name matches someone banned from running companies. It may be someone else with the same name: <a class="link" href="${DISQ_SEARCH}" target="_blank" rel="noopener noreferrer">search the banned list<span class="sr-only"> (opens in a new tab)</span></a>.`,
   'Trading for 2 years or more': 'A new company has no track record yet. That’s not a problem on its own, but keep any deposit small.',
-  'Pays suppliers promptly': 'Large companies must report how fast they pay suppliers. Slow payment can be a sign of cash trouble.',
+  'Pays suppliers within 60 days': 'Large companies must report how fast they pay suppliers. Slow payment can be a sign of cash trouble.',
 }
 
 function rowsHtml(r: PublicReport) {
@@ -75,7 +75,9 @@ function questionsHtml(r: PublicReport) {
   const invite = !r.hobwellRecord && !r.ceased
     ? `If it’s easier than sending certificates over, you can add your insurance and trade details to your free Hobwell page, and I’ll see they’ve been checked: ${claimLink(r.number)}&utm_campaign=company_check`
     : ''
-  const message = `Hi,\n\nBefore we go ahead, could you help me with a few questions?\n\n${r.questions.map(q => `• ${q.text}`).join('\n')}${invite ? `\n\n${invite}` : ''}\n\nThanks very much.`
+  // The invite line is offered, not added: unticked, so the visitor's own message carries no Hobwell link unless they
+  // choose it (Q-096, Q-017; runs/2027-01-01-company-review.md).
+  const message = `Hi,\n\nBefore we go ahead, could you help me with a few questions?\n\n${r.questions.map(q => `• ${q.text}`).join('\n')}\n\nThanks very much.`
   return `<div class="stack gap-3 tier-block">
           <h3 id="ask-title" class="h3">Send them these questions</h3>
           <p>They fit what the record shows.</p>
@@ -84,7 +86,7 @@ function questionsHtml(r: PublicReport) {
             <label for="questions-message">Your message, ready to send</label>
             <textarea id="questions-message" rows="9" data-invite="${e(invite)}">${e(message)}</textarea>
           </div>
-          ${invite ? `<label class="check-row"><input type="checkbox" id="questions-invite" checked> Invite them to show their insurance on Hobwell</label>` : ''}
+          ${invite ? `<label class="check-row"><input type="checkbox" id="questions-invite"> Invite them to show their insurance on Hobwell</label>` : ''}
           <div class="result-actions">
             <button type="button" class="btn btn-secondary" data-copy-message>Copy the message</button>
           </div>
@@ -323,7 +325,6 @@ export function checkResultParts(r: PublicReport) {
         <div class="span-8 stack gap-3">
           <h2 id="before-pay-title" class="h2">Before you pay ${e(name.split(/\s+/).length > 4 ? 'this company' : name)}</h2>
           ${questionsHtml(r)}
-          ${askToCheckHtml(r)}
           <div class="stack gap-3 tier-block">
           <h3 id="pay-title" class="h3">The safest way to pay a deposit</h3>
           <ul class="ticks ticks--done">
@@ -341,30 +342,6 @@ export function checkResultParts(r: PublicReport) {
           ${compareHtml(r)}
           </div>
           ${alreadyPaidHtml(r)}
-          <div class="stack gap-2 tier-block">
-            <h3 id="useful-title" class="h4">Was this check useful?</h3>
-            <div class="useful-row" role="group" aria-labelledby="useful-title">
-              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="useful">Yes, it helped</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="unclear">Not sure what it means</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="missing">It didn’t answer my question</button>
-            </div>
-            <p class="hint" role="status" data-useful-status></p>
-          </div>
-          <form class="stack gap-2 tier-block" data-pmf hidden aria-labelledby="pmf-title">
-            <h3 id="pmf-title" class="h4">One more: how would you feel if you could no longer use Hobwell?</h3>
-            <fieldset class="stack gap-1">
-              <legend class="sr-only">How would you feel if you could no longer use Hobwell?</legend>
-              <label class="choice"><input type="radio" name="pmf" value="very"> Very disappointed</label>
-              <label class="choice"><input type="radio" name="pmf" value="somewhat"> Somewhat disappointed</label>
-              <label class="choice"><input type="radio" name="pmf" value="not"> Not disappointed</label>
-            </fieldset>
-            <div class="field stack gap-1">
-              <label for="pmf-note">What’s the main thing Hobwell does for you? (optional)</label>
-              <textarea id="pmf-note" name="note" rows="2" maxlength="300"></textarea>
-            </div>
-            <p><button type="submit" class="btn btn-secondary btn-sm">Send my answer</button></p>
-            <p class="hint" role="status" data-pmf-status></p>
-          </form>
         </div>
         <aside class="span-4 card stack gap-2 side" aria-label="Keep an eye on this company">
           <form id="watch" class="stack gap-2 watch-form tier-block" data-number="${e(r.number)}" novalidate>
@@ -390,6 +367,35 @@ export function checkResultParts(r: PublicReport) {
             </div>
           </div>
         </aside>
+        <!-- In the order the visitor needs them (P-090): questions, how to pay, keep an eye on it; then the optional
+             invite and the feedback question (runs/2027-01-01-company-review.md). -->
+        <div class="span-8 stack gap-3">
+          ${askToCheckHtml(r)}
+          <div class="stack gap-2 tier-block">
+            <h3 id="useful-title" class="h4">Was this check useful?</h3>
+            <div class="useful-row" role="group" aria-labelledby="useful-title">
+              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="useful">Yes, it helped</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="unclear">Not sure what it means</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="missing">It didn’t answer my question</button>
+            </div>
+            <p class="hint" role="status" data-useful-status></p>
+          </div>
+          <form class="stack gap-2 tier-block" data-pmf hidden aria-labelledby="pmf-title">
+            <h3 id="pmf-title" class="h4">One more: how would you feel if you could no longer use Hobwell?</h3>
+            <fieldset class="stack gap-1">
+              <legend class="sr-only">How would you feel if you could no longer use Hobwell?</legend>
+              <label class="choice"><input type="radio" name="pmf" value="very"> Very disappointed</label>
+              <label class="choice"><input type="radio" name="pmf" value="somewhat"> Somewhat disappointed</label>
+              <label class="choice"><input type="radio" name="pmf" value="not"> Not disappointed</label>
+            </fieldset>
+            <div class="field stack gap-1">
+              <label for="pmf-note">What’s the main thing Hobwell does for you? (optional)</label>
+              <textarea id="pmf-note" name="note" rows="2" maxlength="300"></textarea>
+            </div>
+            <p><button type="submit" class="btn btn-secondary btn-sm">Send my answer</button></p>
+            <p class="hint" role="status" data-pmf-status></p>
+          </form>
+        </div>
       </div>
     </section>
 

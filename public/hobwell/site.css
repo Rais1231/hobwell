@@ -697,7 +697,7 @@ main p.lead.lead--long { text-wrap: pretty; }
 .dark .facts-panel .link { color: var(--link-on-dark); }
 /* Narrow side column: field above its button. */
 .side .watch-row { flex-direction: column; align-items: flex-start; }
-.side .watch-row input { width: 100%; }
+.side .watch-row input { width: 100%; flex: 0 0 auto; } /* In a column, flex-basis 220px became its height. */
 /* Questions shown open in two columns on desktop (site.js adds .faq-open from 1024px; DK-010, DK-062). */
 @media (min-width: 1024px) {
   .grid > .faq-open { grid-column: 1 / -1; }
