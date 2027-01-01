@@ -42,9 +42,9 @@ export function shellHead(p: ShellPage) {
   <meta name="description" content="${escapeHtml(p.description)}">
   <link rel="canonical" href="${escapeHtml(url)}">
   <meta name="theme-color" content="#121A26">
-  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
-  <link rel="icon" href="/hobwell/favicon.svg?v=3" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png?v=3">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+  <link rel="icon" href="/hobwell/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/hobwell/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta property="og:type" content="${escapeHtml(p.ogType ?? 'website')}">
   <meta property="og:url" content="${escapeHtml(url)}">
@@ -71,7 +71,7 @@ export function shellHead(p: ShellPage) {
 export const SITE_HEADER = `<a class="skip" href="#main">Skip to main content</a>
   <header class="header">
     <div class="container">
-      <a class="logo" href="/" aria-label="Hobwell, home"><img src="/hobwell/favicon.svg?v=3" width="28" height="28" alt="" class="logo-mark">hobwell</a>
+      <a class="logo" href="/" aria-label="Hobwell, home"><img src="/hobwell/favicon.svg?v=4" width="28" height="28" alt="" class="logo-mark">hobwell</a>
       <nav id="site-nav" class="nav" aria-label="Main">
         <a class="nav-check" href="/check">Check a builder</a>
         <a href="/tools/quote-analyser">Check a quote</a>

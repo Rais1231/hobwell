@@ -41,3 +41,18 @@ guide). Tokens live in `public/hobwell/home-new.css`; components in the `<style>
 | Fine / Ask first / Serious | Pass / Warning / Fail |
 | sign in | log in, login |
 | never more than a day old | live, real-time |
+
+## Logo (rulebook chapter 34, HF-073 to HF-093; chosen by Rais 1 Jan 2027, option B)
+- **The mark:** the white "h" on a navy square (#121A26, the site's dark band) with a green dot (#8FD3A6, the
+  "fine" green of every check result). The dot means "checked". Wordmark: "hobwell" in the site font, text navy.
+- **Masters (SVG, HF-076/085):** public/hobwell/favicon.svg (rounded, faint light edge so it shows on dark tabs)
+  and public/icon.svg (full-bleed square). Every PNG is rendered from these: favicon-48/96/192, icon-192/512,
+  logo-512 (rounded), apple-touch-icon 180 (square, iOS rounds it), icon-maskable-512 (mark at 72% inside the
+  safe circle), public/favicon.ico (16, 32, 48 only; about 2 KB).
+- **Badge tick:** lib/hob-mark.ts, the same colours (navy disc, green tick). Badge text navy #161B24; on white
+  use the darker green #2E7D4F for small dots and accents (contrast).
+- **Minimum size 16px; clear space** of half the mark's width on every side (HF-078).
+- **Don't** recolour it, stretch it, add effects, or use the old green/gold (HF-079). Same logo everywhere: site,
+  emails, share images, badges, stickers (HF-080).
+- **When changing it,** bump the ?v= on every icon link (shell.ts, app/layout.tsx, manifest, logo-512 in the
+  schema) so browsers and phones fetch the new one.

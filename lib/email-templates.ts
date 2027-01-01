@@ -6,16 +6,17 @@ import type { QuoteAnalysis } from '@/lib/quote-inbox'
 
 export type RenderedEmail = { subject: string; html: string; text: string }
 
-// The Hobwell palette: Hobwell green, deep green, marigold and warm cream (the logo is the "hobwell." wordmark).
+// The site palette (public/hobwell/home-new.css): navy text, blue buttons and links, the green "fine" accent of the
+// logo's dot, white paper and grey surfaces. Moved from the old green, marigold and cream on 1 Jan 2027 with the logo.
 const C = {
-  ink: '#1E4A3E',
-  muted: '#5C6B65',
-  deep: '#1E4A3E',
-  cap: '#2E6A56',
-  sage: '#C8A75A',
-  paper: '#FFF9EE',
-  surface: '#FBF1DE',
-  line: '#EADFC6',
+  ink: '#161B24',
+  muted: '#4F5866',
+  deep: '#1F5FBF',
+  cap: '#4F5866',
+  sage: '#2E7D4F',
+  paper: '#FFFFFF',
+  surface: '#F2F4F7',
+  line: '#DCE1E8',
   white: '#FFFFFF',
 }
 const FONT = "'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif"

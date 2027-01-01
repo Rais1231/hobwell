@@ -14,11 +14,11 @@ const links = [
 export default function NotFound() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FAF9F6] px-5 py-16 font-[family-name:var(--font-jakarta)] text-[#263E34]">
-      <a href="/" aria-label="Hobwell home" className="mb-10 inline-flex items-center gap-3 leading-none text-[#1E4A3E]">
+      <a href="/" aria-label="Hobwell home" className="mb-10 inline-flex items-center gap-3 leading-none text-[#161B24]">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false" className="shrink-0">
-          <rect width="64" height="64" rx="14" fill="#1E4A3E" />
+          <rect width="64" height="64" rx="14" fill="#121A26" />
           <path d="M13 11h9v15.2c2.6-3.1 6.2-4.7 10.4-4.7 7.4 0 11.6 4.8 11.6 13V51h-9V36.4c0-4.3-2-6.6-5.8-6.6-4.3 0-7.2 3-7.2 7.9V51h-9z" fill="#FFFFFF" />
-          <circle cx="51" cy="46.6" r="4.8" fill="#C8A75A" />
+          <circle cx="51" cy="46.6" r="5.2" fill="#8FD3A6" />
         </svg>
         <span className="flex flex-col gap-1.5">
           <span className="font-[family-name:var(--font-jakarta)] text-3xl font-extrabold tracking-[-0.045em]">hobwell</span>

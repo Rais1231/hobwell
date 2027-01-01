@@ -7,10 +7,10 @@ import { BAND, type Band } from '@/lib/check/signals'
 
 const SIZE = { width: 1200, height: 630 }
 const TONE: Record<Band, { bg: string; fg: string }> = {
-  clear: { bg: '#244B3D', fg: '#FFFFFF' },
+  clear: { bg: '#2E7D4F', fg: '#FFFFFF' },
   ask: { bg: '#FAF0DF', fg: '#5C4A2E' },
-  new: { bg: '#F0F3E9', fg: '#263E34' },
-  serious: { bg: '#7A2E22', fg: '#FFFFFF' },
+  new: { bg: '#F2F4F7', fg: '#161B24' },
+  serious: { bg: '#8A1F11', fg: '#FFFFFF' },
 }
 
 export async function GET(req: Request, { params }: { params: Promise<{ number: string }> }) {
@@ -35,27 +35,27 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FAF9F6', padding: '64px 72px', color: '#263E34' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFFFFF', padding: '64px 72px', color: '#161B24' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', fontSize: 40, letterSpacing: -1 }}>
-            hobwell<span style={{ color: '#929E73' }}>.</span>
+            hobwell<span style={{ color: '#2E7D4F' }}>.</span>
           </div>
-          <div style={{ display: 'flex', fontSize: 22, color: '#465245', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
+          <div style={{ display: 'flex', fontSize: 22, color: '#4F5866', letterSpacing: 3, textTransform: 'uppercase' }}>Company check</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {number && <div style={{ display: 'flex', fontSize: 26, color: '#465245', marginBottom: 16 }}>{`Company ${number}`}</div>}
+          {number && <div style={{ display: 'flex', fontSize: 26, color: '#4F5866', marginBottom: 16 }}>{`Company ${number}`}</div>}
           <div style={{ display: 'flex', fontSize: name.length > 34 ? 62 : 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1050 }}>{name}</div>
           {band && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', marginTop: 32 }}>
               <div style={{ display: 'flex', background: tone.bg, color: tone.fg, fontSize: 34, padding: '16px 30px', borderRadius: 999, whiteSpace: 'nowrap' }}>{BAND[band].label}</div>
-              {facts && <div style={{ display: 'flex', marginTop: 18, fontSize: 28, color: '#465245' }}>{facts}</div>}
-              {warning && <div style={{ display: 'flex', marginTop: 12, fontSize: 30, color: '#7A2E22' }}>{`Before you pay: ${warning}`}</div>}
+              {facts && <div style={{ display: 'flex', marginTop: 18, fontSize: 28, color: '#4F5866' }}>{facts}</div>}
+              {warning && <div style={{ display: 'flex', marginTop: 12, fontSize: 30, color: '#8A1F11' }}>{`Before you pay: ${warning}`}</div>}
             </div>
           )}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DDE2D5', paddingTop: 24, fontSize: 24, color: '#465245' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #DCE1E8', paddingTop: 24, fontSize: 24, color: '#4F5866' }}>
           <span>Read from Companies House. Free, no sign-up.</span>
           <span>hobwell.co.uk</span>
         </div>
