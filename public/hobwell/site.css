@@ -653,3 +653,7 @@ main p.lead.lead--long { text-wrap: pretty; }
 .dash .plain.link { min-height: 44px; display: inline-flex; align-items: center; }
 .dash .hb-switch-light[aria-checked="true"] { color: var(--text); }
 .dash nav.row a { min-height: 44px; display: inline-flex; align-items: center; }
+/* A field with an error shows a red border on its input too (the general input rule above is more specific than the
+   aria-invalid rule, so inputs never turned red; found on the support booking form, 1 Jan 2027). */
+.field.has-error input:not([type="radio"]):not([type="checkbox"]), .field.has-error select, .field input[aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--error); border-width: 3px; }
+.dark .field.has-error input:not([type="radio"]):not([type="checkbox"]), .dark .field input[aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--error-on-dark); }

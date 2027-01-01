@@ -43,16 +43,19 @@ function supportHtml() {
       <div class="container grid">
         <form id="book-form" class="span-8 card stack gap-2" novalidate>
           <h2 id="book-title" class="h2">Book business support</h2>
-          <p class="arrival" role="status" data-book-return hidden></p>
+          <div class="notice stack gap-1" role="status" data-book-return hidden></div>
+          <div data-book-again hidden><button type="button" class="btn btn-secondary" data-book-show>Book something else</button></div>
+          <div class="stack gap-2" data-book-fields>
           <div class="field"><label for="book-package">Package</label><select id="book-package" name="package">${options}</select></div>
-          <div class="field"><label for="book-name">Your name</label><input id="book-name" name="name" autocomplete="name" required minlength="2" maxlength="120"></div>
-          <div class="field"><label for="book-email">Email</label><input id="book-email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="200"></div>
-          <div class="field"><label for="book-about">What would you like help with?</label><textarea id="book-about" name="about" rows="4" required minlength="10" maxlength="2000"></textarea></div>
+          <div class="field"><label for="book-name">Your name</label><p class="error" id="book-name-error"></p><input id="book-name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="book-name-error"></div>
+          <div class="field"><label for="book-email">Email</label><p class="error" id="book-email-error"></p><input id="book-email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="200" aria-describedby="book-email-error"></div>
+          <div class="field"><label for="book-about">What would you like help with?</label><p class="error" id="book-about-error"></p><textarea id="book-about" name="about" rows="4" required minlength="10" maxlength="2000" aria-describedby="book-about-error"></textarea></div>
           <label class="check-row"><input type="checkbox" id="book-start" name="start-now"> Please start straight away. I understand that if I cancel within 14 days, I pay only for work already done.</label>
           <p><strong>Price:</strong> <span data-book-total></span></p>
           <div><button id="book-submit" class="btn btn-main" type="submit">Continue to secure payment</button></div>
           <p class="hint" role="status" data-form-status></p>
           <p class="small">You pay on Stripe’s secure page; Hobwell never sees your card. Buying as an individual? You can cancel within 14 days. This is practical business help, not regulated tax, legal or financial advice: when you need that, we’ll point you to a qualified professional.</p>
+          </div>
         </form>
       </div>
     </section>`
@@ -105,10 +108,19 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
     }
 
     const form = $('#book-form'), pkg = $('#book-package'), status = form.querySelector('[data-form-status]'), submit = $('#book-submit');
-    const back = $('[data-book-return]');
+    const back = $('[data-book-return]'), fields = $('[data-book-fields]'), again = $('[data-book-again]');
     const ref = (p.get('paid') || '').toUpperCase();
-    if (/^HS-[0-9A-F]{12}$/.test(ref)) { back.textContent = 'Thank you. Your booking reference is ' + ref + '. You’ll get a confirmation email shortly, and we’ll be in touch within one working day.'; back.hidden = false; track('Support package paid'); }
-    else if (p.has('cancelled')) { back.textContent = 'Payment cancelled, and nothing was charged. You can try again below whenever you’re ready.'; back.hidden = false; }
+    // After paying: a clear confirmation, and the form put away so it doesn't invite paying twice (GJ-045, CJ-017).
+    if (/^HS-[0-9A-F]{12}$/.test(ref)) {
+      back.classList.add('is-clear');
+      const title = document.createElement('p'); title.className = 'h4'; title.textContent = 'Booked and paid';
+      const text = document.createElement('p'); text.textContent = 'Your booking reference is ' + ref + '. You’ll get a confirmation email shortly, and we’ll be in touch on WhatsApp within one working day.';
+      back.replaceChildren(title, text); back.hidden = false; fields.hidden = true; again.hidden = false;
+      track('Support package paid');
+    } else if (p.has('cancelled')) {
+      back.classList.add('is-ask'); back.textContent = 'Payment cancelled, and nothing was charged. You can try again below whenever you’re ready.'; back.hidden = false;
+    }
+    $('[data-book-show]').addEventListener('click', () => { fields.hidden = false; again.hidden = true; $('#book-name').focus(); });
     const byEmail = () => pkg.value === 'admin';
     const update = () => {
       const price = pkg.selectedOptions[0].dataset.price;
@@ -117,6 +129,7 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
       status.textContent = byEmail() ? 'Opens your email with your request ready to send. We agree the hours before anything is charged.' : '';
     };
     pkg.addEventListener('change', update);
+    form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('has-error') && e.target.checkValidity()) { f.classList.remove('has-error'); e.target.removeAttribute('aria-invalid'); } });
     document.querySelectorAll('[data-package]').forEach(b => b.addEventListener('click', () => {
       pkg.value = b.dataset.package; update();
       form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -125,13 +138,17 @@ function pageScript(bands: { upTo: number | null; fee: number }[]) {
     update();
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
-      const bad = [...form.elements].find(f => f.willValidate && !f.checkValidity());
-      if (bad) {
-        const label = (bad.labels && bad.labels[0] ? bad.labels[0].textContent : 'this field').trim();
-        status.textContent = 'Error: ' + (bad.validity.typeMismatch ? 'enter a valid email address, like name@example.com.' : bad.id === 'book-about' ? 'tell us a little more about what you’d like help with.' : 'complete “' + label + '”.');
-        bad.setAttribute('aria-invalid', 'true'); bad.focus(); return;
+      // Each problem is shown beside its own field (chapter 35, CJ-058); the cursor goes to the first one.
+      const MESSAGES = { 'book-name': 'Error: enter your name.', 'book-email': 'Error: enter an email address, like name@example.com.', 'book-about': 'Error: tell us a little more about what you’d like help with (at least 10 characters).' };
+      let first = null;
+      for (const f of ['book-name', 'book-email', 'book-about'].map(id => document.getElementById(id))) {
+        const ok = f.checkValidity();
+        f.closest('.field').classList.toggle('has-error', !ok);
+        document.getElementById(f.id + '-error').textContent = ok ? '' : MESSAGES[f.id];
+        if (ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); first = first || f; }
       }
+      status.textContent = '';
+      if (first) { first.focus(); return; }
       const start = $('#book-start').checked;
       if (byEmail()) {
         const body = 'Name: ' + $('#book-name').value + '\\nEmail: ' + $('#book-email').value + '\\n\\n' + $('#book-about').value + (start ? '\\n\\nPlease start straight away.' : '');
