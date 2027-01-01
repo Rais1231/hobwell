@@ -38,7 +38,8 @@ content change, not done. Note: headless browsers report pointer "none", so the 
 ## Homepage text (after #323)
 Rais: "font sizing unbalanced, too many sizes?" Measured: 5 sizes (48/36/24/19/16, GOV.UK's scale, fine as a set) but
 5 per view on screen 1 and 4 on screen 4 (V-002), 7 size-and-weight styles, small-and-grey text stacked around the
-headline (T-048, C-033, H-092), 12 bold lead-ins (TX-091), a 24px card title under a 36px heading, 4 paragraphs at
+headline (T-048, C-033, H-092), 12 bold lead-ins (CORRECTED: TX-091 covers long runs of bold, not short lead-ins;
+this cut was a judgement Rais approved from the side-by-side, not a rule fail), a 24px card title under a 36px heading, 4 paragraphs at
 42-43 cpl, FAQ questions styled as headings but not headings (Y-027), tightened small headings (TX-026). Passed:
 contrast, heading order, sentence and paragraph length, link underlines, no caps or italics. Tested live side by side;
 Rais: "build it" and "we should do these side-by-side comparisons for future edits".
