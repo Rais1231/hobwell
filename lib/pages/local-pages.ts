@@ -509,7 +509,9 @@ export async function tradePlacePage(location: Location, trade: TownTrade) {
   const quotes = activity.quotes
   const range = prices.length ? [Math.min(...prices.map(p => p.low)), Math.max(...prices.map(p => p.high))] : null
 
+  // The town's own photo only where this page is about that exact town; never a nearby town's (F-068, F-072).
   const checksAside = `
+          ${townPhoto(location.slug)}
           <div class="card stack gap-2">
             <p class="h3">Hobwell checks every ${e(trade.singular)} before they quote</p>
             <ul class="ticks ticks--done">${[CREDENTIALS.identity.label, CREDENTIALS.insurance.label, ...(trade.extraCheck ? [trade.extraCheck] : [])].map(l => `<li>${e(l)}</li>`).join('')}</ul>

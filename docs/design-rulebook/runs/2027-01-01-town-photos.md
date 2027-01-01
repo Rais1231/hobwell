@@ -47,3 +47,10 @@ Limited", there before). The right file loads for the screen size. No console er
 
 ## Still best
 Rais's own photos (a real homeowner, a real trade, the founder) rank above all of these (F-004, F-077).
+
+## Added later the same day (Rais: "add town photos in places where it would feel good, don't add too many")
+Where else a photo passes chapter 13: only pages about that exact town. Added to the trade-in-town pages for the
+same 9 towns (45 pages, e.g. /plumbers/high-wycombe), at the top of the side panel, one photo per page (F-071).
+Not added: trade hubs, counties and other places (a High Wycombe photo labelled for Flackwell Heath or Birmingham
+would be untrue or irrelevant: F-068, F-072), research, tools, guides and company pages (decoration: F-002,
+F-062). Runner scripts at 7 sizes on /plumbers/high-wycombe and /electricians/oxford: no fails.
