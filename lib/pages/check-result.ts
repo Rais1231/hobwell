@@ -356,6 +356,21 @@ export function checkResultParts(r: PublicReport) {
             </div>
             <p class="hint" role="status" data-useful-status></p>
           </div>
+          <form class="stack gap-2 tier-block" data-pmf hidden aria-labelledby="pmf-title">
+            <h3 id="pmf-title" class="h4">One more: how would you feel if you could no longer use Hobwell?</h3>
+            <fieldset class="stack gap-1">
+              <legend class="sr-only">How would you feel if you could no longer use Hobwell?</legend>
+              <label class="choice"><input type="radio" name="pmf" value="very"> Very disappointed</label>
+              <label class="choice"><input type="radio" name="pmf" value="somewhat"> Somewhat disappointed</label>
+              <label class="choice"><input type="radio" name="pmf" value="not"> Not disappointed</label>
+            </fieldset>
+            <div class="field stack gap-1">
+              <label for="pmf-note">What’s the main thing Hobwell does for you? (optional)</label>
+              <textarea id="pmf-note" name="note" rows="2" maxlength="300"></textarea>
+            </div>
+            <p><button type="submit" class="btn btn-secondary btn-sm">Send my answer</button></p>
+            <p class="hint" role="status" data-pmf-status></p>
+          </form>
         </div>
       </div>
     </section>
@@ -411,12 +426,36 @@ export function checkResultParts(r: PublicReport) {
       .then(res => (res.status === 200 ? res.json() : null))
       .then(d => { const n = Number(d && d.checked); if (!Number.isInteger(n) || n < 3) return; const el = $('[data-checked-count]'); el.textContent = 'Checked by ' + n.toLocaleString('en-GB') + ' people on Hobwell in the last 30 days'; el.hidden = false; })
       .catch(() => {});
+    // The product-market fit question (question 'pmf'): once per browser, only for people who found a check useful and
+    // have done at least 2 of the 4 checks (the one journey store, hobwell:checks-done). Then an invite to talk to Rais.
+    function offerPmf() {
+      const form = $('[data-pmf]');
+      if (!form) return;
+      try {
+        if (localStorage.getItem('hobwell:pmf-asked')) return;
+        const done = Object.keys(JSON.parse(localStorage.getItem('hobwell:checks-done') || '{}')).length;
+        if (done < 2) return;
+      } catch { return; }
+      form.hidden = false;
+      form.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const picked = form.querySelector('input[name=pmf]:checked');
+        const status = $('[data-pmf-status]');
+        if (!picked) { status.textContent = 'Error: choose one answer first.'; form.querySelector('input[name=pmf]').focus(); return; }
+        form.querySelectorAll('input, textarea, button').forEach(x => { x.disabled = true; });
+        try { localStorage.setItem('hobwell:pmf-asked', String(Date.now())); } catch {}
+        track('Fit question answered', { answer: picked.value });
+        try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'pmf', answer: picked.value, note: $('#pmf-note').value.trim() }) }); } catch {}
+        status.innerHTML = 'Thank you. Rais, who started Hobwell, reads every answer. Got 10 minutes to tell him more? <a class="link" href="https://wa.me/447561453337?text=' + encodeURIComponent('Hi Rais, about Hobwell: ') + '" target="_blank" rel="noopener noreferrer">Message Rais on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>';
+      });
+    }
     // "Was this check useful?" (lib/visitor-feedback.ts, question 'result-useful'): anonymous, one answer per visit.
     document.querySelectorAll('[data-useful-answer]').forEach(b => b.addEventListener('click', async () => {
       document.querySelectorAll('[data-useful-answer]').forEach(x => { x.disabled = true; });
       track('Check rated', { answer: b.dataset.usefulAnswer, where: 'result' });
       try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'result-useful', answer: b.dataset.usefulAnswer }) }); } catch {}
       $('[data-useful-status]').textContent = 'Thank you. It helps us make the check clearer.';
+      if (b.dataset.usefulAnswer === 'useful') offerPmf();
     }));
     $('[data-print]')?.addEventListener('click', () => print());
     $('[data-share]')?.addEventListener('click', async ev => {
