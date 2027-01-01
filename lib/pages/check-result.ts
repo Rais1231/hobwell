@@ -347,6 +347,18 @@ export function checkResultParts(r: PublicReport) {
             </div>
             <p class="watch-status" role="status"></p>
           </form>
+          <div class="stack gap-2 tier-block" data-remind data-number="${e(r.number)}" data-name="${e(niceName(r.name))}">
+            <h3 id="remind-title" class="h3">Paying in stages? Add a reminder to check again.</h3>
+            <p>It goes in your own calendar, with a link back to this check. Nothing is sent to us.</p>
+            <div class="field stack gap-1">
+              <label for="remind-date">Date of your next payment</label>
+              <input id="remind-date" type="date" class="input-short-date">
+            </div>
+            <div class="result-actions">
+              <a class="btn btn-secondary" data-remind-ics href="#remind-title">Add to my calendar</a>
+              <a class="link link-tap" data-remind-google href="#remind-title" target="_blank" rel="noopener noreferrer">Google Calendar<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
           <div class="stack gap-2 tier-block">
             <h3 id="useful-title" class="h4">Was this check useful?</h3>
             <div class="useful-row" role="group" aria-labelledby="useful-title">
@@ -426,6 +438,28 @@ export function checkResultParts(r: PublicReport) {
       .then(res => (res.status === 200 ? res.json() : null))
       .then(d => { const n = Number(d && d.checked); if (!Number.isInteger(n) || n < 3) return; const el = $('[data-checked-count]'); el.textContent = 'Checked by ' + n.toLocaleString('en-GB') + ' people on Hobwell in the last 30 days'; el.hidden = false; })
       .catch(() => {});
+    // "Check again before your next payment" (runs/2027-01-01-calendar-reminder.md): a reminder in the homeowner's own
+    // calendar with a link back here. Nothing is stored; /api/calendar builds the file from the query.
+    (() => {
+      const box = $('[data-remind]');
+      if (!box) return;
+      const input = $('#remind-date');
+      const iso = d => d.toISOString().slice(0, 10);
+      const now = new Date();
+      input.min = iso(now);
+      input.max = iso(new Date(now.getTime() + 700 * 86400000));
+      input.value = iso(new Date(now.getTime() + 14 * 86400000));
+      const update = () => {
+        const date = input.value && input.value >= input.min && input.value <= input.max ? input.value : input.min;
+        const n = box.dataset.number, name = box.dataset.name, ymd = date.replace(/-/g, '');
+        const link = 'https://hobwell.co.uk/check/' + n + '?utm_source=calendar&utm_medium=reminder';
+        $('[data-remind-ics]').href = '/api/calendar?' + new URLSearchParams({ n, date, name });
+        $('[data-remind-google]').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'Check ' + name + ' again before paying', dates: ymd + 'T090000/' + ymd + 'T091500', details: 'Before your next payment, check the company’s official record is still clear: ' + link });
+      };
+      input.addEventListener('change', update);
+      update();
+      box.querySelectorAll('[data-remind-ics], [data-remind-google]').forEach(a => a.addEventListener('click', () => track('Reminder added', { how: a.hasAttribute('data-remind-ics') ? 'calendar' : 'google' })));
+    })();
     // The product-market fit question (question 'pmf'): once per browser, only for people who found a check useful and
     // have done at least 2 of the 4 checks (the one journey store, hobwell:checks-done). Then an invite to talk to Rais.
     function offerPmf() {
