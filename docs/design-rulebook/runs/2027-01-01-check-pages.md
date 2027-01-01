@@ -25,10 +25,11 @@ trust 9, ethics 23 and our business 29 weigh most here); facts checked in the co
 Runner fixes (false alarms): L-075 measured headings in hidden sections; C-015 missed that a result card's company
 name is underlined.
 
-## Left for Rais
-- W-048 title length: company page titles are "Name, Town: company check (est. YEAR) | Hobwell", 66 to 90 characters
-  for long names. About 3,000 of these pages are indexed, and identical SEO was agreed at launch, so not changed.
-  Suggested: when over 65 characters, drop "(est. YEAR)" first, then the town. Google cuts long titles anyway.
+## W-048 title length (decided by Rais, 1 Jan 2027: "Shorten long company titles as suggested")
+Company page titles are "Name, Town: company check (est. YEAR) | Hobwell". Over 65 characters, the year is now
+dropped first, then the town (app/check/[number]/route.ts pageTitle, TITLE_MAX 65). Titles that fit are unchanged.
+Tested as Googlebot: Tesco 66 to 54 characters (town kept), Hengrui Import and Export 90 to 63 (both dropped),
+Google UK 62 unchanged. Share titles (og:title) unchanged. Branch v0/company-titles, stacked on #285.
 
 ## Pass
 Search: combobox, example hint, 2-character minimum (fixed in batch 1), no-results help, sole-trader route, phone
@@ -52,4 +53,4 @@ Not built: 2 (deadlines can be extended, so "late" is uncertain; the register's 
 3 (no real benchmark source yet).
 
 ## Checks
-Types pass. Runner scripts at 7 sizes on all 6 pages: no fails except W-048 (left for Rais). No console errors.
+Types pass. Runner scripts at 7 sizes on all 6 pages: no fails (W-048 fixed after Rais's decision). No console errors.
