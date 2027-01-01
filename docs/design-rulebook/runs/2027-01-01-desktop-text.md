@@ -26,3 +26,19 @@ Problems (same at all three widths, so it is layout, not scaling):
   columns (signature element: ask). 3 Keep dates, money, phone numbers and "2 years" on one line (non-breaking
   spaces). 4 Long section headings wrap into 2 balanced lines (max about 18em). 5 Small fixes: helper text line
   height 1.5, button labels never wrap, heading spacing, facts panel link. Then re-run text.js at 3 widths.
+
+## Built (Rais: "build all of them, 2x2 is fine"), branch v0/text-fit, stacked on #315
+1 Rows with a thin side panel are 7 + 5 columns on laptops (town photo panel excepted); homepage example and facts 6 + 6.
+2 Homepage 4 checks 2 x 2 on laptops; "Helping a parent or friend?" and "When you pay" side by side under them (they
+  had been squeezed into one 80px grid column); /check answer list 2 x 2 with the badge above its text.
+3 public/hobwell/keep-together.js (shell + homepage): non-breaking spaces inside dates, "£x to £y", "2 years",
+  phone numbers (+44 too), postcodes, "Company 12345678", "1 in 7"; word joiner in "30-minute", "90-day".
+4 Section headings max 18em (balanced 2 lines); 5 .small/.hint line height 1.5, buttons never wrap on laptops,
+  headings inside groups get more space above than below, fact values balanced, help page groups not split twice.
+Checker fixes: ignore 1px screen-reader text, and items that put a note on its own line.
+
+## Results (text.js, 11 pages, same at 1366/1440/1920; live before > branch)
+Narrow under 30 cpl 33 > 2 (both /business card descriptions: short card text, allowed by TX-038/039).
+Short running lines 6 > 3 (cards and a 44-cpl panel). Values split 3 > 0. Long headings 3 > 0. One-word last lines
+5 > 2. Long link/button labels 2 > 0. Tight small text 2 > 0. Heading spacing 1 > 0. "Add the PDF" flag is a false
+alarm (one line, 48px button). Phones: same sizes, no overflow, FAQs closed, no script errors.

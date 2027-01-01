@@ -16,7 +16,7 @@ button, input, textarea { font-family: inherit; }
 .h2 { font-size: var(--step-h2); line-height: 1.15; font-weight: var(--weight-strong); letter-spacing: -0.015em; text-wrap: balance; color: var(--text-strong); }
 .h3 { font-size: var(--step-h3); line-height: 1.25; font-weight: var(--weight-strong); letter-spacing: -0.01em; color: var(--text-strong); }
 .lead { font-size: var(--step-lead); line-height: 1.45; color: var(--text-muted); }
-.small { font-size: var(--step-small); line-height: 1.45; color: var(--text-muted); }
+.small { font-size: var(--step-small); line-height: 1.5; color: var(--text-muted); }
 .label { font-size: var(--step-small); font-weight: var(--weight-strong); }
 .rows dd, .num, .tabular { font-variant-numeric: tabular-nums; }
 /* Measure: about 70 characters, measured in Atkinson (34em gave 76). Not ch: 1ch is the wide zero, so it overcounts. */
@@ -79,7 +79,7 @@ main p.lead { text-wrap: balance; }
 /* Fields: visible label and hint outside the box (GOV.UK, NN/g), edges 3:1 (WCAG 1.4.11). */
 .field { display: flex; flex-direction: column; gap: var(--s-1); width: 100%; }
 .field label { font-weight: var(--weight-strong); }
-.hint { font-size: var(--step-small); line-height: 1.4; color: var(--text-muted); }
+.hint { font-size: var(--step-small); line-height: 1.5; color: var(--text-muted); }
 .dark .field label { color: var(--text-on-dark); }
 .dark .hint { color: var(--text-on-dark-muted); }
 .search { position: relative; display: flex; gap: var(--s-1); padding: var(--s-1); background: var(--surface-raised); border: 2px solid var(--border-control); border-radius: 16px; width: 100%; }
@@ -707,9 +707,35 @@ main p.lead.lead--long { text-wrap: pretty; }
 }
 /* Help page: topic groups in two columns on desktop, answers open (site.js, data-faq). */
 .help-groups { display: grid; gap: var(--s-4); }
-@media (min-width: 1024px) { .help-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; } }
+@media (min-width: 1024px) { .help-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; } .help-groups .faq-open { display: flex; flex-direction: column; } }
 /* Top headings keep a readable line on wide rows (DK-044: about 20 to 35 characters at display sizes). */
 main .h1 { max-width: 17.5em; }
 /* Text beside its table on desktop (town planning figures). */
 .split-2 { display: grid; gap: var(--s-3); }
 @media (min-width: 1024px) { .split-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; } }
+
+/* Chapter 38, fitting text on laptops and desktops (runs/2027-01-01-desktop-text.md). Small text needs more line
+   height, not less (TX-071, TX-079): .small and .hint are 1.5 above. */
+@media (min-width: 1024px) {
+  /* A thin side panel holding sentences read at 30-37 characters a line (TX-034, TX-040): main 7 columns, side 5, so
+     both read at 45 or more (TX-031). The town page's photo panel (start-9) keeps its narrow width. */
+  .grid:has(> .span-4:not(.start-9)) > .span-8 { grid-column: span 7; }
+  .grid:has(> .span-8) > .span-4:not(.start-9) { grid-column: span 5; }
+  /* Four thin columns of steps (24 characters a line) become 2 x 2 (TX-040, NNDISP's 2 x 2 comparison). */
+  .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); row-gap: var(--s-6); }
+  /* Under the 4 checks: "Helping a parent or friend?" and "When you pay" side by side, half the row each (they sat in
+     one grid column, about 80px wide). */
+  .checks ~ .route-share, .checks ~ .route-after { grid-column: span 6; }
+  .checks ~ .route-share { padding-top: var(--s-3); border-top: 1px solid var(--border-subtle); }
+  .facts dd { text-wrap: balance; }
+  .answer-list li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+  .answer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-4); }
+  /* Section headings break into balanced lines of about 35 characters, not one 45-character line (TX-041, TX-046). */
+  main .h2 { max-width: 18em; }
+  /* Button labels never wrap on a computer (TX-056, TX-057). */
+  .btn { white-space: nowrap; }
+}
+/* A heading inside a group sits closer to its own text than to what came before (TX-074: 1.5 times or more). */
+main .stack > .h3:not(:first-child), main .stack > .h4:not(:first-child) { margin-top: var(--s-2); }
+/* Phones and tablets: those two blocks take the full row. */
+@media (max-width: 1023px) { .checks ~ .route-share, .checks ~ .route-after { grid-column: 1 / -1; } }

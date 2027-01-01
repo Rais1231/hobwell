@@ -35,7 +35,8 @@
   <script src="/hobwell/site-core.js" defer></script>
   <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
   <script src="/hobwell/journey.js" defer></script>
-  <link rel="stylesheet" href="/hobwell/site.css?v=90">
+  <script src="/hobwell/keep-together.js?v=3" defer></script>
+  <link rel="stylesheet" href="/hobwell/site.css?v=92">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -108,7 +109,7 @@
          (/api/check/count) and stays hidden until there's enough to say. Also the phone's first picture of the product. -->
     <section class="section section--short preview" aria-labelledby="preview-title">
       <div class="container grid top">
-        <div class="span-7 stack gap-3">
+        <div class="span-6 stack gap-3">
           <h2 id="preview-title" class="h2">What you’ll see in seconds</h2>
           <figure class="preview-card stack gap-2" aria-label="Example check of a made-up company">
             <p class="preview-tag">Example: a made-up company</p>
@@ -125,7 +126,7 @@
           </figure>
           <p class="proof-count" data-site-count hidden></p>
         </div>
-        <ul class="span-5 trust-list stack gap-3" aria-label="Why you can trust the check">
+        <ul class="span-6 trust-list stack gap-3" aria-label="Why you can trust the check">
           <!-- Weak points HW-017, HW-018 (Tversky and Kahneman: losses weigh more; an anchor for what's at stake). Exact
                figures from the linked page, dated (R-047). -->
           <li><strong>1 in 7 home improvement complaints involves a scam or rogue trader.</strong> That’s 5,230 of 36,534 complaints to the Citizens Advice Consumer Service, July 2024 to June 2025. <a class="link" href="https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/shoddy-tradeswork-is-sparking-more-than-700-complaints-a-week-says-citizens/">Citizens Advice, August 2025</a></li>

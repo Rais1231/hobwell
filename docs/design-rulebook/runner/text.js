@@ -12,7 +12,7 @@
   // Lines of an element: distinct line tops from its text's client rects.
   const lineTops = el => {
     const r = document.createRange(); r.selectNodeContents(el);
-    const tops = [...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top));
+    const tops = [...r.getClientRects()].filter(x => x.width > 2 && x.height > 2).map(x => Math.round(x.top));
     return [...new Set(tops)];
   };
   // Words on the last line: walk text nodes, measure each word's top.
@@ -34,7 +34,8 @@
   out.sizes = sizes;
 
   // Measure per paragraph (TX-031..040)
-  [...main.querySelectorAll('p, li, dd')].filter(e => vis(e) && e.innerText.trim().length > 60 && !e.querySelector('p, li, ul, ol')).forEach(e => {
+  // Items that put a note on its own line (name, then price) are two short lines by design, not a narrow column.
+  [...main.querySelectorAll('p, li, dd')].filter(e => vis(e) && e.innerText.trim().length > 60 && !e.querySelector('p, li, ul, ol, .row-note, .badge')).forEach(e => {
     const lines = lineTops(e).length;
     if (lines < 2) return;
     const cpl = Math.round(e.innerText.trim().length / lines);
@@ -55,7 +56,7 @@
   });
 
   // Values split across lines (TX-053, TX-054)
-  const valueRe = /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b|£\s?[\d,]+(\.\d\d)?( to £[\d,]+)?|\b0\d{3,4} ?\d{3} ?\d{3,4}\b|\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b|\b\d+ (days|months|years|weeks)\b/g;
+  const valueRe = /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b|£\s?[\d,]+(\.\d\d)?( to £[\d,]+)?|(?:\+44 ?|\b0)\d{2,4} ?\d{3} ?\d{3,4}\b|\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b|\b\d+ (days|months|years|weeks)\b/g;
   const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   let tn; while ((tn = tw.nextNode())) {
     if (!tn.parentElement || !vis(tn.parentElement)) continue;
