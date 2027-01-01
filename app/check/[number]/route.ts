@@ -13,7 +13,7 @@ import { buildReport, type Report } from '@/lib/check/report'
 import { workRecordsHtml } from '@/lib/pages/work-records'
 import { pageLimited } from '@/lib/verified-crawler'
 import { checkResultLoadingHead, checkResultPage, checkResultParts, type CheckResultSeo } from '@/lib/pages/check-result'
-import { notFoundPage, unavailablePage } from '@/lib/pages/error-pages'
+import { busyPage, notFoundPage, unavailablePage } from '@/lib/pages/error-pages'
 import { workRecords } from '@/lib/signoffs'
 
 // Serves /check/[number] with the company's title, description, share preview and report already in the HTML,
@@ -285,10 +285,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
   const number = normaliseNumber(raw)
 
   // Invalid numbers and unknown companies still get the page (it explains the problem), but as a 404 that isn't indexed.
-  if (!number) return new Response(noIndex(html), { status: 404, headers: { ...headers, 'Cache-Control': 'public, max-age=300' } })
+  // On the new design these use its own error pages, not the old template (found in testing, 1 Jan 2027).
+  if (!number) return new Response(NEW_DESIGN ? notFoundPage(raw) : noIndex(html), { status: 404, headers: { ...headers, 'Cache-Control': 'public, max-age=300' } })
   if (number !== raw) return Response.redirect(new URL(`/check/${number}`, siteOrigin(req)), 308)
 
-  if (await pageLimited(req, 'page', 120)) return new Response(noIndex(html), { status: 429, headers: { ...headers, 'Retry-After': '600' } })
+  if (await pageLimited(req, 'page', 120)) return new Response(NEW_DESIGN ? busyPage(number) : noIndex(html), { status: 429, headers: { ...headers, 'Cache-Control': 'no-store', 'Retry-After': '600' } })
 
   const reportPromise = buildReport(number)
 

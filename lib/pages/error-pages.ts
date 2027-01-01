@@ -77,3 +77,29 @@ export function unavailablePage(number?: string) {
     scripts: `<script>document.querySelector('[data-retry]')?.addEventListener('click', () => location.reload());</script>`,
   })
 }
+
+/** Too many company checks from one connection in a short time (rate limit, 429). Says what happened, what to do,
+ *  and when (Y-092); the wait matches the Retry-After the server sends (10 minutes). Found in testing, 1 Jan 2027:
+ *  this used to fall back to the old page design. */
+export function busyPage(number?: string) {
+  const official = number
+    ? `https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(number)}`
+    : 'https://find-and-update.company-information.service.gov.uk/'
+  const body = `
+    <section class="section section--short" aria-labelledby="page-title">
+      <div class="container grid">
+        <div class="span-8 stack gap-4">
+          <div class="stack gap-2">
+            <h1 id="page-title" class="h1 h1--result">Too many checks in a short time</h1>
+            <p>We’ve had a lot of company checks from this connection, so we’ve paused them for a moment. Nothing is wrong with your search.</p>
+            <p>Please try again in 10 minutes, or look the company up on Companies House directly.</p>
+          </div>
+          <div class="qc-actions">
+            <a class="btn btn-secondary" href="${official}" target="_blank" rel="noopener noreferrer">Open Companies House<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          ${mainLinks}
+        </div>
+      </div>
+    </section>`
+  return shellPage({ title: 'Too many checks | Hobwell', description: 'Too many company checks in a short time.', path: '/check', noindex: true, body })
+}
