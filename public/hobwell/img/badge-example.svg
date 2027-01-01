@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="104" viewBox="0 0 360 104" role="img" aria-label="Example badge: Northline Plumbing &amp; Heating, ID and insurance checked by Hobwell. Active Ltd, 7 years trading. 12 jobs went ahead, 9 promises kept.">
   <title>Example badge: Northline Plumbing &amp; Heating, ID and insurance checked by Hobwell. Active Ltd, 7 years trading. 12 jobs went ahead, 9 promises kept.</title>
-  <rect x="0.5" y="0.5" width="359" height="103" rx="16" fill="#FFF9EE" stroke="#EADFC6"/>
-  <circle cx="50" cy="52" r="38" fill="#FBF1DE"/>
-  <svg x="22" y="24" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#1E4A3E"/><path d="M20.5 32.5l7.8 7.8L44 24.6" fill="none" stroke="#C8A75A" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <circle cx="103" cy="23.8" r="3" fill="#C8A75A"/><text x="111" y="27" font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#2E6A56">ID &amp; INSURANCE CHECKED BY HOBWELL</text>
-  <text x="100" y="49" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.2" fill="#1E4A3E">Northline Plumbing &amp; Heating</text>
-  <text x="100" y="67" font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#1E4A3E">Active Ltd · 7 years trading</text>
-  <text x="100" y="82" font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3F5C53">12 jobs went ahead · 9 promises kept</text>
+  <rect x="0.5" y="0.5" width="359" height="103" rx="16" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <circle cx="50" cy="52" r="38" fill="#F2F4F7"/>
+  <svg x="22" y="24" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#121A26"/><path d="M20.5 32.5l7.8 7.8L44 24.6" fill="none" stroke="#8FD3A6" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <circle cx="103" cy="23.8" r="3" fill="#2E7D4F"/><text x="111" y="27" font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#2E7D4F">ID &amp; INSURANCE CHECKED BY HOBWELL</text>
+  <text x="100" y="49" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.2" fill="#161B24">Northline Plumbing &amp; Heating</text>
+  <text x="100" y="67" font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#161B24">Active Ltd · 7 years trading</text>
+  <text x="100" y="82" font-family="'Figtree', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4F5866">12 jobs went ahead · 9 promises kept</text>
 </svg>

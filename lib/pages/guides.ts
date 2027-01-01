@@ -250,7 +250,7 @@ export async function guidePage(slug: string, origin: string) {
           dateModified: d.reviewed,
           url: `${origin}${path}`,
           author: { '@type': 'Organization', name: 'Hobwell', url: origin },
-          publisher: { '@type': 'Organization', name: 'Hobwell', url: origin, logo: { '@type': 'ImageObject', url: `${origin}/hobwell/icons/logo-512.png?v=2` } },
+          publisher: { '@type': 'Organization', name: 'Hobwell', url: origin, logo: { '@type': 'ImageObject', url: `${origin}/hobwell/icons/logo-512.png?v=3` } },
         },
         ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
       ],

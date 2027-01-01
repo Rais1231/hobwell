@@ -296,7 +296,7 @@ const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: `${ORIGIN}${item.path}` })),
 })
-const hobwellOrg = { '@type': 'Organization', name: 'Hobwell', url: ORIGIN, logo: `${ORIGIN}/hobwell/icons/logo-512.png?v=2` }
+const hobwellOrg = { '@type': 'Organization', name: 'Hobwell', url: ORIGIN, logo: `${ORIGIN}/hobwell/icons/logo-512.png?v=3` }
 const postcodePlace = (code: string, name: string) => ({ '@type': 'Place', name, address: { '@type': 'PostalAddress', postalCode: code, addressCountry: 'GB' } })
 
 /** A business with a public Hobwell record (ID and insurance checked, opted in to the open directory). */

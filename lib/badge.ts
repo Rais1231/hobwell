@@ -66,10 +66,10 @@ export function badgeSvg(f: BadgeFacts) {
   const { company, track } = f
   // Heading, name, then whichever facts exist, centred as a block so two to four lines all sit evenly.
   const rows = [
-    { size: 9, gap: 0, svg: (y: number) => `<circle cx="${TEXT_X + 3}" cy="${y - 3.2}" r="3" fill="#C8A75A"/><text x="${TEXT_X + 11}" y="${y}" ${sans} font-size="9" font-weight="700" letter-spacing="1.1" fill="#2E6A56">${xml(BADGE_HEADING)}</text>` },
-    { size: 17, gap: 7, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif" font-size="${nameSize(f.name)}" font-weight="800" letter-spacing="-0.2" fill="#1E4A3E">${xml(clip(f.name, 32))}</text>` },
-    ...(company ? [{ size: 11.5, gap: 5, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" ${sans} font-size="11.5" fill="#1E4A3E">${xml(clip(company, 38))}</text>` }] : []),
-    ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" ${sans} font-size="11" fill="#3F5C53">${xml(clip(track, 40))}</text>` }] : []),
+    { size: 9, gap: 0, svg: (y: number) => `<circle cx="${TEXT_X + 3}" cy="${y - 3.2}" r="3" fill="#2E7D4F"/><text x="${TEXT_X + 11}" y="${y}" ${sans} font-size="9" font-weight="700" letter-spacing="1.1" fill="#2E7D4F">${xml(BADGE_HEADING)}</text>` },
+    { size: 17, gap: 7, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif" font-size="${nameSize(f.name)}" font-weight="800" letter-spacing="-0.2" fill="#161B24">${xml(clip(f.name, 32))}</text>` },
+    ...(company ? [{ size: 11.5, gap: 5, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" ${sans} font-size="11.5" fill="#161B24">${xml(clip(company, 38))}</text>` }] : []),
+    ...(track ? [{ size: 11, gap: 4, svg: (y: number) => `<text x="${TEXT_X}" y="${y}" ${sans} font-size="11" fill="#4F5866">${xml(clip(track, 40))}</text>` }] : []),
   ]
   const blockHeight = rows.reduce((sum, r) => sum + r.size + r.gap, 0)
   let y = (height - blockHeight) / 2
@@ -81,8 +81,8 @@ export function badgeSvg(f: BadgeFacts) {
     .join('\n  ')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${xml(f.label)}">
   <title>${xml(f.label)}</title>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="#FFF9EE" stroke="#EADFC6"/>
-  <circle cx="50" cy="52" r="38" fill="#FBF1DE"/>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="#FFFFFF" stroke="#DCE1E8"/>
+  <circle cx="50" cy="52" r="38" fill="#F2F4F7"/>
   <svg x="22" y="24" width="56" height="56" viewBox="${CHECK_MARK_VIEWBOX}" aria-hidden="true">${CHECK_MARK_SVG}</svg>
   ${lines}
 </svg>`
