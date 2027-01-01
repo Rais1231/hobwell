@@ -1,4 +1,6 @@
 import 'server-only'
+import { closuresReport, type ClosuresReport } from '@/lib/research/closures'
+import { AREA_TOWNS } from '@/lib/research/local-trades'
 import { escapeHtml, safeJson } from '@/lib/page-template'
 import { localCompanies, type LocalCompany } from '@/lib/check/local-companies'
 import { sicForTrade } from '@/lib/check/local-links'
@@ -293,6 +295,25 @@ function listedItem(t: OpenTrade, location: Location | null) {
   return `<li><a class="link" href="/r/${e(t.id)}">${e(t.businessName)}</a><span class="row-note">${e(t.trade)} · covers ${e(shown)}</span><span class="row-note">Checked: ${t.credentials.map(c => e(c.label)).join(', ')}</span><span class="row-note">${e(track)}${t.available ? '' : ' · Not taking new work just now'}</span></li>`
 }
 
+/** Hobwell research for this town (G-054, G-063, A-053): the closures study's figures when ready, always the links. */
+function researchPart(slug: string, placeName: string, closures: ClosuresReport | null) {
+  const f = closures?.towns.find(t => t.slug === slug)
+  const year = closures?.from.slice(0, 4)
+  const period = closures ? (closures.to.endsWith('-12-31') ? `In ${year}` : `In ${year} so far`) : ''
+  const figures = f
+    ? `<p>${period}, ${f.incorporated.toLocaleString('en-GB')} building companies started in ${e(placeName)} and ${f.dissolved.toLocaleString('en-GB')} closed. ${f.insolvent.toLocaleString('en-GB')} ${f.insolvent === 1 ? 'is' : 'are'} in insolvency now. A closed company isn’t always one that failed.</p>`
+    : ''
+  const links = [
+    '<li><a class="link" href="/research/trade-closures">Building company closures, town by town</a></li>',
+    AREA_TOWNS.includes(slug) ? '<li><a class="link" href="/research/high-wycombe-trades">Every building company in High Wycombe and south Bucks</a></li>' : '',
+  ].join('')
+  return `<div class="stack gap-2 tier-block">
+            <h3 id="research-title" class="h3">Hobwell research on ${e(placeName)}</h3>
+            ${figures}
+            <ul class="link-list">${links}</ul>
+          </div>`
+}
+
 /** Doorstep warnings for these districts in the last 14 days (lib/doorstep.ts), or a quiet way to report one. */
 function doorstepPart(placeName: string, districts: readonly string[], warnings: Warning[]) {
   const link = `/doorstep${districts[0] ? `?area=${encodeURIComponent(districts[0])}` : ''}`
@@ -321,11 +342,14 @@ function planningPart(placeName: string, s: PlanningSummary | null) {
 
 export async function townPage(town: Town) {
   const districts = town.districts.map(d => d.code)
-  const [listedHere, companies, warnings, planning] = await Promise.all([
+  const [listedHere, companies, warnings, planning, closures] = await Promise.all([
     openTradesIn(districts).catch(() => [] as OpenTrade[]),
     localCompanies(town).catch(() => [] as LocalCompany[]),
     warningsFor(districts).catch(() => [] as Warning[]),
     planningSummary(districts, new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10)).catch(() => null),
+    // Hobwell's own local figures (/research/trade-closures). Never waits on Companies House: after 1.5s the page
+    // shows only the link, and the report keeps warming for the next visitor.
+    Promise.race([closuresReport().catch(() => null), new Promise<null>(resolve => setTimeout(() => resolve(null), 1500))]),
   ])
   const path = `/${town.slug}`
   const place: BriefPlace = { postcode: (town.districts[1] ?? town.districts[0])?.code ?? 'HP13', area: town.name, districts, postcodeAreas: [] }
@@ -356,7 +380,7 @@ export async function townPage(town: Town) {
       `<div class="card stack gap-2"><p class="h3" id="areas-title">Areas covered</p><dl class="rows" aria-labelledby="areas-title">${areaRows}</dl></div>`)}
     ${checkSection(town.name)}
     ${section('trades-title', `Trades in ${name}`, `<ul class="link-list">${tradeRows}</ul>`, { tint: true })}
-    ${section('local-title', `Building and trade companies in ${name}`, `${companyPart}${doorstepPart(town.name, districts, warnings)}`)}
+    ${section('local-title', `Building and trade companies in ${name}`, `${companyPart}${researchPart(town.slug, town.name, closures)}${doorstepPart(town.name, districts, warnings)}`)}
     ${planningPart(town.name, planning)}
     ${section('find-title', `Finding a good builder in ${name}`, `
           <ol class="steps-list">
