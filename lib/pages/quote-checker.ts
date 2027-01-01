@@ -80,17 +80,6 @@ function priceForm(jobs: QuoteJob[], c: QuoteCheck | null, prefill: number | nul
           <div class="qc-actions"><button class="btn btn-main" type="submit">Check the price</button></div>
           <p class="small">Nothing is saved unless you choose to add your price afterwards. Not sure what a result looks like? <a class="link" href="${PATH}?job=boiler-service&amp;price=200&amp;example=1#price-result">Try an overpriced example</a></p>
         </form>
-        <aside class="span-4 card stack gap-2 side" aria-labelledby="includes-title">
-          <h3 id="includes-title" class="h3">A good quote includes</h3>
-          <ul class="ticks ticks--done">
-            <li>A fixed price, in writing, and whether it includes VAT</li>
-            <li>What work is included, and what isn’t</li>
-            <li>When payments are due, in stages as work is done</li>
-            <li>Start and finish dates, and any guarantee</li>
-            <li>The company’s name, address and company number</li>
-          </ul>
-          <p class="small">From ${ext('https://www.citizensadvice.org.uk/consumer/', 'Citizens Advice')} consumer guidance.</p>
-        </aside>
       </div>
     </section>
     <script>
@@ -428,7 +417,7 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <h1 id="page-title" class="h1 h1--result">Check your builder’s quote</h1>
-          <p class="lead">${c ? 'Your price against typical UK prices for the job, and what to do next.' : 'Paste it, or upload a photo or PDF, to see what’s missing or risky. Or check only whether the price is fair. Both take seconds.'}</p>
+          <p class="lead">${c ? 'Your price against typical UK prices for the job, and what to do next.' : 'Paste it, or upload a photo or PDF, to see what’s missing or risky. Or check just the price, or compare 2 or 3 quotes.'}</p>
           ${c ? '' : '<ul class="link-list inline-links"><li><a class="link" href="#form-title">Check the whole quote</a></li><li><a class="link" href="#price-check">Check the price only</a></li><li><a class="link" href="#compare">Compare 2 or 3 quotes</a></li></ul>'}
         </div>
       </div>
@@ -455,6 +444,19 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
           <p class="small">No quote to hand? <button type="button" id="qc-example" class="plain link">Try a risky example</button></p>
           <p id="qc-example-note" class="small" hidden>This is a made-up example with common traps.</p>
         </form>
+        <!-- What the whole-quote check looks for, beside the box where people read their terms (P-090;
+             runs/2027-01-01-quote-review.md). -->
+        <aside class="span-4 card stack gap-2 side" aria-labelledby="includes-title">
+          <h3 id="includes-title" class="h3">A good quote includes</h3>
+          <ul class="ticks ticks--done">
+            <li>A fixed price, in writing, and whether it includes VAT</li>
+            <li>What work is included, and what isn’t</li>
+            <li>When payments are due, in stages as work is done</li>
+            <li>Start and finish dates, and any guarantee</li>
+            <li>The company’s name, address and company number</li>
+          </ul>
+          <p class="small">From ${ext('https://www.citizensadvice.org.uk/consumer/', 'Citizens Advice')} consumer guidance.</p>
+        </aside>
         ${forwardAside(o.inboxReady)}
       </div>
     </section>
@@ -495,7 +497,7 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
         <div class="span-8 stack gap-3">
           <h2 id="qa-title" class="h2">Questions people ask about builders’ quotes</h2>
           <details class="qa-item"><summary>How do I know if a quote is fair?</summary><p>Compare it with the typical UK range for the same job, and get at least 2 more written quotes for the same work. A price well above the range isn’t always wrong: ask what’s included before you decide.</p></details>
-          <details class="qa-item"><summary>Is a quote legally binding in the UK?</summary><p>A quote is a fixed price: once you accept it, the builder can’t charge more for the same work. An estimate is only a guide, so the final bill can be higher.</p></details>
+          <details class="qa-item"><summary>Is a quote legally binding in the UK?</summary><p>Yes. A quote is a fixed price: once you accept it, the builder can’t charge more unless you agree to extra work or the quote had an obvious mistake. An estimate is only a guide: the final bill can be higher, but it must be reasonable.</p></details>
           <details class="qa-item"><summary>Does a builder’s quote include VAT?</summary><p>Not always, so ask. A VAT-registered builder must charge it, and 20% added at the end is a big surprise. ${ext('https://www.tax.service.gov.uk/check-vat-number/enter-vat-details', 'Check their VAT number with HMRC')}.</p></details>
           <details class="qa-item"><summary>How much deposit can a builder ask for?</summary><p>There’s no legal limit. Keep it small and for materials, and pay the rest in stages as work is done. Half up front puts a lot of your money at risk.</p></details>
           <details class="qa-item"><summary>My builder wants cash. Is that illegal?</summary><p>No, but you lose proof of payment and the protection a card gives. Ask for a written invoice and pay by card or bank transfer.</p></details>

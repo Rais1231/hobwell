@@ -15,4 +15,4 @@ Proposed, tested in the browser (nothing saved), highlighted before/after at 144
   obvious mistake. An estimate is only a guide: the final bill can be higher, but it must be reasonable." (P-046,
   P-100; Citizens Advice "if you're charged more than you expected")
 3 "A good quote includes" checklist moved from the price check to under the whole-quote box (P-090).
-Height 1440: 4,964 -> 4,989px; phone 6,849 -> 6,903px. No errors. Awaiting Rais's choice.
+Height 1440: 4,964 -> 4,989px; phone 6,849 -> 6,903px. No errors. Rais: "Build all 3". BUILT (lib/pages/quote-checker.ts); live vs built checked at 1440 and phone, price-result page renders, no errors.
