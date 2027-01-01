@@ -72,6 +72,8 @@
         range: [95, 140],
         checks: [false, false, false]
       };
+      // The example brief shows what a good brief looks like; it must never be sent as a real job (chapter 35, CJ-093).
+      const EXAMPLE_JOB = brief.job;
       let stored = true;
       let opener;
       let toastTimer;
@@ -290,6 +292,7 @@
       }
       const SUBMIT_ERRORS = {
         'bad-phone': ['Enter a UK phone number, like 07700 900123.', 'contact-phone'],
+        'example-brief': ['This is still the example job. Use Edit the job to describe yours.', null],
         'bad-location': ['Add your postcode with Edit the job, so we can find people nearby.', null],
         'bad-title': ['Add a short title with Edit the job.', null],
         'bad-job': ['Say a bit more about the job with Edit the job.', null],
@@ -341,6 +344,22 @@
       }
 
       $('submit-button').addEventListener('click', async () => {
+        if (brief.job === EXAMPLE_JOB) {
+          $('submit-status').textContent = 'This is still the example job. Use Edit the job to describe yours, or start from a common job above.';
+          document.querySelector('[data-edit]')?.focus();
+          return;
+        }
+        // The same test the server uses (outwardCode in lib/credentials.ts): ask before an account is made, not after.
+        if (!/\b([A-Z]{1,2}\d[A-Z\d]?)(?:\s*\d[A-Z]{2})?\b/.test(String(brief.location || '').toUpperCase())) {
+          $('submit-status').textContent = 'Add your postcode district, like HP13, so we can find professionals nearby.';
+          openEditor(document.querySelector('[data-edit]'));
+          const where = $('field-location');
+          where.closest('.field').classList.add('has-error');
+          where.setAttribute('aria-invalid', 'true');
+          where.addEventListener('input', () => { where.closest('.field').classList.remove('has-error'); where.removeAttribute('aria-invalid'); }, { once: true });
+          setTimeout(() => where.focus(), 60);
+          return;
+        }
         const checks = [...document.querySelectorAll('[data-review]')];
         const unchecked = checks.find(checkbox => !checkbox.checked);
         if (unchecked) {
@@ -440,7 +459,14 @@
           $('submitted-unmatched').textContent = 'No checked professional for this work covers your area yet. Your brief is saved, the Hobwell team knows, and we’ll email you when someone can quote.';
           $('submitted-support').hidden = !$('support-optin').checked;
           $('submit-status').textContent = ['You’ll see quotes before anything is booked.', mediaNote].filter(Boolean).join(' ');
+          // Say "sent" only when someone received it; otherwise it's saved until a checked professional covers the area.
+          const reached = data.direct === 'sent' || data.matched > 0;
+          $('submitted-badge').textContent = reached ? 'Brief sent' : 'Brief saved';
+          $('submitted-state').textContent = reached ? 'Sent.' : 'Saved.';
           showSubmitted(true);
+          // Start at the top of the confirmation, not wherever the send button was (chapter 35, CJ-046; GJ-037).
+          $('submitted').scrollIntoView({ block: 'start' });
+          $('submitted').focus({ preventScroll: true });
           // Vercel Web Analytics: a virtual page view counts briefs on every plan, and the custom event adds detail
           // on Pro. Only the trade, postcode district and whether anyone matched: never names, contact details or the job.
           const district = (String(brief.location || '').toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/) || [''])[0];

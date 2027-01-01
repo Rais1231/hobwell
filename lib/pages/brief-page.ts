@@ -160,11 +160,11 @@ export function briefPage() {
     <section id="submitted" class="section section--short" tabindex="-1" aria-labelledby="submitted-title" hidden>
       <div class="container grid top">
         <div class="span-8 stack gap-3">
-          <p><span class="badge is-clear">Brief sent</span></p>
+          <p><span class="badge is-clear" id="submitted-badge">Brief sent</span></p>
           <h2 id="submitted-title" class="h2">Thanks. Here’s what happens next.</h2>
           <p>Your reference is <strong id="submitted-ref" class="tabular"></strong>. Keep it in case you contact us about this job.</p>
           <ol class="steps-list">
-            <li><strong>Sent.</strong> <span id="submitted-sent">Done.</span></li>
+            <li><strong id="submitted-state">Sent.</strong> <span id="submitted-sent">Done.</span></li>
             <li><strong>Only checked professionals see it.</strong> Up to 3 nearby, checked for this kind of work, see the brief and your postcode district. Never your name, number or address.</li>
             <li><strong>Compare quotes.</strong> They arrive on your jobs page, each with the company’s record beside it. Choose one, or none.</li>
             <li><strong>Get in touch.</strong> When you choose, you both get each other’s details. You pay Hobwell nothing.</li>
@@ -264,9 +264,10 @@ export function briefPage() {
         </div>
         <div class="field"><label for="field-title">A short title for the job</label><input id="field-title" required maxlength="120"></div>
         <div class="field">
-          <label for="field-location">Postcode district or town (optional)</label>
-          <p id="field-location-hint" class="hint">For example HP13 or High Wycombe.</p>
-          <input id="field-location" maxlength="100" aria-describedby="field-location-hint">
+          <label for="field-location">Postcode district</label>
+          <p id="field-location-hint" class="hint">The first part of your postcode, like HP13. It’s how we find professionals nearby.</p>
+          <p id="field-location-error" class="error" role="alert">Error: add your postcode district, like HP13, to send the job</p>
+          <input id="field-location" maxlength="100" aria-describedby="field-location-hint field-location-error">
         </div>
         <div class="field">
           <label for="field-job">What needs doing?</label>
@@ -310,6 +311,6 @@ export function briefPage() {
     body,
     scripts: `<script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
   <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-  <script src="/hobwell/brief.js?v=4"></script>`,
+  <script src="/hobwell/brief.js?v=fe0ad9fa"></script>`,
   })
 }

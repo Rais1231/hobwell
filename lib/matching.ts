@@ -84,6 +84,9 @@ export type BriefInput = {
   remedial: boolean
 }
 
+/** The example job /brief opens with (public/hobwell/brief.js). Never accepted as a real job. */
+const EXAMPLE_BRIEF_JOB = 'Our kitchen mixer tap drips continuously, even when both handles are turned off. We’d like someone to check it and repair it, or advise on a replacement if needed.'
+
 export function parseBrief(body: Record<string, unknown>): Result<BriefInput> {
   const service = clean(body.service, 60)
   if (!(SERVICES as readonly string[]).includes(service)) return fail('bad-service')
@@ -91,6 +94,7 @@ export function parseBrief(body: Record<string, unknown>): Result<BriefInput> {
   if (title.length < 3) return fail('bad-title')
   const job = clean(body.job, 2000)
   if (job.length < 10) return fail('bad-job')
+  if (job === clean(EXAMPLE_BRIEF_JOB, 2000)) return fail('example-brief')
   const location = clean(body.location, 120)
   if (!outwardCode(location)) return fail('bad-location')
   const phone = clean(body.phone, 30).replace(/[\s()-]/g, '')
