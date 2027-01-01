@@ -55,7 +55,7 @@ export function agreementRecordPage(a: AgreementView, confirmRole: 'customer' | 
     !confirmBox && open.length
       ? `<section class="stack gap-2 tier-block" aria-labelledby="ask-title">
             <h2 id="ask-title" class="h3">Are you the ${open.length === 1 ? open[0] : 'customer or the business'}?</h2>
-            <p>Read the agreement below, then confirm it from your own inbox. We’ll email you a link.</p>
+            <p>Read the agreement below, then confirm it from your own inbox. Use the email the agreement was made with, if one was given.</p>
             <form id="rec-ask" class="stack gap-2" novalidate>
               ${open.length > 1 ? roleField('rec-role', 'I’m') : `<input type="hidden" id="rec-role" value="${open[0]}">`}
               ${emailField('rec-email', 'Your email')}
@@ -173,7 +173,7 @@ export function agreementRecordPage(a: AgreementView, confirmRole: 'customer' | 
       const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Refresh the page and try again.', taken: 'This side is already waiting for another email to confirm. Use that address, or ask the person who made the agreement.', 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many tries right now. Try again later.' };
       const res = await fetch('/api/agreements/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, role: $('rec-role').value, email }) }).catch(() => null);
       const body = res ? await res.json().catch(() => ({})) : {};
-      status.textContent = res && res.ok ? 'Check your inbox for a link to confirm.' : (ERRORS[body.error] || 'That didn’t work. Try again.');
+      status.textContent = res && res.ok ? 'If that email can confirm for this side, a link is on its way. Check your inbox.' : (ERRORS[body.error] || 'That didn’t work. Try again.');
     });
   })();
 </script>`

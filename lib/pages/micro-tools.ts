@@ -454,7 +454,7 @@ export function agreementRecordBody(a: import('@/lib/agreements').AgreementView,
               const ERRORS = { 'bot-detected': 'We couldn’t confirm you’re a person. Please refresh the page and try again.', taken: 'This side is already waiting for another email to confirm. Use that address, or ask the person who made the agreement.', 'same-person': 'That’s the other side’s email. Each side confirms with their own.', 'already-confirmed': 'That side has already confirmed.', 'rate-limited': 'Too many requests just now. Please try again later.' };
               const res = await fetch('/api/agreements/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, role: document.getElementById('rec-role').value, email }) }).catch(() => null);
               const body = res ? await res.json().catch(() => ({})) : {};
-              status.textContent = res && res.ok ? 'Check your inbox for a link to confirm.' : (ERRORS[body.error] || 'That didn’t work. Please try again.');
+              status.textContent = res && res.ok ? 'If that email can confirm for this side, a link is on its way. Check your inbox.' : (ERRORS[body.error] || 'That didn’t work. Please try again.');
             });
           })();
         </script>`

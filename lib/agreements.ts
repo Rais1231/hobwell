@@ -110,11 +110,13 @@ export async function requestConfirm(body: Record<string, unknown> | null, link:
   if (role === 'customer' ? a.customerConfirmedAt : a.businessConfirmedAt) return fail('already-confirmed')
   // Each side belongs to the first email it was given (the maker's from the start). Asking again only resends a
   // fresh link to that address, so someone else with the link can't swap in their own inbox and confirm as them.
+  // A wrong email, or the other side's, gets the same answer as the right one (nothing is sent), so anyone with the
+  // link can't use this to find out whose address is on the agreement. Same as requestStageLink.
   const current = role === 'customer' ? a.customerEmail : a.businessEmail
-  if (current && current !== email) return fail('taken')
+  if (current && current !== email) return { ok: true }
   // The two sides must be different people.
   const other = role === 'customer' ? a.businessEmail : a.customerEmail
-  if (other && sameOwner(other, email)) return fail('same-person')
+  if (other && sameOwner(other, email)) return { ok: true }
   const token = newToken()
   const set = role === 'customer' ? { customerEmail: email, customerToken: token, customerTokenSentAt: new Date() } : { businessEmail: email, businessToken: token, businessTokenSentAt: new Date() }
   const confirmedColumn = role === 'customer' ? workAgreement.customerConfirmedAt : workAgreement.businessConfirmedAt
