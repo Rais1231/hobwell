@@ -28,7 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hobwell","legalName":"Hobwell Ltd","url":"https://hobwell.co.uk","logo":"https://hobwell.co.uk/hobwell/icons/logo-512.png?v=2","description":"Check your builder’s official record before you pay: free checks of UK companies from Companies House, HMRC and Ofcom records.","identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"17643305"},"founder":{"@type":"Person","name":"Rais Latif"},"email":"hello@hobwell.co.uk","areaServed":"GB","address":{"@type":"PostalAddress","streetAddress":"84 Hughenden Road","addressLocality":"High Wycombe","postalCode":"HP13 5DU","addressCountry":"GB"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hobwell","url":"https://hobwell.co.uk","potentialAction":{"@type":"SearchAction","target":"https://hobwell.co.uk/check?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="preload" href="/hobwell/vendor/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-13">
+  <link rel="stylesheet" href="/hobwell/home-new.css?v=step6-14">
   <script src="/hobwell/vendor/botid.js?v=2ebd9681" defer></script>
   <!-- Privacy-respecting analytics and real-user speed (X-063, X-083): Vercel's cookieless scripts, live site only. -->
   <script>(function(){var h=location.hostname;if(!/(^|\.)hobwell\.co\.uk$|\.vercel\.app$/.test(h))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(src){var s=document.createElement("script");s.defer=true;s.src=src;document.head.appendChild(s)})})();</script>
@@ -36,7 +36,7 @@
   <!-- The site's one record of finished checks (shared with the check, quote and price pages). -->
   <script src="/hobwell/journey.js" defer></script>
   <script src="/hobwell/keep-together.js?v=3" defer></script>
-  <link rel="stylesheet" href="/hobwell/site.css?v=93">
+  <link rel="stylesheet" href="/hobwell/site.css?v=94">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -109,8 +109,8 @@
          (/api/check/count) and stays hidden until there's enough to say. Also the phone's first picture of the product. -->
     <section class="section section--short preview" aria-labelledby="preview-title">
       <div class="container grid top">
+        <h2 id="preview-title" class="h2 preview-head">What you’ll see in seconds</h2>
         <div class="span-6 stack gap-3">
-          <h2 id="preview-title" class="h2">What you’ll see in seconds</h2>
           <figure class="preview-card stack gap-2" aria-label="Example check of a made-up company">
             <p class="preview-tag">Example: a made-up company</p>
             <p class="h3">Example Building Ltd</p>
@@ -126,7 +126,7 @@
           </figure>
           <p class="proof-count" data-site-count hidden></p>
         </div>
-        <ul class="span-6 trust-list stack gap-3" aria-label="Why you can trust the check">
+        <ul class="span-6 trust-list stack gap-4" aria-label="Why you can trust the check">
           <!-- Weak points HW-017, HW-018 (Tversky and Kahneman: losses weigh more; an anchor for what's at stake). Exact
                figures from the linked page, dated (R-047). -->
           <li><strong>1 in 7 home improvement complaints involves a scam or rogue trader.</strong> That’s 5,230 of 36,534 complaints to the Citizens Advice Consumer Service, July 2024 to June 2025. <a class="link" href="https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/shoddy-tradeswork-is-sparking-more-than-700-complaints-a-week-says-citizens/">Citizens Advice, August 2025</a></li>
@@ -153,7 +153,8 @@
         <!-- Pass the checks on (O-063, O-064: older people are targeted, so make it easy for family to help; A-062,
              E-075) and keep them with the quote (A-043, E-055, O-012). -->
         <div class="route-share stack gap-1">
-          <p><strong>Helping a parent or friend?</strong> Send them the 4 checks, or print them to keep with the quote.</p>
+          <h3 class="h4">Helping a parent or friend?</h3>
+          <p>Send them the 4 checks, or print them to keep with the quote.</p>
           <div class="qc-actions">
             <button type="button" class="btn btn-secondary btn-sm" data-share-checks>Send the 4 checks</button>
             <button type="button" class="plain link link-tap" data-print-checks>Print the 4 checks</button>
@@ -195,7 +196,7 @@
 
     <section class="section section--short" aria-labelledby="last-title">
       <div class="container grid">
-        <form class="span-8 stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder, end of page" novalidate data-search-form>
+        <form class="span-7 stack gap-2" action="/check" method="get" role="search" aria-label="Check a builder, end of page" novalidate data-search-form>
           <h2 id="last-title" class="h2">Check them before you pay a&nbsp;deposit.</h2>
           <div class="field">
             <label for="q-end">Builder’s name, company number or phone number</label>
@@ -208,10 +209,12 @@
             <p class="sr-only" role="status" data-suggest-status="q-end"></p>
           </div>
         </form>
-        <div id="q-end-answer" class="answer span-8" hidden></div>
+        <div id="q-end-answer" class="answer span-7" hidden></div>
         <!-- Group 4 (chapter 30): the second offer as one line, not a competing section (Gardner: attention ratio). -->
-        <p class="span-8">No builder yet? <a class="link" href="/brief">Get up to 3 quotes from local builders we’ve checked</a>. Your number stays hidden until you pick one.</p>
-        <p class="span-8">Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
+        <div class="span-5 stack gap-3 closing-more">
+          <p>No builder yet? <a class="link" href="/brief">Get up to 3 quotes from local builders we’ve checked</a>. Your number stays hidden until you pick one.</p>
+          <p>Hiring in High Wycombe? <a class="link" href="/high-wycombe#local-register">Local firms on the official register</a>.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -221,7 +224,8 @@
       <nav class="span-3" aria-labelledby="f1"><h2 id="f1">Homeowners</h2><ul><li><a href="/check">Check a builder</a></li><li><a href="/tools/quote-analyser">Check a quote</a></li><li><a href="/brief">Get checked quotes</a></li><li><a href="/guides">Guides</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f2"><h2 id="f2">Free tools</h2><ul><li><a href="/tools/building-regs">Building rules</a></li><li><a href="/high-wycombe">Local companies</a></li><li><a href="/tools">All tools</a></li></ul></nav>
       <nav class="span-3" aria-labelledby="f3"><h2 id="f3">For trades</h2><ul><li><a href="/business">Join for free</a></li><li><a href="/jobs-waiting">Jobs waiting</a></li><li><a href="/business#fees">Fees</a></li><li><a href="/sign-in">Sign in</a></li></ul></nav>
-      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/research">Research</a></li><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><button type="button" class="foot-button" data-cookie-settings>Cookie settings</button></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f4"><h2 id="f4">Company</h2><ul><li><a href="/about">About</a></li><li><a href="/rules">How Hobwell works</a></li><li><a href="/open">In the open</a></li><li><a href="/research">Research</a></li></ul></nav>
+      <nav class="span-3" aria-labelledby="f5"><h2 id="f5">Help and legal</h2><ul><li><a href="/help">Help</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy and cookies</a></li><li><button type="button" class="foot-button" data-cookie-settings>Cookie settings</button></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
       <p class="legal">Hobwell is an independent company, not a government service. We read public records from Companies House, HMRC and Ofcom. Hobwell Ltd. Registered in England &amp; Wales, company no. <a href="/check/17643305">17643305</a>. Registered office: 84 Hughenden Road, High Wycombe, Buckinghamshire, HP13 5DU. Email <a href="mailto:hello@hobwell.co.uk">hello@hobwell.co.uk</a> or WhatsApp <a href="https://wa.me/447561453337">07561 453337</a>.</p>
     </div>
   </footer>
