@@ -48,7 +48,9 @@ function priceForm(jobs: QuoteJob[], c: QuoteCheck | null, prefill: number | nul
           <p>Pick the job and enter the price. You’ll see the typical UK range for it, and what to ask if yours is high or low.</p>
           <div class="field">
             <label for="pc-job">The job</label>
-            <select id="pc-job" name="job">${options}</select>
+            <p class="hint" id="pc-job-hint">Typical prices for ${jobs.length} common repairs and installs. Bigger jobs like kitchens, bathrooms or extensions vary too much: <a class="link" href="#compare">compare 2 or 3 quotes instead</a>.</p>
+            <p class="error" id="pc-job-error" role="alert">Error: choose the job from the list</p>
+            <select id="pc-job" name="job" aria-describedby="pc-job-hint pc-job-error"><option value=""${c ? '' : ' selected'}>Choose the job</option>${options}</select>
           </div>
           <div class="field">
             <label for="pc-price">The price they quoted, in pounds</label>
@@ -84,14 +86,19 @@ function priceForm(jobs: QuoteJob[], c: QuoteCheck | null, prefill: number | nul
       (() => {
         const form = document.querySelector('#price-check form');
         const price = document.getElementById('pc-price');
-        price.addEventListener('input', () => { form.classList.remove('has-error'); price.removeAttribute('aria-invalid'); });
+        const job = document.getElementById('pc-job');
+        // Errors belong to their own field, so each shows only its message (chapter 35, CJ-058).
+        const mark = (el, bad) => { el.closest('.field').classList.toggle('has-error', bad); if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
+        price.addEventListener('input', () => mark(price, false));
+        job.addEventListener('change', () => mark(job, false));
         form.addEventListener('submit', event => {
           const value = Number(price.value.replace(/[£,\\s]/g, ''));
-          if (value >= 1 && value <= 100000) { price.value = String(Math.round(value)); return; }
+          const priceOk = value >= 1 && value <= 100000;
+          mark(job, !job.value);
+          mark(price, !priceOk);
+          if (job.value && priceOk) { price.value = String(Math.round(value)); return; }
           event.preventDefault();
-          form.classList.add('has-error');
-          price.setAttribute('aria-invalid', 'true');
-          price.focus();
+          (!job.value ? job : price).focus();
         });
         // Arrived with the price or company number after the # (from the quote reader above, or a WhatsApp link):
         // they never reach a server. Fill the form, and leave the job for the visitor to pick.
@@ -497,10 +504,10 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
       </div>
     </section>`
 
-  const scripts = `<script src="/hobwell/quote-rules.js?v=1a2078f8" defer></script>
+  const scripts = `<script src="/hobwell/quote-rules.js?v=f27d259c" defer></script>
   <script src="/hobwell/quote-engine.js?v=b111e157" defer></script>
   <script src="/hobwell/quote-checker.js?v=4" defer></script>
-  <script src="/hobwell/compare.js?v=5" type="module"></script>`
+  <script src="/hobwell/compare.js?v=db9d8e4a" type="module"></script>`
 
   return shellPage({
     title: c ? `Quote check: ${money(c.price)} for ${lowerFirst(c.job.name)} | Hobwell` : 'Check a builder’s quote before you sign | Hobwell',

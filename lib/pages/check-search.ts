@@ -180,9 +180,18 @@ export function checkSearchPage(q = '') {
           return;
         }
         const b = (data.businesses || [])[0];
-        status.innerHTML = esc(data.text) + (b && data.businesses.length === 1 ? ' <a class="link" href="/r/' + encodeURIComponent(b.id) + '">See their record</a>' + (b.companyNumber ? ' · <a class="link" href="/check/' + encodeURIComponent(b.companyNumber) + '">Company check</a>' : '') : '');
+        status.innerHTML = esc(data.text) + (b && data.businesses.length === 1 ? ' <a class="link" href="/r/' + encodeURIComponent(b.id) + '">See their record</a>' + (b.companyNumber ? ' · <a class="link" href="/check/' + encodeURIComponent(b.companyNumber) + '">Company check</a>' : '') : ' Sole traders don’t have a company number: <a class="link" href="#not-a-company">see what to check instead</a>.');
         track('Phone checked');
       } catch { status.textContent = 'We couldn’t check that number just now. Please try again in a minute.'; }
+    }
+
+    // After a search, bring the results into view and announce them, so it's clear something happened (CJ-046, GJ-037).
+    function showResults() {
+      const heading = $('#results-title');
+      if (!heading || results.hidden) return;
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
 
     async function search(q) {
@@ -199,15 +208,24 @@ export function checkSearchPage(q = '') {
           count.textContent = res.status === 429 ? 'You’ve searched a lot in a short time. Try again in a few minutes.' : data.error === 'bot-detected' ? 'We couldn’t confirm you’re a person. Please refresh the page and try again.' : 'Companies House didn’t answer just now. Please try again in a minute.';
           return;
         }
-        const items = data.items || [];
-        count.textContent = items.length ? items.length + (items.length === 1 ? ' company' : ' companies') + ' found. Active companies are marked; choose one to see its check.' : '';
+        // Companies House search is fuzzy: it returns loose matches even for a wrong name. Names containing every word
+        // typed come first, and when none do, say so, so nobody checks the wrong company (chapter 35, CJ-093).
+        const norm = t => String(t).toLowerCase().replace(/&/g, ' and ').replace(/\\b(ltd|limited|llp|plc|the|and|co|company|uk)\\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\\s+/g, ' ').trim();
+        const words = norm(q).split(' ').filter(w => w.length > 1);
+        const isClose = i => words.length > 0 && words.every(w => norm(i.name).includes(w));
+        const items = [...(data.items || []).filter(isClose), ...(data.items || []).filter(i => !isClose(i))];
+        const closeCount = items.filter(isClose).length;
+        count.innerHTML = !items.length ? ''
+          : closeCount ? esc(items.length + (items.length === 1 ? ' company' : ' companies') + ' found. Choose the one whose name and number match your quote or invoice.')
+          : esc('No company called “' + q + '” on the register. These are the nearest names: only choose one if it matches your quote or invoice exactly.') + ' <a class="link" href="#not-a-company">Sole trader? See what to check instead</a>.';
         none.hidden = items.length > 0;
         list.innerHTML = items.map(i => '<li><a class="result-item" href="/check/' + encodeURIComponent(i.number) + '" data-warm="' + esc(i.number) + '">'
           + '<span class="result-name">' + esc(titleCase(i.name)) + '</span>'
           + '<span class="small">' + esc(i.number) + (i.since ? ' · since ' + esc(i.since) : '') + (i.place ? ' · ' + esc(i.place) : '') + '</span>'
           + (i.status ? '<span class="badge ' + (i.active ? 'is-clear' : 'is-serious') + '">' + esc(i.status) + '</span>' : '')
           + '</a></li>').join('');
-        track('Search results shown', { found: items.length });
+        track('Search results shown', { found: items.length, close: closeCount });
+        showResults();
       } catch { count.textContent = 'Companies House didn’t answer just now. Please try again in a minute.'; }
     }
 

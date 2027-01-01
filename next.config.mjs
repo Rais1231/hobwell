@@ -94,7 +94,7 @@ const pages = [
   { source: '/sign-in', destination: '/draft/sign-in' },
   { source: '/sign-up', destination: '/draft/sign-up' },
   { source: '/account', destination: '/draft/account' },
-  { source: '/trade', destination: '/hobwell/trade.html' },
+  { source: '/trade', destination: '/draft/trade' },
   { source: '/jobs', destination: '/hobwell/jobs.html' },
   { source: '/admin', destination: '/hobwell/admin.html' },
   { source: '/forgot-password', destination: '/draft/forgot-password' },

@@ -16,19 +16,31 @@ export function briefPage() {
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <ol class="brief-steps" aria-label="Your progress">
-            <li><button type="button" class="plain link link-tap" data-edit>1. Describe the job</button></li>
+            <li id="step-describe"><button type="button" class="plain link link-tap" data-edit>1. Describe the job</button></li>
             <li id="step-review" aria-current="step">2. Check it</li>
             <li id="step-submit">3. Send</li>
           </ol>
           <h1 id="brief-title" class="h1 h1--result">Your brief, ready to send</h1>
-          <p class="lead" data-hide-when-sent>Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.</p>
+          <p id="brief-lead" class="lead" data-hide-when-sent>Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.</p>
           <p id="referral-note" class="notice is-clear" hidden><span></span></p>
-          <p class="small" data-hide-when-sent><span id="save-indicator">Private draft, saved in this tab</span>. <a class="link" href="#send">Go to Send</a></p>
+          <p id="draft-line" class="small" data-hide-when-sent><span id="save-indicator">Private draft, saved in this tab</span>. <a class="link" href="#send">Go to Send</a></p>
         </div>
       </div>
     </section>
 
     <div data-hide-when-sent>
+    <section id="brief-start" class="section section--short" aria-labelledby="start-title" hidden>
+      <div class="container grid">
+        <div class="span-8 stack gap-3">
+          <h2 id="start-title" class="h2">Your job, in your words</h2>
+          <p>A short title, your postcode district and what needs doing. It’s fine not to know everything: the professionals ask if they need more.</p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-main" data-edit>Describe your job</button>
+            <button type="button" class="plain link" data-example>See an example brief</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="starters" class="section section--short" aria-labelledby="starters-title" hidden>
       <div class="container grid">
         <div class="span-8 stack gap-2">
@@ -52,8 +64,9 @@ export function briefPage() {
           <div class="span-7 stack gap-3">
             <h2 id="brief-heading" class="h2">Your job</h2>
             <div><button type="button" class="btn btn-secondary btn-sm" data-edit>Edit the job</button></div>
+            <p id="example-note" class="notice is-ask" hidden>This is an example brief. Use Edit the job to describe yours, or start from a common job above.</p>
             <article id="brief-paper" class="brief-paper stack gap-3">
-              <p class="small"><span data-view="service">Plumbing</span> · Brief 001 · written by you</p>
+              <p class="small"><span data-view="service">Plumbing</span> · Brief 001 · <span id="brief-author">written by you</span></p>
               <h3 data-view="title" class="h3">Repair a dripping kitchen tap</h3>
               <dl class="rows">
                 <div><dt>Where</dt><dd data-view="location">HP13 · High Wycombe</dd></div>
@@ -160,11 +173,11 @@ export function briefPage() {
     <section id="submitted" class="section section--short" tabindex="-1" aria-labelledby="submitted-title" hidden>
       <div class="container grid top">
         <div class="span-8 stack gap-3">
-          <p><span class="badge is-clear">Brief sent</span></p>
+          <p><span class="badge is-clear" id="submitted-badge">Brief sent</span></p>
           <h2 id="submitted-title" class="h2">Thanks. Here’s what happens next.</h2>
           <p>Your reference is <strong id="submitted-ref" class="tabular"></strong>. Keep it in case you contact us about this job.</p>
           <ol class="steps-list">
-            <li><strong>Sent.</strong> <span id="submitted-sent">Done.</span></li>
+            <li><strong id="submitted-state">Sent.</strong> <span id="submitted-sent">Done.</span></li>
             <li><strong>Only checked professionals see it.</strong> Up to 3 nearby, checked for this kind of work, see the brief and your postcode district. Never your name, number or address.</li>
             <li><strong>Compare quotes.</strong> They arrive on your jobs page, each with the company’s record beside it. Choose one, or none.</li>
             <li><strong>Get in touch.</strong> When you choose, you both get each other’s details. You pay Hobwell nothing.</li>
@@ -264,9 +277,10 @@ export function briefPage() {
         </div>
         <div class="field"><label for="field-title">A short title for the job</label><input id="field-title" required maxlength="120"></div>
         <div class="field">
-          <label for="field-location">Postcode district or town (optional)</label>
-          <p id="field-location-hint" class="hint">For example HP13 or High Wycombe.</p>
-          <input id="field-location" maxlength="100" aria-describedby="field-location-hint">
+          <label for="field-location">Postcode district</label>
+          <p id="field-location-hint" class="hint">The first part of your postcode, like HP13. It’s how we find professionals nearby.</p>
+          <p id="field-location-error" class="error" role="alert">Error: add your postcode district, like HP13, to send the job</p>
+          <input id="field-location" maxlength="100" aria-describedby="field-location-hint field-location-error">
         </div>
         <div class="field">
           <label for="field-job">What needs doing?</label>
@@ -310,6 +324,6 @@ export function briefPage() {
     body,
     scripts: `<script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
   <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-  <script src="/hobwell/brief.js?v=4"></script>`,
+  <script src="/hobwell/brief.js?v=39f32934"></script>`,
   })
 }

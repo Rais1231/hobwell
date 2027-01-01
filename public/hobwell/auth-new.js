@@ -37,7 +37,7 @@
     if (!signUp) return;
     $('trade-fields').hidden = !isTrade();
     $('kind-value').textContent = isTrade()
-      ? 'Free to join. You pay a fee only when a homeowner chooses your quote. After this, you add your ID and insurance for us to check.'
+      ? 'Step 1 of 3: your business. Next, your ID and insurance for us to check, then a card. Free to join: you pay a fee only when a homeowner chooses your quote.'
       : 'Free. Save the companies you check and see them again any time.';
     submit.textContent = submitLabel();
   };
@@ -115,6 +115,10 @@
             location.href = next === '/account' ? '/trade' : next;
             return;
           }
+          // The account exists but the business details didn't save: /trade asks for them again (its setup form),
+          // rather than landing a trade on a homeowner page with no word of what happened (chapter 36, GJ-085).
+          location.href = '/trade';
+          return;
         }
         if (signUp && !isTrade()) {
           window.hobwellConversion?.('CompleteRegistration', { content_name: 'Homeowner account' }, { defer: true, id: conversionId });

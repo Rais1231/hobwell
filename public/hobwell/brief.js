@@ -72,6 +72,12 @@
         range: [95, 140],
         checks: [false, false, false]
       };
+      // The example brief shows what a good brief looks like; it must never be sent as a real job (chapter 35, CJ-093).
+      const EXAMPLE_JOB = brief.job;
+      const EXAMPLE = JSON.parse(JSON.stringify(brief));
+      // A first visit with nothing to go on starts at step 1 with an empty brief; the example is one tap away,
+      // clearly marked (chapter 36, GJ-006, GJ-007; chapter 35, CJ-032, CJ-036).
+      const hadDraft = (() => { try { return !!sessionStorage.getItem(key); } catch { return false; } })();
       let stored = true;
       let opener;
       let toastTimer;
@@ -219,6 +225,23 @@
           element.textContent = brief[element.dataset.view] || 'To be discussed';
         });
         document.querySelectorAll('[data-review]').forEach((checkbox, index) => checkbox.checked = brief.checks[index]);
+        const empty = !brief.title && !brief.job;
+        $('brief-start').hidden = !empty;
+        $('brief-view').hidden = empty;
+        $('example-note').hidden = brief.job !== EXAMPLE_JOB;
+        $('brief-author').textContent = brief.job === EXAMPLE_JOB ? 'example' : 'written by you';
+        if ($('submitted').hidden) {
+          $('next-steps').hidden = empty;
+          $('draft-line').hidden = empty;
+          $('brief-title').textContent = empty ? 'Describe your job' : 'Your brief, ready to send';
+          $('brief-lead').textContent = empty
+            ? 'Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.'
+            : 'Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.';
+          $('step-describe').toggleAttribute('aria-current', empty);
+          if (empty) $('step-describe').setAttribute('aria-current', 'step');
+          $('step-review').toggleAttribute('aria-current', !empty);
+          if (!empty) $('step-review').setAttribute('aria-current', 'step');
+        }
         progress();
         renderFee();
       }
@@ -290,6 +313,7 @@
       }
       const SUBMIT_ERRORS = {
         'bad-phone': ['Enter a UK phone number, like 07700 900123.', 'contact-phone'],
+        'example-brief': ['This is still the example job. Use Edit the job to describe yours.', null],
         'bad-location': ['Add your postcode with Edit the job, so we can find people nearby.', null],
         'bad-title': ['Add a short title with Edit the job.', null],
         'bad-job': ['Say a bit more about the job with Edit the job.', null],
@@ -341,6 +365,22 @@
       }
 
       $('submit-button').addEventListener('click', async () => {
+        if (brief.job === EXAMPLE_JOB) {
+          $('submit-status').textContent = 'This is still the example job. Use Edit the job to describe yours, or start from a common job above.';
+          document.querySelector('[data-edit]')?.focus();
+          return;
+        }
+        // The same test the server uses (outwardCode in lib/credentials.ts): ask before an account is made, not after.
+        if (!/\b([A-Z]{1,2}\d[A-Z\d]?)(?:\s*\d[A-Z]{2})?\b/.test(String(brief.location || '').toUpperCase())) {
+          $('submit-status').textContent = 'Add your postcode district, like HP13, so we can find professionals nearby.';
+          openEditor(document.querySelector('[data-edit]'));
+          const where = $('field-location');
+          where.closest('.field').classList.add('has-error');
+          where.setAttribute('aria-invalid', 'true');
+          where.addEventListener('input', () => { where.closest('.field').classList.remove('has-error'); where.removeAttribute('aria-invalid'); }, { once: true });
+          setTimeout(() => where.focus(), 60);
+          return;
+        }
         const checks = [...document.querySelectorAll('[data-review]')];
         const unchecked = checks.find(checkbox => !checkbox.checked);
         if (unchecked) {
@@ -440,7 +480,14 @@
           $('submitted-unmatched').textContent = 'No checked professional for this work covers your area yet. Your brief is saved, the Hobwell team knows, and we’ll email you when someone can quote.';
           $('submitted-support').hidden = !$('support-optin').checked;
           $('submit-status').textContent = ['You’ll see quotes before anything is booked.', mediaNote].filter(Boolean).join(' ');
+          // Say "sent" only when someone received it; otherwise it's saved until a checked professional covers the area.
+          const reached = data.direct === 'sent' || data.matched > 0;
+          $('submitted-badge').textContent = reached ? 'Brief sent' : 'Brief saved';
+          $('submitted-state').textContent = reached ? 'Sent.' : 'Saved.';
           showSubmitted(true);
+          // Start at the top of the confirmation, not wherever the send button was (chapter 35, CJ-046; GJ-037).
+          $('submitted').scrollIntoView({ block: 'start' });
+          $('submitted').focus({ preventScroll: true });
           // Vercel Web Analytics: a virtual page view counts briefs on every plan, and the custom event adds detail
           // on Pro. Only the trade, postcode district and whether anyone matched: never names, contact details or the job.
           const district = (String(brief.location || '').toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/) || [''])[0];
@@ -810,6 +857,17 @@
         $('starters').hidden = false;
       }
 
+      if (!hadDraft && !startFresh && brief.job === EXAMPLE_JOB) {
+        Object.assign(brief, { title: '', job: '', scope: '', access: '', location: '', range: null, checks: [false, false, false] });
+      }
+      document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+        Object.assign(brief, JSON.parse(JSON.stringify(EXAMPLE)));
+        userEdited = false;
+        render();
+        save();
+        $('brief-view').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
+        $('example-note').focus?.();
+      }));
       render();
       save();
       icons();

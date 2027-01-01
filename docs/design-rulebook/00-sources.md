@@ -86,3 +86,66 @@ Check codes: **S** = checked by script in the browser. **R** = checked by review
 | GOOGLEAI | Google Search Central: "AI features and your website" | Ref |
 | GEO | Studies of which pages AI answers cite (position on page, specific evidence, original data) | Search |
 | EAST | Behavioural Insights Team, "EAST: Four simple ways to apply behavioural insights" (2014) | Ref |
+
+## Added 1 Jan 2027 for chapter 32 (terms)
+
+Legislation (legislation.gov.uk) and the official guidance UK solicitors work from. "Read" = fetched and read in full for this chapter;
+"Ref" = cited from its published content (for CMA37 and CMA207 only the GOV.UK landing pages were read on 1 Jan
+2027, confirming the latest versions; the full PDFs should be read before the terms are finalised).
+
+| Code | Source | |
+| --- | --- | --- |
+| CRA | Consumer Rights Act 2015: Part 1 (services: care and skill, information binding, remedies) and Part 2 (unfair terms, transparency, prominence) | Ref |
+| CMA37 | Competition and Markets Authority, Unfair contract terms guidance (CMA37), updated July 2026, and its short guide to writing fair contracts | Ref |
+| CCR | Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 | Ref |
+| GOVSELL | GOV.UK, Online and distance selling for businesses | Read |
+| ECR | Electronic Commerce (EC Directive) Regulations 2002 | Ref |
+| PSR | Provision of Services Regulations 2009 (information and complaints for service providers) | Ref |
+| TDR | Company, Limited Liability Partnership and Business (Names and Trading Disclosures) Regulations 2015 | Ref |
+| DMCC | Digital Markets, Competition and Consumers Act 2024, Part 4 (unfair commercial practices) | Ref |
+| CMA207 | Competition and Markets Authority, Unfair commercial practices guidance (CMA207), updated November 2025, and its fake reviews guidance | Ref |
+| UCTA | Unfair Contract Terms Act 1977 (business-to-business terms: reasonableness) | Ref |
+| ADR | Alternative Dispute Resolution for Consumer Disputes Regulations 2015 | Ref |
+| BCOMP | Chartered Trading Standards Institute, Business Companion guides (the unfair contract terms guide read in full; distance selling and services cited) | Ref |
+
+## Added 1 Jan 2027 for chapters 33 (privacy) and 34 (header, footer, logo)
+
+"Read" = fetched and read in full on 1 Jan 2027; "Ref" = cited from its published content.
+
+| Code | Source | |
+| --- | --- | --- |
+| UKGDPR | UK General Data Protection Regulation and Data Protection Act 2018, as amended by the Data (Use and Access) Act 2025 | Ref |
+| PECR | Privacy and Electronic Communications Regulations 2003, as amended (cookies, electronic marketing) | Ref |
+| DUAA | ICO, "The Data (Use and Access) Act 2025: what does it mean for organisations?" (updated 19 June 2026: all provisions in force) | Read |
+| ICOINFO | ICO, "What privacy information should we provide?" (the right to be informed) | Read |
+| ICOBASIS | ICO, "A guide to lawful basis" (updated 2 April 2026 for DUAA) | Read |
+| ICOSAT | ICO, guidance on storage and access technologies: "What are the exceptions?" (cookies, statistics and appearance exceptions) | Read |
+| ICOCOMPLAIN | ICO, data protection complaints guidance (DUAA duty: acknowledge within 30 days) | Ref |
+| ICOAI | ICO, guidance on AI and data protection | Ref |
+| HMRC | HMRC record-keeping rules for companies (keep records 6 years from the end of the accounting period) | Ref |
+| NNFOOT | Nielsen Norman Group, "Footers 101: Design Patterns and When to Use Each" | Read |
+| NNLOGO | Nielsen Norman Group, "Website Logo Placement for Maximum Brand Recall" (study: 89% more recall top left) | Read |
+| GOVHEAD | GOV.UK Design System, header component and "Help users navigate a service" guidance | Read |
+| FAVICON | Evil Martians (Andrey Sitnik), "How to Favicon in 2026" | Read |
+| WHEELER | Alina Wheeler, Designing Brand Identity (logo principles, brand guidelines) | Ref |
+
+### Codes defined in earlier chapters' introductions, listed here too
+
+| Code | Source | |
+| --- | --- | --- |
+| NCSC | UK National Cyber Security Centre guidance (see chapter 27) | Ref |
+| CHEAT | OWASP Cheat Sheet Series (see chapter 27) | Ref |
+| NOTIFY | GOV.UK Notify guidance on service emails and texts (see chapter 19) | Ref |
+| OG | The Open Graph protocol (see chapter 14) | Ref |
+| SCHEMA | schema.org structured data (see chapter 14) | Ref |
+
+## Added 1 Jan 2027 for chapters 35 (confusing journeys) and 36 (great journeys)
+
+| Code | Source | |
+| --- | --- | --- |
+| DOWNE | Lou Downe, Good Services: the 15 principles of good service design (good.services) | Read |
+| GOVFORM | GOV.UK Service Manual, "Structuring forms" (question protocol, one thing per page, eligibility first) | Read |
+| CLARITY | Microsoft Clarity, semantic metrics: rage clicks, dead clicks, quick backs, excessive scrolling, click errors | Read |
+| NNJOURNEY | Nielsen Norman Group, "Journey Mapping 101" (November 2026, including AI agents) | Read |
+| HEART | Google's HEART framework (Rodden, Hutchinson and Fu, 2010): measuring user experience | Ref |
+

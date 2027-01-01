@@ -60,7 +60,7 @@ function column(q, i) {
     const row = el('p', 'badge-row');
     row.append(badge(tone(q.check), q.check.verdict));
     price.append(row, el('p', 'small', `Typical ${pounds(q.check.low)} to ${pounds(q.check.high)} for ${q.check.job.toLowerCase()}.`));
-  } else if (q.price) price.append(el('p', 'small', 'Choose the job above to see if this price is fair.'));
+  } else if (q.price) price.append(el('p', 'small', 'If the job is in the list above, choose it to see if this price is fair.'));
   col.append(price);
 
   const co = el('div', 'stack gap-1 tier-block');
@@ -124,7 +124,7 @@ function summary(qs) {
   const fewest = [...qs.map((q, i) => ({ q, i }))].sort((a, b) => a.q.wording.gaps.length - b.q.wording.gaps.length);
   if (fewest.length >= 2 && fewest[0].q.wording.gaps.length < fewest[1].q.wording.gaps.length) parts.push(`Quote ${LETTERS[fewest[0].i]} leaves the least unsaid.`);
   const warned = qs.map((q, i) => ({ q, i, warns: q.wording.gaps.filter(r => r.tone === 'warn') })).filter(x => x.warns.length);
-  if (warned.length) parts.push(`Warning signs in ${warned.map(x => `Quote ${LETTERS[x.i]} (${x.warns[0].title.toLowerCase()})`).join(' and ')}.`);
+  if (warned.length) parts.push(`Warning signs in ${warned.map(x => `Quote ${LETTERS[x.i]} (${x.warns.map(w => w.title.toLowerCase()).join(', ')})`).join(' and ')}.`);
   const risky = qs.map((q, i) => ({ q, i })).filter(x => x.q.company && (!x.q.company.trading || x.q.company.warnings.length));
   if (risky.length) parts.push(`Check the company behind ${risky.map(x => `Quote ${LETTERS[x.i]}`).join(' and ')} before you pay anything.`);
   const checked = qs.map((q, i) => ({ q, i })).filter(x => x.q.company?.onHobwell);

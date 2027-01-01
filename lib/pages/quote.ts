@@ -156,7 +156,7 @@ export function quoteBody(quote: QuoteView, mode: QuoteMode, origin: string) {
           ${sample ? '' : `<a href="/q/${encodeURIComponent(quote.id)}/pdf?download" class="${quiet} -mt-2">${icon('file-down', 16)}Download as PDF</a>`}
           ${details}
           <p id="clear-quote" hidden="" class="mt-4 flex items-start gap-2 rounded-xl bg-[#F0F3E9] px-3.5 py-2.5 text-sm text-[#244B3D]"><i data-lucide="badge-check" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Covers Hobwell’s <a href="/tools/quote-analyser" class="underline decoration-[#929E73] underline-offset-4">clear quote checklist</a>: it says what’s included and how VAT and payment work. It checks the wording, not the work.</span></p>
-          <script src="/hobwell/quote-rules.js?v=1a2078f8"></script>
+          <script src="/hobwell/quote-rules.js?v=f27d259c"></script>
           <script src="/hobwell/clear-quote.js?v=2bd8790a"></script>
           <script id="clear-quote-text" type="application/json">${safeJson([quote.title, quote.details ?? '', quote.includesVat ? 'Price including VAT.' : 'Price plus VAT.', 'Quote valid until a set date.'].join('\n'))}</script>
           <script>

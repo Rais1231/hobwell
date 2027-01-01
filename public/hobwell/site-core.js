@@ -4,6 +4,17 @@
 // The old menu, page turns and "next page" band are design choices from the old site and are not carried over.
 // Old-design pages get this file through site-nav.js, so there is one copy of each (one source of truth).
 
+// "You are here" (rulebook chapter 34, HF-021): the header and footer link to the page you're on is marked
+// aria-current="page", for screen readers and the visual state in site.css. Not the logo or the header button.
+(() => {
+  const mark = () => document.querySelectorAll('header a[href], footer a[href]').forEach(a => {
+    if (a.classList.contains('logo') || a.classList.contains('btn')) return;
+    const u = new URL(a.getAttribute('href'), location.href);
+    if (u.origin === location.origin && !u.hash && u.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '')) a.setAttribute('aria-current', 'page');
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+})();
+
 // Meta Pixel, only with consent. UK rules (PECR and UK GDPR) need a clear yes before advertising cookies are set, so:
 //   - nothing loads from Meta until the visitor presses Accept, and Reject is just as easy (and deletes Meta's cookies)
 //   - a browser's Global Privacy Control signal counts as no

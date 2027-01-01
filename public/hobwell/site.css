@@ -567,3 +567,89 @@ main p.lead.lead--long { text-wrap: pretty; }
 /* Town photos (lib/pages/local-pages.ts townPhoto): real, credited, 3:2. */
 .town-photo { margin: 0; }
 .town-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+/* Header and footer (rulebook chapter 34): "you are here", and the footer's cookie settings button. */
+.nav a[aria-current="page"] { color: var(--text-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.foot a[aria-current="page"] { color: var(--text-strong); font-weight: var(--weight-strong); }
+.foot-button { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--text-muted); min-height: 44px; cursor: pointer; text-align: left; }
+.foot-button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Trade dashboard (lib/pages/trade-page.ts, public/hobwell/trade-new.js). Scoped to .dash: the script builds much of
+   this page itself, so fields, switches, badges and small parts are styled wherever they appear inside it. */
+.dash ul { list-style: none; padding: 0; }
+.dash input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .dash select { width: 100%; min-height: 48px; font: inherit; font-size: var(--step-body); padding: 0 var(--s-2); border: 2px solid var(--border-control); border-radius: 12px; color: var(--text); background: var(--surface-raised); }
+.dash textarea { min-height: 96px; }
+.dash input[readonly], .dash textarea[readonly] { background: var(--surface-subtle); }
+.dash input:focus-visible, .dash select:focus-visible, .dash textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dash input[type="checkbox"], .dash input[type="radio"] { width: 20px; height: 20px; accent-color: var(--action); flex: none; }
+.dash label:has(> input[type="checkbox"]) { display: flex; align-items: flex-start; gap: var(--s-1); }
+.dash .btn { gap: var(--s-1); }
+.dash [data-lucide], .dash svg.lucide, .dash .icon { width: 18px; height: 18px; flex: none; }
+.dash .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); }
+.dash .row-between { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s-2); }
+.dash .grid-2 { display: grid; gap: var(--s-2); }
+@media (min-width: 640px) { .dash .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dash .span-all { grid-column: 1 / -1; }
+.dash .block { display: block; }
+.dash .grow { flex: 1 1 12rem; min-width: 0; }
+.dash .min-w-0 { min-width: 0; }
+.dash .muted { color: var(--text-muted); }
+.dash .text-serious { color: var(--serious-text); }
+.dash .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--step-small); }
+.dash .hide-empty:empty { display: none; }
+.dash .empty-box { border: 2px dashed var(--border-subtle); border-radius: 12px; padding: var(--s-2); color: var(--text-muted); }
+.dash .card-tight { padding: var(--s-2); }
+.dash .notice.is-info { background: var(--info-bg); color: var(--info-text); }
+.dash .stat { font-size: var(--step-h1); line-height: 1.1; font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.dash .summary-panel { border-radius: 16px; padding: var(--s-3); background: var(--surface-dark); color: var(--text-on-dark); }
+.dash .summary-panel .muted { color: var(--text-on-dark-muted); }
+.dash .summary-panel .link { color: var(--link-on-dark); }
+.dash .summary-panel .inset { border-radius: 12px; padding: var(--s-2); background: var(--surface-dark-raised); }
+.dash .rel { position: relative; }
+.dash .menu-pop { position: absolute; right: 0; top: 100%; z-index: 20; margin-top: var(--s-1); width: 16rem; display: flex; flex-direction: column; gap: 4px; padding: var(--s-1); background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 12px; box-shadow: var(--shadow); }
+.dash .menu-pop button { min-height: 44px; padding: 0 var(--s-2); border: 0; border-radius: 8px; background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
+.dash .menu-pop button:hover, .dash .menu-pop button:focus-visible { background: var(--surface-subtle); }
+.dash .hb-switch { position: relative; flex: none; width: 3.75rem; height: 2.25rem; border-radius: 999px; border: 2px solid var(--border-control); background: var(--surface-subtle); cursor: pointer; padding: 0; }
+.dash .hb-switch > span { position: absolute; top: 2px; left: 2px; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--border-control); transition: transform 200ms ease; }
+.dash .hb-switch[aria-checked="true"] { background: var(--action); border-color: var(--action); }
+.dash .hb-switch[aria-checked="true"] > span { transform: translateX(1.5rem); background: var(--on-action); }
+.dash .hb-switch-light { border-color: var(--border-control-on-dark); background: var(--surface-dark); }
+.dash .hb-switch-light > span { background: var(--text-on-dark-muted); }
+.dash .hb-switch-light[aria-checked="true"] { background: var(--action-on-dark); border-color: var(--action-on-dark); }
+@media (prefers-reduced-motion: reduce) { .dash .hb-switch > span { transition: none; } }
+.dash .bubble { max-width: 85%; padding: var(--s-1) var(--s-2); border-radius: 12px; }
+.dash .bubble--me { align-self: flex-end; background: var(--action); color: var(--on-action); }
+.dash .bubble--them { align-self: flex-start; background: var(--surface-raised); border: 1px solid var(--border-subtle); }
+.dash .dot { flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 999px; background: var(--border-subtle); }
+.dash .dot.is-done { background: var(--ok-mark); }
+.dash .dot.is-next { background: var(--action); }
+.dash .qr { border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--surface-raised); }
+.dash .divider { border-top: 1px solid var(--border-subtle); padding-top: var(--s-2); }
+.dash .step-line { display: flex; align-items: flex-start; gap: var(--s-1); }
+.dash .video, .dash video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--surface-dark); }
+.dash .choice:has(input[type="checkbox"]) { min-height: 44px; }
+.dash .is-ask-text { color: var(--ask-text); }
+/* No card inside a card (L-034): a box inside a card becomes a divided row. */
+.dash .card .card { border: 0; border-top: 1px solid var(--border-subtle); border-radius: 0; background: transparent; padding: var(--s-2) 0 0; }
+/* Field labels the script builds carry .small; give them the normal label style (not checkbox rows). */
+.dash label.small:not(:has(input)) { font-size: var(--step-body); color: var(--text); font-weight: var(--weight-strong); }
+/* A summary that opens a form must look tappable (CJ-039). */
+.dash summary.row-between { cursor: pointer; list-style: none; }
+.dash summary.row-between::-webkit-details-marker { display: none; }
+.dash summary.row-between::after { content: '+'; flex: none; width: 32px; height: 32px; display: inline-grid; place-items: center; border: 2px solid var(--outline); border-radius: 999px; color: var(--outline); font-weight: var(--weight-strong); font-size: 1.25rem; line-height: 1; }
+.dash details[open] > summary.row-between::after { content: '–'; }
+.dash ol { list-style: none; padding: 0; }
+/* Checkboxes inside a .field must not take the full-width field style. */
+.dash .field input[type="checkbox"], .dash input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 2px 0 0; border: 0; flex: none; }
+.dash label:has(> input[type="checkbox"]) { min-width: 0; }
+/* Tap targets of at least 44px (WCAG 2.5.5, chapter 8). */
+.dash .hb-switch { width: 4.5rem; height: 2.75rem; }
+.dash .hb-switch > span { width: 2.1rem; height: 2.1rem; top: 3px; left: 3px; }
+.dash .hb-switch[aria-checked="true"] > span { transform: translateX(1.75rem); }
+.dash summary.row-between { min-height: 44px; }
+.dash .hb-switch { font: inherit; color: var(--text); }
+.dash .hb-switch[aria-checked="true"], .dash .hb-switch-light { color: var(--on-action); }
+.dash input[type="checkbox"] { font: inherit; }
+.dash .field input[type="checkbox"], .dash input[type="checkbox"] { margin: 4px 0 0; }
+.dash .plain.link { min-height: 44px; display: inline-flex; align-items: center; }
+.dash .hb-switch-light[aria-checked="true"] { color: var(--text); }
+.dash nav.row a { min-height: 44px; display: inline-flex; align-items: center; }
