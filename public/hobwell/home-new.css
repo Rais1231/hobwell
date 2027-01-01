@@ -186,11 +186,10 @@ html, body { margin: 0; }
 
 .section { padding-block: var(--section); }
 .section--slim { padding-block: var(--s-4); }
-/* Very big monitors only (2400px and up): the whole page scales up so it never becomes a narrow strip (L-044).
-   Ordinary desktops (1920) no longer zoom: the page stops growing and the margins grow instead (DK-018, DK-023).
-   --z is the scale, used to size the hero to the screen. */
+/* No page zoom at any width: like GOV.UK, text stays the same size on every monitor and the margins grow instead
+   (DK-018, DK-023). The 1.5x zoom at 2400px+ made Hobwell 50% bigger than GOV.UK on 2560-wide screens (Rais, 1 Jan 2027).
+   --z stays 1; the hero still uses it. */
 :root { --z: 1; }
-@media (min-width: 2400px) { :root { --z: 1.5; } html { zoom: 1.5; } }
 
 /* Proportion: space follows importance. Hero biggest, main answers standard, short answers and closers compact. */
 .section--short { padding-block: var(--s-6); }
