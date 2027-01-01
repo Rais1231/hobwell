@@ -64,6 +64,6 @@ export function authPage(mode: 'sign-in' | 'sign-up') {
     path: `/${mode}`,
     noindex: true,
     body,
-    scripts: `<script>document.body.dataset.authMode = '${mode}';</script><script src="/hobwell/auth-new.js?v=1" defer></script>`,
+    scripts: `<script>document.body.dataset.authMode = '${mode}';</script><script src="/hobwell/auth-new.js?v=5f26b328" defer></script>`,
   })
 }
