@@ -515,3 +515,12 @@ legend { padding: 0; }
 .stage-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .stage-list li { padding-block: var(--s-2); border-top: 1px solid var(--border-subtle); }
 .stage-list li:first-child { border-top: 0; padding-top: 0; }
+/* Compare 2 or 3 quotes (quote checker, public/hobwell/compare.js). */
+.compare-grid { display: grid; gap: var(--s-3); align-items: start; }
+@media (min-width: 768px) { .compare-grid[data-count="2"] { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .compare-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); } }
+.compare-summary { max-width: 36rem; }
+.compare-more { max-width: 36rem; }
+.compare-price { font-size: var(--step-h2); font-weight: var(--weight-strong); line-height: 1.2; }
+.compare-list { margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: 4px; }
+.compare-list .is-warn { color: var(--serious-text); font-weight: var(--weight-strong); }

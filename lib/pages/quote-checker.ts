@@ -339,6 +339,53 @@ function priceResult(c: QuoteCheck, o: PriceCheckOptions) {
     </script>`
 }
 
+// ---- Compare 2 or 3 quotes (the retired /quote-compare page, brought back here 1 Jan 2027) ----
+// Script: public/hobwell/compare.js. Server: /api/quote-compare (lib/quote-compare.ts). Nothing is stored.
+
+function compareSection(jobs: QuoteJob[]) {
+  const options = jobs.map(j => `<option value="${e(j.slug)}">${e(j.name)}</option>`).join('')
+  const slot = (n: number, letter: string) => `
+            <fieldset class="stack gap-3 tier-block" data-slot="${n}">
+              <legend class="h3">Quote ${letter}${n === 2 ? ' (optional)' : ''}</legend>
+              <div><label class="btn btn-secondary btn-sm"><span data-file-label>Add the PDF</span><input type="file" accept="application/pdf,.pdf" class="sr-only" data-file></label></div>
+              <div class="field">
+                <label for="cq-text-${n}">Or paste quote ${letter}</label>
+                <textarea id="cq-text-${n}" rows="5" maxlength="30000" data-text></textarea>
+              </div>
+            </fieldset>`
+  return `
+    <section id="compare" class="section section--short" aria-labelledby="compare-title">
+      <div class="container grid">
+        <form id="cq-form" class="span-8 card stack gap-3" novalidate>
+          <h2 id="compare-title" class="h2">Got 2 or 3 quotes? Compare them</h2>
+          <p>Add the quotes for the same job. You’ll see them side by side: whether each price is fair, what each one leaves out, and how each company stands on the official register.</p>
+          <div class="field">
+            <label for="cq-job">The job (optional)</label>
+            <p id="cq-job-hint" class="hint">Choose it for a fairer price check. Otherwise we work it out from the quotes.</p>
+            <select id="cq-job" aria-describedby="cq-job-hint"><option value="">Work it out from the quotes</option>${options}</select>
+          </div>
+          ${slot(0, 'A')}${slot(1, 'B')}${slot(2, 'C')}
+          <p class="small">PDFs are read on your device. Only the text is sent, to check the companies and prices, and nothing is kept.</p>
+          <div><button id="cq-submit" type="submit" class="btn btn-main">Compare the quotes</button></div>
+          <p id="cq-status" class="hint" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="cq-result" class="section section--short tint" aria-labelledby="cq-result-title" hidden>
+      <div class="container stack gap-3">
+        <h2 id="cq-result-title" class="h2" tabindex="-1">Side by side</h2>
+        <p id="cq-summary" class="compare-summary"></p>
+        <div id="cq-columns" class="compare-grid"></div>
+        <div class="stack gap-2 tier-block compare-more">
+          <h3 class="h3">Not sure about any of them?</h3>
+          <p>Get up to 3 more quotes from local trades whose ID and insurance Hobwell has checked. Free, and your number stays private until you choose.</p>
+          <div><a id="cq-brief" class="btn btn-secondary" href="/brief?utm_source=quote-compare">Get 3 more quotes</a></div>
+        </div>
+      </div>
+    </section>`
+}
+
 // ---- Other ways in: forward the quote by email or WhatsApp ----
 
 function forwardSection(inboxReady: boolean) {
@@ -346,7 +393,7 @@ function forwardSection(inboxReady: boolean) {
   return `
     <section class="section section--short" aria-labelledby="forward-title">
       <div class="container grid">
-        <div class="span-8 stack gap-2">
+        <div class="span-8 stack gap-3">
           <h2 id="forward-title" class="h3">Or forward the quote to us</h2>
           <p>On WhatsApp: send the quote, a photo of it, the PDF, or the company’s name to <a class="link" href="${e(QUOTE_WHATSAPP.link)}" target="_blank" rel="noopener noreferrer">${e(QUOTE_WHATSAPP.display)}<span class="sr-only"> (opens WhatsApp)</span></a>. We reply in a minute with the company check and how the price compares.</p>
           ${inboxReady ? `<p>By email: forward it, with any PDF, to <a class="link" href="mailto:${e(inbox)}">${e(inbox)}</a>. We reply within minutes.</p>
@@ -367,7 +414,7 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
         <div class="span-8 stack gap-3">
           <h1 id="page-title" class="h1 h1--result">Check your builder’s quote</h1>
           <p class="lead">${c ? 'Your price against typical UK prices for the job, and what to do next.' : 'Paste it, or upload a photo or PDF, to see what’s missing or risky. Or check only whether the price is fair. Both take seconds.'}</p>
-          ${c ? '' : '<ul class="link-list inline-links"><li><a class="link" href="#form-title">Check the whole quote</a></li><li><a class="link" href="#price-check">Check the price only</a></li></ul>'}
+          ${c ? '' : '<ul class="link-list inline-links"><li><a class="link" href="#form-title">Check the whole quote</a></li><li><a class="link" href="#price-check">Check the price only</a></li><li><a class="link" href="#compare">Compare 2 or 3 quotes</a></li></ul>'}
         </div>
       </div>
     </section>
@@ -425,11 +472,12 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
     </section>
 
     ${priceForm(o.jobs, c, o.prefillPrice)}
+    ${compareSection(o.jobs)}
     ${forwardSection(o.inboxReady)}
 
     <section class="section" aria-labelledby="qa-title">
       <div class="container grid">
-        <div class="span-8 stack gap-2">
+        <div class="span-8 stack gap-3">
           <h2 id="qa-title" class="h2">Questions people ask about builders’ quotes</h2>
           <details class="qa-item"><summary>How do I know if a quote is fair?</summary><p>Compare it with the typical UK range for the same job, and get at least 2 more written quotes for the same work. A price well above the range isn’t always wrong: ask what’s included before you decide.</p></details>
           <details class="qa-item"><summary>What should a builder’s quote include?</summary>
@@ -451,7 +499,8 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
 
   const scripts = `<script src="/hobwell/quote-rules.js?v=1a2078f8" defer></script>
   <script src="/hobwell/quote-engine.js?v=b111e157" defer></script>
-  <script src="/hobwell/quote-checker.js?v=4" defer></script>`
+  <script src="/hobwell/quote-checker.js?v=4" defer></script>
+  <script src="/hobwell/compare.js?v=5" type="module"></script>`
 
   return shellPage({
     title: c ? `Quote check: ${money(c.price)} for ${lowerFirst(c.job.name)} | Hobwell` : 'Check a builder’s quote before you sign | Hobwell',

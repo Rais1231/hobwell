@@ -54,7 +54,7 @@ const focusRedirects = [
   // The price check now lives in the quote checker (lib/pages/quote-checker.ts): old links keep their job, price and
   // company (the query carries over, and anything after # stays in the browser).
   { source: '/quote-check', destination: '/tools/quote-analyser', permanent: true },
-  { source: '/quote-compare', destination: '/tools/quote-analyser', permanent: true },
+  { source: '/quote-compare', destination: '/tools/quote-analyser#compare', permanent: true },
   { source: '/:slug(join|no-lead-fees|subcontractors|checkatrade-alternative|bark-alternative|mybuilder-alternative)', destination: '/business', permanent: true },
   { source: '/tools/:slug(late-payment-interest|cis-vat-calculator|mtd-check)', destination: '/business', permanent: true },
   { source: '/tools/:slug(landlord-compliance|home-grants)', destination: '/tools', permanent: true },

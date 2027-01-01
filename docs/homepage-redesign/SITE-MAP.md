@@ -41,7 +41,7 @@ Question from Rais: make sure the site doesn't have too many pages, going by our
 ## Merged into one page (301 redirects at the swap)
 | From | To | Rule |
 | --- | --- | --- |
-| /quote-check, /quote-compare | /tools/quote-analyser | One page per job (G-037) |
+| /quote-check, /quote-compare | /tools/quote-analyser (compare: #compare) | One page per job (G-037); compare brought back inside it 1 Jan 2027 |
 | /join, /no-lead-fees, /checkatrade-alternative, /bark-alternative, /mybuilder-alternative | /business | 3 near-identical "alternative" pages are the doorway pattern |
 | /how-we-check, /rules, /open | /about | One page about how Hobwell works |
 | 26 old guides | the matching new guide, or /guides | Old wording never carried over |
