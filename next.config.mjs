@@ -109,7 +109,7 @@ const pages = [
   { source: '/guides', destination: '/draft/guides' },
   { source: `/guides/:slug(${NEW_GUIDES})`, destination: '/draft/guides/:slug' },
   { source: '/contact', destination: '/draft/contact' },
-  { source: '/open', destination: '/hobwell/open.html' },
+  { source: '/open', destination: '/draft/open' },
 ]
 
 const nextConfig = {
@@ -192,6 +192,7 @@ const nextConfig = {
       { source: `/draft/guides/:slug(${NEW_GUIDES})`, destination: '/guides/:slug', permanent: true },
       { source: '/draft/quote', destination: '/tools/quote-analyser', permanent: true },
       { source: '/draft/rules', destination: '/rules', permanent: true },
+      { source: '/draft/open', destination: '/open', permanent: true },
       { source: '/draft/brief', destination: '/brief', permanent: true },
       ...previousSiteRedirects,
       ...townTradeRedirects,
