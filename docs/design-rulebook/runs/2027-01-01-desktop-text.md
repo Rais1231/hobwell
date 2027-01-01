@@ -42,3 +42,11 @@ Narrow under 30 cpl 33 > 2 (both /business card descriptions: short card text, a
 Short running lines 6 > 3 (cards and a 44-cpl panel). Values split 3 > 0. Long headings 3 > 0. One-word last lines
 5 > 2. Long link/button labels 2 > 0. Tight small text 2 > 0. Heading spacing 1 > 0. "Add the PDF" flag is a false
 alarm (one line, 48px button). Phones: same sizes, no overflow, FAQs closed, no script errors.
+
+## Body size decision (1 Jan 2027, after #316)
+Rais compared Hobwell with GOV.UK by eye. My first comparisons were wrong: copying GOV.UK paragraphs out of their page
+dropped them to 16px, so Hobwell looked too big. Corrected 1:1 comparison (same words, 1840 wide, GOV.UK's real 19px):
+Rais chose "19px and tighter line spacing, looks cleaner". Branch v0/body-19: body 18 -> 19px (was 20) at 1200px+,
+lead 24px (was 25), line height 1.32 body / 1.25 lead from 1024px (GOV.UK 25px on 19px, 30px on 24px). Phones
+unchanged (18px, 1.5). TX-071 updated (AA met; 1.5 is WCAG AAA). Checked 1840 wide 19/25, lead 24/30; 390 wide
+unchanged; no overflow. Wider text.js re-run not finished (browser tool failing at the time).

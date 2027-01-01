@@ -739,3 +739,10 @@ main .h1 { max-width: 17.5em; }
 main .stack > .h3:not(:first-child), main .stack > .h4:not(:first-child) { margin-top: var(--s-2); }
 /* Phones and tablets: those two blocks take the full row. */
 @media (max-width: 1023px) { .checks ~ .route-share, .checks ~ .route-after { grid-column: 1 / -1; } }
+
+/* Laptops and desktops: GOV.UK's line spacing (19px text on 25px lines, 24px lead on 30px), chosen by Rais side by side
+   with GOV.UK on 1 Jan 2027 as "cleaner". Meets WCAG AA; users can still increase spacing (1.4.12). Phones keep 1.5. */
+@media (min-width: 1024px) {
+  body { line-height: 1.32; }
+  .lead { line-height: 1.25; }
+}
