@@ -9,6 +9,7 @@ The rulebook is run in stages, matching the design recipe, so unfinished steps d
 | 4 Colour | adds 6 Colour |
 | 5 Photos and signature element | adds 13 Photos (builds the photo brief), then 4 Visual design |
 | Before going live | everything, including 9 Trust and 10 Speed on a real phone, and 14 Complete setup (the whole-process steps: measures, head tags, links, launch plan), then 15 Enhance, 16 Commonly missed and 17 Strong additions (two lenses: problems and upgrades) |
+| After launch, and before any growth spending | 31 Growth, in its part order: fit and talking to users first, then the hard side, word of mouth, coming back, local reputation, AI answers, EAST |
 
 Each result is one of: **Pass**, **Fail**, **Open** (needs real people or data to check), **Later** (belongs to a later step),
 **N/A** (nothing on the page it applies to), or **Your call** (a deliberate decision that differs from the rule).

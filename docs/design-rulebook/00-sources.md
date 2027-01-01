@@ -61,3 +61,28 @@ Every rule in this rulebook names its sources by these codes. "Read" = fetched a
 | HANDLEY | Ann Handley, Everybody Writes | Ref |
 
 Check codes: **S** = checked by script in the browser. **R** = checked by review against the source.
+
+## Added 1 Jan 2027 for chapter 31 (growth)
+
+"Search" = found through web search summaries on 1 Jan 2027, not yet read in full.
+
+| Code | Source | |
+| --- | --- | --- |
+| YC | Y Combinator and Paul Graham: "Do Things that Don't Scale" (2013), startup advice on talking to users and fit before growth | Ref |
+| ELLIS | Sean Ellis, the product-market fit survey (40% "very disappointed"); Rahul Vohra, "How Superhuman Built an Engine to Find Product/Market Fit" (First Round Review) | Ref |
+| CHEN | Andrew Chen (a16z), The Cold Start Problem: atomic networks, the hard side, tools that work alone | Ref |
+| LOOPS | Reforge (Brian Balfour and others): growth loops versus funnels | Search |
+| MARKET | Articles on early marketplace liquidity (match rate, time to match) | Search |
+| BERGER | Jonah Berger, Contagious (STEPPS); Berger and Milkman, "What Makes Online Content Viral?" (2012) | Ref |
+| REFERRAL | Schmitt, Skiera and Van den Bulte, "Referral Programs and Customer Value" (Journal of Marketing, 2011), and studies of shared referral rewards | Ref |
+| WOMRES | Trusov, Bucklin and Pauwels (2009) and Villanueva, Yoo and Hanssens (2008): word of mouth versus marketing, long-term value | Ref |
+| KEININGHAM | Keiningham and others (2007): the Net Promoter Score and growth | Ref |
+| HOMESURV | 2025 UK surveys of how homeowners find trades (51% to 69% personal recommendation; the studies differ) | Search |
+| RETAIN | Retention research: habits, triggers, goals that return ("multiple lives") | Search |
+| EYAL | Nir Eyal, Hooked: triggers, action, reward, investment | Ref |
+| ICO | Information Commissioner's Office: PECR and UK GDPR guidance on consent for electronic marketing | Ref |
+| WHITESPARK | Whitespark, Local Search Ranking Factors 2026 (47 experts' estimates, not Google's formula) | Search |
+| CMA | Competition and Markets Authority: fake reviews under the Digital Markets, Competition and Consumers Act 2024 | Ref |
+| GOOGLEAI | Google Search Central: "AI features and your website" | Ref |
+| GEO | Studies of which pages AI answers cite (position on page, specific evidence, original data) | Search |
+| EAST | Behavioural Insights Team, "EAST: Four simple ways to apply behavioural insights" (2014) | Ref |
