@@ -524,3 +524,5 @@ legend { padding: 0; }
 .compare-price { font-size: var(--step-h2); font-weight: var(--weight-strong); line-height: 1.2; }
 .compare-list { margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: 4px; }
 .compare-list .is-warn { color: var(--serious-text); font-weight: var(--weight-strong); }
+/* Numbered rules on /rules (lib/pages/rules-page.ts). */
+.rules-list { margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); max-width: 36rem; }
