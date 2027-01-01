@@ -68,3 +68,16 @@ on 31 Dec; group 7 waits for real reviews.
    corrects the biggest assumption. Effort: Rais's time, free.
 5. Independent reviews (Google or Trustpilot) shown once real (R-020, R-021, A-034). Impact: high once they exist.
    Effort: collecting them takes time; showing them is small.
+
+## Upgrades 2 and 3 built (1 January 2027, Rais: "Build upgrades 2 and 3"), branch v0/homepage-upgrades
+- Upgrade 2: the homepage's "56 common jobs" is now written at every build from the price check's job list
+  (scripts/sync-job-count.mjs, run in npm run hobwell:assets; parses public/hobwell/quote-jobs.js exactly as
+  lib/quote-check.ts does; marker <strong data-job-count>). The homepage stays a static file, so speed is unchanged.
+  Tested: leaves a correct number alone, corrects a wrong one, and stops the build if the list can't be read.
+- Upgrade 3: "Was this check useful?" at the end of "Before you pay" on every company check page
+  (lib/pages/check-result.ts), the same 3 answers as the homepage's in-place check, stored anonymously as question
+  'result-useful' (lib/visitor-feedback.ts) so it can be compared with the homepage's 'check-useful' in the weekly
+  summary. Tested with the request intercepted (nothing saved): sends {question, answer}, thanks, locks the buttons.
+- Also fixed on the company page: the Section 75 line had the same slip as the homepage ("Over £100 on a credit
+  card?"): now "Job over £100? Put at least the deposit on a credit card."
+- Company page flags W-048 (title 66 characters), W-019 and one tap target were there before; they stay for batch 2.

@@ -303,7 +303,7 @@ export function checkResultParts(r: PublicReport) {
           <h3 id="pay-title" class="h3">The safest way to pay a deposit</h3>
           <ul class="ticks ticks--done">
             <li>Keep it small, for materials, and pay the rest in stages as the work is done.</li>
-            <li>Over £100 on a credit card? Section 75 can get your money back if the job goes wrong.</li>
+            <li>Job over £100? Put at least the deposit on a credit card. Section 75 can get your money back if the job goes wrong.</li>
             <li>By bank transfer, your bank checks the account name. It should match ${e(name)}. If it doesn’t, stop and call the builder on a number you already have.</li>
             <li>Get the price, start date and guarantee in writing first.</li>
           </ul>
@@ -325,6 +325,15 @@ export function checkResultParts(r: PublicReport) {
             </div>
             <p class="watch-status" role="status"></p>
           </form>
+          <div class="stack gap-2 tier-block">
+            <h3 id="useful-title" class="h4">Was this check useful?</h3>
+            <div class="useful-row" role="group" aria-labelledby="useful-title">
+              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="useful">Yes, it helped</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="unclear">Not sure what it means</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-useful-answer="missing">It didn’t answer my question</button>
+            </div>
+            <p class="hint" role="status" data-useful-status></p>
+          </div>
         </div>
       </div>
     </section>
@@ -380,6 +389,13 @@ export function checkResultParts(r: PublicReport) {
       .then(res => (res.status === 200 ? res.json() : null))
       .then(d => { const n = Number(d && d.checked); if (!Number.isInteger(n) || n < 3) return; const el = $('[data-checked-count]'); el.textContent = 'Checked by ' + n.toLocaleString('en-GB') + ' people on Hobwell in the last 30 days'; el.hidden = false; })
       .catch(() => {});
+    // "Was this check useful?" (lib/visitor-feedback.ts, question 'result-useful'): anonymous, one answer per visit.
+    document.querySelectorAll('[data-useful-answer]').forEach(b => b.addEventListener('click', async () => {
+      document.querySelectorAll('[data-useful-answer]').forEach(x => { x.disabled = true; });
+      track('Check rated', { answer: b.dataset.usefulAnswer, where: 'result' });
+      try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: 'result-useful', answer: b.dataset.usefulAnswer }) }); } catch {}
+      $('[data-useful-status]').textContent = 'Thank you. It helps us make the check clearer.';
+    }));
     $('[data-print]')?.addEventListener('click', () => print());
     $('[data-share]')?.addEventListener('click', async ev => {
       const b = ev.currentTarget, url = location.origin + b.dataset.shareUrl, text = b.dataset.shareText;

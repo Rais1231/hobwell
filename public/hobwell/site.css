@@ -548,3 +548,4 @@ legend { padding: 0; }
 @media (min-width: 40rem) { .az-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .az-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .az-list li { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.useful-row { display: flex; flex-wrap: wrap; gap: var(--s-1); }

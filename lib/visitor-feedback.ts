@@ -32,6 +32,17 @@ export const QUESTIONS = {
       missing: 'It didn’t answer my question',
     },
   },
+  // The same question at the end of "Before you pay" on every company check page (lib/pages/check-result.ts), kept
+  // apart from the homepage's so the two can be compared. Keep the labels in step with the buttons there.
+  'result-useful': {
+    page: '/check/<number>',
+    text: 'Was this check useful?',
+    answers: {
+      useful: 'Yes, it helped',
+      unclear: 'Not sure what it means',
+      missing: 'It didn’t answer my question',
+    },
+  },
 } as const
 
 type QuestionKey = keyof typeof QUESTIONS
