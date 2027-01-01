@@ -81,7 +81,7 @@ export function quoteAnalyserBody() {
           <p>Run a local or community website? <a href="/tools/quote-widget" class="${link}">Add a free quote price checker to it</a>.</p>
         </aside>
 
-        <script src="/hobwell/quote-rules.js?v=1a2078f8"></script>
+        <script src="/hobwell/quote-rules.js?v=f27d259c"></script>
         <script src="/hobwell/quote-engine.js?v=b111e157"></script>
         <script>
           (() => {
