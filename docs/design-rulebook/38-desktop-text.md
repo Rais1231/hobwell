@@ -97,7 +97,7 @@ Chapter 5 (type) still applies; where a rule repeats it here, it is because desk
 
 ## Part 6. Vertical spacing of text
 
-- TX-071 | Body line height at least 1.5 for running text | WCAG, USWDS, SMASH | S
+- TX-071 | Body line height 1.3 to 1.5 for running text: GOV.UK uses 1.32 (25px on 19px); WCAG AAA asks 1.5. Decision 1 Jan 2027: 1.32 on laptops and desktops (Rais chose it side by side with GOV.UK), 1.5 on phones | GOV, WCAG, USWDS, SMASH | S
 - TX-072 | Space between paragraphs: at least 1em, no more than 1.5em | USWDS | S
 - TX-073 | Space between list items: at least 0.5em | USWDS | S
 - TX-074 | More space above a heading than below it: at least 1.5 times | USWDS | S
