@@ -765,7 +765,7 @@ main .stack > .h3:not(:first-child), main .stack > .h4:not(:first-child) { margi
   .foot nav a, .foot nav .foot-button { color: var(--text); }
 }
 
-/* 972px page: "Free for you" heading and quote take the full row, the 4 questions sit 2 across beneath, so each answer
+/* 972px page: "Who pays for Hobwell?" heading and quote take the full row, the 4 questions sit 2 across beneath, so each answer
    reads at about 45+ characters (was a 2 x 2 inside two-thirds of the width, 22-28 characters; TX-040). */
 @media (min-width: 1024px) {
   .grid:has(> .qa) > .span-4:not(.start-9) { grid-column: 1 / -1; }
