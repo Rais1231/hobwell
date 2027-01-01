@@ -13,7 +13,9 @@
   --s-16: 128px; /* hero on laptops: it owns the first screen */
 
   /* The canvas: 1200px of content inside a 1440px frame, 12 columns. */
-  --content: 1200px;
+  /* 972px of content + 24px margins = 1020px, GOV.UK's width (L-007). At 1200px the content filled 78 to 94% of common
+     laptops (1280 to 1536 wide) against GOV.UK's 63 to 75%, which read as "zoomed in" (Rais, 1 Jan 2027). */
+  --content: 972px;
   --cols: 12;
   --gutter: var(--s-3);
   --margin: var(--s-3);

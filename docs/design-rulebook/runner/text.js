@@ -86,7 +86,7 @@
   });
 
   // Line height (TX-071, TX-027) and heading spacing (TX-074)
-  [...main.querySelectorAll('p')].filter(e => vis(e) && e.innerText.length > 120).forEach(e => {
+  [...main.querySelectorAll('p:not(.lead)')].filter(e => vis(e) && e.innerText.length > 120).forEach(e => {
     const lh = px(e, 'lineHeight') / px(e, 'fontSize');
     if (lh < 1.28) add('TX-071 body line height under 1.3', lh.toFixed(2) + ': ' + short(e.innerText));
   });

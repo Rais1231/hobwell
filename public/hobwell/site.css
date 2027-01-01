@@ -383,7 +383,7 @@ article p { max-width: 30em; }
 .arrival { padding: var(--s-2); border-radius: 12px; background: var(--surface-raised); color: var(--text); line-height: 1.5; }
 .money-input { display: flex; align-items: center; gap: var(--s-1); font-size: var(--step-body); }
 .money-input input { max-width: 14rem; }
-.support-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+.support-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); }
 .support-grid .card { height: 100%; }
 .price { font-size: var(--step-lead); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
 .price .small { display: block; font-weight: var(--weight-regular); }
@@ -717,10 +717,11 @@ main .h1 { max-width: 17.5em; }
 /* Chapter 38, fitting text on laptops and desktops (runs/2027-01-01-desktop-text.md). Small text needs more line
    height, not less (TX-071, TX-079): .small and .hint are 1.5 above. */
 @media (min-width: 1024px) {
-  /* A thin side panel holding sentences read at 30-37 characters a line (TX-034, TX-040): main 7 columns, side 5, so
-     both read at 45 or more (TX-031). The town page's photo panel (start-9) keeps its narrow width. */
-  .grid:has(> .span-4:not(.start-9)) > .span-8 { grid-column: span 7; }
-  .grid:has(> .span-8) > .span-4:not(.start-9) { grid-column: span 5; }
+  /* A thin side panel holding sentences read at 30-37 characters a line (TX-034, TX-040). In the 972px page (1020 with
+     margins) main and side split 6 + 6, so both read at about 45 or more (TX-031). The town page's photo panel (start-9)
+     keeps its narrow width. */
+  .grid:has(> .span-4:not(.start-9)) > .span-8 { grid-column: span 6; }
+  .grid:has(> .span-8) > .span-4:not(.start-9) { grid-column: span 6; }
   /* Four thin columns of steps (24 characters a line) become 2 x 2 (TX-040, NNDISP's 2 x 2 comparison). */
   .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); row-gap: var(--s-6); }
   /* Under the 4 checks: "Helping a parent or friend?" and "When you pay" side by side, half the row each (they sat in
@@ -762,4 +763,11 @@ main .stack > .h3:not(:first-child), main .stack > .h4:not(:first-child) { margi
   .foot .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .foot nav { grid-column: auto; }
   .foot nav a, .foot nav .foot-button { color: var(--text); }
+}
+
+/* 972px page: "Free for you" heading and quote take the full row, the 4 questions sit 2 across beneath, so each answer
+   reads at about 45+ characters (was a 2 x 2 inside two-thirds of the width, 22-28 characters; TX-040). */
+@media (min-width: 1024px) {
+  .grid:has(> dl.qa) > .span-4:not(.start-9) { grid-column: 1 / -1; }
+  .grid:has(> dl.qa) > dl.qa.span-8 { grid-column: 1 / -1; }
 }
