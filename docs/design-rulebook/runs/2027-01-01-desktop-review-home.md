@@ -20,4 +20,9 @@ at as a designer (screenshot), not only measured. Scores: impact / confidence / 
 A Real photo (V-028/029), needs Rais's photo. 4/4/2
 B Show the real checks count (built, hidden until high enough; R-047). 3/3/5
 
-Shown to Rais; nothing built yet.
+Rais: "build all 7". BUILT on branch v0/desktop-review-home: hero fits content from 1024px (tablets keep full height);
+text centred on a square photo; menu right-aligned, 17px, text colour (site-wide via shell); closing section 7 + 5
+columns; footer "Company" split into "Company" + "Help and legal", 5 columns, links and Cookie settings in text colour
+(homepage + shell, same links); "Helping a parent or friend?" as an h4 like "When you pay"; preview heading full row so
+card and facts start level. Checked 1440 (screenshot), /help shell page (5 footer columns), 390 (no overflow).
+Homepage 4,007px -> 3,562px tall at 1440.

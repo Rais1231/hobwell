@@ -193,8 +193,10 @@ html, body { margin: 0; }
 
 /* Proportion: space follows importance. Hero biggest, main answers standard, short answers and closers compact. */
 .section--short { padding-block: var(--s-6); }
-/* The hero fills the first screen down to a 64px peek of the next section (72px header above it). */
-@media (min-width: 768px) {
+/* Tablets: the hero fills the first screen down to a 64px peek of the next section (72px header above it). Laptops and
+   desktops: it fits its content, so tall monitors don't get an empty band and a false floor (desktop review 1 Jan 2027,
+   L-029, DK-055). */
+@media (min-width: 768px) and (max-width: 1023px) {
   .section--hero { min-height: calc(100svh / var(--z) - 136px); display: grid; align-content: center; }
 }
 @media (min-width: 1024px) {
