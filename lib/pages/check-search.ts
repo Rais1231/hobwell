@@ -39,7 +39,8 @@ export function checkSearchPage(q = '') {
   const query = q.trim().slice(0, 80)
   // A phone number gets its answer under the box, not a list of companies.
   const isPhone = /^(?:\+44|0044|0)[\d\s()-]{9,16}$/.test(query) && query.replace(/\D/g, '').length >= 10
-  const listing = Boolean(query) && !isPhone
+  // A name search needs at least 2 characters, the same limit the script below enforces.
+  const listing = query.trim().length >= 2 && !isPhone
   const body = `
     <section class="section section--short dark" aria-labelledby="page-title">
       <div class="container grid">
@@ -217,7 +218,7 @@ export function checkSearchPage(q = '') {
       const n = companyNumber(q);
       if (n) { location.href = '/check/' + n; return; }
       if (looksLikePhone(q)) return checkPhone(q);
-      if (q.length < 2) { status.textContent = 'Type at least two letters of the company name, or its number.'; input.focus(); return; }
+      if (q.length < 2) { results.hidden = true; status.textContent = 'Type at least 2 letters of the company name, or its number.'; input.focus(); return; }
       track('Check started', { via: 'search' });
       search(q);
     }
