@@ -576,7 +576,7 @@
       }
 
       let editService = brief.service, editTiming = brief.timing;
-      dropdown('service-button', 'service-options', services, value => { editService = value; $('service-value').textContent = value; }, () => editService);
+      dropdown('service-button', 'service-options', services, value => { editService = value; $('service-value').textContent = value; $('service-button').closest('.field').classList.remove('has-error'); }, () => editService);
       dropdown('timing-button', 'timing-options', timings, value => { editTiming = value; $('timing-value').textContent = value; }, () => editTiming);
       const closeExport = dropdown('export-button', 'export-options');
 
@@ -584,8 +584,9 @@
         opener = button;
         editService = brief.service;
         editTiming = brief.timing;
-        $('service-value').textContent = editService;
+        $('service-value').textContent = editService || 'Choose the type of work';
         $('timing-value').textContent = editTiming;
+        $('service-button').closest('.field').classList.remove('has-error');
         fields.forEach(field => $('field-' + field).value = brief[field]);
         $('field-job').setCustomValidity('');
         $('field-title').setCustomValidity('');
@@ -611,6 +612,11 @@
       }, { once: true });
       $('edit-form').addEventListener('submit', event => {
         event.preventDefault();
+        if (!editService) {
+          $('service-button').closest('.field').classList.add('has-error');
+          $('service-button').focus();
+          return;
+        }
         if (!$('field-title').value.trim()) {
           $('field-title').setCustomValidity('Add a short title for the job.');
           $('field-title').reportValidity();
@@ -631,6 +637,7 @@
         $('editor').close();
         animate($('brief-paper'), [{ opacity: .45, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 500 });
         notify('Saved. Give it a quick check before you send.');
+        document.dispatchEvent(new Event('hobwell:brief-saved'));
       });
 
       function preparedText() {
@@ -849,16 +856,22 @@
         $('edit-form').addEventListener('input', () => { userEdited = true; });
         // Arrived with a job of their own (typed on the homepage, or a draft in progress): their job comes first, so
         // the common jobs shrink to one list instead of a screenful of suggestions above it.
-        if (userEdited && !starterApplied) {
+        const shrinkStarters = () => {
           $('starters-head').hidden = true;
           $('starters-list').hidden = true;
           $('starters-more-label').textContent = 'Not quite right? Start from a common job instead';
-        }
+        };
+        if (userEdited && !starterApplied) shrinkStarters();
+        // Once a job is written here too, it comes first (chapter 28, Y-073; walked on a computer, 1 Jan 2027).
+        document.addEventListener('hobwell:brief-saved', () => { if (userEdited) shrinkStarters(); });
         $('starters').hidden = false;
       }
 
       if (!hadDraft && !startFresh && brief.job === EXAMPLE_JOB) {
-        Object.assign(brief, { title: '', job: '', scope: '', access: '', location: '', range: null, checks: [false, false, false] });
+        // Nothing assumed on a first visit (chapter 35, CJ-036): no trade chosen unless the link chose one (?service=),
+        // so a job is never sent to the wrong trades; timing "To be discussed" rather than a guessed week.
+        const linkService = new URLSearchParams(location.search).get('service');
+        Object.assign(brief, { title: '', job: '', scope: '', access: '', location: '', range: null, checks: [false, false, false], service: services.includes(linkService) ? linkService : '', timing: 'To be discussed' });
       }
       document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
         Object.assign(brief, JSON.parse(JSON.stringify(EXAMPLE)));

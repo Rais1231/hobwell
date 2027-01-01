@@ -507,7 +507,7 @@ export function quoteCheckerPage(o: PriceCheckOptions) {
   const scripts = `<script src="/hobwell/quote-rules.js?v=f27d259c" defer></script>
   <script src="/hobwell/quote-engine.js?v=b111e157" defer></script>
   <script src="/hobwell/quote-checker.js?v=4" defer></script>
-  <script src="/hobwell/compare.js?v=db9d8e4a" type="module"></script>`
+  <script src="/hobwell/compare.js?v=f568d899" type="module"></script>`
 
   return shellPage({
     title: c ? `Quote check: ${money(c.price)} for ${lowerFirst(c.job.name)} | Hobwell` : 'Check a builder’s quote before you sign | Hobwell',

@@ -4,6 +4,8 @@
 // asks /api/quote-compare for each company's standing and the fair-price verdict. Nothing is stored.
 const $ = id => document.getElementById(id);
 const LETTERS = ['A', 'B', 'C'];
+// Lower-case only the first letter, and never an acronym (VAT, EV, EICR): whole-title lowerCase gave "vat".
+const lowerFirst = t => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 const pounds = n => '£' + Math.round(n).toLocaleString('en-GB');
 const say = text => { $('cq-status').textContent = text; };
 // The verdict wording comes from the server (lib/quote-check.ts); only its colour is chosen here.
@@ -59,7 +61,7 @@ function column(q, i) {
   if (q.check) {
     const row = el('p', 'badge-row');
     row.append(badge(tone(q.check), q.check.verdict));
-    price.append(row, el('p', 'small', `Typical ${pounds(q.check.low)} to ${pounds(q.check.high)} for ${q.check.job.toLowerCase()}.`));
+    price.append(row, el('p', 'small', `Typical ${pounds(q.check.low)} to ${pounds(q.check.high)} for ${lowerFirst(q.check.job)}.`));
   } else if (q.price) price.append(el('p', 'small', 'If the job is in the list above, choose it to see if this price is fair.'));
   col.append(price);
 
@@ -93,7 +95,7 @@ function column(q, i) {
     const total = q.wording.gaps.length + q.claims.length;
     if (total > items.length) gaps.append(el('p', 'small', `The first ${items.length} of ${total}. Paste this quote into “Check the whole quote” above to see them all.`));
   }
-  if (q.wording.good.length) gaps.append(el('p', 'small', `Good: ${q.wording.good.map(r => r.title.toLowerCase()).join('; ')}.`));
+  if (q.wording.good.length) gaps.append(el('p', 'small', `Good: ${q.wording.good.map(r => lowerFirst(r.title)).join('; ')}.`));
   col.append(gaps);
 
   // The other side of the deal: ask the builder about the gaps, and invite them to get checked.
@@ -124,7 +126,7 @@ function summary(qs) {
   const fewest = [...qs.map((q, i) => ({ q, i }))].sort((a, b) => a.q.wording.gaps.length - b.q.wording.gaps.length);
   if (fewest.length >= 2 && fewest[0].q.wording.gaps.length < fewest[1].q.wording.gaps.length) parts.push(`Quote ${LETTERS[fewest[0].i]} leaves the least unsaid.`);
   const warned = qs.map((q, i) => ({ q, i, warns: q.wording.gaps.filter(r => r.tone === 'warn') })).filter(x => x.warns.length);
-  if (warned.length) parts.push(`Warning signs in ${warned.map(x => `Quote ${LETTERS[x.i]} (${x.warns.map(w => w.title.toLowerCase()).join(', ')})`).join(' and ')}.`);
+  if (warned.length) parts.push(`Warning signs in ${warned.map(x => `Quote ${LETTERS[x.i]} (${x.warns.map(w => lowerFirst(w.title)).join(', ')})`).join(' and ')}.`);
   const risky = qs.map((q, i) => ({ q, i })).filter(x => x.q.company && (!x.q.company.trading || x.q.company.warnings.length));
   if (risky.length) parts.push(`Check the company behind ${risky.map(x => `Quote ${LETTERS[x.i]}`).join(' and ')} before you pay anything.`);
   const checked = qs.map((q, i) => ({ q, i })).filter(x => x.q.company?.onHobwell);
