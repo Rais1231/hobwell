@@ -511,3 +511,7 @@ legend { padding: 0; }
 .tool-list .row-note { display: block; }
 .h4 { line-height: 1.25; }
 .tool-list .row-note { max-width: 32em; }
+/* Agreement record page (lib/pages/agreement-record.ts). */
+.stage-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.stage-list li { padding-block: var(--s-2); border-top: 1px solid var(--border-subtle); }
+.stage-list li:first-child { border-top: 0; padding-top: 0; }
