@@ -551,3 +551,16 @@ legend { padding: 0; }
 .useful-row { display: flex; flex-wrap: wrap; gap: var(--s-1); }
 /* Guide answers run to 5+ lines on phones, where "balance" stops working; "pretty" still avoids a lone last word. */
 main p.lead.lead--long { text-wrap: pretty; }
+/* Job price pages (lib/pages/cost-pages.ts). */
+.cost-range { font-weight: var(--weight-strong); color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.slider-row { display: flex; align-items: center; gap: var(--s-3); }
+.slider-row input[type="range"] { flex: 1; min-width: 0; height: 44px; accent-color: var(--action); }
+.slider-row output { min-width: 5ch; text-align: right; }
+.cost-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-5); }
+@media (min-width: 40rem) { .cost-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .cost-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cost-list li { display: flex; flex-direction: column; }
+.cost-list li[hidden], [data-cost-group][hidden] { display: none; }
+.slider-row input[type="range"] { margin: 0; }
+/* A plain bulleted list, for facts rather than questions (.ticks) or steps. */
+.bullets { list-style: disc; margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: var(--s-1); }

@@ -36,7 +36,7 @@ export function accessibilityPage() {
               <ul class="ticks">
                 <li>We haven’t tested with screen readers or with disabled people yet, so there may be problems we don’t know about.</li>
                 <li>Reading a photo or PDF of a quote can misread words. Check the text it reads, or type the quote instead.</li>
-                <li>The privacy page and the job price pages haven’t been redesigned yet.</li>
+                <li>The privacy page hasn’t been redesigned yet.</li>
                 <li>Links to other websites, such as Companies House or the Gas Safe Register, are outside our control.</li>
               </ul>
             </section>
