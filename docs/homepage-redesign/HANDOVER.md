@@ -71,8 +71,11 @@ open the old company page and old results list. So these two come before merging
    (runs/2026-12-31-town-pages.md). Note: the trade hubs (/plumbers etc.) are done too, so drop them from item 4.
    Before-going-live check DONE (all chapters, 7 sizes, links, speed): PR #270 is ready for Rais to merge.
 3. Privacy, once A-legal below is answered.
-4. The rest, lower traffic: /brief (big), /rules, /open, research (4), /check/companies, /jobs-waiting, trade hubs,
-   the 6 tool pages.
+4. DONE 1 Jan 2027, as stacked PRs (each includes the ones before it; merging #281 alone brings them all):
+   #273 design fixes (includes #270-#272), #274 /brief, #275 the 6 tool pages + agreement record page,
+   #277 quote compare back inside the quote checker, #278 /rules, #279 /open (repository made public first),
+   #280 research hub + 4 studies, #281 /check/companies + /jobs-waiting. Records in runs/ for each.
+   After #281 merges, close #270-#280. New work branches from main.
 5. Terms, after a solicitor.
 
 ### C2. Then: every rule on every new-design page (Rais agreed 31 Dec)
