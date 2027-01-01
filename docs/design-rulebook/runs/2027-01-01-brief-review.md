@@ -29,4 +29,4 @@ Proposed (tested in the browser, highlighted before/after; Impact / Sure / Effor
    removed (CJ-043, I-020). 14 "Still to be agreed (optional)" (F-009, M-024). 15 Title "Check your brief, then
    send it" (CJ-046, W-041).
 Measured: check and send 5,671 -> 4,987px at 1440, 7,040 -> 6,132 phone; first visit +529px (How it works).
-No script errors. Awaiting Rais's choice.
+No script errors. Rais: "Build all 15". BUILT (lib/pages/brief-page.ts, public/hobwell/brief.js, site.css v102). Tested with requests blocked at 1440 and 390: postcode in Send step, poll timing via a moved clock, chips shrink, confirmation items; dark-band buttons elsewhere unchanged; check and send 5,671 -> 5,016px at 1440.
