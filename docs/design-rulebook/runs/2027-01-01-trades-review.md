@@ -19,3 +19,7 @@ Proposed, tested in the browser, highlighted before/after:
 8 3 joining steps in one row on laptops (V-052)  9 YOUR CALL booking form opens when a package is chosen (Q-050)
 OPEN QUESTION for Rais: do the match fees include VAT? Nothing in code or page says (R-012).
 Measured: 1440 6,715 -> 5,991px; phone 8,150 -> 7,597px. No errors. Rais: "Build all 9". BUILT (lib/pages/trades-page.ts, site.css v103 .checks--three). Live vs built checked; booking form open/paid/cancelled paths tested. VAT question still open.
+
+VAT (1 Jan, Rais: add the line): business prices are usually read as excluding VAT; the card is charged exactly the
+table amount and no Hobwell VAT number exists in code, so under the fee table: "That’s the full amount you pay:
+nothing is added on top." Whether Hobwell must register for VAT is for his accountant. Branch v0/fees-full-amount.

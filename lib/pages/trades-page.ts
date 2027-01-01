@@ -220,6 +220,9 @@ export async function tradesPage() {
             <thead><tr><th scope="col">Your quote</th><th scope="col" class="num-cell">Fee</th></tr></thead>
             <tbody>${feeRows}</tbody>
           </table></div>
+          <!-- Business prices are usually read as excluding VAT. The card is charged exactly the table amount
+               (lib/match-fees.ts), so say so (R-012; runs/2027-01-01-trades-review.md). -->
+          <p>That’s the full amount you pay: nothing is added on top.</p>
           <p>For example, a £1,200 bathroom repair costs you £25. If the homeowner never gets in touch, tell us between 7 and 30 days after they choose you. We refund the fee in full, unless they tell us you’re in touch.</p>
           <form class="card stack gap-2" data-fee-calc novalidate>
             <div class="field">
