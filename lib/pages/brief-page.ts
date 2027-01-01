@@ -255,7 +255,7 @@ export function briefPage() {
     </section>
 
     <dialog id="editor" class="brief-dialog" aria-labelledby="editor-title">
-      <form id="edit-form" class="stack gap-3">
+      <form id="edit-form" class="stack gap-3" novalidate>
         <div class="brief-head">
           <div><h2 id="editor-title" class="h2">Describe the job</h2></div>
           <button type="button" class="btn btn-secondary btn-sm" data-close>Close the editor</button>
