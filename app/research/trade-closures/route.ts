@@ -1,5 +1,5 @@
 import { siteOrigin } from '@/lib/check/public-report'
-import { closuresPage, closuresUnavailablePage } from '@/lib/pages/research'
+import { closuresPage, closuresUnavailablePage } from '@/lib/pages/research-pages'
 import { closuresReport } from '@/lib/research/closures'
 
 // Up to 36 Companies House searches on a cold cache, so allow time; the result is cached for a day here and at the edge.

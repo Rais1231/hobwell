@@ -10,7 +10,7 @@ import { inBatches, search } from './closures'
 // so the newest companies can't flatter the figure. "Closed within two years" means dissolved within 730 days of
 // incorporation: often a voluntary strike-off, and some will never have traded, so it isn't reported as failure.
 
-const COHORT_FROM = '2023-01-01'
+export const COHORT_FROM = '2023-01-01'
 const TWO_YEARS = 730 * 86_400_000
 const CACHE_MS = 24 * 60 * 60 * 1000
 const INSOLVENT = new Set(['liquidation', 'administration', 'receivership', 'voluntary-arrangement', 'insolvency-proceedings'])

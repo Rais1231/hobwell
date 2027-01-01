@@ -526,3 +526,20 @@ legend { padding: 0; }
 .compare-list .is-warn { color: var(--serious-text); font-weight: var(--weight-strong); }
 /* Numbered rules on /rules (lib/pages/rules-page.ts). */
 .rules-list { margin: 0; padding-left: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); max-width: 36rem; }
+/* Research pages (lib/pages/research-pages.ts): key figures, bar cells, lists. */
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; }
+@media (min-width: 64rem) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.figures div { display: flex; flex-direction: column; gap: var(--s-1); }
+.figures dt { font-size: var(--step-small); color: var(--text-muted); }
+.figures dd { margin: 0; font-size: var(--step-h3); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.research-table { min-width: 40rem; }
+.bar-cell { min-width: 10rem; }
+.bar-cell .bar-value { display: inline-block; min-width: 3.5rem; font-variant-numeric: tabular-nums; }
+.bar { display: inline-block; position: relative; vertical-align: middle; width: calc(100% - 4rem); min-width: 5rem; height: 8px; border-radius: 999px; background: var(--surface-subtle); }
+.bar > span { position: absolute; inset-block: 0; left: 0; border-radius: 999px; background: var(--text-muted); }
+.bar--range { width: 100%; }
+.bar--range > i { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--text); }
+.research-list li { display: flex; flex-direction: column; gap: 0; }
+.research-index { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.research-index li + li { border-top: 1px solid var(--border-subtle); padding-top: var(--s-3); }
+.research-table .num-cell { padding-left: var(--s-3); white-space: nowrap; }
