@@ -86,3 +86,24 @@ Check codes: **S** = checked by script in the browser. **R** = checked by review
 | GOOGLEAI | Google Search Central: "AI features and your website" | Ref |
 | GEO | Studies of which pages AI answers cite (position on page, specific evidence, original data) | Search |
 | EAST | Behavioural Insights Team, "EAST: Four simple ways to apply behavioural insights" (2014) | Ref |
+
+## Added 1 Jan 2027 for chapter 32 (terms)
+
+Legislation (legislation.gov.uk) and the official guidance UK solicitors work from. "Read" = fetched and read in full for this chapter;
+"Ref" = cited from its published content (for CMA37 and CMA207 only the GOV.UK landing pages were read on 1 Jan
+2027, confirming the latest versions; the full PDFs should be read before the terms are finalised).
+
+| Code | Source | |
+| --- | --- | --- |
+| CRA | Consumer Rights Act 2015: Part 1 (services: care and skill, information binding, remedies) and Part 2 (unfair terms, transparency, prominence) | Ref |
+| CMA37 | Competition and Markets Authority, Unfair contract terms guidance (CMA37), updated July 2026, and its short guide to writing fair contracts | Ref |
+| CCR | Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 | Ref |
+| GOVSELL | GOV.UK, Online and distance selling for businesses | Read |
+| ECR | Electronic Commerce (EC Directive) Regulations 2002 | Ref |
+| PSR | Provision of Services Regulations 2009 (information and complaints for service providers) | Ref |
+| TDR | Company, Limited Liability Partnership and Business (Names and Trading Disclosures) Regulations 2015 | Ref |
+| DMCC | Digital Markets, Competition and Consumers Act 2024, Part 4 (unfair commercial practices) | Ref |
+| CMA207 | Competition and Markets Authority, Unfair commercial practices guidance (CMA207), updated November 2025, and its fake reviews guidance | Ref |
+| UCTA | Unfair Contract Terms Act 1977 (business-to-business terms: reasonableness) | Ref |
+| ADR | Alternative Dispute Resolution for Consumer Disputes Regulations 2015 | Ref |
+| BCOMP | Chartered Trading Standards Institute, Business Companion guides (the unfair contract terms guide read in full; distance selling and services cited) | Ref |

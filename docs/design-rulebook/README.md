@@ -1,14 +1,14 @@
 # Hobwell design rulebook
 
-Every rule Hobwell's website is built and checked against: **2,970 rules in 31 chapters**, each naming its sources.
-**72 sources** are listed in [00-sources.md](00-sources.md). Every decision made with the rules is recorded in [runs/](runs/) (56 records).
+Every rule Hobwell's website is built and checked against: **3,070 rules in 32 chapters**, each naming its sources.
+**84 sources** are listed in [00-sources.md](00-sources.md). Every decision made with the rules is recorded in [runs/](runs/) (58 records).
 
 ## How it is used
 
 - [stages.md](stages.md) says which chapters are checked at which stage of building a page.
 - Every run has two lenses: problems (rules a page breaks, all fixed) and upgrades (the sources' strongest positive recommendations the page doesn't do yet, scored and built).
 - [runner/](runner/) holds the scripts that check the measurable rules in a browser, at 7 screen sizes.
-- Start new pages with chapter 28 (page types) and chapter 29 (our business).
+- Start new pages with chapter 28 (page types) and chapter 29 (our business). Terms and contract forms: chapter 32.
 
 ## Chapters
 
@@ -45,8 +45,9 @@ Every rule Hobwell's website is built and checked against: **2,970 rules in 31 c
 | [29. Rules for our kind of business: checking builders and home-improvement trades in the UK](29-our-business.md) | 100 |
 | [30. Weak points: what makes a page feel weak](30-weak-points.md) | 200 |
 | [31. Growth: wanted, matched, shared and returned to](31-growth.md) | 54 |
+| [32. Terms: fair, clear and lawful terms for Hobwell](32-terms.md) | 100 |
 
-| **Total** | **2,970** |
+| **Total** | **3,070** |
 
 ## Sources
 
