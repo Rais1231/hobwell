@@ -88,7 +88,7 @@ async function fullReport(number: string, report: Report) {
   const recordsHtml = workRecordsHtml(records)
   const contextHtml = isIndexed(r) ? await companyContextHtml(r) : null
   const [lookups, petition] = await Promise.all([r.trading ? lookupCount(number) : Promise.resolve(0), r.active ? latestPetition(number) : Promise.resolve(null)])
-  const extrasHtml = companyExtrasHtml(r, { indexed: isIndexed(r), lookups, petition })
+  const extrasHtml = companyExtrasHtml(r, { indexed: isIndexed(r), lookups, petition, watchLink: !NEW_DESIGN })
   const rWithPetition = petition ? { ...r, petition } : r
   return contextHtml || recordsHtml || extrasHtml ? { ...rWithPetition, contextHtml: `${contextHtml ?? ''}${extrasHtml}${recordsHtml}` } : rWithPetition
 }

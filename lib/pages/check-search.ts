@@ -22,7 +22,7 @@ const READS: [string, string][] = [
   ['Steady leadership', 'Unusual director changes in the last 12 months.'],
   ['Directors not disqualified', 'Matched on full name and month and year of birth.'],
   ['Trading for two years or more', 'New isn’t bad, but scams often use fresh companies.'],
-  ['Pays suppliers promptly', 'From the government’s payment reports, for large firms.'],
+  ['Pays suppliers within 60 days', 'From the government’s payment reports, for large firms.'],
 ]
 
 // The four answers a check gives (old page's "What you'll see"), with the same colours as every answer on the site.
