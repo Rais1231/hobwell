@@ -22,6 +22,14 @@ other side shown as "Email sent"), both confirmed (stage link form), customer ti
 A wrong /a/ address still gives the 404 page. Runner scripts at all 7 sizes in 3 states, and the agreement tool:
 no fails, no console errors.
 
-## For Rais
-The customer can mark a stage paid before the business marks it ready. The old page allowed this too, so it's
-unchanged. Say if it should wait for "ready" first.
+## Decided 1 Jan 2027: "paid" waits for "ready"
+Rais: "do what those sources recommend". The agreement's own clause (STAGE_RULE: each stage is paid once the
+business says it's ready and the customer agrees the work is done) and Citizens Advice / TrustMark (pay only for
+work that's done) agree, so:
+- Server: markStage (lib/agreements.ts) refuses a customer "paid" tick until that stage is marked ready
+  ('not-ready'). This is the real rule; the page only reflects it.
+- Page: "Mark as paid" shows only on ready stages; otherwise "You can mark it paid once the business says it's
+  ready." A refused tick says "The business hasn't marked that stage ready yet."
+- Existing agreements keep their history: a stage already marked paid stays paid.
+Checked: types pass; the page with made-up data shows the button only on the ready stage. The server rule wasn't run
+against the database (it's live; no test agreements); it's a one-line check before the write.

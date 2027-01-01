@@ -76,7 +76,9 @@ export function agreementRecordPage(a: AgreementView, confirmRole: 'customer' | 
       actRole === 'business' && !m.readyAt
         ? `<div><button type="button" data-stage="${i}" class="btn btn-secondary btn-sm">Mark ready to be paid<span class="sr-only">: ${e(s.label)}</span></button></div>`
         : actRole === 'customer' && !m.paidAt
-          ? `<div><button type="button" data-stage="${i}" class="btn btn-secondary btn-sm">Mark as paid<span class="sr-only">: ${e(s.label)}</span></button></div>`
+          ? m.readyAt
+            ? `<div><button type="button" data-stage="${i}" class="btn btn-secondary btn-sm">Mark as paid<span class="sr-only">: ${e(s.label)}</span></button></div>`
+            : `<p class="hint">You can mark it paid once the business says it’s ready.</p>`
           : ''
     return `<li class="stack gap-1">
               <p class="h4">${i + 1}. ${e(s.label)}, ${gbp(s.pence)}</p>
@@ -87,7 +89,7 @@ export function agreementRecordPage(a: AgreementView, confirmRole: 'customer' | 
   const stagesBox = stages.length
     ? `<section class="stack gap-2 tier-block" aria-labelledby="stages-title">
             <h2 id="stages-title" class="h3">Payment stages</h2>
-            <p><strong>${gbp(paidPence)} of ${gbp(a.pricePence)} paid.</strong> ${both ? 'The business marks each stage ready to be paid, then the customer marks it paid. Ticks can’t be undone, and the other side gets an email each time.' : 'When both sides have confirmed, you each tick off the stages here.'}</p>
+            <p><strong>${gbp(paidPence)} of ${gbp(a.pricePence)} paid.</strong> ${both ? 'The business marks each stage ready to be paid. Then the customer can mark it paid. Ticks can’t be undone, and the other side gets an email each time.' : 'When both sides have confirmed, you each tick off the stages here.'}</p>
             <ol class="stage-list">${stages.map(stageItem).join('')}</ol>
             ${
               actRole
@@ -152,7 +154,7 @@ export function agreementRecordPage(a: AgreementView, confirmRole: 'customer' | 
       const res = await fetch('/api/agreements/stage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, stage: Number(b.dataset.stage) }) }).catch(() => null);
       if (res && res.ok) { location.reload(); return; }
       const body = res ? await res.json().catch(() => ({})) : {};
-      status.textContent = body.error === 'expired' ? 'This link has expired. Ask for a new one on this page.' : body.error === 'already-marked' ? 'That stage is already ticked.' : 'That didn’t work. Try again.';
+      status.textContent = body.error === 'expired' ? 'This link has expired. Ask for a new one on this page.' : body.error === 'already-marked' ? 'That stage is already ticked.' : body.error === 'not-ready' ? 'The business hasn’t marked that stage ready yet.' : 'That didn’t work. Try again.';
       document.querySelectorAll('[data-stage]').forEach(x => (x.disabled = false));
     }));
     $('stage-ask')?.addEventListener('submit', async event => {

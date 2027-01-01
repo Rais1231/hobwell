@@ -202,6 +202,9 @@ export async function markStage(body: Record<string, unknown> | null, link: (pat
     const marks = a.stages.map((_, i) => ({ ...(a.stageMarks[i] ?? {}) }))
     const key = role === 'business' ? 'readyAt' : 'paidAt'
     if (marks[stage][key]) return fail('already-marked')
+    // The agreement says each stage is paid once the business says it's ready (STAGE_RULE, lib/pages/micro-tools.ts),
+    // as Citizens Advice and TrustMark advise: pay only for work that's done. So "paid" waits for "ready" (1 Jan 2027).
+    if (role === 'customer' && !marks[stage].readyAt) return fail('not-ready')
     marks[stage][key] = new Date().toISOString()
     // Only applies if nobody else ticked anything since we read it, so two ticks at once can't overwrite each other.
     const [done] = await db
