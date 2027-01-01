@@ -151,4 +151,6 @@ Legislation (legislation.gov.uk) and the official guidance UK solicitors work fr
 
 | USWDS | U.S. Web Design System: layout grid (1024px container, 12 columns, gutters, site margins, breakpoints) | Read |
 | NNDISP | Nielsen Norman Group, "The Negative Impact of Mobile-First Web Design on Desktop" (Flaherty, Neusesser, Chitale, October 2023): content dispersion | Read |
+| SMASH | Laura Franz, "Size Matters: Balancing Line Length and Font Size in Responsive Web Design", Smashing Magazine (2014) | Read |
+| WRAP | Chrome for Developers, "CSS text-wrap: balance" (Adam Argyle, 2023) | Read |
 | NNMOB | Nielsen Norman Group, "Mobile First Is NOT Mobile Only" (Budiu, Pernice, July 2016): hidden navigation and ported patterns on desktop | Read |

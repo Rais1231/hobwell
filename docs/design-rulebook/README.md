@@ -1,7 +1,7 @@
 # Hobwell design rulebook
 
-Every rule Hobwell's website is built and checked against: **3,570 rules in 37 chapters**, each naming its sources.
-**111 sources** are listed in [00-sources.md](00-sources.md). Every decision made with the rules is recorded in [runs/](runs/) (60 records).
+Every rule Hobwell's website is built and checked against: **3,670 rules in 38 chapters**, each naming its sources.
+**113 sources** are listed in [00-sources.md](00-sources.md). Every decision made with the rules is recorded in [runs/](runs/) (61 records).
 
 ## How it is used
 
@@ -51,6 +51,7 @@ Every rule Hobwell's website is built and checked against: **3,570 rules in 37 c
 | [35. Spotting confusing user journeys](35-confusing-journeys.md) | 100 |
 | [36. Making user journeys really good](36-great-journeys.md) | 100 |
 | [37. Computers and browsers: fitting wide screens well](37-desktop.md) | 100 |
+| [38. Fitting text on laptops and desktops](38-desktop-text.md) | 100 |
 
 | **Total** | **3,470** |
 
