@@ -657,3 +657,6 @@ main p.lead.lead--long { text-wrap: pretty; }
    aria-invalid rule, so inputs never turned red; found on the support booking form, 1 Jan 2027). */
 .field.has-error input:not([type="radio"]):not([type="checkbox"]), .field.has-error select, .field input[aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--error); border-width: 3px; }
 .dark .field.has-error input:not([type="radio"]):not([type="checkbox"]), .dark .field input[aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--error-on-dark); }
+/* The list's top rule matches its rows (rows max 36rem, design review fix 6): found on the computer walk, 1 Jan 2027. */
+.result-list { max-width: 36rem; }
+.has-error .select-btn { border-color: var(--error); border-width: 3px; }

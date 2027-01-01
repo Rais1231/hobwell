@@ -263,8 +263,9 @@ export function briefPage() {
         <p>Change anything that doesn’t fit. It’s fine not to know everything. Leave out passwords, door codes and private details.</p>
         <div class="field">
           <span id="service-label" class="field-label">Type of work</span>
+          <p class="error" id="service-error">Error: choose the type of work, so the right trades see it.</p>
           <div class="menu-field">
-            <button type="button" id="service-button" class="select-btn" aria-labelledby="service-label service-value" aria-expanded="false" aria-controls="service-options"><span id="service-value">Plumbing</span></button>
+            <button type="button" id="service-button" class="select-btn" aria-labelledby="service-label service-value" aria-describedby="service-error" aria-expanded="false" aria-controls="service-options"><span id="service-value">Plumbing</span></button>
             <div id="service-options" class="option-panel hidden"></div>
           </div>
         </div>
@@ -324,6 +325,6 @@ export function briefPage() {
     body,
     scripts: `<script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
   <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-  <script src="/hobwell/brief.js?v=39f32934"></script>`,
+  <script src="/hobwell/brief.js?v=64f12450"></script>`,
   })
 }
