@@ -1,6 +1,7 @@
 // The trade dashboard's behaviour, moved unchanged from public/hobwell/trade.html (kept for rollback) on 1 Jan 2027.
 // Only the HTML it builds was translated to the new design's classes (site.css .dash); every request, ID and message is
-// the same. Page: lib/pages/trade-page.ts. Record: docs/design-rulebook/runs/2027-01-01-trade-dashboard.md.
+// the same, except: the made-up example sections (missed calls, quiet quotes, cancelled slots) and the time-of-day
+// greeting were removed on 1 Jan 2027 (Rais: follow the sources). Page: lib/pages/trade-page.ts. Record: docs/design-rulebook/runs/2027-01-01-trade-dashboard.md.
       (() => {
         const $ = id => document.getElementById(id);
         const esc = text => String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -15,34 +16,7 @@
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const announce = text => { $('setting-status').textContent = text; };
 
-        // Example work for the preview. Real calls, quotes and cancellations replace these once connected.
-        const example = business => ({
-          calls: [
-            { id: 'c1', who: 'Priya · High Wycombe', when: 'Today, 10:42 · you were on a job', job: 'Leaking radiator valve in the hall', price: 95, slot: 'Thu 9–11am', chat: [
-              ['you', `Hi, it’s ${business}. Sorry I missed you, I’m on a job. What do you need a hand with?`],
-              ['them', 'Radiator valve is leaking in the hall. Could someone come this week?'],
-              ['you', 'Yes. A valve swap is usually £95 all in. I can do Thursday 9–11am. Shall I book it?'],
-              ['them', 'Thursday works, thank you'],
-            ] },
-            { id: 'c2', who: 'Mark · Marlow', when: 'Yesterday, 4:15pm · you were driving', job: 'Bathroom tap and shower mixer replaced', price: 325, slot: 'Mon 1–4pm', chat: [
-              ['you', `Hi, it’s ${business}. Sorry I missed your call, I was driving. How can I help?`],
-              ['them', 'Need the bath tap and shower mixer swapped, both dripping'],
-              ['you', 'I can supply and fit both for £325, fixed. Monday 1–4pm is free. Want it?'],
-            ] },
-          ],
-          quotes: [
-            { id: 'q1', who: 'Helen · Beaconsfield', job: 'Six garden fence panels and two posts', price: 680, quiet: 'Sent 3 days ago · opened twice, no reply' },
-            { id: 'q2', who: 'Tom · Amersham', job: 'Utility room sink, tap and shut-off valve', price: 470, quiet: 'Sent 2 days ago · no reply yet' },
-          ],
-          gaps: [
-            { id: 'g1', when: 'Tomorrow, 8–10am', what: 'Boiler service cancelled last night', price: 140, waitlist: 3 },
-            { id: 'g2', when: 'Friday, 2–4pm', what: 'Small repairs visit cancelled this morning', price: 140, waitlist: 2 },
-          ],
-        });
-
-        let data = null;
         let settings = null;
-        const done = new Set();
 
         function tween(element, to) {
           const from = Number(element.dataset.value || 0);
@@ -58,55 +32,10 @@
           requestAnimationFrame(step);
         }
 
-        // Totals for the example sections only. The top card shows real jobs (see renderHero).
-        function renderTotals() {
-          const calls = data.calls.filter(c => !done.has(c.id));
-          const callTotal = calls.reduce((s, c) => s + c.price, 0);
-          document.querySelector('[data-total="calls"]').textContent = calls.length ? `${money(callTotal)} from missed calls` : 'Missed calls: all caught up';
-          document.querySelector('[data-total="quotes"]').textContent = `${money(data.quotes.reduce((s, q) => s + q.price, 0))} in quiet quotes`;
-          document.querySelector('[data-total="gaps"]').textContent = `${money(data.gaps.reduce((s, g) => s + g.price, 0))} in slots to refill`;
-        }
-
-        const card = (inner, id) => `<li data-card="${id}" class="card card-tight">${inner}</li>`;
-        const head = (title, sub, price) => `
-          <div class="row-between">
-            <div class="min-w-0"><p >${esc(title)}</p><p class="row"><i data-lucide="clock" class="icon"></i>${esc(sub)}</p></div>
-            <p class="h3 tabular">${money(price)}</p>
-          </div>`;
-        const bigButton = (action, label, icon) => `<button type="button" data-action="${action}" class="btn btn-main btn-sm"><i data-lucide="${icon}" class="icon"></i>${esc(label)}</button>`;
-        const doneLine = text => `<p role="status" class="notice is-info row"><i data-lucide="circle-check" class="icon"></i><span>${esc(text)}</span></p>`;
-
-        function renderCalls() {
-          $('calls-list').innerHTML = data.calls.map(c => card(`
-            ${head(c.who, c.when, c.price)}
-            <p >${esc(c.job)}</p>
-            <ol aria-label="Text conversation Hobwell had for you" class="notice is-info stack gap-1">
-              ${c.chat.map(([from, text]) => `<li class="bubble small ${from === 'you' ? 'bubble--me' : 'bubble--them'}"><span class="sr-only">${from === 'you' ? 'Hobwell, for you: ' : 'Customer: '}</span>${esc(text)}</li>`).join('')}
-            </ol>
-            ${done.has(c.id) ? doneLine(`Booked for ${c.slot}. ${c.who.split(' ·')[0]} gets a confirmation text.`) : bigButton(`confirm:${c.id}`, `Confirm ${money(c.price)} · ${c.slot}`, 'calendar-check')}`, c.id)).join('');
-        }
-
-        function renderQuotes() {
-          $('quotes-list').innerHTML = data.quotes.map(q => card(`
-            ${head(q.who, q.quiet, q.price)}
-            <p >${esc(q.job)}</p>
-            ${done.has(q.id)
-              ? doneLine(`Nudge sent. We’ll tell you when ${q.who.split(' ·')[0]} replies.`)
-              : `${settings.autoQuotes ? `<p class="small">Autopilot will nudge tomorrow at 9am.</p>` : ''}${bigButton(`nudge:${q.id}`, settings.autoQuotes ? 'Nudge now instead' : 'Send nudge', 'send')}`}`, q.id)).join('');
-        }
-
-        function renderGaps() {
-          $('gaps-list').innerHTML = data.gaps.map(g => card(`
-            ${head(g.when, g.what, g.price)}
-            <p class="row"><i data-lucide="users" class="icon"></i>${g.waitlist} people nearby on your waitlist · fixed price ${money(g.price)}</p>
-            ${done.has(g.id) ? doneLine(`Offer sent to ${g.waitlist} people. The first to accept gets the slot.`) : bigButton(`fill:${g.id}`, 'Fill this slot', 'calendar-plus')}`, g.id)).join('');
-        }
-
         function renderSettings() {
           document.querySelectorAll('[role="switch"][data-setting]').forEach(button => {
             button.setAttribute('aria-checked', String(Boolean(settings[button.dataset.setting])));
           });
-          $('calls-switch-note').textContent = settings.autoCalls ? 'On: every missed call gets a text back within a minute.' : 'Off: missed calls go to your voicemail as normal.';
           const paused = settings.pausedUntil ? new Date(settings.pausedUntil) : null;
           $('paused-banner').hidden = !paused;
           if (paused) $('paused-text').textContent = `Paused until ${paused.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}.`;
@@ -114,7 +43,7 @@
         }
 
         function renderAll() {
-          renderCalls(); renderQuotes(); renderGaps(); renderTotals(); renderSettings(); icons();
+          renderSettings(); icons();
         }
 
         async function save(change, message) {
@@ -234,17 +163,6 @@
             save({ [key]: on }, `${label}: ${on ? 'on' : 'off'}. Saved.`);
             return;
           }
-          const action = event.target.closest('[data-action]');
-          if (!action) return;
-          const [kind, id] = action.dataset.action.split(':');
-          done.add(id);
-          if (kind === 'confirm') {
-            const call = data.calls.find(c => c.id === id);
-            announce(`Example booked: ${money(call.price)}. Nothing was sent.`);
-          }
-          renderAll();
-          const cardEl = document.querySelector(`[data-card="${id}"]`);
-          if (cardEl && !reduced.matches) cardEl.animate([{ transform: 'scale(0.985)', opacity: 0.7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
         });
 
         // Pause / on holiday
@@ -264,10 +182,10 @@
           const option = event.target.closest('[data-pause]');
           if (!option) return;
           setPauseMenu(false);
-          save({ pausedUntil: pauseUntil(option.dataset.pause) }, 'Catching paused.');
+          save({ pausedUntil: pauseUntil(option.dataset.pause) }, 'New jobs paused.');
           $('resume-button').focus();
         });
-        $('resume-button').addEventListener('click', () => { save({ pausedUntil: null }, 'Catching is back on.'); $('pause-button').focus(); });
+        $('resume-button').addEventListener('click', () => { save({ pausedUntil: null }, 'New jobs are back on.'); $('pause-button').focus(); });
 
         // Match fees: the saved card, recent fees, and (in test mode) a way to try a match.
         const pence = value => '£' + (value / 100).toLocaleString('en-GB', { minimumFractionDigits: value % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -724,13 +642,10 @@
 
         function show(account, user) {
           settings = account;
-          const first = String(user.name || '').trim().split(/\s+/)[0];
-          const hour = new Date().getHours();
-          const greeting = hour < 12 ? 'Morning' : hour < 18 ? 'Afternoon' : 'Evening';
-          $('trade-title').textContent = first ? `${greeting}, ${first}.` : `${greeting}.`;
+          // No greeting by time of day (chapter 28, Y-073; as on the account page): the page says what it is.
+          $('trade-title').textContent = 'Your dashboard';
           $('trade-business').textContent = `${account.businessName} · ${account.tradeType}`;
           document.title = `${account.businessName}: your dashboard | Hobwell`;
-          data = example(account.businessName);
           try { sessionStorage.setItem('hobwell:kind', 'trade'); } catch {}
           $('trade-loading').hidden = true;
           $('trade-setup').hidden = true;

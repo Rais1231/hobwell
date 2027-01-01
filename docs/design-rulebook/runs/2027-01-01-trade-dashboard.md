@@ -37,3 +37,17 @@ customer, listed record, checked bank details). Phone (390) and computer (1440):
 1. The dashboard shows real trades "Partly a preview": the missed calls, quiet quotes and cancelled slots are
    made-up examples. The sources (and Rais's own rule: never invent) suggest removing or clearly separating them.
 2. The heading greets by time of day ("Afternoon, Sam."); the account page rebuild dropped that (Y-073).
+
+## Decided later the same day (Rais: "do what the resources and tools recommend")
+Both open items done, following the sources and Rais's own rule (never invent):
+1. Made-up examples removed. Checked in code first: the three switches (auto-catch missed calls, nudge quiet
+   quotes, fill gaps) were saved but used NOWHERE on the server (autoCalls/autoQuotes/autoGaps only in the account
+   route and schema), and the missed-call chats, quiet quotes and cancelled slots were hard-coded examples. Removed:
+   the "Partly a preview" notice, the hero switch, the three sections, their script (example data, renderers,
+   example buttons). No public page advertised them (checked). Database columns left untouched.
+2. Pause kept (real: lib/matching.ts skips paused trades), renamed "Pause new jobs", with a true banner: "No new
+   jobs are sent to you until then. Jobs you already have carry on as normal." Messages "New jobs paused." /
+   "New jobs are back on."
+3. Time-of-day greeting replaced by "Your dashboard" (Y-073, as on the account page); the business line above stays.
+Checked on phone and computer: no example content, only real switches, pause/resume saves and announces, no
+console errors, contrast and overflow clean.

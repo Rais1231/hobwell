@@ -4,7 +4,8 @@ import { shellPage } from '@/lib/pages/shell'
 // element ID of the old page (public/hobwell/trade.html, kept for rollback) is carried over; the behaviour is the old
 // script, moved unchanged to public/hobwell/trade-new.js with only its generated HTML translated to this design.
 // Order (journey walk, chapter 36 GJ-026): jobs first for working trades, then "Get ready for jobs" (ID and
-// insurance, step 2 of joining) and "Match fees" (the card, step 3), as /business promises.
+// insurance, step 2 of joining) and "Match fees" (the card, step 3), as /business promises. The old page's made-up
+// example sections (missed calls, quiet quotes, cancelled slots) and their switches, which did nothing, were removed.
 
 const TRADES = ['Plumbing', 'Heating & boilers', 'Electrical', 'Carpentry & joinery', 'Building', 'Roofing', 'Plastering', 'Painting & decorating', 'Tiling & flooring', 'Windows & glazing', 'Scaffolding', 'Gardening & landscaping', 'Handyman', 'Locksmith', 'Cleaning', 'Other']
 const esc = (s: string) => s.replace(/&/g, '&amp;')
@@ -73,7 +74,6 @@ export function tradePage() {
               </div>
               <button type="button" id="whatsapp-button" hidden class="btn btn-main btn-sm">Turn on</button>
             </section>
-            <p class="notice is-ask"><strong>Partly a preview.</strong> Jobs for you, your credentials and match fees are real. The missed calls, quiet quotes and cancelled slots further down are examples, so nothing is sent from them.</p>
 
             <div class="row-between">
               <div class="min-w-0">
@@ -81,7 +81,7 @@ export function tradePage() {
                 <h1 id="trade-title" class="h1 h1--result"></h1>
               </div>
               <div class="rel">
-                <button id="pause-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pause-menu" class="btn btn-secondary btn-sm"><i data-lucide="pause"></i>Pause catching</button>
+                <button id="pause-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pause-menu" class="btn btn-secondary btn-sm"><i data-lucide="pause"></i>Pause new jobs</button>
                 <div id="pause-menu" hidden class="menu-pop">
                   <p class="small" style="padding:4px 12px">Away for a bit?</p>
                   <button type="button" data-pause="today">For the rest of today</button>
@@ -93,7 +93,7 @@ export function tradePage() {
             </div>
 
             <div id="paused-banner" hidden role="status" class="notice is-info row-between">
-              <p class="min-w-0 grow"><span id="paused-text" class="block"></span><span class="small">Hobwell won’t text back, nudge or offer any slots until then.</span></p>
+              <p class="min-w-0 grow"><span id="paused-text" class="block"></span><span class="small">No new jobs are sent to you until then. Jobs you already have carry on as normal.</span></p>
               <button id="resume-button" type="button" class="btn btn-main btn-sm"><i data-lucide="play"></i>Resume now</button>
             </div>
 
@@ -101,10 +101,6 @@ export function tradePage() {
               <p id="hero-label" class="muted">Jobs waiting for your quote</p>
               <p id="hero-figure" class="stat">0</p>
               <p id="hero-note" class="muted"><span id="booked-figure" class="tabular" style="color:var(--text-on-dark)">£0</span> won on Hobwell this month. <a href="#jobs-list" class="link nowrap">See your jobs</a></p>
-              <div class="inset row-between" style="align-items:center">
-                <span class="min-w-0"><span class="block">Auto-catch missed calls</span><span id="calls-switch-note" class="block small muted"></span></span>
-                <button id="switch-calls" type="button" role="switch" aria-checked="true" aria-label="Auto-catch missed calls" data-setting="autoCalls" class="hb-switch hb-switch-light"><span></span></button>
-              </div>
             </section>
 
             <section id="jobs" aria-labelledby="jobs-title" class="stack gap-2">
@@ -207,38 +203,6 @@ export function tradePage() {
               <p id="slot-status" role="status" class="small hide-empty"></p>
               <ul id="slot-list" class="stack gap-1"></ul>
               <p class="small">A discount comes off the price you quote for that job, so only offer one you’ll honour. Homeowners hear about at most one free slot a day, and only for a job they’ve asked for help with.</p>
-            </section>
-
-            <section aria-labelledby="calls-title" class="stack gap-2">
-              <div class="row-between" style="align-items:flex-end">
-                <h2 id="calls-title" class="h2"><span data-total="calls"></span></h2>
-                <p class="small">Caught while you were up a ladder</p>
-              </div>
-              <ul id="calls-list" class="stack gap-3"></ul>
-            </section>
-
-            <section aria-labelledby="quotes-title" class="stack gap-2">
-              <div class="row-between" style="align-items:flex-end">
-                <h2 id="quotes-title" class="h2"><span data-total="quotes"></span></h2>
-                <p class="small">No reply for 48 hours or more</p>
-              </div>
-              <div class="card card-tight row-between" style="align-items:center">
-                <span class="min-w-0"><span class="block">Nudge automatically</span><span class="block small">A friendly follow-up after 48 hours, sent for you</span></span>
-                <button id="switch-quotes" type="button" role="switch" aria-checked="false" aria-label="Nudge quiet quotes automatically" data-setting="autoQuotes" class="hb-switch"><span></span></button>
-              </div>
-              <ul id="quotes-list" class="stack gap-3"></ul>
-            </section>
-
-            <section aria-labelledby="gaps-title" class="stack gap-2">
-              <div class="row-between" style="align-items:flex-end">
-                <h2 id="gaps-title" class="h2"><span data-total="gaps"></span></h2>
-                <p class="small">Last-minute cancellations</p>
-              </div>
-              <div class="card card-tight row-between" style="align-items:center">
-                <span class="min-w-0"><span class="block">Fill gaps automatically</span><span class="block small">Offer a cancelled slot to your waitlist straight away</span></span>
-                <button id="switch-gaps" type="button" role="switch" aria-checked="false" aria-label="Fill cancelled slots automatically" data-setting="autoGaps" class="hb-switch"><span></span></button>
-              </div>
-              <ul id="gaps-list" class="stack gap-3"></ul>
             </section>
 
             <p id="setting-status" role="status" aria-live="polite" class="sr-only"></p>
@@ -571,7 +535,7 @@ export function tradePage() {
     scripts: `<script src="/hobwell/vendor/lucide.min.js?v=a4ea31a7" defer></script>
   <script src="/hobwell/quote-rules.js?v=f27d259c" defer></script>
   <script src="/hobwell/clear-quote.js?v=2bd8790a" defer></script>
-  <script src="/hobwell/trade-new.js?v=3" defer></script>
+  <script src="/hobwell/trade-new.js?v=4" defer></script>
   <script src="/hobwell/checkins-new.js?v=2" defer></script>`,
   })
 }
