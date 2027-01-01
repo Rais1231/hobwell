@@ -49,3 +49,12 @@ weight; example card title body size; bold removed from the facts list and "When
 column; the 4 questions are h3 headings in a div (was dl/dt); .h3 and .h4 normal letter spacing site-wide.
 Live vs built at 1440: sizes screen 1 5 -> 3 read (+ card tag peeking), screen 4 4 -> 3, small grey chars 353 -> 30,
 bold 12 -> 6; phones fine; other pages' hints unchanged.
+
+## Homepage photo removed (after #324)
+Searched free faceless photos (Commons weak; Openverse throttled; Unsplash/Pexels block bots, not bypassed), then
+generated 3 hands-only options from a chapter 13 brief (best: C). Asked whether no photo would be better: by F-001 and
+F-002 the photo was decoration (removing it loses nothing); F-077 says replace generated images. Rais: "just go with
+no photo". Built (branch v0/home-no-photo): hero figure and the two home-kitchen-van images removed; text stays in the
+two-thirds column. Live vs built: band 628 -> 574px at 1440 (77 -> 71%), 96 -> 89% at 1280 x 720; next heading
+visible higher; no image download; phones identical. A real photo (his hands, phone, a real quote) can still come
+back later.
