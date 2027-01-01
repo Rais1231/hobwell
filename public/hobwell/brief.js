@@ -74,6 +74,10 @@
       };
       // The example brief shows what a good brief looks like; it must never be sent as a real job (chapter 35, CJ-093).
       const EXAMPLE_JOB = brief.job;
+      const EXAMPLE = JSON.parse(JSON.stringify(brief));
+      // A first visit with nothing to go on starts at step 1 with an empty brief; the example is one tap away,
+      // clearly marked (chapter 36, GJ-006, GJ-007; chapter 35, CJ-032, CJ-036).
+      const hadDraft = (() => { try { return !!sessionStorage.getItem(key); } catch { return false; } })();
       let stored = true;
       let opener;
       let toastTimer;
@@ -221,6 +225,23 @@
           element.textContent = brief[element.dataset.view] || 'To be discussed';
         });
         document.querySelectorAll('[data-review]').forEach((checkbox, index) => checkbox.checked = brief.checks[index]);
+        const empty = !brief.title && !brief.job;
+        $('brief-start').hidden = !empty;
+        $('brief-view').hidden = empty;
+        $('example-note').hidden = brief.job !== EXAMPLE_JOB;
+        $('brief-author').textContent = brief.job === EXAMPLE_JOB ? 'example' : 'written by you';
+        if ($('submitted').hidden) {
+          $('next-steps').hidden = empty;
+          $('draft-line').hidden = empty;
+          $('brief-title').textContent = empty ? 'Describe your job' : 'Your brief, ready to send';
+          $('brief-lead').textContent = empty
+            ? 'Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.'
+            : 'Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.';
+          $('step-describe').toggleAttribute('aria-current', empty);
+          if (empty) $('step-describe').setAttribute('aria-current', 'step');
+          $('step-review').toggleAttribute('aria-current', !empty);
+          if (!empty) $('step-review').setAttribute('aria-current', 'step');
+        }
         progress();
         renderFee();
       }
@@ -836,6 +857,17 @@
         $('starters').hidden = false;
       }
 
+      if (!hadDraft && !startFresh && brief.job === EXAMPLE_JOB) {
+        Object.assign(brief, { title: '', job: '', scope: '', access: '', location: '', range: null, checks: [false, false, false] });
+      }
+      document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+        Object.assign(brief, JSON.parse(JSON.stringify(EXAMPLE)));
+        userEdited = false;
+        render();
+        save();
+        $('brief-view').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
+        $('example-note').focus?.();
+      }));
       render();
       save();
       icons();

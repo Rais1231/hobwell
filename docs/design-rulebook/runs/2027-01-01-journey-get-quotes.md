@@ -42,3 +42,17 @@ no request made; sending with faked replies shows the confirmation at the top ("
 
 ## Next journeys
 4 A trade joins · 5 A trade buys a support package.
+
+## Decided later the same day: first visits start at step 1 (Rais: "do what the resources and rules recommend")
+Following CJ-032, CJ-036 and GJ-006 (start with the visitor's own job, one obvious way to start) together with
+GJ-007 (show an example before asking) and CJ-056 (an example must never look like the visitor's own entry):
+- A first visit with nothing to go on (no draft, no ?start=, ?job=, referral or "ask this business") opens at
+  step 1: heading "Describe your job", step 1 marked current, a "Your job, in your words" panel with one main
+  button "Describe your job" and a quiet "See an example brief", then the common jobs. No send form until there's
+  a job (GJ-018). No pop-up on arrival (CJ-048).
+- The example is kept (existing feature), shown only on request, marked "This is an example brief…" and
+  "Brief 001 · example"; it still can't be sent.
+- Arrivals with a job (common job, typed text, referral, "ask this business") are unchanged; ?service= alone
+  starts at step 1 with the trade chosen.
+Checked in fresh sessions: first visit, example, ?start=boiler-service, ?job=…, and writing a job from scratch
+(saves and moves to step 2). Layout runner clean; no console errors. Video: brief-step-one.
