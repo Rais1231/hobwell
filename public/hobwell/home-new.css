@@ -69,7 +69,7 @@
   --step-body: clamp(1.125rem, 1.0982rem + 0.119vw, 1.1875rem);       /* step 0: 18 -> 19px (GOV.UK's body size; Rais chose it side by side, 1 Jan 2027) */
   --step-lead: clamp(1.35rem, 1.2857rem + 0.2857vw, 1.5rem);          /* step 1: 21.6 -> 24px (GOV.UK body-l) */
   --step-h3: var(--step-lead);                                        /* step 1, set apart by weight */
-  --step-h2: clamp(1.944rem, 1.7306rem + 0.9476vw, 2.4414rem);        /* step 3: 31.1 -> 39.1px */
+  --step-h2: clamp(1.944rem, 1.8125rem + 0.5833vw, 2.25rem);          /* step 3: 31.1 -> 36px (GOV.UK heading-l, TX-019; was 39px, Rais 1 Jan 2027) */
   --step-h1: clamp(2.25rem, 1.9286rem + 1.4286vw, 3rem);             /* 36px on the smallest phones (so the headline stays within 3 lines at 360px, T-078) -> 48px from 1200px */
   --weight-regular: 400;
   --weight-strong: 600;
@@ -202,7 +202,7 @@ html, body { margin: 0; }
   .section--hero { min-height: calc(100svh / var(--z) - 136px); display: grid; align-content: center; }
 }
 @media (min-width: 1024px) {
-  .section--hero { padding-block: var(--s-12); }
+  .section--hero { padding-block: var(--s-8); } /* 64px: the band took 78% of a 1440 x 900 screen at 96px; now 70%, next heading visible */
   .section--short { padding-block: var(--s-4); }
 }
 

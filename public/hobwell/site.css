@@ -42,7 +42,7 @@ main p.lead { text-wrap: balance; }
 /* Header: 64px on phones, 72px from tablets up; the dividing line is a shadow so it adds no height. */
 .header { position: relative; background: var(--surface-page); box-shadow: inset 0 -1px 0 var(--border-subtle); }
 .header .container { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
-@media (min-width: 768px) { .header .container { height: 72px; } }
+/* Header 64px at every width (L-072: 64 to 80 on desktop; GOV.UK 62). Was 72px from 768px. */
 .logo { font-size: var(--step-lead); font-weight: var(--weight-strong); letter-spacing: -0.02em; text-decoration: none; color: var(--text-strong); }
 .header-actions { display: flex; align-items: center; gap: var(--s-1); }
 /* Weak point HW-028: the main action stays visible next to Menu on phones. */
@@ -791,4 +791,13 @@ main .help-groups .faq-open { display: grid; }
    (DK-059, L-084, L-032). The trade dashboard keeps its cards. */
 body:not(:has(.dash)) main section:not(.dark) :is(.card, .offer):not(form):not(.answer-card):not(.preview-card):not(:has(form)) {
   background: none; padding: 0; border: 0; box-shadow: none; border-radius: 0;
+}
+
+/* Laptops and desktops that aren't touch screens: 44px buttons and a 56px search box (touch minimum L-046 still met;
+   GOV.UK buttons 43px). Touch phones and tablets keep 48px. */
+@media not all and (pointer: coarse) {
+  @media (min-width: 1024px) {
+    main .btn, main .search input, main .search button { min-height: 44px; }
+    main .search { padding: 4px; }
+  }
 }

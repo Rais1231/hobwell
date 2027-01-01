@@ -24,3 +24,13 @@ Results at 1440 (local): side-by-side reading rows help 13 -> 0, quote checker 1
 9 -> 7 (rest are badges and facts, collections); text.js clean on 5 of 6 pages (homepage two paragraphs at 42-43 cpl);
 phones no overflow. Pages 0.1 to 1.1 screens longer. Company check not changed much (dark band keeps key facts beside
 the verdict): next desktop-review batch.
+
+## Homepage scale (after #322)
+Rais: homepage still feels about 10% zoomed in. Measured vs GOV.UK: body and H1 equal; section headings 39 vs 36px
+(+8%), header 72 vs 62px (+16%), buttons 48 vs 43px (+12%), search box 68px, top band 703px = 78% of a 1440 x 900
+screen. Tested live, then built (branch v0/home-scale): --step-h2 max 36px (TX-019, GOV.UK heading-l); header 64px at
+every width (L-072); on non-touch screens from 1024px: 44px buttons and inputs, search box 56px (L-046 minimum kept;
+touch screens keep 48px); homepage top band padding 96 -> 64px. Result at 1440 x 900: band 639px (70%), next section
+heading visible at 735px. The rest of the band is the text column (3-line heading + form); changing that would be a
+content change, not done. Note: headless browsers report pointer "none", so the rule targets "not coarse" rather than
+"fine".
