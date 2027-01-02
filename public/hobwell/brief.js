@@ -809,7 +809,9 @@
       if (STARTERS.length) {
         const label = s => `${s.title} · £${s.range[0].toLocaleString('en-GB')}–£${s.range[1].toLocaleString('en-GB')}`;
         const popular = POPULAR.map(slug => STARTERS.find(s => s.slug === slug)).filter(Boolean);
-        $('starters-list').innerHTML = popular.map(s => `<button type="button" data-starter="${s.slug}" class="chip">${label(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</button>`).join('');
+        // Job cards: the name, then the typical price on its own line (runs/2027-01-01-brief-design.md).
+        const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        $('starters-list').innerHTML = popular.map(s => `<button type="button" data-starter="${s.slug}" class="chip job-card"><span class="job-card-title">${esc(s.title)}</span><span class="job-card-price">Typically £${s.range[0].toLocaleString('en-GB')} to £${s.range[1].toLocaleString('en-GB')}</span></button>`).join('');
         const rest = STARTERS.filter(s => !POPULAR.includes(s.slug));
         const more = $('starters-more');
         more.add(new Option('Choose a job…', ''));

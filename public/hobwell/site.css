@@ -839,3 +839,19 @@ body:not(:has(.dash)) main section:not(.dark) :is(.card, .offer):not(form):not(.
 .select-btn { position: relative; padding-right: var(--s-6); text-align: left; }
 .select-btn::after { content: ""; position: absolute; right: var(--s-2); top: 50%; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .select-btn[aria-expanded="true"]::after { transform: translateY(-30%) rotate(-135deg); }
+
+/* Get quotes layout (runs/2027-01-01-brief-design.md, part 2). Common jobs as an even grid of cards, each with its
+   name and typical price; a collection, so it may use the full width (DK-029, L-022). */
+#starters-list.chip-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s-2); }
+.job-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 72px; padding: var(--s-1) var(--s-2); text-align: left; }
+.job-card-title { color: var(--link); font-weight: var(--weight-strong); }
+.job-card-price { color: var(--text-muted); font-size: var(--step-small); }
+#starters .field { max-width: 36rem; }
+/* How it works: a real 3-step sequence, numbered with a rule above each step like the homepage's checks (V-052). */
+#next-steps .steps-list { counter-reset: how; list-style: none; padding: 0; gap: var(--s-3); }
+#next-steps .steps-list li { counter-increment: how; padding: var(--s-2) 0 0; border-top: 2px solid var(--border-subtle); }
+#next-steps .steps-list li::before { content: counter(how); display: block; margin-bottom: 4px; color: var(--text-muted); font-weight: var(--weight-strong); }
+@media (min-width: 1024px) {
+  main #starters .grid > .span-8, main #next-steps .grid > .span-8 { grid-column: 1 / -1; }
+  #next-steps .steps-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); }
+}
