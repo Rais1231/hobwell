@@ -78,6 +78,8 @@ export function checkSearchPage(q = '') {
           <p class="on-dark" role="status" data-search-status></p>
           <p class="small">Free. <span class="nowrap">No sign-up.</span> The builder never knows it was you.</p>
           <p class="small">Not sure what you’ll see? <a class="link" href="/check/01840419">Try it on Wickes Building Supplies</a></p>
+          <!-- Browse beside search (G-034 hub pages, G-031 within 3 clicks; runs/2027-01-02-free-tools-nav.md). -->
+          <p class="small">Or browse <a class="link" href="/check/companies">local companies A to Z</a>, by town and trade.</p>
         </div>
         ${siteForm()}
       </div>

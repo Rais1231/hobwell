@@ -383,6 +383,7 @@ export async function townPage(town: Town) {
   const companyPart = sorted.length
     ? `<p>${count(companies.length, 'building or trade company is', 'building and trade companies are')} registered in ${name} and have traded for at least 2 years. The first 12, A to Z: open any to see its check.</p>
           <ul class="company-list cols-3">${sorted.map(c => `<li><a class="link" href="/check/${encodeURIComponent(c.number)}">${e(niceName(c.name))}</a><span class="row-note">${e(c.district)}${c.incorporated ? ` · since ${e(c.incorporated.slice(0, 4))}` : ''}</span></li>`).join('')}</ul>
+          ${CURATED_TOWNS.some(t => t.slug === town.slug) ? `<p><a class="link" href="/check/companies#town-${e(town.slug)}">See all ${e(name)} companies, A to Z</a></p>` : ''}
           <p class="small">From Companies House. Being listed here isn’t a recommendation, and nobody pays to appear.</p>`
     : `<p>Check any company before you hire: whether it’s trading, files on time, and any warning signs.</p>`
 
