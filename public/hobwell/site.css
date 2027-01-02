@@ -815,3 +815,43 @@ body:not(:has(.dash)) main section:not(.dark) :is(.card, .offer):not(form):not(.
 
 /* "Joining takes 3 steps": one row of three on computers, not 2 + 1 (V-052; runs/2027-01-01-trades-review.md). */
 @media (min-width: 1024px) { .checks.checks--three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); } }
+
+/* Get quotes (/brief) finished as the task page it was built as (runs/2027-01-01-brief-design.md). */
+/* Steps as 3 pills in the top band; the current one filled (CJ-046: say where the visitor is). */
+.brief-steps li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-2); border: 1px solid currentColor; border-radius: 999px; }
+.dark .brief-steps { color: var(--text-on-dark-muted); }
+.dark .brief-steps .is-done { color: var(--text-on-dark); }
+.dark .brief-steps [aria-current="step"] { background: var(--action-on-dark); border-color: var(--action-on-dark); color: var(--surface-dark); }
+.brief-steps li .link-tap { min-height: 36px; }
+.dark .brief-steps [aria-current="step"] .link { color: var(--surface-dark); }
+/* Computers: the brief on the left, the Send panel beside it as a card (DK-030, DK-039, L-028). The page was laid out
+   this way; the one-reading-column rule above had flattened it. Not sticky: the panel is taller than a screen and a
+   sticky one would hide its own fields (L-049). */
+@media (min-width: 1024px) {
+  main #brief-view .grid > .span-7 { grid-column: 1 / span 7; }
+  main #brief-view .grid > .send-panel { grid-column: 8 / span 5; position: static; background: var(--surface-subtle); border-radius: 16px; padding: var(--s-3); }
+}
+/* A file picker that looks like the site's buttons, not the browser's raw control (V-052). */
+.field input[type="file"] { min-height: 0; padding: 0; border: 0; background: none; font-size: var(--step-small); color: var(--text-muted); }
+.field input[type="file"]::file-selector-button { font: inherit; font-weight: var(--weight-strong); min-height: 44px; margin-right: var(--s-2); padding: 0 var(--s-2); border: 2px solid var(--action-edge); border-radius: 12px; background: var(--surface-raised); color: var(--link); cursor: pointer; }
+.field input[type="file"]::file-selector-button:hover { background: var(--surface-subtle); }
+/* Menu buttons show they open a list (chevron in the text colour). */
+.select-btn { position: relative; padding-right: var(--s-6); text-align: left; }
+.select-btn::after { content: ""; position: absolute; right: var(--s-2); top: 50%; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.select-btn[aria-expanded="true"]::after { transform: translateY(-30%) rotate(-135deg); }
+
+/* Get quotes layout (runs/2027-01-01-brief-design.md, part 2). Common jobs as an even grid of cards, each with its
+   name and typical price; a collection, so it may use the full width (DK-029, L-022). */
+#starters-list.chip-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s-2); }
+.job-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 72px; padding: var(--s-1) var(--s-2); text-align: left; }
+.job-card-title { color: var(--link); font-weight: var(--weight-strong); }
+.job-card-price { color: var(--text-muted); font-size: var(--step-small); }
+#starters .field { max-width: 36rem; }
+/* How it works: a real 3-step sequence, numbered with a rule above each step like the homepage's checks (V-052). */
+#next-steps .steps-list { counter-reset: how; list-style: none; padding: 0; gap: var(--s-3); }
+#next-steps .steps-list li { counter-increment: how; padding: var(--s-2) 0 0; border-top: 2px solid var(--border-subtle); }
+#next-steps .steps-list li::before { content: counter(how); display: block; margin-bottom: 4px; color: var(--text-muted); font-weight: var(--weight-strong); }
+@media (min-width: 1024px) {
+  main #starters .grid > .span-8, main #next-steps .grid > .span-8 { grid-column: 1 / -1; }
+  #next-steps .steps-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); }
+}

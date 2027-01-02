@@ -9,7 +9,8 @@ import { shellPage } from '@/lib/pages/shell'
 
 export function briefPage() {
   const body = `
-    <section class="section section--short" aria-labelledby="brief-title">
+    <!-- The dark top band every main page opens with (V-052, B-045; runs/2027-01-01-brief-design.md). -->
+    <section class="section section--short dark" aria-labelledby="brief-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <ol class="brief-steps" aria-label="Your progress">
@@ -21,22 +22,19 @@ export function briefPage() {
           <p id="brief-lead" class="lead" data-hide-when-sent>Check it reads right, then send it. Up to 3 local professionals whose ID and insurance Hobwell has checked will quote. Free, and nothing is booked until you choose.</p>
           <p id="referral-note" class="notice is-clear" hidden><span></span></p>
           <p id="draft-line" class="small" data-hide-when-sent><span id="save-indicator">Private draft, saved in this tab</span>. <a class="link" href="#send">Go to Send</a></p>
+          <!-- The start sits in the band: one message, one action on the first screen (L-064, DK-057, L-028). -->
+          <div id="brief-start" class="stack gap-2" hidden>
+            <p>A short title, your postcode district and what needs doing. It’s fine not to know everything: the professionals ask if they need more.</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-main" data-edit>Describe your job</button>
+              <button type="button" class="plain link" data-example>See an example brief</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <div data-hide-when-sent>
-    <section id="brief-start" class="section section--short" aria-labelledby="brief-title" hidden>
-      <div class="container grid">
-        <div class="span-8 stack gap-3">
-          <p>A short title, your postcode district and what needs doing. It’s fine not to know everything: the professionals ask if they need more.</p>
-          <div class="result-actions">
-            <button type="button" class="btn btn-main" data-edit>Describe your job</button>
-            <button type="button" class="plain link" data-example>See an example brief</button>
-          </div>
-        </div>
-      </div>
-    </section>
     <section id="starters" class="section section--short" aria-labelledby="starters-title" hidden>
       <div class="container grid">
         <div class="span-8 stack gap-2">
@@ -318,6 +316,6 @@ export function briefPage() {
     body,
     scripts: `<script src="/hobwell/quote-jobs.js?v=cda7ce55"></script>
   <script src="/hobwell/standard-briefs.js?v=7a4635ed"></script>
-  <script src="/hobwell/brief.js?v=87961ed5"></script>`,
+  <script src="/hobwell/brief.js?v=2abee29c"></script>`,
   })
 }
