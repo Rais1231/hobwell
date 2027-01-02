@@ -154,3 +154,7 @@ Legislation (legislation.gov.uk) and the official guidance UK solicitors work fr
 | SMASH | Laura Franz, "Size Matters: Balancing Line Length and Font Size in Responsive Web Design", Smashing Magazine (2014) | Read |
 | WRAP | Chrome for Developers, "CSS text-wrap: balance" (Adam Argyle, 2023) | Read |
 | NNMOB | Nielsen Norman Group, "Mobile First Is NOT Mobile Only" (Budiu, Pernice, July 2016): hidden navigation and ported patterns on desktop | Read |
+| GURLEYRAKE | Bill Gurley, "A Rake Too Far: Optimal Platform Pricing Strategy", Above the Crowd (April 2013): fee level and leakage | Read |
+| SHARE | Sharetribe (Juho Makkonen), "How to prevent marketplace leakage (and keep payments on your platform)" (2016, updated 2026) | Read |
+| NFXTAC | NFX (James Currier), "19 Tactics to Solve the Chicken-or-Egg Problem and Grow Your Marketplace" (July 2019) | Read |
+| A16ZMET | Andreessen Horowitz (Jordan, Jin, Coolican, Chen), "13 Metrics for Marketplace Companies" (February 2020) | Read |
