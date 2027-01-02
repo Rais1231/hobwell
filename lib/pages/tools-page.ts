@@ -10,6 +10,7 @@ const GROUPS: { title: string; tools: [string, string, string][] }[] = [
     title: 'Before you hire',
     tools: [
       ['/check', 'Check a builder', 'See if their company is trading, files its accounts on time, and if a director has been banned.'],
+      ['/check/companies', 'Local companies A to Z', 'Browse active local building and trade companies, by town and trade. Open any to see its check.'],
       ['/tools/building-regs', 'Do I need Building Regulations approval?', 'Find out if your job needs approval, a Gas Safe engineer or a registered electrician.'],
       ['/tools/listed-building-check', 'Planning restrictions on my home', 'Check your postcode against official registers, such as listed buildings and conservation areas.'],
     ],
@@ -18,6 +19,7 @@ const GROUPS: { title: string; tools: [string, string, string][] }[] = [
     title: 'Before you pay',
     tools: [
       ['/tools/quote-analyser', 'Check a quote', 'See what’s clear, what’s missing and what to ask. Your quote stays in your browser.'],
+      ['/cost', 'Typical prices', 'UK price ranges for common jobs, from a dripping tap to a new boiler.'],
       ['/tools/builder-contract', 'Write a simple agreement', 'Put the work, price, deposit and dates in writing, ready to print.'],
       ['/tools/company-watch', 'Watch a company', 'Get an email if the company’s official record changes, such as late accounts or closing down.'],
     ],
