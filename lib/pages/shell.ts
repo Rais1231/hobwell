@@ -77,6 +77,9 @@ export const SITE_HEADER = `<a class="skip" href="#main">Skip to main content</a
         <a class="nav-check" href="/check">Check a builder</a>
         <a href="/tools/quote-analyser">Check a quote</a>
         <a href="/brief">Get checked quotes</a>
+        <!-- Free tools in the header and phone menu, not only the footer (HF-028; HF-016, HF-017: 5 items, homeowner
+             tasks first). runs/2027-01-02-free-tools-nav.md -->
+        <a href="/tools">Free tools</a>
         <a href="/business">For trades</a>
         <a href="/sign-in">Sign in</a>
       </nav>
