@@ -9,7 +9,8 @@ import { shellPage } from '@/lib/pages/shell'
 
 export function briefPage() {
   const body = `
-    <section class="section section--short" aria-labelledby="brief-title">
+    <!-- The dark top band every main page opens with (V-052, B-045; runs/2027-01-01-brief-design.md). -->
+    <section class="section section--short dark" aria-labelledby="brief-title">
       <div class="container grid">
         <div class="span-8 stack gap-3">
           <ol class="brief-steps" aria-label="Your progress">
